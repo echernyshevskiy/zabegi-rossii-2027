@@ -193,7 +193,10 @@ for (const button of document.querySelectorAll('.quick-filter')) {
     refresh();
   };
 }
-function optionKey(option) {return option?JSON.stringify([option.km,option.name||'']):null;}
+function optionKey(option) {
+  // Use the prior key when the published course length is refined.
+  return option?JSON.stringify([option.nominalKm??option.km,option.name||'']):null;
+}
 function savedOptions(race) {
   const selected=savedRaces.get(stableKey(race));
   if (!selected?.size) return [];
@@ -231,7 +234,7 @@ function toggleSaved(race,option) {
     }
     feedback.textContent=message;
   } else {
-    get('save-notice').textContent=race.name+(option?' · '+optionName(option):'')+'. '+message;
+    get('save-notice').textContent=race.name+(option?' · '+optionLabel(option):'')+'. '+message;
   }
 }
 function makeHeart(race,option) {
@@ -239,7 +242,7 @@ function makeHeart(race,option) {
     'data-saved-race':race.id});
   if (option) {
     button.dataset.option=optionKey(option);
-    button.setAttribute('aria-label','Избранное · '+race.name+' · '+optionName(option));
+    button.setAttribute('aria-label','Избранное · '+race.name+' · '+optionLabel(option));
   }
   const heart=svg('svg',{viewBox:'0 0 24 24','aria-hidden':'true'});
   heart.append(svg('path',{d:'M12 20.5l-1.1-1C6.7 15.8 4 13.3 4 9.9a4.4 4.4 0 0 1 8-2.6 4.4 4.4 0 0 1 8 2.6c0 3.4-2.7 5.9-6.9 9.6z'}));
@@ -277,7 +280,7 @@ function drawShortlist() {
   get('saved-races').replaceChildren(...list.map(({race,option},index)=>{
     const item=make('li');
     const text=make('div',{class:'saved-info'});
-    const distance=option?optionName(option):'Событие целиком';
+    const distance=option?optionLabel(option):'Событие целиком';
     const metadata=[distance,savedDate(race,option),option?.place||race.place].join(' · ');
     text.append(link(race.site,race.name),make('span',{class:'saved-when'},metadata));
     const facts=make('div',{class:'saved-facts'});
@@ -334,7 +337,7 @@ get('download-shortlist').onclick=()=>{
 };
 function shortlistText() {
   const entries=shortlistEntries().map(({race,option})=>[
-    race.name+(option?' · '+optionName(option):'')+' · '+savedDate(race,option),race.place,race.site
+    race.name+(option?' · '+optionLabel(option):'')+' · '+savedDate(race,option),race.place,race.site
   ].join('\n'));
   return entries.length?'Забеги России 2027 — мой список\n\n'+entries.join('\n\n'):'';
 }
@@ -364,6 +367,11 @@ function slotSchedule(option) {
   return [date,option.time].filter(Boolean).join(', ');
 }
 function optionName(option) {return option.name||distanceLabel(option.km);}
+function optionLabel(option) {
+  const name=optionName(option);
+  return option.name&&option.nominalKm!==undefined&&option.nominalKm!==option.km
+    ? name+' · '+distanceLabel(option.km) : name;
+}
 function raceOptions(race) {
   const listed=race.detail?.slots||[];
   return [...listed,...race.km.filter(km=>!listed.some(slot=>slot.km===km)).map(km=>({km}))];
@@ -400,7 +408,7 @@ function courseDetails(race,slots) {
     const row=make('tr',{role:'row',class:match?'course-match':''});
     const favorite=make('td',{role:'cell',class:'course-favorite'});
     favorite.append(makeHeart(race,option));
-    const name=make('th',{scope:'row',role:'rowheader'},optionName(option));
+    const name=make('th',{scope:'row',role:'rowheader'},optionLabel(option));
     if (match) name.prepend(make('span',{class:'sr-only'},'По фильтру: '));
     name.append(make('span',{class:'option-save-feedback',role:'status'}));
     row.append(favorite,name);
@@ -536,7 +544,7 @@ function calendarDates(race,option) {
 }
 function calendarEvent(race,option) {
   const dates=calendarDates(race,option);
-  const title=race.name+(option?' · '+optionName(option):'');
+  const title=race.name+(option?' · '+optionLabel(option):'');
   const notes=[
     race.detail?.startPoint&&!option?.place ? 'Старт: '+race.detail.startPoint : '',
     'Сайт: '+race.site
@@ -588,7 +596,7 @@ function calendarControls(race,options) {
   choice.append(make('option',{value:''},'Событие целиком'));
   options.forEach((option,index)=>{
     const schedule=option.date?' · '+slotSchedule(option):race.start!==race.end?' · даты всего события':'';
-    choice.append(make('option',{value:index},optionName(option)+schedule));
+    choice.append(make('option',{value:index},optionLabel(option)+schedule));
   });
   syncCalendarChoice(race,choice,options);
   choice.onchange=()=>{choice.dataset.manual='true';};

@@ -1721,14 +1721,18 @@
     "slots": [
       {
         "name": "Suvorov Extreme 30K",
-        "km": 30,
+        "km": 32.7,
+        "nominalKm": 30,
+        "ascent": 135,
         "date": "2027-07-23",
         "time": "12:00",
         "price": 9000
       },
       {
         "name": "Hard Night 10K",
-        "km": 10,
+        "km": 10.3,
+        "nominalKm": 10,
+        "ascent": 46,
         "date": "2027-07-23",
         "time": "22:00",
         "price": 7000,
