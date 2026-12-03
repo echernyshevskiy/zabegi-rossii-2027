@@ -97,7 +97,7 @@ def render_summary(report, proposed, run_url=''):
     source_urls = {source.key: source.url for source in SOURCES}
     for result in report['sources']:
         if 'error' in result:
-            errors.append((result['race'], result['error']))
+            errors.append((result, result['error']))
             continue
         for field in result.get('fields', []):
             decision = field['decision']
@@ -119,7 +119,11 @@ def render_summary(report, proposed, run_url=''):
                            f"{table_cell(field['baseline'])} | {table_cell(field['observed'])} | {link} |")
     if errors:
         summary.extend(['', '### Ошибки источников', ''])
-        summary.extend(f'- {table_cell(race)}. {table_cell(reason)}.' for race, reason in errors)
+        for result, reason in errors:
+            url = source_urls.get(result['source'])
+            label = table_cell(result['source'])
+            source = f'[{label}]({url})' if url else label
+            summary.append(f"- {table_cell(result['race'])} · {source}. {table_cell(reason)}.")
     return '\n'.join(summary) + '\n'
 
 
