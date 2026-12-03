@@ -126,7 +126,7 @@ main { padding-block: 24px 45px; }
 
 .filters {
   display: grid;
-  grid-template-columns: 1.36fr 1.03fr 1.05fr .87fr .95fr auto;
+  grid-template-columns: 1.3fr 1fr 1.02fr 1.15fr .85fr .9fr auto;
   align-items: end;
   gap: 10px;
   scroll-margin-top: 12px;
@@ -354,16 +354,14 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 
 @media (max-width: 1050px) {
   .wrap { width: calc(100% - 46px); }
+  .filters { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
+  .filters .filter-query { grid-column: span 2; }
   .map-section { grid-template-columns: minmax(0,1fr) 212px; gap: 15px; }
   .race-main, .table-head {
     grid-template-columns: 96px minmax(118px,1.5fr) minmax(103px,1.13fr) minmax(98px,1fr) 99px 112px;
     gap: 8px;
   }
   .race-detail { padding-left: 112px; }
-}
-
-@media (max-width: 820px) {
-  .filters { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 8px; }
 }
 
 @media (max-width: 750px) {

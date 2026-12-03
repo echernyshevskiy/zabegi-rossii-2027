@@ -16,7 +16,6 @@ __INTER_LICENSE__
 <header class="wrap">
   <div class="mast">
     <nav aria-label="Разделы отчёта">
-      <a href="#filters">Подбор</a>
       <a href="#map-title">Карта</a>
       <a href="#catalog">Календарь</a>
     </nav>
@@ -38,7 +37,8 @@ __INTER_LICENSE__
 <label class="filter-query">Поиск<input id="query" type="search" placeholder="Забег или город" autocomplete="off"></label>
 <label>Регион<select id="region"><option value="">Вся Россия</option></select></label>
 <label>Тип забега<select id="kind"><option value="">Все типы</option><option value="A">Асфальт</option><option value="C">Сититрейл</option><option value="T">Природный трейл</option><option value="trails">Все трейлы</option></select></label>
-<button type="button" class="plain-button" id="toggle-filters" aria-controls="filter-month filter-distance quick-registration-upcoming quick-weekend quick-short-trail" aria-expanded="false">Ещё фильтры</button>
+<button type="button" class="plain-button" id="toggle-filters" aria-controls="filter-organizer filter-month filter-distance quick-registration-upcoming quick-weekend quick-short-trail" aria-expanded="false">Ещё фильтры</button>
+<label class="filter-extra" id="filter-organizer">Организатор<select id="organizer"><option value="">Все организаторы</option></select></label>
 <label class="filter-extra" id="filter-month">Месяц<select id="month"><option value="">Весь год</option></select></label>
 <label class="filter-extra" id="filter-distance">Дистанция<select id="distance"><option value="">Любая</option><option value="short">До 5 км</option><option value="five">5–9,99 км</option><option value="ten">10–19,99 км</option><option value="half">20–29,99 км</option><option value="long">30–42,99 км</option><option value="ultra">От 43 км</option><option value="unknown">Нет точного списка</option></select></label>
 <button type="reset" class="plain-button" id="reset">Сбросить</button>
@@ -120,7 +120,8 @@ const kindCodes=Object.keys(kinds);
 const ranges={short:[0,5],five:[5,10],ten:[10,20],half:[20,30],long:[30,43],ultra:[43,Infinity]};
 const nf=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:3});
 const get=id=>document.getElementById(id);
-const controls=Object.fromEntries(['query','region','kind','month','distance'].map(id=>[id,get(id)]));
+const controls=Object.fromEntries(['query','region','kind','organizer','month','distance'].map(id=>[id,get(id)]));
+const raceOrganizers=new Map(races.map(race=>[race.id,(race.org||'').split(/\s+\/\s+/).map(name=>name.trim()).filter(Boolean)]));
 const map=get('map'), markers=get('markers');
 const regionPaths=new Map(), byId=new Map(races.map(race=>[race.id,race])), opened=new Set();
 let visible=races, counts=new Map(), selected=[], peekCode='';
@@ -530,10 +531,10 @@ function drawMonths(base) {
   }));
 }
 function refresh() {
-  const {query,region,kind,month}=controls;
+  const {query,region,kind,organizer,month}=controls;
   const words=normal(query.value).split(/\s+/).filter(Boolean);
   const base=races.filter(race=>(!pointFilter||pointFilter.ids.has(race.id))&&(!region.value||race.region===region.value)&&
-    kindMatches(race,kind.value)&&quickMatches(race)&&
+    kindMatches(race,kind.value)&&(!organizer.value||raceOrganizers.get(race.id).includes(organizer.value))&&quickMatches(race)&&
     distanceMatch(race)&&
     words.every(word=>normal([race.name,race.place,race.org,names[race.region]].join(' ')).includes(word)));
   visible=base.filter(race=>!month.value||inMonth(race,Number(month.value)));
@@ -543,7 +544,8 @@ function refresh() {
     countRace(summary,race.kind);
     counts.set(race.region,summary);
   }
-  get('result-scope').textContent=pointFilter?.label||(region.value?names[region.value]:'Все регионы');
+  const location=pointFilter?.label||(region.value?names[region.value]:'Все регионы');
+  get('result-scope').textContent=[location,organizer.value].filter(Boolean).join(' · ');
   get('result-count').textContent='Показано '+visible.length+' из '+races.length;
   get('reset').disabled=!pointFilter&&!Object.values(controls).some(control=>control.value)&&quickFilters.size===0;
   drawStats();
@@ -560,6 +562,8 @@ function refresh() {
 }
 for (const [i,month] of months.entries()) controls.month.append(make('option',{value:i+1},month));
 for (const [code,label] of Object.entries(names).sort((a,b)=>a[1].localeCompare(b[1],'ru'))) controls.region.append(make('option',{value:code},label));
+const organizerNames=[...new Set([...raceOrganizers.values()].flat())].sort((a,b)=>a.localeCompare(b,'ru'));
+for (const name of organizerNames) controls.organizer.append(make('option',{value:name},name));
 get('filters').addEventListener('submit',event=>event.preventDefault());
 get('filters').addEventListener('reset',event=>{
   event.preventDefault();

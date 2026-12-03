@@ -113,7 +113,8 @@
   #toggle-filters{display:block;grid-column:1;grid-row:3;min-height:44px}
   .filters .filter-query{grid-column:1/-1}
   .filters #reset{grid-column:2;grid-row:3;min-height:44px}
-  .filters .filter-extra{grid-row:4}
+  .filters .filter-extra{grid-row:5}
+  .filters #filter-organizer{grid-column:1/-1;grid-row:4}
   .search-panel:has(.filters:not(.expanded-filters)) .filter-extra{display:none}
   .planning-toolbar .quick-filter,.planning-toolbar #open-shortlist{min-height:44px}
   .planning-toolbar #open-shortlist{background:var(--white);border-color:var(--line)}
