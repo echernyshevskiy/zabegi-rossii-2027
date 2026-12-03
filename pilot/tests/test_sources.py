@@ -1,8 +1,10 @@
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import Mock, patch
+from urllib.error import HTTPError, URLError
 
-from pilot.check_sources import SourceError, extract_date, load_baselines, parse_grut_page, parse_myrace, run
+from pilot.check_sources import SOURCES, SourceError, extract_date, fetch_remote, load_baselines, parse_grut_page, parse_myrace, run
 
 
 GRUT_PAGE = '<div id="about"><div class="story-text"><div class="story-left"><h2>{date}</h2></div>' \
@@ -61,3 +63,20 @@ class SourceChecks(unittest.TestCase):
         self.assertEqual(report['failed'], 3)
         self.assertEqual(report['decisions'], {'unchanged': 1, 'candidate': 1})
         self.assertIn('empty response', report['sources'][0]['error'])
+
+    def test_retry_is_limited_to_transient_errors(self):
+        source = SOURCES[0]
+        opener = Mock()
+        timeout = URLError(TimeoutError())
+        forbidden = HTTPError(source.url, 403, 'Forbidden', {}, None)
+        with patch('pilot.check_sources.time.sleep') as delay:
+            opener.open.side_effect = [timeout, forbidden]
+            with self.assertRaises(HTTPError):
+                fetch_remote(source, opener)
+            self.assertEqual(opener.open.call_count, 2)
+            delay.assert_called_once_with(3)
+            opener.reset_mock()
+            opener.open.side_effect = forbidden
+            with self.assertRaises(HTTPError):
+                fetch_remote(source, opener)
+            opener.open.assert_called_once()

@@ -5,13 +5,14 @@ import csv
 import hashlib
 import json
 import re
+import time
 from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from io import BytesIO
 from pathlib import Path
-from urllib.error import URLError
+from urllib.error import HTTPError, URLError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
@@ -235,17 +236,33 @@ def load_baselines():
     return result
 
 
+def fetch_remote(source, opener):
+    request = Request(source.url, headers={'User-Agent': 'ZabegiRossii2027SourceCheck/0.1',
+                                           'Accept': source.media_type})
+    for attempt in range(2):
+        try:
+            with opener.open(request, timeout=20) as reader:
+                if reader.status != 200 or reader.headers.get_content_type() != source.media_type:
+                    raise SourceError('unexpected HTTP response or content type')
+                return reader.read(MAX_BYTES + 1)
+        except HTTPError as error:
+            if attempt or error.code not in (500, 502, 503, 504):
+                raise
+        except URLError as error:
+            if attempt or not isinstance(error.reason, (TimeoutError, ConnectionError)):
+                raise
+        except (TimeoutError, ConnectionError):
+            if attempt:
+                raise
+        time.sleep(3)
+
+
 def fetch(source, opener, fixture_dir):
     if fixture_dir is not None:
         with (fixture_dir / (source.key + '.source')).open('rb') as reader:
             data = reader.read(MAX_BYTES + 1)
     else:
-        request = Request(source.url, headers={'User-Agent': 'ZabegiRossii2027SourceCheck/0.1',
-                                               'Accept': source.media_type})
-        with opener.open(request, timeout=20) as reader:
-            if reader.status != 200 or reader.headers.get_content_type() != source.media_type:
-                raise SourceError('unexpected HTTP response or content type')
-            data = reader.read(MAX_BYTES + 1)
+        data = fetch_remote(source, opener)
     if not data.strip() or len(data) > MAX_BYTES:
         raise SourceError('empty response or resource exceeds size limit')
     if source.media_type == 'application/pdf' and not data.startswith(b'%PDF-'):
