@@ -77,7 +77,7 @@
 .logistics dd{margin:0;max-width:73ch}
 .race-actions,.calendar-controls{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:end}
 .registration-action{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
-.registration-date{color:var(--muted);font-size:.77rem}
+.registration-date{color:var(--muted);font-size:.8rem}
 .calendar-controls label{gap:2px}
 .calendar-controls select{max-width:min(100%,40ch)}
 .calendar-controls select,.race-actions button,.race-actions .cta{min-height:36px;font-size:.8rem}

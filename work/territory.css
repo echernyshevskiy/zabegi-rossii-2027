@@ -75,7 +75,7 @@ button:disabled { opacity: .58; cursor: default; }
 .mast nav, .stamp { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 20px; }
 .mast nav a { color: var(--ink); text-decoration: none; font-weight: 600; }
 .mast nav a:hover { text-decoration: underline; }
-.stamp { color: var(--muted); font-size: .82rem; }
+.stamp { color: var(--muted); font-size: .94rem; }
 
 .cover {
   display: grid;
@@ -205,7 +205,7 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 .map-buttons { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 4px; }
 .map-buttons button { min-width: 36px; min-height: 36px; padding: 0 7px; }
 .map-buttons svg { display: block; width: 17px; height: 17px; margin: auto; fill: none; stroke: currentColor; stroke-width: 1.65; }
-.map-bottom { flex-wrap: wrap; border-top: 1px solid var(--line); background: var(--soft); color: var(--muted); font-size: .8rem; }
+.map-bottom { flex-wrap: wrap; border-top: 1px solid var(--line); background: var(--soft); color: var(--muted); font-size: .9rem; }
 .map-bottom a { color: inherit; white-space: nowrap; }
 .map-clear { flex: none; min-height: 34px; padding: 3px 8px; font-size: .77rem; }
 
@@ -369,7 +369,7 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
   .mast { min-height: 0; flex-wrap: wrap; }
   .mast nav, .stamp { gap: 4px 12px; }
   .mast nav { font-size: .86rem; }
-  .stamp { margin-left: auto; font-size: .78rem; }
+  .stamp { margin-left: auto; font-size: .875rem; }
   .cover { grid-template-columns: minmax(0,1fr) clamp(80px, 21vw, 110px); gap: 5px; }
   .cover-title { min-height: 105px; border-radius: 10px; padding: 12px 13px; }
   h1 { font-size: clamp(1.85rem, 7.1vw, 3.7rem); }

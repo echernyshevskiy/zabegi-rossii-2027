@@ -14,6 +14,8 @@ python work/build_report.py --output dist/index.html
 
 Данные календаря лежат в work/races.txt и work/race_details.json. Дата актуальности в HTML относится к опубликованному состоянию базы. Карта подготовлена на основе [Natural Earth](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/), [условия использования](https://www.naturalearthdata.com/about/terms-of-use/). Лицензия шрифта Inter находится рядом с файлом шрифта.
 
+Поле registrationCheck хранит календарную дату отдельной проверки, подтверждённый статус и URL источника. Если запись о проверке есть и статус совпадает, карточка показывает дату. Наблюдения пилота хранятся отдельно в отчётах GitHub Actions.
+
 ## Ежедневная проверка источников
 
 Пилот проверяет шесть забегов по семи источникам. В проверку входят MyRace для City Trail 1 Izmailovo, RussiaRunning для Арктического марафона и лендинг с PDF-положением для Golden Ring Ultra Trail 100.

@@ -127,6 +127,10 @@ with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
             assert detail.get('state') != 'open' or detail.get('regUrl'), name
             for field in ('regUrl','regulationUrl','dataUrl','profile'):
                 assert field not in detail or detail[field].startswith('https://'), (name,field)
+            if check := detail.get('registrationCheck'):
+                assert check['state'] in ('open','soldout','closed','planned'), (name,check)
+                assert date.fromisoformat(check['on']).isoformat() == check['on'], (name,check)
+                assert check['url'].startswith('https://'), (name,check)
             for option in detail.get('slots', []):
                 assert 'region' not in option or option['region'] in names, (name,option)
                 assert option['km'] > 0 and ('price' not in option or option['price'] >= 0), (name,option)

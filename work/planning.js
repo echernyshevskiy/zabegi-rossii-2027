@@ -1,5 +1,4 @@
 const registrationStates={open:'Регистрация открыта',soldout:'Лимит исчерпан',closed:'Регистрация закрыта',planned:'Регистрация ожидается',unknown:'Статус регистрации уточняется'};
-get('registration-check').textContent='Статус регистрации на '+get('report-date').textContent;
 const quickFilters=new Set();
 let activeFilters=new Map();
 let filterOrder=[];
@@ -32,9 +31,9 @@ function readShortlist() {
   return new Map();
 }
 function civilDate(date) {return new Date(date+'T00:00:00Z');}
-function dateLabel(date) {
+function dateLabel(date,includeYear=false) {
   const [year,month,day]=date.split('-').map(Number);
-  return day+' '+genMonths[month-1]+(year!==2027?' '+year:'');
+  return day+' '+genMonths[month-1]+(includeYear||year!==2027?' '+year:'');
 }
 function hasUpcomingRegistration(info,reference=registrationReference) {
   if (info?.state!=='planned') return false;
@@ -61,8 +60,10 @@ function registrationPresentation(info={}) {
   const upcoming=hasUpcomingRegistration(info);
   const expired=state==='planned'&&opening&&!upcoming;
   const className=state==='soldout'?'source-soldout':(state==='open'||upcoming?'source-open':'');
+  const check=info.registrationCheck;
   return {state,className,label:upcoming?opening:registrationStates[expired?'unknown':state],
-    scheduleNote:upcoming?'':opening,reminderDate:upcoming?info.opensOn:''};
+    scheduleNote:upcoming?'':opening,reminderDate:upcoming?info.opensOn:'',
+    check:!expired&&check?.state===state?check:null};
 }
 function distanceLabel(km) {
   return km<1?nf.format(km*1000)+' м':nf.format(km)+' км';
@@ -445,7 +446,11 @@ function racePlanning(race,slots) {
   const info=race.detail||{};
   const wrapper=make('div',{class:'race-planning'});
   const registration=make('div',{class:'reg-summary'});
-  const {state,className,label,scheduleNote,reminderDate}=registrationPresentation(info);
+  const {state,className,label,scheduleNote,reminderDate,check}=registrationPresentation(info);
+  const checked=check?make('span',{class:'registration-date'},'Проверено '):null;
+  if (checked) {
+    checked.append(make('time',{datetime:check.on},dateLabel(check.on,true)));
+  }
   registration.append(make('h3',{class:className},label));
   if (scheduleNote) registration.append(make('span',{class:'as-of'},scheduleNote));
   if (info.deadline) {
@@ -460,9 +465,9 @@ function racePlanning(race,slots) {
     registration.className='cta';
     const primary=make('div',{class:'registration-action'});
     primary.append(registration);
-    if (state==='open') primary.append(make('span',{class:'registration-date'},'Данные на '+get('report-date').textContent));
+    if (checked) primary.append(checked);
     actions.append(primary);
-  }
+  } else if (checked) registration.append(checked);
   if (reminderDate) {
     const reminder=make('button',{type:'button',class:'plain-button registration-reminder'},'Напомнить в календаре');
     reminder.onclick=()=>downloadCalendarFile(registrationCalendarFile(race,reminderDate),'registraciya-'+reminderDate+'-'+race.id+'.ics');
