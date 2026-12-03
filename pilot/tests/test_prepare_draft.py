@@ -1,0 +1,99 @@
+import copy
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+from pilot.check_sources import ROOT, SOURCES, make_field
+from pilot.prepare_draft import draft_id, main, propose_prices, render_summary
+
+
+MYRACE = SOURCES[0]
+ARCTIC = SOURCES[1]
+
+
+def report_for(source=MYRACE, *, km=5.8, old=4000, new=4500):
+    return {'input': 'live', 'sources': [{
+        'source': source.key, 'race': source.race, 'url': source.url,
+        'checked_at': '2026-12-03T10:00:00+00:00', 'fields': [
+            make_field('date_range', ['2027-04-25'] * 2, ['2027-04-25'] * 2, '25 апреля 2027'),
+            dict(make_field('price_rub', new, old, f'{new} ₽', 'Basic'), slot_km=km),
+        ],
+    }]}
+
+
+class DraftChecks(unittest.TestCase):
+    def setUp(self):
+        self.details = json.loads((ROOT / 'work/race_details.json').read_text(encoding='utf-8-sig'))
+        self.report = report_for()
+
+    def test_only_one_existing_price_changes(self):
+        original = copy.deepcopy(self.details)
+        prior = original[MYRACE.race]['slots'][0]
+        expected = [{'race': MYRACE.race, 'km': 5.8, 'old': 4000, 'new': 4500, 'source': MYRACE.key,
+                     'url': MYRACE.url, 'checked_at': self.report['sources'][0]['checked_at']}]
+        self.assertEqual(propose_prices(self.report, self.details), expected)
+        prior['price'] = 4500
+        self.assertEqual(self.details, original)
+        self.assertIn('| 5.8 км | 4000 | 4500 |', render_summary(self.report, expected))
+
+    def test_incomplete_source_cannot_mutate_prices_but_others_can(self):
+        original = copy.deepcopy(self.details)
+        self.report['sources'][0]['error'] = 'Empty response'
+        self.report['sources'] += report_for(ARCTIC, km=3, old=1200, new=1300)['sources']
+        proposed = propose_prices(self.report, self.details)
+        self.assertEqual([item['race'] for item in proposed], [ARCTIC.race])
+        self.assertEqual(self.details[MYRACE.race], original[MYRACE.race])
+        summary = render_summary(self.report, proposed)
+        self.assertIn('Ошибки источников', summary)
+        self.assertIn('Empty response', summary)
+
+    def test_stale_price_missing_price_and_zero_do_not_make_a_draft(self):
+        for changes in ({'old': 3999}, {'old': None}, {'new': 0}, {'new': 4000}, {'new': False}):
+            with self.subTest(changes=changes):
+                self.assertEqual(propose_prices(report_for(**changes), self.details), [])
+                self.assertEqual(self.details[MYRACE.race]['slots'][0]['price'], 4000)
+
+    def test_duplicate_targets_are_left_for_review(self):
+        self.report['sources'][0]['fields'].extend(report_for(new=5000)['sources'][0]['fields'][1:])
+        self.assertEqual(propose_prices(self.report, self.details), [])
+        summary = render_summary(self.report, [])
+        self.assertIn('Вопросы для проверки', summary)
+        self.assertIn('| 4000 | 5000 |', summary)
+
+    def test_date_move_and_wrong_source_are_left_for_review(self):
+        date_field = self.report['sources'][0]['fields'][0]
+        date_field.update(decision='candidate', observed=['2027-04-26'] * 2)
+        self.assertEqual(propose_prices(self.report, self.details), [])
+        self.report = report_for()
+        self.report['sources'][0]['url'] = 'https://example.org/other-event'
+        self.assertEqual(propose_prices(self.report, self.details), [])
+
+    def test_same_price_change_has_same_draft_id_on_another_day(self):
+        first = propose_prices(self.report, copy.deepcopy(self.details))
+        self.report['sources'][0]['checked_at'] = '2026-12-04T10:00:00+00:00'
+        second = propose_prices(self.report, copy.deepcopy(self.details))
+        self.assertEqual(draft_id(first), draft_id(second))
+
+    def test_cli_writes_a_separate_snapshot_and_refuses_saved_responses(self):
+        baseline = ROOT / 'work/race_details.json'
+        expected = baseline.read_bytes()
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)
+            report_file = path / 'input.json'
+            argv = ['prepare_draft', '--report', str(report_file), '--out-dir', str(path)]
+            report_file.write_text(json.dumps(self.report), encoding='utf-8')
+            with patch('sys.argv', argv):
+                main()
+            self.assertEqual(baseline.read_bytes(), expected)
+            self.assertEqual(len((path / 'draft-key.txt').read_text().strip()), 64)
+            self.assertTrue((path / 'race_details.json').is_file())
+            report_file.write_text(json.dumps(report_for(new=4000)), encoding='utf-8')
+            with patch('sys.argv', argv):
+                main()
+            self.assertFalse((path / 'draft-key.txt').exists())
+            self.assertFalse((path / 'race_details.json').exists())
+            report_file.write_text(json.dumps(dict(self.report, input='fixtures')), encoding='utf-8')
+            with patch('sys.argv', argv), self.assertRaises(ValueError):
+                main()

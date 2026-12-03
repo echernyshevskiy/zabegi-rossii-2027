@@ -16,6 +16,8 @@ jobs:
   compare:
     runs-on: ubuntu-latest
     timeout-minutes: 12
+    outputs:
+      draft_id: ${{ steps.prepare.outputs.draft_id }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -29,29 +31,69 @@ jobs:
       - run: python -m unittest discover -s pilot/tests
       - name: Compare against the published snapshot
         run: python pilot/check_sources.py
-      - name: Write run summary
+      - name: Prepare the review and any price changes
+        id: prepare
         if: hashFiles('.pilot/report.json') != '' && !cancelled()
+        env:
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
-          import json
-          from pathlib import Path
-
-          report = json.loads(Path('.pilot/report.json').read_text())
-          print('## Сравнение с опубликованным календарём\n')
-          print('| Источник | Подтверждено | Кандидаты | Новые наблюдения | Спорно | Ошибки |')
-          print('|---|---:|---:|---:|---:|---:|')
-          for result in report['sources']:
-              decisions = [field['decision'] for field in result.get('fields', [])]
-              counts = [decisions.count(key) for key in ('unchanged', 'candidate', 'observed_only', 'review')]
-              print('|', result['source'], '|', ' | '.join(map(str, counts)), '|', int('error' in result), '|')
-          print('\nРезультаты и ошибки доступны в артефакте source-pilot-report. Данные календаря остаются прежними.')
-          PY
+          python -m pilot.prepare_draft --run-url "$RUN_URL"
+          cat .pilot/summary.md >> "$GITHUB_STEP_SUMMARY"
+          if [[ -s .pilot/draft-key.txt ]]; then
+            printf 'draft_id=%s\n' "$(cat .pilot/draft-key.txt)" >> "$GITHUB_OUTPUT"
+          fi
       - name: Upload observations
         if: hashFiles('.pilot/report.json') != '' && !cancelled()
         uses: actions/upload-artifact@v6
         with:
           name: source-pilot-report
-          path: .pilot/report.json
+          path: .pilot/
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 30
+  draft:
+    needs: compare
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.compare.outputs.draft_id != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v6
+        with:
+          name: source-pilot-report
+          path: .pilot
+      - name: Open or locate a draft pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DRAFT_ID: ${{ needs.compare.outputs.draft_id }}
+        run: |
+          [[ "$DRAFT_ID" =~ ^[0-9a-f]{64}$ ]]
+          branch="pilot/prices-$DRAFT_ID"
+          prior="$(gh pr list --base main --head "$branch" --state all --json url --jq '.[0].url // empty')"
+          if [[ -n "$prior" ]]; then
+            printf '[Уже есть черновик по этим правкам](%s)\n' "$prior" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git fetch origin main
+          if [[ "$(git rev-parse FETCH_HEAD)" != "$GITHUB_SHA" ]]; then
+            printf 'Основная ветка обновилась. Следующий прогон сравнит источники с новой базой.\n' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          remote_branch="$(git ls-remote --heads origin "refs/heads/$branch")"
+          if [[ -n "$remote_branch" ]]; then
+            git fetch origin "refs/heads/$branch"
+            git show FETCH_HEAD:work/race_details.json | cmp - .pilot/race_details.json
+          else
+            cp .pilot/race_details.json work/race_details.json
+            git diff --check -- work/race_details.json
+            git add -- work/race_details.json
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Предложить обновления стартовых взносов'
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          url="$(gh pr create --base main --head "$branch" --draft \
+            --title 'Пилот: изменения стартовых взносов' --body-file .pilot/summary.md)"
+          printf '[Черновик правок](%s)\n' "$url" >> "$GITHUB_STEP_SUMMARY"

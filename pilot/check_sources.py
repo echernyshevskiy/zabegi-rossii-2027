@@ -89,6 +89,12 @@ def make_field(field, observed, baseline, proof, subject='event', *, review=Fals
             'baseline': baseline, 'decision': decision, 'evidence': normalize(proof)[:180]}
 
 
+def check_price(text, baseline, km, subject):
+    field = make_field('price_rub', price_value(text), baseline['prices'].get(km), text, subject)
+    field['slot_km'] = km
+    return field
+
+
 def show_date(text, baseline):
     dates = extract_date(text, expected_year=2027)
     return make_field('date_range', dates, baseline['dates'], text)
@@ -119,7 +125,7 @@ def parse_myrace(data, baseline):
             raise SourceError(f'MyRace duplicate or malformed activity: {label}')
         text = visible_text(amounts[0])
         km = distances[key]
-        prices[key] = make_field('price_rub', price_value(text), baseline['prices'].get(km), text, label)
+        prices[key] = check_price(text, baseline, km, label)
     if prices.keys() != distances.keys():
         raise SourceError('MyRace activity block is incomplete')
     fields.extend(prices.values())
@@ -141,11 +147,12 @@ def parse_russiarunning(data, baseline):
             raise SourceError('RussiaRunning distance could not be identified')
         value = float(match[1].replace(',', '.'))
         km = value / 1000 if match[2] == 'м' else value
-        if km in seen:
+        slot_km = round(km, 1)
+        if slot_km in seen:
             raise SourceError('RussiaRunning duplicated a distance; price match is ambiguous')
-        seen.add(km)
+        seen.add(slot_km)
         price = visible_text(row.select_one('td.text-center span.main-color'))
-        fields.append(make_field('price_rub', price_value(price), baseline['prices'].get(round(km, 1)), price, name))
+        fields.append(check_price(price, baseline, slot_km, name))
         action = row.select_one('.action-button a[href]')
         route = urlsplit(action['href']) if action else None
         if route and route.scheme == 'https' and route.netloc == 'russiarunning.com' and re.fullmatch(
@@ -155,7 +162,7 @@ def parse_russiarunning(data, baseline):
         if row.select_one('.action-button [onclick*="offlineRegistration"], '
                           '.action-button [data-target="#offlineRegistrationModal"]'):
             offline_actions += 1
-    if not baseline['prices'].keys() <= {round(km, 1) for km in seen}:
+    if not baseline['prices'].keys() <= seen:
         raise SourceError('RussiaRunning distance table is incomplete')
     proof = f'{register_actions} online distance links; {offline_actions} offline actions'
     signal = 'online_links' if register_actions else 'no_online_links'
