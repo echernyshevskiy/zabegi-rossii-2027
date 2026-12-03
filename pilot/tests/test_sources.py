@@ -1,10 +1,14 @@
+import json
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import Mock, patch
 from urllib.error import HTTPError, URLError
 
-from pilot.check_sources import SOURCES, SourceError, extract_date, fetch_remote, load_baselines, parse_grut_page, parse_myrace, run
+from pilot.check_sources import (
+    SOURCES, SourceError, extract_date, fetch_remote, load_baselines, parse_grut_page,
+    parse_heroleague, parse_myrace, parse_runningcommunity, parse_wildtrail, run,
+)
 
 
 GRUT_PAGE = '<div id="about"><div class="story-text"><div class="story-left"><h2>{date}</h2></div>' \
@@ -60,7 +64,7 @@ class SourceChecks(unittest.TestCase):
             (fixtures / 'grut.source').write_text(
                 GRUT_PAGE.format(date='23–25 июля 2027', registration='Регистрация открыта'), encoding='utf-8')
             report = run(fixtures)
-        self.assertEqual(report['failed'], 3)
+        self.assertEqual(report['failed'], len(SOURCES) - 1)
         self.assertEqual(report['decisions'], {'unchanged': 1, 'candidate': 1})
         self.assertIn('empty response', report['sources'][0]['error'])
 
@@ -80,3 +84,54 @@ class SourceChecks(unittest.TestCase):
             with self.assertRaises(HTTPError):
                 fetch_remote(source, opener)
             opener.open.assert_called_once()
+
+    def test_wild_trail_uses_published_route_lengths(self):
+        sample = '''<title>Dagestan Wild Trail '27</title>
+        <div class="t-rec"><h1 class="tn-atom">9–11 апреля 2027, Гуниб</h1>Регистрация открыта</div>
+        <div class="t-rec">
+          <div class="tn-atom">24 часа<br>99 км<br>6300+ м</div>
+          <a href="/dwt/unikda100">Unkida 100</a>
+          <div class="tn-atom">3.5 часа<br>8.3 км<br>550+ м</div>
+          <a href="/dwt/extreme">Детали</a>
+        </div>'''
+        date_field, distances, registration = parse_wildtrail(sample, self.baselines['Dagestan Wild Trail'])
+        self.assertEqual(date_field['observed'], ['2027-04-09', '2027-04-11'])
+        self.assertEqual(distances['observed'], [8.3, 99])
+        self.assertEqual(registration['observed'], 'open')
+
+    def test_runningcommunity_selects_current_card_and_matching_panel(self):
+        card = '''<div class="marathon-tiles-item" href="#marathonItem{index}">
+          <div class="marathon-tiles-item__name">The Moscow Marathon</div>
+          <div class="marathon-tiles-item__day">25-26</div>
+          <div class="marathon-tiles-item__month">September</div>
+          <div class="marathon-tiles-item__year">{year}</div>
+          <div class="marathon-tiles-item__badge">Coming Soon</div>
+        </div>'''
+        panel = '''<div id="marathonItem2">
+          <h2 class="big-slider-item__info-name">The Moscow Marathon</h2>
+          <ul><li class="distances__item">42.2 km</li><li class="distances__item">10 km</li>
+          <li class="distances__item">Corporate and student relays</li></ul>
+        </div>'''
+        baseline = self.baselines['СберПрайм Московский марафон']
+        sample = card.format(index=1, year=2026) + card.format(index=2, year=2027) + panel
+        date_field, distances, badge = parse_runningcommunity(sample, baseline)
+        self.assertEqual(date_field['decision'], 'unchanged')
+        self.assertEqual(distances['observed'], [10, 42.2])
+        self.assertEqual((badge['field'], badge['decision']), ('registration_signal', 'observed_only'))
+        with self.assertRaisesRegex(SourceError, 'panel identity'):
+            parse_runningcommunity(sample.replace('id="marathonItem2"', 'id="marathonItem3"'), baseline)
+
+    def test_heroleague_checks_city_season_and_public_flag(self):
+        entry = {'city': {'name_ru': 'Ижевск'}, 'event_public_id': 'zabeg2027',
+                 'public_id': 'zabeg2027_554840_2205', 'public': True, 'start_time': '2027-05-22T05:00:00',
+                 'registration_open': '2026-11-16T14:04:58', 'registration_close': '2027-05-21T05:00:00'}
+        baseline = self.baselines['ЗаБег.РФ · Ижевск']
+        sample = json.dumps({'values': [dict(entry, public=False), entry]}).encode()
+        date_field, window = parse_heroleague(sample, baseline)
+        self.assertEqual(date_field['decision'], 'unchanged')
+        self.assertEqual(window['observed'], ['2026-11-16', '2027-05-21'])
+        self.assertEqual(window['decision'], 'observed_only')
+        with self.assertRaisesRegex(SourceError, 'city list'):
+            parse_heroleague(b'[]', baseline)
+        with self.assertRaisesRegex(SourceError, 'public Izhevsk'):
+            parse_heroleague(json.dumps({'values': [dict(entry, event_public_id='zabeg2026')]}).encode(), baseline)

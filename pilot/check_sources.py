@@ -24,7 +24,9 @@ from pypdf.errors import PdfReadError
 ROOT = Path(__file__).resolve().parents[1]
 MAX_BYTES = 5_000_000
 MONTHS = 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split()
+ENGLISH_MONTHS = 'january february march april may june july august september october november december'.split()
 DATE_PATTERN = rf'(?<!\d)(\d{{1,2}})(?:[-–—]\d{{1,2}})*\s+({"|".join(MONTHS)})\s+(\d{{4}})\b'
+KM_PATTERN = re.compile(r'(\d+(?:[.,]\d+)?) (?:км|km)', re.I)
 
 
 class SourceError(ValueError):
@@ -201,6 +203,104 @@ def parse_grut_rules(data, baseline):
     return fields
 
 
+def compare_distance_list(labels, baseline, *, provider):
+    observed = set()
+    for label in labels:
+        match = KM_PATTERN.fullmatch(label)
+        if match:
+            observed.add(float(match[1].replace(',', '.')))
+    if not observed:
+        raise SourceError(f'{provider} individual distances could not be found')
+    return make_field('distances_km', sorted(observed), baseline['distances'] or None, ' / '.join(labels))
+
+
+def parse_wildtrail(data, baseline):
+    page = BeautifulSoup(data, 'html.parser')
+    require_title(visible_text(page.title), 'Dagestan Wild Trail')
+    heading = page.select_one('h1.tn-atom')
+    title = visible_text(heading)
+    require_title(title, 'Гуниб')
+    fields = [show_date(title, baseline)]
+    markers = ('/dwt/unikda100', '/dwt/extreme')
+    sections = []
+    for marker in markers:
+        anchor = page.select_one(f'a[href$="{marker}"]')
+        section = anchor.find_parent(class_='t-rec') if anchor else None
+        sections.append(section)
+    if sections[0] is None or sections[0] is not sections[1]:
+        raise SourceError('Wild Trail distance card section could not be identified')
+    labels = [normalize(text) for node in sections[0].select('.tn-atom') for text in node.stripped_strings]
+    distances = [label for label in labels if KM_PATTERN.fullmatch(label)]
+    fields.append(compare_distance_list(distances, baseline, provider='Wild Trail'))
+    hero = heading.find_parent(class_='t-rec')
+    actions = visible_text(hero)
+    opens = bool(re.search(r'\bрегистрация открыта\b', actions, re.I))
+    closes = bool(re.search(r'\bрегистрация закрыта\b', actions, re.I))
+    if opens != closes:
+        fields.append(make_field('registration', 'open' if opens else 'closed', baseline['state'],
+                                 'Регистрация открыта' if opens else 'Регистрация закрыта'))
+    else:
+        fields.append(make_field('registration_signal', 'ambiguous' if opens else 'missing', None,
+                                 'Wild Trail event header', review=True))
+    return fields
+
+
+def parse_runningcommunity(data, baseline):
+    page = BeautifulSoup(data, 'html.parser')
+    names = {'московский марафон', 'сберпрайм московский марафон', 'the moscow marathon',
+             'sberprime moscow marathon', 'moscow marathon'}
+    matching = [card for card in page.select('.marathon-tiles-item')
+                if visible_text(card.select_one('.marathon-tiles-item__name')).casefold() in names
+                and visible_text(card.select_one('.marathon-tiles-item__year')) == '2027']
+    if len(matching) != 1:
+        raise SourceError('Running Community needs exactly one matching Moscow Marathon card for 2027')
+    card = matching[0]
+    day = visible_text(card.select_one('.marathon-tiles-item__day'))
+    month = visible_text(card.select_one('.marathon-tiles-item__month')).casefold()
+    russian_month = MONTHS[ENGLISH_MONTHS.index(month)] if month in ENGLISH_MONTHS else month
+    fields = [show_date(f'{day} {russian_month} 2027', baseline)]
+    target = card.get('href', '')
+    if not re.fullmatch(r'#marathonItem\d+', target):
+        raise SourceError('Running Community details panel link is missing')
+    panel = page.select_one(target)
+    if panel is None or visible_text(panel.select_one('.big-slider-item__info-name')).casefold() not in names:
+        raise SourceError('Running Community details panel identity does not match')
+    labels = [visible_text(item) for item in panel.select('.distances__item')]
+    fields.append(compare_distance_list(labels, baseline, provider='Running Community'))
+    badge = visible_text(card.select_one('.marathon-tiles-item__badge'))
+    if badge:
+        fields.append(make_field('registration_signal', badge, None, badge))
+    return fields
+
+
+def parse_heroleague(data, baseline):
+    payload = json.loads(data)
+    rows = payload.get('values') if isinstance(payload, dict) else None
+    if not isinstance(rows, list):
+        raise SourceError('Hero League city list is missing')
+    entries = [row for row in rows if isinstance(row, dict) and row.get('event_public_id') == 'zabeg2027'
+               and row.get('public') is True and isinstance(row.get('city'), dict)
+               and row['city'].get('name_ru') == 'Ижевск']
+    if len(entries) != 1:
+        raise SourceError('Hero League needs exactly one public Izhevsk entry for 2027')
+    entry = entries[0]
+    subject = entry.get('public_id', '')
+    if not isinstance(subject, str) or not re.fullmatch(r'zabeg2027_\d+_\d+', subject):
+        raise SourceError('Hero League Izhevsk event identifier is missing')
+    keys = ('start_time', 'registration_open', 'registration_close')
+    if not all(isinstance(entry.get(key), str) and entry[key] for key in keys):
+        raise SourceError('Hero League dates or registration window are missing')
+    start, opens, closes = (datetime.fromisoformat(entry[key]).date() for key in keys)
+    if start.year != 2027 or not opens <= closes <= start:
+        raise SourceError('Hero League dates are inconsistent with the selected season')
+    dates = [start.isoformat()] * 2
+    return [
+        make_field('date_range', dates, baseline['dates'], f'{subject}: start_time={entry["start_time"]}'),
+        make_field('registration_window', [opens.isoformat(), closes.isoformat()], None,
+                   f'{subject}: registration_open={entry["registration_open"]}; registration_close={entry["registration_close"]}'),
+    ]
+
+
 @dataclass(frozen=True)
 class Source:
     key: str
@@ -217,6 +317,10 @@ SOURCES = (
     Source('grut', 'Golden Ring Ultra Trail 100', 'https://goldenultra.ru/grut/ru', 'text/html', parse_grut_page),
     Source('rules', 'Golden Ring Ultra Trail 100', 'https://goldenultra.ru/files/regulations/grut_regulation.pdf',
            'application/pdf', parse_grut_rules),
+    Source('wildtrail', 'Dagestan Wild Trail', 'https://wildtrail.ru/dwt/', 'text/html', parse_wildtrail),
+    Source('runningcommunity', 'СберПрайм Московский марафон', 'https://runc.run/', 'text/html', parse_runningcommunity),
+    Source('heroleague-cities', 'ЗаБег.РФ · Ижевск', 'https://xn--80acghh.xn--p1ai/cities.json',
+           'application/json', parse_heroleague),
 )
 
 
@@ -227,10 +331,12 @@ def load_baselines():
         for row in csv.reader(stream, delimiter='|', quoting=csv.QUOTE_NONE):
             if not row or row[0].startswith('#'):
                 continue
-            start, end, _, _, _, _, _, name, *_ = row
+            start, end, _, _, _, _, _, name, _, _, distances, *_ = row
             detail = details.get(name, {})
             slots = detail.get('slots', [])
             result[name] = {'dates': ['2027-' + start, '2027-' + (end or start)], 'slots': slots,
+                            'distances': sorted({slot['km'] for slot in slots}) if detail.get('useSlotDistances')
+                            else sorted(float(km) for km in distances.split(',') if km),
                             'prices': {slot['km']: slot['price'] for slot in slots if 'price' in slot},
                             'state': detail.get('state')}
     return result
