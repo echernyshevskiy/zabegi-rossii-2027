@@ -122,6 +122,12 @@ const nf=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:3});
 const get=id=>document.getElementById(id);
 const controls=Object.fromEntries(['query','region','kind','organizer','month','distance'].map(id=>[id,get(id)]));
 const raceOrganizers=new Map(races.map(race=>[race.id,(race.org||'').split(/\s+\/\s+/).map(name=>name.trim()).filter(Boolean)]));
+const organizerLabels=new Map();
+const organizerOrder=new Intl.Collator('ru',{caseFirst:'upper'});
+for (const name of [...raceOrganizers.values()].flat().sort(organizerOrder.compare)) {
+  const key=organizerKey(name);
+  if (!organizerLabels.has(key)) organizerLabels.set(key,name);
+}
 const map=get('map'), markers=get('markers');
 const regionPaths=new Map(), byId=new Map(races.map(race=>[race.id,race])), opened=new Set();
 let visible=races, counts=new Map(), selected=[], peekCode='';
@@ -138,6 +144,7 @@ function make(tag,attrs={},label='',isSvg=false) {
 }
 function svg(tag,attrs={},label='') {return make(tag,attrs,label,true);}
 function normal(text) {return text.toLocaleLowerCase('ru').replaceAll('ё','е').trim();}
+function organizerKey(name) {return name.toLocaleLowerCase('ru');}
 function raceCount(n) {
   const name=n%100>=11 && n%100<=14 ? 'забегов' : n%10===1 ? 'забег' : [2,3,4].includes(n%10) ? 'забега' : 'забегов';
   return n+' '+name;
@@ -534,7 +541,7 @@ function refresh() {
   const {query,region,kind,organizer,month}=controls;
   const words=normal(query.value).split(/\s+/).filter(Boolean);
   const base=races.filter(race=>(!pointFilter||pointFilter.ids.has(race.id))&&(!region.value||race.region===region.value)&&
-    kindMatches(race,kind.value)&&(!organizer.value||raceOrganizers.get(race.id).includes(organizer.value))&&quickMatches(race)&&
+    kindMatches(race,kind.value)&&(!organizer.value||raceOrganizers.get(race.id).some(name=>organizerKey(name)===organizer.value))&&quickMatches(race)&&
     distanceMatch(race)&&
     words.every(word=>normal([race.name,race.place,race.org,names[race.region]].join(' ')).includes(word)));
   visible=base.filter(race=>!month.value||inMonth(race,Number(month.value)));
@@ -545,7 +552,7 @@ function refresh() {
     counts.set(race.region,summary);
   }
   const location=pointFilter?.label||(region.value?names[region.value]:'Все регионы');
-  get('result-scope').textContent=[location,organizer.value].filter(Boolean).join(' · ');
+  get('result-scope').textContent=[location,organizerLabels.get(organizer.value)].filter(Boolean).join(' · ');
   get('result-count').textContent='Показано '+visible.length+' из '+races.length;
   get('reset').disabled=!pointFilter&&!Object.values(controls).some(control=>control.value)&&quickFilters.size===0;
   drawStats();
@@ -562,8 +569,7 @@ function refresh() {
 }
 for (const [i,month] of months.entries()) controls.month.append(make('option',{value:i+1},month));
 for (const [code,label] of Object.entries(names).sort((a,b)=>a[1].localeCompare(b[1],'ru'))) controls.region.append(make('option',{value:code},label));
-const organizerNames=[...new Set([...raceOrganizers.values()].flat())].sort((a,b)=>a.localeCompare(b,'ru'));
-for (const name of organizerNames) controls.organizer.append(make('option',{value:name},name));
+for (const [key,label] of organizerLabels) controls.organizer.append(make('option',{value:key},label));
 get('filters').addEventListener('submit',event=>event.preventDefault());
 get('filters').addEventListener('reset',event=>{
   event.preventDefault();
