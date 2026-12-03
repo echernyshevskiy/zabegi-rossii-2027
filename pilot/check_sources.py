@@ -1,0 +1,288 @@
+"""Read-only comparison of a small set of first-party race sources."""
+
+import argparse
+import csv
+import hashlib
+import json
+import re
+from collections import Counter
+from collections.abc import Callable
+from dataclasses import dataclass
+from datetime import date, datetime, timezone
+from io import BytesIO
+from pathlib import Path
+from urllib.error import URLError
+from urllib.parse import urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+
+from bs4 import BeautifulSoup
+from pypdf import PdfReader
+from pypdf.errors import PdfReadError
+
+
+ROOT = Path(__file__).resolve().parents[1]
+MAX_BYTES = 5_000_000
+MONTHS = 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split()
+DATE_PATTERN = rf'(?<!\d)(\d{{1,2}})(?:[-–—]\d{{1,2}})*\s+({"|".join(MONTHS)})\s+(\d{{4}})\b'
+
+
+class SourceError(ValueError):
+    pass
+
+
+class NoRedirect(HTTPRedirectHandler):
+    def redirect_request(self, request, fp, code, msg, headers, new_url):
+        raise SourceError(f'HTTP {code}: redirect; source location needs review')
+
+
+def normalize(value):
+    return ' '.join(value.split())
+
+
+def visible_text(node):
+    if node is None:
+        return ''
+    return normalize(node.get_text(' ', strip=True))
+
+
+def extract_date(text, *, expected_year):
+    matches = list(re.finditer(DATE_PATTERN, text.casefold()))
+    if len(matches) != 1:
+        raise SourceError('expected one date in the event header')
+    match = matches[0]
+    first, month, year = match.groups()
+    if int(year) != expected_year:
+        raise SourceError('the page is for a different season')
+    days = re.findall(r'\d{1,2}', match[0].split(month)[0])
+    first_date = date(int(year), MONTHS.index(month) + 1, int(first))
+    last_date = date(int(year), MONTHS.index(month) + 1, int(days[-1]))
+    if first_date > last_date:
+        raise SourceError('invalid event date range')
+    return [first_date.isoformat(), last_date.isoformat()]
+
+
+def require_title(title, identity):
+    clean = re.sub(r'[\W_]+', ' ', title.casefold()).strip()
+    key = re.sub(r'[\W_]+', ' ', identity.casefold()).strip()
+    if key not in clean:
+        raise SourceError('event identity was not found')
+
+
+def price_value(text):
+    match = re.fullmatch(r'([0-9][0-9 ]*)\s*(?:₽|руб\.?)', normalize(text))
+    if not match:
+        raise SourceError('price is missing or has an unexpected currency/format')
+    return int(match[1].replace(' ', ''))
+
+
+def make_field(field, observed, baseline, proof, subject='event', *, review=False):
+    if review:
+        decision = 'review'
+    elif baseline is None:
+        decision = 'observed_only'
+    else:
+        decision = 'unchanged' if observed == baseline else 'candidate'
+    return {'field': field, 'subject': subject, 'observed': observed,
+            'baseline': baseline, 'decision': decision, 'evidence': normalize(proof)[:180]}
+
+
+def show_date(text, baseline):
+    dates = extract_date(text, expected_year=2027)
+    return make_field('date_range', dates, baseline['dates'], text)
+
+
+def parse_myrace(data, baseline):
+    page = BeautifulSoup(data, 'html.parser')
+    header = page.select_one('.event-header')
+    if not header:
+        raise SourceError('MyRace event header is missing')
+    require_title(visible_text(header.select_one('.heading-huge')), 'City Trail 1 Izmailovo')
+    fields = [show_date(visible_text(header.select_one('a.text-large')), baseline)]
+    # Verified on the organizer's course page, https://city-trail.ru/1.
+    distances = {'basic': 5.8, 'medium': 10.6, 'hard': 20.1, 'boss': 30.5}
+    cards = page.select('.event-details .event-details__title')
+    activity_heading = next((card for card in cards if visible_text(card) == 'Активности'), None)
+    block = activity_heading.find_next_sibling('div') if activity_heading else None
+    if block is None or 'block-text' not in block.get('class', []):
+        raise SourceError('MyRace activity prices are missing')
+    prices = {}
+    for row in block.select('.event-details-amount'):
+        name, *amounts = row.find_all('div', recursive=False)
+        label = visible_text(name)
+        key = label.casefold()
+        if key not in distances:
+            continue
+        if key in prices or len(amounts) != 1:
+            raise SourceError(f'MyRace duplicate or malformed activity: {label}')
+        text = visible_text(amounts[0])
+        km = distances[key]
+        prices[key] = make_field('price_rub', price_value(text), baseline['prices'].get(km), text, label)
+    if prices.keys() != distances.keys():
+        raise SourceError('MyRace activity block is incomplete')
+    fields.extend(prices.values())
+    if header.select_one('a[href="/checkout/start/2234"]'):
+        fields.append(make_field('registration_signal', 'checkout_link', None, '/checkout/start/2234'))
+    return fields
+
+
+def parse_russiarunning(data, baseline):
+    page = BeautifulSoup(data, 'html.parser')
+    require_title(visible_text(page.select_one('#sub-header h1')), 'Арктический марафон 2027')
+    fields = [show_date(visible_text(page.select_one('.event-date')), baseline)]
+    seen = set()
+    register_actions = offline_actions = 0
+    for row in page.select('.distance-registration table.registration tr.info'):
+        name = visible_text(row.select_one('td .event-name'))
+        match = re.fullmatch(r'(\d+(?:[.,]\d+)?) (км|м)', name)
+        if not match:
+            raise SourceError('RussiaRunning distance could not be identified')
+        value = float(match[1].replace(',', '.'))
+        km = value / 1000 if match[2] == 'м' else value
+        if km in seen:
+            raise SourceError('RussiaRunning duplicated a distance; price match is ambiguous')
+        seen.add(km)
+        price = visible_text(row.select_one('td.text-center span.main-color'))
+        fields.append(make_field('price_rub', price_value(price), baseline['prices'].get(round(km, 1)), price, name))
+        action = row.select_one('.action-button a[href]')
+        route = urlsplit(action['href']) if action else None
+        if route and route.scheme == 'https' and route.netloc == 'russiarunning.com' and re.fullmatch(
+            r'/ArcticMarathon_2027/[^/]+/Register', route.path
+        ):
+            register_actions += 1
+        if row.select_one('.action-button [onclick*="offlineRegistration"], '
+                          '.action-button [data-target="#offlineRegistrationModal"]'):
+            offline_actions += 1
+    if not baseline['prices'].keys() <= {round(km, 1) for km in seen}:
+        raise SourceError('RussiaRunning distance table is incomplete')
+    proof = f'{register_actions} online distance links; {offline_actions} offline actions'
+    signal = 'online_links' if register_actions else 'no_online_links'
+    fields.append(make_field('registration_signal', signal, None, proof,
+                             review=not register_actions or bool(offline_actions)))
+    return fields
+
+
+def parse_grut_page(data, baseline):
+    page = BeautifulSoup(data, 'html.parser')
+    require_title(visible_text(page.select_one('#about .story-text')), 'Golden Ring Ultra-Trail 100')
+    fields = [show_date(visible_text(page.select_one('#about .story-left h2')), baseline)]
+    block = ' '.join(visible_text(node) for node in page.select('#reg .reg:not([hidden])'))
+    soldout = re.search(r'регистрация.{0,90}закрыта по достижению лимит[^!?.]*', block, re.I)
+    open_now = re.search(r'регистрация открыта', block, re.I)
+    if bool(soldout) != bool(open_now):
+        proof = (soldout or open_now)[0]
+        fields.append(make_field('registration', 'soldout' if soldout else 'open', baseline['state'], proof))
+    else:
+        fields.append(make_field('registration_signal', 'ambiguous' if soldout else 'missing', None,
+                                 block or 'Registration section not found', review=True))
+    return fields
+
+
+def parse_grut_rules(data, baseline):
+    reader = PdfReader(BytesIO(data))
+    if len(reader.pages) < 2:
+        raise SourceError('GRUT regulations are truncated')
+    first = normalize(reader.pages[0].extract_text())
+    require_title(first[:200], 'Golden Ring Ultra Trail 100')
+    date_heading = re.search(r'Дата мероприятия:\s*([^\.]{5,70}?года)', first)
+    fields = [show_date(date_heading[1] if date_heading else '', baseline)]
+    second = normalize(reader.pages[1].extract_text())
+    table = re.search(r'3\.3\.\s*Дистанции:\s*(.*?)\s*4\.\s*Руководство', second)
+    if not table:
+        raise SourceError('GRUT regulations distance section is missing')
+    for name, alias in [('Hard Night 10K', r'Hard Night 10[КK]'), ('Suvorov Extreme 30K', r'Suvorov Extreme 30[КK]'),
+                        ('T100', 'T100')]:
+        row = re.search(rf'{alias}\)?\s*[-–—]\s*(\d+(?:,\d+)?)\s*км,\s*набор\s+(\d+)\s*м', table[1], re.I)
+        if not row:
+            raise SourceError(f'GRUT regulations distance row is missing: {name}')
+        slot = next((slot for slot in baseline['slots'] if slot.get('name', '').startswith(name)), {})
+        fields.append(make_field('km', float(row[1].replace(',', '.')), slot.get('km'), row[0], name))
+        fields.append(make_field('ascent_m', int(row[2]), slot.get('ascent'), row[0], name))
+    return fields
+
+
+@dataclass(frozen=True)
+class Source:
+    key: str
+    race: str
+    url: str
+    media_type: str
+    parse: Callable[[bytes, dict], list[dict]]
+
+
+SOURCES = (
+    Source('myrace', 'City Trail 1 Izmailovo', 'https://myrace.info/events/2234', 'text/html', parse_myrace),
+    Source('russiarunning', 'Арктический марафон', 'https://events.run-rus.com/event/ArcticMarathon_2027',
+           'text/html', parse_russiarunning),
+    Source('grut', 'Golden Ring Ultra Trail 100', 'https://goldenultra.ru/grut/ru', 'text/html', parse_grut_page),
+    Source('rules', 'Golden Ring Ultra Trail 100', 'https://goldenultra.ru/files/regulations/grut_regulation.pdf',
+           'application/pdf', parse_grut_rules),
+)
+
+
+def load_baselines():
+    details = json.loads((ROOT / 'work/race_details.json').read_text(encoding='utf-8-sig'))
+    result = {}
+    with (ROOT / 'work/races.txt').open(encoding='utf-8-sig', newline='') as stream:
+        for row in csv.reader(stream, delimiter='|', quoting=csv.QUOTE_NONE):
+            if not row or row[0].startswith('#'):
+                continue
+            start, end, _, _, _, _, _, name, *_ = row
+            detail = details.get(name, {})
+            slots = detail.get('slots', [])
+            result[name] = {'dates': ['2027-' + start, '2027-' + (end or start)], 'slots': slots,
+                            'prices': {slot['km']: slot['price'] for slot in slots if 'price' in slot},
+                            'state': detail.get('state')}
+    return result
+
+
+def fetch(source, opener, fixture_dir):
+    if fixture_dir is not None:
+        with (fixture_dir / (source.key + '.source')).open('rb') as reader:
+            data = reader.read(MAX_BYTES + 1)
+    else:
+        request = Request(source.url, headers={'User-Agent': 'ZabegiRossii2027SourceCheck/0.1',
+                                               'Accept': source.media_type})
+        with opener.open(request, timeout=20) as reader:
+            if reader.status != 200 or reader.headers.get_content_type() != source.media_type:
+                raise SourceError('unexpected HTTP response or content type')
+            data = reader.read(MAX_BYTES + 1)
+    if not data.strip() or len(data) > MAX_BYTES:
+        raise SourceError('empty response or resource exceeds size limit')
+    if source.media_type == 'application/pdf' and not data.startswith(b'%PDF-'):
+        raise SourceError('response is not a PDF')
+    return data
+
+
+def run(fixture_dir=None):
+    baselines = load_baselines()
+    opener = build_opener(NoRedirect())
+    results = []
+    for source in SOURCES:
+        result = {'source': source.key, 'race': source.race, 'url': source.url,
+                  'checked_at': datetime.now(timezone.utc).isoformat()}
+        try:
+            data = fetch(source, opener, fixture_dir)
+            result['sha256'] = hashlib.sha256(data).hexdigest()
+            result['fields'] = source.parse(data, baselines[source.race])
+        except (SourceError, ValueError, URLError, OSError, PdfReadError) as error:
+            result['error'] = normalize(str(error))[:240]
+        results.append(result)
+    decisions = Counter(field['decision'] for result in results for field in result.get('fields', ()))
+    return {'mode': 'compare_only', 'input': 'fixtures' if fixture_dir else 'live', 'sources': results,
+            'failed': sum('error' in result for result in results), 'decisions': dict(decisions)}
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output', type=Path, default=Path('.pilot/report.json'))
+    parser.add_argument('--fixtures', type=Path, help='Read prepared samples instead of the network')
+    args = parser.parse_args()
+    report = run(args.fixtures)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    print(json.dumps({'failed': report['failed'], **report['decisions']}, ensure_ascii=False))
+    return bool(report['failed'])
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

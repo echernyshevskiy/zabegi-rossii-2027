@@ -1,0 +1,57 @@
+name: Check pilot sources
+
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: source-pilot
+  cancel-in-progress: false
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-pilot.txt
+      - run: python -m pip install -r requirements-pilot.txt
+      - run: python -m unittest discover -s pilot/tests
+      - name: Compare against the published snapshot
+        run: python pilot/check_sources.py
+      - name: Write run summary
+        if: hashFiles('.pilot/report.json') != '' && !cancelled()
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+
+          report = json.loads(Path('.pilot/report.json').read_text())
+          print('## Сравнение с опубликованным календарём\n')
+          print('| Источник | Подтверждено | Кандидаты | Новые наблюдения | Спорно | Ошибки |')
+          print('|---|---:|---:|---:|---:|---:|')
+          for result in report['sources']:
+              decisions = [field['decision'] for field in result.get('fields', [])]
+              counts = [decisions.count(key) for key in ('unchanged', 'candidate', 'observed_only', 'review')]
+              print('|', result['source'], '|', ' | '.join(map(str, counts)), '|', int('error' in result), '|')
+          print('\nРезультаты и ошибки доступны в артефакте source-pilot-report. Данные календаря остаются прежними.')
+          PY
+      - name: Upload observations
+        if: hashFiles('.pilot/report.json') != '' && !cancelled()
+        uses: actions/upload-artifact@v6
+        with:
+          name: source-pilot-report
+          path: .pilot/report.json
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30

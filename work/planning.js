@@ -1,0 +1,600 @@
+const registrationStates={open:'Регистрация открыта',soldout:'Лимит исчерпан',closed:'Регистрация закрыта',planned:'Регистрация ожидается',unknown:'Статус регистрации уточняется'};
+get('registration-check').textContent='Статус регистрации на '+get('report-date').textContent;
+const quickFilters=new Set();
+let activeFilters=new Map();
+let filterOrder=[];
+const quickLabels={registration:'Регистрация открыта',registrationUpcoming:'Регистрация скоро откроется',
+  weekend:'В выходные',shortTrail:'Трейл до 15 км'};
+const localDate=new Intl.DateTimeFormat('en-CA',{year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());
+const calendarToday=['year','month','day'].map(part=>localDate.find(entry=>entry.type===part).value).join('-');
+const registrationReference=calendarToday>get('report-date').dateTime?calendarToday:get('report-date').dateTime;
+const shortlistKey='russia-races-2027-shortlist-v2';
+const legacyShortlistKey='russia-races-2027-shortlist-v1';
+let shortlistOrigin=null;
+const stableKey=race=>[race.start,race.region,race.name].join('|');
+const utf8=new TextEncoder();
+const savedRaces=readShortlist();
+function readShortlist() {
+  try {
+    const stored=localStorage.getItem(shortlistKey);
+    if (stored===null) {
+      const legacy=JSON.parse(localStorage.getItem(legacyShortlistKey)||'[]');
+      if (Array.isArray(legacy)) return new Map(legacy.filter(key=>typeof key==='string').map(key=>[key,new Set([null])]));
+    } else {
+      const entries=JSON.parse(stored);
+      if (Array.isArray(entries)) return new Map(entries
+        .filter(entry=>Array.isArray(entry)&&typeof entry[0]==='string'&&Array.isArray(entry[1]))
+        .map(([key,options])=>[key,new Set(options.filter(option=>option===null||typeof option==='string'))]));
+    }
+  } catch {
+    // The shortlist still works for the current page when browser storage is unavailable.
+  }
+  return new Map();
+}
+function civilDate(date) {return new Date(date+'T00:00:00Z');}
+function dateLabel(date) {
+  const [year,month,day]=date.split('-').map(Number);
+  return day+' '+genMonths[month-1]+(year!==2027?' '+year:'');
+}
+function hasUpcomingRegistration(info,reference=registrationReference) {
+  if (info?.state!=='planned') return false;
+  return info.opensOn?info.opensOn>=reference:Boolean(info.opensMonth&&info.opensMonth>=reference.slice(0,7));
+}
+function openingLabel(info,reference=registrationReference) {
+  if (!info) return '';
+  if (info.opensOn) {
+    const date=dateLabel(info.opensOn);
+    if (info.state!=='planned') return 'Старт регистрации '+date;
+    return (hasUpcomingRegistration(info,reference)?'Регистрация откроется ':'Открытие планировалось ')+date;
+  }
+  if (info.opensMonth) {
+    const [year,month]=info.opensMonth.split('-').map(Number);
+    const locative=['январе','феврале','марте','апреле','мае','июне','июле','августе','сентябре','октябре','ноябре','декабре'][month-1];
+    if (info.state!=='planned') return 'Старт регистрации в '+locative+' '+year;
+    return (hasUpcomingRegistration(info,reference)?'Регистрация в ':'Открытие планировалось в ')+locative+' '+year;
+  }
+  return '';
+}
+function registrationPresentation(info={}) {
+  const state=info.state||'unknown';
+  const opening=openingLabel(info);
+  const upcoming=hasUpcomingRegistration(info);
+  const expired=state==='planned'&&opening&&!upcoming;
+  const className=state==='soldout'?'source-soldout':(state==='open'||upcoming?'source-open':'');
+  return {state,className,label:upcoming?opening:registrationStates[expired?'unknown':state],
+    scheduleNote:upcoming?'':opening,reminderDate:upcoming?info.opensOn:''};
+}
+function distanceLabel(km) {
+  return km<1?nf.format(km*1000)+' м':nf.format(km)+' км';
+}
+function minutesLabel(minutes) {
+  if (minutes<60) return minutes+' мин';
+  const hours=Math.floor(minutes/60);
+  return hours+' ч'+(minutes%60?' '+minutes%60+' мин':'');
+}
+function includesWeekend(race) {
+  const day=civilDate(race.start);
+  const end=civilDate(race.end);
+  while (day<=end) {
+    const weekday=day.getUTCDay();
+    if (weekday===6||weekday===0) return true;
+    day.setUTCDate(day.getUTCDate()+1);
+  }
+  return false;
+}
+function quickMatches(race) {
+  return (!quickFilters.has('registration')||race.detail?.state==='open')&&
+    (!quickFilters.has('registrationUpcoming')||hasUpcomingRegistration(race.detail))&&
+    (!quickFilters.has('weekend')||includesWeekend(race))&&
+    (!quickFilters.has('shortTrail')||race.kind!=='A');
+}
+function crossIcon() {
+  const icon=svg('svg',{viewBox:'0 0 16 16','aria-hidden':'true'});
+  icon.append(svg('path',{d:'M4 4l8 8M12 4l-8 8'}));
+  return icon;
+}
+function drawFilterChips() {
+  const entries=new Map();
+  for (const [key,control] of Object.entries(controls)) {
+    if (!control.value) continue;
+    const label=key==='query'?'Поиск «'+control.value+'»':control.selectedOptions[0].textContent;
+    entries.set(key,{label,value:control.value,remove:()=>{control.value='';},focus:control});
+  }
+  for (const button of document.querySelectorAll('.quick-filter')) {
+    const key=button.dataset.filter;
+    const pressed=quickFilters.has(key);
+    button.setAttribute('aria-pressed',String(pressed));
+    if (pressed) entries.set(key,{label:quickLabels[key],value:true,remove:()=>quickFilters.delete(key),focus:button});
+  }
+  if (pointFilter) entries.set('map-point',{label:'На карте · '+pointFilter.label,value:pointFilter,
+    remove:()=>{pointFilter=null;selected=[];},focus:get('map-title')});
+  filterOrder=filterOrder.filter(key=>entries.has(key));
+  for (const [key,entry] of entries) {
+    if (activeFilters.get(key)?.value!==entry.value) {
+      filterOrder=filterOrder.filter(previous=>previous!==key);
+      filterOrder.push(key);
+    }
+  }
+  activeFilters=entries;
+  for (const id of ['active-filters','catalog-filters']) {
+    const panel=get(id);
+    panel.hidden=!entries.size;
+    panel.replaceChildren(...[...entries.entries()].map(([key,entry])=>{
+      const button=make('button',{type:'button',class:'filter-chip','data-filter-key':key,
+        'aria-label':'Снять фильтр '+entry.label},entry.label);
+      button.append(crossIcon());
+      button.onclick=()=>removeFilter(entry,id==='catalog-filters');
+      return button;
+    }));
+  }
+}
+function removeFilter(entry,inCatalog=false) {
+  entry.remove();
+  refresh();
+  const target=inCatalog?(get('catalog-filters').querySelector('button')||get('back-to-filters')):
+    (entry.focus.getClientRects().length?entry.focus:get('toggle-filters'));
+  target.focus({preventScroll:true});
+}
+get('toggle-filters').onclick=()=>{
+  const toggle=get('toggle-filters');
+  const expanded=get('filters').classList.toggle('expanded-filters');
+  toggle.setAttribute('aria-expanded',String(expanded));
+  toggle.textContent=expanded?'Скрыть фильтры':'Ещё фильтры';
+};
+get('back-to-filters').onclick=event=>{
+  event.preventDefault();
+  controls.query.focus({preventScroll:true});
+  get('filters').scrollIntoView({block:'start'});
+};
+function drawFilterResults(count) {
+  const found='В подборке '+raceCount(count);
+  const text=!count?'По этим фильтрам забегов нет.':count===races.length?found:found+' из '+races.length;
+  const status=get('filter-results');
+  if (status.textContent!==text) status.textContent=text;
+  get('show-results').hidden=!count;
+  get('undo-filter').hidden=!!count||!filterOrder.length;
+}
+function drawResultPreview() {
+  const preview=get('result-preview');
+  preview.hidden=!visible.length;
+  preview.replaceChildren(...visible.slice(0,2).map(race=>{
+    const item=make('li');
+    const button=make('button',{type:'button',class:'preview-race'},race.name);
+    button.append(make('span',{},dateText(race)+' · '+race.place));
+    button.onclick=()=>showRace(race.id);
+    item.append(button);
+    return item;
+  }));
+}
+get('undo-filter').onclick=()=>{
+  const entry=activeFilters.get(filterOrder.at(-1));
+  if (entry) removeFilter(entry);
+};
+function goToCatalog() {
+  get('catalog-title').focus({preventScroll:true});
+  get('catalog').scrollIntoView({block:'start'});
+}
+for (const id of ['show-results','map-to-catalog']) {
+  get(id).addEventListener('click',event=>{
+    event.preventDefault();
+    goToCatalog();
+  });
+}
+for (const button of document.querySelectorAll('.quick-filter')) {
+  button.onclick=()=>{
+    const key=button.dataset.filter;
+    if (quickFilters.has(key)) quickFilters.delete(key);
+    else {
+      if (key==='shortTrail'&&controls.kind.value==='A') controls.kind.value='';
+      if (key==='registration') quickFilters.delete('registrationUpcoming');
+      if (key==='registrationUpcoming') quickFilters.delete('registration');
+      quickFilters.add(key);
+    }
+    refresh();
+  };
+}
+function optionKey(option) {return option?JSON.stringify([option.km,option.name||'']):null;}
+function savedOptions(race) {
+  const selected=savedRaces.get(stableKey(race));
+  if (!selected?.size) return [];
+  const options=raceOptions(race).filter(option=>selected.has(optionKey(option)));
+  if (selected.has(null)) options.unshift(null);
+  return options;
+}
+function raceIsSaved(race) {return savedOptions(race).length>0;}
+function shortlistEntries() {return races.flatMap(race=>savedOptions(race).map(option=>({race,option})));}
+function toggleSaved(race,option) {
+  const key=stableKey(race);
+  const selection=optionKey(option);
+  const selected=savedRaces.get(key)||new Set();
+  if (selected.has(selection)) selected.delete(selection);
+  else {
+    if (option) selected.delete(null);
+    selected.add(selection);
+  }
+  if (selected.size) savedRaces.set(key,selected);
+  else savedRaces.delete(key);
+  try {localStorage.setItem(shortlistKey,JSON.stringify([...savedRaces].map(([raceKey,options])=>[raceKey,[...options]])));} catch {}
+  get('copy-status').textContent='';
+  get('copy-fallback').hidden=true;
+  drawShortlist();
+  for (const button of document.querySelectorAll('[data-saved-race="'+race.id+'"]')) renderSaveButton(button,race);
+  for (const shortcut of document.querySelectorAll('[data-shortlist-race="'+race.id+'"]')) shortcut.hidden=!raceIsSaved(race);
+  const detail=get('race-detail-'+race.id);
+  syncCalendarChoice(race,detail?.querySelector('.calendar-controls select'),raceOptions(race));
+  const message=selected.has(selection)?'В моём списке':'Убрано из списка';
+  const feedback=detail&&!detail.hidden&&[...detail.querySelectorAll('.save-distance')]
+    .find(button=>button.dataset.option===selection)?.closest('tr').querySelector('.option-save-feedback');
+  if (feedback) {
+    for (const entry of detail.querySelectorAll('.option-save-feedback')) {
+      if (entry!==feedback&&entry.textContent) entry.textContent='';
+    }
+    feedback.textContent=message;
+  } else {
+    get('save-notice').textContent=race.name+(option?' · '+optionName(option):'')+'. '+message;
+  }
+}
+function makeHeart(race,option) {
+  const button=make('button',{type:'button',class:'heart-button '+(option?'save-distance':'save-race'),
+    'data-saved-race':race.id});
+  if (option) {
+    button.dataset.option=optionKey(option);
+    button.setAttribute('aria-label','Избранное · '+race.name+' · '+optionName(option));
+  }
+  const heart=svg('svg',{viewBox:'0 0 24 24','aria-hidden':'true'});
+  heart.append(svg('path',{d:'M12 20.5l-1.1-1C6.7 15.8 4 13.3 4 9.9a4.4 4.4 0 0 1 8-2.6 4.4 4.4 0 0 1 8 2.6c0 3.4-2.7 5.9-6.9 9.6z'}));
+  button.append(heart);
+  renderSaveButton(button,race);
+  button.onclick=()=>toggleSaved(race,option);
+  return button;
+}
+function makeDistancePicker(race) {
+  const button=make('button',{type:'button',class:'distance-picker save-race','data-saved-race':race.id,
+    'data-choose-distances':'','aria-controls':'race-detail-'+race.id},'Выбрать дистанции');
+  renderSaveButton(button,race);
+  return button;
+}
+function renderSaveButton(button,race) {
+  const option=button.dataset.option;
+  const choose='chooseDistances' in button.dataset;
+  const saved=choose?raceIsSaved(race):!!savedRaces.get(stableKey(race))?.has(option??null);
+  button.classList.toggle('is-saved',saved);
+  const action=choose?'Выбрать дистанции':'Избранное';
+  if (option===undefined) button.setAttribute('aria-label',action+' · '+race.name);
+  button.title=choose?(saved?'В списке есть дистанции этого забега':action):
+    (saved?'Убрать из моего списка':'Добавить в мой список');
+  if (!choose) button.setAttribute('aria-pressed',String(saved));
+}
+function savedDate(race,option) {
+  return slotSchedule(option||{})||dateText(race);
+}
+function drawShortlist() {
+  const list=shortlistEntries();
+  get('saved-count').textContent=String(list.length);
+  get('empty-shortlist').hidden=!!list.length;
+  get('copy-shortlist').disabled=!list.length;
+  get('download-shortlist').disabled=!list.length;
+  get('saved-races').replaceChildren(...list.map(({race,option},index)=>{
+    const item=make('li');
+    const text=make('div',{class:'saved-info'});
+    const distance=option?optionName(option):'Событие целиком';
+    const metadata=[distance,savedDate(race,option),option?.place||race.place].join(' · ');
+    text.append(link(race.site,race.name),make('span',{class:'saved-when'},metadata));
+    const facts=make('div',{class:'saved-facts'});
+    const status=registrationPresentation(race.detail);
+    if (option?.price!==undefined) facts.append(make('span',{},showPrice(option.price)));
+    if (option?.ascent!==undefined) facts.append(make('span',{},'Набор '+ascentLabel(option)));
+    facts.append(make('span',{class:('source-state '+status.className).trim()},status.label));
+    text.append(facts);
+    const actions=make('div',{class:'saved-row-actions'});
+    const download=make('button',{type:'button',class:'plain-button saved-calendar',
+      'aria-label':'В календарь · '+race.name+' · '+distance},'В календарь');
+    download.onclick=()=>downloadCalendar(race,option);
+    const remove=make('button',{type:'button',class:'plain-button saved-remove',
+      'aria-label':'Убрать из списка '+race.name+' · '+distance});
+    remove.append(crossIcon());
+    remove.onclick=()=>{
+      toggleSaved(race,option);
+      const buttons=get('saved-races').querySelectorAll('.saved-remove');
+      (buttons[Math.min(index,buttons.length-1)]||get('shortlist-title')).focus({preventScroll:true});
+    };
+    actions.append(download,remove);
+    item.append(text,actions);
+    return item;
+  }));
+}
+function openShortlist(raceId=null) {
+  shortlistOrigin=raceId;
+  const section=get('shortlist');
+  section.hidden=false;
+  get('open-shortlist').setAttribute('aria-expanded','true');
+  drawShortlist();
+  get('shortlist-title').focus({preventScroll:true});
+  section.scrollIntoView({block:'start'});
+}
+function closeShortlist() {
+  get('shortlist').hidden=true;
+  get('open-shortlist').setAttribute('aria-expanded','false');
+  const trigger=shortlistOrigin===null?null:
+    get('race-detail-'+shortlistOrigin)?.querySelector('.saved-shortcut');
+  const raceButton=shortlistOrigin===null?null:get('race-button-'+shortlistOrigin);
+  const target=trigger&&!trigger.hidden&&!trigger.closest('[hidden]')?trigger:raceButton||get('open-shortlist');
+  shortlistOrigin=null;
+  target.focus();
+}
+get('open-shortlist').onclick=()=>{
+  if (get('shortlist').hidden) openShortlist();
+  else closeShortlist();
+};
+get('close-shortlist').onclick=closeShortlist;
+get('download-shortlist').onclick=()=>{
+  const list=shortlistEntries();
+  if (list.length) downloadCalendarFile(calendarDocument(list.map(({race,option})=>calendarEvent(race,option))),
+    'zabegi-rossii-2027-moy-spisok.ics');
+};
+function shortlistText() {
+  const entries=shortlistEntries().map(({race,option})=>[
+    race.name+(option?' · '+optionName(option):'')+' · '+savedDate(race,option),race.place,race.site
+  ].join('\n'));
+  return entries.length?'Забеги России 2027 — мой список\n\n'+entries.join('\n\n'):'';
+}
+get('copy-shortlist').onclick=async()=>{
+  const text=shortlistText();
+  if (!text) return;
+  const status=get('copy-status');
+  try {
+    await navigator.clipboard.writeText(text);
+    get('copy-fallback').hidden=true;
+    status.textContent='Список скопирован.';
+  } catch {
+    const textarea=get('shortlist-text');
+    get('copy-fallback').hidden=false;
+    textarea.value=text;
+    textarea.focus();
+    textarea.select();
+    status.textContent='Браузер не дал доступ к буферу обмена. Текст выделен и готов к копированию.';
+  }
+};
+drawShortlist();
+
+function slotSchedule(option) {
+  if (!option.date&&!option.time) return '';
+  const date=option.date ? (option.end&&option.end!==option.date
+    ? dateText({start:option.date,end:option.end}) : dateLabel(option.date)) : '';
+  return [date,option.time].filter(Boolean).join(', ');
+}
+function optionName(option) {return option.name||distanceLabel(option.km);}
+function raceOptions(race) {
+  const listed=race.detail?.slots||[];
+  return [...listed,...race.km.filter(km=>!listed.some(slot=>slot.km===km)).map(km=>({km}))];
+}
+function showPrice(price) {return price===0?'Бесплатно':nf.format(price)+' ₽';}
+function ascentLabel(option) {
+  return option?.ascent===undefined?'':(option.ascentLowerBound?'≥ ':'+')+nf.format(option.ascent)+' м';
+}
+function courseDetails(race,slots) {
+  const columns=[
+    ['Взнос',option=>option.price===undefined?'':showPrice(option.price)],
+    ['Старт',slotSchedule],
+    ['Набор высоты',ascentLabel],
+    ['Лимит',option=>option.limit===undefined?'':minutesLabel(option.limit)]
+  ].filter(([,format])=>slots.some(option=>format(option)));
+  if (!slots.length) return null;
+  const caption=columns.length?'Дистанции и условия':'Дистанции';
+  const wrapper=make('div',{class:'course-details',tabindex:0,'aria-label':caption});
+  const table=make('table',{role:'table'});
+  const title=make('caption',{},caption);
+  const filtered=distanceIsFiltered();
+  const sorted=filtered?[...slots].sort((a,b)=>Number(matchesDistance(b.km))-Number(matchesDistance(a.km))):slots;
+  if (filtered&&slots.some(option=>!matchesDistance(option.km))) {
+    title.append(make('span',{class:'course-filter-note'},'Подходящие дистанции в начале списка'));
+  }
+  const header=make('thead',{role:'rowgroup'}), heading=make('tr',{role:'row'}), body=make('tbody',{role:'rowgroup'});
+  const favorite=make('th',{scope:'col',role:'columnheader',class:'course-favorite'});
+  favorite.append(make('span',{class:'sr-only'},'Избранное'));
+  heading.append(favorite,make('th',{scope:'col',role:'columnheader'},'Дистанция'),
+    ...columns.map(([title])=>make('th',{scope:'col',role:'columnheader'},title)));
+  header.append(heading);
+  for (const option of sorted) {
+    const match=filtered&&matchesDistance(option.km);
+    const row=make('tr',{role:'row',class:match?'course-match':''});
+    const favorite=make('td',{role:'cell',class:'course-favorite'});
+    favorite.append(makeHeart(race,option));
+    const name=make('th',{scope:'row',role:'rowheader'},optionName(option));
+    if (match) name.prepend(make('span',{class:'sr-only'},'По фильтру: '));
+    name.append(make('span',{class:'option-save-feedback',role:'status'}));
+    row.append(favorite,name);
+    for (const [title,format] of columns) {
+      const value=format(option);
+      const cell=make('td',{role:'cell',class:'course-metric'+(value?'':' is-empty')});
+      if (value) cell.append(make('span',{class:'course-metric-label','aria-hidden':'true'},title));
+      cell.append(value||'—');
+      row.append(cell);
+    }
+    body.append(row);
+  }
+  table.append(title,header,body);
+  wrapper.append(table);
+  return wrapper;
+}
+function logistics(info,site) {
+  const items=[['Трасса',info.terrain],['Точка старта',info.startPoint],['Выдача номера',info.bib],
+    ['Как добраться',info.transfer],['Допуск и экипировка',info.gear]].filter(([,value])=>value);
+  const profile=info.profile!==site&&info.profile;
+  if (!items.length&&!profile) return null;
+  const section=make('section',{class:'logistics'});
+  const content=make('dl');
+  for (const [label,value] of items) content.append(make('dt',{},label),make('dd',{},value));
+  if (profile) {
+    const reference=make('dd');
+    reference.append(link(profile,'Открыть профиль или трек'));
+    content.append(make('dt',{},'Маршрут'),reference);
+  }
+  section.append(make('h3',{},'Трасса и поездка'),content);
+  return section;
+}
+function racePlanning(race,slots) {
+  const info=race.detail||{};
+  const wrapper=make('div',{class:'race-planning'});
+  const registration=make('div',{class:'reg-summary'});
+  const {state,className,label,scheduleNote,reminderDate}=registrationPresentation(info);
+  registration.append(make('h3',{class:className},label));
+  if (scheduleNote) registration.append(make('span',{class:'as-of'},scheduleNote));
+  if (info.deadline) {
+    const deadline='Приём заявок до '+dateLabel(info.deadline)+(info.deadlineTime?', '+info.deadlineTime:'');
+    registration.append(make('span',{class:'as-of'},deadline));
+  }
+  wrapper.append(registration);
+  if (info.registrationNote) wrapper.append(make('p',{class:'subtle'},info.registrationNote));
+  const actions=make('div',{class:'race-actions'});
+  if (info.regUrl&&(state==='open'||info.regUrl!==race.site)) {
+    const registration=link(info.regUrl,state==='open'?'Зарегистрироваться':'Страница регистрации');
+    registration.className='cta';
+    const primary=make('div',{class:'registration-action'});
+    primary.append(registration);
+    if (state==='open') primary.append(make('span',{class:'registration-date'},'Данные на '+get('report-date').textContent));
+    actions.append(primary);
+  }
+  if (reminderDate) {
+    const reminder=make('button',{type:'button',class:'plain-button registration-reminder'},'Напомнить в календаре');
+    reminder.onclick=()=>downloadCalendarFile(registrationCalendarFile(race,reminderDate),'registraciya-'+reminderDate+'-'+race.id+'.ics');
+    actions.append(reminder);
+  }
+  const shortlistLink=make('button',{type:'button',class:'plain-button saved-shortcut','data-shortlist-race':race.id},'Открыть мой список');
+  shortlistLink.hidden=!raceIsSaved(race);
+  shortlistLink.onclick=()=>openShortlist(race.id);
+  actions.append(shortlistLink);
+  wrapper.append(actions,calendarControls(race,slots));
+  const table=courseDetails(race,slots);
+  if (table) wrapper.append(table);
+  const trip=logistics(info,race.site);
+  if (trip) wrapper.append(trip);
+  const links=make('div',{class:'links'});
+  for (const url of new Set([race.source,info.regulationUrl,info.dataUrl].filter(Boolean))) {
+    const regulation=url===info.regulationUrl||/polozh|regulation/i.test(new URL(url).pathname);
+    if (regulation) links.append(link(url,url===info.regulationUrl&&info.regulationDraft?'Проект положения':'Положение'));
+    else if (![race.site,info.regUrl,info.profile].includes(url)) links.append(link(url,
+      url===info.dataUrl?'Дистанции и условия':race.status==='D'?'Страница организатора':statuses[race.status]));
+  }
+  if (links.childElementCount) wrapper.append(links);
+  return wrapper;
+}
+
+
+function icsEscape(value) {
+  return String(value).replaceAll('\\','\\\\').replace(/\r\n|\r|\n/g,'\\n')
+    .replaceAll(';','\\;').replaceAll(',','\\,');
+}
+function foldCalendarLine(line) {
+  const parts=[];
+  let segment='', size=0;
+  for (const letter of line) {
+    const bytes=utf8.encode(letter).length;
+    if (size+bytes>75) {
+      parts.push(segment);
+      segment=' ';
+      size=1;
+    }
+    segment+=letter;
+    size+=bytes;
+  }
+  parts.push(segment);
+  return parts.join('\r\n');
+}
+function calendarIdentifier(race,option,event='event') {
+  let hash=2166136261;
+  const key=stableKey(race)+'|'+(option?optionName(option):event);
+  for (const byte of utf8.encode(key)) hash=Math.imul(hash^byte,16777619);
+  return (hash>>>0).toString(16)+'@russia-races-2027';
+}
+// Civil offsets for the regions with published start times in this edition.
+const raceUtcOffsets={
+  KGD:'+02:00',
+  MOS:'+03:00',MOW:'+03:00',SPE:'+03:00',LEN:'+03:00',TA:'+03:00',VOR:'+03:00',DA:'+03:00',
+  STA:'+03:00',KLU:'+03:00',TVE:'+03:00',KR:'+03:00',VLA:'+03:00',
+  KC:'+03:00',KB:'+03:00',KDA:'+03:00',AST:'+04:00',VGG:'+03:00',
+  SVE:'+05:00',BA:'+05:00',OMS:'+06:00',AL:'+07:00',NVS:'+07:00',IRK:'+08:00',KAM:'+12:00'
+};
+function calendarUtc(date) {
+  return date.toISOString().slice(0,19).replace(/[:-]/g,'')+'Z';
+}
+function allDayCalendarDates(first,last) {
+  const next=civilDate(last);
+  next.setUTCDate(next.getUTCDate()+1);
+  const compact=date=>date.replaceAll('-','');
+  return ['DTSTART;VALUE=DATE:'+compact(first),'DTEND;VALUE=DATE:'+compact(next.toISOString().slice(0,10))];
+}
+function calendarDates(race,option) {
+  const first=option?.date||race.start;
+  const last=option?.date?(option.end||option.date):race.end;
+  const offset=raceUtcOffsets[option?.region||race.region];
+  if (option?.date&&option.time&&offset&&first===last) {
+    const time=new Date(first+'T'+option.time+':00'+offset);
+    if (Number.isFinite(time.valueOf())) return ['DTSTART:'+calendarUtc(time)];
+  }
+  return allDayCalendarDates(first,last);
+}
+function calendarEvent(race,option) {
+  const dates=calendarDates(race,option);
+  const title=race.name+(option?' · '+optionName(option):'');
+  const notes=[
+    race.detail?.startPoint&&!option?.place ? 'Старт: '+race.detail.startPoint : '',
+    'Сайт: '+race.site
+  ].filter(Boolean).join('\n');
+  return [
+    'BEGIN:VEVENT','UID:'+calendarIdentifier(race,option),'DTSTAMP:'+calendarUtc(new Date()),
+    ...dates,
+    'SUMMARY:'+icsEscape(title),'LOCATION:'+icsEscape(option?.place||race.place),'DESCRIPTION:'+icsEscape(notes),
+    'URL:'+race.site,'END:VEVENT'
+  ];
+}
+function calendarDocument(events) {
+  const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Zabegi Rossii//Calendar 2027//RU','CALSCALE:GREGORIAN',
+    ...events.flat(),'END:VCALENDAR'];
+  return lines.map(foldCalendarLine).join('\r\n')+'\r\n';
+}
+function calendarFile(race,option) {return calendarDocument([calendarEvent(race,option)]);}
+function registrationCalendarFile(race,date) {
+  const title=icsEscape('Открытие регистрации · '+race.name);
+  return calendarDocument([[
+    'BEGIN:VEVENT','UID:'+calendarIdentifier(race,null,'registration'),'DTSTAMP:'+calendarUtc(new Date()),
+    ...allDayCalendarDates(date,date),'SUMMARY:'+title,'URL:'+(race.detail?.regUrl||race.site),
+    'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT9H','DESCRIPTION:'+title,'END:VALARM','END:VEVENT'
+  ]]);
+}
+function downloadCalendar(race,option) {
+  downloadCalendarFile(calendarFile(race,option),'zabeg-'+race.start+'-'+race.id+'.ics');
+}
+function downloadCalendarFile(file,filename) {
+  const content=new Blob([file],{type:'text/calendar;charset=utf-8'});
+  const url=URL.createObjectURL(content);
+  const anchor=make('a',{href:url,download:filename,hidden:''});
+  document.body.append(anchor);
+  anchor.click();
+  anchor.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+}
+function syncCalendarChoice(race,choice,options) {
+  if (!choice||choice.dataset.manual) return;
+  const chosen=savedOptions(race).filter(Boolean);
+  const index=chosen.length===1?options.findIndex(option=>optionKey(option)===optionKey(chosen[0])):-1;
+  choice.value=index===-1?'':String(index);
+}
+function calendarControls(race,options) {
+  const line=make('div',{class:'calendar-controls'});
+  const label=make(options.length?'label':'strong',{},'Сохранить себе в календарь');
+  line.append(label);
+  const choice=make('select',{'aria-label':'Сохранить себе в календарь'});
+  choice.append(make('option',{value:''},'Событие целиком'));
+  options.forEach((option,index)=>{
+    const schedule=option.date?' · '+slotSchedule(option):race.start!==race.end?' · даты всего события':'';
+    choice.append(make('option',{value:index},optionName(option)+schedule));
+  });
+  syncCalendarChoice(race,choice,options);
+  choice.onchange=()=>{choice.dataset.manual='true';};
+  if (options.length) label.append(choice);
+  const download=make('button',{type:'button',class:'plain-button race-calendar'},'Скачать в календарь');
+  download.onclick=()=>downloadCalendar(race,choice.value===''?null:options[Number(choice.value)]);
+  line.append(download);
+  return line;
+}

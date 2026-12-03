@@ -1,0 +1,165 @@
+import argparse
+import base64
+import csv
+import json
+import math
+from datetime import date
+from pathlib import Path
+
+WORK = Path(__file__).resolve().parent
+OUTPUT = WORK.parent / 'outputs' / 'zabegi-rossii-2027.html'
+REGION_NAMES = {
+    'AL': 'Республика Алтай', 'ALT': 'Алтайский край',
+    'BA': 'Республика Башкортостан', 'BU': 'Республика Бурятия',
+    'DA': 'Республика Дагестан', 'KB': 'Кабардино-Балкарская Республика', 'KC': 'Карачаево-Черкесская Республика',
+    'KR': 'Республика Карелия', 'SA': 'Республика Саха (Якутия)', 'TA': 'Республика Татарстан',
+    'UD': 'Удмуртская Республика', 'SIR': 'Федеральная территория Сириус',
+    'MOS': 'Москва', 'MOW': 'Московская область', 'SPE': 'Санкт-Петербург',
+    'KEM': 'Кемеровская область — Кузбасс',
+}
+CENTER = math.radians(65)
+CENTER_LON = math.radians(95)
+
+def project(lon, lat):
+    longitude = math.radians(lon) - CENTER_LON
+    latitude = math.radians(lat)
+    k = math.sqrt(2 / (1 + math.sin(CENTER)*math.sin(latitude) +
+                       math.cos(CENTER)*math.cos(latitude)*math.cos(longitude)))
+    return (k * math.cos(latitude) * math.sin(longitude),
+            -k * (math.cos(CENTER)*math.sin(latitude) -
+                  math.sin(CENTER)*math.cos(latitude)*math.cos(longitude)))
+
+def deviation(point, start, end):
+    dx, dy = end[0] - start[0], end[1] - start[1]
+    denom = dx*dx + dy*dy
+    if not denom:
+        return math.dist(point, start)
+    t = max(0, min(1, ((point[0]-start[0])*dx + (point[1]-start[1])*dy) / denom))
+    return math.dist(point, (start[0]+dx*t, start[1]+dy*t))
+
+def simplify(points, epsilon):
+    if len(points) <= 2:
+        return points
+    distances = [deviation(p, points[0], points[-1]) for p in points[1:-1]]
+    furthest = max(distances)
+    if furthest <= epsilon:
+        return [points[0], points[-1]]
+    split = 1 + distances.index(furthest)
+    return simplify(points[:split+1], epsilon)[:-1] + simplify(points[split:], epsilon)
+
+def regions():
+    raw = json.loads((WORK/'natural-earth-admin1.geojson').read_text(encoding='utf-8'))
+    grouped = {}
+    for feature in raw['features']:
+        p = feature['properties']
+        code = p['iso_3166_2']
+        if p['adm0_a3'] != 'RUS' or not code or not code.startswith('RU-'):
+            continue
+        code = code[3:]
+        if code == 'X01~':
+            code = 'YAN'
+        name = REGION_NAMES.get(code) or p['name_ru'] or p['name']
+        shape = feature['geometry']
+        entry = grouped.setdefault(code, {'name':name, 'rings':[]})
+        entry['name'] = name or entry['name']
+        polygons = [shape['coordinates']] if shape['type'] == 'Polygon' else shape['coordinates']
+        for polygon in polygons:
+            for ring in polygon:
+                projected = [project(*p) for p in ring]
+                half = len(projected)//2
+                result = simplify(projected[:half+1], 0.00022)[:-1] + simplify(projected[half:], 0.00022)
+                if len(result) > 3:
+                    entry['rings'].append(result)
+    return grouped
+
+def js(value):
+    return json.dumps(value, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
+
+features=regions()
+points=[p for region in features.values() for ring in region['rings'] for p in ring]
+x0, y0 = min(x for x,y in points), min(y for x,y in points)
+scale = 1060/(max(x for x,y in points)-x0)
+width = 1110
+height = round((max(y for x,y in points)-y0)*scale + 50)
+
+def pixel(x,y):
+    return [round((x-x0)*scale+25, 1),round((y-y0)*scale+25, 1)]
+
+shapes=[]
+names={**REGION_NAMES}
+for code, region in sorted(features.items()):
+    names[code]=region['name']
+    commands=[]
+    for ring in region['rings']:
+        commands.append('M'+' '.join(','.join(str(v) for v in pixel(*p)) for p in ring[:-1])+'Z')
+    shapes.append([code, ''.join(commands)])
+assert len(set(names.values())) == len(names), 'Duplicate region names'
+
+grid = []
+for lat in [40, 50, 60, 70, 80]:
+    grid.append([pixel(*project(lon,lat)) for lon in range(15,207,2)])
+for lon in range(20,201,20):
+    grid.append([pixel(*project(lon,lat)) for lat in range(40,86)])
+
+details = json.loads((WORK/'race_details.json').read_text(encoding='utf-8-sig'))
+records=[]
+with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
+    for fields in csv.reader(source, delimiter='|', quoting=csv.QUOTE_NONE):
+        if not fields or fields[0].startswith('#'):
+            continue
+        assert 13 <= len(fields) <= 14, fields
+        start, end, code, lat, lon, kind, status, name, place, organizer, distances, note, evidence, *site = fields
+        from_date, through = '2027-'+start, '2027-'+(end or start)
+        assert date.fromisoformat(from_date) <= date.fromisoformat(through), fields
+        assert code in names and kind in ('A','C','T') and status in ('C','D','R'), fields
+        assert evidence.startswith('https://') and (not site or site[0].startswith('https://')), fields
+        km = sorted(float(k) for k in distances.split(',') if k)
+        record = {
+            'id': len(records)+1, 'start':from_date, 'end':through, 'region':code,
+            'xy':pixel(*project(float(lon),float(lat))) if lon and lat else None,
+            'kind':kind, 'status':status, 'name':name, 'place':place, 'org':organizer,
+            'km':[int(k) if k.is_integer() else k for k in km], 'note':note,
+            'source':evidence, 'site':site[0] if site else evidence,
+        }
+        detail = details.get(name)
+        if detail:
+            assert detail.get('state') in (None,'open','soldout','closed','planned','unknown'), name
+            assert detail.get('state') != 'open' or detail.get('regUrl'), name
+            for field in ('regUrl','regulationUrl','dataUrl','profile'):
+                assert field not in detail or detail[field].startswith('https://'), (name,field)
+            for option in detail.get('slots', []):
+                assert 'region' not in option or option['region'] in names, (name,option)
+                assert option['km'] > 0 and ('price' not in option or option['price'] >= 0), (name,option)
+                begin = date.fromisoformat(option.get('date',from_date))
+                finish = date.fromisoformat(option.get('end',str(begin)))
+                assert date.fromisoformat(from_date) <= begin <= finish <= date.fromisoformat(through), (name,option)
+            assert not detail.get('deadline') or date.fromisoformat(detail['deadline']) <= date.fromisoformat(through), name
+            assert not detail.get('opensOn') or date.fromisoformat(detail['opensOn']) <= date.fromisoformat(from_date), name
+            assert not detail.get('opensMonth') or date.fromisoformat(detail['opensMonth']+'-01') <= date.fromisoformat(from_date), name
+            record['detail'] = detail
+            record['org'] = detail.get('organizer',record['org'])
+            if detail.get('useSlotDistances'):
+                record['km'] = sorted({option['km'] for option in detail['slots']})
+        records.append(record)
+assert details.keys() <= {r['name'] for r in records}, details.keys() - {r['name'] for r in records}
+assert len({(r['start'],r['name'],r['region']) for r in records}) == len(records)
+records.sort(key=lambda r:(r['start'],r['name']))
+text=(WORK/'report.template.html').read_text(encoding='utf-8-sig')
+for marker, value in {'__RECORDS__':records,'__REGIONS__':names,'__SHAPES__':shapes,'__GRID__':grid,'__SIZE__':[width,height]}.items():
+    assert text.count(marker)==1, marker
+    text=text.replace(marker,js(value))
+for marker,filename in [('__TERRITORY_CSS__','territory.css'),('__PLANNING_CSS__','planning.css'),('__PLANNING_JS__','planning.js'),('__INTER_LICENSE__','territory-inter-license.txt')]:
+    assert text.count(marker)==1, marker
+    text=text.replace(marker,(WORK/filename).read_text(encoding='utf-8-sig'))
+for marker,filename in [('__POR_FLAME__','por-flame.png'),('__INTER_FONT__','territory-inter.woff2')]:
+    assert text.count(marker)==1, marker
+    text=text.replace(marker,base64.b64encode((WORK/filename).read_bytes()).decode('ascii'))
+parser = argparse.ArgumentParser(description='Сборка автономного HTML-календаря.')
+parser.add_argument('--output', type=Path, default=OUTPUT)
+output = parser.parse_args().output
+output.parent.mkdir(parents=True, exist_ok=True)
+output.write_text(text,encoding='utf-8')
+print({ 'records': len(records), 'road': sum(r['kind']=='A' for r in records), 'city_trail':sum(r['kind']=='C' for r in records), 'trail':sum(r['kind']=='T' for r in records),
+        'regions':len({r['region'] for r in records}), 'map_regions':len(shapes), 'mapped':sum(r['xy'] is not None for r in records),
+        'known_distances':sum(bool(r['km']) for r in records), 'size':output.stat().st_size })
+
