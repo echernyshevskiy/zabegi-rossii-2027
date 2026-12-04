@@ -4095,6 +4095,132 @@
         "value": "2027-07-18 11:00",
         "at": "2026-12-04T19:49:27.426258+00:00"
       }
+    },
+    "76cd8d0aa6c0727006b2b144297ff686da7aaa7b25e9895d3f723f99db779b2e": {
+      "target": "44:date_range:event",
+      "race_id": 44,
+      "field": "date_range",
+      "subject": "event",
+      "source": "grut",
+      "url": "https://goldenultra.ru/grut/ru",
+      "rank": 2,
+      "slot_km": null,
+      "slot_day": null,
+      "last_observed": {
+        "value": [
+          "2027-07-23",
+          "2027-07-25"
+        ],
+        "at": "2026-12-04T19:50:58.256408+00:00"
+      },
+      "last_confirmed": {
+        "value": [
+          "2027-07-23",
+          "2027-07-25"
+        ],
+        "at": "2026-12-04T19:50:58.256408+00:00"
+      }
+    },
+    "7935ffe8da6a75d7dea59ac278d38be938711c3c4b19770fe502540a21797c83": {
+      "target": "44:registration:event",
+      "race_id": 44,
+      "field": "registration",
+      "subject": "event",
+      "source": "grut",
+      "url": "https://goldenultra.ru/grut/ru",
+      "rank": 2,
+      "slot_km": null,
+      "slot_day": null,
+      "last_observed": {
+        "value": "soldout",
+        "at": "2026-12-04T19:50:58.256408+00:00"
+      },
+      "last_confirmed": {
+        "value": "soldout",
+        "at": "2026-12-04T19:50:58.256408+00:00"
+      }
+    },
+    "904846aff196688135c3ef12a36c77eff6699e5e21173f0213dace11a8795364": {
+      "target": "44:date_range:event",
+      "race_id": 44,
+      "field": "date_range",
+      "subject": "event",
+      "source": "rules",
+      "url": "https://goldenultra.ru/files/regulations/grut_regulation.pdf",
+      "rank": 3,
+      "slot_km": null,
+      "slot_day": null,
+      "last_observed": {
+        "value": [
+          "2027-07-23",
+          "2027-07-25"
+        ],
+        "at": "2026-12-04T19:50:58.256865+00:00"
+      },
+      "last_confirmed": {
+        "value": [
+          "2027-07-23",
+          "2027-07-25"
+        ],
+        "at": "2026-12-04T19:50:58.256865+00:00"
+      }
+    },
+    "97c5ab5753fd374bf7266ceedc41ce85e3920f820c6e7a69d66441386168c307": {
+      "target": "44:km:hard night 10k",
+      "race_id": 44,
+      "field": "km",
+      "subject": "Hard Night 10K",
+      "source": "rules",
+      "url": "https://goldenultra.ru/files/regulations/grut_regulation.pdf",
+      "rank": 3,
+      "slot_km": null,
+      "slot_day": null,
+      "last_observed": {
+        "value": 10.3,
+        "at": "2026-12-04T19:50:58.256865+00:00"
+      },
+      "last_confirmed": {
+        "value": 10.3,
+        "at": "2026-12-04T19:50:58.256865+00:00"
+      }
+    },
+    "2f8a8b5908045de0dca17d8dc06dbaca392dbc6bcbecb7e436e662002b61b00c": {
+      "target": "44:km:suvorov extreme 30k",
+      "race_id": 44,
+      "field": "km",
+      "subject": "Suvorov Extreme 30K",
+      "source": "rules",
+      "url": "https://goldenultra.ru/files/regulations/grut_regulation.pdf",
+      "rank": 3,
+      "slot_km": null,
+      "slot_day": null,
+      "last_observed": {
+        "value": 32.7,
+        "at": "2026-12-04T19:50:58.256865+00:00"
+      },
+      "last_confirmed": {
+        "value": 32.7,
+        "at": "2026-12-04T19:50:58.256865+00:00"
+      }
+    },
+    "97b63226d170454aaecae5178508d40acf7b2f7cb8b1a70e4b872f801cb83093": {
+      "target": "44:km:t100",
+      "race_id": 44,
+      "field": "km",
+      "subject": "T100",
+      "source": "rules",
+      "url": "https://goldenultra.ru/files/regulations/grut_regulation.pdf",
+      "rank": 3,
+      "slot_km": null,
+      "slot_day": null,
+      "last_observed": {
+        "value": 109.5,
+        "at": "2026-12-04T19:50:58.256865+00:00"
+      },
+      "last_confirmed": {
+        "value": 109.5,
+        "at": "2026-12-04T19:50:58.256865+00:00"
+      }
     }
   },
   "history": []
