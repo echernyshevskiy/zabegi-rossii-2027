@@ -88,6 +88,27 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 30
+  reliability:
+    needs: compare
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    continue-on-error: true
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Report reliability by Moscow calendar day
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -m pilot.reliability_history --repo "$GITHUB_REPOSITORY" --branch "$GITHUB_REF_NAME" >> "$GITHUB_STEP_SUMMARY"
   draft:
     needs: compare
     if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.compare.outputs.draft_id != '' && !inputs.review_only }}

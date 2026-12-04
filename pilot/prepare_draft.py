@@ -9,7 +9,7 @@ from math import isfinite
 from pathlib import Path
 from urllib.parse import quote
 
-from pilot.check_sources import ROOT, SOURCES, price_change_needs_review
+from pilot.check_sources import ROOT, SOURCES, configured_sources, load_baselines, price_change_needs_review
 
 
 PRICE_SOURCES = {source.key: source for source in SOURCES if source.key in {'myrace', 'russiarunning'}}
@@ -19,7 +19,7 @@ FIELD_NAMES = {
     'registration_window': 'Окно регистрации', 'slot_start': 'Старт дистанции (местное время)',
     'km': 'Длина, км', 'ascent_m': 'Набор высоты, м',
 }
-REVIEWABLE_OBSERVATIONS = {'price_rub', 'registration_window', 'slot_start', 'km', 'ascent_m'}
+REVIEWABLE_OBSERVATIONS = {'price_rub', 'registration_window', 'km', 'ascent_m'}
 
 
 def price_observations(report):
@@ -90,7 +90,8 @@ def render_summary(report, proposed, run_url=''):
         decisions = [field['decision'] for field in result.get('fields', [])]
         counts = [decisions.count(key) for key in ('unchanged', 'candidate', 'observed_only', 'review')]
         status = result.get('status', 'error' if 'error' in result else 'observed')
-        summary.append(f"| {table_cell(result['source'])} | {statuses[status]} | {' | '.join(map(str, counts))} |")
+        label = ' · '.join(value for value in (result['race'], result['source']) if value)
+        summary.append(f"| {table_cell(label)} | {statuses[status]} | {' | '.join(map(str, counts))} |")
     if run_url:
         summary.extend(['', f'[Прогон с источниками и отчётом]({run_url})'])
 
@@ -108,7 +109,7 @@ def render_summary(report, proposed, run_url=''):
     review = []
     errors = []
     leads = []
-    source_urls = {source.key: source.url for source in SOURCES}
+    source_urls = {source.key: source.url for source in configured_sources(load_baselines())}
     for result in report['sources']:
         if 'error' in result:
             errors.append((result, result['error']))

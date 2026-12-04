@@ -7,8 +7,8 @@ from unittest.mock import MagicMock, Mock, patch
 from urllib.error import HTTPError, URLError
 
 from pilot.check_sources import (
-    SOURCES, SourceError, extract_date, fetch_remote, load_baselines, parse_grut_page, parse_marathonec,
-    parse_heroleague, parse_myrace, parse_russiarunning, parse_russiarunning_api, parse_runningcommunity, parse_wildtrail, run,
+    SOURCES, SourceError, configured_sources, extract_date, fetch_remote, load_baselines, parse_grut_page, parse_marathonec,
+    parse_heroleague, parse_kazan, parse_myrace, parse_russiarunning, parse_russiarunning_api, parse_runningcommunity, parse_wildtrail, run,
 )
 
 
@@ -60,6 +60,7 @@ class SourceChecks(unittest.TestCase):
     def test_date_range_and_season(self):
         self.assertEqual(extract_date('23-24-25 июля 2027 года', expected_year=2027),
                          ['2027-07-23', '2027-07-25'])
+        self.assertEqual(extract_date('01 - 03 мая 2027', expected_year=2027), ['2027-05-01', '2027-05-03'])
         with self.assertRaisesRegex(SourceError, 'different season'):
             self.grut('23–25 июля 2026 года', 'Регистрация открыта')
 
@@ -117,10 +118,11 @@ class SourceChecks(unittest.TestCase):
             (fixtures / 'grut.source').write_text(
                 GRUT_PAGE.format(date='23–25 июля 2027', registration='Регистрация открыта'), encoding='utf-8')
             report = run(fixtures)
-        self.assertEqual(report['failed'], len(SOURCES) - 1)
+        source_count = len(configured_sources(self.baselines))
+        self.assertEqual(report['failed'], source_count - 1)
         self.assertEqual(report['decisions'], {'unchanged': 1, 'candidate': 1})
         self.assertIn('empty response', report['sources'][0]['error'])
-        self.assertEqual(report['coverage']['source_status'], {'error': len(SOURCES) - 1, 'observed': 1})
+        self.assertEqual(report['coverage']['source_status'], {'error': source_count - 1, 'observed': 1})
         self.assertEqual(report['coverage']['check_status']['observed'], 2)
 
     def test_truncated_http_cannot_abort_later_sources(self):
@@ -177,10 +179,41 @@ class SourceChecks(unittest.TestCase):
             fields = observations(rows)
             self.assertEqual(fields[0]['decision'], 'unchanged')
             self.assertEqual(fields[-1]['decision'], 'review')
+        self.assertTrue(any(field.get('subject') == 'Дневной старт' for field in observations([race])))
         conflict = observations([race, dict(night, availableRegistrationsCount=5)])[-1]
         self.assertEqual((conflict['field'], conflict['decision']), ('registration_signal', 'review'))
         with self.assertRaisesRegex(SourceError, 'event code'):
             parse_russiarunning_api(json.dumps(dict(event, code='NOVGORODICE2026')), baseline, code='NOVGORODICE2027')
+
+    def test_kazan_legacy_registration_page_checks_dates_and_running_distances(self):
+        page = ('<div id="sub-header"><h1>СберПрайм Казанский марафон 2027</h1></div>'
+                '<p class="event-date">01 - 03 мая 2027</p><div class="distance-registration">'
+                '<table class="registration">'
+                + ''.join(f'<tr class="info"><td><b class="event-name">{label}</b></td></tr>'
+                          for label in ['3.2 км первая волна', '3.2 км вторая волна', '10 км', '21.1 км', '42.2 км'])
+                + '</table></div>')
+        fields = parse_kazan(page, self.baselines['СберПрайм Казанский марафон'])
+        self.assertEqual([(field['field'], field['decision']) for field in fields],
+                         [('date_range', 'unchanged'), ('distances_km', 'unchanged')])
+
+    def test_slot_variants_and_online_entries_cannot_misstate_availability(self):
+        baseline = {'dates': ['2027-04-03'] * 2, 'state': 'open', 'distances': [10, 21.1],
+                    'slots': [{'km': 10, 'time': '09:00', 'date': '2027-04-03'}]}
+        race = {'name': '10 км', 'code': '10k', 'distance': 10, 'disciplineCode': 'run',
+                'raceDate': '2027-04-03T09:00:00', 'isParticipantLimitReached': True, 'availableRegistrationsCount': 0,
+                'disableRegistration': False, 'registrationOpenDate': '2026-12-01T09:00:00',
+                'registrationCloseDate': '2027-04-02T20:00:00'}
+        cases = [race, dict(race, name='10 км с футболкой', code='10k-shirt'),
+                 dict(race, name='21,1 км', code='half', distance=21.0975),
+                 dict(race, name='Онлайн', code='online', distance=0, isParticipantLimitReached=False,
+                      availableRegistrationsCount=200)]
+        data = {'code': 'Sample2027', 'beginDate': '2027-04-03T07:00:00', 'endDate': '2027-04-03T12:00:00'}
+        fields = parse_russiarunning_api(json.dumps(dict(data, races=cases)), baseline, code='Sample2027')
+        self.assertEqual([field['decision'] for field in fields if field['field'] == 'slot_start'],
+                         ['review', 'review', 'observed_only'])
+        self.assertEqual(fields[-1]['observed'], 'soldout')
+        with_missing = parse_russiarunning_api(json.dumps(dict(data, races=cases[:2])), baseline, code='Sample2027')
+        self.assertEqual(with_missing[-1]['decision'], 'review')
 
     def test_retry_is_limited_to_transient_errors(self):
         source = SOURCES[0]

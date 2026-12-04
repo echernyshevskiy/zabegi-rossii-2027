@@ -1,0 +1,185 @@
+"""Summarize scheduled collector runs by Moscow calendar day."""
+
+import argparse
+import json
+import subprocess
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, time, timedelta, timezone
+from io import BytesIO
+from pathlib import Path
+from zipfile import BadZipFile, ZipFile
+
+
+MOSCOW = timezone(timedelta(hours=3))
+MEASUREMENT_START = date(2026, 12, 4)
+DAYS = 14
+COMPARE_STEP = 'Compare against the published snapshot'
+
+
+def github(endpoint, **query):
+    parameters = [value for key, item in query.items() for value in ('-f', f'{key}={item}')]
+    result = subprocess.run(
+        ['gh', 'api', '--method', 'GET', endpoint, *parameters], capture_output=True, timeout=20, check=False,
+    )
+    if result.returncode:
+        raise ValueError(f'GitHub API request failed for {endpoint}')
+    return result.stdout
+
+
+def attempt_status(jobs):
+    job = next((job for job in jobs if job['name'] == 'compare'), None)
+    if not job or job['conclusion'] == 'skipped':
+        return None
+    step = next((step for step in job.get('steps', []) if step['name'] == COMPARE_STEP), None)
+    if step and step.get('conclusion') in ('success', 'failure'):
+        return step['conclusion']
+    if job['conclusion'] in ('failure', 'cancelled', 'timed_out'):
+        return 'failure'
+    return 'pending'
+
+
+def load_attempt(repo, run):
+    run_id = run['id']
+    root = f'repos/{repo}/actions/runs/{run_id}'
+    try:
+        status = attempt_status(json.loads(github(f'{root}/jobs', per_page=100))['jobs'])
+    except (OSError, ValueError, subprocess.TimeoutExpired):
+        status = 'unknown'
+    return {'id': run_id, 'status': status, 'url': run['html_url'], 'created_at': run['created_at']}
+
+
+def load_counts(repo, attempt):
+    try:
+        artifacts = json.loads(github(f"repos/{repo}/actions/runs/{attempt['id']}/artifacts",
+                                      name='source-pilot-report'))['artifacts']
+        artifact = next((item for item in artifacts if item['name'] == 'source-pilot-report' and not item['expired']), None)
+        if artifact is None:
+            return None
+        response = github(f"repos/{repo}/actions/artifacts/{artifact['id']}/zip")
+        with ZipFile(BytesIO(response)) as archive:
+            if archive.getinfo('report.json').file_size > 10_000_000:
+                return None
+            report = json.loads(archive.read('report.json'))
+        if report.get('input') != 'live':
+            return None
+        coverage = report.get('coverage', {})
+        return {
+            'source_status': coverage.get('source_status') or dict(Counter(
+                item.get('status', 'error' if 'error' in item else 'observed') for item in report['sources']
+            )),
+            'check_status': coverage.get('check_status'),
+            'has_source_metrics': 'source_status' in coverage,
+        }
+    except (OSError, ValueError, KeyError, BadZipFile, subprocess.TimeoutExpired):
+        return None
+
+
+def daily_attempts(attempts, first, today):
+    grouped = {(first + timedelta(days=offset)).isoformat(): [] for offset in range((today - first).days + 1)}
+    for attempt in sorted(attempts, key=lambda row: row['created_at']):
+        day = datetime.fromisoformat(attempt['created_at']).astimezone(MOSCOW).date().isoformat()
+        if day in grouped and attempt['status'] is not None:
+            grouped[day].append(attempt)
+    rows = []
+    for day, entries in grouped.items():
+        statuses = Counter(entry['status'] for entry in entries)
+        finished = [entry for entry in entries if entry['status'] in ('success', 'failure')]
+        successful = [entry for entry in finished if entry['status'] == 'success']
+        rows.append({
+            'date': day, 'current': day == today.isoformat(), 'attempts': dict(statuses),
+            'representative': (successful or finished or entries or [None])[-1],
+        })
+    return rows
+
+
+def history(repo, branch, today):
+    first = max(MEASUREMENT_START, today - timedelta(days=DAYS))
+    start = datetime.combine(first, time.min, MOSCOW).astimezone(timezone.utc)
+    since = start.isoformat(timespec='seconds').replace('+00:00', 'Z')
+    response = json.loads(github(f'repos/{repo}/actions/workflows/source-pilot.yml/runs',
+                                 branch=branch, event='schedule', created=f'>={since}', per_page=100))
+    if response['total_count'] > len(response['workflow_runs']):
+        raise ValueError('The scheduled run list is incomplete')
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        attempts = list(executor.map(lambda run: load_attempt(repo, run), response['workflow_runs']))
+        days = daily_attempts(attempts, first, today)
+        counts = executor.map(
+            lambda day: load_counts(repo, day['representative'])
+            if day['representative'] and day['representative']['status'] in ('success', 'failure') else None, days,
+        )
+        for day, metrics in zip(days, counts):
+            day['metrics'] = metrics
+    return days
+
+
+def render_history(days):
+    finished = [day for day in days if not day['current']]
+    successful_days = sum(bool(day['attempts'].get('success')) for day in finished)
+    attempts = Counter()
+    for day in finished:
+        attempts.update(day['attempts'])
+    successful = attempts['success']
+    total = successful + attempts['failure']
+    network_gaps = attempts['unknown']
+    lines = ['## Надёжность проверок по расписанию', '']
+    if finished:
+        lines.append(f'**{successful_days} из {len(finished)}** завершённых дней по Москве '
+                     'с хотя бы одной успешной сверкой.')
+    else:
+        lines.append('Первый день измерения ещё не завершился по Москве.')
+    if total:
+        lines.append(f'Успешных сверок среди завершённых попыток — **{successful} из {total}** ({successful / total:.0%}).')
+    if network_gaps:
+        lines.append(f'Исход ещё {network_gaps} попыток не удалось прочитать через GitHub API.')
+    lines.extend([
+        'Ручные запуски и пропущенная резервная проверка не входят в эти показатели. '
+        'Сегодняшние данные предварительные. Поля сверки посчитаны по последнему успешному прогону дня '
+        'или по последней завершённой попытке, если успешных не было.',
+        '',
+        '| День (мск) | Сверки | Источники: полные / частичные / ошибки | Поля с данными | Прогон |',
+        '|---|---|---:|---:|---|',
+    ])
+    for day in reversed(days):
+        stamp = day['date'] + (' (сегодня)' if day['current'] else '')
+        day_counts = Counter(day['attempts'])
+        completed = day_counts['success'] + day_counts['failure']
+        status = f"{day_counts['success']} из {completed}" if completed else 'Нет завершённых'
+        if day_counts['pending'] or day_counts['unknown']:
+            status += ' · есть незавершённые или непроверенные'
+        metrics = day['metrics']
+        sources = fields = '—'
+        if metrics:
+            counts = metrics['source_status']
+            if metrics['has_source_metrics']:
+                sources = ' / '.join(str(counts.get(key, 0)) for key in ('observed', 'partial', 'error'))
+            else:
+                sources = f"{counts.get('observed', 0)} прочитано, {counts.get('error', 0)} ошибок"
+            if checks := metrics['check_status']:
+                fields = f"{checks.get('observed', 0)} из {sum(checks.values())}"
+        attempt = day['representative']
+        link = f"[Прогон]({attempt['url']})" if attempt else '—'
+        lines.append(f'| {stamp} | {status} | {sources} | {fields} | {link} |')
+    return '\n'.join(lines) + '\n'
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--repo', required=True)
+    parser.add_argument('--branch', default='main')
+    parser.add_argument('--today', default=datetime.now(MOSCOW).date(), type=date.fromisoformat)
+    parser.add_argument('--output', type=Path, default=Path('.pilot/reliability-history.json'))
+    args = parser.parse_args()
+    try:
+        days = history(args.repo, args.branch, args.today)
+    except (OSError, ValueError, KeyError, subprocess.TimeoutExpired):
+        print('## Надёжность проверок по расписанию\n\nИстория GitHub Actions временно недоступна.')
+        return 1
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(days, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    print(render_history(days))
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

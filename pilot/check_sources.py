@@ -9,6 +9,7 @@ import sys
 import time
 from collections import Counter
 from collections.abc import Callable
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
 from functools import partial
@@ -31,8 +32,10 @@ from work.course_data import catalog_distances
 MAX_BYTES = 5_000_000
 MONTHS = 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split()
 ENGLISH_MONTHS = 'january february march april may june july august september october november december'.split()
-DATE_PATTERN = rf'(?<!\d)(\d{{1,2}})(?:[-–—]\d{{1,2}})*\s+({"|".join(MONTHS)})\s+(\d{{4}})\b'
+DATE_PATTERN = rf'(?<!\d)(\d{{1,2}})(?:\s*[-–—]\s*\d{{1,2}})*\s+({"|".join(MONTHS)})\s+(\d{{4}})\b'
 KM_PATTERN = re.compile(r'(\d+(?:[.,]\d+)?) (?:км|km)', re.I)
+VIRTUAL_RUN = re.compile(r'\b(?:online|онлайн|виртуальн\w*)\b', re.I)
+ROAD_LENGTHS = {21.0975: 21.1, 42.195: 42.2}
 
 
 class SourceError(ValueError):
@@ -199,7 +202,7 @@ def arctic_prices(rows, baseline):
         value = float(match[1].replace(',', '.'))
         km = value / 1000 if match[2] == 'м' else value
         # The catalog abbreviates the two certified road lengths.
-        slot_km = {21.0975: 21.1, 42.195: 42.2}.get(km, km)
+        slot_km = ROAD_LENGTHS.get(km, km)
         if slot_km in prices:
             raise SourceError('RussiaRunning duplicated a distance; price match is ambiguous')
         price = visible_text(row.select_one('td.text-center span.main-color'))
@@ -218,7 +221,7 @@ def published_datetime(value):
         raise SourceError('RussiaRunning timestamp is invalid') from error
 
 
-def russiarunning_slots(payload, baseline, dates):
+def russiarunning_slots(payload, dates):
     rows = payload.get('races')
     if not isinstance(rows, list) or not rows:
         raise SourceError('RussiaRunning slot list is missing')
@@ -227,9 +230,11 @@ def russiarunning_slots(payload, baseline, dates):
     for row in rows:
         if not isinstance(row, dict):
             raise SourceError('RussiaRunning slot is malformed')
-        if row.get('disciplineCode') not in ('run', 'trail') or row.get('isVirtualRace') is True:
+        name = row.get('name')
+        if (row.get('disciplineCode') not in ('run', 'trail') or row.get('isVirtualRace') is True
+                or (isinstance(name, str) and VIRTUAL_RUN.search(name))):
             continue
-        km, code, name = (row.get(key) for key in ('distance', 'code', 'name'))
+        km, code = (row.get(key) for key in ('distance', 'code'))
         if (type(km) not in (int, float) or not 0 < km <= 1000 or not isinstance(code, str)
                 or not code or code in codes or not isinstance(name, str) or not name.strip()):
             raise SourceError('RussiaRunning slot identity or distance is ambiguous')
@@ -237,16 +242,47 @@ def russiarunning_slots(payload, baseline, dates):
         if not dates[0] <= start.date().isoformat() <= dates[1]:
             raise SourceError('RussiaRunning slot date is outside the event range')
         codes.add(code)
-        slots.append((row, start))
-    known = Counter(slot['km'] for slot in baseline['slots'])
-    if not slots or known - Counter(row['distance'] for row, _ in slots):
-        raise SourceError('RussiaRunning list omits known slots')
-    known_repeated = Counter((slot['km'], slot.get('date')) for slot in baseline['slots']
-                             if known[slot['km']] > 1 and slot.get('date'))
-    observed_days = Counter((row['distance'], start.date().isoformat()) for row, start in slots)
-    if known_repeated - observed_days:
-        raise SourceError('RussiaRunning repeated distances do not match the published schedule')
+        slots.append((row, start, ROAD_LENGTHS.get(km, km)))
+    if not slots:
+        raise SourceError('RussiaRunning lists no in-person running slots')
     return slots
+
+
+def russiarunning_lineup_change(slots, known_slots, catalog_distances):
+    known = Counter(slot['km'] for slot in known_slots) | Counter(catalog_distances)
+    missing = known - Counter(km for _, _, km in slots)
+    if missing:
+        return 'Среди слотов отсутствуют дистанции или варианты из календаря, км: ' + ', '.join(map(str, sorted(missing)))
+    known_repeated = Counter((slot['km'], slot.get('date')) for slot in known_slots
+                             if known[slot['km']] > 1 and slot.get('date'))
+    observed_days = Counter((km, start.date().isoformat()) for _, start, km in slots)
+    if known_repeated - observed_days:
+        return 'Повторяющиеся дистанции не совпадают с календарём по дням'
+    return None
+
+
+def russiarunning_start_times(slots, baseline):
+    field_name = 'slot_start'
+    known_slots = baseline['slots']
+    matching_days = Counter((km, start.date().isoformat()) for _, start, km in slots)
+    slots_by_length = Counter(km for _, _, km in slots)
+    fields = []
+    for row, start, km in slots:
+        if row.get('hideRaceDate') is True:
+            continue
+        day = start.date().isoformat()
+        possible = [slot for slot in known_slots if slot['km'] == km]
+        same_day = [slot for slot in possible if slot.get('date') == day]
+        match = same_day or possible
+        old = match[0] if len(match) == 1 else {}
+        ambiguous = bool(old.get('time')) and (matching_days[km, day] if same_day else slots_by_length[km]) != 1
+        known = f"{old.get('date', baseline['dates'][0])} {old['time']}" if old.get('time') else None
+        proof = f"{row['code']}: {row['distance']} км, raceDate={row['raceDate']}"
+        timestamp = start.isoformat(' ', timespec='minutes')
+        fields.append(make_field(field_name, timestamp, known, proof, row['name'],
+                                 review=ambiguous or (len(match) > 1 and any(slot.get('time') for slot in match))
+                                 or start.time() == datetime.min.time()))
+    return fields or [unavailable_field(field_name, 'Платформа не показывает время стартов')]
 
 
 def parse_russiarunning_api(data, baseline, *, code):
@@ -258,23 +294,20 @@ def parse_russiarunning_api(data, baseline, *, code):
         raise SourceError('RussiaRunning event dates are inconsistent with the season')
     fields = [make_field('date_range', dates, baseline['dates'], f'{code}: beginDate / endDate')]
     try:
-        slots = russiarunning_slots(payload, baseline, dates)
+        slots = russiarunning_slots(payload, dates)
     except SourceError as error:
         return fields + [unavailable_field('slot_start', error), unavailable_field('registration', error)]
 
-    for row, start in slots:
-        possible = [slot for slot in baseline['slots'] if slot['km'] == row['distance']]
-        same_day = [slot for slot in possible if slot.get('date') == start.date().isoformat()]
-        match = same_day or possible
-        old = match[0] if len(match) == 1 else {}
-        known = f"{old.get('date', baseline['dates'][0])} {old['time']}" if old.get('time') else None
-        timestamp = start.isoformat(' ', timespec='minutes')
-        fields.append(make_field('slot_start', timestamp, known, f"{row['code']}: raceDate={row['raceDate']}",
-                                 row['name'], review=len(match) != 1))
+    fields.extend(russiarunning_start_times(slots, baseline))
+    lineup_change = russiarunning_lineup_change(slots, baseline['slots'], baseline.get('distances', ()))
+    if lineup_change:
+        fields.append(unavailable_field('slot_start', lineup_change))
+        fields.append(unavailable_field('registration', lineup_change))
+        return fields
 
     try:
         windows = []
-        for row, start in slots:
+        for row, start, _ in slots:
             opens = published_datetime(row.get('registrationOpenDate'))
             closes = published_datetime(row.get('registrationCloseDate'))
             if not opens <= closes <= start:
@@ -282,22 +315,34 @@ def parse_russiarunning_api(data, baseline, *, code):
             windows.append((opens, closes))
         first = min(opens for opens, _ in windows).date().isoformat()
         last = max(closes for _, closes in windows).date().isoformat()
-        fields.append(make_field('registration_window', [first, last], None, f'{len(slots)} slots'))
+        fields.append(make_field('registration_window', [first, last], None, f'{len(slots)} очных слотов'))
     except SourceError as error:
         fields.append(unavailable_field('registration_window', error))
 
     if all(row.get('isParticipantLimitReached') is True and row.get('availableRegistrationsCount') in (0, None)
-           for row, _ in slots):
+           for row, _, _ in slots):
         fields.append(make_field('registration', 'soldout', baseline['state'],
                                  f'isParticipantLimitReached=true: {len(slots)} из {len(slots)} дистанций'))
     else:
         available = sum(row.get('isParticipantLimitReached') is False and row.get('disableRegistration') is False
+                        and row.get('hideAvailabilityParticipantsCount') is not True
                         and type(row.get('availableRegistrationsCount')) is int and row['availableRegistrationsCount'] > 0
-                        for row, _ in slots)
+                        for row, _, _ in slots)
         signal = 'available_slots' if available else 'no_verified_availability'
         fields.append(make_field('registration_signal', signal, None, f'Места показаны на {available} из {len(slots)} дистанций',
                                  review=not available))
     return fields
+
+
+def parse_kazan(data, baseline):
+    page = BeautifulSoup(data, 'html.parser')
+    require_title(visible_text(page.select_one('#sub-header h1')), 'СберПрайм Казанский марафон 2027')
+    fields = [show_date(visible_text(page.select_one('.event-date')), baseline)]
+    labels = [visible_text(node) for node in page.select('.distance-registration table.registration tr.info .event-name')]
+    lengths = [match[0] for label in labels if (match := KM_PATTERN.match(label))]
+    if len(lengths) != len(labels) or not lengths:
+        return fields + [unavailable_field('distances_km', 'Таблица дистанций Казанского марафона неполна')]
+    return fields + [compare_distance_list(lengths, baseline, provider='RussiaRunning / Kazan')]
 
 
 def parse_grut_page(data, baseline):
@@ -570,6 +615,55 @@ def russiarunning_api_source(key, race, code):
                   ('date_range', 'slot_start', 'registration_window', 'registration'))
 
 
+# Stable calendar IDs and verified 2027 registration event codes.
+RUSSIARUNNING_CODES = {
+    3: 'ICE2027',
+    4: 'BeshtaugorskiyKrestZimniy2027',
+    5: 'snow2027',
+    8: 'storm2027',
+    9: 'SiriusAutodrom2027',
+    10: 'BeshtaugorskiyKrest2027',
+    12: 'ArenaPolumarafon2027',
+    16: 'ZABEGMAYSKAYaGROZA202725042027',
+    18: 'BZK_Tutaev_27',
+    23: 'TsarskoselskiyMarafon2027',
+    26: 'BZK_Myshkin_27',
+    27: 'POLUMARAFONZABEGRF',
+    29: 'BZK_Pereslavl_27',
+    32: 'BZK_Kostroma_27',
+    38: 'BaltiyskiytreylBelyenochi2027',
+    39: 'BZK_Uglich_27',
+    41: 'BZK_SPosad_27',
+    42: 'TreylShigirskiyidol2027',
+    49: 'BZK_Rybinsk_27',
+    52: 'BZK_Rostov_27',
+    56: '100yPeterburgskiyMarafonPushkinPeterburg',
+    57: 'BZK_Yaroslavl_27',
+    58: 'NochnoyzabegLaserNightRun2027',
+    61: 'BZK_Moscow_27',
+    64: 'ArenaMarafon2027',
+    74: 'ArcticMarathon_2027',
+    75: 'Nochnoyzabeg2027',
+    79: 'OsenniyPavlovskiyzabeg2027',
+    89: 'ICERUN27',
+    96: 'FernFlower',
+    103: 'ultratrailvosmerka2027',
+    107: 'Chelyabinskiymarafon2027',
+    109: 'ULTRATREYLTRIDTsATKA2027',
+    111: 'cwut27',
+    112: 'TWT2027',
+    113: 'ZimniyzabegDAGRUN2027',
+    116: 'NOVGORODICE2027',
+    118: 'argamak2027',
+    119: 'SCARLETSAILS2027',
+    120: 'POMARUNCUP2027',
+    121: 'WOLFTRAIL2027',
+    123: 'KislovodskiymarafonKAVKAZRUN2027',
+    128: 'Permskiymarafon2027',
+}
+EXISTING_RUSSIARUNNING_KEYS = {112: 'russiarunning-tula', 116: 'russiarunning-novgorod', 120: 'russiarunning-poma'}
+
+
 SOURCES = (
     Source('myrace', 'City Trail 1 Izmailovo', 'https://myrace.info/events/2234', 'text/html', parse_myrace,
            ('date_range', 'price_rub', 'registration')),
@@ -585,9 +679,8 @@ SOURCES = (
            ('date_range', 'distances_km', 'registration')),
     Source('heroleague-cities', 'ЗаБег.РФ · Ижевск', 'https://xn--80acghh.xn--p1ai/cities.json',
            'application/json', parse_heroleague, ('date_range', 'registration_window')),
-    russiarunning_api_source('russiarunning-tula', 'Тульский зимний трейл', 'TWT2027'),
-    russiarunning_api_source('russiarunning-novgorod', 'Novgorod ICE', 'NOVGORODICE2027'),
-    russiarunning_api_source('russiarunning-poma', 'PŌMA RUN CUP', 'POMARUNCUP2027'),
+    Source('russiarunning-kazan', 'СберПрайм Казанский марафон', 'https://events.run-rus.com/event/kazanmarathon2027',
+           'text/html', parse_kazan, ('date_range', 'distances_km')),
     Source('marathonec', None, MARATHONEC_URL, 'text/html', parse_marathonec, ()),
 )
 
@@ -599,15 +692,25 @@ def load_baselines():
         for row in csv.reader(stream, delimiter='|', quoting=csv.QUOTE_NONE):
             if not row or row[0].startswith('#'):
                 continue
-            _, start, end, _, _, _, _, _, name, place, _, distances, _, evidence, *site = row
+            race_id, start, end, _, _, _, _, _, name, place, _, distances, _, evidence, *site = row
             detail = details.get(name, {})
             slots = detail.get('slots', [])
-            result[name] = {'dates': ['2027-' + start, '2027-' + (end or start)], 'slots': slots,
+            result[name] = {'id': int(race_id), 'dates': ['2027-' + start, '2027-' + (end or start)], 'slots': slots,
                             'distances': catalog_distances(distances, slots),
                             'prices': {slot['km']: slot['price'] for slot in slots if 'price' in slot},
                             'state': detail.get('state'), 'place': place,
                             'links': [evidence, *site, detail.get('regUrl'), detail.get('dataUrl'), detail.get('profile')]}
     return result
+
+
+def configured_sources(baselines):
+    names = {race['id']: name for name, race in baselines.items()}
+    russiarunning = (
+        russiarunning_api_source(EXISTING_RUSSIARUNNING_KEYS.get(race_id, f'russiarunning-{race_id}'),
+                                 names[race_id], code)
+        for race_id, code in RUSSIARUNNING_CODES.items() if race_id in names
+    )
+    return (*SOURCES, *russiarunning)
 
 
 def fetch_remote(source, opener):
@@ -626,6 +729,7 @@ def fetch_remote(source, opener):
                         raise IncompleteRead(data, expected - len(data))
                 return data
         except HTTPError as error:
+            error.close()
             if attempt or error.code not in (500, 502, 503, 504):
                 raise
         except URLError as error:
@@ -666,12 +770,13 @@ def source_checks(source, result):
 
 def run(fixture_dir=None):
     baselines = load_baselines()
-    opener = build_opener(NoRedirect())
-    results = []
-    for source in SOURCES:
+    sources = configured_sources(baselines)
+
+    def check(source):
         result = {'source': source.key, 'race': source.race, 'url': source.url,
                   'checked_at': datetime.now(timezone.utc).isoformat()}
         try:
+            opener = build_opener(NoRedirect())
             data = fetch(source, opener, fixture_dir)
             result['sha256'] = hashlib.sha256(data).hexdigest()
             baseline = baselines if source.race is None else baselines[source.race]
@@ -681,11 +786,14 @@ def run(fixture_dir=None):
         result['checks'] = source_checks(source, result)
         result['status'] = ('error' if 'error' in result else
                             'partial' if any(value != 'observed' for value in result['checks'].values()) else 'observed')
-        results.append(result)
+        return result
+
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        results = list(executor.map(check, sources))
     decisions = Counter(field['decision'] for result in results for field in result.get('fields', ()))
     coverage = {
         'catalog_races': len(baselines),
-        'monitored_races': len({source.race for source in SOURCES if source.race}),
+        'monitored_races': len({source.race for source in sources if source.race}),
         'source_status': dict(Counter(result['status'] for result in results)),
         'check_status': dict(Counter(status for result in results for status in result['checks'].values())),
     }
