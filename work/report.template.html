@@ -37,7 +37,7 @@ __INTER_LICENSE__
 <div class="filter-query"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="4.7"/><path d="m12 12 4.2 4.2"/></svg><input id="query" type="search" aria-label="Поиск забега или города" placeholder="Забег или город" autocomplete="off"></div>
 <select id="region" aria-label="Регион"><option value="">Регион</option></select>
 <select id="kind" aria-label="Тип забега"><option value="">Тип забега</option><option value="A">Асфальт</option><option value="C">Сититрейл</option><option value="M">Горный трейл</option><option value="T">Трейл</option></select>
-<button type="button" class="plain-button" id="toggle-filters" aria-controls="organizer month distance quick-registration-upcoming quick-weekend" aria-expanded="false">Ещё фильтры</button>
+<button type="button" class="plain-button" id="toggle-filters" aria-controls="organizer month distance quick-registration-upcoming quick-weekend quick-support-point" aria-expanded="false">Ещё фильтры</button>
 <select class="filter-extra" id="organizer" aria-label="Организатор"><option value="">Организатор</option></select>
 <select class="filter-extra" id="month" aria-label="Месяц"><option value="">Месяц</option></select>
 <select class="filter-extra" id="distance" aria-label="Дистанция"><option value="">Дистанция</option><option value="short">До 5 км</option><option value="five">5–9,99 км</option><option value="ten">10–19,99 км</option><option value="half">20–29,99 км</option><option value="long">30–42,99 км</option><option value="ultra">От 43 км</option><option value="unknown">Нет точного списка</option></select>
@@ -49,6 +49,7 @@ __INTER_LICENSE__
     <button class="plain-button quick-filter" type="button" data-filter="registration" aria-describedby="registration-check" aria-pressed="false">Регистрация открыта</button>
     <button class="plain-button quick-filter filter-extra" type="button" id="quick-registration-upcoming" data-filter="registrationUpcoming" aria-pressed="false">Регистрация скоро откроется</button>
     <button class="plain-button quick-filter filter-extra" type="button" id="quick-weekend" data-filter="weekend" aria-pressed="false">В выходные</button>
+    <button class="plain-button quick-filter filter-extra" type="button" id="quick-support-point" data-filter="supportPoint" aria-pressed="false">Есть наша точка поддержки</button>
     <div class="team-filters" role="group" aria-label="Наши атлеты">
       <button class="plain-button quick-filter" type="button" data-filter="teamWant" aria-describedby="team-activity-note" aria-pressed="false">Хотят наши атлеты</button>
       <button class="plain-button quick-filter" type="button" data-filter="teamRun" aria-describedby="team-activity-note" aria-pressed="false">Бегут наши атлеты</button>
@@ -539,17 +540,19 @@ function raceRow(race) {
     name.append(site);
   }
   title.append(name,make('span',{class:'race-org'},race.org||'Организатор уточняется'));
+  if (hasSupportPoint(race)) title.append(make('span',{class:'race-support-point'},'Наша точка поддержки'));
   const place=make('span',{class:'cell-place'},race.place);
   if (race.place!==names[race.region]) place.append(make('span',{class:'cell-region'},names[race.region]));
   const km=make('div',{class:'cell-distance'});
   km.append(make('span',{class:'type '+colors[race.kind]},kinds[race.kind]));
+  const options=raceOptions(race);
   if (race.km.length) {
     const list=make('ul',{class:'race-distances',role:'list'});
-    const emphasize=distanceIsFiltered();
+    const matches=distanceIsFiltered()?new Set(options.filter(option=>matchesSelectedCourse(race,option)).map(option=>option.km)):null;
     for (const distance of race.km) {
       const label=distanceLabel(distance).replace(' ','\u00a0');
       const line=make('li');
-      if (emphasize&&matchesDistance(distance)) {
+      if (matches?.has(distance)) {
         const match=make('mark',{class:'matching-distance'},label);
         match.prepend(make('span',{class:'sr-only'},'По фильтру: '));
         line.append(match);
@@ -566,7 +569,6 @@ function raceRow(race) {
   const detail=make('div',{class:'race-detail',id:detailId});
   detail.hidden=!opened.has(race.id);
   if (race.note) detail.append(make('p',{},race.note));
-  const options=raceOptions(race);
   detail.append(racePlanning(race,options));
   const favorite=makeSaveButton(race);
   function setDetailsOpen(expanded) {
@@ -630,7 +632,8 @@ function refresh() {
   drawFilterResults(visible.length);
   drawResultPreview();
   get('races').replaceChildren(...(visible.length?visible.map(raceRow):
-    [make('p',{class:'empty'},'В этой выборке нет забегов. Попробуйте изменить или сбросить фильтры.')]));
+    [make('p',{class:'empty'},quickFilters.has('supportPoint')?supportPointEmptyMessage():
+      'В этой выборке нет забегов. Попробуйте изменить или сбросить фильтры.')]));
 }
 for (const [i,month] of months.entries()) controls.month.append(make('option',{value:i+1},month));
 for (const [code,label] of Object.entries(names).sort((a,b)=>a[1].localeCompare(b[1],'ru'))) controls.region.append(make('option',{value:code},label));

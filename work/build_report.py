@@ -162,6 +162,7 @@ with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
             'source':evidence, 'site':public_site,
         }
         if detail:
+            assert type(detail.get('supportPoint', False)) is bool, (name, 'supportPoint')
             if 'trailTerrain' in detail:
                 terrain = detail['trailTerrain']
                 assert kind == 'T' and terrain.get('kind') in terrain_kinds, (name, terrain)
@@ -181,6 +182,7 @@ with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
                 assert date.fromisoformat(check['on']).isoformat() == check['on'], (name,check)
                 assert check['url'].startswith('https://'), (name,check)
             for option in detail.get('slots', []):
+                assert type(option.get('supportPoint', False)) is bool, (name, option, 'supportPoint')
                 assert 'region' not in option or option['region'] in names, (name,option)
                 assert option['km'] > 0 and ('price' not in option or option['price'] >= 0), (name,option)
                 assert option.get('audience') in (None,'kids'), (name,option)

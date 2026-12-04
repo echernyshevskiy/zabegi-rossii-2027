@@ -3,7 +3,7 @@ const quickFilters=new Set();
 let activeFilters=new Map();
 let filterOrder=[];
 const quickLabels={registration:'Регистрация открыта',registrationUpcoming:'Регистрация скоро откроется',
-  weekend:'В выходные',teamWant:'Хотят наши атлеты',teamRun:'Бегут наши атлеты'};
+  weekend:'В выходные',supportPoint:'Есть наша точка поддержки',teamWant:'Хотят наши атлеты',teamRun:'Бегут наши атлеты'};
 // Civil offsets for the regions in this edition.
 const raceUtcOffsets={
   KGD:'+02:00',AD:'+03:00',CR:'+03:00',DA:'+03:00',IVA:'+03:00',KB:'+03:00',KC:'+03:00',KDA:'+03:00',
@@ -127,7 +127,23 @@ function includesWeekend(race) {
 function quickMatches(race) {
   if (quickFilters.has('registration')&&registrationPresentation(race).state!=='open') return false;
   if (quickFilters.has('registrationUpcoming')&&!registrationPresentation(race).upcoming) return false;
+  if (quickFilters.has('supportPoint')&&!supportPointMatches(race)) return false;
   return (!quickFilters.has('weekend')||includesWeekend(race))&&matchesTeamFilters(race);
+}
+function hasSupportPoint(race) {
+  return race.detail?.supportPoint===true||Boolean(race.detail?.slots?.some(option=>option.supportPoint===true));
+}
+function matchesSelectedCourse(race,option) {
+  return option.audience!=='kids'&&matchesDistance(option.km)&&
+    (!quickFilters.has('supportPoint')||race.detail?.supportPoint===true||option.supportPoint===true);
+}
+function supportPointMatches(race) {
+  if (!distanceIsFiltered()||race.detail?.supportPoint===true) return hasSupportPoint(race);
+  return Boolean(race.detail?.slots?.some(option=>matchesSelectedCourse(race,option)));
+}
+function supportPointEmptyMessage() {
+  return races.some(hasSupportPoint)?'В этой выборке нет забегов с нашей точкой поддержки.':
+    'Точки поддержки пока не отмечены.';
 }
 function updateRegistrationClock() {
   const next=new Date();
@@ -217,7 +233,8 @@ get('back-to-filters').onclick=event=>{
 };
 function drawFilterResults(count) {
   const found='В подборке '+raceCount(count);
-  const empty=teamActivity===null&&(quickFilters.has('teamWant')||quickFilters.has('teamRun'))?
+  const empty=quickFilters.has('supportPoint')?supportPointEmptyMessage():
+    teamActivity===null&&(quickFilters.has('teamWant')||quickFilters.has('teamRun'))?
     'В этой выборке нет ваших отметок.':'По этим фильтрам забегов нет.';
   const text=!count?empty:count===races.length?found:found+' из '+races.length;
   const status=get('filter-results');
@@ -510,7 +527,7 @@ function courseDetails(race,slots) {
   const table=make('table',{role:'table'});
   const title=make('caption',{},caption);
   const filtered=distanceIsFiltered();
-  const matches=option=>!option.audience&&matchesDistance(option.km);
+  const matches=option=>matchesSelectedCourse(race,option);
   const sorted=filtered?[...slots].sort((a,b)=>Number(matches(b))-Number(matches(a))):slots;
   if (filtered&&slots.some(matches)&&slots.some(option=>!matches(option))) {
     title.append(make('span',{class:'course-filter-note'},'Подходящие дистанции в начале списка'));
@@ -530,6 +547,7 @@ function courseDetails(race,slots) {
     const name=make('th',{scope:'row',role:'rowheader'},optionLabel(option));
     if (match) name.prepend(make('span',{class:'sr-only'},'По фильтру: '));
     if (option.audience==='kids') name.append(make('span',{class:'course-audience'},'Детская дистанция'));
+    if (option.supportPoint===true) name.append(make('span',{class:'course-support-point'},'Наша точка поддержки'));
     name.append(make('span',{class:'option-save-feedback',role:'status'}));
     row.append(favorite,name);
     for (const [title,format] of columns) {
@@ -580,6 +598,7 @@ function racePlanning(race,slots) {
     registration.append(make('span',{class:'as-of'},deadline));
   }
   wrapper.append(registration);
+  if (info.supportPoint===true) wrapper.append(make('p',{class:'course-support-point'},'Наша точка поддержки для всего забега'));
   if (info.registrationNote) wrapper.append(make('p',{class:'subtle'},info.registrationNote));
   const actions=make('div',{class:'race-actions'});
   if (info.regUrl&&(state==='open'||info.regUrl!==race.site)) {

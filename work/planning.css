@@ -64,6 +64,7 @@
 .course-details tbody th{font-weight:600}
 .course-details td{white-space:nowrap}
 .course-audience{display:block;font-size:.74rem;font-weight:500;color:var(--muted)}
+.race-support-point,.course-support-point{display:block;color:var(--trail);font-size:.75rem;font-weight:650}
 .course-details .course-favorite{width:1%;padding:0 2px;vertical-align:middle}
 .course-details thead .course-favorite{text-align:center}
 .course-details tbody th,.course-details tbody td{vertical-align:middle}
