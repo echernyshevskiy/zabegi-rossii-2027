@@ -8,7 +8,9 @@ import json
 import re
 from urllib.parse import quote, urlsplit
 
-from pilot.check_sources import SOURCE_REGISTRY, configured_sources, event_url_key, race_name_key, location_key, reviewed_regulations
+from pilot.check_sources import (
+    SOURCE_REGISTRY, configured_sources, event_url_key, evidence_url, race_name_key, location_key, reviewed_regulations,
+)
 
 
 FIELD_NAMES = {
@@ -163,7 +165,8 @@ def field_observations(report, baselines, configured, verified_documents):
                 continue
             yield key, {'category': 'change', 'race_id': race['id'], 'race': name, 'field': field_name,
                         'start': race['dates'][0], 'subject': subject, 'current': field['baseline'],
-                        'observations': [dict(source=source.key, url=source.url, value=value, evidence=reason or field['evidence'],
+                        'observations': [dict(source=source.key, url=evidence_url(source, result), value=value,
+                                              evidence=reason or field['evidence'],
                                               rank=role_rank(field_name, source.key), decision=decision,
                                               slot_km=field.get('slot_km'), checked_at=result['checked_at'])]}
 

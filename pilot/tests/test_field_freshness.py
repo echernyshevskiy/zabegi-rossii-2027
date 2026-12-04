@@ -1,0 +1,88 @@
+import unittest
+from datetime import date
+
+from pilot.check_sources import configured_sources, load_baselines, make_field
+from pilot.field_freshness import confirmations, race_cells, render_freshness, update_freshness
+
+
+class FieldFreshnessChecks(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.baselines = load_baselines()
+        cls.sources = {source.key: source for source in configured_sources(cls.baselines)}
+
+    def result(self, source, day, *fields, **metadata):
+        return dict(source=source, race=self.sources[source].race, url=self.sources[source].url,
+                    checked_at=f'2026-12-{day:02d}T03:23:00Z', fields=fields, **metadata)
+
+    def update(self, *results, previous=None):
+        return update_freshness({'sources': results}, self.baselines, previous or {}, {})
+
+    def entries(self, state, source):
+        return [row for row in state['fields'].values() if row['source'] == source]
+
+    def test_failed_and_replayed_results_cannot_renew_a_field(self):
+        source = 'grut'
+        race = self.baselines[self.sources[source].race]
+        dates = make_field('date_range', race['dates'], race['dates'], 'programme')
+        registration = make_field('registration', race['state'], race['state'], 'registration')
+        morning = self.result(source, 4, dates, registration)
+        original = self.update(morning)
+        replay = self.update(dict(morning, reused=True), previous=original)
+        self.assertEqual(replay, original)
+        failed = self.update(self.result(source, 5, error='timeout'), previous=replay)
+        self.assertEqual(failed, original)
+        updated = self.update(self.result(source, 6, dates,
+                             make_field('registration_signal', 'available_slots', None, 'availability')),
+                             previous=failed)
+        by_field = {row['field']: row for row in self.entries(updated, source)}
+        self.assertIn('12-06', by_field['date_range']['last_confirmed']['at'])
+        self.assertIn('12-04', by_field['registration']['last_confirmed']['at'])
+        self.assertEqual(updated['history'], [])
+        self.assertIn('04.12.2026 · давно', render_freshness(updated, self.baselines, date(2026, 12, 15)))
+
+    def test_price_change_is_journaled_without_confirming_the_old_public_price(self):
+        source = 'russiarunning'
+        race = self.baselines[self.sources[source].race]
+        km, original_price = next(iter(race['prices'].items()))
+        def price(value):
+            return dict(make_field('price_rub', value, original_price, 'fee', subject=f'{km} км'), slot_km=km)
+
+        original = self.update(self.result(source, 4, price(original_price)))
+        newer = self.update(self.result(source, 5, price(original_price + 100)), previous=original)
+        record = self.entries(newer, source)[0]
+        self.assertEqual(record['last_observed']['value'], original_price + 100)
+        self.assertEqual(record['last_confirmed']['value'], original_price)
+        self.assertIn('12-04', record['last_confirmed']['at'])
+        self.assertEqual([(item['before'], item['after']) for item in newer['history']],
+                         [(original_price, original_price + 100)])
+        latest = self.update(self.result(source, 6, price(original_price + 100)), previous=newer)
+        self.assertEqual(latest['history'], newer['history'])
+        self.assertIn('расхождение', race_cells(race, [record], date(2026, 12, 6))[3])
+        changed_catalog = dict(race, slots=[dict(slot, price=original_price + 100)
+                                          if slot['km'] == km else slot for slot in race['slots']])
+        self.assertEqual(race_cells(changed_catalog, [record], date(2026, 12, 6))[3], '—')
+
+    def test_normalization_and_authoritative_sources(self):
+        source = 'wildtrail'
+        race = self.baselines[self.sources[source].race]
+        lengths = race['distances']
+        original = self.update(self.result(source, 4, make_field('distances_km', lengths, lengths, 'courses')))
+        reordered = self.update(self.result(source, 5,
+                                make_field('distances_km', list(map(float, reversed(lengths))), lengths, 'courses')),
+                                previous=original)
+        record = self.entries(reordered, source)[0]
+        self.assertIn('12-05', record['last_confirmed']['at'])
+        self.assertEqual(reordered['history'], [])
+        conflicting = dict(record, rank=3, last_confirmed=None,
+                           last_observed={'value': [99], 'at': record['last_observed']['at']})
+        self.assertEqual(confirmations([record, conflicting], lengths), (None, True))
+
+    def test_ambiguous_slot_list_and_midnight_do_not_confirm_times(self):
+        source = 'russiarunning-novgorod'
+        bad = make_field('slot_start', 'Данные не подтверждены', None, 'incomplete lineup', review=True)
+        value = '2027-02-13 00:00'
+        midnight = dict(make_field('slot_start', value, value, 'time'), slot_km=10)
+        good = dict(make_field('slot_start', '2027-02-13 11:00', '2027-02-13 11:00', 'time'), slot_km=10)
+        self.assertEqual(self.entries(self.update(self.result(source, 4, good, bad)), source), [])
+        self.assertEqual(self.entries(self.update(self.result(source, 5, midnight)), source), [])

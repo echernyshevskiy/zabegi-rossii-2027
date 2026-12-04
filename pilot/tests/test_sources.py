@@ -7,8 +7,9 @@ from unittest.mock import MagicMock, Mock, patch
 from urllib.error import HTTPError, URLError
 
 from pilot.check_sources import (
-    SOURCES, SourceError, configured_sources, extract_date, fetch, fetch_remote, load_baselines, parse_grut_page, parse_marathonec,
-    parse_heroleague, parse_kazan, parse_myrace, parse_russiarunning, parse_russiarunning_api, parse_runningcommunity, parse_wildtrail, run,
+    SOURCES, SourceError, check_source, configured_sources, extract_date, fetch, fetch_remote, load_baselines, parse_grut_page,
+    parse_heroleague, parse_kazan, parse_marathonec, parse_myrace, parse_russiarunning, parse_russiarunning_api,
+    parse_runningcommunity, parse_wildtrail, run,
 )
 
 
@@ -142,6 +143,76 @@ class SourceChecks(unittest.TestCase):
                 report = run(fixtures)
         self.assertIn('IncompleteRead', report['sources'][0]['error'])
         self.assertEqual(report['sources'][2]['status'], 'observed')
+
+    def test_evening_recovers_timeouts_and_keeps_the_morning_timestamp(self):
+        sources = SOURCES[:3]
+        grut = GRUT_PAGE.format(date='23–25 июля 2027', registration='Регистрация открыта').encode()
+        with patch('pilot.check_sources.configured_sources', return_value=sources):
+            def morning_fetch(source, *_):
+                if source.key == 'myrace':
+                    raise TimeoutError('upstream timed out')
+                if source.key == 'russiarunning':
+                    raise SourceError('registration page belongs to a different season')
+                return grut
+
+            with patch('pilot.check_sources.fetch', side_effect=morning_fetch):
+                morning = run(trigger='morning')
+            self.assertEqual(morning['status'], 'partial')
+            self.assertTrue(morning['sources'][0]['retryable'])
+            self.assertFalse(morning['sources'][1]['retryable'])
+            sample = (b'<div class="event-header"><a class="text-large">25 ' + 'апреля'.encode()
+                      + b' 2027</a><div class="heading-huge">City Trail 1 Izmailovo</div></div>')
+            with patch('pilot.check_sources.fetch', return_value=sample) as network:
+                evening = run(previous=morning, trigger='evening')
+            self.assertEqual(network.call_count, 1)
+            self.assertEqual(evening['attempted_sources'], ['myrace'])
+            self.assertEqual(evening['recovery'], 'selective')
+            self.assertEqual(evening['status'], 'partial')
+            self.assertEqual(evening['sources'][2], dict(morning['sources'][2], reused=True))
+            with patch('pilot.check_sources.fetch', side_effect=TimeoutError('unavailable')) as network:
+                full = run(previous=dict(morning, snapshot='changed'), trigger='evening')
+            self.assertEqual(network.call_count, 3)
+            self.assertEqual(full['status'], 'failed')
+            self.assertEqual(full['recovery'], 'full')
+
+    def test_evening_skips_a_good_morning_and_keeps_a_fallback_after_another_failure(self):
+        source = next(source for source in configured_sources(self.baselines) if source.key == 'russiarunning-109')
+        html = ('<div id="sub-header"><h1>Ультратрейл Тридцатка 2027</h1></div>'
+                '<div class="event-date">11 сентября 2027</div>').encode()
+        with patch('pilot.check_sources.configured_sources', return_value=(source,)):
+            with patch('pilot.check_sources.fetch', side_effect=[TimeoutError('slow'), html]):
+                morning = run(trigger='morning')
+            saved = morning['sources'][0]
+            self.assertEqual(saved['url'], source.url)
+            self.assertEqual(saved['evidence_url'], source.fallback.url)
+            self.assertEqual([field['field'] for field in saved['fields']], ['date_range'])
+            with patch('pilot.check_sources.fetch', side_effect=TimeoutError('also slow')):
+                evening = run(previous=morning, trigger='evening')
+            result = evening['sources'][0]
+            self.assertEqual(result['checked_at'], saved['checked_at'])
+            self.assertEqual(result['fields'], saved['fields'])
+            self.assertEqual(result['evening_error'], 'also slow')
+            with patch('pilot.check_sources.fetch') as network:
+                skipped = run(previous=dict(morning, sources=[dict(saved, retryable=False)]), trigger='evening')
+            network.assert_not_called()
+            self.assertEqual(skipped['status'], 'skipped')
+        old = html.replace('сентября 2027'.encode(), 'сентября 2026'.encode())
+        with patch('pilot.check_sources.fetch', side_effect=[SourceError('wrong content'), old]):
+            rejected = check_source(source, self.baselines[source.race], None)
+        self.assertEqual(rejected['status'], 'error')
+        self.assertIn('different season', rejected['fallback_error'])
+
+    def test_http_429_is_deferred_and_grut_allows_45_seconds(self):
+        source = next(source for source in SOURCES if source.key == 'grut')
+        opener = Mock()
+        opener.open.side_effect = HTTPError(source.url, 429, 'Busy', None, None)
+        with patch('pilot.check_sources.time.sleep') as delay:
+            with self.assertRaises(HTTPError):
+                fetch_remote(source, opener)
+        self.assertEqual(opener.open.call_count, 1)
+        self.assertEqual(opener.open.call_args.kwargs['timeout'], 45)
+        delay.assert_not_called()
+        self.assertEqual(next(item for item in SOURCES if item.key == 'rules').timeout, 45)
 
     def test_retry_when_content_length_exposes_truncated_response(self):
         source = SOURCES[0]

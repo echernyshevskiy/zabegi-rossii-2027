@@ -10,6 +10,11 @@ on:
         description: 'Сверка и обновление очереди, без создания черновика'
         type: boolean
         default: false
+      scan_mode:
+        description: 'Режим проверки источников'
+        type: choice
+        options: [manual, morning, evening]
+        default: manual
 
 permissions:
   contents: read
@@ -19,40 +24,12 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  check_backup:
-    if: ${{ github.event_name == 'schedule' && github.event.schedule == '23 16 * * *' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 3
-    permissions:
-      actions: read
-    outputs:
-      previous_success: ${{ steps.history.outputs.previous_success }}
-    steps:
-      - name: Look for a successful check today
-        id: history
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          moscow_day=$(TZ=Europe/Moscow date +%F)
-          utc_start=$(date -u -d "$moscow_day 00:00:00 +0300" +%FT%TZ)
-          if ! previous_run=$(gh api --method GET \
-            "repos/$GITHUB_REPOSITORY/actions/workflows/source-pilot.yml/runs" \
-            --raw-field "branch=$GITHUB_REF_NAME" \
-            --raw-field 'status=success' \
-            --raw-field "created=>=$utc_start" \
-            --jq '.workflow_runs[0].html_url // empty'); then
-            echo '::warning::Could not read run history. Running the backup check.'
-            exit 0
-          fi
-          if [[ -n "$previous_run" ]]; then
-            printf 'Резервная проверка пропущена. [Успешная проверка за сегодня](%s).\n' "$previous_run" >> "$GITHUB_STEP_SUMMARY"
-            echo 'previous_success=true' >> "$GITHUB_OUTPUT"
-          fi
   compare:
-    needs: check_backup
-    if: ${{ !cancelled() && needs.check_backup.outputs.previous_success != 'true' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 18
+    permissions:
+      contents: read
+      actions: read
     outputs:
       draft_id: ${{ steps.prepare.outputs.draft_id }}
       queue_ready: ${{ steps.prepare.outputs.queue_ready }}
@@ -67,17 +44,54 @@ jobs:
           cache-dependency-path: requirements-pilot.txt
       - run: python -m pip install -r requirements-pilot.txt
       - run: python -m unittest discover -s pilot/tests
+      - name: Select the run mode and find the morning report
+        id: scan
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CRON: ${{ github.event.schedule }}
+          MANUAL_MODE: ${{ inputs.scan_mode }}
+        run: |
+          mode="${MANUAL_MODE:-manual}"
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            mode=morning
+            [[ "$CRON" != '23 16 * * *' ]] || mode=evening
+          fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          if [[ "$mode" == evening ]]; then
+            python -m pilot.reliability_history --repo "$GITHUB_REPOSITORY" --branch "$GITHUB_REF_NAME" \
+              --morning-output .pilot/morning-report.json
+          fi
       - name: Compare against the published snapshot
-        run: python pilot/check_sources.py
+        env:
+          SCAN_MODE: ${{ steps.scan.outputs.mode }}
+        run: python pilot/check_sources.py --trigger "$SCAN_MODE" --morning-report .pilot/morning-report.json
+      - name: Record the scan outcome
+        id: scan_outcome
+        if: hashFiles('.pilot/report.json') != '' && !cancelled()
+        run: |
+          jq -r '"status=" + .status' .pilot/report.json >> "$GITHUB_OUTPUT"
+          if [[ "$(jq -r .recovery .pilot/report.json)" == full ]]; then
+            echo '::warning::No compatible morning report. Running the full evening check.'
+            echo 'Вечером выполнена полная сверка. Совместимого утреннего отчёта за сегодня нет.' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Record partial source coverage
+        if: steps.scan_outcome.outputs.status == 'partial' && !cancelled()
+        run: echo '::warning::Some sources are unavailable. Successful observations are retained.'
+      - name: Record skipped backup
+        if: steps.scan_outcome.outputs.status == 'skipped' && !cancelled()
+        run: echo 'Вечерний резерв пропущен. В утренней сверке нет временных сбоев для повторной проверки.' >> "$GITHUB_STEP_SUMMARY"
       - name: Read the saved review queue
         id: saved_queue
-        if: hashFiles('.pilot/report.json') != '' && !cancelled()
+        if: steps.scan_outcome.outputs.status != '' && steps.scan_outcome.outputs.status != 'skipped' && !cancelled()
         run: |
           ref=refs/heads/pilot/review-state
           state="$(git ls-remote --heads origin "$ref")"
           if [[ -n "$state" ]]; then
             git fetch --no-tags origin "$ref"
             git show FETCH_HEAD:queue.json > .pilot/previous-queue.json
+            if git cat-file -e FETCH_HEAD:freshness.json; then
+              git show FETCH_HEAD:freshness.json > .pilot/previous-freshness.json
+            fi
             git rev-parse FETCH_HEAD > .pilot/review-base.txt
           else
             printf 'initial\n' > .pilot/review-base.txt
@@ -99,7 +113,10 @@ jobs:
         uses: actions/upload-artifact@v6
         with:
           name: source-pilot-report
-          path: .pilot/
+          path: |
+            .pilot/
+            !.pilot/morning-report.json
+            !.pilot/previous-freshness.json
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 30
@@ -138,13 +155,15 @@ jobs:
           fi
           cp .pilot/review-state.json queue.json
           cp .pilot/review-queue.md README.md
-          git add -- queue.json README.md
+          cp .pilot/freshness.json .pilot/freshness.md .
+          git add -- queue.json README.md freshness.json freshness.md
           if ! git diff --cached --quiet; then
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
               commit -m 'Update catalog review queue'
             git push origin "HEAD:$ref"
           fi
           printf '[Последняя очередь решений](%s/%s/tree/pilot/review-state)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" >> "$GITHUB_STEP_SUMMARY"
+          printf '\n[Свежесть полей](%s/%s/blob/pilot/review-state/freshness.md)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" >> "$GITHUB_STEP_SUMMARY"
   reliability:
     needs: compare
     if: ${{ !cancelled() }}

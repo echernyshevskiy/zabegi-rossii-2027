@@ -4,11 +4,13 @@ import argparse
 import hashlib
 import json
 from collections import defaultdict
+from datetime import date, datetime
 from math import isfinite
 from pathlib import Path
 
 from pilot.catalog_patch import propose_approved
-from pilot.check_sources import ROOT, SOURCES, load_baselines, price_change_needs_review
+from pilot.check_sources import MOSCOW, ROOT, SOURCES, load_baselines, price_change_needs_review
+from pilot.field_freshness import render_freshness, update_freshness
 from pilot.review_queue import FIELD_NAMES, render_queue, safe_link, table_cell, update_queue
 
 
@@ -66,6 +68,15 @@ def render_summary(report, proposed, run_url='', *, queue=None, blocked=()):
     if queue is None:
         queue, _ = update_queue(report, load_baselines(), {}, {})
     summary = ['## Сравнение с опубликованным календарём', '']
+    statuses = {'complete': 'Сверка источников завершена', 'partial': 'Сверка частичная',
+                'failed': 'Все источники недоступны', 'skipped': 'Резервный прогон пропущен'}
+    if status := statuses.get(report.get('status')):
+        summary.extend([f'**{status}.**', ''])
+    if report.get('recovery') == 'selective':
+        summary.extend([
+            f"Вечером повторно проверено источников — **{len(report['attempted_sources'])}**. "
+            f"Из утренней сверки сохранено результатов — **{len(report['reused_sources'])}**.", '',
+        ])
     if coverage := report.get('coverage'):
         checks = coverage['check_status']
         summary.extend([
@@ -99,7 +110,17 @@ def render_summary(report, proposed, run_url='', *, queue=None, blocked=()):
         summary.append(f"| {table_cell(label)} | {statuses[status]} | {' | '.join(map(str, counts))} |")
     if errors := [result for result in report['sources'] if 'error' in result]:
         summary.extend(['', '### Ошибки источников', ''])
-        summary.extend(f"- {table_cell(result['source'])}. {table_cell(result['error'])}." for result in errors)
+        for result in errors:
+            message = table_cell(result['error'])
+            if result.get('fallback_error'):
+                message += f". Резервная страница также не прочитана ({table_cell(result['fallback_error'])})"
+            summary.append(f"- {table_cell(result['source'])}. {message}.")
+    if recovered := [result for result in report['sources'] if result.get('primary_error')]:
+        summary.extend(['', '### Даты с резервных страниц', ''])
+        for result in recovered:
+            url = safe_link(result.get('evidence_url', ''))
+            link = f' [Резервная страница]({url})' if url else ''
+            summary.append(f"- {table_cell(result['source'])}. Ошибка API ({table_cell(result['primary_error'])}).{link}")
     summary.extend(['', '</details>', ''])
     return '\n'.join(summary)
 
@@ -108,6 +129,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--report', type=Path, default=Path('.pilot/report.json'))
     parser.add_argument('--previous-queue', type=Path, default=Path('.pilot/previous-queue.json'))
+    parser.add_argument('--previous-freshness', type=Path, default=Path('.pilot/previous-freshness.json'))
     parser.add_argument('--decisions', type=Path, default=ROOT / 'pilot/review_decisions.json')
     parser.add_argument('--out-dir', type=Path, default=Path('.pilot'))
     parser.add_argument('--run-url', default='')
@@ -120,10 +142,13 @@ def main():
     decisions = json.loads(args.decisions.read_text(encoding='utf-8'))
     baselines = load_baselines()
     queue, fresh = update_queue(report, baselines, previous, decisions)
+    before = json.loads(args.previous_freshness.read_text(encoding='utf-8')) if args.previous_freshness.exists() else {}
+    freshness = update_freshness(report, baselines, before, queue['document_revisions'])
+    today = date.fromisoformat(report['day']) if report.get('day') else datetime.now(MOSCOW).date()
     details = json.loads((ROOT / 'work/race_details.json').read_text(encoding='utf-8-sig'))
     races = (ROOT / 'work/races.txt').read_text(encoding='utf-8-sig')
     proposed, blocked = [], []
-    if not args.queue_only:
+    if not args.queue_only and report.get('status') not in ('failed', 'skipped'):
         proposed = propose_prices(report, details, queue=queue, baselines=baselines)
         races, approved, blocked = propose_approved(queue, fresh, baselines, races, details)
         proposed.extend(approved)
@@ -131,7 +156,10 @@ def main():
     (args.out_dir / 'summary.md').write_text(render_summary(report, proposed, args.run_url, queue=queue, blocked=blocked),
                                             encoding='utf-8')
     (args.out_dir / 'review-state.json').write_text(json.dumps(queue, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    (args.out_dir / 'review-queue.md').write_text(render_queue(queue), encoding='utf-8')
+    (args.out_dir / 'review-queue.md').write_text(
+        render_queue(queue) + '\n[Свежесть полей календаря](freshness.md)\n', encoding='utf-8')
+    (args.out_dir / 'freshness.json').write_text(json.dumps(freshness, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    (args.out_dir / 'freshness.md').write_text(render_freshness(freshness, baselines, today), encoding='utf-8')
     outputs = tuple(args.out_dir / name for name in ('race_details.json', 'races.txt', 'draft-key.txt'))
     if proposed:
         outputs[0].write_text(json.dumps(details, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

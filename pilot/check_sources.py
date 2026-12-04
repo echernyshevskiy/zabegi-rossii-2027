@@ -11,11 +11,12 @@ from collections import Counter
 from collections.abc import Callable
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
-from datetime import date, datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 from functools import partial
 from http.client import HTTPException, IncompleteRead
 from io import BytesIO
 from pathlib import Path
+from socket import EAI_AGAIN, gaierror
 from urllib.error import HTTPError, URLError
 from urllib.parse import urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -31,6 +32,8 @@ from work.course_data import catalog_distances
 
 SOURCE_REGISTRY = json.loads((ROOT / 'pilot/source_registry.json').read_text(encoding='utf-8'))
 MAX_BYTES = 5_000_000
+MOSCOW = timezone(timedelta(hours=3))
+TEMPORARY_HTTP = {408, 429, 500, 502, 503, 504}
 MONTHS = 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split()
 ENGLISH_MONTHS = 'january february march april may june july august september october november december'.split()
 DATE_PATTERN = rf'(?<!\d)(\d{{1,2}})(?:\s*[-–—]\s*\d{{1,2}})*\s+({"|".join(MONTHS)})\s+(\d{{4}})\b'
@@ -589,12 +592,22 @@ class Source:
     media_type: str
     parse: Callable[[bytes, dict], list[dict]]
     checks: tuple[str, ...]
+    timeout: int = 20
+    fallback: 'Source | None' = None
 
 
-def russiarunning_api_source(key, race, code):
+def parse_registration_page(data, baseline, *, identity):
+    page = BeautifulSoup(data, 'html.parser')
+    require_title(visible_text(page.select_one('#sub-header h1')), identity)
+    return [show_date(visible_text(page.select_one('.event-date')), baseline)]
+
+
+def russiarunning_api_source(key, race, code, html_identity=None):
     url = f'https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode={code}'
+    fallback = Source(key, race, f'https://events.run-rus.com/event/{code}', 'text/html',
+                      partial(parse_registration_page, identity=html_identity), ('date_range',)) if html_identity else None
     return Source(key, race, url, 'application/json', partial(parse_russiarunning_api, code=code),
-                  ('date_range', 'slot_start', 'registration_window', 'registration'))
+                  ('date_range', 'slot_start', 'registration_window', 'registration'), fallback=fallback)
 
 
 def reviewed_regulations():
@@ -625,9 +638,9 @@ SOURCES = (
     Source('russiarunning', 'Арктический марафон', 'https://events.run-rus.com/event/ArcticMarathon_2027',
            'text/html', parse_russiarunning, ('date_range', 'price_rub', 'registration')),
     Source('grut', 'Golden Ring Ultra Trail 100', 'https://goldenultra.ru/grut/ru', 'text/html', parse_grut_page,
-           ('date_range', 'registration')),
+           ('date_range', 'registration'), timeout=45),
     Source('rules', 'Golden Ring Ultra Trail 100', 'https://goldenultra.ru/files/regulations/grut_regulation.pdf',
-           'application/pdf', parse_grut_rules, ('date_range', 'km', 'ascent_m')),
+           'application/pdf', parse_grut_rules, ('date_range', 'km', 'ascent_m'), timeout=45),
     Source('wildtrail', 'Dagestan Wild Trail', 'https://wildtrail.ru/dwt/', 'text/html', parse_wildtrail,
            ('date_range', 'distances_km', 'registration')),
     Source('runningcommunity', 'СберПрайм Московский марафон', 'https://runc.run/', 'text/html', parse_runningcommunity,
@@ -653,7 +666,7 @@ def load_baselines():
             result[name] = {'id': int(race_id), 'dates': ['2027-' + start, '2027-' + (end or start)], 'slots': slots,
                             'distances': catalog_distances(distances, slots),
                             'prices': {slot['km']: slot['price'] for slot in slots if 'price' in slot},
-                            'state': detail.get('state'), 'place': place,
+                            'state': detail.get('state'), 'place': place, 'registration_check': detail.get('registrationCheck'),
                             'links': [evidence, *site, detail.get('regUrl'), detail.get('dataUrl'), detail.get('profile')]}
     return result
 
@@ -661,7 +674,7 @@ def load_baselines():
 def configured_sources(baselines):
     names = {race['id']: name for name, race in baselines.items()}
     russiarunning = (
-        russiarunning_api_source(event.get('key', f'russiarunning-{key}'), names[int(key)], event['code'])
+        russiarunning_api_source(event.get('key', f'russiarunning-{key}'), names[int(key)], event['code'], event.get('html_identity'))
         for key, event in SOURCE_REGISTRY['platform_events'].items() if int(key) in names
     )
     regulations = (
@@ -680,7 +693,7 @@ def fetch_remote(source, opener):
                                            'Accept': ', '.join(sorted(accepted_types))})
     for attempt in range(2):
         try:
-            with opener.open(request, timeout=20) as reader:
+            with opener.open(request, timeout=source.timeout) as reader:
                 media_type = reader.headers.get_content_type()
                 if reader.status != 200 or media_type not in accepted_types:
                     raise SourceError(f'unexpected HTTP {reader.status} or content type {media_type}')
@@ -691,15 +704,12 @@ def fetch_remote(source, opener):
                     if len(data) < expected:
                         raise IncompleteRead(data, expected - len(data))
                 return data
-        except HTTPError as error:
-            error.close()
-            if attempt or error.code not in (500, 502, 503, 504):
-                raise
-        except URLError as error:
-            if attempt or not isinstance(error.reason, (TimeoutError, ConnectionError)):
-                raise
-        except (TimeoutError, ConnectionError, IncompleteRead):
-            if attempt:
+        except (URLError, OSError, IncompleteRead) as error:
+            if isinstance(error, HTTPError):
+                error.close()
+                if error.code == 429:
+                    raise
+            if attempt or not is_temporary(error):
                 raise
         time.sleep(3)
 
@@ -717,6 +727,22 @@ def fetch(source, opener, fixture_dir):
     return data
 
 
+def is_temporary(error):
+    if isinstance(error, HTTPError):
+        return error.code in TEMPORARY_HTTP
+    if isinstance(error, URLError):
+        return is_temporary(error.reason)
+    if isinstance(error, gaierror):
+        return error.errno == EAI_AGAIN
+    return isinstance(error, (TimeoutError, ConnectionError, IncompleteRead))
+
+
+def evidence_url(source, result):
+    if source.fallback and result.get('evidence_url') == source.fallback.url:
+        return source.fallback.url
+    return source.url
+
+
 def source_checks(source, result):
     decisions = {}
     for field in source.checks:
@@ -731,28 +757,83 @@ def source_checks(source, result):
     return decisions
 
 
-def run(fixture_dir=None):
+def snapshot_signature():
+    paths = ('work/races.txt', 'work/race_details.json', 'work/course_data.py',
+             'pilot/source_registry.json', 'pilot/check_sources.py')
+    return hashlib.sha256(b''.join(hashlib.sha256((ROOT / path).read_bytes()).digest() for path in paths)).hexdigest()
+
+
+def recovery_sources(previous, source_list, *, day, snapshot, input_kind):
+    if (not isinstance(previous, dict) or previous.get('trigger') != 'morning' or previous.get('day') != day
+            or previous.get('snapshot') != snapshot or previous.get('input') != input_kind):
+        return None
+    entries = previous.get('sources')
+    if not isinstance(entries, list) or not all(isinstance(entry, dict) for entry in entries):
+        return None
+    expected = {(source.key, source.url, source.race) for source in source_list}
+    identities = {(item.get('source'), item.get('url'), item.get('race')) for item in entries}
+    if (identities != expected or len(entries) != len(expected)
+            or not all(isinstance(item.get('checked_at'), str) and isinstance(item.get('checks'), dict)
+                       and item.get('status') in ('observed', 'partial', 'error')
+                       and (isinstance(item.get('fields'), list) or isinstance(item.get('error'), str))
+                       for item in entries)):
+        return None
+    return {item['source']: item for item in entries}
+
+
+def check_source(source, baseline, fixture_dir):
+    result = {'source': source.key, 'race': source.race, 'url': source.url,
+              'checked_at': datetime.now(timezone.utc).isoformat()}
+    errors = (ValueError, HTTPException, URLError, OSError, PdfReadError)
+    opener = build_opener(NoRedirect())
+    try:
+        data = fetch(source, opener, fixture_dir)
+        result['sha256'] = hashlib.sha256(data).hexdigest()
+        result['fields'] = source.parse(data, baseline)
+    except errors as error:
+        result['error'] = normalize(str(error))[:240]
+        result['retryable'] = is_temporary(error)
+        if source.fallback and fixture_dir is None:
+            try:
+                fallback = source.fallback
+                data = fetch(fallback, opener, fixture_dir)
+                fields = fallback.parse(data, baseline)
+                result.update(fields=fields, evidence_url=fallback.url, sha256=hashlib.sha256(data).hexdigest(),
+                              primary_error=result.pop('error'))
+            except errors as fallback_error:
+                result['fallback_error'] = normalize(str(fallback_error))[:240]
+                result['retryable'] |= is_temporary(fallback_error)
+    result['checks'] = source_checks(source, result)
+    result['status'] = ('error' if 'error' in result else
+                        'partial' if result.get('primary_error') or any(value != 'observed' for value in result['checks'].values())
+                        else 'observed')
+    return result
+
+
+def run(fixture_dir=None, *, previous=None, trigger='manual'):
     baselines = load_baselines()
     sources = configured_sources(baselines)
-
-    def check(source):
-        result = {'source': source.key, 'race': source.race, 'url': source.url,
-                  'checked_at': datetime.now(timezone.utc).isoformat()}
-        try:
-            opener = build_opener(NoRedirect())
-            data = fetch(source, opener, fixture_dir)
-            result['sha256'] = hashlib.sha256(data).hexdigest()
-            baseline = baselines if source.race is None else baselines[source.race]
-            result['fields'] = source.parse(data, baseline)
-        except (ValueError, HTTPException, URLError, OSError, PdfReadError) as error:
-            result['error'] = normalize(str(error))[:240]
-        result['checks'] = source_checks(source, result)
-        result['status'] = ('error' if 'error' in result else
-                            'partial' if any(value != 'observed' for value in result['checks'].values()) else 'observed')
-        return result
+    day = datetime.now(MOSCOW).date().isoformat()
+    snapshot = snapshot_signature()
+    input_kind = 'fixtures' if fixture_dir else 'live'
+    morning = recovery_sources(previous, sources, day=day, snapshot=snapshot, input_kind=input_kind) if trigger == 'evening' else None
+    selected = [source for source in sources if morning is None or morning[source.key].get('retryable') is True]
 
     with ThreadPoolExecutor(max_workers=4) as executor:
-        results = list(executor.map(check, sources))
+        observed = dict(zip((source.key for source in selected), executor.map(
+            lambda source: check_source(source, baselines if source.race is None else baselines[source.race], fixture_dir),
+            selected,
+        )))
+    results = []
+    for source in sources:
+        current = observed.get(source.key)
+        saved = morning.get(source.key) if morning else None
+        if current is None:
+            results.append(dict(saved, reused=True))
+        elif 'error' in current and saved and 'error' not in saved:
+            results.append(dict(saved, reused=True, evening_error=current['error'], evening_checked_at=current['checked_at']))
+        else:
+            results.append(current)
     decisions = Counter(field['decision'] for result in results for field in result.get('fields', ()))
     coverage = {
         'catalog_races': len(baselines),
@@ -760,20 +841,41 @@ def run(fixture_dir=None):
         'source_status': dict(Counter(result['status'] for result in results)),
         'check_status': dict(Counter(status for result in results for status in result['checks'].values())),
     }
-    return {'mode': 'compare_only', 'input': 'fixtures' if fixture_dir else 'live', 'sources': results,
-            'failed': coverage['source_status'].get('error', 0), 'decisions': dict(decisions), 'coverage': coverage}
+    failed = coverage['source_status'].get('error', 0)
+    if not selected:
+        status = 'skipped'
+    elif failed == len(sources):
+        status = 'failed'
+    elif failed or any(result.get('primary_error') or result.get('evening_error') for result in results):
+        status = 'partial'
+    else:
+        status = 'complete'
+    recovery = 'selective' if morning is not None else 'full' if trigger == 'evening' else None
+    return {'mode': 'compare_only', 'input': input_kind, 'sources': results, 'failed': failed, 'status': status,
+            'trigger': trigger, 'day': day, 'snapshot': snapshot, 'recovery': recovery,
+            'attempted_sources': list(observed), 'reused_sources': [item['source'] for item in results if item.get('reused')],
+            'decisions': dict(decisions), 'coverage': coverage}
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=Path('.pilot/report.json'))
     parser.add_argument('--fixtures', type=Path, help='Read prepared samples instead of the network')
+    parser.add_argument('--trigger', choices=('manual', 'morning', 'evening'), default='manual')
+    parser.add_argument('--morning-report', type=Path)
     args = parser.parse_args()
-    report = run(args.fixtures)
+    previous = None
+    if args.morning_report and args.morning_report.is_file():
+        try:
+            previous = json.loads(args.morning_report.read_text(encoding='utf-8'))
+        except (OSError, ValueError):
+            print('The morning report is unreadable; using a full evening check.', file=sys.stderr)
+    report = run(args.fixtures, previous=previous, trigger=args.trigger)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    print(json.dumps({'failed': report['failed'], **report['decisions'], 'coverage': report['coverage']}, ensure_ascii=False))
-    return bool(report['failed'])
+    print(json.dumps({'status': report['status'], 'failed': report['failed'], **report['decisions'], 'coverage': report['coverage']},
+                     ensure_ascii=False))
+    return report['status'] == 'failed'
 
 
 if __name__ == '__main__':
