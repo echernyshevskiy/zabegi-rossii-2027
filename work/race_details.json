@@ -1115,22 +1115,40 @@
   "Золотая Чукотка Ультра": {
     "state": "open",
     "regUrl": "https://myrace.info/events/2161",
+    "regulationUrl": "https://myrace.info/static/236f988c-339f-47c7-a50e-0a06595eac62.pdf",
+    "regulationDraft": true,
+    "deadline": "2027-07-15",
+    "deadlineTime": "23:59",
+    "useSlotDistances": true,
     "slots": [
       {
         "km": 13,
-        "price": 12000
+        "price": 12000,
+        "ascent": 305,
+        "limit": 240
       },
       {
-        "km": 30,
-        "price": 12000
+        "km": 28,
+        "nominalKm": 30,
+        "price": 12000,
+        "ascent": 540,
+        "limit": 420
       },
       {
         "km": 40,
-        "price": 12000
+        "price": 12000,
+        "ascent": 630,
+        "limit": 480
       }
     ],
     "registrationNote": "Взнос для приезжих без проживания и трансфера. Для жителей Чукотки регистрация бесплатная. Трансфер через лиман оплачивается отдельно.",
-    "gear": "Для выдачи номера требуются медицинская справка и страховой полис."
+    "terrain": "Тундра и горы Золотогорья. На 13 км есть подъём на гору Большая, на 40 км — на Ровную и Сторожевую.",
+    "startPoint": "Угольные Копи, ул. Парковая, строение 3.",
+    "gear": "Для выдачи номера требуются медицинская справка и страховой полис. Список обязательной экипировки зависит от дистанции и указан в положении.",
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://prochukotku.ru/news/sport/ekstremalnyy_treyl_po_zolotogoryu_vnov_proydyet_na_chukotke/"
+    }
   },
   "Riekkalansaari Ultra Trail": {
     "state": "open",

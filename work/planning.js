@@ -437,8 +437,10 @@ function slotSchedule(option) {
 function optionName(option) {return option.name||distanceLabel(option.km);}
 function optionLabel(option) {
   const name=optionName(option);
-  return option.name&&option.nominalKm!==undefined&&option.nominalKm!==option.km
-    ? name+' · '+distanceLabel(option.km) : name;
+  if (option.nominalKm===undefined||option.nominalKm===option.km) return name;
+  return option.name
+    ? name+' · '+distanceLabel(option.km)
+    : name+' (при регистрации '+distanceLabel(option.nominalKm)+')';
 }
 function raceOptions(race) {
   const listed=race.detail?.slots||[];
