@@ -50,7 +50,8 @@ class DraftChecks(unittest.TestCase):
         self.assertIn('Empty response', summary)
 
     def test_stale_price_missing_price_and_zero_do_not_make_a_draft(self):
-        for changes in ({'old': 3999}, {'old': None}, {'new': 0}, {'new': 4000}, {'new': False}):
+        for changes in ({'old': 3999}, {'old': None}, {'new': 0}, {'new': 4000}, {'new': False},
+                        {'new': 40000}, {'new': 399}):
             with self.subTest(changes=changes):
                 self.assertEqual(propose_prices(report_for(**changes), self.details), [])
                 self.assertEqual(self.details[MYRACE.race]['slots'][0]['price'], 4000)

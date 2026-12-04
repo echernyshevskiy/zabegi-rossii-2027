@@ -1,13 +1,14 @@
 import json
 import tempfile
 import unittest
+from http.client import IncompleteRead
 from pathlib import Path
-from unittest.mock import Mock, patch
+from unittest.mock import MagicMock, Mock, patch
 from urllib.error import HTTPError, URLError
 
 from pilot.check_sources import (
     SOURCES, SourceError, extract_date, fetch_remote, load_baselines, parse_grut_page, parse_marathonec,
-    parse_heroleague, parse_myrace, parse_runningcommunity, parse_wildtrail, run,
+    parse_heroleague, parse_myrace, parse_russiarunning, parse_russiarunning_api, parse_runningcommunity, parse_wildtrail, run,
 )
 
 
@@ -76,7 +77,7 @@ class SourceChecks(unittest.TestCase):
         fields = self.grut('23–25 июля 2027 года', '')
         self.assertEqual((fields[1]['observed'], fields[1]['decision']), ('missing', 'review'))
 
-    def test_login_and_partial_data_are_rejected(self):
+    def test_login_is_rejected_and_partial_prices_preserve_the_date(self):
         baseline = self.baselines['City Trail 1 Izmailovo']
         with self.assertRaisesRegex(SourceError, 'event header is missing'):
             parse_myrace(b'<h1>Login</h1>', baseline)
@@ -85,8 +86,29 @@ class SourceChecks(unittest.TestCase):
                   '<div class="event-details__title">Активности</div><div class="block-text">'
                   '<div class="event-details-amount"><div>Basic</div><div>4000 руб</div></div>'
                   '</div></div>')
-        with self.assertRaisesRegex(SourceError, 'incomplete'):
-            parse_myrace(sample, baseline)
+        fields = parse_myrace(sample, baseline)
+        self.assertEqual(fields[0]['decision'], 'unchanged')
+        self.assertEqual((fields[1]['field'], fields[1]['decision']), ('price_rub', 'review'))
+        self.assertIn('incomplete', fields[1]['evidence'])
+
+    def test_arctic_does_not_round_unrelated_lengths_into_existing_slots(self):
+        baseline = self.baselines['Арктический марафон']
+        rows = ''.join(f'<tr class="info"><td><b class="event-name">{name}</b></td>'
+                       f'<td class="text-center"><span class="main-color">{price} ₽</span></td></tr>'
+                       for name, price in [('3000 м', 1200), ('10 км', 1500), ('21,0975 км', 1700),
+                                           ('42,195 км', 2100)])
+        template = ('<div id="sub-header"><h1>Арктический марафон 2027</h1></div>'
+                    '<p class="event-date">3 июля 2027</p><div class="distance-registration">'
+                    '<table class="registration">{}</table></div>')
+        fields = parse_russiarunning(template.format(rows), baseline)
+        self.assertEqual([field['slot_km'] for field in fields if field['field'] == 'price_rub'], [3, 10, 21.1, 42.2])
+        for corrupted in (rows.replace('10 км', '9,98 км'), rows.replace('1500 ₽', '')):
+            fields = parse_russiarunning(template.format(corrupted), baseline)
+            self.assertEqual(fields[0]['decision'], 'unchanged')
+            self.assertEqual(fields[1]['decision'], 'review')
+            self.assertNotIn('slot_km', fields[1])
+        fields = parse_russiarunning(template.format(rows.replace('1500 ₽', '15000 ₽')), baseline)
+        self.assertEqual(next(field['decision'] for field in fields if field.get('slot_km') == 10), 'review')
 
     def test_source_failures_do_not_stop_independent_checks(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -98,6 +120,67 @@ class SourceChecks(unittest.TestCase):
         self.assertEqual(report['failed'], len(SOURCES) - 1)
         self.assertEqual(report['decisions'], {'unchanged': 1, 'candidate': 1})
         self.assertIn('empty response', report['sources'][0]['error'])
+        self.assertEqual(report['coverage']['source_status'], {'error': len(SOURCES) - 1, 'observed': 1})
+        self.assertEqual(report['coverage']['check_status']['observed'], 2)
+
+    def test_truncated_http_cannot_abort_later_sources(self):
+        import pilot.check_sources as pilot
+        original = pilot.fetch
+        with tempfile.TemporaryDirectory() as folder:
+            fixtures = Path(folder)
+            (fixtures / 'grut.source').write_text(
+                GRUT_PAGE.format(date='23–25 июля 2027', registration='Регистрация открыта'), encoding='utf-8')
+
+            def response(source, opener, fixture_dir):
+                if source.key == 'myrace':
+                    raise IncompleteRead(b'partial', 150)
+                return original(source, opener, fixture_dir)
+
+            with patch('pilot.check_sources.fetch', side_effect=response):
+                report = run(fixtures)
+        self.assertIn('IncompleteRead', report['sources'][0]['error'])
+        self.assertEqual(report['sources'][2]['status'], 'observed')
+
+    def test_retry_when_content_length_exposes_truncated_response(self):
+        source = SOURCES[0]
+        opener = MagicMock()
+        reader = opener.open.return_value.__enter__.return_value
+        reader.status = 200
+        reader.headers.get_content_type.return_value = 'text/html'
+        reader.headers.get.return_value = '8'
+        reader.read.side_effect = [b'short', b'restored']
+        with patch('pilot.check_sources.time.sleep') as delay:
+            self.assertEqual(fetch_remote(source, opener), b'restored')
+        self.assertEqual(opener.open.call_count, 2)
+        delay.assert_called_once_with(3)
+
+    def test_registration_api_requires_complete_slots_before_saying_soldout(self):
+        race = {'name': 'Дневной старт', 'code': 'trail-15', 'distance': 15, 'disciplineCode': 'trail',
+                'raceDate': '2027-02-14T10:30:00', 'isParticipantLimitReached': True,
+                'availableRegistrationsCount': 0, 'disableRegistration': False,
+                'registrationOpenDate': '2026-11-30T09:00:00', 'registrationCloseDate': '2027-02-08T20:59:00'}
+        night = dict(race, name='Ночной старт', code='night-15', raceDate='2027-02-13T22:30:00')
+        baseline = {'dates': ['2027-02-13', '2027-02-14'], 'state': 'open',
+                    'slots': [{'km': 15, 'time': '11:00', 'date': '2027-02-14'},
+                              {'km': 15, 'time': '22:30', 'date': '2027-02-13'}]}
+        event = {'code': 'NOVGORODICE2027', 'beginDate': '2027-02-13T22:30:00', 'endDate': '2027-02-14T14:00:00'}
+
+        def observations(rows, **changes):
+            sample = dict(event, races=rows, **changes)
+            return parse_russiarunning_api(json.dumps(sample), baseline, code='NOVGORODICE2027')
+
+        fields = observations([race, night])
+        self.assertEqual([field['decision'] for field in fields if field['field'] == 'slot_start'],
+                         ['candidate', 'unchanged'])
+        self.assertEqual((fields[-1]['observed'], fields[-1]['decision']), ('soldout', 'candidate'))
+        for rows in ([race], [race, dict(night, code=race['code'])]):
+            fields = observations(rows)
+            self.assertEqual(fields[0]['decision'], 'unchanged')
+            self.assertEqual(fields[-1]['decision'], 'review')
+        conflict = observations([race, dict(night, availableRegistrationsCount=5)])[-1]
+        self.assertEqual((conflict['field'], conflict['decision']), ('registration_signal', 'review'))
+        with self.assertRaisesRegex(SourceError, 'event code'):
+            parse_russiarunning_api(json.dumps(dict(event, code='NOVGORODICE2026')), baseline, code='NOVGORODICE2027')
 
     def test_retry_is_limited_to_transient_errors(self):
         source = SOURCES[0]

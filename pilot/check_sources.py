@@ -11,6 +11,8 @@ from collections import Counter
 from collections.abc import Callable
 from dataclasses import dataclass
 from datetime import date, datetime, timezone
+from functools import partial
+from http.client import HTTPException, IncompleteRead
 from io import BytesIO
 from pathlib import Path
 from urllib.error import HTTPError, URLError
@@ -93,8 +95,16 @@ def make_field(field, observed, baseline, proof, subject='event', *, review=Fals
             'baseline': baseline, 'decision': decision, 'evidence': normalize(proof)[:180]}
 
 
+def price_change_needs_review(current, value):
+    return current is not None and value != current and not (current <= value * 2 and value <= current * 2)
+
+
 def check_price(text, baseline, km, subject):
-    field = make_field('price_rub', price_value(text), baseline['prices'].get(km), text, subject)
+    value = price_value(text)
+    current = baseline['prices'].get(km)
+    suspicious = price_change_needs_review(current, value)
+    proof = f'{text} — изменение более чем вдвое или смена бесплатного взноса' if suspicious else text
+    field = make_field('price_rub', value, current, proof, subject, review=suspicious)
     field['slot_km'] = km
     return field
 
@@ -104,6 +114,10 @@ def show_date(text, baseline):
     return make_field('date_range', dates, baseline['dates'], text)
 
 
+def unavailable_field(field, error):
+    return make_field(field, 'Данные не подтверждены', None, str(error), review=True)
+
+
 def parse_myrace(data, baseline):
     page = BeautifulSoup(data, 'html.parser')
     header = page.select_one('.event-header')
@@ -111,6 +125,16 @@ def parse_myrace(data, baseline):
         raise SourceError('MyRace event header is missing')
     require_title(visible_text(header.select_one('.heading-huge')), 'City Trail 1 Izmailovo')
     fields = [show_date(visible_text(header.select_one('a.text-large')), baseline)]
+    try:
+        fields.extend(myrace_prices(page, baseline))
+    except SourceError as error:
+        fields.append(unavailable_field('price_rub', error))
+    if header.select_one('a[href="/checkout/start/2234"]'):
+        fields.append(make_field('registration_signal', 'checkout_link', None, '/checkout/start/2234'))
+    return fields
+
+
+def myrace_prices(page, baseline):
     # Verified on the organizer's course page, https://city-trail.ru/1.
     distances = {'basic': 5.8, 'medium': 10.6, 'hard': 20.1, 'boss': 30.5}
     cards = page.select('.event-details .event-details__title')
@@ -120,7 +144,10 @@ def parse_myrace(data, baseline):
         raise SourceError('MyRace activity prices are missing')
     prices = {}
     for row in block.select('.event-details-amount'):
-        name, *amounts = row.find_all('div', recursive=False)
+        cells = row.find_all('div', recursive=False)
+        if not cells:
+            raise SourceError('MyRace activity row is empty')
+        name, *amounts = cells
         label = visible_text(name)
         key = label.casefold()
         if key not in distances:
@@ -132,31 +159,20 @@ def parse_myrace(data, baseline):
         prices[key] = check_price(text, baseline, km, label)
     if prices.keys() != distances.keys():
         raise SourceError('MyRace activity block is incomplete')
-    fields.extend(prices.values())
-    if header.select_one('a[href="/checkout/start/2234"]'):
-        fields.append(make_field('registration_signal', 'checkout_link', None, '/checkout/start/2234'))
-    return fields
+    return list(prices.values())
 
 
 def parse_russiarunning(data, baseline):
     page = BeautifulSoup(data, 'html.parser')
     require_title(visible_text(page.select_one('#sub-header h1')), 'Арктический марафон 2027')
     fields = [show_date(visible_text(page.select_one('.event-date')), baseline)]
-    seen = set()
+    rows = page.select('.distance-registration table.registration tr.info')
+    try:
+        fields.extend(arctic_prices(rows, baseline))
+    except SourceError as error:
+        fields.append(unavailable_field('price_rub', error))
     register_actions = offline_actions = 0
-    for row in page.select('.distance-registration table.registration tr.info'):
-        name = visible_text(row.select_one('td .event-name'))
-        match = re.fullmatch(r'(\d+(?:[.,]\d+)?) (км|м)', name)
-        if not match:
-            raise SourceError('RussiaRunning distance could not be identified')
-        value = float(match[1].replace(',', '.'))
-        km = value / 1000 if match[2] == 'м' else value
-        slot_km = round(km, 1)
-        if slot_km in seen:
-            raise SourceError('RussiaRunning duplicated a distance; price match is ambiguous')
-        seen.add(slot_km)
-        price = visible_text(row.select_one('td.text-center span.main-color'))
-        fields.append(check_price(price, baseline, slot_km, name))
+    for row in rows:
         action = row.select_one('.action-button a[href]')
         route = urlsplit(action['href']) if action else None
         if route and route.scheme == 'https' and route.netloc == 'russiarunning.com' and re.fullmatch(
@@ -166,12 +182,121 @@ def parse_russiarunning(data, baseline):
         if row.select_one('.action-button [onclick*="offlineRegistration"], '
                           '.action-button [data-target="#offlineRegistrationModal"]'):
             offline_actions += 1
-    if not baseline['prices'].keys() <= seen:
-        raise SourceError('RussiaRunning distance table is incomplete')
     proof = f'{register_actions} online distance links; {offline_actions} offline actions'
     signal = 'online_links' if register_actions else 'no_online_links'
     fields.append(make_field('registration_signal', signal, None, proof,
                              review=not register_actions or bool(offline_actions)))
+    return fields
+
+
+def arctic_prices(rows, baseline):
+    prices = {}
+    for row in rows:
+        name = visible_text(row.select_one('td .event-name'))
+        match = re.fullmatch(r'(\d+(?:[.,]\d+)?) (км|м)', name)
+        if not match:
+            raise SourceError('RussiaRunning distance could not be identified')
+        value = float(match[1].replace(',', '.'))
+        km = value / 1000 if match[2] == 'м' else value
+        # The catalog abbreviates the two certified road lengths.
+        slot_km = {21.0975: 21.1, 42.195: 42.2}.get(km, km)
+        if slot_km in prices:
+            raise SourceError('RussiaRunning duplicated a distance; price match is ambiguous')
+        price = visible_text(row.select_one('td.text-center span.main-color'))
+        prices[slot_km] = check_price(price, baseline, slot_km, name)
+    if not prices or not baseline['prices'].keys() <= prices.keys():
+        raise SourceError('RussiaRunning distance table is incomplete')
+    return list(prices.values())
+
+
+def published_datetime(value):
+    if not isinstance(value, str) or 'T' not in value:
+        raise SourceError('RussiaRunning timestamp is missing')
+    try:
+        return datetime.fromisoformat(value).replace(tzinfo=None)
+    except ValueError as error:
+        raise SourceError('RussiaRunning timestamp is invalid') from error
+
+
+def russiarunning_slots(payload, baseline, dates):
+    rows = payload.get('races')
+    if not isinstance(rows, list) or not rows:
+        raise SourceError('RussiaRunning slot list is missing')
+    slots = []
+    codes = set()
+    for row in rows:
+        if not isinstance(row, dict):
+            raise SourceError('RussiaRunning slot is malformed')
+        if row.get('disciplineCode') not in ('run', 'trail') or row.get('isVirtualRace') is True:
+            continue
+        km, code, name = (row.get(key) for key in ('distance', 'code', 'name'))
+        if (type(km) not in (int, float) or not 0 < km <= 1000 or not isinstance(code, str)
+                or not code or code in codes or not isinstance(name, str) or not name.strip()):
+            raise SourceError('RussiaRunning slot identity or distance is ambiguous')
+        start = published_datetime(row.get('raceDate'))
+        if not dates[0] <= start.date().isoformat() <= dates[1]:
+            raise SourceError('RussiaRunning slot date is outside the event range')
+        codes.add(code)
+        slots.append((row, start))
+    known = Counter(slot['km'] for slot in baseline['slots'])
+    if not slots or known - Counter(row['distance'] for row, _ in slots):
+        raise SourceError('RussiaRunning list omits known slots')
+    known_repeated = Counter((slot['km'], slot.get('date')) for slot in baseline['slots']
+                             if known[slot['km']] > 1 and slot.get('date'))
+    observed_days = Counter((row['distance'], start.date().isoformat()) for row, start in slots)
+    if known_repeated - observed_days:
+        raise SourceError('RussiaRunning repeated distances do not match the published schedule')
+    return slots
+
+
+def parse_russiarunning_api(data, baseline, *, code):
+    payload = json.loads(data)
+    if not isinstance(payload, dict) or payload.get('code') != code:
+        raise SourceError('RussiaRunning event code does not match')
+    dates = [published_datetime(payload.get(key)).date().isoformat() for key in ('beginDate', 'endDate')]
+    if any(not day.startswith('2027-') for day in dates) or dates[0] > dates[1]:
+        raise SourceError('RussiaRunning event dates are inconsistent with the season')
+    fields = [make_field('date_range', dates, baseline['dates'], f'{code}: beginDate / endDate')]
+    try:
+        slots = russiarunning_slots(payload, baseline, dates)
+    except SourceError as error:
+        return fields + [unavailable_field('slot_start', error), unavailable_field('registration', error)]
+
+    for row, start in slots:
+        possible = [slot for slot in baseline['slots'] if slot['km'] == row['distance']]
+        same_day = [slot for slot in possible if slot.get('date') == start.date().isoformat()]
+        match = same_day or possible
+        old = match[0] if len(match) == 1 else {}
+        known = f"{old.get('date', baseline['dates'][0])} {old['time']}" if old.get('time') else None
+        timestamp = start.isoformat(' ', timespec='minutes')
+        fields.append(make_field('slot_start', timestamp, known, f"{row['code']}: raceDate={row['raceDate']}",
+                                 row['name'], review=len(match) != 1))
+
+    try:
+        windows = []
+        for row, start in slots:
+            opens = published_datetime(row.get('registrationOpenDate'))
+            closes = published_datetime(row.get('registrationCloseDate'))
+            if not opens <= closes <= start:
+                raise SourceError('RussiaRunning slot has an inconsistent registration window')
+            windows.append((opens, closes))
+        first = min(opens for opens, _ in windows).date().isoformat()
+        last = max(closes for _, closes in windows).date().isoformat()
+        fields.append(make_field('registration_window', [first, last], None, f'{len(slots)} slots'))
+    except SourceError as error:
+        fields.append(unavailable_field('registration_window', error))
+
+    if all(row.get('isParticipantLimitReached') is True and row.get('availableRegistrationsCount') in (0, None)
+           for row, _ in slots):
+        fields.append(make_field('registration', 'soldout', baseline['state'],
+                                 f'isParticipantLimitReached=true: {len(slots)} из {len(slots)} дистанций'))
+    else:
+        available = sum(row.get('isParticipantLimitReached') is False and row.get('disableRegistration') is False
+                        and type(row.get('availableRegistrationsCount')) is int and row['availableRegistrationsCount'] > 0
+                        for row, _ in slots)
+        signal = 'available_slots' if available else 'no_verified_availability'
+        fields.append(make_field('registration_signal', signal, None, f'Места показаны на {available} из {len(slots)} дистанций',
+                                 review=not available))
     return fields
 
 
@@ -436,20 +561,34 @@ class Source:
     url: str
     media_type: str
     parse: Callable[[bytes, dict], list[dict]]
+    checks: tuple[str, ...]
+
+
+def russiarunning_api_source(key, race, code):
+    url = f'https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode={code}'
+    return Source(key, race, url, 'application/json', partial(parse_russiarunning_api, code=code),
+                  ('date_range', 'slot_start', 'registration_window', 'registration'))
 
 
 SOURCES = (
-    Source('myrace', 'City Trail 1 Izmailovo', 'https://myrace.info/events/2234', 'text/html', parse_myrace),
+    Source('myrace', 'City Trail 1 Izmailovo', 'https://myrace.info/events/2234', 'text/html', parse_myrace,
+           ('date_range', 'price_rub', 'registration')),
     Source('russiarunning', 'Арктический марафон', 'https://events.run-rus.com/event/ArcticMarathon_2027',
-           'text/html', parse_russiarunning),
-    Source('grut', 'Golden Ring Ultra Trail 100', 'https://goldenultra.ru/grut/ru', 'text/html', parse_grut_page),
+           'text/html', parse_russiarunning, ('date_range', 'price_rub', 'registration')),
+    Source('grut', 'Golden Ring Ultra Trail 100', 'https://goldenultra.ru/grut/ru', 'text/html', parse_grut_page,
+           ('date_range', 'registration')),
     Source('rules', 'Golden Ring Ultra Trail 100', 'https://goldenultra.ru/files/regulations/grut_regulation.pdf',
-           'application/pdf', parse_grut_rules),
-    Source('wildtrail', 'Dagestan Wild Trail', 'https://wildtrail.ru/dwt/', 'text/html', parse_wildtrail),
-    Source('runningcommunity', 'СберПрайм Московский марафон', 'https://runc.run/', 'text/html', parse_runningcommunity),
+           'application/pdf', parse_grut_rules, ('date_range', 'km', 'ascent_m')),
+    Source('wildtrail', 'Dagestan Wild Trail', 'https://wildtrail.ru/dwt/', 'text/html', parse_wildtrail,
+           ('date_range', 'distances_km', 'registration')),
+    Source('runningcommunity', 'СберПрайм Московский марафон', 'https://runc.run/', 'text/html', parse_runningcommunity,
+           ('date_range', 'distances_km', 'registration')),
     Source('heroleague-cities', 'ЗаБег.РФ · Ижевск', 'https://xn--80acghh.xn--p1ai/cities.json',
-           'application/json', parse_heroleague),
-    Source('marathonec', None, MARATHONEC_URL, 'text/html', parse_marathonec),
+           'application/json', parse_heroleague, ('date_range', 'registration_window')),
+    russiarunning_api_source('russiarunning-tula', 'Тульский зимний трейл', 'TWT2027'),
+    russiarunning_api_source('russiarunning-novgorod', 'Novgorod ICE', 'NOVGORODICE2027'),
+    russiarunning_api_source('russiarunning-poma', 'PŌMA RUN CUP', 'POMARUNCUP2027'),
+    Source('marathonec', None, MARATHONEC_URL, 'text/html', parse_marathonec, ()),
 )
 
 
@@ -479,14 +618,20 @@ def fetch_remote(source, opener):
             with opener.open(request, timeout=20) as reader:
                 if reader.status != 200 or reader.headers.get_content_type() != source.media_type:
                     raise SourceError('unexpected HTTP response or content type')
-                return reader.read(MAX_BYTES + 1)
+                data = reader.read(MAX_BYTES + 1)
+                content_length = reader.headers.get('Content-Length')
+                if content_length and content_length.isdecimal() and len(data) <= MAX_BYTES:
+                    expected = int(content_length)
+                    if len(data) < expected:
+                        raise IncompleteRead(data, expected - len(data))
+                return data
         except HTTPError as error:
             if attempt or error.code not in (500, 502, 503, 504):
                 raise
         except URLError as error:
             if attempt or not isinstance(error.reason, (TimeoutError, ConnectionError)):
                 raise
-        except (TimeoutError, ConnectionError):
+        except (TimeoutError, ConnectionError, IncompleteRead):
             if attempt:
                 raise
         time.sleep(3)
@@ -505,6 +650,20 @@ def fetch(source, opener, fixture_dir):
     return data
 
 
+def source_checks(source, result):
+    decisions = {}
+    for field in source.checks:
+        names = {field, 'registration_signal'} if field == 'registration' else {field}
+        matches = [item['decision'] for item in result.get('fields', []) if item['field'] in names]
+        if 'error' in result:
+            decisions[field] = 'error'
+        elif 'review' in matches:
+            decisions[field] = 'review'
+        else:
+            decisions[field] = 'observed' if matches else 'missing'
+    return decisions
+
+
 def run(fixture_dir=None):
     baselines = load_baselines()
     opener = build_opener(NoRedirect())
@@ -517,12 +676,21 @@ def run(fixture_dir=None):
             result['sha256'] = hashlib.sha256(data).hexdigest()
             baseline = baselines if source.race is None else baselines[source.race]
             result['fields'] = source.parse(data, baseline)
-        except (SourceError, ValueError, URLError, OSError, PdfReadError) as error:
+        except (ValueError, HTTPException, URLError, OSError, PdfReadError) as error:
             result['error'] = normalize(str(error))[:240]
+        result['checks'] = source_checks(source, result)
+        result['status'] = ('error' if 'error' in result else
+                            'partial' if any(value != 'observed' for value in result['checks'].values()) else 'observed')
         results.append(result)
     decisions = Counter(field['decision'] for result in results for field in result.get('fields', ()))
+    coverage = {
+        'catalog_races': len(baselines),
+        'monitored_races': len({source.race for source in SOURCES if source.race}),
+        'source_status': dict(Counter(result['status'] for result in results)),
+        'check_status': dict(Counter(status for result in results for status in result['checks'].values())),
+    }
     return {'mode': 'compare_only', 'input': 'fixtures' if fixture_dir else 'live', 'sources': results,
-            'failed': sum('error' in result for result in results), 'decisions': dict(decisions)}
+            'failed': coverage['source_status'].get('error', 0), 'decisions': dict(decisions), 'coverage': coverage}
 
 
 def main():
@@ -533,7 +701,7 @@ def main():
     report = run(args.fixtures)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-    print(json.dumps({'failed': report['failed'], **report['decisions']}, ensure_ascii=False))
+    print(json.dumps({'failed': report['failed'], **report['decisions'], 'coverage': report['coverage']}, ensure_ascii=False))
     return bool(report['failed'])
 
 

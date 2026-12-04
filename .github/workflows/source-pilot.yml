@@ -5,6 +5,11 @@ on:
     - cron: '23 3 * * *'  # 06:23 Moscow
     - cron: '23 16 * * *'  # 19:23 Moscow, backup
   workflow_dispatch:
+    inputs:
+      review_only:
+        description: 'Только сверка, без создания черновика'
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -85,7 +90,7 @@ jobs:
           retention-days: 30
   draft:
     needs: compare
-    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.compare.outputs.draft_id != '' }}
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.compare.outputs.draft_id != '' && !inputs.review_only }}
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:

@@ -9,16 +9,17 @@ from math import isfinite
 from pathlib import Path
 from urllib.parse import quote
 
-from pilot.check_sources import ROOT, SOURCES
+from pilot.check_sources import ROOT, SOURCES, price_change_needs_review
 
 
 PRICE_SOURCES = {source.key: source for source in SOURCES if source.key in {'myrace', 'russiarunning'}}
 FIELD_NAMES = {
     'price_rub': 'Взнос, ₽', 'date_range': 'Даты забега', 'distances_km': 'Дистанции, км',
     'registration': 'Статус регистрации', 'registration_signal': 'Признак регистрации',
-    'registration_window': 'Окно регистрации', 'km': 'Длина, км', 'ascent_m': 'Набор высоты, м',
+    'registration_window': 'Окно регистрации', 'slot_start': 'Старт дистанции (местное время)',
+    'km': 'Длина, км', 'ascent_m': 'Набор высоты, м',
 }
-REVIEWABLE_OBSERVATIONS = {'price_rub', 'registration_window', 'km', 'ascent_m'}
+REVIEWABLE_OBSERVATIONS = {'price_rub', 'registration_window', 'slot_start', 'km', 'ascent_m'}
 
 
 def price_observations(report):
@@ -48,7 +49,8 @@ def propose_prices(report, details):
         result, field = observations[0]
         old, new = field['baseline'], field['observed']
         if (field['decision'] != 'candidate' or type(old) is not int or type(new) is not int
-                or old < 0 or new <= 0 or old == new or slots[0].get('price') != old):
+                or old < 0 or new <= 0 or old == new or slots[0].get('price') != old
+                or price_change_needs_review(old, new)):
             continue
         slots[0]['price'] = new
         proposed.append({'race': race, 'km': km, 'old': old, 'new': new,
@@ -72,13 +74,23 @@ def table_cell(value):
 
 
 def render_summary(report, proposed, run_url=''):
-    summary = ['## Сравнение с опубликованным календарём', '',
-               '| Источник | Совпадения | Кандидаты | Наблюдения | Спорно | Ошибки |',
-               '|---|---:|---:|---:|---:|---:|']
+    summary = ['## Сравнение с опубликованным календарём', '']
+    statuses = {'observed': 'Данные получены', 'partial': 'Данные частичны или спорны', 'error': 'Ошибка'}
+    if coverage := report.get('coverage'):
+        checks = coverage['check_status']
+        summary.extend([
+            f"Прямая проверка охватывает **{coverage['monitored_races']} из {coverage['catalog_races']}** стартов.",
+            f"Данные прочитаны в **{checks.get('observed', 0)} из {sum(checks.values())}** проверок полей.",
+            'Показатель учитывает настроенные поля у каждого источника. Расхождения с календарём показаны ниже.',
+            '',
+        ])
+    summary.extend(['| Источник | Состояние | Совпадения | Кандидаты | Наблюдения | Спорно |',
+                    '|---|---|---:|---:|---:|---:|'])
     for result in report['sources']:
         decisions = [field['decision'] for field in result.get('fields', [])]
         counts = [decisions.count(key) for key in ('unchanged', 'candidate', 'observed_only', 'review')]
-        summary.append(f"| {table_cell(result['source'])} | {' | '.join(map(str, counts))} | {int('error' in result)} |")
+        status = result.get('status', 'error' if 'error' in result else 'observed')
+        summary.append(f"| {table_cell(result['source'])} | {statuses[status]} | {' | '.join(map(str, counts))} |")
     if run_url:
         summary.extend(['', f'[Прогон с источниками и отчётом]({run_url})'])
 
@@ -114,14 +126,15 @@ def render_summary(report, proposed, run_url=''):
             review.append((result, field))
     if review:
         summary.extend(['', '### Вопросы для проверки', '',
-                        '| Забег | Поле | Было | Наблюдение | Источник |', '|---|---|---|---|---|'])
+                        '| Забег | Поле | Было | Наблюдение | Подтверждение | Источник |', '|---|---|---|---|---|---|'])
         for result, field in review:
             label = FIELD_NAMES.get(field['field'], field['field'])
             subject = '' if field['subject'] == 'event' else f" · {table_cell(field['subject'])}"
             url = source_urls.get(result['source'])
             link = f'[Источник]({url})' if url else '—'
             summary.append(f"| {table_cell(result['race'])} | {table_cell(label)}{subject} | "
-                           f"{table_cell(field['baseline'])} | {table_cell(field['observed'])} | {link} |")
+                           f"{table_cell(field['baseline'])} | {table_cell(field['observed'])} | "
+                           f"{table_cell(field['evidence'])} | {link} |")
     if leads:
         summary.extend(['', '### Новые старты и расхождения с подборкой', '',
                         'Сверьте сезон, место и дистанции с организатором перед добавлением.', '',
