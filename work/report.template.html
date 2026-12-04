@@ -559,6 +559,11 @@ function raceRow(race) {
       list.append(line);
     }
     km.append(list);
+  } else if (race.detail?.distanceRangeKm) {
+    const range=make('strong',{class:'race-distance-range'});
+    range.append(make('span',{class:'sr-only'},'Диапазон дистанций '),
+      race.detail.distanceRangeKm.map(value=>nf.format(value)).join('–')+'\u00a0км');
+    km.append(range);
   } else km.append(make('em',{},'См. описание'));
   const detail=make('div',{class:'race-detail',id:detailId});
   detail.hidden=!opened.has(race.id);

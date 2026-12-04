@@ -132,6 +132,11 @@ with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
             'source':evidence, 'site':public_site,
         }
         if detail:
+            if 'distanceRangeKm' in detail:
+                distance_range = detail['distanceRangeKm']
+                assert isinstance(distance_range, list) and len(distance_range) == 2, (name, distance_range)
+                assert all(type(km) in (int, float) and math.isfinite(km) for km in distance_range), (name, distance_range)
+                assert 0 < distance_range[0] < distance_range[1], (name, distance_range)
             assert detail.get('state') in (None,'open','soldout','closed','planned','unknown'), name
             assert detail.get('state') != 'open' or detail.get('regUrl'), name
             for field in ('regUrl','regulationUrl','dataUrl','profile'):
