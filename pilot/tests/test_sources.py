@@ -37,14 +37,17 @@ class SourceChecks(unittest.TestCase):
         same_name_other_city = row('06/06/2027', 'Красочный забег', 'Тула')
         old_season = row('01/02/2026', 'Старый забег', 'Тула')
         skiing = row('01/02/2027', 'Лыжный забег', 'Тула', '')
+        ladoga = '<a href="/ladoga-winter-trail-2/">Другой заголовок</a>'
         table = (f'<table>{header}{row("03/07/2027", arctic, "Воркута")}'
-                 f'{row("04/07/2027", arctic, "Воркута")}{same_name_other_city}{new}{new}{old_season}{skiing}</table>')
+                 f'{row("04/07/2027", arctic, "Воркута")}{same_name_other_city}{new}{new}{old_season}{skiing}'
+                 f'{row("14/02/2027", ladoga, "Берёзово")}{row("21/02/2027", ladoga, "Берёзово")}</table>')
         leads = [item['observed'] for item in parse_marathonec(table, self.baselines)]
-        self.assertEqual([item['date'] for item in leads], ['2027-07-04', '2027-06-06', '2027-02-01'])
+        self.assertEqual([item['date'] for item in leads], ['2027-07-04', '2027-06-06', '2027-02-01', '2027-02-21'])
         self.assertEqual(leads[0]['possible_matches'], ['Арктический марафон'])
         self.assertEqual(leads[1]['possible_matches'], [])
         self.assertEqual(leads[2]['link'], 'https://marathonec.ru/start/')
         self.assertEqual(leads[2]['categories'], ['shosse', 'trejl'])
+        self.assertEqual(leads[3]['possible_matches'], ['Ladoga Winter Trail'])
 
     def test_discovery_flags_a_missing_or_empty_calendar(self):
         with self.assertRaisesRegex(SourceError, 'table is missing'):

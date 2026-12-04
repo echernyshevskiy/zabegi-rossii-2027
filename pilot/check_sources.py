@@ -309,6 +309,29 @@ def parse_heroleague(data, baseline):
 
 
 MARATHONEC_URL = 'https://marathonec.ru/calendar-beg/'
+# Editorial or registration URLs already checked against the organizer's event.
+MARATHONEC_ALIASES = {
+    'https://marathonec.ru/lake-ice-race/': 'Lake Ice Race · Гонка по льду',
+    'https://marathonec.ru/marafon-doroga-zhizni-gid/': 'Зимний марафон «Дорога жизни»',
+    'https://marathonec.ru/gid-vladivostok-ice-run/': 'Vladivostok Ice Run',
+    'https://marathonec.ru/ladoga-winter-trail-2/': 'Ladoga Winter Trail',
+    'https://marathonec.ru/baikal-ice-trail-gid/': 'Baikal Ice Trail',
+    'https://marathonec.ru/zimnij-gornyj-trejl-avrora/': 'Aurora Trail',
+    'https://marathonec.ru/iremel-yarish/': 'Ирәмәл Ярыш',
+    'https://marathonec.ru/sirius-avtodrom-gid/': 'Сириус Автодром',
+    'https://marathonec.ru/trail-beshtaugorsky-krest/': 'Бештаугорский Крест',
+    'https://marathonec.ru/trejl-beshtaugorskij-krest-zimnij/': 'Бештаугорский Крест — зимний',
+    'https://marathonec.ru/dagestan-wild-trail-2026/': 'Dagestan Wild Trail',
+    'https://marathonec.ru/crazy-owl-50/': 'Сумасшедшая Сова · CrazyOwl50',
+    'https://marathonec.ru/krasochnyj-zabeg-v-krasnoyarske/': 'Красочный забег · Красноярск',
+    'https://marathonec.ru/t-bank-rosa-wild-trail/': 'Rosa Wild Fest',
+    'https://marathonec.ru/vottovaara-mountain-race/': 'Воттоваара Ультра · Vottovaara Mountain Race',
+    'https://toplist.run/race/ftr-alol-ultra-trail-unreal-2027': 'Alol Ultra Trail Unreal',
+    'https://toplist.run/race/baskunchak-ultra-discovery-2027': 'Baskunchak Ultra Discovery',
+    'https://toplist.run/race/medovyi-zabeg-2027': 'Медовый забег',
+    'https://toplist.run/race/zhenskaya-semerka-2027': 'Красмарафон «Женская семёрка»',
+    'https://toplist.run/race/alpindustria-elbrus-race-2027': 'Alpindustria Elbrus World Race',
+}
 
 
 def race_name_key(name):
@@ -340,6 +363,7 @@ def parse_marathonec(data, baselines):
         urls = {event_url_key(url) for url in baseline['links'] if url}
         known.append((name, race_name_key(name), race_name_key(baseline['place']), baseline['dates'], urls))
     url_counts = Counter(url for *_, urls in known for url in urls)
+    aliases = {event_url_key(url): name for url, name in MARATHONEC_ALIASES.items()}
 
     findings = []
     seen = set()
@@ -379,7 +403,7 @@ def parse_marathonec(data, baselines):
         for existing_name, existing, location, dates, urls in known:
             same_location = f' {place_key} ' in f' {location} '
             matching_name = title == existing or (len(title.split()) > 1 and f' {title} ' in f' {existing} ')
-            same_link = link_key in urls and url_counts[link_key] == 1
+            same_link = aliases.get(link_key) == existing_name or (link_key in urls and url_counts[link_key] == 1)
             if same_link or (matching_name and same_location) or (title == existing and len(title.split()) >= 3):
                 possible.append((existing_name, dates, same_link or same_location))
         if any(confirmed and start <= day_key <= end for _, (start, end), confirmed in possible):
