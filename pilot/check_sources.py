@@ -1,4 +1,4 @@
-"""Read-only comparison of a small set of first-party race sources."""
+"""Compare first-party race sources and discover leads for editorial review."""
 
 import argparse
 import csv
@@ -13,7 +13,7 @@ from datetime import date, datetime, timezone
 from io import BytesIO
 from pathlib import Path
 from urllib.error import HTTPError, URLError
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 from bs4 import BeautifulSoup
@@ -308,10 +308,95 @@ def parse_heroleague(data, baseline):
     ]
 
 
+MARATHONEC_URL = 'https://marathonec.ru/calendar-beg/'
+
+
+def race_name_key(name):
+    text = re.sub(r'\b2027\b', '', name.casefold().replace('ё', 'е'))
+    return re.sub(r'[\W_]+', ' ', text).strip()
+
+
+def event_url_key(value):
+    if not value:
+        return None
+    url = urlsplit(value)
+    host = (url.hostname or '').removeprefix('www.')
+    path = url.path.rstrip('/')
+    if host in {'reg.russiarunning.com', 'events.run-rus.com', 'russiarunning.com'} and path.startswith('/event/'):
+        return ('russiarunning', path.casefold(), '')
+    return (host, path, url.query)
+
+
+def parse_marathonec(data, baselines):
+    soup = BeautifulSoup(data, 'html.parser')
+    header = next((row for row in soup.select('table tr') if
+                   [visible_text(cell).casefold() for cell in row.find_all(['th', 'td'], recursive=False)[:4]]
+                   == ['дата', 'название забега', 'дистанции', 'город']), None)
+    if header is None:
+        raise SourceError('Marathonec calendar table is missing')
+
+    known = []
+    for name, baseline in baselines.items():
+        urls = {event_url_key(url) for url in baseline['links'] if url}
+        known.append((name, race_name_key(name), race_name_key(baseline['place']), baseline['dates'], urls))
+    url_counts = Counter(url for *_, urls in known for url in urls)
+
+    findings = []
+    seen = set()
+    season_rows = 0
+    for row in header.find_parent('table').find_all('tr'):
+        cells = row.find_all('td', recursive=False)
+        if len(cells) < 9:
+            continue
+        raw_date, name, distances, place = map(visible_text, cells[:4])
+        if not re.fullmatch(r'\d{2}/\d{2}/2027', raw_date):
+            continue
+        day, month, year = map(int, raw_date.split('/'))
+        try:
+            day_key = date(year, month, day).isoformat()
+        except ValueError:
+            continue
+        categories = set(visible_text(cells[8]).split()) & {'shosse', 'trejl'}
+        title = race_name_key(name)
+        place_key = race_name_key(place)
+        if not categories or not title or not place_key or place_key == 'вся россия':
+            continue
+        season_rows += 1
+        anchor = cells[1].find('a', href=True)
+        try:
+            link = urljoin(MARATHONEC_URL, anchor['href']) if anchor else ''
+            parsed = urlsplit(link)
+            if parsed.scheme != 'https' or not parsed.hostname or parsed.username or parsed.password:
+                link = ''
+        except ValueError:
+            link = ''
+        link_key = event_url_key(link)
+        entry = (day_key, title, place_key)
+        if entry in seen:
+            continue
+        seen.add(entry)
+        possible = []
+        for existing_name, existing, location, dates, urls in known:
+            same_location = f' {place_key} ' in f' {location} '
+            matching_name = title == existing or (len(title.split()) > 1 and f' {title} ' in f' {existing} ')
+            same_link = link_key in urls and url_counts[link_key] == 1
+            if same_link or (matching_name and same_location) or (title == existing and len(title.split()) >= 3):
+                possible.append((existing_name, dates, same_link or same_location))
+        if any(confirmed and start <= day_key <= end for _, (start, end), confirmed in possible):
+            continue
+        observed = {'date': day_key, 'name': name, 'place': place, 'distances': distances,
+                    'categories': sorted(categories), 'link': link,
+                    'possible_matches': [existing for existing, _, _ in possible]}
+        findings.append(make_field('race_lead', observed, None, f'{raw_date} · {name} · {place}'))
+    if not season_rows:
+        raise SourceError('Marathonec calendar has no running rows for 2027')
+    return findings
+
+
 @dataclass(frozen=True)
 class Source:
     key: str
-    race: str
+    race: str | None
     url: str
     media_type: str
     parse: Callable[[bytes, dict], list[dict]]
@@ -328,6 +413,7 @@ SOURCES = (
     Source('runningcommunity', 'СберПрайм Московский марафон', 'https://runc.run/', 'text/html', parse_runningcommunity),
     Source('heroleague-cities', 'ЗаБег.РФ · Ижевск', 'https://xn--80acghh.xn--p1ai/cities.json',
            'application/json', parse_heroleague),
+    Source('marathonec', None, MARATHONEC_URL, 'text/html', parse_marathonec),
 )
 
 
@@ -338,14 +424,15 @@ def load_baselines():
         for row in csv.reader(stream, delimiter='|', quoting=csv.QUOTE_NONE):
             if not row or row[0].startswith('#'):
                 continue
-            start, end, _, _, _, _, _, name, _, _, distances, *_ = row
+            start, end, _, _, _, _, _, name, place, _, distances, _, evidence, *site = row
             detail = details.get(name, {})
             slots = detail.get('slots', [])
             result[name] = {'dates': ['2027-' + start, '2027-' + (end or start)], 'slots': slots,
                             'distances': sorted({slot['km'] for slot in slots}) if detail.get('useSlotDistances')
                             else sorted(float(km) for km in distances.split(',') if km),
                             'prices': {slot['km']: slot['price'] for slot in slots if 'price' in slot},
-                            'state': detail.get('state')}
+                            'state': detail.get('state'), 'place': place,
+                            'links': [evidence, *site, detail.get('regUrl'), detail.get('dataUrl'), detail.get('profile')]}
     return result
 
 
@@ -393,7 +480,8 @@ def run(fixture_dir=None):
         try:
             data = fetch(source, opener, fixture_dir)
             result['sha256'] = hashlib.sha256(data).hexdigest()
-            result['fields'] = source.parse(data, baselines[source.race])
+            baseline = baselines if source.race is None else baselines[source.race]
+            result['fields'] = source.parse(data, baseline)
         except (SourceError, ValueError, URLError, OSError, PdfReadError) as error:
             result['error'] = normalize(str(error))[:240]
         results.append(result)

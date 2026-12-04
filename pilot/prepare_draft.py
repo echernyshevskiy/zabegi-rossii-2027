@@ -7,6 +7,7 @@ from collections import defaultdict
 from html import escape
 from math import isfinite
 from pathlib import Path
+from urllib.parse import quote
 
 from pilot.check_sources import ROOT, SOURCES
 
@@ -94,12 +95,16 @@ def render_summary(report, proposed, run_url=''):
     eligible = {(item['source'], item['race'], item['km']) for item in proposed}
     review = []
     errors = []
+    leads = []
     source_urls = {source.key: source.url for source in SOURCES}
     for result in report['sources']:
         if 'error' in result:
             errors.append((result, result['error']))
             continue
         for field in result.get('fields', []):
+            if field['field'] == 'race_lead':
+                leads.append(field['observed'])
+                continue
             decision = field['decision']
             relevant = decision in {'candidate', 'review'} or (
                 decision == 'observed_only' and field['field'] in REVIEWABLE_OBSERVATIONS)
@@ -117,13 +122,25 @@ def render_summary(report, proposed, run_url=''):
             link = f'[Источник]({url})' if url else '—'
             summary.append(f"| {table_cell(result['race'])} | {table_cell(label)}{subject} | "
                            f"{table_cell(field['baseline'])} | {table_cell(field['observed'])} | {link} |")
+    if leads:
+        summary.extend(['', '### Новые старты и расхождения с подборкой', '',
+                        'Сверьте сезон, место и дистанции с организатором перед добавлением.', '',
+                        '| Дата | Забег | Локация | Дистанции по подборке | Ссылка для проверки | Сверить с |',
+                        '|---|---|---|---|---|---|'])
+        for lead in sorted(leads, key=lambda item: (item['date'], item['name'].casefold())):
+            url = quote(lead['link'], safe=':/%?&=+@#,-._~')
+            link = f'[Открыть]({url})' if url else '—'
+            summary.append(f"| {lead['date']} | {table_cell(lead['name'])} | {table_cell(lead['place'])} | "
+                           f"{table_cell(lead['distances'])} | {link} | "
+                           f"{table_cell(', '.join(lead['possible_matches']) or None)} |")
     if errors:
         summary.extend(['', '### Ошибки источников', ''])
         for result, reason in errors:
             url = source_urls.get(result['source'])
             label = table_cell(result['source'])
             source = f'[{label}]({url})' if url else label
-            summary.append(f"- {table_cell(result['race'])} · {source}. {table_cell(reason)}.")
+            race = f"{table_cell(result['race'])} · " if result['race'] else ''
+            summary.append(f"- {race}{source}. {table_cell(reason)}.")
     return '\n'.join(summary) + '\n'
 
 

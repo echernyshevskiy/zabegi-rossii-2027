@@ -3,8 +3,10 @@ import base64
 import csv
 import json
 import math
+import re
 from datetime import date
 from pathlib import Path
+from urllib.parse import unquote, urlsplit
 
 WORK = Path(__file__).resolve().parent
 OUTPUT = WORK.parent / 'outputs' / 'zabegi-rossii-2027.html'
@@ -113,15 +115,22 @@ with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
         assert date.fromisoformat(from_date) <= date.fromisoformat(through), fields
         assert code in names and kind in ('A','C','T') and status in ('C','D','R'), fields
         assert evidence.startswith('https://') and (not site or site[0].startswith('https://')), fields
+        detail = details.get(name)
+        urls = site or [evidence]
+        rules = (detail or {}).get('regulationUrl')
+        page = urlsplit(urls[0])
+        is_document = page.hostname in {'docs.google.com', 'disk.yandex.ru', 'disk.360.yandex.ru'} or re.search(
+            r'\.(?:pdf|docx?)$|polozh|regulation|reglament|/rules|/conditions|/statement',
+            unquote(page.path).lower())
+        public_site = urls[0] if urls[0] != rules and not is_document else None
         km = sorted(float(k) for k in distances.split(',') if k)
         record = {
             'id': len(records)+1, 'start':from_date, 'end':through, 'region':code,
             'xy':pixel(*project(float(lon),float(lat))) if lon and lat else None,
             'kind':kind, 'status':status, 'name':name, 'place':place, 'org':organizer,
             'km':[int(k) if k.is_integer() else k for k in km], 'note':note,
-            'source':evidence, 'site':site[0] if site else evidence,
+            'source':evidence, 'site':public_site,
         }
-        detail = details.get(name)
         if detail:
             assert detail.get('state') in (None,'open','soldout','closed','planned','unknown'), name
             assert detail.get('state') != 'open' or detail.get('regUrl'), name

@@ -283,7 +283,8 @@ function drawShortlist() {
     const text=make('div',{class:'saved-info'});
     const distance=option?optionLabel(option):'Событие целиком';
     const metadata=[distance,savedDate(race,option),option?.place||race.place].join(' · ');
-    text.append(link(race.site,race.name),make('span',{class:'saved-when'},metadata));
+    text.append(race.site?link(race.site,race.name):make('strong',{},race.name),
+      make('span',{class:'saved-when'},metadata));
     const facts=make('div',{class:'saved-facts'});
     const status=registrationPresentation(race.detail);
     if (option?.price!==undefined) facts.append(make('span',{},showPrice(option.price)));
@@ -484,7 +485,7 @@ function racePlanning(race,slots) {
   if (trip) wrapper.append(trip);
   const links=make('div',{class:'links'});
   for (const url of new Set([race.source,info.regulationUrl,info.dataUrl].filter(Boolean))) {
-    const regulation=url===info.regulationUrl||/polozh|regulation/i.test(new URL(url).pathname);
+    const regulation=url===info.regulationUrl||/\.pdf$|polozh|regulation|reglament|\/rules|\/conditions|\/statement/i.test(new URL(url).pathname);
     if (regulation) links.append(link(url,url===info.regulationUrl&&info.regulationDraft?'Проект положения':'Положение'));
     else if (![race.site,info.regUrl,info.profile].includes(url)) links.append(link(url,
       url===info.dataUrl?'Дистанции и условия':race.status==='D'?'Страница организатора':statuses[race.status]));
@@ -552,13 +553,13 @@ function calendarEvent(race,option) {
   const title=race.name+(option?' · '+optionLabel(option):'');
   const notes=[
     race.detail?.startPoint&&!option?.place ? 'Старт: '+race.detail.startPoint : '',
-    'Сайт: '+race.site
+    race.site?'Сайт: '+race.site:''
   ].filter(Boolean).join('\n');
   return [
     'BEGIN:VEVENT','UID:'+calendarIdentifier(race,option),'DTSTAMP:'+calendarUtc(new Date()),
     ...dates,
     'SUMMARY:'+icsEscape(title),'LOCATION:'+icsEscape(option?.place||race.place),'DESCRIPTION:'+icsEscape(notes),
-    'URL:'+race.site,'END:VEVENT'
+    ...(race.site?['URL:'+race.site]:[]),'END:VEVENT'
   ];
 }
 function calendarDocument(events) {
@@ -569,9 +570,10 @@ function calendarDocument(events) {
 function calendarFile(race,option) {return calendarDocument([calendarEvent(race,option)]);}
 function registrationCalendarFile(race,date) {
   const title=icsEscape('Открытие регистрации · '+race.name);
+  const url=race.detail?.regUrl||race.site;
   return calendarDocument([[
     'BEGIN:VEVENT','UID:'+calendarIdentifier(race,null,'registration'),'DTSTAMP:'+calendarUtc(new Date()),
-    ...allDayCalendarDates(date,date),'SUMMARY:'+title,'URL:'+(race.detail?.regUrl||race.site),
+    ...allDayCalendarDates(date,date),'SUMMARY:'+title,...(url?['URL:'+url]:[]),
     'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','TRIGGER:PT9H','DESCRIPTION:'+title,'END:VALARM','END:VEVENT'
   ]]);
 }

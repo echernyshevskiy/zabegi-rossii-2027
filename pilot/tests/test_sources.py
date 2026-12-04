@@ -6,7 +6,7 @@ from unittest.mock import Mock, patch
 from urllib.error import HTTPError, URLError
 
 from pilot.check_sources import (
-    SOURCES, SourceError, extract_date, fetch_remote, load_baselines, parse_grut_page,
+    SOURCES, SourceError, extract_date, fetch_remote, load_baselines, parse_grut_page, parse_marathonec,
     parse_heroleague, parse_myrace, parse_runningcommunity, parse_wildtrail, run,
 )
 
@@ -24,6 +24,34 @@ class SourceChecks(unittest.TestCase):
     def grut(self, date, registration):
         sample = GRUT_PAGE.format(date=date, registration=registration)
         return parse_grut_page(sample, self.baselines['Golden Ring Ultra Trail 100'])
+
+    def test_discovery_deduplicates_and_preserves_possible_date_changes(self):
+        header = '<tr><th>Дата</th><th>Название забега</th><th>Дистанции</th><th>Город</th></tr>'
+
+        def row(day, title, city, category='shosse'):
+            return (f'<tr><td>{day}</td><td>{title}</td><td>5 км</td><td>{city}</td>'
+                    f'<td></td><td></td><td></td><td></td><td>{category}</td></tr>')
+
+        arctic = '<a href="https://reg.russiarunning.com/event/arcticmarathon_2027">Марафон</a>'
+        new = row('01/02/2027', '<a href="../start/">Забег</a>', 'Тула', 'trejl shosse')
+        same_name_other_city = row('06/06/2027', 'Красочный забег', 'Тула')
+        old_season = row('01/02/2026', 'Старый забег', 'Тула')
+        skiing = row('01/02/2027', 'Лыжный забег', 'Тула', '')
+        table = (f'<table>{header}{row("03/07/2027", arctic, "Воркута")}'
+                 f'{row("04/07/2027", arctic, "Воркута")}{same_name_other_city}{new}{new}{old_season}{skiing}</table>')
+        leads = [item['observed'] for item in parse_marathonec(table, self.baselines)]
+        self.assertEqual([item['date'] for item in leads], ['2027-07-04', '2027-06-06', '2027-02-01'])
+        self.assertEqual(leads[0]['possible_matches'], ['Арктический марафон'])
+        self.assertEqual(leads[1]['possible_matches'], [])
+        self.assertEqual(leads[2]['link'], 'https://marathonec.ru/start/')
+        self.assertEqual(leads[2]['categories'], ['shosse', 'trejl'])
+
+    def test_discovery_flags_a_missing_or_empty_calendar(self):
+        with self.assertRaisesRegex(SourceError, 'table is missing'):
+            parse_marathonec('<h1>Access denied</h1>', self.baselines)
+        with self.assertRaisesRegex(SourceError, 'no running rows'):
+            parse_marathonec('<table><tr><td>Дата</td><td>Название забега</td>'
+                            '<td>Дистанции</td><td>Город</td></tr></table>', self.baselines)
 
     def test_date_range_and_season(self):
         self.assertEqual(extract_date('23-24-25 июля 2027 года', expected_year=2027),

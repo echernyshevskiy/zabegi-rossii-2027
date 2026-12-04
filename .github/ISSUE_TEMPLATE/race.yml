@@ -1,0 +1,47 @@
+name: Предложить забег
+description: Сообщить о старте, которого ещё нет в календаре
+title: "Забег — "
+body:
+  - type: markdown
+    attributes:
+      value: Заявка будет видна в GitHub. Укажите данные забега и ссылку, по которой их можно проверить. После проверки старт можно добавить в общий календарь.
+  - type: input
+    id: race-name
+    attributes:
+      label: Название забега
+    validations:
+      required: true
+  - type: input
+    id: place
+    attributes:
+      label: Город или локация и регион
+    validations:
+      required: true
+  - type: input
+    id: event-date
+    attributes:
+      label: Дата или месяц в 2027 году
+    validations:
+      required: true
+  - type: input
+    id: official-link
+    attributes:
+      label: Ссылка на источник
+      description: Подойдёт сайт организатора, положение или страница регистрации.
+      placeholder: https://
+    validations:
+      required: true
+  - type: dropdown
+    id: race-type
+    attributes:
+      label: Тип забега
+      options:
+        - Асфальт
+        - Сититрейл
+        - Трейл
+        - Уточняется
+  - type: textarea
+    id: distances
+    attributes:
+      label: Дистанции, организатор и другие детали
+      description: Заполните, если эти данные уже известны.

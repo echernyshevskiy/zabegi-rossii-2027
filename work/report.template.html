@@ -19,7 +19,7 @@ __INTER_LICENSE__
       <a href="#map-title">Карта</a>
       <a href="#catalog">Календарь</a>
     </nav>
-    <div class="stamp"><span>Актуальность: <time id="report-date" datetime="2026-12-03">3 декабря 2026</time></span></div>
+    <div class="stamp"><span>Актуальность: <time id="report-date" datetime="2026-12-04">4 декабря 2026</time></span></div>
   </div>
   <div class="cover">
     <div class="cover-title">
@@ -93,7 +93,7 @@ __INTER_LICENSE__
   <p class="small-status" id="copy-status" role="status"></p>
 </section>
 <section id="catalog" class="catalog" aria-labelledby="catalog-title">
-<div class="catalog-head"><h2 id="catalog-title" tabindex="-1">Календарь</h2><p id="result-count"></p></div>
+<div class="catalog-head"><h2 id="catalog-title" tabindex="-1">Календарь</h2><p id="result-count"></p><a class="catalog-proposal" href="https://github.com/echernyshevskiy/zabegi-rossii-2027/issues/new?template=race.yml" target="_blank" rel="noopener">Предложить забег <span class="sr-only">через GitHub (новая вкладка)</span></a></div>
 <div class="catalog-filterbar">
   <div id="catalog-filters" class="active-filters" aria-label="Активные фильтры календаря" hidden></div>
   <a href="#filters" id="back-to-filters">К фильтрам</a>
@@ -464,16 +464,19 @@ function raceRow(race) {
   const row=make('div',{class:'race-main'});
   const button=make('button',{type:'button',id:'race-button-'+race.id,class:'race-toggle',
     'aria-expanded':opened.has(race.id),'aria-controls':detailId},race.name);
-  const site=link(race.site,'');
-  site.className='race-site';
-  site.setAttribute('aria-label','Сайт забега «'+race.name+'» (новая вкладка)');
-  site.title='Сайт забега';
-  const external=svg('svg',{viewBox:'0 0 16 16','aria-hidden':'true'});
-  external.append(svg('path',{d:'M9 2h5v5M14 2 7 9m0-5H3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V9'}));
-  site.append(external);
   const title=make('span',{class:'cell-race'});
   const name=make('span',{class:'race-name'});
-  name.append(button,site);
+  name.append(button);
+  if (race.site) {
+    const site=link(race.site,'');
+    site.className='race-site';
+    site.setAttribute('aria-label','Сайт забега «'+race.name+'» (новая вкладка)');
+    site.title='Сайт забега';
+    const external=svg('svg',{viewBox:'0 0 16 16','aria-hidden':'true'});
+    external.append(svg('path',{d:'M9 2h5v5M14 2 7 9m0-5H3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V9'}));
+    site.append(external);
+    name.append(site);
+  }
   title.append(name,make('span',{class:'race-org'},race.org||'Организатор уточняется'));
   const place=make('span',{class:'cell-place'},race.place);
   if (race.place!==names[race.region]) place.append(make('span',{class:'cell-region'},names[race.region]));
