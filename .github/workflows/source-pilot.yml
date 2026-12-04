@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
     inputs:
       review_only:
-        description: 'Только сверка, без создания черновика'
+        description: 'Сверка и обновление очереди, без создания черновика'
         type: boolean
         default: false
 
@@ -55,6 +55,7 @@ jobs:
     timeout-minutes: 12
     outputs:
       draft_id: ${{ steps.prepare.outputs.draft_id }}
+      queue_ready: ${{ steps.prepare.outputs.queue_ready }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -68,14 +69,28 @@ jobs:
       - run: python -m unittest discover -s pilot/tests
       - name: Compare against the published snapshot
         run: python pilot/check_sources.py
-      - name: Prepare the review and any price changes
-        id: prepare
+      - name: Read the saved review queue
+        id: saved_queue
         if: hashFiles('.pilot/report.json') != '' && !cancelled()
+        run: |
+          ref=refs/heads/pilot/review-state
+          state="$(git ls-remote --heads origin "$ref")"
+          if [[ -n "$state" ]]; then
+            git fetch --no-tags origin "$ref"
+            git show FETCH_HEAD:queue.json > .pilot/previous-queue.json
+            git rev-parse FETCH_HEAD > .pilot/review-base.txt
+          else
+            printf 'initial\n' > .pilot/review-base.txt
+          fi
+      - name: Prepare the review and a catalog patch
+        id: prepare
+        if: steps.saved_queue.outcome == 'success' && !cancelled()
         env:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           python -m pilot.prepare_draft --run-url "$RUN_URL"
           cat .pilot/summary.md >> "$GITHUB_STEP_SUMMARY"
+          echo 'queue_ready=true' >> "$GITHUB_OUTPUT"
           if [[ -s .pilot/draft-key.txt ]]; then
             printf 'draft_id=%s\n' "$(cat .pilot/draft-key.txt)" >> "$GITHUB_OUTPUT"
           fi
@@ -88,6 +103,48 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 30
+  review_state:
+    needs: compare
+    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.compare.outputs.queue_ready == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v6
+        with:
+          name: source-pilot-report
+          path: .pilot
+      - name: Save the queue independently of the catalog
+        run: |
+          ref=refs/heads/pilot/review-state
+          main="$(git ls-remote --heads origin refs/heads/main | cut -f1)"
+          if [[ "$main" != "$GITHUB_SHA" ]]; then
+            echo 'Основная ветка обновилась. Следующий прогон применит новые редакторские решения.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          expected="$(cat .pilot/review-base.txt)"
+          actual="$(git ls-remote --heads origin "$ref" | cut -f1)"
+          if [[ "$expected" == initial && -z "$actual" ]]; then
+            git switch --orphan pilot-review-state
+          elif [[ -n "$actual" && "$actual" == "$expected" ]]; then
+            git fetch --no-tags origin "$ref"
+            [[ "$(git rev-parse FETCH_HEAD)" == "$expected" ]]
+            git switch -c pilot-review-state FETCH_HEAD
+          else
+            echo 'Очередь обновилась после начала сверки. Следующий прогон прочитает новую версию.' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          cp .pilot/review-state.json queue.json
+          cp .pilot/review-queue.md README.md
+          git add -- queue.json README.md
+          if ! git diff --cached --quiet; then
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Update catalog review queue'
+            git push origin "HEAD:$ref"
+          fi
+          printf '[Последняя очередь решений](%s/%s/tree/pilot/review-state)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" >> "$GITHUB_STEP_SUMMARY"
   reliability:
     needs: compare
     if: ${{ !cancelled() }}
@@ -119,6 +176,9 @@ jobs:
       pull-requests: write
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
       - uses: actions/download-artifact@v6
         with:
           name: source-pilot-report
@@ -129,8 +189,11 @@ jobs:
           DRAFT_ID: ${{ needs.compare.outputs.draft_id }}
         run: |
           [[ "$DRAFT_ID" =~ ^[0-9a-f]{64}$ ]]
-          branch="pilot/prices-$DRAFT_ID"
+          branch="pilot/catalog-$DRAFT_ID"
           prior="$(gh pr list --base main --head "$branch" --state all --json url --jq '.[0].url // empty')"
+          if [[ -z "$prior" ]]; then
+            prior="$(gh pr list --base main --head "pilot/prices-$DRAFT_ID" --state all --json url --jq '.[0].url // empty')"
+          fi
           if [[ -n "$prior" ]]; then
             printf '[Уже есть черновик по этим правкам](%s)\n' "$prior" >> "$GITHUB_STEP_SUMMARY"
             exit 0
@@ -143,15 +206,18 @@ jobs:
           remote_branch="$(git ls-remote --heads origin "refs/heads/$branch")"
           if [[ -n "$remote_branch" ]]; then
             git fetch origin "refs/heads/$branch"
-            git show FETCH_HEAD:work/race_details.json | cmp - .pilot/race_details.json
+            for file in race_details.json races.txt; do
+              git show "FETCH_HEAD:work/$file" | cmp - ".pilot/$file"
+            done
           else
-            cp .pilot/race_details.json work/race_details.json
-            git diff --check -- work/race_details.json
-            git add -- work/race_details.json
+            cp .pilot/race_details.json .pilot/races.txt work/
+            git diff --check -- work/race_details.json work/races.txt
+            python work/build_report.py --output .pilot/validated-catalog.html
+            git add -- work/race_details.json work/races.txt
             git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-              commit -m 'Предложить обновления стартовых взносов'
+              commit -m 'Предложить проверенные изменения календаря'
             git push origin "HEAD:refs/heads/$branch"
           fi
           url="$(gh pr create --base main --head "$branch" --draft \
-            --title 'Пилот: изменения стартовых взносов' --body-file .pilot/summary.md)"
+            --title 'Пилот: проверенные изменения календаря' --body-file .pilot/summary.md)"
           printf '[Черновик правок](%s)\n' "$url" >> "$GITHUB_STEP_SUMMARY"

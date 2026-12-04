@@ -29,6 +29,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from work.course_data import catalog_distances
 
+SOURCE_REGISTRY = json.loads((ROOT / 'pilot/source_registry.json').read_text(encoding='utf-8'))
 MAX_BYTES = 5_000_000
 MONTHS = 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split()
 ENGLISH_MONTHS = 'january february march april may june july august september october november december'.split()
@@ -279,9 +280,9 @@ def russiarunning_start_times(slots, baseline):
         known = f"{old.get('date', baseline['dates'][0])} {old['time']}" if old.get('time') else None
         proof = f"{row['code']}: {row['distance']} км, raceDate={row['raceDate']}"
         timestamp = start.isoformat(' ', timespec='minutes')
-        fields.append(make_field(field_name, timestamp, known, proof, row['name'],
-                                 review=ambiguous or (len(match) > 1 and any(slot.get('time') for slot in match))
-                                 or start.time() == datetime.min.time()))
+        fields.append(dict(make_field(field_name, timestamp, known, proof, row['name'],
+                                      review=ambiguous or (len(match) > 1 and any(slot.get('time') for slot in match))
+                                      or start.time() == datetime.min.time()), slot_code=row['code'], slot_km=km))
     return fields or [unavailable_field(field_name, 'Платформа не показывает время стартов')]
 
 
@@ -483,42 +484,14 @@ def parse_heroleague(data, baseline):
 
 
 MARATHONEC_URL = 'https://marathonec.ru/calendar-beg/'
-# Editorial or registration URLs already checked against the organizer's event.
-MARATHONEC_ALIASES = {
-    'https://marathonec.ru/lake-ice-race/': 'Lake Ice Race · Гонка по льду',
-    'https://marathonec.ru/marafon-doroga-zhizni-gid/': 'Зимний марафон «Дорога жизни»',
-    'https://marathonec.ru/gid-vladivostok-ice-run/': 'Vladivostok Ice Run',
-    'https://marathonec.ru/ladoga-winter-trail-2/': 'Ladoga Winter Trail',
-    'https://marathonec.ru/baikal-ice-trail-gid/': 'Baikal Ice Trail',
-    'https://marathonec.ru/zimnij-gornyj-trejl-avrora/': 'Aurora Trail',
-    'https://marathonec.ru/iremel-yarish/': 'Ирәмәл Ярыш',
-    'https://marathonec.ru/sirius-avtodrom-gid/': 'Сириус Автодром',
-    'https://marathonec.ru/trail-beshtaugorsky-krest/': 'Бештаугорский Крест',
-    'https://marathonec.ru/trejl-beshtaugorskij-krest-zimnij/': 'Бештаугорский Крест — зимний',
-    'https://marathonec.ru/dagestan-wild-trail-2026/': 'Dagestan Wild Trail',
-    'https://marathonec.ru/crazy-owl-50/': 'Сумасшедшая Сова · CrazyOwl50',
-    'https://marathonec.ru/krasochnyj-zabeg-v-krasnoyarske/': 'Красочный забег · Красноярск',
-    'https://marathonec.ru/t-bank-rosa-wild-trail/': 'Rosa Wild Fest',
-    'https://marathonec.ru/vottovaara-mountain-race/': 'Воттоваара Ультра · Vottovaara Mountain Race',
-    'https://toplist.run/race/ftr-alol-ultra-trail-unreal-2027': 'Alol Ultra Trail Unreal',
-    'https://toplist.run/race/baskunchak-ultra-discovery-2027': 'Baskunchak Ultra Discovery',
-    'https://toplist.run/race/medovyi-zabeg-2027': 'Медовый забег',
-    'https://toplist.run/race/zhenskaya-semerka-2027': 'Красмарафон «Женская семёрка»',
-    'https://toplist.run/race/alpindustria-elbrus-race-2027': 'Alpindustria Elbrus World Race',
-    'https://reg.russiarunning.com/event/cwut27': 'Крымский зимний ультратрейл',
-    'https://marathonec.ru/novgorod-ice-2/': 'Novgorod ICE',
-    'https://marathonec.ru/3-vershyny/': 'Три вершины',
-    'https://toplist.run/race/russkaya-tropa-2027': 'Русская тропа',
-    'https://marathonec.ru/bolshoj-enisejskij-trejl-2/': 'Большой Енисейский трейл',
-    'https://toplist.run/race/fury-trail-2027-2026': 'Fury Trail',
-    'https://marathonec.ru/perm-marathon-gid/': 'Пермский марафон',
-    'https://marathonec.ru/kislovodskiy-marafon-gid/': 'Кисловодский марафон KAVKAZ.RUN',
-}
-
-
 def race_name_key(name):
     text = re.sub(r'\b2027\b', '', name.casefold().replace('ё', 'е'))
     return re.sub(r'[\W_]+', ' ', text).strip()
+
+
+def location_key(name):
+    aliases = SOURCE_REGISTRY['location_aliases']
+    return ' '.join(aliases.get(word, word) for word in race_name_key(name).split())
 
 
 def event_url_key(value):
@@ -543,9 +516,9 @@ def parse_marathonec(data, baselines):
     known = []
     for name, baseline in baselines.items():
         urls = {event_url_key(url) for url in baseline['links'] if url}
-        known.append((name, race_name_key(name), race_name_key(baseline['place']), baseline['dates'], urls))
+        known.append((name, race_name_key(name), location_key(baseline['place']), baseline['dates'], urls))
     url_counts = Counter(url for *_, urls in known for url in urls)
-    aliases = {event_url_key(url): name for url, name in MARATHONEC_ALIASES.items()}
+    aliases = {event_url_key(url): race_id for url, race_id in SOURCE_REGISTRY['discovery_aliases'].items()}
 
     findings = []
     seen = set()
@@ -564,7 +537,7 @@ def parse_marathonec(data, baselines):
             continue
         categories = set(visible_text(cells[8]).split()) & {'shosse', 'trejl'}
         title = race_name_key(name)
-        place_key = race_name_key(place)
+        place_key = location_key(place)
         if not categories or not title or not place_key or place_key == 'вся россия':
             continue
         season_rows += 1
@@ -582,17 +555,26 @@ def parse_marathonec(data, baselines):
             continue
         seen.add(entry)
         possible = []
+        verified_id = aliases.get(link_key)
         for existing_name, existing, location, dates, urls in known:
             same_location = f' {place_key} ' in f' {location} '
             matching_name = title == existing or (len(title.split()) > 1 and f' {title} ' in f' {existing} ')
-            same_link = aliases.get(link_key) == existing_name or (link_key in urls and url_counts[link_key] == 1)
-            if same_link or (matching_name and same_location) or (title == existing and len(title.split()) >= 3):
-                possible.append((existing_name, dates, same_link or same_location))
-        if any(confirmed and start <= day_key <= end for _, (start, end), confirmed in possible):
+            race_id = baselines[existing_name]['id']
+            same_link = verified_id == race_id or (link_key in urls and url_counts[link_key] == 1)
+            strong = matching_name and same_location
+            if same_link or strong or (title == existing and len(title.split()) >= 3):
+                rank = 3 if verified_id == race_id else 2 if same_link else 1 if strong else 0
+                possible.append((existing_name, dates, rank))
+        top_rank = max((rank for _, _, rank in possible), default=0)
+        strong_matches = [(candidate, dates) for candidate, dates, rank in possible if rank == top_rank and rank > 0]
+        confirmed = strong_matches[0] if len(strong_matches) == 1 else None
+        if confirmed and confirmed[1][0] <= day_key <= confirmed[1][1]:
             continue
         observed = {'date': day_key, 'name': name, 'place': place, 'distances': distances,
                     'categories': sorted(categories), 'link': link,
-                    'possible_matches': [existing for existing, _, _ in possible]}
+                    'possible_matches': [existing for existing, _, _ in possible],
+                    'category': 'date_conflict' if confirmed else 'ambiguous' if possible else 'new',
+                    'race_id': baselines[confirmed[0]]['id'] if confirmed else None}
         findings.append(make_field('race_lead', observed, None, f'{raw_date} · {name} · {place}'))
     if not season_rows:
         raise SourceError('Marathonec calendar has no running rows for 2027')
@@ -615,53 +597,26 @@ def russiarunning_api_source(key, race, code):
                   ('date_range', 'slot_start', 'registration_window', 'registration'))
 
 
-# Stable calendar IDs and verified 2027 registration event codes.
-RUSSIARUNNING_CODES = {
-    3: 'ICE2027',
-    4: 'BeshtaugorskiyKrestZimniy2027',
-    5: 'snow2027',
-    8: 'storm2027',
-    9: 'SiriusAutodrom2027',
-    10: 'BeshtaugorskiyKrest2027',
-    12: 'ArenaPolumarafon2027',
-    16: 'ZABEGMAYSKAYaGROZA202725042027',
-    18: 'BZK_Tutaev_27',
-    23: 'TsarskoselskiyMarafon2027',
-    26: 'BZK_Myshkin_27',
-    27: 'POLUMARAFONZABEGRF',
-    29: 'BZK_Pereslavl_27',
-    32: 'BZK_Kostroma_27',
-    38: 'BaltiyskiytreylBelyenochi2027',
-    39: 'BZK_Uglich_27',
-    41: 'BZK_SPosad_27',
-    42: 'TreylShigirskiyidol2027',
-    49: 'BZK_Rybinsk_27',
-    52: 'BZK_Rostov_27',
-    56: '100yPeterburgskiyMarafonPushkinPeterburg',
-    57: 'BZK_Yaroslavl_27',
-    58: 'NochnoyzabegLaserNightRun2027',
-    61: 'BZK_Moscow_27',
-    64: 'ArenaMarafon2027',
-    74: 'ArcticMarathon_2027',
-    75: 'Nochnoyzabeg2027',
-    79: 'OsenniyPavlovskiyzabeg2027',
-    89: 'ICERUN27',
-    96: 'FernFlower',
-    103: 'ultratrailvosmerka2027',
-    107: 'Chelyabinskiymarafon2027',
-    109: 'ULTRATREYLTRIDTsATKA2027',
-    111: 'cwut27',
-    112: 'TWT2027',
-    113: 'ZimniyzabegDAGRUN2027',
-    116: 'NOVGORODICE2027',
-    118: 'argamak2027',
-    119: 'SCARLETSAILS2027',
-    120: 'POMARUNCUP2027',
-    121: 'WOLFTRAIL2027',
-    123: 'KislovodskiymarafonKAVKAZRUN2027',
-    128: 'Permskiymarafon2027',
-}
-EXISTING_RUSSIARUNNING_KEYS = {112: 'russiarunning-tula', 116: 'russiarunning-novgorod', 120: 'russiarunning-poma'}
+def reviewed_regulations():
+    documents = dict(SOURCE_REGISTRY['regulations'])
+    documents.update({key: rule['document'] for key, rule in SOURCE_REGISTRY['service_times'].items() if 'document' in rule})
+    return documents
+
+
+def parse_reviewed_regulation(data, baseline, *, document):
+    digest = hashlib.sha256(data).hexdigest()
+    revision = make_field('regulation_revision', digest, document['sha256'], 'SHA-256 положения')
+    if revision['decision'] != 'unchanged':
+        return [revision]
+    fields = [revision]
+    for fact in document['facts']:
+        value = fact['value']
+        slots = [slot for slot in baseline['slots']
+                 if slot['km'] == fact['km'] and slot.get('date', baseline['dates'][0]) == value[:10]]
+        known = f"{value[:10]} {slots[0]['time']}" if len(slots) == 1 and slots[0].get('time') else None
+        fields.append(dict(make_field(fact['field'], value, known, 'Сверено по программе положения 2027 года',
+                                      f"{fact['km']:g} км"), slot_code=fact['slot'], slot_km=fact['km']))
+    return fields
 
 
 SOURCES = (
@@ -706,11 +661,15 @@ def load_baselines():
 def configured_sources(baselines):
     names = {race['id']: name for name, race in baselines.items()}
     russiarunning = (
-        russiarunning_api_source(EXISTING_RUSSIARUNNING_KEYS.get(race_id, f'russiarunning-{race_id}'),
-                                 names[race_id], code)
-        for race_id, code in RUSSIARUNNING_CODES.items() if race_id in names
+        russiarunning_api_source(event.get('key', f'russiarunning-{key}'), names[int(key)], event['code'])
+        for key, event in SOURCE_REGISTRY['platform_events'].items() if int(key) in names
     )
-    return (*SOURCES, *russiarunning)
+    regulations = (
+        Source(f'regulation-{key}', names[int(key)], document['url'], 'application/pdf',
+               partial(parse_reviewed_regulation, document=document), ('regulation_revision',))
+        for key, document in reviewed_regulations().items() if int(key) in names
+    )
+    return (*SOURCES, *russiarunning, *regulations)
 
 
 def fetch_remote(source, opener):

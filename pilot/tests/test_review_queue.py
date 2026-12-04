@@ -1,0 +1,123 @@
+import json
+import unittest
+from copy import deepcopy
+from hashlib import sha256
+
+from pilot.catalog_patch import apply_field, propose_approved
+from pilot.check_sources import ROOT, configured_sources, load_baselines, make_field, parse_marathonec, parse_reviewed_regulation
+from pilot.review_queue import update_queue
+
+
+class ReviewQueueChecks(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.baselines = load_baselines()
+        cls.sources = {source.key: source for source in configured_sources(cls.baselines)}
+
+    def source(self, key, *fields, checked='2026-12-04T08:00:00Z'):
+        definition = self.sources[key]
+        return dict(source=key, race=definition.race, url=definition.url, checked_at=checked, fields=fields)
+
+    def update(self, *sources, previous=None, decisions=None):
+        return update_queue({'sources': sources}, self.baselines, previous or {}, decisions or {})
+
+    def test_repeat_keeps_one_entry_and_new_value_reopens_dismissal(self):
+        name = 'Рождественский полумарафон'
+        old = self.baselines[name]['dates']
+        field = make_field('date_range', ['2027-01-08'] * 2, old, '8 января 2027')
+        report = self.source('russiarunning-3', field)
+        first, _ = self.update(report)
+        key, item = next(iter(first['entries'].items()))
+        decisions = {key: {'outcome': 'dismiss', 'revision': item['revision'], 'note': 'Сверено с организатором'}}
+        report['checked_at'] = '2026-12-05T08:00:00Z'
+        again, _ = self.update(report, previous=first, decisions=decisions)
+        self.assertEqual(list(again['entries']), [key])
+        self.assertEqual(again['entries'][key]['first_seen'], item['first_seen'])
+        self.assertEqual(again['entries'][key]['status'], 'dismissed')
+        self.assertEqual(again['entries'][key]['last_seen'], report['checked_at'])
+        field['observed'] = ['2027-01-09'] * 2
+        next_run, _ = self.update(report, previous=again, decisions=decisions)
+        self.assertEqual(next_run['entries'][key]['status'], 'pending')
+
+    def test_regulation_beats_registration_for_time_and_changes_are_visible(self):
+        lower = dict(make_field('slot_start', '2027-07-18 10:00', '2027-07-18 11:00', 'raceDate',
+                                'Пепин'), slot_code='pep', slot_km=10)
+        upper = dict(make_field('slot_start', '2027-07-18 11:00', '2027-07-18 11:00', 'положение',
+                                '10 км'), slot_code='pep', slot_km=10)
+        state, _ = self.update(self.source('russiarunning-poma', lower), self.source('regulation-120', upper))
+        self.assertEqual(state['entries'], {})
+        upper.update(observed='2027-07-18 11:15', decision='candidate')
+        state, _ = self.update(self.source('russiarunning-poma', lower), self.source('regulation-120', upper))
+        self.assertEqual(state['entries']['120:slot_start:pep']['proposed'], '2027-07-18 11:15')
+        failed = dict(self.source('regulation-120'), error='timeout')
+        held, fresh = self.update(self.source('russiarunning-poma', lower), failed, previous=state)
+        self.assertEqual(held, state)
+        self.assertFalse(fresh)
+
+    def test_known_sirius_placeholder_but_explicit_midnight_change_is_visible(self):
+        placeholder = dict(make_field('slot_start', '2027-04-04 00:00', None, 'raceDate', 'С футболкой', review=True),
+                           slot_code='42_kmf', slot_km=42.2)
+        midnight = dict(make_field('slot_start', '2027-07-17 00:00', '2027-07-17 21:00', 'raceDate', 'Ночной старт'),
+                        slot_code='night', slot_km=10)
+        state, _ = self.update(self.source('russiarunning-9', placeholder), self.source('russiarunning-poma', midnight))
+        self.assertEqual(list(state['entries']), ['120:slot_start:night'])
+
+    def test_new_pdf_revision_invalidates_reviewed_schedule_facts(self):
+        content = b'Verified sample PDF'
+        document = {'sha256': sha256(content).hexdigest(), 'facts': [
+            {'field': 'slot_start', 'slot': '21km', 'km': 21, 'value': '2027-02-14 10:30'},
+        ]}
+        baseline = self.baselines['Novgorod ICE']
+        self.assertEqual([field['decision'] for field in parse_reviewed_regulation(content, baseline, document=document)],
+                         ['unchanged', 'unchanged'])
+        updated = parse_reviewed_regulation(content + b' changed', baseline, document=document)
+        self.assertEqual([(field['field'], field['decision']) for field in updated], [('regulation_revision', 'candidate')])
+
+    def test_marathonec_classifies_date_mismatch_and_matches_city_case(self):
+        header = '<tr><th>Дата</th><th>Название забега</th><th>Дистанции</th><th>Город</th></tr>'
+        def row(day, name, location):
+            return (f'<tr><td>{day}</td><td>{name}</td><td>12 км</td><td>{location}</td>'
+                    '<td></td><td></td><td></td><td></td><td>trejl</td></tr>')
+        html = f'<table>{header}{row("17/04/2027", "Хехцир Трейл весна", "Хабаровск")}' \
+               f'{row("18/04/2027", "Хехцир Трейл весна", "Хабаровск")}' \
+               f'{row("30/04/2027", "Будущий трейл", "Тула")}</table>'
+        fields = parse_marathonec(html, self.baselines)
+        self.assertEqual([(field['observed']['category'], field['observed']['race_id']) for field in fields],
+                         [('date_conflict', 96), ('new', None)])
+
+    def test_draft_updates_only_fresh_approved_field(self):
+        details = json.loads((ROOT / 'work/race_details.json').read_bytes())
+        baseline = self.baselines['Рождественский полумарафон']
+        slot = baseline['slots'][0]
+        old = f"{slot['date']} {slot['time']}"
+        new = f"{slot['date']} 06:35"
+        field = dict(make_field('slot_start', new, old, 'Подтверждённое расписание', 'Старт'),
+                     slot_code='one', slot_km=slot['km'])
+        source = self.source('russiarunning-3', field)
+        first, _ = self.update(source)
+        key = next(iter(first['entries']))
+        decision = {key: {'outcome': 'approve', 'revision': first['entries'][key]['revision']}}
+        approved, fresh = self.update(source, previous=first, decisions=decision)
+        races_text = (ROOT / 'work/races.txt').read_text(encoding='utf-8')
+        copy = deepcopy(details)
+        _, draft, blocked = propose_approved(approved, fresh, self.baselines, races_text, copy)
+        self.assertFalse(blocked)
+        self.assertEqual(draft[0]['new'], new)
+        self.assertEqual(copy['Рождественский полумарафон']['slots'][0]['time'], '06:35')
+        self.assertEqual(propose_approved(approved, set(), self.baselines, races_text, details)[1], [])
+
+    def test_catalog_patch_can_save_date_distances_and_registration(self):
+        columns = ['999', '04-10', '', '', '', '', '', '', '', '', '', '5,10']
+        race = {'dates': ['2027-04-10'] * 2}
+        detail = {'state': 'open', 'slots': [{'km': 1, 'audience': 'kids'}]}
+        def apply(field, old, new):
+            evidence = {'checked_at': '2026-12-04T08:00:00Z', 'url': 'https://example.org/race'}
+            return apply_field(dict(field=field, current=old, proposed=new, proposal_evidence=evidence),
+                               columns, detail, race)
+        self.assertTrue(apply('date_range', race['dates'], ['2027-04-11'] * 2))
+        self.assertEqual(columns[1:3], ['04-11', ''])
+        self.assertTrue(apply('distances_km', [5, 10], [5, 21.1]))
+        self.assertEqual(columns[11], '5,21.1')
+        self.assertEqual(detail['slots'], [{'km': 1, 'audience': 'kids'}])
+        self.assertTrue(apply('registration', 'open', 'soldout'))
+        self.assertEqual(detail['registrationCheck']['state'], 'soldout')

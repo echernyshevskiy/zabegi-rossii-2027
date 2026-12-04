@@ -4,22 +4,15 @@ import argparse
 import hashlib
 import json
 from collections import defaultdict
-from html import escape
 from math import isfinite
 from pathlib import Path
-from urllib.parse import quote
 
-from pilot.check_sources import ROOT, SOURCES, configured_sources, load_baselines, price_change_needs_review
+from pilot.catalog_patch import propose_approved
+from pilot.check_sources import ROOT, SOURCES, load_baselines, price_change_needs_review
+from pilot.review_queue import FIELD_NAMES, render_queue, safe_link, table_cell, update_queue
 
 
 PRICE_SOURCES = {source.key: source for source in SOURCES if source.key in {'myrace', 'russiarunning'}}
-FIELD_NAMES = {
-    'price_rub': 'Взнос, ₽', 'date_range': 'Даты забега', 'distances_km': 'Дистанции, км',
-    'registration': 'Статус регистрации', 'registration_signal': 'Признак регистрации',
-    'registration_window': 'Окно регистрации', 'slot_start': 'Старт дистанции (местное время)',
-    'km': 'Длина, км', 'ascent_m': 'Набор высоты, м',
-}
-REVIEWABLE_OBSERVATIONS = {'price_rub', 'registration_window', 'km', 'ascent_m'}
 
 
 def price_observations(report):
@@ -40,9 +33,13 @@ def price_observations(report):
     return grouped
 
 
-def propose_prices(report, details):
+def propose_prices(report, details, *, queue=None, baselines=None):
     proposed = []
     for (race, km), observations in sorted(price_observations(report).items()):
+        if queue is not None and baselines is not None:
+            item = queue['entries'].get(f"{baselines[race]['id']}:price_rub:{km}", {})
+            if item.get('status') == 'dismissed':
+                continue
         slots = [slot for slot in details.get(race, {}).get('slots', []) if slot['km'] == km]
         if len(slots) != 1 or len(observations) != 1:
             continue
@@ -59,32 +56,40 @@ def propose_prices(report, details):
 
 
 def draft_id(proposed):
-    changes = [[item['race'], item['km'], item['old'], item['new']] for item in proposed]
-    content = json.dumps(sorted(changes), ensure_ascii=False, separators=(',', ':'))
+    changes = [[item['race'], item.get('id', item.get('km')), item['old'], item['new']] for item in proposed]
+    ordered = sorted(changes) if all('km' in item for item in proposed) else sorted(changes, key=lambda item: (item[0], str(item[1])))
+    content = json.dumps(ordered, ensure_ascii=False, separators=(',', ':'))
     return hashlib.sha256(content.encode('utf-8')).hexdigest()
 
 
-def table_cell(value):
-    if value is None:
-        return '—'
-    if isinstance(value, list):
-        value = ' / '.join(map(str, value))
-    return escape(' '.join(str(value).split())).translate(str.maketrans(
-        {'|': '&#124;', '[': '&#91;', ']': '&#93;', '\x60': '&#96;'}))
-
-
-def render_summary(report, proposed, run_url=''):
+def render_summary(report, proposed, run_url='', *, queue=None, blocked=()):
+    if queue is None:
+        queue, _ = update_queue(report, load_baselines(), {}, {})
     summary = ['## Сравнение с опубликованным календарём', '']
-    statuses = {'observed': 'Данные получены', 'partial': 'Данные частичны или спорны', 'error': 'Ошибка'}
     if coverage := report.get('coverage'):
         checks = coverage['check_status']
         summary.extend([
             f"Прямая проверка охватывает **{coverage['monitored_races']} из {coverage['catalog_races']}** стартов.",
-            f"Данные прочитаны в **{checks.get('observed', 0)} из {sum(checks.values())}** проверок полей.",
-            'Показатель учитывает настроенные поля у каждого источника. Расхождения с календарём показаны ниже.',
-            '',
+            f"Данные прочитаны в **{checks.get('observed', 0)} из {sum(checks.values())}** проверок полей.", '',
         ])
-    summary.extend(['| Источник | Состояние | Совпадения | Кандидаты | Наблюдения | Спорно |',
+    if run_url:
+        summary.extend([f'[Прогон с источниками и отчётом]({run_url})', ''])
+    summary.extend(['### Правки в черновике', ''])
+    if proposed:
+        summary.extend(['| Забег | Поле | Было | Стало | Источник |', '|---|---|---|---|---|'])
+        for item in proposed:
+            label = f"{item['km']} км" if 'km' in item else f"{FIELD_NAMES[item['field']]} · {item['subject']}"
+            summary.append(f"| {table_cell(item['race'])} | {table_cell(label)} | {table_cell(item['old'])} "
+                           f"| {table_cell(item['new'])} | [Источник]({safe_link(item['url'])}) |")
+    else:
+        summary.append('Подтверждённых изменений для черновика нет.')
+    if blocked:
+        summary.extend(['', 'Одобренные записи, где требуется ручная правка или повторная сверка:', '',
+                        *[f"- {table_cell(key)}" for key in blocked]])
+    summary.extend(['', render_queue(queue, 'Вопросы для проверки').rstrip(), ''])
+    statuses = {'observed': 'Данные получены', 'partial': 'Данные частичны или спорны', 'error': 'Ошибка'}
+    summary.extend(['<details>', '<summary>Диагностика источников</summary>', '',
+                    '| Источник | Состояние | Совпадения | Кандидаты | Наблюдения | Спорно |',
                     '|---|---|---:|---:|---:|---:|'])
     for result in report['sources']:
         decisions = [field['decision'] for field in result.get('fields', [])]
@@ -92,93 +97,50 @@ def render_summary(report, proposed, run_url=''):
         status = result.get('status', 'error' if 'error' in result else 'observed')
         label = ' · '.join(value for value in (result['race'], result['source']) if value)
         summary.append(f"| {table_cell(label)} | {statuses[status]} | {' | '.join(map(str, counts))} |")
-    if run_url:
-        summary.extend(['', f'[Прогон с источниками и отчётом]({run_url})'])
-
-    summary.extend(['', '### Правки в черновике', ''])
-    if proposed:
-        summary.extend(['| Забег | Дистанция | Было, ₽ | Стало, ₽ | Источник |',
-                        '|---|---:|---:|---:|---|'])
-        for item in proposed:
-            summary.append(f"| {table_cell(item['race'])} | {item['km']} км | {item['old']} | {item['new']} "
-                           f"| [Источник]({item['url']}) |")
-    else:
-        summary.append('Подтверждённых изменений существующих взносов для черновика нет.')
-
-    eligible = {(item['source'], item['race'], item['km']) for item in proposed}
-    review = []
-    errors = []
-    leads = []
-    source_urls = {source.key: source.url for source in configured_sources(load_baselines())}
-    for result in report['sources']:
-        if 'error' in result:
-            errors.append((result, result['error']))
-            continue
-        for field in result.get('fields', []):
-            if field['field'] == 'race_lead':
-                leads.append(field['observed'])
-                continue
-            decision = field['decision']
-            relevant = decision in {'candidate', 'review'} or (
-                decision == 'observed_only' and field['field'] in REVIEWABLE_OBSERVATIONS)
-            applied = field['field'] == 'price_rub' and (result['source'], result['race'], field.get('slot_km')) in eligible
-            if not relevant or applied:
-                continue
-            review.append((result, field))
-    if review:
-        summary.extend(['', '### Вопросы для проверки', '',
-                        '| Забег | Поле | Было | Наблюдение | Подтверждение | Источник |', '|---|---|---|---|---|---|'])
-        for result, field in review:
-            label = FIELD_NAMES.get(field['field'], field['field'])
-            subject = '' if field['subject'] == 'event' else f" · {table_cell(field['subject'])}"
-            url = source_urls.get(result['source'])
-            link = f'[Источник]({url})' if url else '—'
-            summary.append(f"| {table_cell(result['race'])} | {table_cell(label)}{subject} | "
-                           f"{table_cell(field['baseline'])} | {table_cell(field['observed'])} | "
-                           f"{table_cell(field['evidence'])} | {link} |")
-    if leads:
-        summary.extend(['', '### Новые старты и расхождения с подборкой', '',
-                        'Сверьте сезон, место и дистанции с организатором перед добавлением.', '',
-                        '| Дата | Забег | Локация | Дистанции по подборке | Ссылка для проверки | Сверить с |',
-                        '|---|---|---|---|---|---|'])
-        for lead in sorted(leads, key=lambda item: (item['date'], item['name'].casefold())):
-            url = quote(lead['link'], safe=':/%?&=+@#,-._~')
-            link = f'[Открыть]({url})' if url else '—'
-            summary.append(f"| {lead['date']} | {table_cell(lead['name'])} | {table_cell(lead['place'])} | "
-                           f"{table_cell(lead['distances'])} | {link} | "
-                           f"{table_cell(', '.join(lead['possible_matches']) or None)} |")
-    if errors:
+    if errors := [result for result in report['sources'] if 'error' in result]:
         summary.extend(['', '### Ошибки источников', ''])
-        for result, reason in errors:
-            url = source_urls.get(result['source'])
-            label = table_cell(result['source'])
-            source = f'[{label}]({url})' if url else label
-            race = f"{table_cell(result['race'])} · " if result['race'] else ''
-            summary.append(f"- {race}{source}. {table_cell(reason)}.")
-    return '\n'.join(summary) + '\n'
+        summary.extend(f"- {table_cell(result['source'])}. {table_cell(result['error'])}." for result in errors)
+    summary.extend(['', '</details>', ''])
+    return '\n'.join(summary)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--report', type=Path, default=Path('.pilot/report.json'))
+    parser.add_argument('--previous-queue', type=Path, default=Path('.pilot/previous-queue.json'))
+    parser.add_argument('--decisions', type=Path, default=ROOT / 'pilot/review_decisions.json')
     parser.add_argument('--out-dir', type=Path, default=Path('.pilot'))
     parser.add_argument('--run-url', default='')
+    parser.add_argument('--queue-only', action='store_true', help='Prepare a queue preview without a patch')
     args = parser.parse_args()
     report = json.loads(args.report.read_text(encoding='utf-8'))
+    if report.get('input') != 'live' and not args.queue_only:
+        raise ValueError('Only live runs can prepare a patch; use --queue-only to replay saved responses')
+    previous = json.loads(args.previous_queue.read_text(encoding='utf-8')) if args.previous_queue.exists() else {}
+    decisions = json.loads(args.decisions.read_text(encoding='utf-8'))
+    baselines = load_baselines()
+    queue, fresh = update_queue(report, baselines, previous, decisions)
     details = json.loads((ROOT / 'work/race_details.json').read_text(encoding='utf-8-sig'))
-    proposed = propose_prices(report, details)
-    if report.get('input') != 'live':
-        raise ValueError('Only live runs can prepare a patch; use propose_prices to test saved responses')
+    races = (ROOT / 'work/races.txt').read_text(encoding='utf-8-sig')
+    proposed, blocked = [], []
+    if not args.queue_only:
+        proposed = propose_prices(report, details, queue=queue, baselines=baselines)
+        races, approved, blocked = propose_approved(queue, fresh, baselines, races, details)
+        proposed.extend(approved)
     args.out_dir.mkdir(parents=True, exist_ok=True)
-    (args.out_dir / 'summary.md').write_text(render_summary(report, proposed, args.run_url), encoding='utf-8')
-    outputs = (args.out_dir / 'race_details.json', args.out_dir / 'draft-key.txt')
+    (args.out_dir / 'summary.md').write_text(render_summary(report, proposed, args.run_url, queue=queue, blocked=blocked),
+                                            encoding='utf-8')
+    (args.out_dir / 'review-state.json').write_text(json.dumps(queue, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    (args.out_dir / 'review-queue.md').write_text(render_queue(queue), encoding='utf-8')
+    outputs = tuple(args.out_dir / name for name in ('race_details.json', 'races.txt', 'draft-key.txt'))
     if proposed:
         outputs[0].write_text(json.dumps(details, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
-        outputs[1].write_text(draft_id(proposed) + '\n', encoding='ascii')
+        outputs[1].write_text(races, encoding='utf-8')
+        outputs[2].write_text(draft_id(proposed) + '\n', encoding='ascii')
     else:
         for path in outputs:
             path.unlink(missing_ok=True)
-    print(f'Proposed price changes: {len(proposed)}')
+    print(f"Pending review: {sum(item['status'] == 'pending' for item in queue['entries'].values())}; draft fields: {len(proposed)}")
 
 
 if __name__ == '__main__':

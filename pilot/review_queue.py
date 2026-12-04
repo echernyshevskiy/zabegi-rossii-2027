@@ -1,0 +1,265 @@
+"""Keep dated editorial decisions separate from raw source observations."""
+
+from collections import Counter, defaultdict
+from hashlib import sha256
+from html import escape
+from itertools import chain
+import json
+import re
+from urllib.parse import quote, urlsplit
+
+from pilot.check_sources import SOURCE_REGISTRY, configured_sources, event_url_key, race_name_key, location_key
+
+
+FIELD_NAMES = {
+    'price_rub': 'Взнос, ₽', 'date_range': 'Даты забега', 'distances_km': 'Дистанции, км',
+    'registration': 'Статус регистрации', 'slot_start': 'Время старта', 'km': 'Длина дистанции',
+    'ascent_m': 'Набор высоты, м', 'lineup': 'Состав дистанций', 'regulation_revision': 'Редакция положения',
+    'registration_signal': 'Признак регистрации',
+}
+DISCOVERY_SECTIONS = {
+    'new': 'Новые старты', 'date_conflict': 'Расхождения у известных стартов', 'ambiguous': 'Неоднозначные совпадения',
+}
+TECHNICAL_SIGNALS = {'no_verified_availability', 'missing', 'no_online_links'}
+KITS = re.compile(r'\s*(?:\([^)]*(?:майк|футболк)[^)]*\)|(?:с|без) (?:футболк\w*|майк\w*))\s*$', re.I)
+
+
+def fingerprint(value):
+    return sha256(json.dumps(value, ensure_ascii=False, sort_keys=True).encode()).hexdigest()
+
+
+def safe_link(url):
+    try:
+        parsed = urlsplit(url)
+        if parsed.scheme == 'https' and parsed.hostname and not (parsed.username or parsed.password):
+            return quote(url, safe=':/%?&=+@#,-._~')
+    except ValueError:
+        pass
+    return ''
+
+
+def table_cell(value):
+    if value is None:
+        return '—'
+    if isinstance(value, list):
+        value = ' / '.join(map(str, value))
+    return escape(' '.join(str(value).split())).translate(str.maketrans(
+        {'|': '&#124;', '[': '&#91;', ']': '&#93;', '\x60': '&#96;'}))
+
+
+def role_rank(field, source):
+    role = SOURCE_REGISTRY['source_roles'].get(source)
+    if source.startswith('regulation-'):
+        role = 'regulation'
+    if source.startswith('russiarunning-'):
+        role = 'registration'
+    if field in ('price_rub', 'registration', 'registration_signal'):
+        return {'registration': 3, 'organizer': 2, 'regulation': 1}.get(role, 0)
+    return {'regulation': 3, 'organizer': 2, 'registration': 1}.get(role, 0)
+
+
+def slot_code(field):
+    prefix, _, _ = field['evidence'].partition(':')
+    return field.get('slot_code') or (prefix if re.fullmatch(r'[\w-]+', prefix) and 'raceDate=' in field['evidence'] else None)
+
+
+def classify_field(field, source, race_id, verified_documents):
+    key = field['field']
+    value = field['observed']
+    subject = ' '.join(field['subject'].split())
+    code = slot_code(field) if key == 'slot_start' else None
+    rule = SOURCE_REGISTRY['service_times'].get(str(race_id), {})
+    if (key == 'slot_start' and source.startswith('russiarunning-') and value in rule.get('values', ())
+            and ('slots' not in rule or code in rule['slots'])
+            and ('document' not in rule or race_id in verified_documents)):
+        return None
+    if key == 'registration_signal' and isinstance(value, str) and value in TECHNICAL_SIGNALS:
+        return None
+    if value == 'Данные не подтверждены':
+        if not field['evidence'].startswith(('Среди слотов отсутствуют', 'Повторяющиеся дистанции')):
+            return None
+        key, value, subject = 'lineup', field['evidence'], 'event'
+    if key not in FIELD_NAMES:
+        return None
+    if key == 'slot_start':
+        label = KITS.sub('', subject).strip()
+        if label != subject:
+            code = race_name_key(label)
+            subject = label
+    if key == 'price_rub':
+        code = field.get('slot_km')
+        if code is None:
+            return None
+    target = f'{race_id}:{key}:{code if code is not None else race_name_key(subject)}'
+    return target, key, value, subject
+
+
+def classified_discoveries(report, baselines):
+    dismissed = {(item['date'], event_url_key(item['link'])) for item in SOURCE_REGISTRY['discovery_dismissed']}
+    for result in report['sources']:
+        if result['source'] != 'marathonec' or 'error' in result:
+            continue
+        for field in result.get('fields', ()):
+            if field['field'] != 'race_lead':
+                continue
+            lead = field['observed']
+            url_key = event_url_key(lead['link'])
+            if (lead['date'], url_key) in dismissed:
+                continue
+            category = lead.get('category')
+            race_id = lead.get('race_id')
+            names = lead['possible_matches']
+            if category is None:
+                category = 'date_conflict' if len(names) == 1 else 'ambiguous' if names else 'new'
+                race_id = baselines.get(names[0], {}).get('id') if len(names) == 1 else None
+                if race_id and baselines[names[0]]['dates'][0] <= lead['date'] <= baselines[names[0]]['dates'][1]:
+                    continue
+            identity = race_id or url_key or [race_name_key(lead['name']), location_key(lead['place'])]
+            key = f'discovery:{fingerprint(identity)[:20]}'
+            current_dates = next((data['dates'] for data in baselines.values() if data['id'] == race_id), None) if race_id else None
+            yield key, {
+                'category': category, 'race_id': race_id, 'race': lead['name'], 'start': lead['date'],
+                'field': 'date_range', 'subject': 'event', 'current': current_dates,
+                'observations': [dict(source='marathonec', url=lead['link'], value=lead['date'], rank=0,
+                                      evidence=' · '.join(filter(None, (lead['place'], lead['distances'], ', '.join(names)))),
+                                      checked_at=result['checked_at'])],
+            }
+
+
+def field_observations(report, baselines):
+    configured = {source.key: source for source in configured_sources(baselines)}
+    verified_documents = set()
+    for result in report['sources']:
+        source = configured.get(result['source'])
+        if (source and source.key.startswith('regulation-') and source.url == result['url']
+                and 'error' not in result and any(field['field'] == 'regulation_revision' and field['decision'] == 'unchanged'
+                                                  for field in result.get('fields', ()))):
+            verified_documents.add(baselines[source.race]['id'])
+    for result in report['sources']:
+        source = configured.get(result['source'])
+        name = result.get('race')
+        if not source or source.race != name or source.url != result['url'] or name not in baselines or 'error' in result:
+            continue
+        race = baselines[name]
+        for field in result.get('fields', ()):
+            classified = classify_field(field, source.key, race['id'], verified_documents)
+            if not classified:
+                continue
+            key, field_name, value, subject = classified
+            decision = field['decision']
+            if (decision == 'observed_only' and field_name not in ('slot_start', 'km', 'ascent_m')) or (
+                    decision == 'review' and field_name == 'slot_start' and field['baseline'] is None
+                    and value.endswith(' 00:00') and role_rank(field_name, source.key) < 2):
+                continue
+            yield key, {'category': 'change', 'race_id': race['id'], 'race': name, 'field': field_name,
+                        'start': race['dates'][0], 'subject': subject, 'current': field['baseline'],
+                        'observations': [dict(source=source.key, url=source.url, value=value, evidence=field['evidence'],
+                                              rank=role_rank(field_name, source.key), decision=decision,
+                                              slot_km=field.get('slot_km'), checked_at=result['checked_at'])]}
+
+
+def review_entries(report, baselines):
+    groups = {}
+    for key, item in chain(field_observations(report, baselines), classified_discoveries(report, baselines)):
+        group = groups.setdefault(key, item)
+        if group is not item:
+            group['observations'].extend(item['observations'])
+            if group['current'] is None and item['current'] is not None:
+                group['current'] = item['current']
+    return groups
+
+
+def decide_entry(key, item, old, decisions):
+    observations = item['observations']
+    highest = max(evidence['rank'] for evidence in observations)
+    strongest = [evidence for evidence in observations if evidence['rank'] == highest]
+    values = {fingerprint(evidence['value']): evidence['value'] for evidence in strongest}
+    concrete = [evidence for evidence in strongest if evidence.get('decision') != 'review']
+    relevant = item['category'] != 'change' or any(
+        evidence.get('decision') in ('candidate', 'review') and evidence['value'] != item['current'] for evidence in strongest)
+    revision = fingerprint([item['current'], sorted(values)])
+    stamp = max(evidence['checked_at'] for evidence in observations)
+    state = 'pending' if relevant else 'resolved'
+    if not relevant and not old:
+        return None
+    decision = decisions.get(key, {})
+    selected = decision.get('value', next(iter(values.values())) if len(values) == 1 else None)
+    if relevant and decision.get('revision') == revision:
+        if decision.get('outcome') == 'dismiss':
+            state = 'dismissed'
+        elif decision.get('outcome') == 'approve' and fingerprint(selected) in values:
+            state = 'approved'
+    item.update(id=key, status=state, revision=revision, first_seen=old['first_seen'] if old else stamp,
+                last_seen=stamp, proposed=selected,
+                proposal_evidence=next((evidence for evidence in concrete if evidence['value'] == selected), None),
+                decision_note=decision.get('note', '') if decision.get('revision') == revision else '',
+                decision_url=decision.get('url', '') if decision.get('revision') == revision else '')
+    return item
+
+
+def update_queue(report, baselines, previous, decisions):
+    if previous and (previous.get('version') != 1 or not isinstance(previous.get('entries'), dict)):
+        raise ValueError('Unsupported review queue state')
+    entries = dict(previous.get('entries', {}))
+    groups = review_entries(report, baselines)
+    fresh = set()
+    unavailable = {result['source'] for result in report['sources'] if 'error' in result}
+    for key, item in groups.items():
+        old = entries.get(key)
+        newest_rank = max(evidence['rank'] for evidence in item['observations'])
+        if old and any(evidence['source'] in unavailable and evidence['rank'] >= newest_rank
+                       for evidence in old['observations']):
+            continue
+        current = decide_entry(key, item, old, decisions)
+        if current:
+            entries[key] = current
+            fresh.add(key)
+    discovery = next((result for result in report['sources'] if result['source'] == 'marathonec' and 'error' not in result), None)
+    if discovery:
+        for key, item in entries.items():
+            if key in fresh or item['category'] not in DISCOVERY_SECTIONS or item['status'] == 'resolved':
+                continue
+            links = {event_url_key(evidence['url']) for evidence in item['observations'] if evidence['url']}
+            matched = [race for race in baselines.values() if race['id'] == item['race_id'] or (
+                not item['race_id'] and links.intersection(event_url_key(link) for link in race['links'] if link))]
+            if len(matched) == 1 and all(matched[0]['dates'][0] <= evidence['value'] <= matched[0]['dates'][1]
+                                         for evidence in item['observations']):
+                entries[key] = dict(item, status='resolved', last_seen=discovery['checked_at'])
+    return {'version': 1, 'entries': entries}, fresh
+
+
+def render_queue(state, title='Очередь проверки календаря'):
+    grouped = defaultdict(list)
+    for row in sorted(state['entries'].values(), key=lambda item: (item['start'], item['race'], item['id'])):
+        grouped[row['category'] if row['status'] == 'pending' else row['status']].append(row)
+    counts = Counter(row['status'] for row in state['entries'].values())
+    lines = [f'# {title}', '',
+             f"Требуют решения — **{counts['pending']}**. Одобрены — **{counts['approved']}**.", '',
+             'Для решения нужны ID и полная ревизия записи из queue.json. Поле last_seen показывает последнюю сверку.', '']
+    sections = {'change': 'Изменения для проверки', **DISCOVERY_SECTIONS, 'approved': 'Одобрено',
+                'dismissed': 'Отклонено', 'resolved': 'Сверено с календарём'}
+    for key, label in sections.items():
+        rows = grouped[key]
+        if not rows:
+            continue
+        lines.extend([f'## {label}', '', '| Старт | Поле | Сейчас | Источники | Сверка | ID |',
+                      '|---|---|---|---|---|---|'])
+        for row in rows:
+            evidence = []
+            for finding in row['observations']:
+                value = table_cell(finding['value'])
+                url = safe_link(finding['url'])
+                name = f"[{table_cell(finding['source'])}]({url})" if url else table_cell(finding['source'])
+                proof = table_cell(finding['evidence'])
+                evidence.append(f'{value} ({name}) · {proof}')
+            if row.get('decision_note'):
+                reason = table_cell(row['decision_note'])
+                source = safe_link(row.get('decision_url', ''))
+                evidence.append(f'{reason} · [Сверка]({source})' if source else reason)
+            field = FIELD_NAMES[row['field']]
+            subject = f" · {table_cell(row['subject'])}" if row['subject'] != 'event' else ''
+            record = f"{table_cell(row['start'])} · {table_cell(row['race'])}"
+            lines.append(f"| {record} | {field}{subject} | {table_cell(row['current'])} | {'<br>'.join(dict.fromkeys(evidence))} "
+                         f"| {table_cell(row['last_seen'][:10])} | {table_cell(row['id'])} |")
+        lines.append('')
+    return '\n'.join(lines) + '\n'

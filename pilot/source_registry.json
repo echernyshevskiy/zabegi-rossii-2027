@@ -1,0 +1,261 @@
+{
+  "season": 2027,
+  "platform_events": {
+    "3": {
+      "code": "ICE2027"
+    },
+    "4": {
+      "code": "BeshtaugorskiyKrestZimniy2027"
+    },
+    "5": {
+      "code": "snow2027"
+    },
+    "8": {
+      "code": "storm2027"
+    },
+    "9": {
+      "code": "SiriusAutodrom2027"
+    },
+    "10": {
+      "code": "BeshtaugorskiyKrest2027"
+    },
+    "12": {
+      "code": "ArenaPolumarafon2027"
+    },
+    "16": {
+      "code": "ZABEGMAYSKAYaGROZA202725042027"
+    },
+    "18": {
+      "code": "BZK_Tutaev_27"
+    },
+    "23": {
+      "code": "TsarskoselskiyMarafon2027"
+    },
+    "26": {
+      "code": "BZK_Myshkin_27"
+    },
+    "27": {
+      "code": "POLUMARAFONZABEGRF"
+    },
+    "29": {
+      "code": "BZK_Pereslavl_27"
+    },
+    "32": {
+      "code": "BZK_Kostroma_27"
+    },
+    "38": {
+      "code": "BaltiyskiytreylBelyenochi2027"
+    },
+    "39": {
+      "code": "BZK_Uglich_27"
+    },
+    "41": {
+      "code": "BZK_SPosad_27"
+    },
+    "42": {
+      "code": "TreylShigirskiyidol2027"
+    },
+    "49": {
+      "code": "BZK_Rybinsk_27"
+    },
+    "52": {
+      "code": "BZK_Rostov_27"
+    },
+    "56": {
+      "code": "100yPeterburgskiyMarafonPushkinPeterburg"
+    },
+    "57": {
+      "code": "BZK_Yaroslavl_27"
+    },
+    "58": {
+      "code": "NochnoyzabegLaserNightRun2027"
+    },
+    "61": {
+      "code": "BZK_Moscow_27"
+    },
+    "64": {
+      "code": "ArenaMarafon2027"
+    },
+    "74": {
+      "code": "ArcticMarathon_2027"
+    },
+    "75": {
+      "code": "Nochnoyzabeg2027"
+    },
+    "79": {
+      "code": "OsenniyPavlovskiyzabeg2027"
+    },
+    "89": {
+      "code": "ICERUN27"
+    },
+    "96": {
+      "code": "FernFlower"
+    },
+    "103": {
+      "code": "ultratrailvosmerka2027"
+    },
+    "107": {
+      "code": "Chelyabinskiymarafon2027"
+    },
+    "109": {
+      "code": "ULTRATREYLTRIDTsATKA2027"
+    },
+    "111": {
+      "code": "cwut27"
+    },
+    "112": {
+      "code": "TWT2027",
+      "key": "russiarunning-tula"
+    },
+    "113": {
+      "code": "ZimniyzabegDAGRUN2027"
+    },
+    "116": {
+      "code": "NOVGORODICE2027",
+      "key": "russiarunning-novgorod"
+    },
+    "118": {
+      "code": "argamak2027"
+    },
+    "119": {
+      "code": "SCARLETSAILS2027"
+    },
+    "120": {
+      "code": "POMARUNCUP2027",
+      "key": "russiarunning-poma"
+    },
+    "121": {
+      "code": "WOLFTRAIL2027"
+    },
+    "123": {
+      "code": "KislovodskiymarafonKAVKAZRUN2027"
+    },
+    "128": {
+      "code": "Permskiymarafon2027"
+    }
+  },
+  "source_roles": {
+    "myrace": "registration",
+    "russiarunning": "registration",
+    "russiarunning-kazan": "registration",
+    "grut": "organizer",
+    "rules": "regulation",
+    "wildtrail": "organizer",
+    "runningcommunity": "organizer",
+    "heroleague-cities": "registration",
+    "marathonec": "discovery"
+  },
+  "discovery_aliases": {
+    "https://marathonec.ru/lake-ice-race/": 86,
+    "https://marathonec.ru/marafon-doroga-zhizni-gid/": 88,
+    "https://marathonec.ru/gid-vladivostok-ice-run/": 89,
+    "https://marathonec.ru/ladoga-winter-trail-2/": 90,
+    "https://marathonec.ru/baikal-ice-trail-gid/": 6,
+    "https://marathonec.ru/zimnij-gornyj-trejl-avrora/": 92,
+    "https://marathonec.ru/iremel-yarish/": 94,
+    "https://marathonec.ru/sirius-avtodrom-gid/": 9,
+    "https://marathonec.ru/trail-beshtaugorsky-krest/": 10,
+    "https://marathonec.ru/trejl-beshtaugorskij-krest-zimnij/": 4,
+    "https://marathonec.ru/dagestan-wild-trail-2026/": 11,
+    "https://marathonec.ru/crazy-owl-50/": 72,
+    "https://marathonec.ru/krasochnyj-zabeg-v-krasnoyarske/": 100,
+    "https://marathonec.ru/t-bank-rosa-wild-trail/": 55,
+    "https://marathonec.ru/vottovaara-mountain-race/": 76,
+    "https://toplist.run/race/ftr-alol-ultra-trail-unreal-2027": 98,
+    "https://toplist.run/race/baskunchak-ultra-discovery-2027": 22,
+    "https://toplist.run/race/medovyi-zabeg-2027": 97,
+    "https://toplist.run/race/zhenskaya-semerka-2027": 102,
+    "https://toplist.run/race/alpindustria-elbrus-race-2027": 106,
+    "https://reg.russiarunning.com/event/cwut27": 111,
+    "https://marathonec.ru/novgorod-ice-2/": 116,
+    "https://marathonec.ru/3-vershyny/": 115,
+    "https://toplist.run/race/russkaya-tropa-2027": 101,
+    "https://marathonec.ru/bolshoj-enisejskij-trejl-2/": 127,
+    "https://toplist.run/race/fury-trail-2027-2026": 122,
+    "https://marathonec.ru/perm-marathon-gid/": 128,
+    "https://marathonec.ru/kislovodskiy-marafon-gid/": 123
+  },
+  "location_aliases": {
+    "хабаровска": "хабаровск"
+  },
+  "regulations": {
+    "116": {
+      "url": "https://reg.russiarunning.com/file/afa36c6e-d1d5-4d31-b50c-a1d0cb32d0db/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20Novgorod%20ICE%202027.pdf/download",
+      "sha256": "eae2aba544ad02b63918e7a0e3d74e36e53603179b26669884d04e43902e176d",
+      "facts": [
+        {
+          "field": "slot_start",
+          "slot": "6km",
+          "km": 6,
+          "value": "2027-02-14 10:25"
+        },
+        {
+          "field": "slot_start",
+          "slot": "15km",
+          "km": 15,
+          "value": "2027-02-14 10:30"
+        },
+        {
+          "field": "slot_start",
+          "slot": "21km",
+          "km": 21,
+          "value": "2027-02-14 10:30"
+        }
+      ]
+    },
+    "120": {
+      "url": "https://reg.russiarunning.com/file/8c18165a-1bdc-45ef-a000-e216dcd4203e/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%82%D1%80%D0%B5%D0%B8%CC%86%D0%BB%20%D0%9F%D0%9E%D0%9C%D0%90%20%D0%A0%D0%90%D0%9D%20%D0%9A%D0%90%D0%9F-%202027.pdf/download",
+      "sha256": "8980d60e79be7f20811f6ebf040492b3da5ea8b25de45f4a0540223c094a8567",
+      "facts": [
+        {
+          "field": "slot_start",
+          "slot": "2571f733-549b-4ab2-b90b-0c6db6722f47",
+          "km": 10,
+          "value": "2027-07-18 11:00"
+        }
+      ]
+    }
+  },
+  "service_times": {
+    "9": {
+      "values": [
+        "2027-04-02 00:00",
+        "2027-04-04 00:00"
+      ],
+      "slots": [
+        "10km_elite",
+        "42_kmf"
+      ],
+      "reason": "Служебные часы у элитного слота и варианта с футболкой"
+    },
+    "123": {
+      "values": [
+        "2027-10-09 07:00",
+        "2027-10-10 07:00"
+      ],
+      "reason": "Одинаковые часы начала программы вместо времени отдельных дистанций",
+      "document": {
+        "url": "https://reg.russiarunning.com/file/0b852a33-61c2-43c3-bd36-caa9fa061e48/%D0%9A%D0%B8%D1%81%D0%BB%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D0%BA%20%D0%BF%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%202027.pdf/download",
+        "sha256": "6a91a83be0d9222feacde7bb701c309da3ea223e07075a733972c86281204f68",
+        "facts": []
+      }
+    }
+  },
+  "discovery_dismissed": [
+    {
+      "link": "https://reg.russiarunning.com/event/VOLKhOVMEN",
+      "date": "2027-07-17",
+      "reason": "Дистанции подборки входят в программу акватлона"
+    },
+    {
+      "link": "https://toplist.run/race/zenkovo-sky-race-2026",
+      "date": "2027-04-19",
+      "reason": "Подтверждён сезон 2026"
+    },
+    {
+      "link": "https://myrace.info/events/2124»",
+      "date": "2027-10-23",
+      "reason": "Карточка организатора относится к 2026 году"
+    }
+  ]
+}

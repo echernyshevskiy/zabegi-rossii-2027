@@ -61,7 +61,9 @@ class DraftChecks(unittest.TestCase):
         self.assertEqual(propose_prices(self.report, self.details), [])
         summary = render_summary(self.report, [])
         self.assertIn('Вопросы для проверки', summary)
-        self.assertIn('| 4000 | 5000 |', summary)
+        self.assertIn('| 4000 | 4500 (', summary)
+        self.assertIn('<br>5000 (', summary)
+        self.assertIn('Требуют решения — **1**', summary)
 
     def test_date_move_and_wrong_source_are_left_for_review(self):
         date_field = self.report['sources'][0]['fields'][0]

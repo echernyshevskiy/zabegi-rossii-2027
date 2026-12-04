@@ -1,0 +1,125 @@
+"""Apply approved, freshly observed fields to a draft copy of the calendar."""
+
+from datetime import date, datetime
+from math import isfinite
+
+from work.course_data import catalog_distances
+
+
+PATCHABLE = {'date_range', 'slot_start', 'distances_km', 'km', 'registration'}
+
+
+def valid_day(value):
+    try:
+        return date.fromisoformat(value).year == 2027
+    except (ValueError, TypeError):
+        return False
+
+
+def valid_km(value):
+    return type(value) in (float, int) and 0 < value <= 1000 and isfinite(value)
+
+
+def slot_timestamp(slot, default_date):
+    return f"{slot.get('date', default_date)} {slot['time']}" if slot.get('time') else None
+
+
+def apply_field(item, columns, detail, race):
+    field, old, new = (item[key] for key in ('field', 'current', 'proposed'))
+    evidence = item['proposal_evidence']
+    slots = detail.get('slots', [])
+    start, end = race['dates']
+    if old == new:
+        return False
+    if field == 'date_range':
+        if (old != race['dates'] or not isinstance(new, list) or len(new) != 2
+                or not all(valid_day(day) for day in new) or new[0] > new[1]
+                or not all(new[0] <= slot.get('date', start) <= slot.get('end', slot.get('date', start)) <= new[1]
+                           for slot in slots if 'date' in slot or 'end' in slot)
+                or detail.get('deadline', new[1]) > new[1]
+                or detail.get('opensOn', new[0]) > new[0]
+                or detail.get('opensMonth', new[0][:7]) > new[0][:7]):
+            return False
+        columns[1], columns[2] = new[0][5:], new[1][5:] if new[1] != new[0] else ''
+        return True
+    if field == 'registration':
+        if (new not in ('open', 'closed', 'soldout', 'planned') or detail.get('state') != old
+                or (new == 'open' and not detail.get('regUrl'))):
+            return False
+        detail['state'] = new
+        detail['registrationCheck'] = {'on': evidence['checked_at'][:10], 'state': new, 'url': evidence['url']}
+        return True
+    if field == 'distances_km':
+        if (old != catalog_distances(columns[11], slots) or not isinstance(new, list) or not new
+                or not all(valid_km(km) for km in new) or len(new) != len(set(new))):
+            return False
+        adult = {slot['km'] for slot in slots if slot.get('audience') != 'kids'}
+        children_only = {slot['km'] for slot in slots} - adult
+        if children_only.intersection(new):
+            return False
+        if slots:
+            detail['slots'] = [slot for slot in slots if slot.get('audience') == 'kids' or slot['km'] in new]
+        columns[11] = ','.join(f'{value:g}' for value in sorted(set(new) - adult))
+        detail.pop('distanceRangeKm', None)
+        return True
+    if field == 'km':
+        matches = [slot for slot in slots
+                   if slot['km'] == old and slot.get('name', '').startswith(item['subject'])]
+        if (len(matches) != 1 or not valid_km(new)
+                or new in {float(km) for km in columns[11].split(',') if km}):
+            return False
+        matches[0]['km'] = new
+        return True
+    if field == 'slot_start' and isinstance(new, str):
+        km = evidence['slot_km']
+        matches = [slot for slot in slots if slot_timestamp(slot, start) == old and km == slot['km']]
+        try:
+            change = datetime.strptime(new, '%Y-%m-%d %H:%M')
+        except ValueError:
+            return False
+        day = change.date().isoformat()
+        if len(matches) != 1 or not start <= day <= matches[0].get('end', end) <= end:
+            return False
+        matches[0].update(date=day, time=change.strftime('%H:%M'))
+        return True
+    return False
+
+
+def propose_approved(state, fresh, baselines, races_text, details):
+    rows = races_text.splitlines()
+    by_id = {int(row.split('|', 1)[0]): index for index, row in enumerate(rows)
+             if row and not row.startswith('#')}
+    names = {race['id']: name for name, race in baselines.items()}
+    proposed, blocked = [], []
+    occupied = {}
+    for key in sorted(fresh):
+        item = state['entries'][key]
+        if item['status'] != 'approved':
+            continue
+        race_id = item['race_id']
+        if item['category'] != 'change' or not item['proposal_evidence'] or item['field'] not in PATCHABLE:
+            blocked.append(key)
+            continue
+        name = names[race_id]
+        field = item['field']
+        field_group = 'course' if field in ('km', 'distances_km') else 'schedule' if field in ('date_range', 'slot_start') else field
+        current_groups = occupied.setdefault(race_id, set())
+        if ((field_group in current_groups and field != 'slot_start')
+                or (field == 'slot_start' and 'date_range' in current_groups)):
+            blocked.append(key)
+            continue
+        columns = rows[by_id[race_id]].split('|')
+        detail = details.get(name, {})
+        if not apply_field(item, columns, detail, baselines[name]):
+            blocked.append(key)
+            continue
+        current_groups.update((field_group, field))
+        rows[by_id[race_id]] = '|'.join(columns)
+        if detail:
+            details[name] = detail
+        evidence = item['proposal_evidence']
+        proposed.append({
+            'id': key, 'race': name, 'field': item['field'], 'subject': item['subject'],
+            'old': item['current'], 'new': item['proposed'], 'url': evidence['url'],
+        })
+    return '\n'.join(rows) + '\n', proposed, blocked
