@@ -550,11 +550,12 @@ function racePlanning(race,slots) {
   const trip=logistics(info,race.site);
   if (trip) wrapper.append(trip);
   const links=make('div',{class:'links'});
-  for (const url of new Set([race.source,info.regulationUrl,info.dataUrl].filter(Boolean))) {
+  const terrainSource=info.trailTerrain?.source;
+  for (const url of new Set([race.source,info.regulationUrl,info.dataUrl,terrainSource].filter(Boolean))) {
     const regulation=url===info.regulationUrl||/\.pdf$|polozh|regulation|reglament|\/rules|\/conditions|\/statement/i.test(new URL(url).pathname);
     if (regulation) links.append(link(url,url===info.regulationUrl&&info.regulationDraft?'Проект положения':'Положение'));
     else if (![race.site,info.regUrl,info.profile].includes(url)) links.append(link(url,
-      url===info.dataUrl?'Дистанции и условия':race.status==='D'?'Страница организатора':statuses[race.status]));
+      url===info.dataUrl?'Дистанции и условия':url===terrainSource?'Описание трассы':race.status==='D'?'Страница организатора':statuses[race.status]));
   }
   if (links.childElementCount) wrapper.append(links);
   return wrapper;

@@ -74,7 +74,11 @@
     "registrationNote": "На сайте опубликован список участников. Порядок получения благотворительного слота указан в Положении.",
     "startPoint": "149-й км Кругобайкальской железной дороги, Старая Ангасолка.",
     "terrain": "Замёрзшая поверхность Байкала. Возможен рыхлый или плотный снег.",
-    "regulationUrl": "https://baikalicetrail.ru/rules2027"
+    "regulationUrl": "https://baikalicetrail.ru/rules2027",
+    "trailTerrain": {
+      "kind": "plain",
+      "source": "https://baikalicetrail.ru/rules2027"
+    }
   },
   "Зимний вальс. Чаепитие в Коломне": {
     "state": "soldout",
@@ -92,7 +96,11 @@
         "price": 5000
       }
     ],
-    "opensOn": "2026-11-10"
+    "opensOn": "2026-11-10",
+    "trailTerrain": {
+      "kind": "plain",
+      "source": "https://goldenultra.ru/files/regulations/zv_regulation_2027.pdf"
+    }
   },
   "Ночной забег «Европа — Азия»": {
     "state": "open",
@@ -162,7 +170,11 @@
         "limit": 240
       }
     ],
-    "registrationNote": "Взнос повышается с 1 января 2027 года."
+    "registrationNote": "Взнос повышается с 1 января 2027 года.",
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://ea-m.org/events/shigirskiy-idol-2027"
+    }
   },
   "СберПрайм Казанский марафон": {
     "state": "open",
@@ -284,7 +296,11 @@
         "limit": 120
       }
     ],
-    "startPoint": "Маклок. Точку старта уточняйте на странице забега."
+    "startPoint": "Маклок. Точку старта уточняйте на странице забега.",
+    "trailTerrain": {
+      "kind": "plain",
+      "source": "https://myrace.info/events/2262"
+    }
   },
   "Арктический марафон": {
     "state": "open",
@@ -394,7 +410,11 @@
     "transfer": "Бесплатный трансфер к старту двух линейных дистанций. До Гуниба организатор предлагает отдельный платный трансфер.",
     "gear": "Организатор требует медсправку, страховку и обязательное снаряжение. Комплект зависит от дистанции.",
     "terrain": "Горные плато и каньоны. Линейные дистанции 30,5 и 52 км, остальные взрослые маршруты кольцевые.",
-    "profile": "https://wildtrail.ru/dwt"
+    "profile": "https://wildtrail.ru/dwt",
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://wildtrail.ru/dwt"
+    }
   },
   "Grand Kislovodsk": {
     "state": "open",
@@ -438,7 +458,11 @@
     ],
     "bib": "1 мая с 10:00 до 21:00, поляна «Красные грибы» в Кисловодском национальном парке.",
     "transfer": "Организатор предусмотрел трансферы к точкам старта длинных линейных дистанций.",
-    "profile": "https://wildtrail.ru/gk"
+    "profile": "https://wildtrail.ru/gk",
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://wildtrail.ru/gk/Kichibalyk60"
+    }
   },
   "Arkhyz Wild Trail": {
     "state": "open",
@@ -522,7 +546,11 @@
         "price": 26000,
         "end": "2027-06-27"
       }
-    ]
+    ],
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://wildtrail.ru/awt27"
+    }
   },
   "Т-Банк Elbrus Wild Trail": {
     "state": "open",
@@ -616,7 +644,11 @@
         "limit": 2820,
         "ascentLowerBound": true
       }
-    ]
+    ],
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://wildtrail.ru/ewt"
+    }
   },
   "Rosa Wild Fest": {
     "state": "open",
@@ -737,7 +769,11 @@
         "limit": 2940,
         "ascentLowerBound": true
       }
-    ]
+    ],
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://wildtrail.ru/rwt"
+    }
   },
   "Nikola-Lenivets Winter Wild Trail": {
     "state": "open",
@@ -770,7 +806,11 @@
       }
     ],
     "startPoint": "Арт-парк Никола-Ленивец.",
-    "transfer": "На 27 и 28 февраля заявлен платный трансфер, оформляется отдельно."
+    "transfer": "На 27 и 28 февраля заявлен платный трансфер, оформляется отдельно.",
+    "trailTerrain": {
+      "kind": "plain",
+      "source": "https://wildtrail.ru/nlwwt"
+    }
   },
   "Winter Altai Ultra Trail": {
     "state": "open",
@@ -803,7 +843,11 @@
         "end": "2027-02-27"
       }
     ],
-    "terrain": "Зимние горные маршруты из Тюнгура к Белухе и обратно. Участникам 100 км предусмотрены две ночёвки в горном приюте."
+    "terrain": "Зимние горные маршруты из Тюнгура к Белухе и обратно. Участникам 100 км предусмотрены две ночёвки в горном приюте.",
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://www.altai-trail.ru/waut/"
+    }
   },
   "Сумасшедшая Сова · CrazyOwl50": {
     "state": "soldout",
@@ -835,7 +879,11 @@
     ],
     "bib": "Выдача 12 июня в стартовом городке Мирновского поселения. Для основных дистанций по программе — с 13:00 до 20:00.",
     "gear": "Для основных дистанций организатор запланировал обязательную проверку экипировки перед стартом.",
-    "opensOn": "2026-06-19"
+    "opensOn": "2026-06-19",
+    "trailTerrain": {
+      "kind": "plain",
+      "source": "https://goldenultra.ru/crazyowl/"
+    }
   },
   "Воттоваара Ультра · Vottovaara Mountain Race": {
     "state": "soldout",
@@ -872,7 +920,11 @@
       }
     ],
     "startPoint": "Посёлок Гимолы, Муезерский район, Республика Карелия.",
-    "opensOn": "2026-07-01"
+    "opensOn": "2026-07-01",
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://goldenultra.ru/vmr/"
+    }
   },
   "Бештаугорский Крест": {
     "state": "open",
@@ -901,7 +953,11 @@
         "ascent": 3000
       }
     ],
-    "regUrl": "https://events.run-rus.com/event/BeshtaugorskiyKrest2027"
+    "regUrl": "https://events.run-rus.com/event/BeshtaugorskiyKrest2027",
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://k-run.ru/beshtaugorskyi-krest"
+    }
   },
   "Wild Peak": {
     "state": "open",
@@ -928,7 +984,11 @@
         "price": 11500
       }
     ],
-    "profile": "https://myrace.info/events/2027"
+    "profile": "https://myrace.info/events/2027",
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://myrace.info/events/2027"
+    }
   },
   "Норильск. Горный старт": {
     "state": "open",
@@ -967,7 +1027,11 @@
       }
     ],
     "terrain": "Тундра, отроги плато Путорана, горные тропы и русла рек. Для отдельных дистанций организатор рекомендует опыт горных трейлов.",
-    "gear": "На выдаче нужны медицинская справка и страховка с отметкой о трейлраннинге. Требуемое покрытие зависит от дистанции."
+    "gear": "На выдаче нужны медицинская справка и страховка с отметкой о трейлраннинге. Требуемое покрытие зависит от дистанции.",
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://myrace.info/events/2064"
+    }
   },
   "Malidak": {
     "state": "open",
@@ -1042,7 +1106,11 @@
     ],
     "terrain": "Горный рельеф Южного Урала. На 18 км есть дневной и ночной варианты.",
     "bib": "Выдача в фестивальном городке. График выдачи для каждой дистанции опубликован в программе.",
-    "transfer": "Есть платные трансферы из Уфы и Белорецка. Расписание и бронирование на сайте."
+    "transfer": "Есть платные трансферы из Уфы и Белорецка. Расписание и бронирование на сайте.",
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://malidak.ru/"
+    }
   },
   "Золотая Чукотка Ультра": {
     "state": "open",
@@ -1126,7 +1194,11 @@
         "ascent": 3000
       }
     ],
-    "terrain": "Горная местность Южного Урала, маршруты вдоль Тургояка и через хребет Таганай."
+    "terrain": "Горная местность Южного Урала, маршруты вдоль Тургояка и через хребет Таганай.",
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://myrace.info/events/2173"
+    }
   },
   "Камчатка Кальдера Трейл": {
     "state": "open",
@@ -1195,7 +1267,11 @@
       }
     ],
     "useSlotDistances": true,
-    "registrationNote": "Размеры рекомендуемых пожертвований и условия членства в клубе приведены в Положении."
+    "registrationNote": "Размеры рекомендуемых пожертвований и условия членства в клубе приведены в Положении.",
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://calderatrail.com/"
+    }
   },
   "City Trail 1 Izmailovo": {
     "state": "open",
@@ -1547,7 +1623,11 @@
     ],
     "startPoint": "Дубковский пляж, Сестрорецк.",
     "profile": "https://pushkin-run.ru/whitenights2027",
-    "transfer": "Организатор предлагает платный обратный трансфер до метро «Чёрная речка»."
+    "transfer": "Организатор предлагает платный обратный трансфер до метро «Чёрная речка».",
+    "trailTerrain": {
+      "kind": "plain",
+      "source": "https://pushkin-run.ru/whitenights2027"
+    }
   },
   "ЗаБег.РФ · Зеленоградск": {
     "state": "open",
@@ -1644,7 +1724,11 @@
     ],
     "useSlotDistances": true,
     "startPoint": "Окрестности села Тюнгур, Республика Алтай.",
-    "gear": "На 107 и 165 км требуется подтверждённый опыт трейловых забегов. Для основных дистанций предусмотрено обязательное снаряжение."
+    "gear": "На 107 и 165 км требуется подтверждённый опыт трейловых забегов. Для основных дистанций предусмотрено обязательное снаряжение.",
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://www.altai-trail.ru/"
+    }
   },
   "Бештаугорский Крест — зимний": {
     "slots": [
@@ -1666,7 +1750,11 @@
     "bib": "7 января с 12:00 до 19:00 и 8 января с 07:00 до 08:00. Место предварительной выдачи организатор уточнит.",
     "gear": "Организатор требует зимнее снаряжение, в том числе беговые кошки. Полный список в положении.",
     "state": "open",
-    "regUrl": "https://events.run-rus.com/event/BeshtaugorskiyKrestZimniy2027"
+    "regUrl": "https://events.run-rus.com/event/BeshtaugorskiyKrestZimniy2027",
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://k-run.ru/beshtaugorskyi-krest-zimniy"
+    }
   },
   "Белая Невеста Геленджик · White Bride Ultra": {
     "opensOn": "2026-10-01",
@@ -1752,7 +1840,11 @@
         "limit": 300
       }
     ],
-    "registrationNote": "Для E50 на сайте указаны два времени старта: 06:00 и 07:00. Точное время требует уточнения."
+    "registrationNote": "Для E50 на сайте указаны два времени старта: 06:00 и 07:00. Точное время требует уточнения.",
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://goldenultra.ru/wbu/"
+    }
   },
   "Golden Ring Ultra Trail 100": {
     "state": "soldout",
@@ -1874,7 +1966,11 @@
     ],
     "startPoint": "Основные дистанции — ГТК «Суздаль», ул. Коровники, 45. Спринт — Ильинский луг. Утренний забег — Торговая площадь.",
     "bib": "Экспо в ГТК «Суздаль». Для отдельных дистанций в программе указаны свои часы выдачи.",
-    "gear": "Для допуска нужны медицинская справка и страховка. Список обязательной экипировки зависит от дистанции и приведён в разделе 14 Положения."
+    "gear": "Для допуска нужны медицинская справка и страховка. Список обязательной экипировки зависит от дистанции и приведён в разделе 14 Положения.",
+    "trailTerrain": {
+      "kind": "plain",
+      "source": "https://goldenultra.ru/files/regulations/grut_regulation.pdf"
+    }
   },
   "Baskunchak Ultra Discovery": {
     "opensOn": "2026-04-24",
@@ -1945,7 +2041,11 @@
         "limit": 660
       }
     ],
-    "startPoint": "7 мая — остров Крит в Волгоградской области. 8 мая — район Нижнего Баскунчака в Астраханской области. Время старта указано местное."
+    "startPoint": "7 мая — остров Крит в Волгоградской области. 8 мая — район Нижнего Баскунчака в Астраханской области. Время старта указано местное.",
+    "trailTerrain": {
+      "kind": "plain",
+      "source": "https://goldenultra.ru/files/regulations/bud_regulation_27.pdf"
+    }
   },
   "HARD TRAIL SNOW": {
     "regUrl": "https://reg.russiarunning.com/event/snow2027",
@@ -1986,7 +2086,11 @@
     "useSlotDistances": true,
     "startPoint": "Зубровник, Токсово.",
     "bib": "17 января, 11:00–13:25. Для каждой дистанции выдача заканчивается за 5 минут до старта.",
-    "state": "open"
+    "state": "open",
+    "trailTerrain": {
+      "kind": "plain",
+      "source": "https://hardadventure.ru/snow2027"
+    }
   },
   "HARD TRAIL STORM": {
     "regUrl": "https://reg.russiarunning.com/event/storm2027",
@@ -2044,7 +2148,11 @@
       }
     ],
     "useSlotDistances": true,
-    "state": "open"
+    "state": "open",
+    "trailTerrain": {
+      "kind": "plain",
+      "source": "https://hardadventure.ru/storm2027"
+    }
   },
   "Кросс «Московский Дрифт» · весна": {
     "opensOn": "2026-11-20",
@@ -2084,7 +2192,11 @@
       }
     ],
     "startPoint": "Мотопарк Вельяминово.",
-    "bib": "20 марта с 10:00. Для забега 3 км — до 13:00, для 1 км — до 14:00, для 9 км и эстафеты — до 15:30."
+    "bib": "20 марта с 10:00. Для забега 3 км — до 13:00, для 1 км — до 14:00, для 9 км и эстафеты — до 15:30.",
+    "trailTerrain": {
+      "kind": "plain",
+      "source": "https://ultras.goldenultra.ru/"
+    }
   },
   "Осенний Павловский забег": {
     "registrationNote": "Взносы действуют до 31 мая 2027. Время старта указано по предварительной программе.",
@@ -2187,7 +2299,11 @@
     ],
     "useSlotDistances": true,
     "startPoint": "База SKALA, Барангол.",
-    "state": "open"
+    "state": "open",
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://taigatrail.run/detail.php?start=40"
+    }
   },
   "Манжерок трейл": {
     "slots": [
@@ -2220,7 +2336,11 @@
         "km": 1
       }
     ],
-    "useSlotDistances": true
+    "useSlotDistances": true,
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://taigatrail.run/detail.php?start=41"
+    }
   },
   "Октобер Трейл": {
     "slots": [
@@ -2257,7 +2377,11 @@
         "km": 1.5
       }
     ],
-    "useSlotDistances": true
+    "useSlotDistances": true,
+    "trailTerrain": {
+      "kind": "plain",
+      "source": "https://taigatrail.run/detail.php?start=43"
+    }
   },
   "Полумарафон «Моя столица»": {
     "regUrl": "https://reg.russiarunning.com/event/BZK_Moscow_27",
@@ -2339,6 +2463,10 @@
       "state": "open",
       "on": "2026-12-04",
       "url": "https://myrace.info/events/1698"
+    },
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://turgoyak-sport.ru/events/aktualnye-meropriyatiya/lake-ice-race-2027/"
     }
   },
   "Глинтвейновый забег": {
@@ -2348,6 +2476,10 @@
       "state": "open",
       "on": "2026-12-04",
       "url": "https://myrace.info/events/2156"
+    },
+    "trailTerrain": {
+      "kind": "plain",
+      "source": "https://myrace.info/events/2156"
     }
   },
   "Марий Форест SnowRun · Backyard Ultra": {
@@ -2366,6 +2498,10 @@
       "state": "open",
       "on": "2026-12-04",
       "url": "https://myrace.info/events/2130"
+    },
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://myrace.info/events/2130"
     }
   },
   "Марафон.Карабаш · шоссе": {
@@ -2384,6 +2520,10 @@
       "state": "open",
       "on": "2026-12-04",
       "url": "https://myrace.info/events/2178"
+    },
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://myrace.info/events/2178"
     }
   },
   "Alol Ultra Trail Unreal": {
@@ -2394,30 +2534,58 @@
       "on": "2026-12-04",
       "url": "https://www.edge-ultra.ru/"
     },
-    "regulationUrl": "https://edge-ultra.ru/page_regulation"
+    "regulationUrl": "https://edge-ultra.ru/page_regulation",
+    "trailTerrain": {
+      "kind": "plain",
+      "source": "https://www.edge-ultra.ru/"
+    }
   },
   "Ladoga Winter Trail": {
     "regUrl": "https://myrace.info/events/2167",
-    "regulationUrl": "https://myrace.info/static/e8bfdd34-303e-48e9-9e23-b0b63b926606.pdf"
+    "regulationUrl": "https://myrace.info/static/e8bfdd34-303e-48e9-9e23-b0b63b926606.pdf",
+    "trailTerrain": {
+      "kind": "plain",
+      "source": "https://startrail.ru/lwtrail"
+    }
   },
   "Vladivostok Ice Run": {
-    "regUrl": "https://reg.russiarunning.com/event/ICERUN27"
+    "regUrl": "https://reg.russiarunning.com/event/ICERUN27",
+    "trailTerrain": {
+      "kind": "plain",
+      "source": "https://www.icerun.ru/"
+    }
   },
   "Aurora Trail": {
-    "regulationUrl": "https://auroratrail.run/conditions"
+    "regulationUrl": "https://auroratrail.run/conditions",
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://auroratrail.run/conditions"
+    }
   },
   "Alpindustria Elbrus World Race": {
     "regUrl": "https://alpindustria.ru/competitions/2027.html",
-    "regulationUrl": "https://www.elbrusworldrace.com/rules-2027/"
+    "regulationUrl": "https://www.elbrusworldrace.com/rules-2027/",
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://www.elbrusworldrace.com/elbrus-world-race-2027/"
+    }
   },
   "Челябинский марафон": {
     "regUrl": "https://reg.russiarunning.com/event/Chelyabinskiymarafon2027"
   },
   "Ультратрейл «Восьмёрка»": {
-    "regUrl": "https://reg.russiarunning.com/event/ultratrailvosmerka2027"
+    "regUrl": "https://reg.russiarunning.com/event/ultratrailvosmerka2027",
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://k-run.ru/8_marshrut"
+    }
   },
   "Ультратрейл «Тридцатка»": {
-    "regUrl": "https://reg.russiarunning.com/event/ULTRATREYLTRIDTsATKA2027"
+    "regUrl": "https://reg.russiarunning.com/event/ULTRATREYLTRIDTsATKA2027",
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://k-run.ru/30_marshrut"
+    }
   },
   "Хехцир Трейл · весна": {
     "regUrl": "https://reg.russiarunning.com/event/FernFlower"
@@ -2428,21 +2596,54 @@
   },
   "Русская тропа": {
     "state": "open",
-    "regUrl": "https://racetime.online/Rutropa/Tropa2027"
+    "regUrl": "https://racetime.online/Rutropa/Tropa2027",
+    "trailTerrain": {
+      "kind": "plain",
+      "source": "https://racetime.online/Rutropa/Tropa2027"
+    }
   },
   "Кросс «Лисья гора» · весна": {
-    "distanceRangeKm": [2, 8]
+    "distanceRangeKm": [
+      2,
+      8
+    ]
   },
   "HARD TRAIL ROCK": {
-    "distanceRangeKm": [7, 20]
+    "distanceRangeKm": [
+      7,
+      20
+    ],
+    "trailTerrain": {
+      "kind": "plain",
+      "source": "https://hardadventure.ru/hardtrail2027"
+    }
   },
   "HARD TRAIL SWAMP": {
-    "distanceRangeKm": [7, 30]
+    "distanceRangeKm": [
+      7,
+      30
+    ]
   },
   "HARD TRAIL SAND": {
-    "distanceRangeKm": [6, 30]
+    "distanceRangeKm": [
+      6,
+      30
+    ],
+    "trailTerrain": {
+      "kind": "plain",
+      "source": "https://hardadventure.ru/hardtrail2027"
+    }
   },
   "Кросс «Лисья гора» · осень": {
-    "distanceRangeKm": [2, 8]
+    "distanceRangeKm": [
+      2,
+      8
+    ]
+  },
+  "HARD TRAIL NIGHT": {
+    "trailTerrain": {
+      "kind": "plain",
+      "source": "https://hardadventure.ru/hardtrail2027"
+    }
   }
 }

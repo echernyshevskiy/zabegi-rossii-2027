@@ -20,9 +20,13 @@
   --road: #983b13;
   --city: #295777;
   --trail: #3d592b;
+  --plain-trail: #766018;
+  --unknown-trail: #616661;
   --road-tint: #f7e5d9;
   --city-tint: #deebf3;
   --trail-tint: #e7efd8;
+  --plain-trail-tint: #f5edcf;
+  --unknown-trail-tint: #eef0eb;
   --ocean: #eff3e9;
   --map-land: #dce4d3;
   --map-active: #bdcf9d;
@@ -170,6 +174,8 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 .legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
 .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--road); }
 .dot.trail { background: var(--trail); }
+.dot.plain-trail, .bar .plain-trail { background: var(--plain-trail); }
+.dot.unknown-trail, .bar .unknown-trail { background: var(--unknown-trail); }
 .dot.city { background: var(--city); }
 .dot.mixed { background: #2a3322; }
 
@@ -207,6 +213,8 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 .marker { cursor: pointer; }
 .marker .mark { fill: var(--road); stroke: var(--white); stroke-width: 1.75; }
 .marker.trail .mark { fill: var(--trail); }
+.marker.plain-trail .mark { fill: var(--plain-trail); }
+.marker.unknown-trail .mark { fill: var(--unknown-trail); }
 .marker.city .mark { fill: var(--city); }
 .marker.mixed .mark { fill: #2a3322; }
 .marker:hover .mark, .marker:focus-visible .mark, .marker.chosen .mark { stroke: var(--ink); stroke-width: 2.6; }
@@ -361,6 +369,8 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
   line-height: 1.22;
 }
 .type.trail { background: var(--trail-tint); color: var(--trail); }
+.type.plain-trail { background: var(--plain-trail-tint); color: var(--plain-trail); }
+.type.unknown-trail { background: var(--unknown-trail-tint); color: var(--unknown-trail); }
 .type.city { background: var(--city-tint); color: var(--city); }
 .race-main .save-race { position: relative; z-index: 2; margin-top: -8px; }
 .race-detail { padding: 8px 13px 15px 135px; background: var(--soft); font-size: .86rem; }
