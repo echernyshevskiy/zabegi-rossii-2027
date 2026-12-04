@@ -1,0 +1,1842 @@
+{
+  "version": 1,
+  "entries": {
+    "3:slot_start:3": {
+      "category": "change",
+      "race_id": 3,
+      "race": "Рождественский полумарафон",
+      "field": "slot_start",
+      "start": "2027-01-07",
+      "subject": "3 км",
+      "current": "2027-01-07 13:10",
+      "observations": [
+        {
+          "source": "russiarunning-3",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ICE2027",
+          "value": "2027-01-07 13:00",
+          "evidence": "3: 3 км, raceDate=2027-01-07T13:00:00",
+          "rank": 1,
+          "decision": "candidate",
+          "slot_km": 3,
+          "checked_at": "2026-12-04T16:14:57.987983+00:00"
+        }
+      ],
+      "id": "3:slot_start:3",
+      "status": "pending",
+      "revision": "e06995b9831729916787367d89b56da2e63a4f99b5203ed1de01b4d05c430451",
+      "first_seen": "2026-12-04T16:14:57.987983+00:00",
+      "last_seen": "2026-12-04T16:14:57.987983+00:00",
+      "proposed": "2027-01-07 13:00",
+      "proposal_evidence": {
+        "source": "russiarunning-3",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ICE2027",
+        "value": "2027-01-07 13:00",
+        "evidence": "3: 3 км, raceDate=2027-01-07T13:00:00",
+        "rank": 1,
+        "decision": "candidate",
+        "slot_km": 3,
+        "checked_at": "2026-12-04T16:14:57.987983+00:00"
+      },
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "4:lineup:event": {
+      "category": "change",
+      "race_id": 4,
+      "race": "Бештаугорский Крест — зимний",
+      "field": "lineup",
+      "start": "2027-01-08",
+      "subject": "event",
+      "current": null,
+      "observations": [
+        {
+          "source": "russiarunning-4",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BeshtaugorskiyKrestZimniy2027",
+          "value": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 16.5",
+          "evidence": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 16.5",
+          "rank": 1,
+          "decision": "review",
+          "slot_km": null,
+          "checked_at": "2026-12-04T16:14:58.914103+00:00"
+        },
+        {
+          "source": "russiarunning-4",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BeshtaugorskiyKrestZimniy2027",
+          "value": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 16.5",
+          "evidence": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 16.5",
+          "rank": 1,
+          "decision": "review",
+          "slot_km": null,
+          "checked_at": "2026-12-04T16:14:58.914103+00:00"
+        }
+      ],
+      "id": "4:lineup:event",
+      "status": "pending",
+      "revision": "2db1280455367a1e881b8426735e0aa903fd5a640e5fe13279b4d086d345d222",
+      "first_seen": "2026-12-04T16:14:58.914103+00:00",
+      "last_seen": "2026-12-04T16:14:58.914103+00:00",
+      "proposed": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 16.5",
+      "proposal_evidence": null,
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "5:slot_start:snow2027": {
+      "category": "change",
+      "race_id": 5,
+      "race": "HARD TRAIL SNOW",
+      "field": "slot_start",
+      "start": "2027-01-17",
+      "subject": "Т-7",
+      "current": null,
+      "observations": [
+        {
+          "source": "russiarunning-5",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=snow2027",
+          "value": "2027-01-17 13:30",
+          "evidence": "snow2027: 7 км, raceDate=2027-01-17T13:30:00",
+          "rank": 1,
+          "decision": "review",
+          "slot_km": 7,
+          "checked_at": "2026-12-04T16:14:59.518716+00:00"
+        }
+      ],
+      "id": "5:slot_start:snow2027",
+      "status": "pending",
+      "revision": "8c3013edf5acee5fb449a4b68264ceaf19605460c592b01c67283688dfa22dcd",
+      "first_seen": "2026-12-04T16:14:59.518716+00:00",
+      "last_seen": "2026-12-04T16:14:59.518716+00:00",
+      "proposed": "2027-01-17 13:30",
+      "proposal_evidence": null,
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "5:slot_start:snow2027dog": {
+      "category": "change",
+      "race_id": 5,
+      "race": "HARD TRAIL SNOW",
+      "field": "slot_start",
+      "start": "2027-01-17",
+      "subject": "Догтрейл 7км",
+      "current": null,
+      "observations": [
+        {
+          "source": "russiarunning-5",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=snow2027",
+          "value": "2027-01-17 12:00",
+          "evidence": "snow2027dog: 7 км, raceDate=2027-01-17T12:00:00",
+          "rank": 1,
+          "decision": "review",
+          "slot_km": 7,
+          "checked_at": "2026-12-04T16:14:59.518716+00:00"
+        }
+      ],
+      "id": "5:slot_start:snow2027dog",
+      "status": "pending",
+      "revision": "81b55ed3868d1833be767215c25cbc9beb73c4ab4e6f1d2ea81d34027389a9de",
+      "first_seen": "2026-12-04T16:14:59.518716+00:00",
+      "last_seen": "2026-12-04T16:14:59.518716+00:00",
+      "proposed": "2027-01-17 12:00",
+      "proposal_evidence": null,
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "5:slot_start:3c4a7b55-235b-44f7-ac12-97bc9d89280f": {
+      "category": "change",
+      "race_id": 5,
+      "race": "HARD TRAIL SNOW",
+      "field": "slot_start",
+      "start": "2027-01-17",
+      "subject": "500м",
+      "current": "2027-01-17 11:40",
+      "observations": [
+        {
+          "source": "russiarunning-5",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=snow2027",
+          "value": "2027-01-17 10:00",
+          "evidence": "3c4a7b55-235b-44f7-ac12-97bc9d89280f: 0.5 км, raceDate=2027-01-17T10:00:00",
+          "rank": 1,
+          "decision": "candidate",
+          "slot_km": 0.5,
+          "checked_at": "2026-12-04T16:14:59.518716+00:00"
+        }
+      ],
+      "id": "5:slot_start:3c4a7b55-235b-44f7-ac12-97bc9d89280f",
+      "status": "pending",
+      "revision": "715b9f846917d8ff3393df5b67ec87930afbe1f2b97aef17d221f620ba79186e",
+      "first_seen": "2026-12-04T16:14:59.518716+00:00",
+      "last_seen": "2026-12-04T16:14:59.518716+00:00",
+      "proposed": "2027-01-17 10:00",
+      "proposal_evidence": {
+        "source": "russiarunning-5",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=snow2027",
+        "value": "2027-01-17 10:00",
+        "evidence": "3c4a7b55-235b-44f7-ac12-97bc9d89280f: 0.5 км, raceDate=2027-01-17T10:00:00",
+        "rank": 1,
+        "decision": "candidate",
+        "slot_km": 0.5,
+        "checked_at": "2026-12-04T16:14:59.518716+00:00"
+      },
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "8:slot_start:storm2027t20": {
+      "category": "change",
+      "race_id": 8,
+      "race": "HARD TRAIL STORM",
+      "field": "slot_start",
+      "start": "2027-03-06",
+      "subject": "Т-20",
+      "current": "2027-03-06 12:20",
+      "observations": [
+        {
+          "source": "russiarunning-8",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=storm2027",
+          "value": "2027-03-06 12:10",
+          "evidence": "storm2027t20: 20 км, raceDate=2027-03-06T12:10:00",
+          "rank": 1,
+          "decision": "candidate",
+          "slot_km": 20,
+          "checked_at": "2026-12-04T16:14:59.651568+00:00"
+        }
+      ],
+      "id": "8:slot_start:storm2027t20",
+      "status": "pending",
+      "revision": "9f20ded4dbe33f1f8f303db48d3de17cf24c5fe9e61f3656320a6f6db8a2062c",
+      "first_seen": "2026-12-04T16:14:59.651568+00:00",
+      "last_seen": "2026-12-04T16:14:59.651568+00:00",
+      "proposed": "2027-03-06 12:10",
+      "proposal_evidence": {
+        "source": "russiarunning-8",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=storm2027",
+        "value": "2027-03-06 12:10",
+        "evidence": "storm2027t20: 20 км, raceDate=2027-03-06T12:10:00",
+        "rank": 1,
+        "decision": "candidate",
+        "slot_km": 20,
+        "checked_at": "2026-12-04T16:14:59.651568+00:00"
+      },
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "8:slot_start:storm2027t12": {
+      "category": "change",
+      "race_id": 8,
+      "race": "HARD TRAIL STORM",
+      "field": "slot_start",
+      "start": "2027-03-06",
+      "subject": "Т-12",
+      "current": "2027-03-06 12:20",
+      "observations": [
+        {
+          "source": "russiarunning-8",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=storm2027",
+          "value": "2027-03-06 12:10",
+          "evidence": "storm2027t12: 12 км, raceDate=2027-03-06T12:10:00",
+          "rank": 1,
+          "decision": "candidate",
+          "slot_km": 12,
+          "checked_at": "2026-12-04T16:14:59.651568+00:00"
+        }
+      ],
+      "id": "8:slot_start:storm2027t12",
+      "status": "pending",
+      "revision": "9f20ded4dbe33f1f8f303db48d3de17cf24c5fe9e61f3656320a6f6db8a2062c",
+      "first_seen": "2026-12-04T16:14:59.651568+00:00",
+      "last_seen": "2026-12-04T16:14:59.651568+00:00",
+      "proposed": "2027-03-06 12:10",
+      "proposal_evidence": {
+        "source": "russiarunning-8",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=storm2027",
+        "value": "2027-03-06 12:10",
+        "evidence": "storm2027t12: 12 км, raceDate=2027-03-06T12:10:00",
+        "rank": 1,
+        "decision": "candidate",
+        "slot_km": 12,
+        "checked_at": "2026-12-04T16:14:59.651568+00:00"
+      },
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "8:slot_start:storm2027t6": {
+      "category": "change",
+      "race_id": 8,
+      "race": "HARD TRAIL STORM",
+      "field": "slot_start",
+      "start": "2027-03-06",
+      "subject": "Т-7",
+      "current": null,
+      "observations": [
+        {
+          "source": "russiarunning-8",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=storm2027",
+          "value": "2027-03-06 12:20",
+          "evidence": "storm2027t6: 7 км, raceDate=2027-03-06T12:20:00",
+          "rank": 1,
+          "decision": "review",
+          "slot_km": 7,
+          "checked_at": "2026-12-04T16:14:59.651568+00:00"
+        }
+      ],
+      "id": "8:slot_start:storm2027t6",
+      "status": "pending",
+      "revision": "e986b379ca6f74f8b696ac0d258d667e72d2055f3fe558d9ffb71096f18a4eac",
+      "first_seen": "2026-12-04T16:14:59.651568+00:00",
+      "last_seen": "2026-12-04T16:14:59.651568+00:00",
+      "proposed": "2027-03-06 12:20",
+      "proposal_evidence": null,
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "8:slot_start:storm20271km": {
+      "category": "change",
+      "race_id": 8,
+      "race": "HARD TRAIL STORM",
+      "field": "slot_start",
+      "start": "2027-03-06",
+      "subject": "1км",
+      "current": null,
+      "observations": [
+        {
+          "source": "russiarunning-8",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=storm2027",
+          "value": "2027-03-06 11:00",
+          "evidence": "storm20271km: 1 км, raceDate=2027-03-06T11:00:00",
+          "rank": 1,
+          "decision": "review",
+          "slot_km": 1,
+          "checked_at": "2026-12-04T16:14:59.651568+00:00"
+        }
+      ],
+      "id": "8:slot_start:storm20271km",
+      "status": "pending",
+      "revision": "44d557367345c8c56baa277921c0965faaa0e41bc02b389d3f0aee679208b7a1",
+      "first_seen": "2026-12-04T16:14:59.651568+00:00",
+      "last_seen": "2026-12-04T16:14:59.651568+00:00",
+      "proposed": "2027-03-06 11:00",
+      "proposal_evidence": null,
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "8:slot_start:storm2027500m": {
+      "category": "change",
+      "race_id": 8,
+      "race": "HARD TRAIL STORM",
+      "field": "slot_start",
+      "start": "2027-03-06",
+      "subject": "500м",
+      "current": "2027-03-06 10:55",
+      "observations": [
+        {
+          "source": "russiarunning-8",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=storm2027",
+          "value": "2027-03-06 10:50",
+          "evidence": "storm2027500m: 0.5 км, raceDate=2027-03-06T10:50:00",
+          "rank": 1,
+          "decision": "candidate",
+          "slot_km": 0.5,
+          "checked_at": "2026-12-04T16:14:59.651568+00:00"
+        }
+      ],
+      "id": "8:slot_start:storm2027500m",
+      "status": "pending",
+      "revision": "9fbcf59fe06756320cbf0a9bca38d503a48b40ae9353d5e8b819a866f6a8ea74",
+      "first_seen": "2026-12-04T16:14:59.651568+00:00",
+      "last_seen": "2026-12-04T16:14:59.651568+00:00",
+      "proposed": "2027-03-06 10:50",
+      "proposal_evidence": {
+        "source": "russiarunning-8",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=storm2027",
+        "value": "2027-03-06 10:50",
+        "evidence": "storm2027500m: 0.5 км, raceDate=2027-03-06T10:50:00",
+        "rank": 1,
+        "decision": "candidate",
+        "slot_km": 0.5,
+        "checked_at": "2026-12-04T16:14:59.651568+00:00"
+      },
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "8:slot_start:strom2027dt": {
+      "category": "change",
+      "race_id": 8,
+      "race": "HARD TRAIL STORM",
+      "field": "slot_start",
+      "start": "2027-03-06",
+      "subject": "Догтрейл 7км",
+      "current": null,
+      "observations": [
+        {
+          "source": "russiarunning-8",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=storm2027",
+          "value": "2027-03-06 12:00",
+          "evidence": "strom2027dt: 7 км, raceDate=2027-03-06T12:00:00",
+          "rank": 1,
+          "decision": "review",
+          "slot_km": 7,
+          "checked_at": "2026-12-04T16:14:59.651568+00:00"
+        }
+      ],
+      "id": "8:slot_start:strom2027dt",
+      "status": "pending",
+      "revision": "5b784d028e604e977cad4b3169734bd4dd6c89b46fd25b1cd5036e719b9b3fc4",
+      "first_seen": "2026-12-04T16:14:59.651568+00:00",
+      "last_seen": "2026-12-04T16:14:59.651568+00:00",
+      "proposed": "2027-03-06 12:00",
+      "proposal_evidence": null,
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "8:slot_start:storm2027morj": {
+      "category": "change",
+      "race_id": 8,
+      "race": "HARD TRAIL STORM",
+      "field": "slot_start",
+      "start": "2027-03-06",
+      "subject": "Забег Моржей",
+      "current": null,
+      "observations": [
+        {
+          "source": "russiarunning-8",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=storm2027",
+          "value": "2027-03-06 10:30",
+          "evidence": "storm2027morj: 1 км, raceDate=2027-03-06T10:30:00",
+          "rank": 1,
+          "decision": "review",
+          "slot_km": 1,
+          "checked_at": "2026-12-04T16:14:59.651568+00:00"
+        }
+      ],
+      "id": "8:slot_start:storm2027morj",
+      "status": "pending",
+      "revision": "fe539440c40e70469ab7456d1e4f1c4149ac288f743e646cb8a94a793052dbe7",
+      "first_seen": "2026-12-04T16:14:59.651568+00:00",
+      "last_seen": "2026-12-04T16:14:59.651568+00:00",
+      "proposed": "2027-03-06 10:30",
+      "proposal_evidence": null,
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "23:slot_start:11km": {
+      "category": "change",
+      "race_id": 23,
+      "race": "Царскосельский марафон",
+      "field": "slot_start",
+      "start": "2027-05-10",
+      "subject": "11 км",
+      "current": "2027-05-10 11:30",
+      "observations": [
+        {
+          "source": "russiarunning-23",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TsarskoselskiyMarafon2027",
+          "value": "2027-05-10 08:30",
+          "evidence": "11km: 11 км, raceDate=2027-05-10T08:30:00",
+          "rank": 1,
+          "decision": "candidate",
+          "slot_km": 11,
+          "checked_at": "2026-12-04T16:15:01.272702+00:00"
+        }
+      ],
+      "id": "23:slot_start:11km",
+      "status": "pending",
+      "revision": "7175d20a2991739d0d3e1e84036ddd1733ed0df8a027302aa118f7a1b4527316",
+      "first_seen": "2026-12-04T16:15:01.272702+00:00",
+      "last_seen": "2026-12-04T16:15:01.272702+00:00",
+      "proposed": "2027-05-10 08:30",
+      "proposal_evidence": {
+        "source": "russiarunning-23",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TsarskoselskiyMarafon2027",
+        "value": "2027-05-10 08:30",
+        "evidence": "11km: 11 км, raceDate=2027-05-10T08:30:00",
+        "rank": 1,
+        "decision": "candidate",
+        "slot_km": 11,
+        "checked_at": "2026-12-04T16:15:01.272702+00:00"
+      },
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "23:slot_start:3km": {
+      "category": "change",
+      "race_id": 23,
+      "race": "Царскосельский марафон",
+      "field": "slot_start",
+      "start": "2027-05-10",
+      "subject": "3 км",
+      "current": "2027-05-10 11:30",
+      "observations": [
+        {
+          "source": "russiarunning-23",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TsarskoselskiyMarafon2027",
+          "value": "2027-05-10 08:30",
+          "evidence": "3km: 3 км, raceDate=2027-05-10T08:30:00",
+          "rank": 1,
+          "decision": "candidate",
+          "slot_km": 3,
+          "checked_at": "2026-12-04T16:15:01.272702+00:00"
+        }
+      ],
+      "id": "23:slot_start:3km",
+      "status": "pending",
+      "revision": "7175d20a2991739d0d3e1e84036ddd1733ed0df8a027302aa118f7a1b4527316",
+      "first_seen": "2026-12-04T16:15:01.272702+00:00",
+      "last_seen": "2026-12-04T16:15:01.272702+00:00",
+      "proposed": "2027-05-10 08:30",
+      "proposal_evidence": {
+        "source": "russiarunning-23",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TsarskoselskiyMarafon2027",
+        "value": "2027-05-10 08:30",
+        "evidence": "3km: 3 км, raceDate=2027-05-10T08:30:00",
+        "rank": 1,
+        "decision": "candidate",
+        "slot_km": 3,
+        "checked_at": "2026-12-04T16:15:01.272702+00:00"
+      },
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "38:slot_start:5km": {
+      "category": "change",
+      "race_id": 38,
+      "race": "Балтийский трейл «Белые ночи»",
+      "field": "slot_start",
+      "start": "2027-06-26",
+      "subject": "5 км",
+      "current": "2027-06-26 22:15",
+      "observations": [
+        {
+          "source": "russiarunning-38",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BaltiyskiytreylBelyenochi2027",
+          "value": "2027-06-26 20:00",
+          "evidence": "5km: 5 км, raceDate=2027-06-26T20:00:00",
+          "rank": 1,
+          "decision": "candidate",
+          "slot_km": 5,
+          "checked_at": "2026-12-04T16:15:02.095623+00:00"
+        }
+      ],
+      "id": "38:slot_start:5km",
+      "status": "pending",
+      "revision": "235a164d648f1e7b1758398a84291ad213e5d83faf506ef9e5d834f385540dcc",
+      "first_seen": "2026-12-04T16:15:02.095623+00:00",
+      "last_seen": "2026-12-04T16:15:02.095623+00:00",
+      "proposed": "2027-06-26 20:00",
+      "proposal_evidence": {
+        "source": "russiarunning-38",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BaltiyskiytreylBelyenochi2027",
+        "value": "2027-06-26 20:00",
+        "evidence": "5km: 5 км, raceDate=2027-06-26T20:00:00",
+        "rank": 1,
+        "decision": "candidate",
+        "slot_km": 5,
+        "checked_at": "2026-12-04T16:15:02.095623+00:00"
+      },
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "38:slot_start:10km": {
+      "category": "change",
+      "race_id": 38,
+      "race": "Балтийский трейл «Белые ночи»",
+      "field": "slot_start",
+      "start": "2027-06-26",
+      "subject": "10 км",
+      "current": "2027-06-26 20:30",
+      "observations": [
+        {
+          "source": "russiarunning-38",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BaltiyskiytreylBelyenochi2027",
+          "value": "2027-06-26 20:00",
+          "evidence": "10km: 10 км, raceDate=2027-06-26T20:00:00",
+          "rank": 1,
+          "decision": "candidate",
+          "slot_km": 10,
+          "checked_at": "2026-12-04T16:15:02.095623+00:00"
+        }
+      ],
+      "id": "38:slot_start:10km",
+      "status": "pending",
+      "revision": "320bc235b2cbfffe0a8f3432b97f7ad6615daefab9720567afdc2a45ed18c144",
+      "first_seen": "2026-12-04T16:15:02.095623+00:00",
+      "last_seen": "2026-12-04T16:15:02.095623+00:00",
+      "proposed": "2027-06-26 20:00",
+      "proposal_evidence": {
+        "source": "russiarunning-38",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BaltiyskiytreylBelyenochi2027",
+        "value": "2027-06-26 20:00",
+        "evidence": "10km: 10 км, raceDate=2027-06-26T20:00:00",
+        "rank": 1,
+        "decision": "candidate",
+        "slot_km": 10,
+        "checked_at": "2026-12-04T16:15:02.095623+00:00"
+      },
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "41:lineup:event": {
+      "category": "change",
+      "race_id": 41,
+      "race": "Полумарафон «Сергиевым путём»",
+      "field": "lineup",
+      "start": "2027-07-10",
+      "subject": "event",
+      "current": null,
+      "observations": [
+        {
+          "source": "russiarunning-41",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_SPosad_27",
+          "value": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 3.0",
+          "evidence": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 3.0",
+          "rank": 1,
+          "decision": "review",
+          "slot_km": null,
+          "checked_at": "2026-12-04T16:15:02.436778+00:00"
+        },
+        {
+          "source": "russiarunning-41",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_SPosad_27",
+          "value": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 3.0",
+          "evidence": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 3.0",
+          "rank": 1,
+          "decision": "review",
+          "slot_km": null,
+          "checked_at": "2026-12-04T16:15:02.436778+00:00"
+        }
+      ],
+      "id": "41:lineup:event",
+      "status": "pending",
+      "revision": "0be29eb00b8c1647a658f2a4c7ea7abdb91080d85e211e69b069394c1c16ff92",
+      "first_seen": "2026-12-04T16:15:02.436778+00:00",
+      "last_seen": "2026-12-04T16:15:02.436778+00:00",
+      "proposed": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 3.0",
+      "proposal_evidence": null,
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "42:slot_start:trail10": {
+      "category": "change",
+      "race_id": 42,
+      "race": "Трейл «Шигирский идол»",
+      "field": "slot_start",
+      "start": "2027-07-11",
+      "subject": "10 км",
+      "current": "2027-07-11 10:15",
+      "observations": [
+        {
+          "source": "russiarunning-42",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TreylShigirskiyidol2027",
+          "value": "2027-07-11 09:30",
+          "evidence": "trail10: 10 км, raceDate=2027-07-11T09:30:00",
+          "rank": 1,
+          "decision": "candidate",
+          "slot_km": 10,
+          "checked_at": "2026-12-04T16:15:02.664021+00:00"
+        }
+      ],
+      "id": "42:slot_start:trail10",
+      "status": "pending",
+      "revision": "3f8c01101b4dd37c8d4235d8243ce49cc7bfd3b6078b577df890272f70f3b3a9",
+      "first_seen": "2026-12-04T16:15:02.664021+00:00",
+      "last_seen": "2026-12-04T16:15:02.664021+00:00",
+      "proposed": "2027-07-11 09:30",
+      "proposal_evidence": {
+        "source": "russiarunning-42",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TreylShigirskiyidol2027",
+        "value": "2027-07-11 09:30",
+        "evidence": "trail10: 10 км, raceDate=2027-07-11T09:30:00",
+        "rank": 1,
+        "decision": "candidate",
+        "slot_km": 10,
+        "checked_at": "2026-12-04T16:15:02.664021+00:00"
+      },
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "42:slot_start:trail21": {
+      "category": "change",
+      "race_id": 42,
+      "race": "Трейл «Шигирский идол»",
+      "field": "slot_start",
+      "start": "2027-07-11",
+      "subject": "21.1 км",
+      "current": "2027-07-11 10:00",
+      "observations": [
+        {
+          "source": "russiarunning-42",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TreylShigirskiyidol2027",
+          "value": "2027-07-11 09:30",
+          "evidence": "trail21: 21.1 км, raceDate=2027-07-11T09:30:00",
+          "rank": 1,
+          "decision": "candidate",
+          "slot_km": 21.1,
+          "checked_at": "2026-12-04T16:15:02.664021+00:00"
+        }
+      ],
+      "id": "42:slot_start:trail21",
+      "status": "pending",
+      "revision": "ed18c340948d986ba0efefdfc65eb76fa28db7d7bd67317d463f14d6056bd3a7",
+      "first_seen": "2026-12-04T16:15:02.664021+00:00",
+      "last_seen": "2026-12-04T16:15:02.664021+00:00",
+      "proposed": "2027-07-11 09:30",
+      "proposal_evidence": {
+        "source": "russiarunning-42",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TreylShigirskiyidol2027",
+        "value": "2027-07-11 09:30",
+        "evidence": "trail21: 21.1 км, raceDate=2027-07-11T09:30:00",
+        "rank": 1,
+        "decision": "candidate",
+        "slot_km": 21.1,
+        "checked_at": "2026-12-04T16:15:02.664021+00:00"
+      },
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "58:lineup:event": {
+      "category": "change",
+      "race_id": 58,
+      "race": "Ночной забег «Европа — Азия»",
+      "field": "lineup",
+      "start": "2027-09-18",
+      "subject": "event",
+      "current": null,
+      "observations": [
+        {
+          "source": "russiarunning-58",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegLaserNightRun2027",
+          "value": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 3",
+          "evidence": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 3",
+          "rank": 1,
+          "decision": "review",
+          "slot_km": null,
+          "checked_at": "2026-12-04T16:15:03.447755+00:00"
+        },
+        {
+          "source": "russiarunning-58",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegLaserNightRun2027",
+          "value": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 3",
+          "evidence": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 3",
+          "rank": 1,
+          "decision": "review",
+          "slot_km": null,
+          "checked_at": "2026-12-04T16:15:03.447755+00:00"
+        }
+      ],
+      "id": "58:lineup:event",
+      "status": "pending",
+      "revision": "e32de795699063bf37c528642edcfe664d204553e378f4e4449e8f151f31b16b",
+      "first_seen": "2026-12-04T16:15:03.447755+00:00",
+      "last_seen": "2026-12-04T16:15:03.447755+00:00",
+      "proposed": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 3",
+      "proposal_evidence": null,
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "79:slot_start:3km": {
+      "category": "change",
+      "race_id": 79,
+      "race": "Осенний Павловский забег",
+      "field": "slot_start",
+      "start": "2027-10-03",
+      "subject": "3 КМ",
+      "current": "2027-10-03 10:40",
+      "observations": [
+        {
+          "source": "russiarunning-79",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OsenniyPavlovskiyzabeg2027",
+          "value": "2027-10-03 09:00",
+          "evidence": "3km: 3 км, raceDate=2027-10-03T09:00:00",
+          "rank": 1,
+          "decision": "candidate",
+          "slot_km": 3,
+          "checked_at": "2026-12-04T16:15:04.086012+00:00"
+        }
+      ],
+      "id": "79:slot_start:3km",
+      "status": "pending",
+      "revision": "9c990dbcb2d379c05ba863843c301a941b69aae0679c3b2946e9eda7fe309440",
+      "first_seen": "2026-12-04T16:15:04.086012+00:00",
+      "last_seen": "2026-12-04T16:15:04.086012+00:00",
+      "proposed": "2027-10-03 09:00",
+      "proposal_evidence": {
+        "source": "russiarunning-79",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OsenniyPavlovskiyzabeg2027",
+        "value": "2027-10-03 09:00",
+        "evidence": "3km: 3 км, raceDate=2027-10-03T09:00:00",
+        "rank": 1,
+        "decision": "candidate",
+        "slot_km": 3,
+        "checked_at": "2026-12-04T16:15:04.086012+00:00"
+      },
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "79:lineup:event": {
+      "category": "change",
+      "race_id": 79,
+      "race": "Осенний Павловский забег",
+      "field": "lineup",
+      "start": "2027-10-03",
+      "subject": "event",
+      "current": null,
+      "observations": [
+        {
+          "source": "russiarunning-79",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OsenniyPavlovskiyzabeg2027",
+          "value": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 21.1",
+          "evidence": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 21.1",
+          "rank": 1,
+          "decision": "review",
+          "slot_km": null,
+          "checked_at": "2026-12-04T16:15:04.086012+00:00"
+        },
+        {
+          "source": "russiarunning-79",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OsenniyPavlovskiyzabeg2027",
+          "value": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 21.1",
+          "evidence": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 21.1",
+          "rank": 1,
+          "decision": "review",
+          "slot_km": null,
+          "checked_at": "2026-12-04T16:15:04.086012+00:00"
+        }
+      ],
+      "id": "79:lineup:event",
+      "status": "pending",
+      "revision": "b0517d6d41f746011482e037add84395e4b752b69417920c1da921b35f244f08",
+      "first_seen": "2026-12-04T16:15:04.086012+00:00",
+      "last_seen": "2026-12-04T16:15:04.086012+00:00",
+      "proposed": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 21.1",
+      "proposal_evidence": null,
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "96:lineup:event": {
+      "category": "change",
+      "race_id": 96,
+      "race": "Хехцир Трейл · весна",
+      "field": "lineup",
+      "start": "2027-04-17",
+      "subject": "event",
+      "current": null,
+      "observations": [
+        {
+          "source": "russiarunning-96",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=FernFlower",
+          "value": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 7.2, 21.0",
+          "evidence": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 7.2, 21.0",
+          "rank": 1,
+          "decision": "review",
+          "slot_km": null,
+          "checked_at": "2026-12-04T16:15:04.330635+00:00"
+        },
+        {
+          "source": "russiarunning-96",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=FernFlower",
+          "value": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 7.2, 21.0",
+          "evidence": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 7.2, 21.0",
+          "rank": 1,
+          "decision": "review",
+          "slot_km": null,
+          "checked_at": "2026-12-04T16:15:04.330635+00:00"
+        }
+      ],
+      "id": "96:lineup:event",
+      "status": "pending",
+      "revision": "7c155bdb3bd241a15dc7f772ba1eba0adc7bfd6765f66aa469da4daad9c434c1",
+      "first_seen": "2026-12-04T16:15:04.330635+00:00",
+      "last_seen": "2026-12-04T16:15:04.330635+00:00",
+      "proposed": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 7.2, 21.0",
+      "proposal_evidence": null,
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "103:date_range:event": {
+      "category": "change",
+      "race_id": 103,
+      "race": "Ультратрейл «Восьмёрка»",
+      "field": "date_range",
+      "start": "2027-07-17",
+      "subject": "event",
+      "current": [
+        "2027-07-17",
+        "2027-07-17"
+      ],
+      "observations": [
+        {
+          "source": "russiarunning-103",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ultratrailvosmerka2027",
+          "value": [
+            "2027-07-15",
+            "2027-07-18"
+          ],
+          "evidence": "ultratrailvosmerka2027: beginDate / endDate",
+          "rank": 1,
+          "decision": "candidate",
+          "slot_km": null,
+          "checked_at": "2026-12-04T16:15:04.489625+00:00"
+        }
+      ],
+      "id": "103:date_range:event",
+      "status": "dismissed",
+      "revision": "bd37cdf830a6ab1981bc7b6ee920882b38777de4fbc0a0e40ddc12d7c31b1374",
+      "first_seen": "2026-12-04T16:15:04.489625+00:00",
+      "last_seen": "2026-12-04T16:15:04.489625+00:00",
+      "proposed": [
+        "2027-07-15",
+        "2027-07-18"
+      ],
+      "proposal_evidence": {
+        "source": "russiarunning-103",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ultratrailvosmerka2027",
+        "value": [
+          "2027-07-15",
+          "2027-07-18"
+        ],
+        "evidence": "ultratrailvosmerka2027: beginDate / endDate",
+        "rank": 1,
+        "decision": "candidate",
+        "slot_km": null,
+        "checked_at": "2026-12-04T16:15:04.489625+00:00"
+      },
+      "decision_note": "Организатор указывает старт 17 июля 2027.",
+      "decision_url": "https://k-run.ru/8_marshrut"
+    },
+    "107:date_range:event": {
+      "category": "change",
+      "race_id": 107,
+      "race": "Челябинский марафон",
+      "field": "date_range",
+      "start": "2027-08-21",
+      "subject": "event",
+      "current": [
+        "2027-08-21",
+        "2027-08-22"
+      ],
+      "observations": [
+        {
+          "source": "russiarunning-107",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Chelyabinskiymarafon2027",
+          "value": [
+            "2027-08-22",
+            "2027-08-22"
+          ],
+          "evidence": "Chelyabinskiymarafon2027: beginDate / endDate",
+          "rank": 1,
+          "decision": "candidate",
+          "slot_km": null,
+          "checked_at": "2026-12-04T16:15:04.660692+00:00"
+        }
+      ],
+      "id": "107:date_range:event",
+      "status": "dismissed",
+      "revision": "16d60bcd225306716f57bd239c288cd27edc16f697b8ecd640e5fa761f530529",
+      "first_seen": "2026-12-04T16:15:04.660692+00:00",
+      "last_seen": "2026-12-04T16:15:04.660692+00:00",
+      "proposed": [
+        "2027-08-22",
+        "2027-08-22"
+      ],
+      "proposal_evidence": {
+        "source": "russiarunning-107",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Chelyabinskiymarafon2027",
+        "value": [
+          "2027-08-22",
+          "2027-08-22"
+        ],
+        "evidence": "Chelyabinskiymarafon2027: beginDate / endDate",
+        "rank": 1,
+        "decision": "candidate",
+        "slot_km": null,
+        "checked_at": "2026-12-04T16:15:04.660692+00:00"
+      },
+      "decision_note": "Организатор относит программу марафона к 21 и 22 августа 2027.",
+      "decision_url": "https://chelmarafon.ru/"
+    },
+    "107:lineup:event": {
+      "category": "change",
+      "race_id": 107,
+      "race": "Челябинский марафон",
+      "field": "lineup",
+      "start": "2027-08-21",
+      "subject": "event",
+      "current": null,
+      "observations": [
+        {
+          "source": "russiarunning-107",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Chelyabinskiymarafon2027",
+          "value": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 21.0, 42.0",
+          "evidence": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 21.0, 42.0",
+          "rank": 1,
+          "decision": "review",
+          "slot_km": null,
+          "checked_at": "2026-12-04T16:15:04.660692+00:00"
+        },
+        {
+          "source": "russiarunning-107",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Chelyabinskiymarafon2027",
+          "value": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 21.0, 42.0",
+          "evidence": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 21.0, 42.0",
+          "rank": 1,
+          "decision": "review",
+          "slot_km": null,
+          "checked_at": "2026-12-04T16:15:04.660692+00:00"
+        }
+      ],
+      "id": "107:lineup:event",
+      "status": "pending",
+      "revision": "6379add326be41e68aec291ae02c0183e685b5e3195821e3363ddaf061066795",
+      "first_seen": "2026-12-04T16:15:04.660692+00:00",
+      "last_seen": "2026-12-04T16:15:04.660692+00:00",
+      "proposed": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 21.0, 42.0",
+      "proposal_evidence": null,
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "111:slot_start:detskaya": {
+      "category": "change",
+      "race_id": 111,
+      "race": "Крымский зимний ультратрейл",
+      "field": "slot_start",
+      "start": "2027-01-05",
+      "subject": "Детская",
+      "current": "2027-01-06 14:30",
+      "observations": [
+        {
+          "source": "russiarunning-111",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=cwut27",
+          "value": "2027-01-06 17:30",
+          "evidence": "detskaya: 1 км, raceDate=2027-01-06T17:30:00",
+          "rank": 1,
+          "decision": "candidate",
+          "slot_km": 1,
+          "checked_at": "2026-12-04T16:15:04.964280+00:00"
+        }
+      ],
+      "id": "111:slot_start:detskaya",
+      "status": "pending",
+      "revision": "c00e01b1f00b840e0998aca668859d95d8386248c71ba538ce1763c8328f0b89",
+      "first_seen": "2026-12-04T16:15:04.964280+00:00",
+      "last_seen": "2026-12-04T16:15:04.964280+00:00",
+      "proposed": "2027-01-06 17:30",
+      "proposal_evidence": {
+        "source": "russiarunning-111",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=cwut27",
+        "value": "2027-01-06 17:30",
+        "evidence": "detskaya: 1 км, raceDate=2027-01-06T17:30:00",
+        "rank": 1,
+        "decision": "candidate",
+        "slot_km": 1,
+        "checked_at": "2026-12-04T16:15:04.964280+00:00"
+      },
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "113:slot_start:zima2025": {
+      "category": "change",
+      "race_id": 113,
+      "race": "Зимний забег DAGRUN",
+      "field": "slot_start",
+      "start": "2027-01-07",
+      "subject": "12km",
+      "current": null,
+      "observations": [
+        {
+          "source": "russiarunning-113",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZimniyzabegDAGRUN2027",
+          "value": "2027-01-07 09:00",
+          "evidence": "zima2025: 12 км, raceDate=2027-01-07T09:00:00",
+          "rank": 1,
+          "decision": "review",
+          "slot_km": 12,
+          "checked_at": "2026-12-04T16:15:05.238855+00:00"
+        }
+      ],
+      "id": "113:slot_start:zima2025",
+      "status": "pending",
+      "revision": "36541691c3d163d1f3a14247d5c8a739b5d7958ac3e02cb7650413bc9e092f19",
+      "first_seen": "2026-12-04T16:15:05.238855+00:00",
+      "last_seen": "2026-12-04T16:15:05.238855+00:00",
+      "proposed": "2027-01-07 09:00",
+      "proposal_evidence": null,
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "113:lineup:event": {
+      "category": "change",
+      "race_id": 113,
+      "race": "Зимний забег DAGRUN",
+      "field": "lineup",
+      "start": "2027-01-07",
+      "subject": "event",
+      "current": null,
+      "observations": [
+        {
+          "source": "russiarunning-113",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZimniyzabegDAGRUN2027",
+          "value": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 12",
+          "evidence": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 12",
+          "rank": 1,
+          "decision": "review",
+          "slot_km": null,
+          "checked_at": "2026-12-04T16:15:05.238855+00:00"
+        },
+        {
+          "source": "russiarunning-113",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZimniyzabegDAGRUN2027",
+          "value": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 12",
+          "evidence": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 12",
+          "rank": 1,
+          "decision": "review",
+          "slot_km": null,
+          "checked_at": "2026-12-04T16:15:05.238855+00:00"
+        }
+      ],
+      "id": "113:lineup:event",
+      "status": "pending",
+      "revision": "834af3f9962fc222bc0d55a159991e42034e49d0df130b73dff5be86441b083d",
+      "first_seen": "2026-12-04T16:15:05.238855+00:00",
+      "last_seen": "2026-12-04T16:15:05.238855+00:00",
+      "proposed": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 12",
+      "proposal_evidence": null,
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "116:slot_start:21km": {
+      "category": "change",
+      "race_id": 116,
+      "race": "Novgorod ICE",
+      "field": "slot_start",
+      "start": "2027-02-13",
+      "subject": "21К",
+      "current": "2027-02-14 10:30",
+      "observations": [
+        {
+          "source": "russiarunning-novgorod",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVGORODICE2027",
+          "value": "2027-02-14 10:00",
+          "evidence": "21km: 21 км, raceDate=2027-02-14T10:00:00",
+          "rank": 1,
+          "decision": "candidate",
+          "slot_km": 21,
+          "checked_at": "2026-12-04T16:15:05.263447+00:00"
+        }
+      ],
+      "id": "116:slot_start:21km",
+      "status": "pending",
+      "revision": "0bd7116188fab33e803c81f66c1d8b560334dea422d003efab96859d0e17d8f6",
+      "first_seen": "2026-12-04T16:15:05.263447+00:00",
+      "last_seen": "2026-12-04T16:15:05.263447+00:00",
+      "proposed": "2027-02-14 10:00",
+      "proposal_evidence": {
+        "source": "russiarunning-novgorod",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVGORODICE2027",
+        "value": "2027-02-14 10:00",
+        "evidence": "21km: 21 км, raceDate=2027-02-14T10:00:00",
+        "rank": 1,
+        "decision": "candidate",
+        "slot_km": 21,
+        "checked_at": "2026-12-04T16:15:05.263447+00:00"
+      },
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "116:slot_start:15km": {
+      "category": "change",
+      "race_id": 116,
+      "race": "Novgorod ICE",
+      "field": "slot_start",
+      "start": "2027-02-13",
+      "subject": "15К",
+      "current": "2027-02-14 10:30",
+      "observations": [
+        {
+          "source": "russiarunning-novgorod",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVGORODICE2027",
+          "value": "2027-02-14 10:00",
+          "evidence": "15km: 15 км, raceDate=2027-02-14T10:00:00",
+          "rank": 1,
+          "decision": "candidate",
+          "slot_km": 15,
+          "checked_at": "2026-12-04T16:15:05.263447+00:00"
+        }
+      ],
+      "id": "116:slot_start:15km",
+      "status": "pending",
+      "revision": "0bd7116188fab33e803c81f66c1d8b560334dea422d003efab96859d0e17d8f6",
+      "first_seen": "2026-12-04T16:15:05.263447+00:00",
+      "last_seen": "2026-12-04T16:15:05.263447+00:00",
+      "proposed": "2027-02-14 10:00",
+      "proposal_evidence": {
+        "source": "russiarunning-novgorod",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVGORODICE2027",
+        "value": "2027-02-14 10:00",
+        "evidence": "15km: 15 км, raceDate=2027-02-14T10:00:00",
+        "rank": 1,
+        "decision": "candidate",
+        "slot_km": 15,
+        "checked_at": "2026-12-04T16:15:05.263447+00:00"
+      },
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "116:slot_start:6km": {
+      "category": "change",
+      "race_id": 116,
+      "race": "Novgorod ICE",
+      "field": "slot_start",
+      "start": "2027-02-13",
+      "subject": "6К",
+      "current": "2027-02-14 10:25",
+      "observations": [
+        {
+          "source": "russiarunning-novgorod",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVGORODICE2027",
+          "value": "2027-02-14 10:00",
+          "evidence": "6km: 6 км, raceDate=2027-02-14T10:00:00",
+          "rank": 1,
+          "decision": "candidate",
+          "slot_km": 6,
+          "checked_at": "2026-12-04T16:15:05.263447+00:00"
+        }
+      ],
+      "id": "116:slot_start:6km",
+      "status": "pending",
+      "revision": "22af19da978ab1f3dc601c3f266bba89b94eb6e75b13c189012e44d6294e7195",
+      "first_seen": "2026-12-04T16:15:05.263447+00:00",
+      "last_seen": "2026-12-04T16:15:05.263447+00:00",
+      "proposed": "2027-02-14 10:00",
+      "proposal_evidence": {
+        "source": "russiarunning-novgorod",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVGORODICE2027",
+        "value": "2027-02-14 10:00",
+        "evidence": "6km: 6 км, raceDate=2027-02-14T10:00:00",
+        "rank": 1,
+        "decision": "candidate",
+        "slot_km": 6,
+        "checked_at": "2026-12-04T16:15:05.263447+00:00"
+      },
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "119:lineup:event": {
+      "category": "change",
+      "race_id": 119,
+      "race": "Марафон «Алые паруса»",
+      "field": "lineup",
+      "start": "2027-06-27",
+      "subject": "event",
+      "current": null,
+      "observations": [
+        {
+          "source": "russiarunning-119",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SCARLETSAILS2027",
+          "value": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 5.275, 10.55, 21.1, 42.2, 63.3",
+          "evidence": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 5.275, 10.55, 21.1, 42.2, 63.3",
+          "rank": 1,
+          "decision": "review",
+          "slot_km": null,
+          "checked_at": "2026-12-04T16:15:05.545325+00:00"
+        },
+        {
+          "source": "russiarunning-119",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SCARLETSAILS2027",
+          "value": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 5.275, 10.55, 21.1, 42.2, 63.3",
+          "evidence": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 5.275, 10.55, 21.1, 42.2, 63.3",
+          "rank": 1,
+          "decision": "review",
+          "slot_km": null,
+          "checked_at": "2026-12-04T16:15:05.545325+00:00"
+        }
+      ],
+      "id": "119:lineup:event",
+      "status": "pending",
+      "revision": "373c61993482e0075fbd4b412bf12ea7c22251a7dc3e5367686c2859e062477e",
+      "first_seen": "2026-12-04T16:15:05.545325+00:00",
+      "last_seen": "2026-12-04T16:15:05.545325+00:00",
+      "proposed": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 5.275, 10.55, 21.1, 42.2, 63.3",
+      "proposal_evidence": null,
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "120:slot_start:2571f733-549b-4ab2-b90b-0c6db6722f47": {
+      "category": "change",
+      "race_id": 120,
+      "race": "PŌMA RUN CUP",
+      "field": "slot_start",
+      "start": "2027-07-17",
+      "subject": "Пепин Шафранный HARD",
+      "current": "2027-07-18 11:00",
+      "observations": [
+        {
+          "source": "russiarunning-poma",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=POMARUNCUP2027",
+          "value": "2027-07-18 10:00",
+          "evidence": "2571f733-549b-4ab2-b90b-0c6db6722f47: 10 км, raceDate=2027-07-18T10:00:00",
+          "rank": 1,
+          "decision": "candidate",
+          "slot_km": 10,
+          "checked_at": "2026-12-04T16:15:05.680911+00:00"
+        }
+      ],
+      "id": "120:slot_start:2571f733-549b-4ab2-b90b-0c6db6722f47",
+      "status": "pending",
+      "revision": "3ef4d1a4e26ae52820f515980ea1e08df923d11559ea191a6b0f2cf2b1172f2b",
+      "first_seen": "2026-12-04T16:15:05.680911+00:00",
+      "last_seen": "2026-12-04T16:15:05.680911+00:00",
+      "proposed": "2027-07-18 10:00",
+      "proposal_evidence": {
+        "source": "russiarunning-poma",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=POMARUNCUP2027",
+        "value": "2027-07-18 10:00",
+        "evidence": "2571f733-549b-4ab2-b90b-0c6db6722f47: 10 км, raceDate=2027-07-18T10:00:00",
+        "rank": 1,
+        "decision": "candidate",
+        "slot_km": 10,
+        "checked_at": "2026-12-04T16:15:05.680911+00:00"
+      },
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "123:slot_start:teamsrun": {
+      "category": "change",
+      "race_id": 123,
+      "race": "Кисловодский марафон KAVKAZ.RUN",
+      "field": "slot_start",
+      "start": "2027-10-09",
+      "subject": "Эстафета 4*10",
+      "current": "2027-10-10 09:00",
+      "observations": [
+        {
+          "source": "russiarunning-123",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KislovodskiymarafonKAVKAZRUN2027",
+          "value": "2027-10-10 07:00",
+          "evidence": "teamsrun: 42.2 км, raceDate=2027-10-10T07:00:00",
+          "rank": 1,
+          "decision": "review",
+          "slot_km": 42.2,
+          "checked_at": "2026-12-04T16:15:06.199271+00:00"
+        }
+      ],
+      "id": "123:slot_start:teamsrun",
+      "status": "pending",
+      "revision": "7875c505073280e71eec34713e412640e82bcfa94c356268aaeea86fb781bcad",
+      "first_seen": "2026-12-04T16:15:06.199271+00:00",
+      "last_seen": "2026-12-04T16:15:06.199271+00:00",
+      "proposed": "2027-10-10 07:00",
+      "proposal_evidence": null,
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "123:slot_start:42km": {
+      "category": "change",
+      "race_id": 123,
+      "race": "Кисловодский марафон KAVKAZ.RUN",
+      "field": "slot_start",
+      "start": "2027-10-09",
+      "subject": "Марафон",
+      "current": "2027-10-10 09:00",
+      "observations": [
+        {
+          "source": "russiarunning-123",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KislovodskiymarafonKAVKAZRUN2027",
+          "value": "2027-10-10 07:00",
+          "evidence": "42km: 42.2 км, raceDate=2027-10-10T07:00:00",
+          "rank": 1,
+          "decision": "review",
+          "slot_km": 42.2,
+          "checked_at": "2026-12-04T16:15:06.199271+00:00"
+        }
+      ],
+      "id": "123:slot_start:42km",
+      "status": "pending",
+      "revision": "7875c505073280e71eec34713e412640e82bcfa94c356268aaeea86fb781bcad",
+      "first_seen": "2026-12-04T16:15:06.199271+00:00",
+      "last_seen": "2026-12-04T16:15:06.199271+00:00",
+      "proposed": "2027-10-10 07:00",
+      "proposal_evidence": null,
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "123:slot_start:tri_desytki": {
+      "category": "change",
+      "race_id": 123,
+      "race": "Кисловодский марафон KAVKAZ.RUN",
+      "field": "slot_start",
+      "start": "2027-10-09",
+      "subject": "Тридцатка",
+      "current": "2027-10-10 09:00",
+      "observations": [
+        {
+          "source": "russiarunning-123",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KislovodskiymarafonKAVKAZRUN2027",
+          "value": "2027-10-10 07:00",
+          "evidence": "tri_desytki: 31.7 км, raceDate=2027-10-10T07:00:00",
+          "rank": 1,
+          "decision": "candidate",
+          "slot_km": 31.7,
+          "checked_at": "2026-12-04T16:15:06.199271+00:00"
+        }
+      ],
+      "id": "123:slot_start:tri_desytki",
+      "status": "pending",
+      "revision": "7875c505073280e71eec34713e412640e82bcfa94c356268aaeea86fb781bcad",
+      "first_seen": "2026-12-04T16:15:06.199271+00:00",
+      "last_seen": "2026-12-04T16:15:06.199271+00:00",
+      "proposed": "2027-10-10 07:00",
+      "proposal_evidence": {
+        "source": "russiarunning-123",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KislovodskiymarafonKAVKAZRUN2027",
+        "value": "2027-10-10 07:00",
+        "evidence": "tri_desytki: 31.7 км, raceDate=2027-10-10T07:00:00",
+        "rank": 1,
+        "decision": "candidate",
+        "slot_km": 31.7,
+        "checked_at": "2026-12-04T16:15:06.199271+00:00"
+      },
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "123:slot_start:21km": {
+      "category": "change",
+      "race_id": 123,
+      "race": "Кисловодский марафон KAVKAZ.RUN",
+      "field": "slot_start",
+      "start": "2027-10-09",
+      "subject": "Полумарафон",
+      "current": "2027-10-10 10:00",
+      "observations": [
+        {
+          "source": "russiarunning-123",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KislovodskiymarafonKAVKAZRUN2027",
+          "value": "2027-10-10 07:00",
+          "evidence": "21km: 21.1 км, raceDate=2027-10-10T07:00:00",
+          "rank": 1,
+          "decision": "candidate",
+          "slot_km": 21.1,
+          "checked_at": "2026-12-04T16:15:06.199271+00:00"
+        }
+      ],
+      "id": "123:slot_start:21km",
+      "status": "pending",
+      "revision": "c68690a0240ad4a2ed5c6312f226a3858d69cd1cf9ba9df0157c96b6779608b7",
+      "first_seen": "2026-12-04T16:15:06.199271+00:00",
+      "last_seen": "2026-12-04T16:15:06.199271+00:00",
+      "proposed": "2027-10-10 07:00",
+      "proposal_evidence": {
+        "source": "russiarunning-123",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KislovodskiymarafonKAVKAZRUN2027",
+        "value": "2027-10-10 07:00",
+        "evidence": "21km: 21.1 км, raceDate=2027-10-10T07:00:00",
+        "rank": 1,
+        "decision": "candidate",
+        "slot_km": 21.1,
+        "checked_at": "2026-12-04T16:15:06.199271+00:00"
+      },
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "123:slot_start:10km": {
+      "category": "change",
+      "race_id": 123,
+      "race": "Кисловодский марафон KAVKAZ.RUN",
+      "field": "slot_start",
+      "start": "2027-10-09",
+      "subject": "Десятка",
+      "current": "2027-10-10 11:00",
+      "observations": [
+        {
+          "source": "russiarunning-123",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KislovodskiymarafonKAVKAZRUN2027",
+          "value": "2027-10-10 07:00",
+          "evidence": "10km: 10 км, raceDate=2027-10-10T07:00:00",
+          "rank": 1,
+          "decision": "candidate",
+          "slot_km": 10,
+          "checked_at": "2026-12-04T16:15:06.199271+00:00"
+        }
+      ],
+      "id": "123:slot_start:10km",
+      "status": "pending",
+      "revision": "9b27749829464cb884fad3e4c5eeeb8e54359c177b1ffed87bdb2e5031e1743f",
+      "first_seen": "2026-12-04T16:15:06.199271+00:00",
+      "last_seen": "2026-12-04T16:15:06.199271+00:00",
+      "proposed": "2027-10-10 07:00",
+      "proposal_evidence": {
+        "source": "russiarunning-123",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KislovodskiymarafonKAVKAZRUN2027",
+        "value": "2027-10-10 07:00",
+        "evidence": "10km: 10 км, raceDate=2027-10-10T07:00:00",
+        "rank": 1,
+        "decision": "candidate",
+        "slot_km": 10,
+        "checked_at": "2026-12-04T16:15:06.199271+00:00"
+      },
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "123:slot_start:5km": {
+      "category": "change",
+      "race_id": 123,
+      "race": "Кисловодский марафон KAVKAZ.RUN",
+      "field": "slot_start",
+      "start": "2027-10-09",
+      "subject": "Пятерка",
+      "current": "2027-10-09 12:30",
+      "observations": [
+        {
+          "source": "russiarunning-123",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KislovodskiymarafonKAVKAZRUN2027",
+          "value": "2027-10-09 07:00",
+          "evidence": "5km: 4.7 км, raceDate=2027-10-09T07:00:00",
+          "rank": 1,
+          "decision": "candidate",
+          "slot_km": 4.7,
+          "checked_at": "2026-12-04T16:15:06.199271+00:00"
+        }
+      ],
+      "id": "123:slot_start:5km",
+      "status": "pending",
+      "revision": "bace9215f77eabbadd66d6ecffe97852dc00515d93547700480dd73178d093fe",
+      "first_seen": "2026-12-04T16:15:06.199271+00:00",
+      "last_seen": "2026-12-04T16:15:06.199271+00:00",
+      "proposed": "2027-10-09 07:00",
+      "proposal_evidence": {
+        "source": "russiarunning-123",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KislovodskiymarafonKAVKAZRUN2027",
+        "value": "2027-10-09 07:00",
+        "evidence": "5km: 4.7 км, raceDate=2027-10-09T07:00:00",
+        "rank": 1,
+        "decision": "candidate",
+        "slot_km": 4.7,
+        "checked_at": "2026-12-04T16:15:06.199271+00:00"
+      },
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "123:slot_start:2km": {
+      "category": "change",
+      "race_id": 123,
+      "race": "Кисловодский марафон KAVKAZ.RUN",
+      "field": "slot_start",
+      "start": "2027-10-09",
+      "subject": "Двойка",
+      "current": "2027-10-09 11:30",
+      "observations": [
+        {
+          "source": "russiarunning-123",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KislovodskiymarafonKAVKAZRUN2027",
+          "value": "2027-10-09 07:00",
+          "evidence": "2km: 2.6 км, raceDate=2027-10-09T07:00:00",
+          "rank": 1,
+          "decision": "candidate",
+          "slot_km": 2.6,
+          "checked_at": "2026-12-04T16:15:06.199271+00:00"
+        }
+      ],
+      "id": "123:slot_start:2km",
+      "status": "pending",
+      "revision": "4d89ce84befee2de0d3a1449977ec9fe4f6cdb4292bfca252b778d4cc200b589",
+      "first_seen": "2026-12-04T16:15:06.199271+00:00",
+      "last_seen": "2026-12-04T16:15:06.199271+00:00",
+      "proposed": "2027-10-09 07:00",
+      "proposal_evidence": {
+        "source": "russiarunning-123",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KislovodskiymarafonKAVKAZRUN2027",
+        "value": "2027-10-09 07:00",
+        "evidence": "2km: 2.6 км, raceDate=2027-10-09T07:00:00",
+        "rank": 1,
+        "decision": "candidate",
+        "slot_km": 2.6,
+        "checked_at": "2026-12-04T16:15:06.199271+00:00"
+      },
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "123:slot_start:deti_7-10": {
+      "category": "change",
+      "race_id": 123,
+      "race": "Кисловодский марафон KAVKAZ.RUN",
+      "field": "slot_start",
+      "start": "2027-10-09",
+      "subject": "Детский забег (7-10 лет)",
+      "current": "2027-10-09 14:30",
+      "observations": [
+        {
+          "source": "russiarunning-123",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KislovodskiymarafonKAVKAZRUN2027",
+          "value": "2027-10-09 07:00",
+          "evidence": "deti_7-10: 0.5 км, raceDate=2027-10-09T07:00:00",
+          "rank": 1,
+          "decision": "review",
+          "slot_km": 0.5,
+          "checked_at": "2026-12-04T16:15:06.199271+00:00"
+        }
+      ],
+      "id": "123:slot_start:deti_7-10",
+      "status": "pending",
+      "revision": "42d007019a4415d328144ab5e3703d2211548fd35e4d227ebeef8d515a68551e",
+      "first_seen": "2026-12-04T16:15:06.199271+00:00",
+      "last_seen": "2026-12-04T16:15:06.199271+00:00",
+      "proposed": "2027-10-09 07:00",
+      "proposal_evidence": null,
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "123:slot_start:deti_3-6": {
+      "category": "change",
+      "race_id": 123,
+      "race": "Кисловодский марафон KAVKAZ.RUN",
+      "field": "slot_start",
+      "start": "2027-10-09",
+      "subject": "Детский забег (3-6 лет)",
+      "current": "2027-10-09 14:30",
+      "observations": [
+        {
+          "source": "russiarunning-123",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KislovodskiymarafonKAVKAZRUN2027",
+          "value": "2027-10-09 07:00",
+          "evidence": "deti_3-6: 0.5 км, raceDate=2027-10-09T07:00:00",
+          "rank": 1,
+          "decision": "review",
+          "slot_km": 0.5,
+          "checked_at": "2026-12-04T16:15:06.199271+00:00"
+        }
+      ],
+      "id": "123:slot_start:deti_3-6",
+      "status": "pending",
+      "revision": "42d007019a4415d328144ab5e3703d2211548fd35e4d227ebeef8d515a68551e",
+      "first_seen": "2026-12-04T16:15:06.199271+00:00",
+      "last_seen": "2026-12-04T16:15:06.199271+00:00",
+      "proposed": "2027-10-09 07:00",
+      "proposal_evidence": null,
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "128:lineup:event": {
+      "category": "change",
+      "race_id": 128,
+      "race": "Пермский марафон",
+      "field": "lineup",
+      "start": "2027-09-04",
+      "subject": "event",
+      "current": null,
+      "observations": [
+        {
+          "source": "russiarunning-128",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Permskiymarafon2027",
+          "value": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 21.1",
+          "evidence": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 21.1",
+          "rank": 1,
+          "decision": "review",
+          "slot_km": null,
+          "checked_at": "2026-12-04T16:15:06.276730+00:00"
+        },
+        {
+          "source": "russiarunning-128",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Permskiymarafon2027",
+          "value": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 21.1",
+          "evidence": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 21.1",
+          "rank": 1,
+          "decision": "review",
+          "slot_km": null,
+          "checked_at": "2026-12-04T16:15:06.276730+00:00"
+        }
+      ],
+      "id": "128:lineup:event",
+      "status": "pending",
+      "revision": "b0517d6d41f746011482e037add84395e4b752b69417920c1da921b35f244f08",
+      "first_seen": "2026-12-04T16:15:06.276730+00:00",
+      "last_seen": "2026-12-04T16:15:06.276730+00:00",
+      "proposed": "Среди слотов отсутствуют дистанции или варианты из календаря, км: 21.1",
+      "proposal_evidence": null,
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "discovery:13671077b66a29874a25": {
+      "category": "date_conflict",
+      "race_id": 135,
+      "race": "Фестиваль трейлраннинга SkyRunFest",
+      "start": "2027-07-29",
+      "field": "date_range",
+      "subject": "event",
+      "current": [
+        "2027-07-30",
+        "2027-08-01"
+      ],
+      "observations": [
+        {
+          "source": "marathonec",
+          "url": "https://toplist.run/race/skyrunfest-2027#new_tab",
+          "value": "2027-07-29",
+          "rank": 0,
+          "evidence": "Ергаки · 10 км , 23 км , 42 км , 7 км · SkyRunFest",
+          "checked_at": "2026-12-04T16:14:57.620395+00:00"
+        }
+      ],
+      "id": "discovery:13671077b66a29874a25",
+      "status": "pending",
+      "revision": "8abd91c32f84321a85ee2fec046f5f6bae2b7dac93a6be339e31734fbbb6018c",
+      "first_seen": "2026-12-04T16:14:57.620395+00:00",
+      "last_seen": "2026-12-04T16:14:57.620395+00:00",
+      "proposed": "2027-07-29",
+      "proposal_evidence": {
+        "source": "marathonec",
+        "url": "https://toplist.run/race/skyrunfest-2027#new_tab",
+        "value": "2027-07-29",
+        "rank": 0,
+        "evidence": "Ергаки · 10 км , 23 км , 42 км , 7 км · SkyRunFest",
+        "checked_at": "2026-12-04T16:14:57.620395+00:00"
+      },
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "discovery:69f59c273b6e669ac32a": {
+      "category": "date_conflict",
+      "race_id": 90,
+      "race": "Ladoga Winter Trail",
+      "start": "2027-02-21",
+      "field": "date_range",
+      "subject": "event",
+      "current": [
+        "2027-02-14",
+        "2027-02-14"
+      ],
+      "observations": [
+        {
+          "source": "marathonec",
+          "url": "https://marathonec.ru/ladoga-winter-trail-2/",
+          "value": "2027-02-21",
+          "rank": 0,
+          "evidence": "Берёзово · 12 км , 22 км , 40 км , 5 км · Ladoga Winter Trail",
+          "checked_at": "2026-12-04T16:14:57.620395+00:00"
+        }
+      ],
+      "id": "discovery:69f59c273b6e669ac32a",
+      "status": "dismissed",
+      "revision": "4cd47b96de87d2dba53ce84d9e467c1f33d70fe84aa44e88777649e6716ef2da",
+      "first_seen": "2026-12-04T16:14:57.620395+00:00",
+      "last_seen": "2026-12-04T16:14:57.620395+00:00",
+      "proposed": "2027-02-21",
+      "proposal_evidence": {
+        "source": "marathonec",
+        "url": "https://marathonec.ru/ladoga-winter-trail-2/",
+        "value": "2027-02-21",
+        "rank": 0,
+        "evidence": "Берёзово · 12 км , 22 км , 40 км , 5 км · Ladoga Winter Trail",
+        "checked_at": "2026-12-04T16:14:57.620395+00:00"
+      },
+      "decision_note": "Организатор подтвердил 14 февраля 2027.",
+      "decision_url": "https://startrail.ru/lwtrail"
+    },
+    "discovery:482d9673cfee5de391f9": {
+      "category": "date_conflict",
+      "race_id": 106,
+      "race": "Alpindustria Elbrus Race",
+      "start": "2027-08-01",
+      "field": "date_range",
+      "subject": "event",
+      "current": [
+        "2027-07-30",
+        "2027-07-30"
+      ],
+      "observations": [
+        {
+          "source": "marathonec",
+          "url": "https://toplist.run/race/alpindustria-elbrus-race-2027#new_tab",
+          "value": "2027-08-01",
+          "rank": 0,
+          "evidence": "Терскол · 100 км · Alpindustria Elbrus World Race",
+          "checked_at": "2026-12-04T16:14:57.620395+00:00"
+        }
+      ],
+      "id": "discovery:482d9673cfee5de391f9",
+      "status": "dismissed",
+      "revision": "f5e746abda336f8ea35c7c3fa85b97dc8bdd4e9c522564c6506cd4b5eff005aa",
+      "first_seen": "2026-12-04T16:14:57.620395+00:00",
+      "last_seen": "2026-12-04T16:14:57.620395+00:00",
+      "proposed": "2027-08-01",
+      "proposal_evidence": {
+        "source": "marathonec",
+        "url": "https://toplist.run/race/alpindustria-elbrus-race-2027#new_tab",
+        "value": "2027-08-01",
+        "rank": 0,
+        "evidence": "Терскол · 100 км · Alpindustria Elbrus World Race",
+        "checked_at": "2026-12-04T16:14:57.620395+00:00"
+      },
+      "decision_note": "Положение указывает старт 30 июля и резервные дни 31 июля и 1 августа.",
+      "decision_url": "https://www.elbrusworldrace.com/rules-2027/"
+    },
+    "discovery:922c7954216ccfe7a61d": {
+      "category": "date_conflict",
+      "race_id": 127,
+      "race": "Большой Енисейский трейл",
+      "start": "2027-08-16",
+      "field": "date_range",
+      "subject": "event",
+      "current": [
+        "2027-08-14",
+        "2027-08-15"
+      ],
+      "observations": [
+        {
+          "source": "marathonec",
+          "url": "https://marathonec.ru/bolshoj-enisejskij-trejl-2/",
+          "value": "2027-08-16",
+          "rank": 0,
+          "evidence": "Красноярск · 101 км , 167 км , 22 км , 39 км , 4.8 км , 73 км · Большой Енисейский трейл",
+          "checked_at": "2026-12-04T16:14:57.620395+00:00"
+        }
+      ],
+      "id": "discovery:922c7954216ccfe7a61d",
+      "status": "pending",
+      "revision": "06610467ab8be22e9c9804aab13d9a8a4a4e043eff7b89f8389be52d94e2868a",
+      "first_seen": "2026-12-04T16:14:57.620395+00:00",
+      "last_seen": "2026-12-04T16:14:57.620395+00:00",
+      "proposed": "2027-08-16",
+      "proposal_evidence": {
+        "source": "marathonec",
+        "url": "https://marathonec.ru/bolshoj-enisejskij-trejl-2/",
+        "value": "2027-08-16",
+        "rank": 0,
+        "evidence": "Красноярск · 101 км , 167 км , 22 км , 39 км , 4.8 км , 73 км · Большой Енисейский трейл",
+        "checked_at": "2026-12-04T16:14:57.620395+00:00"
+      },
+      "decision_note": "",
+      "decision_url": ""
+    },
+    "discovery:577e5e1f3bcd71f92c04": {
+      "category": "ambiguous",
+      "race_id": null,
+      "race": "Марафон. Карабаш",
+      "start": "2027-07-17",
+      "field": "date_range",
+      "subject": "event",
+      "current": null,
+      "observations": [
+        {
+          "source": "marathonec",
+          "url": "https://myrace.info/events/2178#new_tab",
+          "value": "2027-07-17",
+          "rank": 0,
+          "evidence": "Карабаш · 10 км , 15 км , 21 км , 25 км , 45 км , 5 км · Марафон.Карабаш · шоссе, Марафон.Карабаш · трейл",
+          "checked_at": "2026-12-04T16:14:57.620395+00:00"
+        }
+      ],
+      "id": "discovery:577e5e1f3bcd71f92c04",
+      "status": "pending",
+      "revision": "103d8876aab93d46b4c505eb3d44f68648dc8cb1f1f6641206318ec325a1056f",
+      "first_seen": "2026-12-04T16:14:57.620395+00:00",
+      "last_seen": "2026-12-04T16:14:57.620395+00:00",
+      "proposed": "2027-07-17",
+      "proposal_evidence": {
+        "source": "marathonec",
+        "url": "https://myrace.info/events/2178#new_tab",
+        "value": "2027-07-17",
+        "rank": 0,
+        "evidence": "Карабаш · 10 км , 15 км , 21 км , 25 км , 45 км , 5 км · Марафон.Карабаш · шоссе, Марафон.Карабаш · трейл",
+        "checked_at": "2026-12-04T16:14:57.620395+00:00"
+      },
+      "decision_note": "",
+      "decision_url": ""
+    }
+  }
+}
