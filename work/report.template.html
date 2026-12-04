@@ -13,22 +13,28 @@ __INTER_LICENSE__
 -->
 </head>
 <body>
-<header class="wrap" id="page-top">
+<header id="page-top">
   <div class="mast">
-    <nav aria-label="Разделы отчёта">
-      <a href="#map-title">Карта</a>
-      <a href="#catalog">Календарь</a>
-    </nav>
-    <div class="stamp"><span>Актуальность: <time id="report-date" datetime="__DATA_DATE__">__DATA_DATE_LABEL__</time></span></div>
+    <div class="wrap mast-inner">
+      <div class="mast-brand">
+        <span class="mast-mark"><img src="data:image/png;base64,__POR_FLAME__" width="556" height="595" alt=""></span>
+        <span>Power of Running</span>
+      </div>
+      <nav aria-label="Разделы календаря">
+        <a href="#map-title">Карта</a>
+        <a href="#catalog">Календарь</a>
+      </nav>
+      <a class="mast-community" href="https://t.me/power_of_running" target="_blank" rel="noopener noreferrer" aria-label="Беговое сообщество в Telegram (новая вкладка)">
+        <span>Беговое сообщество:</span>
+        <span class="mast-telegram" aria-hidden="true">
+          <svg viewBox="0 0 24 24" focusable="false"><path d="M21.4 4.6c.2-.9-.4-1.4-1.2-1.1L3.3 10c-.9.4-.9.9-.1 1.2l4.4 1.4 10.2-6.4c.5-.3.9-.1.5.2L10 13.9l-.3 4.3c.4 0 .6-.2.8-.4l2.1-2 4.4 3.2c.8.4 1.3.2 1.5-.8z"/></svg>
+        </span>
+      </a>
+    </div>
   </div>
-  <div class="cover">
-    <div class="cover-title">
-      <h1 id="page-title" tabindex="-1">Забеги России <span>2027</span></h1>
-    </div>
-    <div class="cover-mark">
-      <img src="data:image/png;base64,__POR_FLAME__" width="556" height="595" alt="">
-      <span>Power of Running</span>
-    </div>
+  <div class="wrap cover">
+    <h1 id="page-title" tabindex="-1">Забеги России <span>2027</span></h1>
+    <p class="stamp">Актуальность: <time id="report-date" datetime="__DATA_DATE__">__DATA_DATE_LABEL__</time></p>
   </div>
 </header>
 <main class="wrap">

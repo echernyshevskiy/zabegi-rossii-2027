@@ -65,36 +65,62 @@ button:disabled { opacity: .58; cursor: default; }
 
 .wrap { width: min(1344px, calc(100% - 72px)); margin-inline: auto; }
 
-.mast {
-  display: flex;
+.mast { border-bottom: 1px solid var(--line); }
+.mast-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
-  min-height: 56px;
+  min-height: 68px;
   padding-block: 8px;
-  gap: 10px 24px;
+  gap: 12px 20px;
 }
-
-.mast nav, .stamp { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 20px; }
-.mast nav a { color: var(--ink); text-decoration: none; font-weight: 600; }
-.mast nav a:hover { text-decoration: underline; }
-.stamp { color: var(--muted); font-size: .94rem; }
+.mast-brand, .mast-community, .mast nav { display: flex; align-items: center; }
+.mast-brand { gap: 10px; font-weight: 750; }
+.mast-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  flex: none;
+  background: var(--dark);
+  border-radius: 8px;
+}
+.mast-mark img { display: block; width: 23px; height: auto; }
+.mast nav { justify-content: center; gap: 4px; }
+.mast nav a, .mast-community {
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+}
+.mast nav a { display: grid; place-items: center; padding: 6px 14px; border-radius: 6px; }
+.mast nav a:hover { background: var(--soft); }
+.mast-community { justify-self: end; gap: 8px; text-align: right; font-size: .88rem; }
+.mast-community:hover { text-decoration: underline; }
+.mast-telegram {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--trail);
+  color: var(--white);
+}
+.mast-community:hover .mast-telegram { background: var(--ink); }
+.mast-telegram svg { width: 21px; height: 21px; fill: currentColor; }
 
 .cover {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) clamp(118px, 13vw, 176px);
-  gap: 8px;
-}
-
-.cover-title {
   display: flex;
-  flex-direction: column;
-  justify-content: center;
-  min-width: 0;
-  min-height: clamp(112px, 11vw, 150px);
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 20px;
+  margin-top: 14px;
   padding: clamp(17px, 2vw, 29px) clamp(20px, 3vw, 40px);
   background: var(--brand);
   border-radius: 14px;
 }
+.stamp { color: var(--muted); font-size: .9rem; flex: none; }
 
 h1 {
   font-size: clamp(2.55rem, 5.5vw, 5.1rem);
@@ -103,20 +129,6 @@ h1 {
   letter-spacing: -.04em;
 }
 h1 span { display: inline-block; }
-
-.cover-mark {
-  display: grid;
-  place-content: center;
-  justify-items: center;
-  gap: 5px;
-  min-width: 0;
-  padding: 12px;
-  background: var(--dark);
-  border-radius: 14px;
-  color: var(--brand);
-}
-.cover-mark img { display: block; width: clamp(53px, 6vw, 86px); height: auto; }
-.cover-mark span { text-align: center; font-size: .78rem; line-height: 1.22; font-weight: 600; }
 
 main { padding-block: 24px 45px; }
 
@@ -403,16 +415,9 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 
 @media (max-width: 750px) {
   .wrap { width: calc(100% - 30px); }
-  .mast { min-height: 0; flex-wrap: wrap; }
-  .mast nav, .stamp { gap: 4px 12px; }
-  .mast nav { font-size: .86rem; }
-  .stamp { margin-left: auto; font-size: .875rem; }
-  .cover { grid-template-columns: minmax(0,1fr) clamp(80px, 21vw, 110px); gap: 5px; }
-  .cover-title { min-height: 105px; border-radius: 10px; padding: 12px 13px; }
+  .cover { flex-direction: column; align-items: flex-start; margin-top: 10px; border-radius: 10px; padding: 14px; }
+  .stamp { font-size: .8rem; }
   h1 { font-size: clamp(1.85rem, 7.1vw, 3.7rem); }
-  .cover-mark { border-radius: 10px; padding: 6px; }
-  .cover-mark img { width: min(47px, 100%); }
-  .cover-mark span { max-width: 74px; font-size: .69rem; }
   main { padding-top: 13px; }
   .search-panel { padding: 10px; }
   .filters { grid-template-columns: 1fr 1fr; }
@@ -440,9 +445,17 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
   .race-detail { padding: 8px 9px 11px; }
 }
 
+@media (max-width: 580px) {
+  .mast-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding-block: 5px 0; }
+  .mast-brand { gap: 8px; font-size: .84rem; }
+  .mast-mark { width: 34px; height: 34px; }
+  .mast-mark img { width: 21px; }
+  .mast-community { grid-column: 2; grid-row: 1; font-size: .75rem; }
+  .mast-community > span:first-child { max-width: 11ch; line-height: 1.25; }
+  .mast nav { grid-column: 1 / -1; font-size: .9rem; }
+}
+
 @media (max-width: 420px) {
-  .stamp { margin-left: 0; }
-  .mast { gap: 5px 15px; }
   .search-panel .quick-filters { gap: 5px; }
   .search-panel .quick-filter { padding-inline: 5px; font-size: .73rem; }
 }
