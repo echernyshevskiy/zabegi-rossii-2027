@@ -50,9 +50,9 @@ __INTER_LICENSE__
     <button class="plain-button quick-filter filter-extra" type="button" id="quick-registration-upcoming" data-filter="registrationUpcoming" aria-pressed="false">Регистрация скоро откроется</button>
     <button class="plain-button quick-filter filter-extra" type="button" id="quick-weekend" data-filter="weekend" aria-pressed="false">В выходные</button>
     <div class="team-filters" role="group" aria-label="Наши атлеты">
-      <button class="plain-button quick-filter" type="button" data-filter="teamWant" aria-describedby="team-activity-note" aria-pressed="false" disabled>Хотят наши атлеты</button>
-      <button class="plain-button quick-filter" type="button" data-filter="teamRun" aria-describedby="team-activity-note" aria-pressed="false" disabled>Бегут наши атлеты</button>
-      <p id="team-activity-note">Командные отметки пока недоступны.</p>
+      <button class="plain-button quick-filter" type="button" data-filter="teamWant" aria-describedby="team-activity-note" aria-pressed="false">Хотят наши атлеты</button>
+      <button class="plain-button quick-filter" type="button" data-filter="teamRun" aria-describedby="team-activity-note" aria-pressed="false">Бегут наши атлеты</button>
+      <p id="team-activity-note">Предпросмотр по вашим отметкам в этом браузере.</p>
     </div>
   </div>
 </div>
@@ -390,7 +390,8 @@ function drawMarkers() {
     const types=new Set(items.map(race=>race.kind));
     const grouped=items.length>1;
     const label=grouped?pointLocation(items)+' · '+raceCount(items.length):items[0].name;
-    const team=grouped?(items.some(teamLabel)?'Есть командные отметки':''):teamLabel(items[0]);
+    const groupedTeamLabel=teamActivity===null?'В группе есть ваши отметки':'Есть командные отметки';
+    const team=grouped?(items.some(teamLabel)?groupedTeamLabel:''):teamLabel(items[0]);
     const title=[label,team].filter(Boolean).join('. ');
     const category=types.size>1?'mixed':colors[items[0].kind];
     const active=items.some(race=>selected.includes(race.id));
@@ -499,6 +500,23 @@ function drawStats() {
     return wrapper;
   }));
 }
+function drawRaceTeamMark(race,button) {
+  const existing=button.parentElement.querySelector('.race-team-mark');
+  const team=teamLabel(race);
+  if (!team) {
+    existing?.remove();
+    button.removeAttribute('aria-describedby');
+    button.removeAttribute('title');
+    return;
+  }
+  const badge=existing||make('span',{class:'race-team-mark',id:'race-team-'+race.id});
+  const icon=svg('svg',{viewBox:'0 0 31 46','aria-hidden':'true'});
+  icon.append(svg('use',{href:'#territory-mark'}));
+  badge.replaceChildren(icon,make('span',{class:'sr-only'},team));
+  if (!existing) button.before(badge);
+  button.setAttribute('aria-describedby',badge.id);
+  button.title=team;
+}
 function raceRow(race) {
   const item=make('article',{class:'race'});
   const detailId='race-detail-'+race.id;
@@ -507,17 +525,8 @@ function raceRow(race) {
     'aria-expanded':opened.has(race.id),'aria-controls':detailId},race.name);
   const title=make('span',{class:'cell-race'});
   const name=make('span',{class:'race-name'});
-  const team=teamLabel(race);
-  if (team) {
-    const badge=make('span',{class:'race-team-mark',id:'race-team-'+race.id});
-    const icon=svg('svg',{viewBox:'0 0 31 46','aria-hidden':'true'});
-    icon.append(svg('use',{href:'#territory-mark'}));
-    badge.append(icon,make('span',{class:'sr-only'},team));
-    name.append(badge);
-    button.setAttribute('aria-describedby',badge.id);
-    button.title=team;
-  }
   name.append(button);
+  drawRaceTeamMark(race,button);
   if (race.site) {
     const site=link(race.site,'');
     site.className='race-site';

@@ -85,18 +85,25 @@ function includesWeekend(race) {
   return false;
 }
 function quickMatches(race) {
-  const wants=quickFilters.has('teamWant'), runs=quickFilters.has('teamRun');
-  const team=teamMarks(race);
   return (!quickFilters.has('registration')||race.detail?.state==='open')&&
     (!quickFilters.has('registrationUpcoming')||hasUpcomingRegistration(race.detail))&&
     (!quickFilters.has('weekend')||includesWeekend(race))&&
-    ((!wants&&!runs)||(wants&&team.want>0)||(runs&&team.run>0));
+    matchesTeamFilters(race);
+}
+function matchesTeamFilters(race) {
+  const wants=quickFilters.has('teamWant'), runs=quickFilters.has('teamRun');
+  if (!wants&&!runs) return true;
+  const {want,run}=teamMarks(race);
+  return (wants&&want>0)||(runs&&run>0);
 }
 function teamMarks(race) {
-  return teamActivity?.[stableKey(race)]||{};
+  const key=stableKey(race);
+  if (teamActivity!==null) return teamActivity[key]||{};
+  return {want:Number(savedRaces.get(key)?.want===true),run:Number(boughtOptions(race).length>0)};
 }
 function teamLabel(race) {
   const {want,run}=teamMarks(race);
+  if (teamActivity===null) return [want?'Вы хотите пробежать':'',run?'Вы отметили покупку слота':''].filter(Boolean).join('. ');
   return [want>0?'Хотят наши атлеты · '+want:'',run>0?'Бегут наши атлеты · '+run:''].filter(Boolean).join('. ');
 }
 function crossIcon() {
@@ -159,7 +166,9 @@ get('back-to-filters').onclick=event=>{
 };
 function drawFilterResults(count) {
   const found='В подборке '+raceCount(count);
-  const text=!count?'По этим фильтрам забегов нет.':count===races.length?found:found+' из '+races.length;
+  const empty=teamActivity===null&&(quickFilters.has('teamWant')||quickFilters.has('teamRun'))?
+    'В этой выборке нет ваших отметок.':'По этим фильтрам забегов нет.';
+  const text=!count?empty:count===races.length?found:found+' из '+races.length;
   const status=get('filter-results');
   if (status.textContent!==text) status.textContent=text;
   get('show-results').hidden=!count;
@@ -206,7 +215,6 @@ for (const button of document.querySelectorAll('.quick-filter')) {
 if (teamActivity!==null) {
   get('team-activity-note').hidden=true;
   for (const button of document.querySelectorAll('[data-filter^="team"]')) {
-    button.disabled=false;
     button.removeAttribute('aria-describedby');
   }
 }
@@ -230,6 +238,23 @@ function shortlistEntries() {
     for (const option of boughtOptions(race)) bought.push({race,option});
   }
   return {want,bought};
+}
+function updateTeamPreview(race) {
+  if (teamActivity!==null) return;
+  const button=get('race-button-'+race.id);
+  if (!button) return;
+  if (matchesTeamFilters(race)) {
+    drawRaceTeamMark(race,button);
+    drawMarkers();
+    return;
+  }
+  const restoreFocus=button.closest('.race').contains(document.activeElement);
+  const index=visible.indexOf(race);
+  refresh();
+  if (restoreFocus) {
+    const nearby=visible[index]||visible[index-1];
+    (get('race-button-'+nearby?.id)||get('catalog-title')).focus();
+  }
 }
 function toggleSaved(race,option) {
   const key=stableKey(race);
@@ -266,6 +291,7 @@ function toggleSaved(race,option) {
   } else {
     get('save-notice').textContent=race.name+(option?' · '+optionLabel(option):'')+'. '+message;
   }
+  updateTeamPreview(race);
 }
 function makeSaveButton(race,option=null) {
   const button=make('button',{type:'button',class:'save-button '+(option?'save-distance':'save-race'),
