@@ -1,6 +1,6 @@
 # Очередь проверки календаря
 
-Требуют решения — **32**. Одобрены — **0**.
+Требуют решения — **43**. Одобрены — **0**.
 
 Для решения нужны ID и полная ревизия записи из queue.json. Поле last_seen показывает последнюю сверку.
 
@@ -24,6 +24,9 @@
 | 2027-03-06 · HARD TRAIL STORM | Время старта · Т-7 | — | 2027-03-06 12:20 ([russiarunning-8](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=storm2027)) · storm2027t6: 7 км, raceDate=2027-03-06T12:20:00 | 2026-12-04 | 8:slot_start:storm2027t6 |
 | 2027-03-06 · HARD TRAIL STORM | Время старта · Догтрейл 7км | — | 2027-03-06 12:00 ([russiarunning-8](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=storm2027)) · strom2027dt: 7 км, raceDate=2027-03-06T12:00:00 | 2026-12-04 | 8:slot_start:strom2027dt |
 | 2027-04-17 · Хехцир Трейл · весна | Состав дистанций | — | Среди слотов отсутствуют дистанции или варианты из календаря, км: 7.2, 21.0 ([russiarunning-96](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=FernFlower)) · Среди слотов отсутствуют дистанции или варианты из календаря, км: 7.2, 21.0 | 2026-12-04 | 96:lineup:event |
+| 2027-04-25 · Новосибирский весенний полумарафон | Взнос, ₽ · 10 км | 2590 | 2250 ([myrace-15](https://myrace.info/events/2255)) · 2 250 руб | 2026-12-04 | 15:price_rub:10 |
+| 2027-04-25 · Новосибирский весенний полумарафон | Взнос, ₽ · 21,1 км | 2890 | 2550 ([myrace-15](https://myrace.info/events/2255)) · 2 550 руб | 2026-12-04 | 15:price_rub:21.1 |
+| 2027-04-25 · Новосибирский весенний полумарафон | Взнос, ₽ · 5 км | 2290 | 1950 ([myrace-15](https://myrace.info/events/2255)) · 1 950 руб | 2026-12-04 | 15:price_rub:5 |
 | 2027-05-10 · Царскосельский марафон | Время старта · 11 км | 2027-05-10 11:30 | 2027-05-10 08:30 ([russiarunning-23](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TsarskoselskiyMarafon2027)) · 11km: 11 км, raceDate=2027-05-10T08:30:00 | 2026-12-04 | 23:slot_start:11km |
 | 2027-05-10 · Царскосельский марафон | Время старта · 3 км | 2027-05-10 11:30 | 2027-05-10 08:30 ([russiarunning-23](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TsarskoselskiyMarafon2027)) · 3km: 3 км, raceDate=2027-05-10T08:30:00 | 2026-12-04 | 23:slot_start:3km |
 | 2027-06-26 · Балтийский трейл «Белые ночи» | Время старта · 10 км | 2027-06-26 20:30 | 2027-06-26 20:00 ([russiarunning-38](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BaltiyskiytreylBelyenochi2027)) · 10km: 10 км, raceDate=2027-06-26T20:00:00 | 2026-12-04 | 38:slot_start:10km |
@@ -37,6 +40,19 @@
 | 2027-09-18 · Ночной забег «Европа — Азия» | Состав дистанций | — | Среди слотов отсутствуют дистанции или варианты из календаря, км: 3 ([russiarunning-58](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegLaserNightRun2027)) · Среди слотов отсутствуют дистанции или варианты из календаря, км: 3 | 2026-12-04 | 58:lineup:event |
 | 2027-10-03 · Осенний Павловский забег | Состав дистанций | — | Среди слотов отсутствуют дистанции или варианты из календаря, км: 21.1 ([russiarunning-79](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OsenniyPavlovskiyzabeg2027)) · Среди слотов отсутствуют дистанции или варианты из календаря, км: 21.1 | 2026-12-04 | 79:lineup:event |
 | 2027-10-03 · Осенний Павловский забег | Время старта · 3 КМ | 2027-10-03 10:40 | 2027-10-03 09:00 ([russiarunning-79](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OsenniyPavlovskiyzabeg2027)) · 3km: 3 км, raceDate=2027-10-03T09:00:00 | 2026-12-04 | 79:slot_start:3km |
+
+## Новые старты
+
+| Старт | Поле | Сейчас | Источники | Сверка | ID |
+|---|---|---|---|---|---|
+| 2027-01-01 · ЗАБЕГ ПЕРЕМЕН 2027 | Даты забега | — | 2027-01-01 ([myrace-index](https://myrace.info/events/2267)) · Армавир | 2026-12-04 | discovery:4a51c816cea02af1ec96 |
+| 2027-02-14 · Вядь трейл. Горячее сердце зимы | Даты забега | — | 2027-02-14 ([myrace-index](https://myrace.info/events/2216)) · Пенза | 2026-12-04 | discovery:e74207e0c0840f5172e8 |
+| 2027-04-17 · Открытое первенство города Ставрополя по бэкъярду | Даты забега | — | 2027-04-17 ([myrace-index](https://myrace.info/events/2186)) · Ставрополь | 2026-12-04 | discovery:9b7b767884aac1309730 |
+| 2027-05-16 · VII горный трейл &quot;Ромашка&quot; | Даты забега | — | 2027-05-16 ([myrace-index](https://myrace.info/events/2174)) · Слюдорудник | 2026-12-04 | discovery:232d8e5ea69bc6e5a4ca |
+| 2027-05-22 · МАРИЙ ФОРЕСТ RUN | Даты забега | — | 2027-05-22 ([myrace-index](https://myrace.info/events/2143)) · Йошкар-Ола | 2026-12-04 | discovery:41275901993eeccb515e |
+| 2027-07-31 · VI Метеоритный GRUT «Путь к Олимпу» /Grand Race Universe Trail/ | Даты забега | — | 2027-07-31 ([myrace-index](https://myrace.info/events/2106)) · Чебаркуль | 2026-12-04 | discovery:a4917006fa0c217af2f6 |
+| 2027-08-01 · Вышний Волочёк Race 2027 | Даты забега | — | 2027-08-01 ([myrace-index](https://myrace.info/events/2085)) · Вышний Волочёк | 2026-12-04 | discovery:d09ca3941ab925480a21 |
+| 2027-10-02 · Беговой фестиваль &quot;Путь к Роднику&quot; | Даты забега | — | 2027-10-02 ([myrace-index](https://myrace.info/events/2175)) · Слюдорудник | 2026-12-04 | discovery:310cd9edb1d7215be546 |
 
 ## Расхождения у известных стартов
 
