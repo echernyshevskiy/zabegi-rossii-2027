@@ -69,7 +69,6 @@ __INTER_LICENSE__
   <a href="#catalog" id="show-results" class="plain-button">Показать забеги</a>
   <button type="button" id="undo-filter" class="plain-button" hidden>Снять последний фильтр</button>
 </div>
-<ul id="result-preview" class="result-preview" aria-label="Первые забеги в подборке" hidden></ul>
 </div>
 <section id="shortlist" class="shortlist" aria-labelledby="shortlist-title">
   <h2 id="shortlist-title" tabindex="-1"><button type="button" id="open-shortlist" class="shortlist-trigger" aria-controls="shortlist-panel" aria-expanded="false">Избранное <span id="saved-count"></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></button></h2>
@@ -678,7 +677,6 @@ function refresh() {
   drawMonths(base);
   drawFilterChips();
   drawFilterResults(visible.length);
-  drawResultPreview();
   drawCatalog();
 }
 for (const [i,month] of months.entries()) controls.month.append(make('option',{value:i+1},month));

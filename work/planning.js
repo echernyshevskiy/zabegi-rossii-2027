@@ -242,18 +242,6 @@ function drawFilterResults(count) {
   get('show-results').hidden=!count;
   get('undo-filter').hidden=!!count||!filterOrder.length;
 }
-function drawResultPreview() {
-  const preview=get('result-preview');
-  preview.hidden=!visible.length;
-  preview.replaceChildren(...visible.slice(0,2).map(race=>{
-    const item=make('li');
-    const button=make('button',{type:'button',class:'preview-race'},race.name);
-    button.append(make('span',{},dateText(race)+' · '+race.place));
-    button.onclick=()=>showRace(race.id);
-    item.append(button);
-    return item;
-  }));
-}
 get('undo-filter').onclick=()=>{
   const entry=activeFilters.get(filterOrder.at(-1));
   if (entry) removeFilter(entry);
