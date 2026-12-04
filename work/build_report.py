@@ -17,10 +17,11 @@ REGION_NAMES = {
     'AL': 'Республика Алтай', 'ALT': 'Алтайский край',
     'BA': 'Республика Башкортостан', 'BU': 'Республика Бурятия',
     'DA': 'Республика Дагестан', 'KB': 'Кабардино-Балкарская Республика', 'KC': 'Карачаево-Черкесская Республика',
-    'KR': 'Республика Карелия', 'SA': 'Республика Саха (Якутия)', 'TA': 'Республика Татарстан',
+    'KR': 'Республика Карелия', 'KK': 'Республика Хакасия',
+    'SA': 'Республика Саха (Якутия)', 'TA': 'Республика Татарстан',
     'UD': 'Удмуртская Республика', 'SIR': 'Федеральная территория Сириус',
     'MOS': 'Москва', 'MOW': 'Московская область', 'SPE': 'Санкт-Петербург',
-    'KEM': 'Кемеровская область — Кузбасс',
+    'KEM': 'Кемеровская область — Кузбасс', 'CR': 'Крым',
 }
 CENTER = math.radians(65)
 CENTER_LON = math.radians(95)
@@ -82,6 +83,10 @@ def js(value):
 
 features=regions()
 points=[p for region in features.values() for ring in region['rings'] for p in ring]
+with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
+    for fields in csv.reader(source, delimiter='|', quoting=csv.QUOTE_NONE):
+        if fields and fields[0].isdigit() and fields[4] and fields[5]:
+            points.append(project(float(fields[5]), float(fields[4])))
 x0, y0 = min(x for x,y in points), min(y for x,y in points)
 scale = 1060/(max(x for x,y in points)-x0)
 width = 1110

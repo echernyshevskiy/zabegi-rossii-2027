@@ -335,6 +335,14 @@ MARATHONEC_ALIASES = {
     'https://toplist.run/race/medovyi-zabeg-2027': 'Медовый забег',
     'https://toplist.run/race/zhenskaya-semerka-2027': 'Красмарафон «Женская семёрка»',
     'https://toplist.run/race/alpindustria-elbrus-race-2027': 'Alpindustria Elbrus World Race',
+    'https://reg.russiarunning.com/event/cwut27': 'Крымский зимний ультратрейл',
+    'https://marathonec.ru/novgorod-ice-2/': 'Novgorod ICE',
+    'https://marathonec.ru/3-vershyny/': 'Три вершины',
+    'https://toplist.run/race/russkaya-tropa-2027': 'Русская тропа',
+    'https://marathonec.ru/bolshoj-enisejskij-trejl-2/': 'Большой Енисейский трейл',
+    'https://toplist.run/race/fury-trail-2027-2026': 'Fury Trail',
+    'https://marathonec.ru/perm-marathon-gid/': 'Пермский марафон',
+    'https://marathonec.ru/kislovodskiy-marafon-gid/': 'Кисловодский марафон KAVKAZ.RUN',
 }
 
 

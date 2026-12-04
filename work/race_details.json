@@ -2639,7 +2639,17 @@
     "trailTerrain": {
       "kind": "mountain",
       "source": "https://www.elbrusworldrace.com/elbrus-world-race-2027/"
-    }
+    },
+    "slots": [
+      {
+        "km": 100,
+        "date": "2027-07-30",
+        "time": "06:00",
+        "ascent": 8000,
+        "limit": 3000
+      }
+    ],
+    "startPoint": "Перехватывающая парковка курорта Эльбрус, Терскол."
   },
   "Челябинский марафон": {
     "regUrl": "https://reg.russiarunning.com/event/Chelyabinskiymarafon2027"
@@ -2732,5 +2742,807 @@
         "limit": 15
       }
     ]
+  },
+  "Крымский зимний ультратрейл": {
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/cwut27",
+    "regulationUrl": "https://reg.russiarunning.com/file/2a41cd3b-1a4f-485b-9a2e-dd5d4889afa0/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20CWUT2027.docx/download",
+    "slots": [
+      {
+        "km": 7,
+        "name": "Ходжа · 7 км",
+        "date": "2027-01-06",
+        "time": "16:00",
+        "ascent": 450,
+        "ascentLowerBound": true,
+        "limit": 240
+      },
+      {
+        "km": 14,
+        "name": "Азиз · 14 км",
+        "date": "2027-01-06",
+        "time": "16:00",
+        "ascent": 700,
+        "ascentLowerBound": true,
+        "limit": 240
+      },
+      {
+        "km": 24,
+        "name": "Бабулган · 24 км",
+        "date": "2027-01-06",
+        "time": "14:00",
+        "ascent": 1200,
+        "ascentLowerBound": true,
+        "limit": 360
+      },
+      {
+        "km": 34,
+        "name": "Мангуп · 34 км",
+        "date": "2027-01-06",
+        "time": "12:00",
+        "ascent": 1600,
+        "ascentLowerBound": true,
+        "limit": 480
+      },
+      {
+        "km": 120,
+        "name": "Большое кольцо Бельбека · 120 км",
+        "date": "2027-01-05",
+        "time": "16:00",
+        "ascent": 5200,
+        "ascentLowerBound": true,
+        "limit": 1800
+      },
+      {
+        "km": 1,
+        "name": "Детский забег · 1 км",
+        "date": "2027-01-06",
+        "time": "14:30",
+        "audience": "kids"
+      }
+    ],
+    "terrain": "Зимние горные тропы. Маршрут на 120 км включает Большой каньон и выход на яйлу.",
+    "startPoint": "Село Ходжа-Сала, Бахчисарайский район.",
+    "gear": "Перечень обязательной экипировки зависит от дистанции. На 120 км требуется подтверждение опыта по положению.",
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://crimeatrail.com/winter-trail"
+    }
+  },
+  "Тульский зимний трейл": {
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/TWT2027",
+    "regulationUrl": "https://reg.russiarunning.com/file/0ae90ab6-9b3c-4e77-9366-d39000ea65cf/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%A2%D0%97%D0%A2%202027.pdf/download",
+    "deadline": "2027-01-03",
+    "registrationNote": "Онлайн-регистрация до полуночи 4 января по московскому времени. В день старта возможна регистрация при наличии мест.",
+    "slots": [
+      {
+        "km": 6,
+        "date": "2027-01-05",
+        "time": "11:30"
+      },
+      {
+        "km": 15,
+        "date": "2027-01-05",
+        "time": "11:00"
+      }
+    ],
+    "startPoint": "Лыжный центр «Веденино», пос. Косая Гора, ул. М. Горького, 72.",
+    "trailTerrain": {
+      "kind": "plain",
+      "source": "https://reg.russiarunning.com/file/0ae90ab6-9b3c-4e77-9366-d39000ea65cf/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%A2%D0%97%D0%A2%202027.pdf/download"
+    }
+  },
+  "Зимний забег DAGRUN": {
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/ZimniyzabegDAGRUN2027",
+    "slots": [
+      {
+        "km": 12,
+        "date": "2027-01-07",
+        "time": "09:00",
+        "price": 1500
+      },
+      {
+        "km": 12,
+        "name": "Эстафета · 12 км на команду",
+        "date": "2027-01-07",
+        "time": "09:00",
+        "price": 6000
+      },
+      {
+        "km": 1,
+        "name": "Детский забег · 1 км",
+        "date": "2027-01-07",
+        "time": "10:30",
+        "price": 1000,
+        "audience": "kids"
+      }
+    ],
+    "startPoint": "Махачкала, проспект Петра I. Финиш основной дистанции — ТЦ «Волна», Каспийск.",
+    "bib": "6 января, 10:00–20:00. Махачкала, ул. Ярагского, 30, ТЦ «7 Континент», 3-й этаж."
+  },
+  "Novgorod ICE": {
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/NOVGORODICE2027",
+    "regulationUrl": "https://reg.russiarunning.com/file/afa36c6e-d1d5-4d31-b50c-a1d0cb32d0db/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20Novgorod%20ICE%202027.pdf/download",
+    "deadline": "2027-02-08",
+    "slots": [
+      {
+        "km": 6,
+        "date": "2027-02-14",
+        "time": "10:25"
+      },
+      {
+        "km": 15,
+        "name": "Дневные 15 км",
+        "date": "2027-02-14",
+        "time": "10:30"
+      },
+      {
+        "km": 15,
+        "name": "Ночные 15 км",
+        "date": "2027-02-13",
+        "time": "22:30"
+      },
+      {
+        "km": 21,
+        "date": "2027-02-14",
+        "time": "10:30"
+      },
+      {
+        "km": 1.066,
+        "name": "Детская верста",
+        "date": "2027-02-14",
+        "time": "10:00",
+        "audience": "kids"
+      }
+    ],
+    "terrain": "Маршруты от Кремля к Витославлицам и Юрьеву монастырю, вдоль Волхова и озера Мячино."
+  },
+  "Аргамак Трейл": {
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/argamak2027",
+    "slots": [
+      {
+        "km": 1.5,
+        "name": "Конёк-Горбунок · 1,5 км",
+        "date": "2027-05-30",
+        "time": "09:00",
+        "audience": "kids"
+      },
+      {
+        "km": 3.6,
+        "name": "Золотая грива · 3К",
+        "date": "2027-05-30",
+        "time": "09:25",
+        "nominalKm": 3
+      },
+      {
+        "km": 7,
+        "name": "Быстрая Пальна · 7 км",
+        "date": "2027-05-30",
+        "time": "10:10"
+      },
+      {
+        "km": 20,
+        "name": "Дорогой ветра · 20 км",
+        "date": "2027-05-30",
+        "time": "10:20"
+      }
+    ],
+    "trailTerrain": {
+      "kind": "plain",
+      "source": "https://reg.russiarunning.com/event/argamak2027"
+    }
+  },
+  "Марафон «Алые паруса»": {
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/SCARLETSAILS2027"
+  },
+  "PŌMA RUN CUP": {
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/POMARUNCUP2027",
+    "regulationUrl": "https://reg.russiarunning.com/file/8c18165a-1bdc-45ef-a000-e216dcd4203e/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%82%D1%80%D0%B5%D0%B8%CC%86%D0%BB%20%D0%9F%D0%9E%D0%9C%D0%90%20%D0%A0%D0%90%D0%9D%20%D0%9A%D0%90%D0%9F-%202027.pdf/download",
+    "slots": [
+      {
+        "km": 5,
+        "name": "Спартан · 5 км",
+        "date": "2027-07-18",
+        "time": "11:30"
+      },
+      {
+        "km": 10,
+        "name": "Звёздочка · вечерние 10 км",
+        "date": "2027-07-17",
+        "time": "21:00"
+      },
+      {
+        "km": 10,
+        "name": "Пепин Шафранный · 10 км",
+        "date": "2027-07-18",
+        "time": "11:00"
+      },
+      {
+        "km": 21,
+        "name": "Синап Северный · 21 км",
+        "date": "2027-07-18",
+        "time": "10:00"
+      }
+    ],
+    "terrain": "Полевые и лесные тропы вокруг Малахова. На маршрутах 10 и 21 км есть водные препятствия.",
+    "trailTerrain": {
+      "kind": "plain",
+      "source": "https://reg.russiarunning.com/file/8c18165a-1bdc-45ef-a000-e216dcd4203e/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%82%D1%80%D0%B5%D0%B8%CC%86%D0%BB%20%D0%9F%D0%9E%D0%9C%D0%90%20%D0%A0%D0%90%D0%9D%20%D0%9A%D0%90%D0%9F-%202027.pdf/download"
+    }
+  },
+  "Wolf Trail Backyard Ultra «Волчьими тропами»": {
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/WOLFTRAIL2027",
+    "regulationUrl": "https://reg.russiarunning.com/file/2ef2357c-9a56-42d4-9c0e-c95b7c700b54/%D0%91%D1%8D%D0%BA%D1%8F%D1%80%D0%B4%20%D0%A1%D0%9A%D0%9A%D0%9D%D0%9D%202027%20%E2%80%94%2014.7.26.pdf/download",
+    "slots": [
+      {
+        "km": 6.706,
+        "name": "Backyard Ultra · круг 6,706 км",
+        "date": "2027-08-14",
+        "time": "10:00"
+      },
+      {
+        "km": 6.706,
+        "name": "Дневной спутник · 6,706 км",
+        "date": "2027-08-15",
+        "time": "10:00",
+        "limit": 90
+      },
+      {
+        "km": 10,
+        "name": "Ночной забег · 10 км",
+        "date": "2027-08-13",
+        "time": "20:00",
+        "limit": 120
+      }
+    ],
+    "terrain": "В формате Backyard Ultra новый круг стартует каждый час. Общая дистанция зависит от числа пройденных кругов.",
+    "trailTerrain": {
+      "kind": "plain",
+      "source": "https://reg.russiarunning.com/file/2ef2357c-9a56-42d4-9c0e-c95b7c700b54/%D0%91%D1%8D%D0%BA%D1%8F%D1%80%D0%B4%20%D0%A1%D0%9A%D0%9A%D0%9D%D0%9D%202027%20%E2%80%94%2014.7.26.pdf/download"
+    }
+  },
+  "Fury Trail": {
+    "terrain": "Лесные трассы по берегам Оды и Китоя с бродами. Старт и финиш в комплексе «Ангарская гора».",
+    "trailTerrain": {
+      "kind": "plain",
+      "source": "https://racetime.online/event/fury-trail-2027-2"
+    }
+  },
+  "Кисловодский марафон KAVKAZ.RUN": {
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/KislovodskiymarafonKAVKAZRUN2027",
+    "regulationUrl": "https://reg.russiarunning.com/file/0b852a33-61c2-43c3-bd36-caa9fa061e48/%D0%9A%D0%B8%D1%81%D0%BB%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D0%BA%20%D0%BF%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%202027.pdf/download",
+    "slots": [
+      {
+        "km": 2.6,
+        "name": "Двойка · 2,6 км",
+        "date": "2027-10-09",
+        "time": "11:30",
+        "ascent": 80
+      },
+      {
+        "km": 4.7,
+        "name": "Пятёрка · 4,7 км",
+        "date": "2027-10-09",
+        "time": "12:30",
+        "ascent": 130
+      },
+      {
+        "km": 10,
+        "date": "2027-10-10",
+        "time": "11:00",
+        "ascent": 260
+      },
+      {
+        "km": 21.1,
+        "date": "2027-10-10",
+        "time": "10:00",
+        "ascent": 560
+      },
+      {
+        "km": 31.7,
+        "name": "Тридцатка · 31,7 км",
+        "date": "2027-10-10",
+        "time": "09:00",
+        "ascent": 840
+      },
+      {
+        "km": 42.2,
+        "date": "2027-10-10",
+        "time": "09:00",
+        "ascent": 1120
+      },
+      {
+        "km": 0.5,
+        "name": "Детские забеги · 500 м",
+        "date": "2027-10-09",
+        "time": "14:30",
+        "audience": "kids"
+      }
+    ],
+    "terrain": "По положению, примерно половина трассы проходит по асфальту, половина — по грунту. Маршруты идут по терренкурам и дорогам национального парка.",
+    "startPoint": "Долина Роз, Национальный парк «Кисловодский»."
+  },
+  "Сердце Горностая": {
+    "slots": [
+      {
+        "km": 4.6,
+        "ascent": 245
+      },
+      {
+        "km": 9.3,
+        "ascent": 470
+      }
+    ]
+  },
+  "Три вершины": {
+    "slots": [
+      {
+        "km": 3,
+        "date": "2027-02-13",
+        "time": "10:00",
+        "ascent": 285,
+        "limit": 120
+      },
+      {
+        "km": 9.8,
+        "date": "2027-02-13",
+        "time": "10:00",
+        "ascent": 880,
+        "limit": 180
+      },
+      {
+        "km": 18.5,
+        "date": "2027-02-13",
+        "time": "10:00",
+        "ascent": 1520,
+        "limit": 240
+      }
+    ],
+    "startPoint": "Восточные Столбы, ул. Базайская, 210а/1.",
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://toplist.run/race/3vershiny-2027"
+    }
+  },
+  "Фестиваль скайраннинга «Югус»": {
+    "state": "open",
+    "regUrl": "https://toplist.run/registration/14813",
+    "slots": [
+      {
+        "km": 2.7,
+        "date": "2027-03-14",
+        "time": "09:00",
+        "ascent": 265,
+        "price": 3000,
+        "limit": 180
+      },
+      {
+        "km": 8.6,
+        "date": "2027-03-13",
+        "time": "12:00",
+        "ascent": 300,
+        "price": 3000,
+        "limit": 180
+      },
+      {
+        "km": 9.3,
+        "date": "2027-03-14",
+        "time": "09:00",
+        "ascent": 1055,
+        "price": 3000,
+        "limit": 180
+      },
+      {
+        "km": 16.5,
+        "date": "2027-03-13",
+        "time": "12:00",
+        "ascent": 600,
+        "price": 3000,
+        "limit": 180
+      }
+    ],
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://toplist.run/race/yugus-2027"
+    }
+  },
+  "DEBUT Backyard Ultra": {
+    "state": "open",
+    "regUrl": "https://toplist.run/registration/14361",
+    "slots": [
+      {
+        "km": 6.706,
+        "date": "2027-06-12",
+        "time": "09:00",
+        "name": "Backyard Ultra · круг 6,706 км",
+        "price": 5500
+      }
+    ],
+    "startPoint": "Текстильный проезд, 24, территория завода «Автобаланс».",
+    "trailTerrain": {
+      "kind": "plain",
+      "source": "https://toplist.run/race/debut-2027-2026"
+    }
+  },
+  "Энгри Бёрдс Трейл": {
+    "slots": [
+      {
+        "km": 1,
+        "date": "2027-07-10",
+        "time": "10:30",
+        "name": "Детский забег · 1 км",
+        "audience": "kids"
+      },
+      {
+        "km": 7.2,
+        "date": "2027-07-10",
+        "time": "11:20",
+        "name": "Короткий маршрут · 8К",
+        "nominalKm": 8,
+        "ascent": 30
+      },
+      {
+        "km": 16.3,
+        "date": "2027-07-10",
+        "time": "11:00",
+        "name": "Длинный маршрут · 15К",
+        "nominalKm": 15,
+        "ascent": 50
+      }
+    ],
+    "startPoint": "Кафе «Дом у озера», остров Татышев, 1Б/2, съезд с Вантового моста.",
+    "terrain": "Тропы Татышев-парка, на трассе есть броды."
+  },
+  "Большой Енисейский трейл": {
+    "state": "open",
+    "regUrl": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
+    "slots": [
+      {
+        "km": 4.8,
+        "name": "Такмак",
+        "ascent": 420
+      },
+      {
+        "km": 22.5,
+        "name": "Кизяма",
+        "ascent": 1465
+      },
+      {
+        "km": 39.9,
+        "name": "Каратаг",
+        "ascent": 1915
+      },
+      {
+        "km": 73.8,
+        "name": "Мегаватт",
+        "ascent": 2325
+      },
+      {
+        "km": 101,
+        "name": "Сердце Сибири",
+        "ascent": 3840
+      },
+      {
+        "km": 167,
+        "name": "Дыхание Енисея",
+        "ascent": 5965
+      }
+    ],
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027"
+    }
+  },
+  "Пермский марафон": {
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/Permskiymarafon2027",
+    "slots": [
+      {
+        "km": 1,
+        "name": "Детские забеги · 1 км",
+        "audience": "kids"
+      },
+      {
+        "km": 2.5
+      },
+      {
+        "km": 5
+      },
+      {
+        "km": 10
+      },
+      {
+        "km": 21.1
+      },
+      {
+        "km": 42.2
+      }
+    ]
+  },
+  "Горячий лёд Енисея": {
+    "slots": [
+      {
+        "km": 1.6
+      },
+      {
+        "km": 10,
+        "ascent": 25
+      },
+      {
+        "km": 21.6,
+        "ascent": 60
+      },
+      {
+        "km": 42,
+        "ascent": 70
+      }
+    ],
+    "trailTerrain": {
+      "kind": "plain",
+      "source": "https://toplist.run/race/ledovyi-marafon-goryachii-led-eniseya-2027"
+    }
+  },
+  "Спорт для всех, спорт для здоровья": {
+    "slots": [
+      {
+        "km": 3.2
+      },
+      {
+        "km": 6.4
+      },
+      {
+        "km": 9.6
+      }
+    ],
+    "startPoint": "Центральная аллея парка имени Октября."
+  },
+  "Варада трейл": {
+    "slots": [
+      {
+        "km": 1,
+        "name": "Детский старт",
+        "audience": "kids"
+      },
+      {
+        "km": 10,
+        "ascent": 687
+      },
+      {
+        "km": 22,
+        "ascent": 1000
+      },
+      {
+        "km": 45.8,
+        "ascent": 2050
+      },
+      {
+        "km": 46,
+        "ascent": 2000
+      },
+      {
+        "km": 102.5,
+        "ascent": 3960
+      }
+    ],
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://toplist.run/race/varada-treil-2027"
+    },
+    "regulationUrl": "https://docs.google.com/document/d/1CgLxjI1OJFUwuRnNc5h9b-uxsif175X9DILQl9GA6mo/edit?usp=sharing"
+  },
+  "Кунтаг Ультра Трейл": {
+    "slots": [
+      {
+        "km": 8,
+        "time": "10:00",
+        "limit": 300,
+        "ascent": 640,
+        "price": 3500
+      },
+      {
+        "km": 21,
+        "time": "09:00",
+        "limit": 420,
+        "ascent": 1220,
+        "price": 4500
+      },
+      {
+        "km": 50,
+        "time": "07:00",
+        "limit": 600,
+        "ascent": 1450,
+        "price": 8500
+      }
+    ],
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://toplist.run/race/kuntag-ultra-treil-2027"
+    },
+    "regulationUrl": "https://disk.yandex.ru/i/F09FSXaU-_0KGw",
+    "state": "open",
+    "regUrl": "https://toplist.run/registration/14286"
+  },
+  "Закатная миля": {
+    "slots": [
+      {
+        "km": 1.609,
+        "name": "Закатная миля"
+      }
+    ],
+    "regulationUrl": "https://disk.yandex.ru/d/DUy42CMU4POTag"
+  },
+  "Тагил ультра трейл": {
+    "slots": [
+      {
+        "km": 5,
+        "ascent": 100,
+        "time": "11:30"
+      },
+      {
+        "km": 10.4,
+        "ascent": 350,
+        "time": "12:30"
+      },
+      {
+        "km": 22,
+        "ascent": 570,
+        "time": "12:00"
+      },
+      {
+        "km": 63.8,
+        "time": "07:00",
+        "limit": 720
+      }
+    ],
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://toplist.run/race/tagil-ultra-treil-2027"
+    },
+    "regulationUrl": "https://vk.com/doc174899528_693758260?hash=HOf76FbrSRogHxIZw6IlQcqNp40UtTzJ3BZi3ckAEMo&api=1&no_preview=1"
+  },
+  "Золотая верста": {
+    "slots": [
+      {
+        "km": 7.4,
+        "date": "2027-07-04",
+        "time": "10:00",
+        "limit": 90,
+        "ascent": 135
+      },
+      {
+        "km": 17.4,
+        "date": "2027-07-04",
+        "time": "10:00",
+        "limit": 180,
+        "ascent": 310
+      },
+      {
+        "km": 24.5,
+        "date": "2027-07-04",
+        "time": "10:00",
+        "limit": 300,
+        "ascent": 470
+      }
+    ],
+    "startPoint": "Центр отдыха «Салаирские Плёсы»."
+  },
+  "SkyRunFest": {
+    "slots": [
+      {
+        "km": 22.4,
+        "date": "2027-07-30",
+        "ascent": 1050
+      },
+      {
+        "km": 7.2,
+        "date": "2027-07-31",
+        "ascent": 160
+      },
+      {
+        "km": 33.8,
+        "date": "2027-07-31",
+        "ascent": 2160
+      },
+      {
+        "km": 10,
+        "date": "2027-08-01",
+        "ascent": 860
+      }
+    ],
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://toplist.run/race/skyrunfest-2027"
+    },
+    "regulationUrl": "https://disk.yandex.ru/i/WHAO5vo5hao4yA"
+  },
+  "Охота на Койского мамонта": {
+    "slots": [
+      {
+        "km": 40
+      }
+    ]
+  },
+  "Красноярские мосты": {
+    "slots": [
+      {
+        "km": 1.628,
+        "time": "13:00"
+      },
+      {
+        "km": 3,
+        "time": "13:30"
+      },
+      {
+        "km": 5,
+        "time": "08:00",
+        "ascent": 40
+      },
+      {
+        "km": 10,
+        "time": "09:00",
+        "ascent": 40
+      },
+      {
+        "km": 42.2,
+        "time": "08:00",
+        "ascent": 125,
+        "limit": 360
+      }
+    ]
+  },
+  "Ледокол трейл": {
+    "slots": [
+      {
+        "km": 15.4,
+        "time": "12:00",
+        "ascent": 170,
+        "price": 1850
+      },
+      {
+        "km": 28,
+        "time": "12:00",
+        "ascent": 380,
+        "price": 2250
+      }
+    ],
+    "trailTerrain": {
+      "kind": "plain",
+      "source": "https://toplist.run/race/ledokol-treil-2027-irkutsk-2027"
+    },
+    "regulationUrl": "https://disk.yandex.ru/d/tyhFz_CYeonenQ",
+    "state": "open",
+    "regUrl": "https://toplist.run/registration/14722"
+  },
+  "Сосновый рай": {
+    "slots": [
+      {
+        "km": 0.5,
+        "time": "11:45",
+        "name": "Детский забег",
+        "audience": "kids"
+      },
+      {
+        "km": 7.1,
+        "time": "12:15",
+        "ascent": 110
+      },
+      {
+        "km": 14.2,
+        "ascent": 220
+      }
+    ],
+    "startPoint": "Золотой бор, в 300 м от железнодорожной платформы 154 км.",
+    "trailTerrain": {
+      "kind": "plain",
+      "source": "https://toplist.run/race/sosnovyi-rai-2027-2026"
+    }
   }
 }
