@@ -129,7 +129,7 @@ def data_updated_on():
 
 details = json.loads((WORK/'race_details.json').read_text(encoding='utf-8-sig'))
 legacy_ids = json.loads((WORK/'legacy_race_ids.json').read_text(encoding='utf-8-sig'))
-terrain_kinds = {'plain':'P', 'mountain':'M'}
+terrain_kinds = {'plain':'T', 'mountain':'M'}
 records=[]
 with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
     for fields in csv.reader(source, delimiter='|', quoting=csv.QUOTE_NONE):
@@ -218,8 +218,7 @@ output = parser.parse_args().output
 output.parent.mkdir(parents=True, exist_ok=True)
 output.write_text(text,encoding='utf-8')
 print({ 'records': len(records), 'road': sum(r['kind']=='A' for r in records), 'city_trail':sum(r['kind']=='C' for r in records),
-        'plain_trail':sum(r['kind']=='P' for r in records), 'mountain_trail':sum(r['kind']=='M' for r in records),
-        'trail_terrain_unconfirmed':sum(r['kind']=='T' for r in records),
+        'mountain_trail':sum(r['kind']=='M' for r in records), 'trail':sum(r['kind']=='T' for r in records),
         'regions':len({r['region'] for r in records}), 'map_regions':len(shapes), 'mapped':sum(r['xy'] is not None for r in records),
         'known_distances':sum(bool(r['km']) for r in records), 'size':output.stat().st_size })
 

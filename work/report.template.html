@@ -36,7 +36,7 @@ __INTER_LICENSE__
 <form class="filters" id="filters" aria-label="Фильтры календаря">
 <div class="filter-query"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="4.7"/><path d="m12 12 4.2 4.2"/></svg><input id="query" type="search" aria-label="Поиск забега или города" placeholder="Забег или город" autocomplete="off"></div>
 <select id="region" aria-label="Регион"><option value="">Регион</option></select>
-<select id="kind" aria-label="Тип забега"><option value="">Тип забега</option><option value="A">Асфальт</option><option value="C">Сититрейл</option><option value="P">Равнинный трейл</option><option value="M">Горный трейл</option><option value="T">Трейл · рельеф уточняется</option><option value="natural">Все природные трейлы</option><option value="trails">Все трейлы</option></select>
+<select id="kind" aria-label="Тип забега"><option value="">Тип забега</option><option value="A">Асфальт</option><option value="C">Сититрейл</option><option value="M">Горный трейл</option><option value="T">Трейл</option></select>
 <button type="button" class="plain-button" id="toggle-filters" aria-controls="organizer month distance quick-registration-upcoming quick-weekend" aria-expanded="false">Ещё фильтры</button>
 <select class="filter-extra" id="organizer" aria-label="Организатор"><option value="">Организатор</option></select>
 <select class="filter-extra" id="month" aria-label="Месяц"><option value="">Месяц</option></select>
@@ -82,7 +82,7 @@ __INTER_LICENSE__
 </section>
 <noscript><p>Для карты, статистики и фильтров включите JavaScript в браузере.</p></noscript>
 <section class="map-section" aria-labelledby="map-title">
-<div class="map-card"><div class="map-top"><h2 id="map-title" tabindex="-1">Карта стартов</h2><button type="button" id="toggle-summary" class="plain-button" aria-controls="map-summary" aria-expanded="false">Сводка <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 6 4 4-4 4"/></svg></button><div class="legend"><span><i class="dot"></i>Асфальт</span><span><i class="dot city"></i>Сититрейл</span><span><i class="dot plain-trail"></i>Равнинный трейл</span><span><i class="dot trail"></i>Горный трейл</span><span><i class="dot unknown-trail"></i>Рельеф уточняется</span><span><i class="dot mixed"></i>Разные типы</span></div></div>
+<div class="map-card"><div class="map-top"><h2 id="map-title" tabindex="-1">Карта стартов</h2><button type="button" id="toggle-summary" class="plain-button" aria-controls="map-summary" aria-expanded="false">Сводка <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 6 4 4-4 4"/></svg></button><div class="legend"><span><i class="dot"></i>Асфальт</span><span><i class="dot city"></i>Сититрейл</span><span><i class="dot mountain-trail"></i>Горный трейл</span><span><i class="dot general-trail"></i>Трейл</span></div></div>
 <p id="map-keyboard-help" class="sr-only">Стрелки переключают точки и регионы. Нажмите Enter для выбора. На увеличенной карте Shift и стрелки перемещают область просмотра.</p>
 <div class="map-viewport">
 <svg id="map" xmlns="http://www.w3.org/2000/svg" aria-labelledby="map-svg-title" aria-describedby="map-keyboard-help"><title id="map-svg-title">Карта России с границами регионов и точками забегов</title><g id="grid" aria-hidden="true"></g><g id="regions"></g><g id="markers"></g></svg>
@@ -132,8 +132,8 @@ const months=['Январь','Февраль','Март','Апрель','Май'
 const shortMonths=['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
 const genMonths=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 const statuses={R:'Форма регистрации',D:'Страница или положение',C:'Календарь организатора'};
-const kinds={A:'Асфальт',C:'Сититрейл',P:'Равнинный трейл',M:'Горный трейл',T:'Трейл · рельеф уточняется'};
-const colors={A:'road',C:'city',P:'plain-trail',M:'trail',T:'unknown-trail'};
+const kinds={A:'Асфальт',C:'Сититрейл',M:'Горный трейл',T:'Трейл'};
+const colors={A:'road',C:'city',M:'mountain-trail',T:'general-trail'};
 const kindCodes=Object.keys(kinds);
 const ranges={short:[0,5],five:[5,10],ten:[10,20],half:[20,30],long:[30,43],ultra:[43,Infinity]};
 const nf=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:3});
@@ -198,11 +198,6 @@ function totals(list) {
 }
 function describeKinds(summary) {
   return kindCodes.filter(code=>summary[code]).map(code=>kinds[code].toLocaleLowerCase('ru')+' '+summary[code]).join(' · ');
-}
-function kindMatches(race,selectedKind) {
-  if (selectedKind==='trails') return race.kind!=='A';
-  if (selectedKind==='natural') return race.kind!=='A'&&race.kind!=='C';
-  return !selectedKind||race.kind===selectedKind;
 }
 function link(url,label) {return make('a',{href:url,target:'_blank',rel:'noopener noreferrer'},label);}
 function activate(element,action) {
@@ -607,7 +602,7 @@ function refresh() {
   const {query,region,kind,organizer,month}=controls;
   const words=normal(query.value).split(/\s+/).filter(Boolean);
   const base=races.filter(race=>(!pointFilter||pointFilter.ids.has(race.id))&&(!region.value||race.region===region.value)&&
-    kindMatches(race,kind.value)&&(!organizer.value||raceOrganizers.get(race.id).some(name=>organizerKey(name)===organizer.value))&&quickMatches(race)&&
+    (!kind.value||race.kind===kind.value)&&(!organizer.value||raceOrganizers.get(race.id).some(name=>organizerKey(name)===organizer.value))&&quickMatches(race)&&
     distanceMatch(race)&&
     words.every(word=>normal([race.name,race.place,race.org,names[race.region]].join(' ')).includes(word)));
   visible=base.filter(race=>!month.value||inMonth(race,Number(month.value)));

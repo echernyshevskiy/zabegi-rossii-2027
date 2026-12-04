@@ -20,13 +20,11 @@
   --road: #983b13;
   --city: #295777;
   --trail: #3d592b;
-  --plain-trail: #766018;
-  --unknown-trail: #616661;
+  --general-trail: #766018;
   --road-tint: #f7e5d9;
   --city-tint: #deebf3;
   --trail-tint: #e7efd8;
-  --plain-trail-tint: #f5edcf;
-  --unknown-trail-tint: #eef0eb;
+  --general-trail-tint: #f5edcf;
   --ocean: #eff3e9;
   --map-land: #dce4d3;
   --map-active: #bdcf9d;
@@ -173,11 +171,9 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 .map-top .legend { grid-column: 2; grid-row: 1; }
 .legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
 .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--road); }
-.dot.trail { background: var(--trail); }
-.dot.plain-trail, .bar .plain-trail { background: var(--plain-trail); }
-.dot.unknown-trail, .bar .unknown-trail { background: var(--unknown-trail); }
+.dot.mountain-trail { background: var(--trail); }
+.dot.general-trail, .bar .general-trail { background: var(--general-trail); }
 .dot.city { background: var(--city); }
-.dot.mixed { background: #2a3322; }
 
 .map-viewport { position: relative; }
 #map {
@@ -212,9 +208,8 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 .graticule { fill: none; stroke: #d9e1d3; stroke-width: .75; vector-effect: non-scaling-stroke; }
 .marker { cursor: pointer; }
 .marker .mark { fill: var(--road); stroke: var(--white); stroke-width: 1.75; }
-.marker.trail .mark { fill: var(--trail); }
-.marker.plain-trail .mark { fill: var(--plain-trail); }
-.marker.unknown-trail .mark { fill: var(--unknown-trail); }
+.marker.mountain-trail .mark { fill: var(--trail); }
+.marker.general-trail .mark { fill: var(--general-trail); }
 .marker.city .mark { fill: var(--city); }
 .marker.mixed .mark { fill: #2a3322; }
 .marker:hover .mark, .marker:focus-visible .mark, .marker.chosen .mark { stroke: var(--ink); stroke-width: 2.6; }
@@ -309,7 +304,7 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 .month:hover { border-color: #7f9371; }
 .month strong { font-size: .85rem; }
 .bar { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; width: min(24px, 80%); }
-.bar .trail { background: var(--trail); }
+.bar .mountain-trail { background: var(--trail); }
 .bar .city { background: var(--city); }
 .bar .road { background: var(--road); }
 
@@ -384,9 +379,8 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
   font-weight: 650;
   line-height: 1.22;
 }
-.type.trail { background: var(--trail-tint); color: var(--trail); }
-.type.plain-trail { background: var(--plain-trail-tint); color: var(--plain-trail); }
-.type.unknown-trail { background: var(--unknown-trail-tint); color: var(--unknown-trail); }
+.type.mountain-trail { background: var(--trail-tint); color: var(--trail); }
+.type.general-trail { background: var(--general-trail-tint); color: var(--general-trail); }
 .type.city { background: var(--city-tint); color: var(--city); }
 .race-main .save-race { position: relative; z-index: 2; margin-top: -8px; }
 .race-detail { padding: 8px 13px 15px 135px; background: var(--soft); font-size: .86rem; }
