@@ -34,13 +34,13 @@ __INTER_LICENSE__
 <main class="wrap">
 <div class="search-panel">
 <form class="filters" id="filters" aria-label="Фильтры календаря">
-<label class="filter-query">Поиск<input id="query" type="search" placeholder="Забег или город" autocomplete="off"></label>
-<label>Регион<select id="region"><option value="">Вся Россия</option></select></label>
-<label>Тип забега<select id="kind"><option value="">Все типы</option><option value="A">Асфальт</option><option value="C">Сититрейл</option><option value="T">Природный трейл</option><option value="trails">Все трейлы</option></select></label>
-<button type="button" class="plain-button" id="toggle-filters" aria-controls="filter-organizer filter-month filter-distance quick-registration-upcoming quick-weekend quick-short-trail" aria-expanded="false">Ещё фильтры</button>
-<label class="filter-extra" id="filter-organizer">Организатор<select id="organizer"><option value="">Все организаторы</option></select></label>
-<label class="filter-extra" id="filter-month">Месяц<select id="month"><option value="">Весь год</option></select></label>
-<label class="filter-extra" id="filter-distance">Дистанция<select id="distance"><option value="">Любая</option><option value="short">До 5 км</option><option value="five">5–9,99 км</option><option value="ten">10–19,99 км</option><option value="half">20–29,99 км</option><option value="long">30–42,99 км</option><option value="ultra">От 43 км</option><option value="unknown">Нет точного списка</option></select></label>
+<div class="filter-query"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="4.7"/><path d="m12 12 4.2 4.2"/></svg><input id="query" type="search" aria-label="Поиск забега или города" placeholder="Забег или город" autocomplete="off"></div>
+<select id="region" aria-label="Регион"><option value="">Регион</option></select>
+<select id="kind" aria-label="Тип забега"><option value="">Тип забега</option><option value="A">Асфальт</option><option value="C">Сититрейл</option><option value="T">Природный трейл</option><option value="trails">Все трейлы</option></select>
+<button type="button" class="plain-button" id="toggle-filters" aria-controls="organizer month distance quick-registration-upcoming quick-weekend" aria-expanded="false">Ещё фильтры</button>
+<select class="filter-extra" id="organizer" aria-label="Организатор"><option value="">Организатор</option></select>
+<select class="filter-extra" id="month" aria-label="Месяц"><option value="">Месяц</option></select>
+<select class="filter-extra" id="distance" aria-label="Дистанция"><option value="">Дистанция</option><option value="short">До 5 км</option><option value="five">5–9,99 км</option><option value="ten">10–19,99 км</option><option value="half">20–29,99 км</option><option value="long">30–42,99 км</option><option value="ultra">От 43 км</option><option value="unknown">Нет точного списка</option></select>
 <button type="reset" class="plain-button" id="reset">Сбросить</button>
 </form>
 <div class="planning-toolbar" aria-label="Быстрый подбор забегов">
@@ -49,9 +49,12 @@ __INTER_LICENSE__
     <button class="plain-button quick-filter" type="button" data-filter="registration" aria-describedby="registration-check" aria-pressed="false">Регистрация открыта</button>
     <button class="plain-button quick-filter filter-extra" type="button" id="quick-registration-upcoming" data-filter="registrationUpcoming" aria-pressed="false">Регистрация скоро откроется</button>
     <button class="plain-button quick-filter filter-extra" type="button" id="quick-weekend" data-filter="weekend" aria-pressed="false">В выходные</button>
-    <button class="plain-button quick-filter filter-extra" type="button" id="quick-short-trail" data-filter="shortTrail" aria-pressed="false">Трейл до 15 км</button>
+    <div class="team-filters" role="group" aria-label="Наши атлеты">
+      <button class="plain-button quick-filter" type="button" data-filter="teamWant" aria-describedby="team-activity-note" aria-pressed="false" disabled>Хотят наши атлеты</button>
+      <button class="plain-button quick-filter" type="button" data-filter="teamRun" aria-describedby="team-activity-note" aria-pressed="false" disabled>Бегут наши атлеты</button>
+      <p id="team-activity-note">Командные отметки пока недоступны.</p>
+    </div>
   </div>
-  <button type="button" id="open-shortlist" class="plain-button" aria-controls="shortlist" aria-expanded="false">Мой список <span id="saved-count">0</span></button>
 </div>
 <div id="active-filters" class="active-filters" aria-label="Выбранные фильтры" hidden></div>
 <div class="result-bar">
@@ -61,9 +64,25 @@ __INTER_LICENSE__
 </div>
 <ul id="result-preview" class="result-preview" aria-label="Первые забеги в подборке" hidden></ul>
 </div>
+<section id="shortlist" class="shortlist" aria-labelledby="shortlist-title">
+  <h2 id="shortlist-title" tabindex="-1"><button type="button" id="open-shortlist" class="shortlist-trigger" aria-controls="shortlist-panel" aria-expanded="false">Избранное <span id="saved-count"></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></button></h2>
+  <div id="shortlist-panel" hidden>
+    <div class="shortlist-groups">
+      <section aria-labelledby="want-title"><h3 id="want-title">Хочу пробежать</h3><p id="empty-want">Нажмите на сердечко в строке забега.</p><ul id="saved-want" class="saved-races"></ul></section>
+      <section aria-labelledby="bought-title"><h3 id="bought-title">Купил слот</h3><p id="empty-bought">Поставьте галочку у дистанции в карточке.</p><ul id="saved-bought" class="saved-races"></ul></section>
+    </div>
+    <div class="shortlist-actions">
+      <button type="button" id="download-shortlist" class="plain-button">Всё в календарь</button>
+      <button type="button" id="copy-shortlist" class="plain-button">Скопировать список</button>
+      <button type="button" id="close-shortlist" class="plain-button">Свернуть избранное</button>
+    </div>
+    <label id="copy-fallback" hidden>Текст для пересылки<textarea id="shortlist-text" rows="6" readonly></textarea></label>
+    <p class="small-status" id="copy-status" role="status"></p>
+  </div>
+</section>
 <noscript><p>Для карты, статистики и фильтров включите JavaScript в браузере.</p></noscript>
 <section class="map-section" aria-labelledby="map-title">
-<div class="map-card"><div class="map-top"><h2 id="map-title" tabindex="-1">Карта стартов</h2><div class="legend"><span><i class="dot"></i>Асфальт</span><span><i class="dot city"></i>Сититрейл</span><span><i class="dot trail"></i>Природный трейл</span><span><i class="dot mixed"></i>Разные типы</span></div></div>
+<div class="map-card"><div class="map-top"><h2 id="map-title" tabindex="-1">Карта стартов</h2><button type="button" id="toggle-summary" class="plain-button" aria-controls="map-summary" aria-expanded="false">Сводка <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 6 4 4-4 4"/></svg></button><div class="legend"><span><i class="dot"></i>Асфальт</span><span><i class="dot city"></i>Сититрейл</span><span><i class="dot trail"></i>Природный трейл</span><span><i class="dot mixed"></i>Разные типы</span></div></div>
 <p id="map-keyboard-help" class="sr-only">Стрелки переключают точки и регионы. Нажмите Enter для выбора. На увеличенной карте Shift и стрелки перемещают область просмотра.</p>
 <div class="map-viewport">
 <svg id="map" xmlns="http://www.w3.org/2000/svg" aria-labelledby="map-svg-title" aria-describedby="map-keyboard-help"><title id="map-svg-title">Карта России с границами регионов и точками забегов</title><g id="grid" aria-hidden="true"></g><g id="regions"></g><g id="markers"></g></svg>
@@ -75,23 +94,9 @@ __INTER_LICENSE__
 </div></div>
 <div class="map-selection" id="selection" aria-labelledby="selection-title" hidden></div>
 <div class="map-bottom"><span>Выберите регион для фильтрации или точку для списка стартов.</span><a href="#catalog" id="map-to-catalog">К списку забегов</a><button class="plain-button map-clear" type="button" id="map-clear" hidden>Сбросить выбор на карте</button><a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/" target="_blank" rel="noopener">Карта · Natural Earth</a></div></div>
-<aside class="side" aria-labelledby="summary-title"><h2 id="summary-title">Сводка по выборке</h2><p id="result-scope" class="sub"></p><dl id="stats" class="stats"></dl></aside>
+<aside class="side" id="map-summary" aria-labelledby="summary-title" hidden><h2 id="summary-title">Сводка по выборке</h2><p id="result-scope" class="sub"></p><dl id="stats" class="stats"></dl></aside>
 </section>
 <section class="month-panel" aria-labelledby="month-heading"><h2 id="month-heading">Старты по месяцам</h2><div class="months" id="months"></div></section>
-<section id="shortlist" class="shortlist" aria-labelledby="shortlist-title" hidden>
-  <div class="shortlist-head">
-    <h2 id="shortlist-title" tabindex="-1">Мой список</h2>
-    <div class="shortlist-actions">
-      <button type="button" id="download-shortlist" class="plain-button">Весь список в календарь</button>
-      <button type="button" id="copy-shortlist" class="plain-button">Скопировать список</button>
-      <button type="button" id="close-shortlist" class="plain-button">Закрыть список</button>
-    </div>
-  </div>
-  <p id="empty-shortlist">Откройте «Выбрать дистанции» и нажмите на сердце рядом с нужным стартом.</p>
-  <ul id="saved-races" class="saved-races"></ul>
-  <label id="copy-fallback" hidden>Текст для пересылки<textarea id="shortlist-text" rows="6" readonly></textarea></label>
-  <p class="small-status" id="copy-status" role="status"></p>
-</section>
 <section id="catalog" class="catalog" aria-labelledby="catalog-title">
 <div class="catalog-head"><h2 id="catalog-title" tabindex="-1">Календарь</h2><p id="result-count"></p><a class="catalog-proposal" href="https://github.com/echernyshevskiy/zabegi-rossii-2027/issues/new?template=race.yml" target="_blank" rel="noopener">Предложить забег <span class="sr-only">через GitHub (новая вкладка)</span></a></div>
 <div class="catalog-filterbar">
@@ -102,10 +107,18 @@ __INTER_LICENSE__
 </section>
 <p id="save-notice" class="sr-only" role="status"></p>
 </main>
+<svg width="0" height="0" class="icon-definitions" aria-hidden="true">
+  <defs>
+    <path id="territory-mark-shape" d="m19.442 4.416-.059.029c-.944.38-4.278 1.842-7.847 3.919C5.192 12.136 1.652 15.967.738 20.119c-.708 3.247.206 6.493 2.625 9.066.295.292.59.585.885.848L0 46l10.945-4.445h.03c.944-.38 4.278-1.813 7.848-3.919 6.372-3.743 9.913-7.603 10.827-11.756.708-3.245-.206-6.492-2.625-9.065-.295-.292-.59-.585-.885-.848L30.388 0 19.442 4.416Z"/>
+    <clipPath id="territory-mark-clip"><use href="#territory-mark-shape"/></clipPath>
+    <symbol id="territory-mark" viewBox="0 0 31 46"><use href="#territory-mark-shape" fill="none" stroke="currentColor" stroke-width="8" clip-path="url(#territory-mark-clip)"/></symbol>
+  </defs>
+</svg>
 <script>
 
 'use strict';
 const races=__RECORDS__;
+const teamActivity=__TEAM_ACTIVITY__;
 const names=__REGIONS__;
 const shapes=__SHAPES__;
 const grid=__GRID__;
@@ -132,7 +145,7 @@ const map=get('map'), markers=get('markers');
 const regionPaths=new Map(), byId=new Map(races.map(race=>[race.id,race])), opened=new Set();
 let visible=races, counts=new Map(), selected=[], peekCode='';
 let pointFilter=null;
-let view={x:0,y:0,w:width,h:height}, drag=null, dragged=false;
+let view={x:0,y:0,w:width,h:height}, drag=null, dragged=false, panFrame=0;
 let mapStop=null;
 const coarseMap=matchMedia('(any-pointer: coarse)');
 
@@ -158,14 +171,14 @@ function dateText(race) {
 }
 function inMonth(race,m) {return monthOf(race.start)<=m && monthOf(race.end)>=m;}
 function distanceIsFiltered() {
-  return Boolean(ranges[controls.distance.value])||quickFilters.has('shortTrail');
+  return Boolean(ranges[controls.distance.value]);
 }
 function matchesDistance(km) {
   const range=ranges[controls.distance.value];
-  return (!range||km>=range[0]&&km<range[1])&&(!quickFilters.has('shortTrail')||km<=15);
+  return !range||km>=range[0]&&km<range[1];
 }
 function distanceMatch(race) {
-  if (controls.distance.value==='unknown') return !race.km.length&&!quickFilters.has('shortTrail');
+  if (controls.distance.value==='unknown') return !race.km.length;
   return !distanceIsFiltered()||race.km.some(matchesDistance);
 }
 function emptyTotals() {return {n:0,A:0,C:0,T:0};}
@@ -216,7 +229,7 @@ function peek(code) {
 }
 function attachPeek(element,code) {
   element.addEventListener('pointerenter',event=>{
-    if (event.pointerType==='mouse') peek(code);
+    if (!dragged&&event.pointerType==='mouse') peek(code);
   });
   element.addEventListener('pointerleave',event=>{
     if (event.pointerType==='mouse') peek('');
@@ -298,6 +311,13 @@ get('zoom-reset').onclick=()=>{
   setView(0,0,width);
   drawSelection();
 };
+get('toggle-summary').onclick=()=>{
+  const summary=get('map-summary');
+  const expanded=summary.hidden;
+  summary.hidden=!expanded;
+  summary.closest('.map-section').classList.toggle('summary-open',expanded);
+  get('toggle-summary').setAttribute('aria-expanded',String(expanded));
+};
 get('map-clear').onclick=()=>{
   selected=[];
   pointFilter=null;
@@ -308,32 +328,42 @@ get('map-clear').onclick=()=>{
   get('map-title').focus({preventScroll:true});
 };
 map.addEventListener('pointerdown',event=>{
-  if (event.button!==0 || view.w>=width) return;
-  drag={id:event.pointerId,x:event.clientX,y:event.clientY};
+  if (event.button!==0||!event.isPrimary) return;
   dragged=false;
+  if (view.w>=width) return;
+  if (event.pointerType==='mouse') event.preventDefault();
+  drag={id:event.pointerId,x:event.clientX,y:event.clientY};
 });
-map.addEventListener('pointermove',event=>{
+window.addEventListener('pointermove',event=>{
   if (!drag || drag.id!==event.pointerId) return;
-  if (!event.buttons) {drag=null;return;}
+  if (event.pointerType==='mouse'&&!event.buttons) {stopDrag(event);return;}
   if (!dragged && Math.hypot(event.clientX-drag.x,event.clientY-drag.y)<5) return;
   if (!dragged) {
     map.setPointerCapture(event.pointerId);
     map.classList.add('dragging');
     dragged=true;
+    peek('');
   }
   const previous=position(drag.x,drag.y), next=position(event.clientX,event.clientY);
   setView(view.x+previous.x-next.x,view.y+previous.y-next.y,view.w,false);
   drag.x=event.clientX;
   drag.y=event.clientY;
+  if (!panFrame) panFrame=requestAnimationFrame(()=>{
+    panFrame=0;
+    drawMarkers();
+  });
 });
-function stopDrag() {
-  if (!drag) return;
+function stopDrag(event) {
+  if (!drag||drag.id!==event.pointerId) return;
   drag=null;
   map.classList.remove('dragging');
+  cancelAnimationFrame(panFrame);
+  panFrame=0;
   if (dragged) drawMarkers();
-  setTimeout(()=>{dragged=false;},0);
 }
-for (const event of ['pointerup','pointercancel','lostpointercapture']) map.addEventListener(event,stopDrag);
+for (const event of ['pointerup','pointercancel']) window.addEventListener(event,stopDrag);
+map.addEventListener('lostpointercapture',event=>{if (event.target===map) stopDrag(event);});
+map.addEventListener('dragstart',event=>event.preventDefault());
 
 function pointLocation(list) {
   const places=new Set(list.map(race=>race.place));
@@ -358,12 +388,23 @@ function drawMarkers() {
   }
   markers.replaceChildren(...groups.map(({x,y,items})=>{
     const types=new Set(items.map(race=>race.kind));
-    const title=items.length===1?items[0].name:pointLocation(items)+' · '+raceCount(items.length);
+    const grouped=items.length>1;
+    const label=grouped?pointLocation(items)+' · '+raceCount(items.length):items[0].name;
+    const team=grouped?(items.some(teamLabel)?'Есть командные отметки':''):teamLabel(items[0]);
+    const title=[label,team].filter(Boolean).join('. ');
     const category=types.size>1?'mixed':colors[items[0].kind];
     const active=items.some(race=>selected.includes(race.id));
     const marker=svg('g',{class:'marker '+category+(active?' chosen':''),role:'button',tabindex:-1,'data-map-key':'race-'+items[0].id,'aria-label':title,'aria-pressed':active,transform:'translate('+x+' '+y+')'});
-    marker.append(svg('title',{},title),svg('circle',{r:hitRadius,fill:'transparent'}),svg('circle',{r:(items.length>1?1.85:1)*radius,class:'mark'}));
-    if (items.length>1) marker.append(svg('text',{'text-anchor':'middle','dominant-baseline':'central','font-size':(items.length>9?8.5:9.5)/ratio},String(items.length)));
+    marker.append(svg('title',{},title),svg('circle',{r:hitRadius,fill:'transparent'}),
+      svg('circle',{r:(grouped?1.85:team?1.6:1)*radius,class:'mark'}));
+    if (grouped) marker.append(svg('text',{'text-anchor':'middle','dominant-baseline':'central','font-size':(items.length>9?8.5:9.5)/ratio},String(items.length)));
+    if (team) {
+      const badge=svg('g',{class:'map-team-mark','aria-hidden':'true',
+        transform:grouped?'translate('+1.56*radius+' '+(-1.4*radius)+')':'translate(0 0)'});
+      if (grouped) badge.append(svg('circle',{r:1.24*radius}));
+      badge.append(svg('use',{href:'#territory-mark',x:-.82*radius,y:-1.13*radius,width:1.64*radius,height:2.26*radius}));
+      marker.append(badge);
+    }
     attachPeek(marker,items.every(race=>race.region===items[0].region)?items[0].region:'');
     activate(marker,event=>{
       selected=items.map(race=>race.id);
@@ -466,6 +507,16 @@ function raceRow(race) {
     'aria-expanded':opened.has(race.id),'aria-controls':detailId},race.name);
   const title=make('span',{class:'cell-race'});
   const name=make('span',{class:'race-name'});
+  const team=teamLabel(race);
+  if (team) {
+    const badge=make('span',{class:'race-team-mark',id:'race-team-'+race.id});
+    const icon=svg('svg',{viewBox:'0 0 31 46','aria-hidden':'true'});
+    icon.append(svg('use',{href:'#territory-mark'}));
+    badge.append(icon,make('span',{class:'sr-only'},team));
+    name.append(badge);
+    button.setAttribute('aria-describedby',badge.id);
+    button.title=team;
+  }
   name.append(button);
   if (race.site) {
     const site=link(race.site,'');
@@ -502,23 +553,14 @@ function raceRow(race) {
   if (race.note) detail.append(make('p',{},race.note));
   const options=raceOptions(race);
   detail.append(racePlanning(race,options));
-  const favorite=options.length?makeDistancePicker(race):makeHeart(race,null);
+  const favorite=makeSaveButton(race);
   function setDetailsOpen(expanded) {
     detail.hidden=!expanded;
     if (!expanded) opened.delete(race.id);
     else opened.add(race.id);
     button.setAttribute('aria-expanded',String(expanded));
-    if (options.length) favorite.setAttribute('aria-expanded',String(expanded));
   }
   button.onclick=()=>setDetailsOpen(detail.hidden);
-  if (options.length) {
-    favorite.setAttribute('aria-expanded',String(!detail.hidden));
-    favorite.onclick=()=>{
-      setDetailsOpen(true);
-      const saved=detail.querySelector('.save-distance[aria-pressed="true"]')||detail.querySelector('.save-distance');
-      saved.focus();
-    };
-  }
   row.append(make('span',{class:'cell-date'},dateText(race)),title,place,km,type,favorite);
   item.append(row,detail);
   return item;
@@ -585,7 +627,6 @@ get('filters').addEventListener('reset',event=>{
   controls.query.focus({preventScroll:true});
 });
 for (const [key,control] of Object.entries(controls)) control.addEventListener(key==='query'?'input':'change',()=>{
-  if (key==='kind'&&control.value==='A') quickFilters.delete('shortTrail');
   if (key==='region') {
     pointFilter=null;
     selected=[];
@@ -594,6 +635,7 @@ for (const [key,control] of Object.entries(controls)) control.addEventListener(k
 });
 __PLANNING_JS__
 drawBase();
+drawShortlist();
 setView(0,0,width);
 refresh();
 new ResizeObserver(()=>drawMarkers()).observe(map);

@@ -158,7 +158,7 @@ assert details.keys() <= {r['name'] for r in records}, details.keys() - {r['name
 assert len({(r['start'],r['name'],r['region']) for r in records}) == len(records)
 records.sort(key=lambda r:(r['start'],r['name']))
 text=(WORK/'report.template.html').read_text(encoding='utf-8-sig')
-for marker, value in {'__RECORDS__':records,'__REGIONS__':names,'__SHAPES__':shapes,'__GRID__':grid,'__SIZE__':[width,height]}.items():
+for marker, value in {'__RECORDS__':records,'__TEAM_ACTIVITY__':None,'__REGIONS__':names,'__SHAPES__':shapes,'__GRID__':grid,'__SIZE__':[width,height]}.items():
     assert text.count(marker)==1, marker
     text=text.replace(marker,js(value))
 for marker,filename in [('__TERRITORY_CSS__','territory.css'),('__PLANNING_CSS__','planning.css'),('__PLANNING_JS__','planning.js'),('__INTER_LICENSE__','territory-inter-license.txt')]:

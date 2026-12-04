@@ -145,21 +145,28 @@ input, select { width: 100%; }
 input { caret-color: var(--focus); }
 input::placeholder { color: var(--muted); opacity: 1; }
 .plain-button:hover:enabled { background: var(--trail-tint); border-color: #8c9c82; }
-#open-shortlist { background: var(--brand); border-color: #adbf94; color: var(--ink); font-weight: 650; }
+.filter-query { position: relative; min-width: 0; }
+.filter-query svg { position: absolute; inset-inline-start: 10px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; fill: none; stroke: var(--muted); stroke-width: 1.6; stroke-linecap: round; pointer-events: none; }
+.filter-query input { padding-inline-start: 35px; }
 
 .map-section {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 250px;
+  grid-template-columns: minmax(0, 1fr);
   align-items: start;
   gap: 24px;
   margin-top: 23px;
 }
+.map-section.summary-open { grid-template-columns: minmax(0, 1fr) 250px; }
 .map-card { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--ocean); }
 .map-top,.map-bottom { display: flex; justify-content: space-between; align-items: center; gap: 8px 13px; padding: 11px 15px; }
-.map-top { border-bottom: 1px solid var(--line); background: var(--soft); }
+.map-top { display: grid; grid-template-columns: auto minmax(0,1fr) auto; border-bottom: 1px solid var(--line); background: var(--soft); }
+#toggle-summary { grid-column: 3; grid-row: 1; display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-height: 36px; padding: 4px 7px; font-size: .8rem; }
+#toggle-summary svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+#toggle-summary[aria-expanded=true] svg { transform: rotate(180deg); }
 h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1.09; letter-spacing: -.032em; }
 .map-top h2 { font-size: clamp(1.16rem, 1.9vw, 1.54rem); white-space: nowrap; }
 .legend { display: flex; flex-wrap: wrap; justify-content: end; gap: 5px 13px; color: var(--muted); font-size: .76rem; font-weight: 650; }
+.map-top .legend { grid-column: 2; grid-row: 1; }
 .legend span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
 .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--road); }
 .dot.trail { background: var(--trail); }
@@ -173,11 +180,13 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
   height: auto;
   min-height: 185px;
   aspect-ratio: 2.08;
-  cursor: grab;
   touch-action: pan-y;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
 }
-#map.zoomed { touch-action: none; }
-#map.dragging { cursor: grabbing; }
+#map.zoomed { cursor: grab; touch-action: none; }
+#map.zoomed .region, #map.zoomed .marker { cursor: inherit; }
+#map.zoomed.dragging { cursor: grabbing; }
 .region {
   fill: var(--map-land);
   stroke: var(--map-line);
@@ -191,8 +200,9 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
   fill: var(--map-active);
   stroke: #415536;
   stroke-width: 1.4;
-  outline: none;
 }
+#map:focus, .region:focus, .marker:focus { outline: none; }
+.region:focus-visible { stroke: var(--focus); stroke-width: 2.6; }
 .graticule { fill: none; stroke: #d9e1d3; stroke-width: .75; vector-effect: non-scaling-stroke; }
 .marker { cursor: pointer; }
 .marker .mark { fill: var(--road); stroke: var(--white); stroke-width: 1.75; }
@@ -200,8 +210,10 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 .marker.city .mark { fill: var(--city); }
 .marker.mixed .mark { fill: #2a3322; }
 .marker:hover .mark, .marker:focus-visible .mark, .marker.chosen .mark { stroke: var(--ink); stroke-width: 2.6; }
-.marker:focus-visible { outline: none; }
 .marker text { font-weight: 700; fill: white; pointer-events: none; }
+.map-team-mark { color: var(--white); pointer-events: none; }
+.map-team-mark circle { fill: var(--trail); stroke: var(--white); stroke-width: .8; }
+.icon-definitions { position: absolute; pointer-events: none; }
 .map-buttons { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 4px; }
 .map-buttons button { min-width: 36px; min-height: 36px; padding: 0 7px; }
 .map-buttons svg { display: block; width: 17px; height: 17px; margin: auto; fill: none; stroke: currentColor; stroke-width: 1.65; }
@@ -284,7 +296,7 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 .race { border-bottom: 1px solid var(--line); }
 .race-main, .table-head {
   display: grid;
-  grid-template-columns: 115px minmax(160px,1.6fr) minmax(122px,1.15fr) minmax(118px,1fr) minmax(114px,.9fr) 112px;
+  grid-template-columns: 115px minmax(160px,1.6fr) minmax(122px,1.15fr) minmax(118px,1fr) minmax(114px,.9fr) 44px;
   align-items: start;
   gap: 12px;
 }
@@ -293,6 +305,8 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 .race-main:hover { background: var(--soft); }
 .race-main:has(.race-toggle[aria-expanded=true]) { background: var(--trail-tint); }
 .race-name { display: flex; align-items: flex-start; gap: 5px; }
+.race-team-mark { display: grid; align-items: center; flex: 0 0 15px; height: 21px; color: var(--trail); }
+.race-team-mark svg { width: 14px; height: 18px; }
 .race-toggle {
   min-width: 0;
   border: 0;
@@ -347,7 +361,7 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 }
 .type.trail { background: var(--trail-tint); color: var(--trail); }
 .type.city { background: var(--city-tint); color: var(--city); }
-.race-main .heart-button,.race-main .distance-picker { position: relative; z-index: 2; margin-top: -8px; }
+.race-main .save-race { position: relative; z-index: 2; margin-top: -8px; }
 .race-detail { padding: 8px 13px 15px 135px; background: var(--soft); font-size: .86rem; }
 .race-detail p { max-width: 76ch; margin-bottom: 6px; color: var(--ink); }
 .links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
@@ -357,9 +371,10 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
   .wrap { width: calc(100% - 46px); }
   .filters { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
   .filters .filter-query { grid-column: span 2; }
-  .map-section { grid-template-columns: minmax(0,1fr) 212px; gap: 15px; }
+  .map-section { gap: 15px; }
+  .map-section.summary-open { grid-template-columns: minmax(0,1fr) 212px; }
   .race-main, .table-head {
-    grid-template-columns: 96px minmax(118px,1.5fr) minmax(103px,1.13fr) minmax(98px,1fr) 99px 112px;
+    grid-template-columns: 96px minmax(118px,1.5fr) minmax(103px,1.13fr) minmax(98px,1fr) 99px 44px;
     gap: 8px;
   }
   .race-detail { padding-left: 112px; }
@@ -380,9 +395,11 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
   main { padding-top: 13px; }
   .search-panel { padding: 10px; }
   .filters { grid-template-columns: 1fr 1fr; }
-  .map-section { grid-template-columns: 1fr; gap: 13px; margin-top: 16px; }
+  .map-section, .map-section.summary-open { grid-template-columns: minmax(0,1fr); gap: 13px; margin-top: 16px; }
   .map-top,.map-bottom { flex-wrap: wrap; padding: 8px 10px; }
-  .map-top { gap: 6px 12px; }
+  .map-top { grid-template-columns: minmax(0,1fr) auto; gap: 6px 12px; }
+  #toggle-summary { grid-column: 2; min-height: 44px; }
+  .map-top .legend { grid-column: 1/-1; grid-row: 2; }
   .legend { justify-content: start; gap: 4px 8px; }
   .side { padding-top: 8px; }
   .side h2 { font-size: 1.34rem; }
@@ -393,15 +410,13 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
   .months { grid-template-columns: repeat(6,minmax(0,1fr)); }
   .table-head { display: none; }
   .race-main { grid-template-columns: 71px minmax(0,1fr) 44px; gap: 5px 8px; padding: 9px 2px; }
-  .race-main:has(.distance-picker) { grid-template-columns: 71px minmax(0,1fr); }
   .cell-date { grid-column: 1; grid-row: 1/4; }
   .cell-race { grid-column: 2; grid-row: 1; }
   .cell-place { grid-column: 2; grid-row: 2; }
   .cell-distance { grid-column: 2; grid-row: 3; }
   .cell-type { grid-column: 2; grid-row: 4; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
   .source-state { margin-top: 0; }
-  .race-main .heart-button { grid-column: 3; grid-row: 1/3; margin-top: -3px; }
-  .race-main .distance-picker { grid-column: 2; grid-row: 5; justify-self: start; margin-top: 0; }
+  .race-main .save-race { grid-column: 3; grid-row: 1/3; margin-top: -3px; }
   .race-detail { padding: 8px 9px 11px; }
 }
 
@@ -410,7 +425,6 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
   .mast { gap: 5px 15px; }
   .search-panel .quick-filters { gap: 5px; }
   .search-panel .quick-filter { padding-inline: 5px; font-size: .73rem; }
-  #open-shortlist { margin-inline-start: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
