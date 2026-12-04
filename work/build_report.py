@@ -81,12 +81,35 @@ def regions():
 def js(value):
     return json.dumps(value, ensure_ascii=False, separators=(',', ':')).replace('<', '\\u003c')
 
+
+def map_position(race_id, lat, lon):
+    location = map_locations.get(race_id)
+    if location:
+        assert not (lat or lon), (race_id, 'Coordinates in both races.txt and map_locations.json')
+        assert location['precision'] in ('venue', 'area'), (race_id, location)
+        source = urlsplit(location['source'])
+        assert source.scheme == 'https' and source.hostname and not source.username, (race_id, location)
+        lat, lon = location['lat'], location['lon']
+        assert all(type(value) in (int, float) for value in (lat, lon)), (race_id, location)
+    elif not (lat or lon):
+        return None
+    else:
+        assert lat and lon, (race_id, 'Incomplete coordinates')
+        lat, lon = float(lat), float(lon)
+    assert math.isfinite(lat) and math.isfinite(lon) and -90 <= lat <= 90 and -180 <= lon <= 180, (race_id, lat, lon)
+    return project(lon, lat)
+
+
+map_locations = json.loads((WORK/'map_locations.json').read_text(encoding='utf-8'))
 features=regions()
 points=[p for region in features.values() for ring in region['rings'] for p in ring]
+positions = {}
 with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
     for fields in csv.reader(source, delimiter='|', quoting=csv.QUOTE_NONE):
-        if fields and fields[0].isdigit() and fields[4] and fields[5]:
-            points.append(project(float(fields[5]), float(fields[4])))
+        if fields and fields[0].isdigit():
+            positions[fields[0]] = map_position(fields[0], *fields[4:6])
+assert map_locations.keys() <= positions.keys(), map_locations.keys() - positions.keys()
+points.extend(point for point in positions.values() if point is not None)
 x0, y0 = min(x for x,y in points), min(y for x,y in points)
 scale = 1060/(max(x for x,y in points)-x0)
 width = 1110
@@ -112,7 +135,7 @@ for lon in range(20,201,20):
     grid.append([pixel(*project(lon,lat)) for lat in range(40,86)])
 
 def data_updated_on():
-    files = ['races.txt', 'race_details.json']
+    files = ['races.txt', 'race_details.json', 'map_locations.json']
     timestamp = max((WORK / name).stat().st_mtime for name in files)
     try:
         committed = subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--', *files], cwd=WORK).returncode == 0
@@ -156,11 +179,14 @@ with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
             raise ValueError(f'{name}: {error}') from error
         record = {
             'id': int(race_id), 'start':from_date, 'end':through, 'region':code,
-            'xy':pixel(*project(float(lon),float(lat))) if lon and lat else None,
+            'xy': pixel(*positions[race_id]) if positions[race_id] is not None else None,
             'kind':kind, 'status':status, 'name':name, 'place':place, 'org':organizer,
             'km':[int(k) if k == int(k) else k for k in km], 'note':note,
             'source':evidence, 'site':public_site,
         }
+        if location := map_locations.get(race_id):
+            record['mapPrecision'] = location['precision']
+            record['mapSource'] = location['source']
         if detail:
             assert type(detail.get('supportPoint', False)) is bool, (name, 'supportPoint')
             if 'trailTerrain' in detail:
@@ -222,5 +248,6 @@ output.write_text(text,encoding='utf-8')
 print({ 'records': len(records), 'road': sum(r['kind']=='A' for r in records), 'city_trail':sum(r['kind']=='C' for r in records),
         'mountain_trail':sum(r['kind']=='M' for r in records), 'trail':sum(r['kind']=='T' for r in records),
         'regions':len({r['region'] for r in records}), 'map_regions':len(shapes), 'mapped':sum(r['xy'] is not None for r in records),
+        'mapped_as_area':sum(r.get('mapPrecision') == 'area' for r in records),
         'known_distances':sum(bool(r['km']) for r in records), 'size':output.stat().st_size })
 

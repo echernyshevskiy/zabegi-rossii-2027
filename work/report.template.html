@@ -89,7 +89,7 @@ __INTER_LICENSE__
 </section>
 <noscript><p>Для карты, статистики и фильтров включите JavaScript в браузере.</p></noscript>
 <section class="map-section" aria-labelledby="map-title">
-<div class="map-card"><div class="map-top"><h2 id="map-title" tabindex="-1">Карта стартов</h2><button type="button" id="toggle-summary" class="plain-button" aria-controls="map-summary" aria-expanded="false">Сводка <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 6 4 4-4 4"/></svg></button><div class="legend"><span><i class="dot"></i>Асфальт</span><span><i class="dot city"></i>Сититрейл</span><span><i class="dot mountain-trail"></i>Горный трейл</span><span><i class="dot general-trail"></i>Трейл</span></div></div>
+<div class="map-card"><div class="map-top"><h2 id="map-title" tabindex="-1">Карта стартов</h2><button type="button" id="toggle-summary" class="plain-button" aria-controls="map-summary" aria-expanded="false">Сводка <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 6 4 4-4 4"/></svg></button><div class="legend"><span><i class="dot"></i>Асфальт</span><span><i class="dot city"></i>Сититрейл</span><span><i class="dot mountain-trail"></i>Горный трейл</span><span><i class="dot general-trail"></i>Трейл</span><span id="map-area-legend" hidden><i class="dot area"></i>Ориентир</span></div></div>
 <p id="map-keyboard-help" class="sr-only">Стрелки переключают точки и регионы. Нажмите Enter для выбора. На увеличенной карте Shift и стрелки перемещают область просмотра.</p>
 <div class="map-viewport">
 <svg id="map" xmlns="http://www.w3.org/2000/svg" aria-labelledby="map-svg-title" aria-describedby="map-keyboard-help"><title id="map-svg-title">Карта России с границами регионов и точками забегов</title><g id="grid" aria-hidden="true"></g><g id="regions"></g><g id="markers"></g></svg>
@@ -100,7 +100,7 @@ __INTER_LICENSE__
 <button class="plain-button" type="button" id="zoom-reset" aria-label="Сбросить масштаб карты" title="Сбросить масштаб карты"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4m0 6v4h-4M3 13v4h4"/></svg></button>
 </div></div>
 <div class="map-selection" id="selection" aria-labelledby="selection-title" hidden></div>
-<div class="map-bottom"><span>Выберите регион для фильтрации или точку для списка стартов.</span><a href="#catalog" id="map-to-catalog">К списку забегов</a><button class="plain-button map-clear" type="button" id="map-clear" hidden>Сбросить выбор на карте</button><a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/" target="_blank" rel="noopener">Карта · Natural Earth</a><p id="map-coverage" class="map-coverage" hidden></p></div></div>
+<div class="map-bottom"><span>Выберите регион для фильтрации или точку для списка стартов.</span><a href="#catalog" id="map-to-catalog">К списку забегов</a><button class="plain-button map-clear" type="button" id="map-clear" hidden>Сбросить выбор на карте</button><a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/" target="_blank" rel="noopener">Границы · Natural Earth</a><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Точки · © OpenStreetMap</a><p id="map-coverage" class="map-coverage" hidden></p></div></div>
 <aside class="side" id="map-summary" aria-labelledby="summary-title" hidden><h2 id="summary-title">Сводка по выборке</h2><p id="result-scope" class="sub"></p><dl id="stats" class="stats"></dl></aside>
 </section>
 <section class="month-panel" aria-labelledby="month-heading"><h2 id="month-heading">Старты по месяцам</h2><div class="months" id="months"></div></section>
@@ -397,13 +397,15 @@ function drawMarkers() {
   markers.replaceChildren(...groups.map(({x,y,items})=>{
     const types=new Set(items.map(race=>race.kind));
     const grouped=items.length>1;
+    const approximate=items.filter(race=>race.mapPrecision==='area').length;
     const label=grouped?pointLocation(items)+' · '+raceCount(items.length):items[0].name;
     const groupedTeamLabel=teamActivity===null?'В группе есть ваши отметки':'Есть командные отметки';
     const team=grouped?(items.some(teamLabel)?groupedTeamLabel:''):teamLabel(items[0]);
-    const title=[label,team].filter(Boolean).join('. ');
+    const locationHint=approximate===0?'':grouped?'Ориентировочных точек: '+approximate:'Ориентир на карте';
+    const title=[label,locationHint,team].filter(Boolean).join('. ');
     const category=types.size>1?'mixed':colors[items[0].kind];
     const active=items.some(race=>selected.includes(race.id));
-    const marker=svg('g',{class:'marker '+category+(active?' chosen':''),role:'button',tabindex:-1,'data-map-key':'race-'+items[0].id,'aria-label':title,'aria-pressed':active,transform:'translate('+x+' '+y+')'});
+    const marker=svg('g',{class:'marker '+category+(approximate===items.length?' area':'')+(active?' chosen':''),role:'button',tabindex:-1,'data-map-key':'race-'+items[0].id,'aria-label':title,'aria-pressed':active,transform:'translate('+x+' '+y+')'});
     marker.append(svg('title',{},title),svg('circle',{r:hitRadius,fill:'transparent'}),
       svg('circle',{r:(grouped?1.85:team?1.6:1)*radius,class:'mark'}));
     if (grouped) marker.append(svg('text',{'text-anchor':'middle','dominant-baseline':'central','font-size':(items.length>9?8.5:9.5)/ratio},String(items.length)));
@@ -449,7 +451,7 @@ function drawSelection() {
   const content=make('ul');
   for (const race of list.slice(0,previewLimit)) {
     const item=make('li');
-    const button=make('button',{type:'button',class:'text-button'},race.name+' · '+dateText(race));
+    const button=make('button',{type:'button',class:'text-button'},race.name+' · '+dateText(race)+(race.mapPrecision==='area'?' · ориентир':''));
     button.onclick=()=>showRace(race.id);
     item.append(button);
     content.append(item);
@@ -459,7 +461,14 @@ function drawSelection() {
   heading.append(make('h3',{id:'selection-title'},locality));
   if (list.length>1) heading.append(make('span',{},raceCount(list.length)));
   panel.replaceChildren(heading,content);
-  if (list.length<=1) return;
+  if (list.length===1) {
+    if (list[0].mapSource) {
+      const source=link(list[0].mapSource,'Источник точки');
+      source.className='map-point-source';
+      panel.append(source);
+    }
+    return;
+  }
   const actions=make('div',{class:'map-selection-actions'});
   const show=make('button',{type:'button',class:'plain-button map-list-action'},'Показать все '+raceCount(list.length));
   show.onclick=()=>{
@@ -624,9 +633,14 @@ function refresh() {
   get('result-scope').textContent=[location,organizerLabels.get(organizer.value)].filter(Boolean).join(' · ');
   get('result-count').textContent='Показано '+visible.length+' из '+races.length;
   const unmapped=visible.filter(race=>!race.xy).length;
+  const approximate=visible.filter(race=>race.mapPrecision==='area').length;
   const coverage=get('map-coverage');
-  coverage.hidden=unmapped===0;
-  coverage.textContent=unmapped?'Без отметки на карте — '+raceCount(unmapped)+' из выборки. В календаре пока нет точных координат этих стартов.':'';
+  get('map-area-legend').hidden=approximate===0;
+  coverage.hidden=unmapped===0&&approximate===0;
+  coverage.textContent=[
+    approximate?'На карте ориентировочно — '+raceCount(approximate)+'.':'',
+    unmapped?'Без точки на карте — '+raceCount(unmapped)+' из выборки. Эти старты есть в календаре.':'',
+  ].filter(Boolean).join(' ');
   get('reset').disabled=!pointFilter&&!Object.values(controls).some(control=>control.value)&&quickFilters.size===0;
   drawStats();
   drawRegionStates();

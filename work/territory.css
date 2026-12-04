@@ -186,6 +186,7 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 .dot.mountain-trail { background: var(--trail); }
 .dot.general-trail, .bar .general-trail { background: var(--general-trail); }
 .dot.city { background: var(--city); }
+.dot.area { background: var(--white); border: 1.5px solid var(--ink); }
 
 .map-viewport { position: relative; }
 #map {
@@ -218,16 +219,19 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 #map:focus, .region:focus, .marker:focus { outline: none; }
 .region:focus-visible { stroke: var(--focus); stroke-width: 2.6; }
 .graticule { fill: none; stroke: #d9e1d3; stroke-width: .75; vector-effect: non-scaling-stroke; }
-.marker { cursor: pointer; }
-.marker .mark { fill: var(--road); stroke: var(--white); stroke-width: 1.75; }
-.marker.mountain-trail .mark { fill: var(--trail); }
-.marker.general-trail .mark { fill: var(--general-trail); }
-.marker.city .mark { fill: var(--city); }
-.marker.mixed .mark { fill: #2a3322; }
+.marker { --marker-color: var(--road); cursor: pointer; }
+.marker .mark { fill: var(--marker-color); stroke: var(--white); stroke-width: 1.75; }
+.marker.mountain-trail { --marker-color: var(--trail); }
+.marker.general-trail { --marker-color: var(--general-trail); }
+.marker.city { --marker-color: var(--city); }
+.marker.mixed { --marker-color: #2a3322; }
+.marker.area .mark { fill: var(--white); stroke: var(--marker-color); stroke-width: 2.4; }
 .marker:hover .mark, .marker:focus-visible .mark, .marker.chosen .mark { stroke: var(--ink); stroke-width: 2.6; }
 .marker text { font-weight: 700; fill: white; pointer-events: none; }
+.marker.area text { fill: var(--marker-color); }
 .map-team-mark { color: var(--white); pointer-events: none; }
 .map-team-mark circle { fill: var(--trail); stroke: var(--white); stroke-width: .8; }
+.marker.area .map-team-mark:not(:has(circle)) { color: var(--marker-color); }
 .icon-definitions { position: absolute; pointer-events: none; }
 .map-buttons { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 4px; }
 .map-buttons button { min-width: 36px; min-height: 36px; padding: 0 7px; }
@@ -276,6 +280,7 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 .map-selection h3 { font-size: .88rem; }
 .map-selection-heading { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 12px; }
 .map-selection-heading span { color: var(--muted); font-size: .78rem; }
+.map-point-source { display: inline-block; margin-top: 4px; color: var(--muted); font-size: .8rem; }
 .map-selection ul {
   margin: 5px 0 0;
   padding: 0 4px;

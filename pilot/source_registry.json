@@ -1,5 +1,327 @@
 {
   "season": 2027,
+  "myrace_events": {
+    "7": {
+      "id": 2206,
+      "title": "Nikola-Lenivets Winter Wild Trail 2027",
+      "date_scope": "programme"
+    },
+    "11": {
+      "id": 2062,
+      "title": "Dagestan Wild Trail 2027",
+      "price_slots": {
+        "НЕ EXTREME": 8.3,
+        "GUNIB 12": 12.5,
+        "MAYAK 19": 19,
+        "KARADAKH 30": 30.5,
+        "RUGUJA 55": 52,
+        "AMUARIB 75": 73,
+        "UNKIDA 100": 99
+      }
+    },
+    "15": {
+      "id": 2255,
+      "title": "XII Новосибирский весенний полумарафон",
+      "price_slots": {
+        "5 км": 5,
+        "10 км": 10,
+        "21,1 км": 21.1
+      }
+    },
+    "19": {
+      "id": 1900,
+      "title": "Grand Kislovodsk 2027",
+      "date_scope": "programme"
+    },
+    "25": {
+      "id": 2208,
+      "title": "Галичское Заозерье Городской полумарафон Совкомбанк 2027",
+      "price_slots": {
+        "5 км": 5,
+        "10 км": 10,
+        "Полумарафон 21,1 км": 21.1
+      }
+    },
+    "33": {
+      "id": 2173,
+      "title": "УЛЬТРАМАРАФОН \"ТАГАНАЙ-ТУРГОЯК\" 2027"
+    },
+    "35": {
+      "id": 2246,
+      "title": "ALTAI ULTRA-TRAIL 2027",
+      "price_slots": {
+        "AUT-XS": 10,
+        "AUT-S": 25,
+        "AUT-M": 43,
+        "AUT-L": 70,
+        "AUT-XL": 107,
+        "AUT-XXL": 165
+      }
+    },
+    "36": {
+      "id": 2018,
+      "title": "Arkhyz Wild Trail 2027",
+      "price_slots": {
+        "ARKHYZ 15": 14,
+        "SMIRNOVA 19": 18,
+        "GABULCHAT 30": 30,
+        "ABISHIRA 40": 39,
+        "AYULU 50": 47,
+        "ZAGEDAN 65": 63,
+        "ROMANTIC 34 (19+15)": 34,
+        "PEAK 70 (30+40)": 70,
+        "LAKE 115 (50+65)": 115
+      }
+    },
+    "43": {
+      "id": 2161,
+      "title": "трейл \"Золотая Чукотка Ультра\""
+    },
+    "45": {
+      "id": 2088,
+      "title": "Elbrus Wild Trail 2027",
+      "price_slots": {
+        "VERTICAL KM": 4.7,
+        "BAKSAN 11": 10.9,
+        "OBSERVATORIA 20": 20.5,
+        "CHEGET 25": 21.2,
+        "KAKHIANI LARGE 35": 32.1,
+        "DONGUZ-ORUN 35": 34.8,
+        "SHKHELDA 60": 60.2,
+        "DZHANTUGAN 130": 128.3
+      }
+    },
+    "47": {
+      "id": 2149,
+      "title": "Riekkalansaari Ultra Trail 2027",
+      "price_slots": {
+        "RKT-12": 12,
+        "RKT-25": 25,
+        "RKT-35": 35,
+        "RKT-55": 55,
+        "RKT-80": 80
+      }
+    },
+    "48": {
+      "id": 2187,
+      "title": "Malidak 2027",
+      "price_slots": {
+        "Ultra Legend 160км": 160,
+        "Ultra Hard 110км": 110,
+        "Hard Return 50км": 50,
+        "Nena Hard 36км": 36,
+        "Малиновый удар 22км": 22,
+        "Кирель Вертикаль 7км": 7
+      }
+    },
+    "51": {
+      "id": 2064,
+      "title": "Норильск. Горный старт 2027",
+      "price_slots": {
+        "Росомаха Т70": 70,
+        "Белый медведь Т50": 50,
+        "Сапсан Т30": 30,
+        "Северный олень Т17": 17,
+        "Полярная лиса Т5": 5
+      }
+    },
+    "55": {
+      "id": 2144,
+      "title": "Rosa Wild Fest 2027",
+      "price_slots": {
+        "VERTICAL KM": 6.3,
+        "DAPHNE 12": 11.7,
+        "MZYMTA 13": 12.6,
+        "KAMENNY STOLB 20": 19.8,
+        "AIBGA 35": 32.6,
+        "BZERPI 40": 40.7,
+        "MENDELIKHA 45": 43,
+        "ACHISHKHO 80": 78,
+        "RING 115": 110.7
+      }
+    },
+    "70": {
+      "id": 2262,
+      "title": "Шоколадный трейл"
+    },
+    "73": {
+      "id": 2027,
+      "title": "WILD PEAK",
+      "price_slots": {
+        "Wild Peak 7": 7,
+        "Wild Peak 15": 15,
+        "Wild Peak 35": 35,
+        "Wild Peak 66": 66
+      }
+    },
+    "80": {
+      "id": 2234,
+      "title": "City Trail 1 Izmailovo",
+      "price_slots": {
+        "Basic": 5.8,
+        "Medium": 10.6,
+        "Hard": 20.1,
+        "Boss": 30.5
+      }
+    },
+    "81": {
+      "id": 2236,
+      "title": "City Trail 2 Volen",
+      "price_slots": {
+        "Basic": 4.8,
+        "Medium": 12,
+        "Hard": 19.8,
+        "Boss": 32
+      }
+    },
+    "82": {
+      "id": 2237,
+      "title": "City Trail 3 Bitsa",
+      "price_slots": {
+        "Basic": 4.5,
+        "Medium": 9.3,
+        "Hard": 20.1,
+        "Boss": 28.2
+      }
+    },
+    "83": {
+      "id": 2238,
+      "title": "City Trail 4 Losiny ostrov",
+      "price_slots": {
+        "Basic": 4.9,
+        "Medium": 11.2,
+        "Hard": 19.4,
+        "Boss": 29.2
+      }
+    },
+    "84": {
+      "id": 2239,
+      "title": "City Trail 5 Butovo",
+      "price_slots": {
+        "Basic": 5.2,
+        "Medium": 10.9,
+        "Hard": 19.1,
+        "Boss": 29.4
+      }
+    },
+    "85": {
+      "id": 2241,
+      "title": "City Trail 6 X-Race",
+      "price_slots": {
+        "Basic": 5.2,
+        "Medium": 12,
+        "Hard": 20.9,
+        "Boss": 33.8
+      }
+    },
+    "86": {
+      "id": 1698,
+      "title": "Трейловый забег «Lake Ice Race - Гонка по льду озера»"
+    },
+    "87": {
+      "id": 2156,
+      "title": "Глинтвейновый забег"
+    },
+    "90": {
+      "id": 2167,
+      "title": "Ladoga Winter Trail 2027"
+    },
+    "91": {
+      "id": 2028,
+      "title": "МАРИЙ ФОРЕСТ SNOWRUN",
+      "date_scope": "programme"
+    },
+    "94": {
+      "id": 2130,
+      "title": "ИРӘМӘЛ ЯРЫШ 2027"
+    },
+    "104": {
+      "id": 2178,
+      "title": "МАРАФОН.КАРАБАШ"
+    },
+    "105": {
+      "id": 2178,
+      "title": "МАРАФОН.КАРАБАШ"
+    }
+  },
+  "community_events": {
+    "13": {
+      "titles": [
+        "Московский полумарафон",
+        "Moscow Half Marathon"
+      ]
+    },
+    "21": {
+      "titles": [
+        "Кросс «Лисья гора»",
+        "Fox Hill Cross Country"
+      ],
+      "distances": false,
+      "occurrence": 0
+    },
+    "24": {
+      "titles": [
+        "Эстафета по Садовому кольцу",
+        "Garden Ring Relay"
+      ],
+      "distances": false
+    },
+    "31": {
+      "titles": [
+        "Красочный забег",
+        "Color Run"
+      ]
+    },
+    "34": {
+      "titles": [
+        "Ночной забег",
+        "Night Run"
+      ]
+    },
+    "40": {
+      "titles": [
+        "Марафон «Белые ночи»",
+        "The White Nights Marathon"
+      ],
+      "distances": false
+    },
+    "46": {
+      "titles": [
+        "СПБ полумарафон «Северная столица»",
+        "SPB Half Marathon. The Northern Capital"
+      ]
+    },
+    "53": {
+      "titles": [
+        "Большой фестиваль бега",
+        "Big Run Fest"
+      ]
+    },
+    "62": {
+      "titles": [
+        "Кросс «Лисья гора»",
+        "Fox Hill Cross Country"
+      ],
+      "distances": false,
+      "occurrence": 1
+    },
+    "69": {
+      "titles": [
+        "Забег «Апрель»",
+        "April Run"
+      ]
+    }
+  },
+  "heroleague_events": {
+    "28": {
+      "city": "Зеленоградск",
+      "code": "zabeg2027_463828_2205"
+    },
+    "99": {
+      "city": "Красноярск",
+      "code": "zabeg2027_1502026"
+    }
+  },
   "platform_events": {
     "3": {
       "code": "ICE2027"

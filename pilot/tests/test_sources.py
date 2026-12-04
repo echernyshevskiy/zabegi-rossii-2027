@@ -8,8 +8,8 @@ from urllib.error import HTTPError, URLError
 
 from pilot.check_sources import (
     SOURCES, SourceError, check_source, configured_sources, extract_date, fetch, fetch_remote, load_baselines, parse_grut_page,
-    parse_heroleague, parse_kazan, parse_marathonec, parse_myrace, parse_russiarunning, parse_russiarunning_api,
-    parse_runningcommunity, parse_wildtrail, run,
+    parse_heroleague, parse_kazan, parse_marathonec, parse_myrace, parse_myrace_index, parse_russiarunning,
+    parse_russiarunning_api, parse_runningcommunity, parse_wildtrail, run,
 )
 
 
@@ -92,6 +92,58 @@ class SourceChecks(unittest.TestCase):
         self.assertEqual(fields[0]['decision'], 'unchanged')
         self.assertEqual((fields[1]['field'], fields[1]['decision']), ('price_rub', 'review'))
         self.assertIn('incomplete', fields[1]['evidence'])
+
+    def test_myrace_prices_use_reviewed_slot_mapping_instead_of_bib_distance(self):
+        baseline = {'dates': ['2027-08-06', '2027-08-08'], 'slots': [{'km': 10.9}], 'prices': {10.9: 8500}}
+        event = {'id': 2088, 'title': 'Elbrus Wild Trail 2027', 'price_slots': {'BAKSAN 11': 10.9}}
+        sample = ('<div class="event-header"><a class="text-large">6 - 8 August 2027</a>'
+                  '<div class="heading-huge">Elbrus Wild Trail 2027</div>'
+                  '<a href="/checkout/start/2088">Регистрация</a></div>'
+                  '<div class="event-details"><div class="event-details__title">Активности</div>'
+                  '<div class="block-text"><div class="event-details-amount"><div>BAKSAN 11</div>'
+                  '<div>8 500 руб</div></div></div></div>')
+        fields = parse_myrace(sample, baseline, event=event)
+        self.assertEqual(fields[0]['observed'], baseline['dates'])
+        self.assertEqual(fields[1]['slot_km'], 10.9)
+        self.assertEqual(fields[1]['decision'], 'unchanged')
+        self.assertEqual(fields[2]['field'], 'registration_signal')
+        self.assertEqual(parse_myrace(sample, baseline, event=dict(event, date_scope='programme'))[0]['field'], 'price_rub')
+        with self.assertRaisesRegex(SourceError, 'identity'):
+            parse_myrace(sample.replace('Elbrus', 'Dagestan'), baseline, event=event)
+        with self.assertRaisesRegex(SourceError, 'season'):
+            parse_myrace(sample.replace('August 2027', 'August 2026'), baseline, event=event)
+        different_course = dict(baseline, slots=[{'km': 11}])
+        self.assertEqual(parse_myrace(sample, different_course, event=event)[1]['decision'], 'review')
+
+    def test_myrace_index_only_suggests_new_dated_running_events(self):
+        def card(code, when, name, category='Трейл'):
+            return (f'<a class="events-list__item" href="/events/{code}"><div class="date">{when}</div>'
+                    f'<div class="flag">Миасс</div><h2>{name}<div>Регистрация</div></h2><div class="type">{category}</div></a>')
+        available = card(901, '31 июля - 1 августа 2027', 'Летний трейл')
+        page = '<div id="items">' + available + available + card(902, '3 августа 2026', 'Старый трейл')
+        page += card(2030, '9 мая 2027', 'Онлайн трейл') + card(1698, '23 - 24 января 2027', 'Lake Ice Race')
+        page += card(903, '7 мая 2027', 'Заезд велосипедистов', category='Велоспорт') + '</div>'
+        fields = parse_myrace_index(page, self.baselines)
+        self.assertEqual(len(fields), 1)
+        self.assertEqual(fields[0]['observed']['date'], '2027-07-31')
+        self.assertEqual(fields[0]['observed']['name'], 'Летний трейл')
+        self.assertEqual(fields[0]['observed']['link'], 'https://myrace.info/events/901')
+
+    def test_shared_live_page_is_downloaded_once_for_multiple_races(self):
+        sources = tuple(source for source in configured_sources(self.baselines)
+                        if source.key in ('heroleague-cities', 'heroleague-28'))
+        rows = [
+            {'city': {'name_ru': city}, 'event_public_id': 'zabeg2027',
+             'public_id': code, 'public': True, 'start_time': '2027-05-22T08:00:00',
+             'registration_open': '2026-11-16T14:04:58', 'registration_close': '2027-05-21T05:00:00'}
+            for city, code in (('Ижевск', 'zabeg2027_554840_2205'), ('Зеленоградск', 'zabeg2027_463828_2205'))
+        ]
+        with (patch('pilot.check_sources.configured_sources', return_value=sources),
+              patch('pilot.check_sources.fetch', return_value=json.dumps({'values': rows}).encode()) as network):
+            report = run()
+        network.assert_called_once()
+        self.assertEqual(report['coverage']['monitored_races'], 2)
+        self.assertEqual({source['status'] for source in report['sources']}, {'observed'})
 
     def test_arctic_does_not_round_unrelated_lengths_into_existing_slots(self):
         baseline = self.baselines['Арктический марафон']
@@ -349,8 +401,9 @@ class SourceChecks(unittest.TestCase):
         self.assertEqual(date_field['decision'], 'unchanged')
         self.assertEqual(distances['observed'], [10, 42.2])
         self.assertEqual((badge['field'], badge['decision']), ('registration_signal', 'observed_only'))
-        with self.assertRaisesRegex(SourceError, 'panel identity'):
-            parse_runningcommunity(sample.replace('id="marathonItem2"', 'id="marathonItem3"'), baseline)
+        partial = parse_runningcommunity(sample.replace('id="marathonItem2"', 'id="marathonItem3"'), baseline)
+        self.assertEqual(partial[0]['decision'], 'unchanged')
+        self.assertIn('panel identity', partial[1]['evidence'])
 
     def test_heroleague_checks_city_season_and_public_flag(self):
         entry = {'city': {'name_ru': 'Ижевск'}, 'event_public_id': 'zabeg2027',
@@ -364,5 +417,5 @@ class SourceChecks(unittest.TestCase):
         self.assertEqual(window['decision'], 'observed_only')
         with self.assertRaisesRegex(SourceError, 'city list'):
             parse_heroleague(b'[]', baseline)
-        with self.assertRaisesRegex(SourceError, 'public Izhevsk'):
+        with self.assertRaisesRegex(SourceError, 'exactly one public'):
             parse_heroleague(json.dumps({'values': [dict(entry, event_public_id='zabeg2026')]}).encode(), baseline)

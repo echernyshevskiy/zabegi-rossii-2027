@@ -7,9 +7,9 @@ import json
 import re
 import sys
 import time
-from collections import Counter
+from collections import Counter, defaultdict
 from collections.abc import Callable
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from functools import partial
@@ -125,25 +125,55 @@ def unavailable_field(field, error):
     return make_field(field, 'Данные не подтверждены', None, str(error), review=True)
 
 
-def parse_myrace(data, baseline):
+def myrace_dates(text):
+    months = dict(zip(ENGLISH_MONTHS, MONTHS))
+    if any(word in text.casefold().split() for word in months):
+        text = ' '.join(months.get(word, word) for word in text.casefold().split())
+    month_pattern = '|'.join(MONTHS)
+    cross_month = re.fullmatch(
+        rf'(\d{{1,2}}) ({month_pattern})\s*[-–—]\s*(\d{{1,2}}) ({month_pattern}) (2027)', text.casefold(),
+    )
+    if cross_month:
+        first, first_month, last, last_month, year = cross_month.groups()
+        dates = [date(int(year), MONTHS.index(month) + 1, int(day)).isoformat()
+                 for day, month in ((first, first_month), (last, last_month))]
+        if dates[0] <= dates[1]:
+            return dates
+    if not re.fullmatch(DATE_PATTERN, text.casefold()):
+        raise SourceError('MyRace date format or season is unsupported')
+    return extract_date(text, expected_year=2027)
+
+
+def parse_myrace(data, baseline, *, event=None):
+    event = event or SOURCE_REGISTRY['myrace_events']['80']
     page = BeautifulSoup(data, 'html.parser')
     header = page.select_one('.event-header')
     if not header:
         raise SourceError('MyRace event header is missing')
-    require_title(visible_text(header.select_one('.heading-huge')), 'City Trail 1 Izmailovo')
-    fields = [show_date(visible_text(header.select_one('a.text-large')), baseline)]
-    try:
-        fields.extend(myrace_prices(page, baseline))
-    except SourceError as error:
-        fields.append(unavailable_field('price_rub', error))
-    if header.select_one('a[href="/checkout/start/2234"]'):
-        fields.append(make_field('registration_signal', 'checkout_link', None, '/checkout/start/2234'))
+    title = visible_text(header.select_one('.heading-huge'))
+    if race_name_key(title) != race_name_key(event['title']):
+        raise SourceError('MyRace event identity does not match')
+    date_text = visible_text(header.select_one('a.text-large'))
+    ranges = myrace_dates(date_text)
+    fields = []
+    if event.get('date_scope') != 'programme':
+        fields.append(make_field('date_range', ranges, baseline['dates'], date_text))
+    if 'price_slots' in event:
+        try:
+            fields.extend(myrace_prices(page, baseline, event['price_slots']))
+        except SourceError as error:
+            fields.append(unavailable_field('price_rub', error))
+    checkout = f"/checkout/start/{event['id']}"
+    if header.select_one(f'a[href="{checkout}"]'):
+        fields.append(make_field('registration_signal', 'checkout_link', None, checkout))
     return fields
 
 
-def myrace_prices(page, baseline):
-    # Verified on the organizer's course page, https://city-trail.ru/1.
-    distances = {'basic': 5.8, 'medium': 10.6, 'hard': 20.1, 'boss': 30.5}
+def myrace_prices(page, baseline, expected):
+    distances = {label.casefold(): km for label, km in expected.items()}
+    slots = Counter(slot['km'] for slot in baseline['slots'] if slot.get('audience') != 'kids')
+    if any(slots[km] != 1 for km in distances.values()) or len(set(distances.values())) != len(distances):
+        raise SourceError('MyRace activity mapping no longer matches the catalog')
     cards = page.select('.event-details .event-details__title')
     activity_heading = next((card for card in cards if visible_text(card) == 'Активности'), None)
     block = activity_heading.find_next_sibling('div') if activity_heading else None
@@ -430,48 +460,66 @@ def parse_wildtrail(data, baseline):
     return fields
 
 
-def parse_runningcommunity(data, baseline):
-    page = BeautifulSoup(data, 'html.parser')
-    names = {'московский марафон', 'сберпрайм московский марафон', 'the moscow marathon',
-             'sberprime moscow marathon', 'moscow marathon'}
-    matching = [card for card in page.select('.marathon-tiles-item')
-                if visible_text(card.select_one('.marathon-tiles-item__name')).casefold() in names
-                and visible_text(card.select_one('.marathon-tiles-item__year')) == '2027']
-    if len(matching) != 1:
-        raise SourceError('Running Community needs exactly one matching Moscow Marathon card for 2027')
-    card = matching[0]
+MOSCOW_MARATHON_TITLES = ('Московский марафон', 'СберПрайм Московский марафон', 'The Moscow marathon',
+                          'Sberprime Moscow marathon', 'Moscow marathon')
+
+
+def community_dates(card):
     day = visible_text(card.select_one('.marathon-tiles-item__day'))
     month = visible_text(card.select_one('.marathon-tiles-item__month')).casefold()
     russian_month = MONTHS[ENGLISH_MONTHS.index(month)] if month in ENGLISH_MONTHS else month
-    fields = [show_date(f'{day} {russian_month} 2027', baseline)]
+    return extract_date(f'{day} {russian_month} 2027', expected_year=2027)
+
+
+def parse_runningcommunity(data, baseline, *, titles=MOSCOW_MARATHON_TITLES, occurrence=None, distances=True):
+    page = BeautifulSoup(data, 'html.parser')
+    names = {race_name_key(name) for name in titles}
+    matching = [card for card in page.select('.marathon-tiles-item')
+                if race_name_key(visible_text(card.select_one('.marathon-tiles-item__name'))) in names
+                and visible_text(card.select_one('.marathon-tiles-item__year')) == '2027']
+    if len(matching) != (2 if occurrence is not None else 1):
+        raise SourceError('Running Community calendar has an unexpected number of cards for this event in 2027')
+    if occurrence is not None:
+        matching.sort(key=community_dates)
+        # Disambiguate the spring and autumn editions even if one of the dates changes.
+        if (community_dates(matching[0])[0] >= '2027-07-01' or
+                community_dates(matching[1])[0] < '2027-07-01'):
+            raise SourceError('Running Community spring and autumn editions are ambiguous')
+    card = matching[occurrence or 0]
+    fields = [make_field('date_range', community_dates(card), baseline['dates'], 'Календарь Бегового сообщества')]
     target = card.get('href', '')
     if not re.fullmatch(r'#marathonItem\d+', target):
-        raise SourceError('Running Community details panel link is missing')
+        return fields + [unavailable_field('distances_km', 'Running Community details panel link is missing')] if distances else fields
     panel = page.select_one(target)
-    if panel is None or visible_text(panel.select_one('.big-slider-item__info-name')).casefold() not in names:
-        raise SourceError('Running Community details panel identity does not match')
-    labels = [visible_text(item) for item in panel.select('.distances__item')]
-    fields.append(compare_distance_list(labels, baseline, provider='Running Community'))
+    if distances:
+        if panel is None or race_name_key(visible_text(panel.select_one('.big-slider-item__info-name'))) not in names:
+            fields.append(unavailable_field('distances_km', 'Running Community details panel identity does not match'))
+        else:
+            labels = [label.strip() for item in panel.select('.distances__item')
+                      for label in visible_text(item).split('•')]
+            fields.append(compare_distance_list(labels, baseline, provider='Running Community')
+                          if any(KM_PATTERN.fullmatch(label) for label in labels)
+                          else unavailable_field('distances_km', 'Running Community lists no exact distances'))
     badge = visible_text(card.select_one('.marathon-tiles-item__badge'))
     if badge:
         fields.append(make_field('registration_signal', badge, None, badge))
     return fields
 
 
-def parse_heroleague(data, baseline):
+def parse_heroleague(data, baseline, *, city='Ижевск', code=None):
     payload = json.loads(data)
     rows = payload.get('values') if isinstance(payload, dict) else None
     if not isinstance(rows, list):
         raise SourceError('Hero League city list is missing')
     entries = [row for row in rows if isinstance(row, dict) and row.get('event_public_id') == 'zabeg2027'
                and row.get('public') is True and isinstance(row.get('city'), dict)
-               and row['city'].get('name_ru') == 'Ижевск']
+               and row['city'].get('name_ru') == city]
     if len(entries) != 1:
-        raise SourceError('Hero League needs exactly one public Izhevsk entry for 2027')
+        raise SourceError(f'Hero League needs exactly one public {city} entry for 2027')
     entry = entries[0]
     subject = entry.get('public_id', '')
-    if not isinstance(subject, str) or not re.fullmatch(r'zabeg2027_\d+_\d+', subject):
-        raise SourceError('Hero League Izhevsk event identifier is missing')
+    if not isinstance(subject, str) or not re.fullmatch(r'zabeg2027_\d+(?:_\d+)?', subject) or (code and subject != code):
+        raise SourceError(f'Hero League {city} event identifier is missing or has changed')
     keys = ('start_time', 'registration_open', 'registration_close')
     if not all(isinstance(entry.get(key), str) and entry[key] for key in keys):
         raise SourceError('Hero League dates or registration window are missing')
@@ -487,6 +535,12 @@ def parse_heroleague(data, baseline):
 
 
 MARATHONEC_URL = 'https://marathonec.ru/calendar-beg/'
+MYRACE_URL = 'https://myrace.info/'
+COMMUNITY_URL = 'https://runc.run/'
+HERO_CITIES_URL = 'https://xn--80acghh.xn--p1ai/cities.json'
+DISCOVERY_SOURCES = {'marathonec', 'myrace-index'}
+
+
 def race_name_key(name):
     text = re.sub(r'\b2027\b', '', name.casefold().replace('ё', 'е'))
     return re.sub(r'[\W_]+', ' ', text).strip()
@@ -506,6 +560,53 @@ def event_url_key(value):
     if host in {'reg.russiarunning.com', 'events.run-rus.com', 'russiarunning.com'} and path.startswith('/event/'):
         return ('russiarunning', path.casefold(), '')
     return (host, path, url.query)
+
+
+def parse_myrace_index(data, baselines):
+    page = BeautifulSoup(data, 'html.parser')
+    cards = page.select('#items a.events-list__item[href]')
+    known_links = {event_url_key(url) for baseline in baselines.values() for url in baseline['links'] if url}
+    known_codes = {event['id'] for event in SOURCE_REGISTRY['myrace_events'].values()}
+    fields, seen = [], set()
+    season_cards = 0
+    for card in cards:
+        route = re.fullmatch(r'/events/(\d+)', card['href'])
+        if route is None:
+            continue
+        raw_date = visible_text(card.select_one('.date'))
+        try:
+            day, _ = myrace_dates(raw_date)
+        except ValueError:
+            continue
+        season_cards += 1
+        kind = visible_text(card.select_one('.type')).casefold()
+        category = {'бег': 'shosse', 'running': 'shosse', 'трейл': 'trejl', 'trail': 'trejl'}.get(kind)
+        heading = card.select_one('h2')
+        name = normalize(' '.join(heading.find_all(string=True, recursive=False))) if heading else ''
+        place = visible_text(card.select_one('.flag'))
+        if not category or not name or not place or VIRTUAL_RUN.search(name):
+            continue
+        if re.search(r'абонемент|каникросс|с питомцем|кыргызстан|киргизия', name.casefold()):
+            continue
+        code = int(route[1])
+        link = urljoin(MYRACE_URL, card['href'])
+        if code in seen or code in known_codes or event_url_key(link) in known_links:
+            continue
+        seen.add(code)
+        title, place_key = race_name_key(name), location_key(place)
+        matches = [(key, race) for key, race in baselines.items()
+                   if race_name_key(key) == title and place_key and f' {place_key} ' in f" {location_key(race['place'])} "]
+        named = [key for key in baselines if race_name_key(key) == title]
+        matched = matches[0][1] if len(matches) == 1 else None
+        if matched and matched['dates'][0] <= day <= matched['dates'][1]:
+            continue
+        lead = dict(date=day, name=name, place=place, distances='', categories=[category], link=link,
+                    possible_matches=named, category='date_conflict' if matched else 'ambiguous' if named else 'new',
+                    race_id=matched['id'] if matched else None)
+        fields.append(make_field('race_lead', lead, None, f'{raw_date} · {name} · {place}'))
+    if not season_cards:
+        raise SourceError('MyRace calendar has no dated cards for 2027')
+    return fields
 
 
 def parse_marathonec(data, baselines):
@@ -643,13 +744,14 @@ SOURCES = (
            'application/pdf', parse_grut_rules, ('date_range', 'km', 'ascent_m'), timeout=45),
     Source('wildtrail', 'Dagestan Wild Trail', 'https://wildtrail.ru/dwt/', 'text/html', parse_wildtrail,
            ('date_range', 'distances_km', 'registration')),
-    Source('runningcommunity', 'СберПрайм Московский марафон', 'https://runc.run/', 'text/html', parse_runningcommunity,
+    Source('runningcommunity', 'СберПрайм Московский марафон', COMMUNITY_URL, 'text/html', parse_runningcommunity,
            ('date_range', 'distances_km', 'registration')),
-    Source('heroleague-cities', 'ЗаБег.РФ · Ижевск', 'https://xn--80acghh.xn--p1ai/cities.json',
+    Source('heroleague-cities', 'ЗаБег.РФ · Ижевск', HERO_CITIES_URL,
            'application/json', parse_heroleague, ('date_range', 'registration_window')),
     Source('russiarunning-kazan', 'СберПрайм Казанский марафон', 'https://events.run-rus.com/event/kazanmarathon2027',
            'text/html', parse_kazan, ('date_range', 'distances_km')),
     Source('marathonec', None, MARATHONEC_URL, 'text/html', parse_marathonec, ()),
+    Source('myrace-index', None, MYRACE_URL, 'text/html', parse_myrace_index, ()),
 )
 
 
@@ -682,7 +784,25 @@ def configured_sources(baselines):
                partial(parse_reviewed_regulation, document=document), ('regulation_revision',))
         for key, document in reviewed_regulations().items() if int(key) in names
     )
-    return (*SOURCES, *russiarunning, *regulations)
+    myrace = (
+        Source(f'myrace-{key}', names[int(key)], urljoin(MYRACE_URL, f"events/{event['id']}"), 'text/html',
+               partial(parse_myrace, event=event),
+               (() if event.get('date_scope') == 'programme' else ('date_range',))
+               + (('price_rub',) if 'price_slots' in event else ()) + ('registration',))
+        for key, event in SOURCE_REGISTRY['myrace_events'].items() if int(key) in names and key != '80'
+    )
+    community = (
+        Source(f'runningcommunity-{key}', names[int(key)], COMMUNITY_URL, 'text/html',
+               partial(parse_runningcommunity, **event),
+               ('date_range', 'distances_km') if event.get('distances', True) else ('date_range',))
+        for key, event in SOURCE_REGISTRY['community_events'].items() if int(key) in names
+    )
+    hero_cities = (
+        Source(f'heroleague-{key}', names[int(key)], HERO_CITIES_URL, 'application/json',
+               partial(parse_heroleague, **event), ('date_range', 'registration_window'))
+        for key, event in SOURCE_REGISTRY['heroleague_events'].items() if int(key) in names
+    )
+    return (*SOURCES, *russiarunning, *regulations, *myrace, *community, *hero_cities)
 
 
 def fetch_remote(source, opener):
@@ -781,16 +901,18 @@ def recovery_sources(previous, source_list, *, day, snapshot, input_kind):
     return {item['source']: item for item in entries}
 
 
-def check_source(source, baseline, fixture_dir):
+SOURCE_EXCEPTIONS = (ValueError, HTTPException, URLError, OSError, PdfReadError)
+
+
+def check_source(source, baseline, fixture_dir, *, shared=None):
     result = {'source': source.key, 'race': source.race, 'url': source.url,
               'checked_at': datetime.now(timezone.utc).isoformat()}
-    errors = (ValueError, HTTPException, URLError, OSError, PdfReadError)
     opener = build_opener(NoRedirect())
     try:
-        data = fetch(source, opener, fixture_dir)
+        data = shared.result() if shared is not None else fetch(source, opener, fixture_dir)
         result['sha256'] = hashlib.sha256(data).hexdigest()
         result['fields'] = source.parse(data, baseline)
-    except errors as error:
+    except SOURCE_EXCEPTIONS as error:
         result['error'] = normalize(str(error))[:240]
         result['retryable'] = is_temporary(error)
         if source.fallback and fixture_dir is None:
@@ -800,7 +922,7 @@ def check_source(source, baseline, fixture_dir):
                 fields = fallback.parse(data, baseline)
                 result.update(fields=fields, evidence_url=fallback.url, sha256=hashlib.sha256(data).hexdigest(),
                               primary_error=result.pop('error'))
-            except errors as fallback_error:
+            except SOURCE_EXCEPTIONS as fallback_error:
                 result['fallback_error'] = normalize(str(fallback_error))[:240]
                 result['retryable'] |= is_temporary(fallback_error)
     result['checks'] = source_checks(source, result)
@@ -808,6 +930,18 @@ def check_source(source, baseline, fixture_dir):
                         'partial' if result.get('primary_error') or any(value != 'observed' for value in result['checks'].values())
                         else 'observed')
     return result
+
+
+def check_group(sources, baselines, fixture_dir):
+    shared = None
+    if len(sources) > 1:
+        shared = Future()
+        try:
+            shared.set_result(fetch(sources[0], build_opener(NoRedirect()), fixture_dir))
+        except SOURCE_EXCEPTIONS as error:
+            shared.set_exception(error)
+    return [check_source(source, baselines if source.race is None else baselines[source.race], fixture_dir,
+                         shared=shared) for source in sources]
 
 
 def run(fixture_dir=None, *, previous=None, trigger='manual'):
@@ -819,11 +953,13 @@ def run(fixture_dir=None, *, previous=None, trigger='manual'):
     morning = recovery_sources(previous, sources, day=day, snapshot=snapshot, input_kind=input_kind) if trigger == 'evening' else None
     selected = [source for source in sources if morning is None or morning[source.key].get('retryable') is True]
 
+    groups = defaultdict(list)
+    for source in selected:
+        key = source.key if fixture_dir is not None else (source.url, source.media_type)
+        groups[key].append(source)
     with ThreadPoolExecutor(max_workers=4) as executor:
-        observed = dict(zip((source.key for source in selected), executor.map(
-            lambda source: check_source(source, baselines if source.race is None else baselines[source.race], fixture_dir),
-            selected,
-        )))
+        batches = executor.map(lambda group: check_group(group, baselines, fixture_dir), groups.values())
+        observed = {result['source']: result for batch in batches for result in batch}
     results = []
     for source in sources:
         current = observed.get(source.key)
@@ -853,7 +989,8 @@ def run(fixture_dir=None, *, previous=None, trigger='manual'):
     recovery = 'selective' if morning is not None else 'full' if trigger == 'evening' else None
     return {'mode': 'compare_only', 'input': input_kind, 'sources': results, 'failed': failed, 'status': status,
             'trigger': trigger, 'day': day, 'snapshot': snapshot, 'recovery': recovery,
-            'attempted_sources': list(observed), 'reused_sources': [item['source'] for item in results if item.get('reused')],
+            'attempted_sources': [source.key for source in selected],
+            'reused_sources': [item['source'] for item in results if item.get('reused')],
             'decisions': dict(decisions), 'coverage': coverage}
 
 

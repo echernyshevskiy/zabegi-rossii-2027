@@ -9,23 +9,25 @@ from math import isfinite
 from pathlib import Path
 
 from pilot.catalog_patch import propose_approved
-from pilot.check_sources import MOSCOW, ROOT, SOURCES, load_baselines, price_change_needs_review
+from pilot.check_sources import MOSCOW, ROOT, configured_sources, load_baselines, price_change_needs_review
 from pilot.field_freshness import render_freshness, update_freshness
 from pilot.review_queue import FIELD_NAMES, render_queue, safe_link, table_cell, update_queue
 
 
-PRICE_SOURCES = {source.key: source for source in SOURCES if source.key in {'myrace', 'russiarunning'}}
-
-
-def price_observations(report):
+def price_observations(report, baselines):
+    price_sources = {source.key: source for source in configured_sources(baselines) if 'price_rub' in source.checks}
     grouped = defaultdict(list)
     for result in report['sources']:
-        source = PRICE_SOURCES.get(result['source'])
+        source = price_sources.get(result['source'])
         if source is None or 'error' in result or result['race'] != source.race or result['url'] != source.url:
             continue
         fields = result.get('fields', [])
         dates = [field for field in fields if field['field'] == 'date_range']
         if len(dates) != 1 or dates[0]['decision'] != 'unchanged':
+            continue
+        if source.key.startswith('myrace-') and not any(
+            field['field'] == 'registration_signal' and field['observed'] == 'checkout_link' for field in fields
+        ):
             continue
         for field in fields:
             km = field.get('slot_km')
@@ -37,7 +39,8 @@ def price_observations(report):
 
 def propose_prices(report, details, *, queue=None, baselines=None):
     proposed = []
-    for (race, km), observations in sorted(price_observations(report).items()):
+    baselines = load_baselines() if baselines is None else baselines
+    for (race, km), observations in sorted(price_observations(report, baselines).items()):
         if queue is not None and baselines is not None:
             item = queue['entries'].get(f"{baselines[race]['id']}:price_rub:{km}", {})
             if item.get('status') == 'dismissed':

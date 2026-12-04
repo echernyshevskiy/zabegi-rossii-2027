@@ -9,7 +9,8 @@ import re
 from urllib.parse import quote, urlsplit
 
 from pilot.check_sources import (
-    SOURCE_REGISTRY, configured_sources, event_url_key, evidence_url, race_name_key, location_key, reviewed_regulations,
+    DISCOVERY_SOURCES, SOURCE_REGISTRY, configured_sources, event_url_key, evidence_url, race_name_key, location_key,
+    reviewed_regulations,
 )
 
 
@@ -55,6 +56,10 @@ def role_rank(field, source):
         role = 'regulation'
     if source.startswith('russiarunning-'):
         role = 'registration'
+    elif source.startswith('myrace-'):
+        role = 'registration'
+    elif source.startswith(('runningcommunity-', 'heroleague-')):
+        role = 'organizer'
     if field in ('price_rub', 'registration', 'registration_signal'):
         return {'registration': 3, 'organizer': 2, 'regulation': 1}.get(role, 0)
     return {'regulation': 3, 'organizer': 2, 'registration': 1}.get(role, 0)
@@ -103,7 +108,7 @@ def classify_field(field, race_id):
 def classified_discoveries(report, baselines):
     dismissed = {(item['date'], event_url_key(item['link'])) for item in SOURCE_REGISTRY['discovery_dismissed']}
     for result in report['sources']:
-        if result['source'] != 'marathonec' or 'error' in result:
+        if result['source'] not in DISCOVERY_SOURCES or 'error' in result:
             continue
         for field in result.get('fields', ()):
             if field['field'] != 'race_lead':
@@ -126,7 +131,8 @@ def classified_discoveries(report, baselines):
             yield key, {
                 'category': category, 'race_id': race_id, 'race': lead['name'], 'start': lead['date'],
                 'field': 'date_range', 'subject': 'event', 'current': current_dates,
-                'observations': [dict(source='marathonec', url=lead['link'], value=lead['date'], rank=0,
+                'observations': [dict(source=result['source'], url=lead['link'], value=lead['date'],
+                                      rank=1 if result['source'] == 'myrace-index' else 0,
                                       evidence=' · '.join(filter(None, (lead['place'], lead['distances'], ', '.join(names)))),
                                       checked_at=result['checked_at'])],
             }
@@ -234,17 +240,22 @@ def update_queue(report, baselines, previous, decisions):
         if current:
             entries[key] = current
             fresh.add(key)
-    discovery = next((result for result in report['sources'] if result['source'] == 'marathonec' and 'error' not in result), None)
-    if discovery:
+    discoveries = {result['source']: result['checked_at'] for result in report['sources']
+                   if result['source'] in DISCOVERY_SOURCES and 'error' not in result}
+    if discoveries:
         for key, item in entries.items():
             if key in fresh or item['category'] not in DISCOVERY_SECTIONS or item['status'] == 'resolved':
+                continue
+            checked = [discoveries[evidence['source']] for evidence in item['observations']
+                       if evidence['source'] in discoveries]
+            if not checked:
                 continue
             links = {event_url_key(evidence['url']) for evidence in item['observations'] if evidence['url']}
             matched = [race for race in baselines.values() if race['id'] == item['race_id'] or (
                 not item['race_id'] and links.intersection(event_url_key(link) for link in race['links'] if link))]
             if len(matched) == 1 and all(matched[0]['dates'][0] <= evidence['value'] <= matched[0]['dates'][1]
                                          for evidence in item['observations']):
-                entries[key] = dict(item, status='resolved', last_seen=discovery['checked_at'])
+                entries[key] = dict(item, status='resolved', last_seen=max(checked))
     return {'version': 1, 'entries': entries, 'document_revisions': revisions}, fresh
 
 
