@@ -2,7 +2,8 @@ name: Check pilot sources
 
 on:
   schedule:
-    - cron: '23 3 * * *'
+    - cron: '23 3 * * *'  # 06:23 Moscow
+    - cron: '23 16 * * *'  # 19:23 Moscow, backup
   workflow_dispatch:
 
 permissions:
@@ -13,7 +14,38 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  check_backup:
+    if: ${{ github.event_name == 'schedule' && github.event.schedule == '23 16 * * *' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      actions: read
+    outputs:
+      previous_success: ${{ steps.history.outputs.previous_success }}
+    steps:
+      - name: Look for a successful check today
+        id: history
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          moscow_day=$(TZ=Europe/Moscow date +%F)
+          utc_start=$(date -u -d "$moscow_day 00:00:00 +0300" +%FT%TZ)
+          if ! previous_run=$(gh api --method GET \
+            "repos/$GITHUB_REPOSITORY/actions/workflows/source-pilot.yml/runs" \
+            --raw-field "branch=$GITHUB_REF_NAME" \
+            --raw-field 'status=success' \
+            --raw-field "created=>=$utc_start" \
+            --jq '.workflow_runs[0].html_url // empty'); then
+            echo '::warning::Could not read run history. Running the backup check.'
+            exit 0
+          fi
+          if [[ -n "$previous_run" ]]; then
+            printf 'Резервная проверка пропущена. [Успешная проверка за сегодня](%s).\n' "$previous_run" >> "$GITHUB_STEP_SUMMARY"
+            echo 'previous_success=true' >> "$GITHUB_OUTPUT"
+          fi
   compare:
+    needs: check_backup
+    if: ${{ !cancelled() && needs.check_backup.outputs.previous_success != 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 12
     outputs:
