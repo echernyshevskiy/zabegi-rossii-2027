@@ -78,3 +78,5 @@
 | 2027-10-09 · Кисловодский марафон KAVKAZ.RUN | Время старта · Эстафета 4*10 | 2027-10-10 09:00 | 2027-10-10 07:00 ([russiarunning-123](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KislovodskiymarafonKAVKAZRUN2027)) · Одинаковые часы начала программы вместо времени отдельных дистанций | 2026-12-04 | 123:slot_start:teamsrun |
 | 2027-10-09 · Кисловодский марафон KAVKAZ.RUN | Время старта · Тридцатка | 2027-10-10 09:00 | 2027-10-10 07:00 ([russiarunning-123](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KislovodskiymarafonKAVKAZRUN2027)) · Одинаковые часы начала программы вместо времени отдельных дистанций | 2026-12-04 | 123:slot_start:tri_desytki |
 
+
+[Свежесть полей календаря](freshness.md)
