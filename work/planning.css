@@ -63,9 +63,12 @@
 .course-details tbody tr:last-child th,.course-details tbody tr:last-child td{border-bottom:0}
 .course-details tbody th{font-weight:600}
 .course-details td{white-space:nowrap}
+.course-audience{display:block;font-size:.74rem;font-weight:500;color:var(--muted)}
 .course-details .course-favorite{width:1%;padding:0 2px;vertical-align:middle}
 .course-details thead .course-favorite{text-align:center}
 .course-details tbody th,.course-details tbody td{vertical-align:middle}
+.course-details .course-calendar{width:1%}
+.race-calendar{min-height:36px;font-size:.77rem;white-space:normal}
 .course-metric-label{display:none}
 @media (max-width: 750px) {
   .course-details table,.course-details caption,.course-details tbody{display:block}
@@ -75,6 +78,8 @@
   .course-details tbody th,.course-details tbody td{display:block;padding:0;border:0;white-space:normal}
   .course-details tbody th{grid-column:1/-1}
   .course-details tbody .course-favorite{position:absolute;inset:0 auto auto 2px;width:44px;padding:0}
+  .course-details tbody .course-calendar{width:auto;grid-column:1/-1}
+  .course-calendar .race-calendar{min-height:44px}
   .course-details tbody .is-empty{display:none}
   .course-metric-label{display:block;color:var(--muted);font-size:.71rem}
 }
@@ -85,12 +90,10 @@
 .race-actions,.calendar-controls{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:end}
 .registration-action{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
 .registration-date{color:var(--muted);font-size:.8rem}
-.calendar-controls label{gap:2px}
-.calendar-controls select{max-width:min(100%,40ch)}
-.calendar-controls select,.race-actions button,.race-actions .cta{min-height:36px;font-size:.8rem}
+.race-actions button,.race-actions .cta{min-height:36px;font-size:.8rem}
 .race-actions .cta{display:inline-flex;align-items:center;background:var(--trail);color:white;border:1px solid var(--trail);border-radius:6px;padding:5px 9px;text-decoration:none;font-weight:650}
 .race-actions .cta:hover{background:#283e19}
-@media(max-width:750px){.planning-toolbar{gap:7px}.quick-filter{padding:4px 6px}.logistics dl{grid-template-columns:1fr;gap:1px}.logistics dd+dt{margin-top:4px}.calendar-controls{max-width:100%}.calendar-controls label{max-width:100%}.race-actions{align-items:stretch}.race-actions .cta{justify-content:center}}
+@media(max-width:750px){.planning-toolbar{gap:7px}.quick-filter{padding:4px 6px}.logistics dl{grid-template-columns:1fr;gap:1px}.logistics dd+dt{margin-top:4px}.race-actions{align-items:stretch}.race-actions .cta{justify-content:center}}
 
 
 

@@ -473,7 +473,6 @@
     },
     "regUrl": "https://myrace.info/events/2018",
     "startPoint": "Старт и финиш в посёлке Романтик.",
-    "useSlotDistances": true,
     "slots": [
       {
         "name": "ARKHYZ 15 · от 14 км",
@@ -658,7 +657,6 @@
       "url": "https://wildtrail.ru/rwt"
     },
     "regUrl": "https://myrace.info/events/2144",
-    "useSlotDistances": true,
     "registrationNote": "На странице регистрации также доступны двухдневные зачёты, детский и подростковый старты и забег с собаками.",
     "slots": [
       {
@@ -888,6 +886,15 @@
   "Воттоваара Ультра · Vottovaara Mountain Race": {
     "state": "soldout",
     "slots": [
+      {
+        "km": 1,
+        "name": "Karelia Fun Run · 1 км",
+        "audience": "kids"
+      },
+      {
+        "km": 3,
+        "audience": "kids"
+      },
       {
         "km": 13.2,
         "date": "2027-09-05",
@@ -1119,7 +1126,6 @@
     "regulationDraft": true,
     "deadline": "2027-07-15",
     "deadlineTime": "23:59",
-    "useSlotDistances": true,
     "slots": [
       {
         "km": 13,
@@ -1215,7 +1221,6 @@
         "limit": 900
       }
     ],
-    "useSlotDistances": true,
     "terrain": "Скалистые холмы Ладожских шхер, лесные тропы и грунтовые дороги. На длинных дистанциях набор высоты накапливается на повторяющихся подъёмах.",
     "startPoint": "Туркомплекс «Ригола», остров Риеккалансаари.",
     "trailTerrain": {
@@ -1317,10 +1322,10 @@
         "name": "Детский · 1,5 км",
         "km": 1.5,
         "date": "2027-08-21",
-        "time": "13:30"
+        "time": "13:30",
+        "audience": "kids"
       }
     ],
-    "useSlotDistances": true,
     "registrationNote": "Размеры рекомендуемых пожертвований и условия членства в клубе приведены в Положении.",
     "trailTerrain": {
       "kind": "mountain",
@@ -1761,22 +1766,24 @@
         "name": "Детский · 500 м",
         "km": 0.5,
         "date": "2027-06-27",
-        "price": 1650
+        "price": 1650,
+        "audience": "kids"
       },
       {
         "name": "Детский · 1 км",
         "km": 1,
         "date": "2027-06-27",
-        "price": 1650
+        "price": 1650,
+        "audience": "kids"
       },
       {
         "name": "Детский · 2 км",
         "km": 2,
         "date": "2027-06-27",
-        "price": 1650
+        "price": 1650,
+        "audience": "kids"
       }
     ],
-    "useSlotDistances": true,
     "startPoint": "Окрестности села Тюнгур, Республика Алтай.",
     "gear": "На 107 и 165 км требуется подтверждённый опыт трейловых забегов. Для основных дистанций предусмотрено обязательное снаряжение.",
     "trailTerrain": {
@@ -1812,7 +1819,6 @@
   },
   "Белая Невеста Геленджик · White Bride Ultra": {
     "opensOn": "2026-10-01",
-    "useSlotDistances": true,
     "slots": [
       {
         "name": "Забег на Олимп · 4,2 км",
@@ -1841,13 +1847,15 @@
         "name": "Забег Енотов · 3 км",
         "km": 3,
         "date": "2027-10-02",
-        "price": 3500
+        "price": 3500,
+        "audience": "kids"
       },
       {
         "name": "SUN FUN RUN · 1 км (детский)",
         "km": 1,
         "date": "2027-10-02",
-        "price": 3500
+        "price": 3500,
+        "audience": "kids"
       },
       {
         "name": "L120 · 120,5 км",
@@ -1908,7 +1916,6 @@
       "url": "https://goldenultra.ru/grut/ru"
     },
     "opensOn": "2026-08-07",
-    "useSlotDistances": true,
     "slots": [
       {
         "name": "Suvorov Extreme 30K",
@@ -1940,13 +1947,15 @@
         "km": 3,
         "date": "2027-07-24",
         "time": "13:45",
-        "price": 3500
+        "price": 3500,
+        "audience": "kids"
       },
       {
         "name": "FUN RUN · 1 км (детский)",
         "km": 1,
         "date": "2027-07-24",
-        "price": 3500
+        "price": 3500,
+        "audience": "kids"
       },
       {
         "name": "Спринт GRUT · 5 км",
@@ -2029,7 +2038,6 @@
   "Baskunchak Ultra Discovery": {
     "opensOn": "2026-04-24",
     "state": "soldout",
-    "useSlotDistances": true,
     "slots": [
       {
         "name": "Волга трейл · 3 км",
@@ -2047,7 +2055,8 @@
         "time": "17:00",
         "price": 3000,
         "region": "VGG",
-        "place": "Остров Крит, Волгоградская область"
+        "place": "Остров Крит, Волгоградская область",
+        "audience": "kids"
       },
       {
         "name": "Забег Сусликов · 1 км",
@@ -2056,7 +2065,8 @@
         "time": "17:30",
         "price": 3000,
         "region": "VGG",
-        "place": "Остров Крит, Волгоградская область"
+        "place": "Остров Крит, Волгоградская область",
+        "audience": "kids"
       },
       {
         "name": "S15 · 16,8 км",
@@ -2112,7 +2122,8 @@
         "km": 0.5,
         "date": "2027-01-17",
         "time": "11:40",
-        "price": 1850
+        "price": 1850,
+        "audience": "kids"
       },
       {
         "name": "Догтрейл · около 7 км",
@@ -2126,7 +2137,8 @@
         "name": "Детский · 1 км",
         "km": 1,
         "date": "2027-01-17",
-        "price": 1850
+        "price": 1850,
+        "audience": "kids"
       },
       {
         "name": "Трейл · около 7 км",
@@ -2137,7 +2149,6 @@
         "limit": 90
       }
     ],
-    "useSlotDistances": true,
     "startPoint": "Зубровник, Токсово.",
     "bib": "17 января, 11:00–13:25. Для каждой дистанции выдача заканчивается за 5 минут до старта.",
     "state": "open",
@@ -2164,13 +2175,15 @@
         "km": 0.5,
         "date": "2027-03-06",
         "time": "10:55",
-        "price": 1650
+        "price": 1650,
+        "audience": "kids"
       },
       {
         "name": "Детский · 1 км",
         "km": 1,
         "date": "2027-03-06",
-        "price": 1650
+        "price": 1650,
+        "audience": "kids"
       },
       {
         "name": "Догтрейл · 7 км",
@@ -2201,7 +2214,6 @@
         "price": 2800
       }
     ],
-    "useSlotDistances": true,
     "state": "open",
     "trailTerrain": {
       "kind": "plain",
@@ -2210,21 +2222,22 @@
   },
   "Кросс «Московский Дрифт» · весна": {
     "opensOn": "2026-11-20",
-    "useSlotDistances": true,
     "slots": [
       {
         "name": "Закись Азота · 3 км",
         "km": 3,
         "date": "2027-03-20",
         "time": "13:30",
-        "price": 3000
+        "price": 3000,
+        "audience": "kids"
       },
       {
         "name": "Турбо Весёлый забег · 1 км",
         "km": 1,
         "date": "2027-03-20",
         "time": "14:30",
-        "price": 3000
+        "price": 3000,
+        "audience": "kids"
       },
       {
         "name": "Московский дрифт · 9 км",
@@ -2342,16 +2355,17 @@
         "name": "Детский · 500 м",
         "km": 0.5,
         "date": "2027-01-30",
-        "time": "16:00"
+        "time": "16:00",
+        "audience": "kids"
       },
       {
         "name": "Детский · 1 км",
         "km": 1,
         "date": "2027-01-30",
-        "time": "16:00"
+        "time": "16:00",
+        "audience": "kids"
       }
     ],
-    "useSlotDistances": true,
     "startPoint": "База SKALA, Барангол.",
     "state": "open",
     "trailTerrain": {
@@ -2383,14 +2397,15 @@
       },
       {
         "name": "Детский · 500 м",
-        "km": 0.5
+        "km": 0.5,
+        "audience": "kids"
       },
       {
         "name": "Детский · 1 км",
-        "km": 1
+        "km": 1,
+        "audience": "kids"
       }
     ],
-    "useSlotDistances": true,
     "trailTerrain": {
       "kind": "mountain",
       "source": "https://taigatrail.run/detail.php?start=41"
@@ -2420,18 +2435,20 @@
       },
       {
         "name": "Детский · 500 м",
-        "km": 0.5
+        "km": 0.5,
+        "audience": "kids"
       },
       {
         "name": "Детский · 1 км",
-        "km": 1
+        "km": 1,
+        "audience": "kids"
       },
       {
         "name": "Детский · 1,5 км",
-        "km": 1.5
+        "km": 1.5,
+        "audience": "kids"
       }
     ],
-    "useSlotDistances": true,
     "trailTerrain": {
       "kind": "plain",
       "source": "https://taigatrail.run/detail.php?start=43"
@@ -2706,5 +2723,14 @@
       "kind": "plain",
       "source": "https://hardadventure.ru/hardtrail2027"
     }
+  },
+  "ЗаБег.РФ · Красноярск": {
+    "slots": [
+      {
+        "km": 1,
+        "audience": "kids",
+        "limit": 15
+      }
+    ]
   }
 }

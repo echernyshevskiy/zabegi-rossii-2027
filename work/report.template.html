@@ -13,17 +13,17 @@ __INTER_LICENSE__
 -->
 </head>
 <body>
-<header class="wrap">
+<header class="wrap" id="page-top">
   <div class="mast">
     <nav aria-label="Разделы отчёта">
       <a href="#map-title">Карта</a>
       <a href="#catalog">Календарь</a>
     </nav>
-    <div class="stamp"><span>Актуальность: <time id="report-date" datetime="2026-12-04">4 декабря 2026</time></span></div>
+    <div class="stamp"><span>Актуальность: <time id="report-date" datetime="__DATA_DATE__">__DATA_DATE_LABEL__</time></span></div>
   </div>
   <div class="cover">
     <div class="cover-title">
-      <h1>Забеги России <span>2027</span></h1>
+      <h1 id="page-title" tabindex="-1">Забеги России <span>2027</span></h1>
     </div>
     <div class="cover-mark">
       <img src="data:image/png;base64,__POR_FLAME__" width="556" height="595" alt="">
@@ -93,7 +93,7 @@ __INTER_LICENSE__
 <button class="plain-button" type="button" id="zoom-reset" aria-label="Сбросить масштаб карты" title="Сбросить масштаб карты"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4m0 6v4h-4M3 13v4h4"/></svg></button>
 </div></div>
 <div class="map-selection" id="selection" aria-labelledby="selection-title" hidden></div>
-<div class="map-bottom"><span>Выберите регион для фильтрации или точку для списка стартов.</span><a href="#catalog" id="map-to-catalog">К списку забегов</a><button class="plain-button map-clear" type="button" id="map-clear" hidden>Сбросить выбор на карте</button><a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/" target="_blank" rel="noopener">Карта · Natural Earth</a></div></div>
+<div class="map-bottom"><span>Выберите регион для фильтрации или точку для списка стартов.</span><a href="#catalog" id="map-to-catalog">К списку забегов</a><button class="plain-button map-clear" type="button" id="map-clear" hidden>Сбросить выбор на карте</button><a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/" target="_blank" rel="noopener">Карта · Natural Earth</a><p id="map-coverage" class="map-coverage" hidden></p></div></div>
 <aside class="side" id="map-summary" aria-labelledby="summary-title" hidden><h2 id="summary-title">Сводка по выборке</h2><p id="result-scope" class="sub"></p><dl id="stats" class="stats"></dl></aside>
 </section>
 <section class="month-panel" aria-labelledby="month-heading"><h2 id="month-heading">Старты по месяцам</h2><div class="months" id="months"></div></section>
@@ -110,6 +110,7 @@ __INTER_LICENSE__
 </section>
 <p id="save-notice" class="sr-only" role="status"></p>
 </main>
+<button class="plain-button back-to-top" type="button" id="back-to-top" aria-label="В начало страницы" title="В начало страницы" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4m-5 5 5-5 5 5"/></svg></button>
 <svg width="0" height="0" class="icon-definitions" aria-hidden="true">
   <defs>
     <path id="territory-mark-shape" d="m19.442 4.416-.059.029c-.944.38-4.278 1.842-7.847 3.919C5.192 12.136 1.652 15.967.738 20.119c-.708 3.247.206 6.493 2.625 9.066.295.292.59.585.885.848L0 46l10.945-4.445h.03c.944-.38 4.278-1.813 7.848-3.919 6.372-3.743 9.913-7.603 10.827-11.756.708-3.245-.206-6.492-2.625-9.065-.295-.292-.59-.585-.885-.848L30.388 0 19.442 4.416Z"/>
@@ -121,6 +122,7 @@ __INTER_LICENSE__
 
 'use strict';
 const races=__RECORDS__;
+const legacyRaceIds=__LEGACY_RACE_IDS__;
 const teamActivity=__TEAM_ACTIVITY__;
 const names=__REGIONS__;
 const shapes=__SHAPES__;
@@ -618,6 +620,10 @@ function refresh() {
   const location=pointFilter?.label||(region.value?names[region.value]:'Все регионы');
   get('result-scope').textContent=[location,organizerLabels.get(organizer.value)].filter(Boolean).join(' · ');
   get('result-count').textContent='Показано '+visible.length+' из '+races.length;
+  const unmapped=visible.filter(race=>!race.xy).length;
+  const coverage=get('map-coverage');
+  coverage.hidden=unmapped===0;
+  coverage.textContent=unmapped?'Без отметки на карте — '+raceCount(unmapped)+' из выборки. В календаре пока нет точных координат этих стартов.':'';
   get('reset').disabled=!pointFilter&&!Object.values(controls).some(control=>control.value)&&quickFilters.size===0;
   drawStats();
   drawRegionStates();
@@ -653,6 +659,15 @@ for (const [key,control] of Object.entries(controls)) control.addEventListener(k
   refresh();
 });
 __PLANNING_JS__
+const backToTop=get('back-to-top');
+backToTop.onclick=()=>{
+  get('page-title').focus({preventScroll:true});
+  window.scrollTo(0,0);
+};
+const topObserver=new IntersectionObserver(([entry])=>{backToTop.hidden=entry.isIntersecting;});
+topObserver.observe(get('page-top'));
+setInterval(updateRegistrationClock,15000);
+document.addEventListener('visibilitychange',()=>{if (!document.hidden) updateRegistrationClock();});
 drawBase();
 drawShortlist();
 setView(0,0,width);

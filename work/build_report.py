@@ -4,9 +4,12 @@ import csv
 import json
 import math
 import re
-from datetime import date
+import subprocess
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+
+from course_data import catalog_distances
 
 WORK = Path(__file__).resolve().parent
 OUTPUT = WORK.parent / 'outputs' / 'zabegi-rossii-2027.html'
@@ -103,15 +106,33 @@ for lat in [40, 50, 60, 70, 80]:
 for lon in range(20,201,20):
     grid.append([pixel(*project(lon,lat)) for lat in range(40,86)])
 
+def data_updated_on():
+    files = ['races.txt', 'race_details.json']
+    timestamp = max((WORK / name).stat().st_mtime for name in files)
+    try:
+        committed = subprocess.run(['git', 'diff', '--quiet', 'HEAD', '--', *files], cwd=WORK).returncode == 0
+        if committed:
+            last_change = subprocess.check_output(
+                ['git', 'log', '-1', '--format=%ct', '--', *files], cwd=WORK, text=True
+            ).strip()
+            if last_change:
+                timestamp = int(last_change)
+    except (OSError, subprocess.CalledProcessError):
+        pass
+    return datetime.fromtimestamp(timestamp, timezone(timedelta(hours=3))).date()
+
+
 details = json.loads((WORK/'race_details.json').read_text(encoding='utf-8-sig'))
+legacy_ids = json.loads((WORK/'legacy_race_ids.json').read_text(encoding='utf-8-sig'))
 terrain_kinds = {'plain':'P', 'mountain':'M'}
 records=[]
 with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
     for fields in csv.reader(source, delimiter='|', quoting=csv.QUOTE_NONE):
         if not fields or fields[0].startswith('#'):
             continue
-        assert 13 <= len(fields) <= 14, fields
-        start, end, code, lat, lon, kind, status, name, place, organizer, distances, note, evidence, *site = fields
+        assert 14 <= len(fields) <= 15, fields
+        race_id, start, end, code, lat, lon, kind, status, name, place, organizer, distances, note, evidence, *site = fields
+        assert re.fullmatch(r'[1-9]\d*', race_id), fields
         from_date, through = '2027-'+start, '2027-'+(end or start)
         assert date.fromisoformat(from_date) <= date.fromisoformat(through), fields
         assert code in names and kind in ('A','C','T') and status in ('C','D','R'), fields
@@ -124,12 +145,15 @@ with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
             r'\.(?:pdf|docx?)$|polozh|regulation|reglament|/rules|/conditions|/statement',
             unquote(page.path).lower())
         public_site = urls[0] if urls[0] != rules and not is_document else None
-        km = sorted(float(k) for k in distances.split(',') if k)
+        try:
+            km = catalog_distances(distances, (detail or {}).get('slots', []))
+        except ValueError as error:
+            raise ValueError(f'{name}: {error}') from error
         record = {
-            'id': len(records)+1, 'start':from_date, 'end':through, 'region':code,
+            'id': int(race_id), 'start':from_date, 'end':through, 'region':code,
             'xy':pixel(*project(float(lon),float(lat))) if lon and lat else None,
             'kind':kind, 'status':status, 'name':name, 'place':place, 'org':organizer,
-            'km':[int(k) if k.is_integer() else k for k in km], 'note':note,
+            'km':[int(k) if k == int(k) else k for k in km], 'note':note,
             'source':evidence, 'site':public_site,
         }
         if detail:
@@ -154,6 +178,7 @@ with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
             for option in detail.get('slots', []):
                 assert 'region' not in option or option['region'] in names, (name,option)
                 assert option['km'] > 0 and ('price' not in option or option['price'] >= 0), (name,option)
+                assert option.get('audience') in (None,'kids'), (name,option)
                 begin = date.fromisoformat(option.get('date',from_date))
                 finish = date.fromisoformat(option.get('end',str(begin)))
                 assert date.fromisoformat(from_date) <= begin <= finish <= date.fromisoformat(through), (name,option)
@@ -162,16 +187,20 @@ with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
             assert not detail.get('opensMonth') or date.fromisoformat(detail['opensMonth']+'-01') <= date.fromisoformat(from_date), name
             record['detail'] = detail
             record['org'] = detail.get('organizer',record['org'])
-            if detail.get('useSlotDistances'):
-                record['km'] = sorted({option['km'] for option in detail['slots']})
         records.append(record)
 assert details.keys() <= {r['name'] for r in records}, details.keys() - {r['name'] for r in records}
+assert len({r['id'] for r in records}) == len(records), 'Duplicate race IDs'
 assert len({(r['start'],r['name'],r['region']) for r in records}) == len(records)
 records.sort(key=lambda r:(r['start'],r['name']))
 text=(WORK/'report.template.html').read_text(encoding='utf-8-sig')
-for marker, value in {'__RECORDS__':records,'__TEAM_ACTIVITY__':None,'__REGIONS__':names,'__SHAPES__':shapes,'__GRID__':grid,'__SIZE__':[width,height]}.items():
+for marker, value in {'__RECORDS__':records,'__LEGACY_RACE_IDS__':legacy_ids,'__TEAM_ACTIVITY__':None,'__REGIONS__':names,'__SHAPES__':shapes,'__GRID__':grid,'__SIZE__':[width,height]}.items():
     assert text.count(marker)==1, marker
     text=text.replace(marker,js(value))
+updated = data_updated_on()
+months = 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split()
+text = text.replace('__DATA_DATE__', updated.isoformat()).replace(
+    '__DATA_DATE_LABEL__', f'{updated.day} {months[updated.month-1]} {updated.year}'
+)
 for marker,filename in [('__TERRITORY_CSS__','territory.css'),('__PLANNING_CSS__','planning.css'),('__PLANNING_JS__','planning.js'),('__INTER_LICENSE__','territory-inter-license.txt')]:
     assert text.count(marker)==1, marker
     text=text.replace(marker,(WORK/filename).read_text(encoding='utf-8-sig'))

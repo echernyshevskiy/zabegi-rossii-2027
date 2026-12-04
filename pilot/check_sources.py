@@ -5,6 +5,7 @@ import csv
 import hashlib
 import json
 import re
+import sys
 import time
 from collections import Counter
 from collections.abc import Callable
@@ -22,6 +23,9 @@ from pypdf.errors import PdfReadError
 
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from work.course_data import catalog_distances
+
 MAX_BYTES = 5_000_000
 MONTHS = 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split()
 ENGLISH_MONTHS = 'january february march april may june july august september october november december'.split()
@@ -448,12 +452,11 @@ def load_baselines():
         for row in csv.reader(stream, delimiter='|', quoting=csv.QUOTE_NONE):
             if not row or row[0].startswith('#'):
                 continue
-            start, end, _, _, _, _, _, name, place, _, distances, _, evidence, *site = row
+            _, start, end, _, _, _, _, _, name, place, _, distances, _, evidence, *site = row
             detail = details.get(name, {})
             slots = detail.get('slots', [])
             result[name] = {'dates': ['2027-' + start, '2027-' + (end or start)], 'slots': slots,
-                            'distances': sorted({slot['km'] for slot in slots}) if detail.get('useSlotDistances')
-                            else sorted(float(km) for km in distances.split(',') if km),
+                            'distances': catalog_distances(distances, slots),
                             'prices': {slot['km']: slot['price'] for slot in slots if 'price' in slot},
                             'state': detail.get('state'), 'place': place,
                             'links': [evidence, *site, detail.get('regUrl'), detail.get('dataUrl'), detail.get('profile')]}
