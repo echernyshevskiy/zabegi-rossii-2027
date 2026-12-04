@@ -148,5 +148,6 @@
   border-bottom: 1px solid var(--line);
 }
 .catalog-filterbar .active-filters { margin: 0; }
-#back-to-filters { margin-inline-start: auto; font-size: .83rem; }
+.catalog-actions { display: grid; justify-items: end; gap: 4px; margin-inline-start: auto; max-width: 100%; text-align: end; font-size: .83rem; }
+.catalog-proposal { color: var(--ink); text-underline-offset: .2em; }
 .calendar-controls strong { align-self: center; font-size: .8rem; }

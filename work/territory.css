@@ -291,7 +291,6 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 
 .catalog { margin-top: 29px; }
 .catalog-head { display: grid; gap: 4px; padding-bottom: 11px; border-bottom: 2px solid var(--ink); }
-.catalog-proposal { justify-self: start; color: var(--ink); text-underline-offset: .2em; padding-block: 4px; }
 .catalog p { color: var(--muted); font-size: .86rem; }
 .race { border-bottom: 1px solid var(--line); }
 .race-main, .table-head {
