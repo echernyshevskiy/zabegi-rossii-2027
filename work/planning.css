@@ -68,7 +68,8 @@
 .course-details thead .course-favorite{text-align:center}
 .course-details tbody th,.course-details tbody td{vertical-align:middle}
 .course-details .course-calendar{width:1%}
-.race-calendar{min-height:36px;font-size:.77rem;white-space:normal}
+.race-calendar{min-height:36px;font-size:.77rem;line-height:1.3;white-space:normal}
+.course-calendar .race-calendar{min-inline-size:7rem}
 .course-metric-label{display:none}
 @media (max-width: 750px) {
   .course-details table,.course-details caption,.course-details tbody{display:block}

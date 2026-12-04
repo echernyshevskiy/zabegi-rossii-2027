@@ -708,7 +708,7 @@ function downloadCalendarFile(file,filename) {
   setTimeout(()=>URL.revokeObjectURL(url),2000);
 }
 function calendarButton(race,option) {
-  const label='Добавить в календарь';
+  const label='Добавить в\u00a0календарь';
   const button=make('button',{type:'button',class:'plain-button race-calendar',
     'aria-label':option?label+' · '+optionLabel(option):label},label);
   button.onclick=()=>downloadCalendar(race,option);
