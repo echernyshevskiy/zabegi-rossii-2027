@@ -7,7 +7,7 @@ from unittest.mock import MagicMock, Mock, patch
 from urllib.error import HTTPError, URLError
 
 from pilot.check_sources import (
-    SOURCES, SourceError, configured_sources, extract_date, fetch_remote, load_baselines, parse_grut_page, parse_marathonec,
+    SOURCES, SourceError, configured_sources, extract_date, fetch, fetch_remote, load_baselines, parse_grut_page, parse_marathonec,
     parse_heroleague, parse_kazan, parse_myrace, parse_russiarunning, parse_russiarunning_api, parse_runningcommunity, parse_wildtrail, run,
 )
 
@@ -155,6 +155,19 @@ class SourceChecks(unittest.TestCase):
             self.assertEqual(fetch_remote(source, opener), b'restored')
         self.assertEqual(opener.open.call_count, 2)
         delay.assert_called_once_with(3)
+
+    def test_download_content_type_still_requires_a_pdf_signature(self):
+        source = next(source for source in SOURCES if source.key == 'rules')
+        opener = MagicMock()
+        reader = opener.open.return_value.__enter__.return_value
+        reader.status = 200
+        reader.headers.get_content_type.return_value = 'application/octet-stream'
+        reader.headers.get.return_value = None
+        reader.read.return_value = b'%PDF-1.7 example'
+        self.assertEqual(fetch(source, opener, None), b'%PDF-1.7 example')
+        reader.read.return_value = b'<html>error</html>'
+        with self.assertRaisesRegex(SourceError, 'not a PDF'):
+            fetch(source, opener, None)
 
     def test_registration_api_requires_complete_slots_before_saying_soldout(self):
         race = {'name': 'Дневной старт', 'code': 'trail-15', 'distance': 15, 'disciplineCode': 'trail',

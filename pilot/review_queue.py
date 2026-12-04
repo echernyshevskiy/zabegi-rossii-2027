@@ -8,7 +8,7 @@ import json
 import re
 from urllib.parse import quote, urlsplit
 
-from pilot.check_sources import SOURCE_REGISTRY, configured_sources, event_url_key, race_name_key, location_key
+from pilot.check_sources import SOURCE_REGISTRY, configured_sources, event_url_key, race_name_key, location_key, reviewed_regulations
 
 
 FIELD_NAMES = {
@@ -63,16 +63,20 @@ def slot_code(field):
     return field.get('slot_code') or (prefix if re.fullmatch(r'[\w-]+', prefix) and 'raceDate=' in field['evidence'] else None)
 
 
-def classify_field(field, source, race_id, verified_documents):
+def service_time_reason(field, source, race_id, verified_documents):
+    rule = SOURCE_REGISTRY['service_times'].get(str(race_id), {})
+    if (field['field'] == 'slot_start' and source.startswith('russiarunning-') and field['observed'] in rule.get('values', ())
+            and ('slots' not in rule or slot_code(field) in rule['slots'])
+            and ('document' not in rule or race_id in verified_documents)):
+        return rule['reason']
+    return None
+
+
+def classify_field(field, race_id):
     key = field['field']
     value = field['observed']
     subject = ' '.join(field['subject'].split())
     code = slot_code(field) if key == 'slot_start' else None
-    rule = SOURCE_REGISTRY['service_times'].get(str(race_id), {})
-    if (key == 'slot_start' and source.startswith('russiarunning-') and value in rule.get('values', ())
-            and ('slots' not in rule or code in rule['slots'])
-            and ('document' not in rule or race_id in verified_documents)):
-        return None
     if key == 'registration_signal' and isinstance(value, str) and value in TECHNICAL_SIGNALS:
         return None
     if value == 'Данные не подтверждены':
@@ -126,15 +130,20 @@ def classified_discoveries(report, baselines):
             }
 
 
-def field_observations(report, baselines):
-    configured = {source.key: source for source in configured_sources(baselines)}
-    verified_documents = set()
+def document_revisions(report, configured, previous):
+    revisions = dict(previous)
     for result in report['sources']:
         source = configured.get(result['source'])
-        if (source and source.key.startswith('regulation-') and source.url == result['url']
-                and 'error' not in result and any(field['field'] == 'regulation_revision' and field['decision'] == 'unchanged'
-                                                  for field in result.get('fields', ()))):
-            verified_documents.add(baselines[source.race]['id'])
+        if (not source or not source.key.startswith('regulation-') or source.url != result['url']
+                or source.race != result['race'] or 'error' in result):
+            continue
+        values = [field['observed'] for field in result.get('fields', ()) if field['field'] == 'regulation_revision']
+        if len(values) == 1 and isinstance(values[0], str) and re.fullmatch(r'[\da-f]{64}', values[0]):
+            revisions[source.key.removeprefix('regulation-')] = values[0]
+    return revisions
+
+
+def field_observations(report, baselines, configured, verified_documents):
     for result in report['sources']:
         source = configured.get(result['source'])
         name = result.get('race')
@@ -142,25 +151,27 @@ def field_observations(report, baselines):
             continue
         race = baselines[name]
         for field in result.get('fields', ()):
-            classified = classify_field(field, source.key, race['id'], verified_documents)
+            classified = classify_field(field, race['id'])
             if not classified:
                 continue
             key, field_name, value, subject = classified
-            decision = field['decision']
+            reason = service_time_reason(field, source.key, race['id'], verified_documents)
+            decision = 'ignored' if reason else field['decision']
             if (decision == 'observed_only' and field_name not in ('slot_start', 'km', 'ascent_m')) or (
                     decision == 'review' and field_name == 'slot_start' and field['baseline'] is None
                     and value.endswith(' 00:00') and role_rank(field_name, source.key) < 2):
                 continue
             yield key, {'category': 'change', 'race_id': race['id'], 'race': name, 'field': field_name,
                         'start': race['dates'][0], 'subject': subject, 'current': field['baseline'],
-                        'observations': [dict(source=source.key, url=source.url, value=value, evidence=field['evidence'],
+                        'observations': [dict(source=source.key, url=source.url, value=value, evidence=reason or field['evidence'],
                                               rank=role_rank(field_name, source.key), decision=decision,
                                               slot_km=field.get('slot_km'), checked_at=result['checked_at'])]}
 
 
-def review_entries(report, baselines):
+def review_entries(report, baselines, configured, verified_documents):
     groups = {}
-    for key, item in chain(field_observations(report, baselines), classified_discoveries(report, baselines)):
+    fields = field_observations(report, baselines, configured, verified_documents)
+    for key, item in chain(fields, classified_discoveries(report, baselines)):
         group = groups.setdefault(key, item)
         if group is not item:
             group['observations'].extend(item['observations'])
@@ -180,7 +191,10 @@ def decide_entry(key, item, old, decisions):
     revision = fingerprint([item['current'], sorted(values)])
     stamp = max(evidence['checked_at'] for evidence in observations)
     state = 'pending' if relevant else 'resolved'
-    if not relevant and not old:
+    confirmed_current = any(evidence['value'] == item['current'] for evidence in concrete)
+    disagreeing_secondary = any(evidence['rank'] < highest and evidence['value'] != item['current']
+                                and evidence.get('decision') in ('candidate', 'review') for evidence in observations)
+    if not (relevant or old or (confirmed_current and disagreeing_secondary)):
         return None
     decision = decisions.get(key, {})
     selected = decision.get('value', next(iter(values.values())) if len(values) == 1 else None)
@@ -201,7 +215,10 @@ def update_queue(report, baselines, previous, decisions):
     if previous and (previous.get('version') != 1 or not isinstance(previous.get('entries'), dict)):
         raise ValueError('Unsupported review queue state')
     entries = dict(previous.get('entries', {}))
-    groups = review_entries(report, baselines)
+    configured = {source.key: source for source in configured_sources(baselines)}
+    revisions = document_revisions(report, configured, previous.get('document_revisions', {}))
+    verified = {int(key) for key, document in reviewed_regulations().items() if revisions.get(key) == document['sha256']}
+    groups = review_entries(report, baselines, configured, verified)
     fresh = set()
     unavailable = {result['source'] for result in report['sources'] if 'error' in result}
     for key, item in groups.items():
@@ -225,7 +242,7 @@ def update_queue(report, baselines, previous, decisions):
             if len(matched) == 1 and all(matched[0]['dates'][0] <= evidence['value'] <= matched[0]['dates'][1]
                                          for evidence in item['observations']):
                 entries[key] = dict(item, status='resolved', last_seen=discovery['checked_at'])
-    return {'version': 1, 'entries': entries}, fresh
+    return {'version': 1, 'entries': entries, 'document_revisions': revisions}, fresh
 
 
 def render_queue(state, title='Очередь проверки календаря'):

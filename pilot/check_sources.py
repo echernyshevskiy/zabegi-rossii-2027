@@ -673,13 +673,17 @@ def configured_sources(baselines):
 
 
 def fetch_remote(source, opener):
+    accepted_types = {source.media_type}
+    if source.media_type == 'application/pdf':
+        accepted_types.add('application/octet-stream')
     request = Request(source.url, headers={'User-Agent': 'ZabegiRossii2027SourceCheck/0.1',
-                                           'Accept': source.media_type})
+                                           'Accept': ', '.join(sorted(accepted_types))})
     for attempt in range(2):
         try:
             with opener.open(request, timeout=20) as reader:
-                if reader.status != 200 or reader.headers.get_content_type() != source.media_type:
-                    raise SourceError('unexpected HTTP response or content type')
+                media_type = reader.headers.get_content_type()
+                if reader.status != 200 or media_type not in accepted_types:
+                    raise SourceError(f'unexpected HTTP {reader.status} or content type {media_type}')
                 data = reader.read(MAX_BYTES + 1)
                 content_length = reader.headers.get('Content-Length')
                 if content_length and content_length.isdecimal() and len(data) <= MAX_BYTES:

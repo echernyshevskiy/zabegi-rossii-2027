@@ -4,7 +4,7 @@ from copy import deepcopy
 from hashlib import sha256
 
 from pilot.catalog_patch import apply_field, propose_approved
-from pilot.check_sources import ROOT, configured_sources, load_baselines, make_field, parse_marathonec, parse_reviewed_regulation
+from pilot.check_sources import ROOT, configured_sources, load_baselines, make_field, parse_marathonec, parse_reviewed_regulation, reviewed_regulations
 from pilot.review_queue import update_queue
 
 
@@ -45,14 +45,34 @@ class ReviewQueueChecks(unittest.TestCase):
         upper = dict(make_field('slot_start', '2027-07-18 11:00', '2027-07-18 11:00', 'положение',
                                 '10 км'), slot_code='pep', slot_km=10)
         state, _ = self.update(self.source('russiarunning-poma', lower), self.source('regulation-120', upper))
-        self.assertEqual(state['entries'], {})
-        upper.update(observed='2027-07-18 11:15', decision='candidate')
-        state, _ = self.update(self.source('russiarunning-poma', lower), self.source('regulation-120', upper))
-        self.assertEqual(state['entries']['120:slot_start:pep']['proposed'], '2027-07-18 11:15')
+        self.assertEqual(state['entries']['120:slot_start:pep']['status'], 'resolved')
         failed = dict(self.source('regulation-120'), error='timeout')
         held, fresh = self.update(self.source('russiarunning-poma', lower), failed, previous=state)
         self.assertEqual(held, state)
         self.assertFalse(fresh)
+        upper.update(observed='2027-07-18 11:15', decision='candidate')
+        state, _ = self.update(self.source('russiarunning-poma', lower), self.source('regulation-120', upper))
+        self.assertEqual(state['entries']['120:slot_start:pep']['proposed'], '2027-07-18 11:15')
+        held, fresh = self.update(self.source('russiarunning-poma', lower), failed, previous=state)
+        self.assertEqual(held, state)
+        self.assertFalse(fresh)
+
+    def test_previous_pdf_revision_preserves_placeholder_rule_during_outage(self):
+        digest = reviewed_regulations()['123']['sha256']
+        placeholder = dict(make_field('slot_start', '2027-10-10 07:00', '2027-10-10 09:00', 'raceDate', 'Марафон'),
+                           slot_code='marathon', slot_km=42.2)
+        source = self.source('russiarunning-123', placeholder)
+        document = self.source('regulation-123', make_field('regulation_revision', digest, digest, 'PDF'))
+        provisional, _ = self.update(source)
+        reconciled, _ = self.update(source, document, previous=provisional)
+        self.assertEqual(reconciled['entries']['123:slot_start:marathon']['status'], 'resolved')
+        confirmed, _ = self.update(source, document)
+        self.assertEqual(confirmed['entries'], {})
+        held, _ = self.update(source, dict(self.source('regulation-123'), error='timeout'), previous=confirmed)
+        self.assertEqual(held, confirmed)
+        changed = self.source('regulation-123', make_field('regulation_revision', 'a' * 64, digest, 'PDF'))
+        reopened, _ = self.update(source, changed, previous=confirmed)
+        self.assertEqual(reopened['entries']['123:slot_start:marathon']['status'], 'pending')
 
     def test_known_sirius_placeholder_but_explicit_midnight_change_is_visible(self):
         placeholder = dict(make_field('slot_start', '2027-04-04 00:00', None, 'raceDate', 'С футболкой', review=True),
