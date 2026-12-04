@@ -100,12 +100,18 @@ __INTER_LICENSE__
 <button class="plain-button" type="button" id="zoom-reset" aria-label="Сбросить масштаб карты" title="Сбросить масштаб карты"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4m0 6v4h-4M3 13v4h4"/></svg></button>
 </div></div>
 <div class="map-selection" id="selection" aria-labelledby="selection-title" hidden></div>
-<div class="map-bottom"><span>Выберите регион для фильтрации или точку для списка стартов.</span><a href="#catalog" id="map-to-catalog">К списку забегов</a><button class="plain-button map-clear" type="button" id="map-clear" hidden>Сбросить выбор на карте</button><a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/" target="_blank" rel="noopener">Границы · Natural Earth</a><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Точки · © OpenStreetMap</a><p id="map-coverage" class="map-coverage" hidden></p></div></div>
+<div class="map-bottom"><span>Выберите регион для фильтрации или точку для списка стартов.</span><a href="#catalog" id="map-to-catalog">К календарю</a><button class="plain-button map-clear" type="button" id="map-clear" hidden>Сбросить выбор на карте</button><a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/" target="_blank" rel="noopener">Границы · Natural Earth</a><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Точки · © OpenStreetMap</a><p id="map-coverage" class="map-coverage" hidden></p></div></div>
 <aside class="side" id="map-summary" aria-labelledby="summary-title" hidden><h2 id="summary-title">Сводка по выборке</h2><p id="result-scope" class="sub"></p><dl id="stats" class="stats"></dl></aside>
 </section>
 <section class="month-panel" aria-labelledby="month-heading"><h2 id="month-heading">Старты по месяцам</h2><div class="months" id="months"></div></section>
 <section id="catalog" class="catalog" aria-labelledby="catalog-title">
-<div class="catalog-head"><h2 id="catalog-title" tabindex="-1">Календарь</h2><p id="result-count"></p></div>
+<div class="catalog-head">
+  <div><h2 id="catalog-title" tabindex="-1">Календарь</h2><p id="result-count"></p></div>
+  <div class="catalog-view" role="group" aria-label="Вид календаря">
+    <button type="button" id="catalog-view-list" aria-pressed="true">Список</button>
+    <button type="button" id="catalog-view-month" aria-pressed="false">По месяцам</button>
+  </div>
+</div>
 <div class="catalog-filterbar">
   <div id="catalog-filters" class="active-filters" aria-label="Активные фильтры календаря" hidden></div>
   <div class="catalog-actions">
@@ -113,7 +119,29 @@ __INTER_LICENSE__
     <a href="#filters" id="back-to-filters">К фильтрам</a>
   </div>
 </div>
-<div class="table-head" aria-hidden="true"><span>Дата</span><span>Забег / организатор</span><span>Локация</span><span>Дистанции</span><span></span></div><div id="races"></div>
+<div id="calendar-month" hidden>
+  <div class="month-view-toolbar">
+    <h3 id="month-view-heading" aria-live="polite"></h3>
+    <div class="month-view-nav" role="group" aria-label="Переключение месяцев">
+      <button class="plain-button" id="month-prev" type="button" aria-label="Предыдущий месяц" title="Предыдущий месяц"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg></button>
+      <button class="plain-button" id="month-next" type="button" aria-label="Следующий месяц" title="Следующий месяц"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button>
+    </div>
+  </div>
+  <p id="month-view-empty" class="month-view-message" hidden>В этом месяце нет забегов по выбранным фильтрам.</p>
+  <table class="month-view-grid" aria-labelledby="month-view-heading">
+    <thead><tr><th scope="col" aria-label="Понедельник">Пн</th><th scope="col" aria-label="Вторник">Вт</th><th scope="col" aria-label="Среда">Ср</th><th scope="col" aria-label="Четверг">Чт</th><th scope="col" aria-label="Пятница">Пт</th><th scope="col" aria-label="Суббота">Сб</th><th scope="col" aria-label="Воскресенье">Вс</th></tr></thead>
+    <tbody id="month-view-days"></tbody>
+  </table>
+  <p id="month-view-hint" class="month-view-message month-view-hint" hidden>Выберите день с забегами.</p>
+</div>
+<div id="catalog-rows">
+  <div id="month-agenda" class="month-agenda" hidden>
+    <h3 id="month-agenda-heading" tabindex="-1"></h3>
+    <button type="button" class="plain-button" id="month-agenda-back">К сетке месяца</button>
+  </div>
+  <div class="table-head" aria-hidden="true"><span>Дата</span><span>Забег / организатор</span><span>Локация</span><span>Дистанции</span><span></span></div>
+  <div id="races"></div>
+</div>
 </section>
 <p id="save-notice" class="sr-only" role="status"></p>
 </main>
@@ -434,7 +462,8 @@ function drawMarkers() {
   }));
   restoreMapStop(key,restoreFocus);
 }
-function showRace(id) {
+function showRace(id, day) {
+  if (catalogMode==='month' && !showMonthRace(id,day)) return;
   const button=get('race-button-'+id);
   if (!button) return;
   if (get('race-detail-'+id).hidden) button.click();
@@ -631,7 +660,6 @@ function refresh() {
   }
   const location=pointFilter?.label||(region.value?names[region.value]:'Все регионы');
   get('result-scope').textContent=[location,organizerLabels.get(organizer.value)].filter(Boolean).join(' · ');
-  get('result-count').textContent='Показано '+visible.length+' из '+races.length;
   const unmapped=visible.filter(race=>!race.xy).length;
   const approximate=visible.filter(race=>race.mapPrecision==='area').length;
   const coverage=get('map-coverage');
@@ -651,9 +679,7 @@ function refresh() {
   drawFilterChips();
   drawFilterResults(visible.length);
   drawResultPreview();
-  get('races').replaceChildren(...(visible.length?visible.map(raceRow):
-    [make('p',{class:'empty'},quickFilters.has('supportPoint')?supportPointEmptyMessage():
-      'В этой выборке нет забегов. Попробуйте изменить или сбросить фильтры.')]));
+  drawCatalog();
 }
 for (const [i,month] of months.entries()) controls.month.append(make('option',{value:i+1},month));
 for (const [code,label] of Object.entries(names).sort((a,b)=>a[1].localeCompare(b[1],'ru'))) controls.region.append(make('option',{value:code},label));
@@ -677,6 +703,7 @@ for (const [key,control] of Object.entries(controls)) control.addEventListener(k
   refresh();
 });
 __PLANNING_JS__
+__MONTH_CALENDAR_JS__
 const backToTop=get('back-to-top');
 backToTop.onclick=()=>{
   get('page-title').focus({preventScroll:true});

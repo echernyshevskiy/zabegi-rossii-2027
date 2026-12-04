@@ -234,7 +234,9 @@ months = 'января февраля марта апреля мая июня и
 text = text.replace('__DATA_DATE__', updated.isoformat()).replace(
     '__DATA_DATE_LABEL__', f'{updated.day} {months[updated.month-1]} {updated.year}'
 )
-for marker,filename in [('__TERRITORY_CSS__','territory.css'),('__PLANNING_CSS__','planning.css'),('__PLANNING_JS__','planning.js'),('__INTER_LICENSE__','territory-inter-license.txt')]:
+for marker,filename in [('__TERRITORY_CSS__','territory.css'),('__PLANNING_CSS__','planning.css'),
+                        ('__PLANNING_JS__','planning.js'),('__MONTH_CALENDAR_JS__','month_calendar.js'),
+                        ('__INTER_LICENSE__','territory-inter-license.txt')]:
     assert text.count(marker)==1, marker
     text=text.replace(marker,(WORK/filename).read_text(encoding='utf-8-sig'))
 for marker,filename in [('__POR_FLAME__','por-flame.png'),('__INTER_FONT__','territory-inter.woff2')]:

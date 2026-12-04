@@ -326,8 +326,42 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 .bar .road { background: var(--road); }
 
 .catalog { margin-top: 29px; }
-.catalog-head { display: grid; gap: 4px; padding-bottom: 11px; border-bottom: 2px solid var(--ink); }
+.catalog-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 12px; padding-bottom: 11px; border-bottom: 2px solid var(--ink); }
 .catalog p { color: var(--muted); font-size: .86rem; }
+.catalog-view { display: inline-flex; min-width: 0; padding: 3px; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); }
+.catalog-view button { min-height: 38px; border: 0; border-radius: 5px; padding: 4px 12px; background: transparent; font-size: .84rem; font-weight: 650; }
+.catalog-view button:not([aria-pressed=true]):hover { background: var(--white); }
+.catalog-view button[aria-pressed=true] { background: var(--brand); }
+
+#calendar-month { margin-top: 14px; scroll-margin-top: 100px; }
+.month-view-toolbar, .month-agenda { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }
+.month-view-toolbar h3 { font-size: clamp(1.33rem, 2.2vw, 1.8rem); line-height: 1.25; }
+.month-view-nav { display: flex; gap: 6px; }
+.month-view-nav button { display: grid; place-items: center; min-width: 44px; min-height: 44px; padding: 0; }
+.month-view-nav svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+.month-view-grid { width: 100%; table-layout: fixed; border-collapse: collapse; margin-top: 8px; }
+.month-view-grid th, .month-view-grid td { border: 1px solid var(--line); }
+.month-view-grid th { padding: 6px 8px; text-align: left; color: var(--muted); background: var(--soft); font-size: .76rem; font-weight: 650; }
+.month-view-grid th:nth-last-child(-n+2), .month-view-day:nth-last-child(-n+2) { background: var(--soft); }
+.month-view-grid td { height: 78px; vertical-align: top; padding: 3px 5px 5px; }
+.month-view-grid td.month-day-outside { background: var(--soft); }
+.month-view-day:has(.month-day-button[aria-pressed=true]) { background: var(--trail-tint); }
+.month-day-button, .month-day-more { display: block; border: 0; border-radius: 4px; background: transparent; }
+.month-day-number { display: grid; place-items: center; min-width: 24px; min-height: 26px; font-size: .79rem; font-weight: 650; }
+.month-view-day > .month-day-number { justify-content: start; padding-inline: 5px; }
+.month-day-button { padding: 0 2px; }
+.month-day-button:hover, .month-day-button[aria-pressed=true], .month-day-more:hover { background: var(--brand); }
+.month-day-count { display: none; }
+.month-day-events { display: grid; gap: 3px; margin: 2px 0 0; padding: 0; list-style: none; }
+.month-race { display: block; width: 100%; min-height: 26px; border: 1px solid transparent; text-align: left; overflow-wrap: anywhere; }
+.month-race:hover { border-color: currentColor; }
+.month-day-more { min-height: 24px; padding: 2px 5px; text-align: left; font-size: .75rem; font-weight: 650; }
+.catalog .month-view-message { margin-top: 8px; }
+.month-view-hint { display: none; }
+.month-agenda { margin-top: 14px; padding: 8px; background: var(--trail-tint); }
+.month-agenda h3 { font-size: 1.06rem; }
+.month-agenda h3::first-letter { text-transform: uppercase; }
+.month-agenda button { min-height: 38px; }
 .race { border-bottom: 1px solid var(--line); }
 .race-main, .table-head {
   display: grid;
@@ -439,6 +473,17 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
   .stats div { align-items: start; padding-block: 6px; }
   .map-selection { padding-inline: 10px; }
   .months { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .catalog-view button { min-height: 44px; padding-inline: 9px; }
+  .month-view-grid th { padding-inline: 0; text-align: center; }
+  .month-view-grid td { height: 48px; padding: 1px; vertical-align: middle; }
+  .month-view-day > .month-day-number { justify-content: center; }
+  .month-day-button { display: flex; align-items: center; justify-content: center; flex-direction: column; width: 100%; min-height: 44px; gap: 1px; }
+  .month-day-button:focus-visible { outline-offset: -3px; }
+  .month-day-button .month-day-number { min-height: auto; font-size: .85rem; }
+  .month-day-count { display: inline-grid; place-items: center; min-width: 19px; padding-inline: 2px; border-radius: 4px; background: var(--brand); color: var(--trail); font-size: .69rem; font-weight: 700; line-height: 1.3; }
+  .month-day-events { display: none; }
+  .month-view-hint { display: block; }
+  .month-agenda button { min-height: 44px; }
   .table-head { display: none; }
   .race-main { grid-template-columns: 71px minmax(0,1fr) 44px; gap: 5px 8px; padding: 9px 2px; }
   .cell-date { grid-column: 1; grid-row: 1/4; }
