@@ -103,7 +103,7 @@ __INTER_LICENSE__
   <div id="catalog-filters" class="active-filters" aria-label="Активные фильтры календаря" hidden></div>
   <a href="#filters" id="back-to-filters">К фильтрам</a>
 </div>
-<div class="table-head" aria-hidden="true"><span>Дата</span><span>Забег / организатор</span><span>Локация</span><span>Дистанции</span><span>Тип / регистрация</span><span></span></div><div id="races"></div>
+<div class="table-head" aria-hidden="true"><span>Дата</span><span>Забег / организатор</span><span>Локация</span><span>Дистанции</span><span></span></div><div id="races"></div>
 </section>
 <p id="save-notice" class="sr-only" role="status"></p>
 </main>
@@ -540,23 +540,23 @@ function raceRow(race) {
   title.append(name,make('span',{class:'race-org'},race.org||'Организатор уточняется'));
   const place=make('span',{class:'cell-place'},race.place);
   if (race.place!==names[race.region]) place.append(make('span',{class:'cell-region'},names[race.region]));
-  const km=make('span',{class:'cell-distance'});
+  const km=make('div',{class:'cell-distance'});
+  km.append(make('span',{class:'type '+colors[race.kind]},kinds[race.kind]));
   if (race.km.length) {
+    const list=make('ul',{class:'race-distances',role:'list'});
     const emphasize=distanceIsFiltered();
-    for (const [index,distance] of race.km.entries()) {
-      if (index) km.append(' · ');
+    for (const distance of race.km) {
       const label=distanceLabel(distance).replace(' ','\u00a0');
+      const line=make('li');
       if (emphasize&&matchesDistance(distance)) {
         const match=make('mark',{class:'matching-distance'},label);
         match.prepend(make('span',{class:'sr-only'},'По фильтру: '));
-        km.append(match);
-      } else km.append(label);
+        line.append(match);
+      } else line.append(label);
+      list.append(line);
     }
+    km.append(list);
   } else km.append(make('em',{},'См. описание'));
-  const type=make('span',{class:'cell-type'});
-  const registration=registrationPresentation(race.detail);
-  type.append(make('span',{class:'type '+colors[race.kind]},kinds[race.kind]),
-    make('span',{class:('source-state '+registration.className).trim()},registration.label));
   const detail=make('div',{class:'race-detail',id:detailId});
   detail.hidden=!opened.has(race.id);
   if (race.note) detail.append(make('p',{},race.note));
@@ -570,7 +570,7 @@ function raceRow(race) {
     button.setAttribute('aria-expanded',String(expanded));
   }
   button.onclick=()=>setDetailsOpen(detail.hidden);
-  row.append(make('span',{class:'cell-date'},dateText(race)),title,place,km,type,favorite);
+  row.append(make('span',{class:'cell-date'},dateText(race)),title,place,km,favorite);
   item.append(row,detail);
   return item;
 }
