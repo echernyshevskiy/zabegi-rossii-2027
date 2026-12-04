@@ -1153,39 +1153,75 @@
   "Riekkalansaari Ultra Trail": {
     "state": "open",
     "regUrl": "https://myrace.info/events/2149",
+    "regulationUrl": "https://myrace.info/static/99ec5e39-0c4f-4609-99f4-0b82eae8f08b.pdf",
+    "regulationDraft": true,
     "slots": [
       {
         "km": 7,
         "price": 3500,
-        "name": "RKT-7 · 7 км"
+        "name": "RKT-7 · 7 км",
+        "date": "2027-08-14",
+        "time": "10:30",
+        "ascent": 70,
+        "limit": 120
       },
       {
         "km": 7,
         "price": 3000,
-        "name": "RKT-7 Night · 7 км"
+        "name": "RKT-7 Night · 7 км",
+        "date": "2027-08-13",
+        "time": "21:30",
+        "ascent": 70,
+        "limit": 120
       },
       {
         "km": 12,
-        "price": 5500
+        "price": 5500,
+        "date": "2027-08-14",
+        "time": "09:45",
+        "ascent": 200,
+        "limit": 180
       },
       {
         "km": 25,
-        "price": 6500
+        "price": 6500,
+        "date": "2027-08-14",
+        "time": "09:00",
+        "ascent": 800,
+        "limit": 300
       },
       {
         "km": 35,
-        "price": 7000
+        "price": 7000,
+        "date": "2027-08-14",
+        "time": "07:00",
+        "ascent": 1000,
+        "limit": 480
       },
       {
         "km": 55,
-        "price": 7250
+        "price": 7250,
+        "date": "2027-08-14",
+        "time": "07:00",
+        "ascent": 1500,
+        "limit": 720
       },
       {
         "km": 80,
-        "price": 7500
+        "price": 7500,
+        "date": "2027-08-14",
+        "time": "05:30",
+        "ascent": 2000,
+        "limit": 900
       }
     ],
-    "useSlotDistances": true
+    "useSlotDistances": true,
+    "terrain": "Скалистые холмы Ладожских шхер, лесные тропы и грунтовые дороги. На длинных дистанциях набор высоты накапливается на повторяющихся подъёмах.",
+    "startPoint": "Туркомплекс «Ригола», остров Риеккалансаари.",
+    "trailTerrain": {
+      "kind": "plain",
+      "source": "https://startrail.ru/riekkalansaari"
+    }
   },
   "Ультрамарафон «Таганай — Тургояк»": {
     "state": "open",
@@ -2606,7 +2642,14 @@
     }
   },
   "Хехцир Трейл · весна": {
-    "regUrl": "https://reg.russiarunning.com/event/FernFlower"
+    "regUrl": "https://reg.russiarunning.com/event/FernFlower",
+    "regulationUrl": "https://reg.russiarunning.com/file/6a2e19fa-1824-4b1d-a5dc-5e9bd0e973c1/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A5%D0%B5%D1%85%D1%86%D0%B8%D1%80%D0%A2%D1%80%D0%B5%D0%B9%D0%BB%2017%2004%202027%20%D1%80%D0%B5%D0%B4%D0%B0%D0%BA%D1%86%D0%B8%D1%8F%201.docx/download",
+    "terrain": "Трассы проходят по хребту Хехцир и его окрестностям. На грунтовых тропах встречаются каменистые участки, овраги, ручьи и заболоченные места.",
+    "startPoint": "Горнолыжный комплекс «Хехцир», Хабаровский район.",
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://reg.russiarunning.com/file/6a2e19fa-1824-4b1d-a5dc-5e9bd0e973c1/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A5%D0%B5%D1%85%D1%86%D0%B8%D1%80%D0%A2%D1%80%D0%B5%D0%B9%D0%BB%2017%2004%202027%20%D1%80%D0%B5%D0%B4%D0%B0%D0%BA%D1%86%D0%B8%D1%8F%201.docx/download"
+    }
   },
   "Трейл «Химкинский лес»": {
     "state": "open",
