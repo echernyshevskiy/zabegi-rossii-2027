@@ -1,6 +1,6 @@
 # Очередь проверки календаря
 
-Требуют решения — **44**. Одобрены — **0**.
+Требуют решения — **45**. Одобрены — **0**.
 
 Для решения нужны ID и полная ревизия записи из queue.json. Поле last_seen показывает последнюю сверку.
 
@@ -35,6 +35,7 @@
 | 2027-07-10 · Полумарафон «Сергиевым путём» | Состав дистанций | — | Среди слотов отсутствуют дистанции или варианты из календаря, км: 3.0 ([russiarunning-41](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_SPosad_27)) · Среди слотов отсутствуют дистанции или варианты из календаря, км: 3.0 | 2026-12-05 | 41:lineup:event |
 | 2027-07-11 · Трейл «Шигирский идол» | Время старта · 10 км | 2027-07-11 10:15 | 2027-07-11 09:30 ([russiarunning-42](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TreylShigirskiyidol2027)) · trail10: 10 км, raceDate=2027-07-11T09:30:00 | 2026-12-05 | 42:slot_start:trail10 |
 | 2027-07-11 · Трейл «Шигирский идол» | Время старта · 21.1 км | 2027-07-11 10:00 | 2027-07-11 09:30 ([russiarunning-42](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TreylShigirskiyidol2027)) · trail21: 21.1 км, raceDate=2027-07-11T09:30:00 | 2026-12-05 | 42:slot_start:trail21 |
+| 2027-07-23 · Golden Ring Ultra Trail 100 | Длина дистанции · Летняя эстафета | 34.2 | 34.3 ([rules](https://goldenultra.ru/files/regulations/grut_regulation.pdf)) · T30 и Летняя трейл-эстафета — 34.3 км | 2026-12-05 | 44:km:летняя эстафета |
 | 2027-08-21 · Челябинский марафон | Состав дистанций | — | Среди слотов отсутствуют дистанции или варианты из календаря, км: 21.0, 42.0 ([russiarunning-107](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Chelyabinskiymarafon2027)) · Среди слотов отсутствуют дистанции или варианты из календаря, км: 21.0, 42.0 | 2026-12-05 | 107:lineup:event |
 | 2027-09-04 · Пермский марафон | Состав дистанций | — | Среди слотов отсутствуют дистанции или варианты из календаря, км: 21.1 ([russiarunning-128](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Permskiymarafon2027)) · Среди слотов отсутствуют дистанции или варианты из календаря, км: 21.1 | 2026-12-05 | 128:lineup:event |
 | 2027-09-18 · Ночной забег «Европа — Азия» | Состав дистанций | — | Среди слотов отсутствуют дистанции или варианты из календаря, км: 3 ([russiarunning-58](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegLaserNightRun2027)) · Среди слотов отсутствуют дистанции или варианты из календаря, км: 3 | 2026-12-05 | 58:lineup:event |
