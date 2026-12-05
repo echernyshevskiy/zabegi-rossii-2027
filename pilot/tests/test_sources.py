@@ -8,7 +8,7 @@ from urllib.error import HTTPError, URLError
 
 from pilot.check_sources import (
     SOURCES, SourceError, check_source, configured_sources, extract_date, fetch, fetch_remote, load_baselines, parse_grut_page,
-    parse_heroleague, parse_kazan, parse_marathonec, parse_myrace, parse_myrace_index, parse_russiarunning,
+    parse_grut_rules, parse_heroleague, parse_kazan, parse_marathonec, parse_myrace, parse_myrace_index, parse_russiarunning,
     parse_russiarunning_api, parse_runningcommunity, parse_wildtrail, run,
 )
 
@@ -78,6 +78,43 @@ class SourceChecks(unittest.TestCase):
     def test_missing_status_does_not_create_closed_update(self):
         fields = self.grut('23–25 июля 2027 года', '')
         self.assertEqual((fields[1]['observed'], fields[1]['decision']), ('missing', 'review'))
+
+    def test_grut_mirror_only_recovers_the_date_and_checks_the_season(self):
+        source = next(source for source in SOURCES if source.key == 'grut')
+        baseline = self.baselines[source.race]
+        page = GRUT_PAGE.format(date='23–25 июля 2027 года', registration='Регистрация открыта').encode()
+        with patch('pilot.check_sources.fetch', side_effect=[TimeoutError('slow'), page]):
+            result = check_source(source, baseline, None)
+        self.assertEqual(result['status'], 'partial')
+        self.assertEqual(result['evidence_url'], source.fallback.url)
+        self.assertEqual(result['checks'], {'date_range': 'observed', 'registration': 'missing'})
+        with patch('pilot.check_sources.fetch', side_effect=[TimeoutError('slow'), page.replace(b'2027', b'2026')]):
+            stale = check_source(source, baseline, None)
+        self.assertEqual(stale['status'], 'error')
+        self.assertIn('different season', stale['fallback_error'])
+
+    def test_grut_program_crosses_page_break_and_keeps_other_routes_if_one_is_missing(self):
+        headline = 'Положение Golden Ring Ultra Trail 100. Дата мероприятия: 23–25 июля 2027 года. '
+        first = (headline + '3.1. Дата проведения: 23–25 июля 2027 года '
+                 '24 июля 2027 года 14:45 - Фан Ран (FUN RUN) 15:10 - Фан Ран (FUN RUN) '
+                 '25 июля 2026 года 06:00 - Т80 '
+                 '25 июля 2027 года 05:00 - T100 08:00 - Т30 и Летняя трейл-эстафета')
+        second = ('09:40 - Т10 3.2. Место проведения. 3.3. Дистанции: T100 - 109,5 км, набор 660 м; '
+                  'Т30 и Летняя трейл-эстафета - 34,3 км, набор 153 м; Т10 - 11.8 км, набор 74 м; '
+                  'Фан Ран (FUN RUN) - 1 км. 4. Руководство')
+        source = next(source for source in SOURCES if source.key == 'rules')
+        baseline = self.baselines[source.race]
+        pages = [Mock(extract_text=Mock(return_value=text)) for text in (first, second)]
+        with patch('pilot.check_sources.PdfReader', return_value=Mock(pages=pages)):
+            fields = parse_grut_rules(b'%PDF-example', baseline)
+        facts = {(f['field'], f['subject']): (f['observed'], f['decision']) for f in fields}
+        self.assertEqual(facts['date_range', 'event'], (baseline['dates'], 'unchanged'))
+        self.assertEqual(facts['slot_start', 'T10'], ('2027-07-25 09:40', 'unchanged'))
+        self.assertEqual(facts['slot_start', 'T100'], ('2027-07-25 05:00', 'unchanged'))
+        self.assertEqual(facts['km', 'Летняя эстафета'], (34.3, 'candidate'))
+        self.assertEqual(facts['km', 'T80'][1], 'review')
+        self.assertEqual(facts['slot_start', 'T80'][1], 'review')
+        self.assertNotIn(('slot_start', 'FUN RUN'), facts)
 
     def test_login_is_rejected_and_partial_prices_preserve_the_date(self):
         baseline = self.baselines['City Trail 1 Izmailovo']
@@ -223,7 +260,7 @@ class SourceChecks(unittest.TestCase):
             self.assertEqual(evening['sources'][2], dict(morning['sources'][2], reused=True))
             with patch('pilot.check_sources.fetch', side_effect=TimeoutError('unavailable')) as network:
                 full = run(previous=dict(morning, snapshot='changed'), trigger='evening')
-            self.assertEqual(network.call_count, 3)
+            self.assertEqual(network.call_count, 4)
             self.assertEqual(full['status'], 'failed')
             self.assertEqual(full['recovery'], 'full')
 
@@ -346,8 +383,16 @@ class SourceChecks(unittest.TestCase):
         data = {'code': 'Sample2027', 'beginDate': '2027-04-03T07:00:00', 'endDate': '2027-04-03T12:00:00'}
         fields = parse_russiarunning_api(json.dumps(dict(data, races=cases)), baseline, code='Sample2027')
         self.assertEqual([field['decision'] for field in fields if field['field'] == 'slot_start'],
-                         ['review', 'review', 'observed_only'])
+                         ['unchanged', 'observed_only'])
         self.assertEqual(fields[-1]['observed'], 'soldout')
+        differing_kits = [cases[0], dict(cases[1], raceDate='2027-04-03T10:00:00'), *cases[2:]]
+        differing = parse_russiarunning_api(json.dumps(dict(data, races=differing_kits)), baseline, code='Sample2027')
+        self.assertEqual([field['decision'] for field in differing if field['field'] == 'slot_start'],
+                         ['review', 'review', 'observed_only'])
+        with_available_kit = [cases[0], dict(cases[1], isParticipantLimitReached=False,
+                                           availableRegistrationsCount=1), *cases[2:]]
+        available = parse_russiarunning_api(json.dumps(dict(data, races=with_available_kit)), baseline, code='Sample2027')
+        self.assertEqual(available[-1]['observed'], 'available_slots')
         with_missing = parse_russiarunning_api(json.dumps(dict(data, races=cases[:2])), baseline, code='Sample2027')
         self.assertEqual(with_missing[-1]['decision'], 'review')
 

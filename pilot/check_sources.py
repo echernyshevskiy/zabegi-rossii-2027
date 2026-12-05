@@ -39,7 +39,24 @@ ENGLISH_MONTHS = 'january february march april may june july august september oc
 DATE_PATTERN = rf'(?<!\d)(\d{{1,2}})(?:\s*[-–—]\s*\d{{1,2}})*\s+({"|".join(MONTHS)})\s+(\d{{4}})\b'
 KM_PATTERN = re.compile(r'(\d+(?:[.,]\d+)?) (?:км|km)', re.I)
 VIRTUAL_RUN = re.compile(r'\b(?:online|онлайн|виртуальн\w*)\b', re.I)
+KITS = re.compile(r'\s*(?:\((?:слот\s+)?(?:с|без)\s+(?:футболк\w*|майк\w*)\)|'
+                  r'(?:с|без)\s+(?:футболк\w*|майк\w*))\s*$', re.I)
 ROAD_LENGTHS = {21.0975: 21.1, 42.195: 42.2}
+GRUT_COURSES = (
+    ('Suvorov Extreme 30K', r'\bSuvorov Extreme 30[КK]\b'),
+    ('Hard Night 10K', r'\bHard Night 10[КK]\b'),
+    ('Утренний забег', r'\bMorning Run 5[КK]\b'),
+    ('Юниор Трэйл', r'\bTeen Trail Race 3[КK]\b'),
+    ('FUN RUN', r'\bFUN RUN\b'),
+    ('Спринт GRUT', r'\bSprint GRUT 5[КK]\b'),
+    ('T100', r'\b[ТT]100\b'),
+    ('T80', r'\b[ТT]80\b'),
+    ('T50', r'\b[ТT]50\b'),
+    ('T30', r'\b[ТT]30\b'),
+    ('Летняя эстафета', r'\bЛетняя трейл[-– ]эстафета\b'),
+    ('T20', r'\b[ТT]20\b'),
+    ('T10', r'\b[ТT]10\b'),
+)
 
 
 class SourceError(ValueError):
@@ -121,8 +138,8 @@ def show_date(text, baseline):
     return make_field('date_range', dates, baseline['dates'], text)
 
 
-def unavailable_field(field, error):
-    return make_field(field, 'Данные не подтверждены', None, str(error), review=True)
+def unavailable_field(field, error, subject='event'):
+    return make_field(field, 'Данные не подтверждены', None, str(error), subject, review=True)
 
 
 def myrace_dates(text):
@@ -295,6 +312,25 @@ def russiarunning_lineup_change(slots, known_slots, catalog_distances):
     return None
 
 
+def russiarunning_course_starts(slots):
+    groups = defaultdict(list)
+    for item in slots:
+        row, start, km = item
+        label = KITS.sub('', row['name']).strip()
+        groups[race_name_key(label), start, km].append((item, bool(KITS.search(row['name']))))
+    starts = []
+    for group in groups.values():
+        plain_count = sum(not kit for _, kit in group)
+        if len(group) > 1 and plain_count <= 1 and any(kit for _, kit in group):
+            # A kit changes the purchase options, while an identical course and time describe one start.
+            chosen, _ = min(group, key=lambda entry: (
+                entry[0][0].get('hideRaceDate') is True, entry[1], entry[0][0]['code']))
+            starts.append(chosen)
+        else:
+            starts.extend(item for item, _ in group)
+    return starts
+
+
 def russiarunning_start_times(slots, baseline):
     field_name = 'slot_start'
     known_slots = baseline['slots']
@@ -332,8 +368,9 @@ def parse_russiarunning_api(data, baseline, *, code):
     except SourceError as error:
         return fields + [unavailable_field('slot_start', error), unavailable_field('registration', error)]
 
-    fields.extend(russiarunning_start_times(slots, baseline))
-    lineup_change = russiarunning_lineup_change(slots, baseline['slots'], baseline.get('distances', ()))
+    starts = russiarunning_course_starts(slots)
+    fields.extend(russiarunning_start_times(starts, baseline))
+    lineup_change = russiarunning_lineup_change(starts, baseline['slots'], baseline.get('distances', ()))
     if lineup_change:
         fields.append(unavailable_field('slot_start', lineup_change))
         fields.append(unavailable_field('registration', lineup_change))
@@ -379,10 +416,18 @@ def parse_kazan(data, baseline):
     return fields + [compare_distance_list(lengths, baseline, provider='RussiaRunning / Kazan')]
 
 
+def grut_page_date(page, baseline):
+    require_title(visible_text(page.select_one('#about .story-text')), 'Golden Ring Ultra-Trail 100')
+    return show_date(visible_text(page.select_one('#about .story-left h2')), baseline)
+
+
+def parse_grut_mirror(data, baseline):
+    return [grut_page_date(BeautifulSoup(data, 'html.parser'), baseline)]
+
+
 def parse_grut_page(data, baseline):
     page = BeautifulSoup(data, 'html.parser')
-    require_title(visible_text(page.select_one('#about .story-text')), 'Golden Ring Ultra-Trail 100')
-    fields = [show_date(visible_text(page.select_one('#about .story-left h2')), baseline)]
+    fields = [grut_page_date(page, baseline)]
     block = ' '.join(visible_text(node) for node in page.select('#reg .reg:not([hidden])'))
     soldout = re.search(r'регистрация.{0,90}закрыта по достижению лимит[^!?.]*', block, re.I)
     open_now = re.search(r'регистрация открыта', block, re.I)
@@ -396,25 +441,73 @@ def parse_grut_page(data, baseline):
 
 
 def parse_grut_rules(data, baseline):
-    reader = PdfReader(BytesIO(data))
+    reader = PdfReader(BytesIO(data), strict=True)
     if len(reader.pages) < 2:
         raise SourceError('GRUT regulations are truncated')
     first = normalize(reader.pages[0].extract_text())
     require_title(first[:200], 'Golden Ring Ultra Trail 100')
     date_heading = re.search(r'Дата мероприятия:\s*([^\.]{5,70}?года)', first)
     fields = [show_date(date_heading[1] if date_heading else '', baseline)]
-    second = normalize(reader.pages[1].extract_text())
-    table = re.search(r'3\.3\.\s*Дистанции:\s*(.*?)\s*4\.\s*Руководство', second)
-    if not table:
-        raise SourceError('GRUT regulations distance section is missing')
-    for name, alias in [('Hard Night 10K', r'Hard Night 10[КK]'), ('Suvorov Extreme 30K', r'Suvorov Extreme 30[КK]'),
-                        ('T100', 'T100')]:
-        row = re.search(rf'{alias}\)?\s*[-–—]\s*(\d+(?:,\d+)?)\s*км,\s*набор\s+(\d+)\s*м', table[1], re.I)
-        if not row:
-            raise SourceError(f'GRUT regulations distance row is missing: {name}')
-        slot = next((slot for slot in baseline['slots'] if slot.get('name', '').startswith(name)), {})
-        fields.append(make_field('km', float(row[1].replace(',', '.')), slot.get('km'), row[0], name))
-        fields.append(make_field('ascent_m', int(row[2]), slot.get('ascent'), row[0], name))
+    text = first + ' ' + normalize(reader.pages[1].extract_text())
+    fields.extend(grut_course_fields(text, baseline, fields[0]['observed']))
+    return fields
+
+
+def grut_program(text, dates):
+    section = re.search(r'3\.1\.\s*Дата проведения:\s*[^.]+?года\s+(.*?)\s*3\.2\.', text)
+    if not section:
+        return []
+    heading = rf'(?<!\d)(\d{{1,2}} (?:{"|".join(MONTHS)}) \d{{4}} года)\b'
+    blocks = re.split(heading, section[1], flags=re.I)
+    rows = []
+    for date_text, programme in zip(blocks[1::2], blocks[2::2]):
+        try:
+            day = extract_date(date_text, expected_year=2027)[0]
+        except ValueError:
+            continue
+        if not dates[0] <= day <= dates[1]:
+            continue
+        for row in re.finditer(r'(?<!\d)([01]\d|2[0-3]):([0-5]\d)\s*[-–—]\s*'
+                               r'(.+?)(?=\s+\d{2}:\d{2}\s*[-–—]|$)', programme):
+            rows.append((row[3], f'{day} {row[1]}:{row[2]}', row[0]))
+    return rows
+
+
+def grut_course_fields(text, baseline, dates):
+    section = re.search(r'3\.3\.\s*Дистанции:\s*(.*?)\s*4\.\s*Руководство', text)
+    lengths = re.findall(r'(?:^|;\s*)([^;]+?)\s+[-–—]\s+(\d+(?:[.,]\d+)?)\s*км'
+                         r'(?:,\s*набор\s+(\d+)\s*м)?(?=\s*[.;]|\s*$)', section[1] if section else '')
+    programme = grut_program(text, dates)
+    fields = []
+    for name, alias in GRUT_COURSES:
+        slots = [slot for slot in baseline['slots']
+                 if (label := slot.get('name', '')) == name or label.startswith(name + ' ·')]
+        if len(slots) != 1:
+            continue
+        slot = slots[0]
+        observed = [(label, float(km.replace(',', '.')), int(ascent) if ascent else None)
+                    for label, km, ascent in lengths if re.search(alias, label, re.I)]
+        if len(observed) == 1 and 0 < observed[0][1] <= 1000:
+            label, km, ascent = observed[0]
+            proof = f'{label} — {km:g} км'
+            fields.append(make_field('km', km, slot['km'], proof, name))
+            if ascent is not None:
+                fields.append(make_field('ascent_m', ascent, slot.get('ascent'), f'{proof}, набор {ascent} м', name))
+            elif 'ascent' in slot:
+                fields.append(unavailable_field('ascent_m', 'В строке положения нет набора высоты', name))
+        else:
+            fields.append(unavailable_field('km', 'Дистанция не найдена однозначно в положении', name))
+            if 'ascent' in slot:
+                fields.append(unavailable_field('ascent_m', 'Строка дистанции не найдена однозначно в положении', name))
+        if name == 'FUN RUN':  # The rules give several age-group starts, and the catalog has one combined entry.
+            continue
+        starts = [(value, proof) for label, value, proof in programme if re.search(alias, label, re.I)]
+        if len(starts) != 1:
+            fields.append(unavailable_field('slot_start', 'Старт не найден однозначно в программе положения', name))
+            continue
+        value, proof = starts[0]
+        old = f"{slot.get('date', baseline['dates'][0])} {slot['time']}" if slot.get('time') else None
+        fields.append(dict(make_field('slot_start', value, old, proof, name), slot_km=slot['km']))
     return fields
 
 
@@ -739,9 +832,11 @@ SOURCES = (
     Source('russiarunning', 'Арктический марафон', 'https://events.run-rus.com/event/ArcticMarathon_2027',
            'text/html', parse_russiarunning, ('date_range', 'price_rub', 'registration')),
     Source('grut', 'Golden Ring Ultra Trail 100', 'https://goldenultra.ru/grut/ru', 'text/html', parse_grut_page,
-           ('date_range', 'registration'), timeout=45),
+           ('date_range', 'registration'), timeout=45,
+           fallback=Source('grut', 'Golden Ring Ultra Trail 100', 'https://video.goldenultra.ru/grut/',
+                           'text/html', parse_grut_mirror, ('date_range',))),
     Source('rules', 'Golden Ring Ultra Trail 100', 'https://goldenultra.ru/files/regulations/grut_regulation.pdf',
-           'application/pdf', parse_grut_rules, ('date_range', 'km', 'ascent_m'), timeout=45),
+           'application/pdf', parse_grut_rules, ('date_range', 'km', 'ascent_m', 'slot_start'), timeout=45),
     Source('wildtrail', 'Dagestan Wild Trail', 'https://wildtrail.ru/dwt/', 'text/html', parse_wildtrail,
            ('date_range', 'distances_km', 'registration')),
     Source('runningcommunity', 'СберПрайм Московский марафон', COMMUNITY_URL, 'text/html', parse_runningcommunity,

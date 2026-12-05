@@ -68,7 +68,8 @@ def report_facts(report, baselines, documents):
         event_dates = [comparable('date_range', field['observed']) for field in fields if field['field'] == 'date_range'
                        and field['decision'] in ('unchanged', 'candidate', 'observed_only')]
         same_dates = (not event_dates or event_dates == [race['dates']])
-        incomplete_times = any(field['field'] == 'slot_start' and field['observed'] == 'Данные не подтверждены'
+        incomplete_times = any(field['field'] == 'slot_start' and field['subject'] == 'event'
+                               and field['observed'] == 'Данные не подтверждены'
                                for field in fields)
         url = evidence_url(source, result)
         at = timestamp(result['checked_at']).isoformat()

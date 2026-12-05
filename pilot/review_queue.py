@@ -9,7 +9,7 @@ import re
 from urllib.parse import quote, urlsplit
 
 from pilot.check_sources import (
-    DISCOVERY_SOURCES, SOURCE_REGISTRY, configured_sources, event_url_key, evidence_url, race_name_key, location_key,
+    DISCOVERY_SOURCES, KITS, SOURCE_REGISTRY, configured_sources, event_url_key, evidence_url, race_name_key, location_key,
     reviewed_regulations,
 )
 
@@ -24,7 +24,6 @@ DISCOVERY_SECTIONS = {
     'new': 'Новые старты', 'date_conflict': 'Расхождения у известных стартов', 'ambiguous': 'Неоднозначные совпадения',
 }
 TECHNICAL_SIGNALS = {'no_verified_availability', 'missing', 'no_online_links'}
-KITS = re.compile(r'\s*(?:\([^)]*(?:майк|футболк)[^)]*\)|(?:с|без) (?:футболк\w*|майк\w*))\s*$', re.I)
 
 
 def fingerprint(value):
