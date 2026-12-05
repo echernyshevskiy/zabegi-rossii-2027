@@ -113,6 +113,11 @@ function supportPointEmptyMessage() {
     'Точки поддержки пока не отмечены.';
 }
 function filterEmptyMessage() {
+  if (teamConfig&&(quickFilters.has('teamWant')||quickFilters.has('teamRun'))) {
+    if (teamReadState.phase==='unavailable') return 'Общие отметки временно недоступны.';
+    if (!teamReadState.snapshot) return 'Загружаем общие отметки…';
+    return 'В этой выборке нет общих отметок команды.';
+  }
   if (teamActivity===null) {
     const want=quickFilters.has('teamWant'), run=quickFilters.has('teamRun');
     if (want&&run) return 'В этой выборке нет ваших отметок.';
@@ -508,6 +513,8 @@ function courseDetails(race,slots) {
     if (option.audience==='kids') name.append(make('span',{class:'course-audience'},'Детская дистанция'));
     if (option.supportPoint===true) name.append(make('span',{class:'course-support-point'},'Наша точка поддержки'));
     name.append(make('span',{class:'option-save-feedback',role:'status'}));
+    const buyers=teamDistanceSummary(race,option);
+    if (buyers) name.append(buyers);
     row.append(favorite,name);
     for (const [title,format] of columns) {
       const value=format(option);
@@ -555,6 +562,8 @@ function logistics(info,site) {
 function racePlanning(race,slots) {
   const info=race.detail||{};
   const wrapper=make('div',{class:'race-planning'});
+  const team=teamRaceSummary(race);
+  if (team) wrapper.append(team);
   const registration=make('div',{class:'reg-summary'});
   const {state,className,label,scheduleNote,reminderDate,check}=registrationPresentation(race);
   const checked=check?make('span',{class:'registration-date'},'Проверено '):null;

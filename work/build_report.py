@@ -11,12 +11,14 @@ from urllib.parse import unquote, urlsplit
 
 from course_data import catalog_distances
 from distance_data import validate_distances, previous_registry, race_catalog
+from team_config import load_team_config
 
 WORK = Path(__file__).resolve().parent
 OUTPUT = WORK.parent / 'outputs' / 'zabegi-rossii-2027.html'
 parser = argparse.ArgumentParser(description='Сборка автономного HTML-календаря и races.json.')
 parser.add_argument('--output', type=Path, default=OUTPUT)
 parser.add_argument('--previous-ref', help='Коммит предыдущей публикации; локально по умолчанию origin/main или HEAD.')
+parser.add_argument('--team-config', type=Path, default=WORK/'team_config.json', help='Необязательный файл публичного адреса хранилища.')
 args = parser.parse_args()
 REGION_NAMES = {
     'AL': 'Республика Алтай', 'ALT': 'Алтайский край',
@@ -234,10 +236,22 @@ records.sort(key=lambda r:(r['start'],r['name']))
 registry = json.loads((WORK/'distance_ids.json').read_text(encoding='utf-8'))
 validate_distances(records, registry, previous_registry(WORK, args.previous_ref))
 catalog = race_catalog(records)
+team_config = load_team_config(args.team_config)
 text=(WORK/'report.template.html').read_text(encoding='utf-8-sig')
-for marker, value in {'__RECORDS__':records,'__LEGACY_RACE_IDS__':legacy_ids,'__TEAM_ACTIVITY__':None,'__REGIONS__':names,'__SHAPES__':shapes,'__GRID__':grid,'__SIZE__':[width,height]}.items():
+for marker, value in {'__RECORDS__':records,'__LEGACY_RACE_IDS__':legacy_ids,'__TEAM_ACTIVITY__':None,'__TEAM_CONFIG__':team_config,'__REGIONS__':names,'__SHAPES__':shapes,'__GRID__':grid,'__SIZE__':[width,height]}.items():
     assert text.count(marker)==1, marker
     text=text.replace(marker,js(value))
+account = '''<div class="team-account" aria-label="Общие отметки команды">
+  <div class="team-account-line"><p id="team-identity">Общие отметки команды</p><button id="team-logout" class="plain-button" type="button" hidden>Выйти</button></div>
+  <p id="team-status" class="team-status" role="status">Загружаем общие отметки…</p>
+  <button id="team-retry" class="plain-button" type="button" hidden>Повторить чтение</button>
+  <p class="team-local-note">Сердечко и «Купил слот» пока сохраняют отметки только на этом устройстве.</p>
+  <div id="team-privacy" class="team-privacy" hidden><p>Ваш ник и отметки видят участники команды со своими ссылками. Посетители без ссылки видят только количество. Ссылка — ваш ключ: не пересылайте её. Если потеряли или переслали — попросите новую у владельца.</p><button id="team-privacy-ok" class="plain-button" type="button">Понятно</button></div>
+</div>'''
+assert text.count('__TEAM_ACCOUNT_HTML__') == 1
+text = text.replace('__TEAM_ACCOUNT_HTML__', account if team_config else '')
+if team_config:
+    text = text.replace('class="wrap cover"', 'class="wrap cover team-cover"')
 updated = data_updated_on()
 months = 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split()
 text = text.replace('__DATA_DATE__', updated.isoformat()).replace(
@@ -245,6 +259,7 @@ text = text.replace('__DATA_DATE__', updated.isoformat()).replace(
 )
 for marker,filename in [('__TERRITORY_CSS__','territory.css'),('__PLANNING_CSS__','planning.css'),
                         ('__SHORTLIST_STORAGE_JS__','shortlist_storage.js'),
+                        ('__TEAM_ACTIVITY_JS__','team_activity.js'),('__TEAM_UI_JS__','team_ui.js'),
                         ('__PLANNING_JS__','planning.js'),('__MONTH_CALENDAR_JS__','month_calendar.js'),
                         ('__INTER_LICENSE__','territory-inter-license.txt')]:
     assert text.count(marker)==1, marker

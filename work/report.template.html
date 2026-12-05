@@ -35,6 +35,7 @@ __INTER_LICENSE__
   <div class="wrap cover">
     <h1 id="page-title" tabindex="-1">Забеги России <span>2027</span></h1>
     <p class="stamp">Актуальность: <time id="report-date" datetime="__DATA_DATE__">__DATA_DATE_LABEL__</time></p>
+    __TEAM_ACCOUNT_HTML__
   </div>
 </header>
 <main class="wrap">
@@ -178,7 +179,9 @@ __INTER_LICENSE__
 'use strict';
 const races=__RECORDS__;
 const legacyRaceIds=__LEGACY_RACE_IDS__;
-const teamActivity=__TEAM_ACTIVITY__;
+const teamConfig=__TEAM_CONFIG__;
+let teamActivity=teamConfig?{}:__TEAM_ACTIVITY__;
+let teamReadState={phase:'loading',snapshot:null,me:null};
 const names=__REGIONS__;
 const shapes=__SHAPES__;
 const grid=__GRID__;
@@ -447,7 +450,8 @@ function drawMarkers() {
     const grouped=items.length>1;
     const approximate=items.filter(race=>race.mapPrecision==='area').length;
     const label=grouped?pointLocation(items)+' · '+raceCount(items.length):items[0].name;
-    const groupedTeamLabel=teamActivity===null?'В группе есть ваши отметки':'Есть командные отметки';
+    const teamCount=items.reduce((sum,race)=>{const marks=teamMarks(race);return sum+(marks.want||0)+(marks.run||0);},0);
+    const groupedTeamLabel=teamActivity===null?'В группе есть ваши отметки':'Командных отметок в группе · '+teamCount;
     const team=grouped?(items.some(teamLabel)?groupedTeamLabel:''):teamLabel(items[0]);
     const locationHint=approximate===0?'':grouped?'Ориентировочных точек: '+approximate:'Ориентир на карте';
     const title=[label,locationHint,team].filter(Boolean).join('. ');
@@ -460,8 +464,14 @@ function drawMarkers() {
     if (team) {
       const badge=svg('g',{class:'map-team-mark','aria-hidden':'true',
         transform:grouped?'translate('+1.56*radius+' '+(-1.4*radius)+')':'translate(0 0)'});
-      if (grouped) badge.append(svg('circle',{r:1.24*radius}));
-      badge.append(svg('use',{href:'#territory-mark',x:-.82*radius,y:-1.13*radius,width:1.64*radius,height:2.26*radius}));
+      if (teamConfig) {
+        badge.append(svg('rect',{x:-radius,y:-radius,width:3.5*radius,height:2*radius,rx:radius,fill:'var(--trail)',stroke:'var(--white)','stroke-width':.8/ratio}));
+        badge.append(svg('use',{href:'#territory-mark',x:-.7*radius,y:-.8*radius,width:1.05*radius,height:1.6*radius}),
+          svg('text',{x:1.4*radius,'text-anchor':'middle','dominant-baseline':'central','font-size':8.5/ratio},String(teamCount)));
+      } else {
+        if (grouped) badge.append(svg('circle',{r:1.24*radius}));
+        badge.append(svg('use',{href:'#territory-mark',x:-.82*radius,y:-1.13*radius,width:1.64*radius,height:2.26*radius}));
+      }
       marker.append(badge);
     }
     attachPeek(marker,items.every(race=>race.region===items[0].region)?items[0].region:'');
@@ -579,6 +589,11 @@ function drawRaceTeamMark(race,button) {
   const icon=svg('svg',{viewBox:'0 0 31 46','aria-hidden':'true'});
   icon.append(svg('use',{href:'#territory-mark'}));
   badge.replaceChildren(icon,make('span',{class:'sr-only'},team));
+  if (teamConfig) {
+    const marks=teamMarks(race);
+    badge.classList.add('race-team-count');
+    badge.append(make('span',{'aria-hidden':'true'},String((marks.want||0)+(marks.run||0))));
+  }
   if (!existing) button.before(badge);
   button.setAttribute('aria-describedby',badge.id);
   button.title=team;
@@ -722,6 +737,7 @@ for (const [key,control] of Object.entries(controls)) control.addEventListener(k
   refresh();
 });
 __SHORTLIST_STORAGE_JS__
+__TEAM_ACTIVITY_JS__
 __PLANNING_JS__
 __MONTH_CALENDAR_JS__
 const backToTop=get('back-to-top');
@@ -739,6 +755,7 @@ setView(0,0,width);
 refresh();
 new ResizeObserver(()=>drawMarkers()).observe(map);
 coarseMap.addEventListener('change',drawMarkers);
+__TEAM_UI_JS__
 </script>
 </body>
 </html>
