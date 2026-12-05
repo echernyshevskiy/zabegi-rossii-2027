@@ -3,6 +3,15 @@ const PROBE_PROTOCOL = 'team-probe-v1';
 const PROBE_SHEET = 'Проверка связи';
 
 function setupProbe() {
+  const props = PropertiesService.getScriptProperties();
+  const key = props.getProperty('PROBE_KEY_ONCE');
+  if (key !== null && key !== undefined &&
+      (key.length < 24 || key.length > 200 || key !== key.trim())) {
+    throw new Error('PROBE_KEY_ONCE: задайте тестовый ключ длиной 24–200 символов без пробелов по краям.');
+  }
+  if (!key && (!props.getProperty('PROBE_KEY_HASH') || !props.getProperty('PROBE_SALT'))) {
+    throw new Error('В настройках проекта добавьте свойство PROBE_KEY_ONCE с новым тестовым ключом. Сохраните ключ у себя.');
+  }
   const book = SpreadsheetApp.getActiveSpreadsheet();
   if (!book) throw new Error('Откройте скрипт из тестовой Google-таблицы.');
   let sheet = book.getSheetByName(PROBE_SHEET);
@@ -12,15 +21,16 @@ function setupProbe() {
     sheet.appendRow([0, false, 0, new Date().toISOString()]);
     sheet.setFrozenRows(1);
   }
-  const key = Utilities.getUuid() + Utilities.getUuid();
-  const salt = Utilities.getUuid();
-  PropertiesService.getScriptProperties().setProperties({
-    PROBE_SPREADSHEET_ID: book.getId(),
-    PROBE_SALT: salt,
-    PROBE_KEY_HASH: probeHash(key, salt)
-  });
-  SpreadsheetApp.getUi().alert('Тестовый ключ — скопируйте один раз', key,
-    SpreadsheetApp.getUi().ButtonSet.OK);
+  const settings = { PROBE_SPREADSHEET_ID: book.getId() };
+  if (key) {
+    const salt = Utilities.getUuid();
+    settings.PROBE_SALT = salt;
+    settings.PROBE_KEY_HASH = probeHash(key, salt);
+  }
+  props.setProperties(settings);
+  props.deleteProperty('PROBE_KEY_ONCE');
+  // Без окон таблицы и без вывода ключа в журнал выполнения.
+  return 'Подготовка завершена. Исходный ключ удалён из свойств; используйте сохранённую у себя копию.';
 }
 
 function probeHash(key, salt) {
