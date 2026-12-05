@@ -1,4 +1,87 @@
-// Этот этап читает сервер; кнопки избранного по-прежнему работают локально.
+// Интерфейс общих отметок и явного переноса с устройства.
+function teamOperation(raceId,distanceId=null) {
+  return teamReadState.operations?.find(op=>op.mark.raceId===raceId&&op.mark.distanceId===distanceId);
+}
+function renderTeamSaveButton(button,race) {
+  const distanceId=button.dataset.option?Number(button.dataset.option.slice(9)):null;
+  const operation=teamOperation(race.id,distanceId);
+  const blocked=teamReadState.writing||teamReadState.phase!=='ready'||!teamReadState.snapshot?.writable||operation?.status==='error';
+  button.setAttribute('aria-disabled',String(Boolean(blocked)));
+  button.classList.toggle('is-saving',operation?.status==='saving');
+  button.classList.toggle('save-error',operation?.status==='error');
+  if (operation) button.title=operation.message;
+  if (operation?.status==='saving') button.setAttribute('aria-label',button.getAttribute('aria-label')+' · Сохраняется');
+}
+function toggleTeamSaved(race,option) {
+  if (teamReadState.writing) return;
+  if (teamOperation(race.id,option?.id??null)?.status==='error') return;
+  if (teamReadState.phase!=='ready'||!teamReadState.snapshot?.writable) {
+    get('save-notice').textContent='Не удалось сохранить. Общие отметки временно недоступны; повторите чтение.';
+    return;
+  }
+  const entry=activeSavedRaces().get(String(race.id));
+  const selected=option?entry?.bought.has(optionKey(option)):entry?.want;
+  return teamReader.write({raceId:race.id,kind:option?'купил':'хочу',distanceId:option?.id??null,state:selected?'снять':'поставить'});
+}
+function teamWriteFeedback(raceId=null) {
+  const section=make('div',{class:'team-write-feedback'});
+  for (const operation of teamReadState.operations||[]) {
+    if (raceId!==null&&operation.mark.raceId!==raceId) continue;
+    const race=races.find(race=>race.id===operation.mark.raceId);
+    const option=race?.detail?.slots?.find(slot=>slot.id===operation.mark.distanceId);
+    const line=make('p',{},[race?.name,option?optionLabel(option):'Хочу',operation.message].filter(Boolean).join(' · '));
+    if (operation.status==='error') {
+      const retry=make('button',{type:'button',class:'plain-button',
+        id:'team-write-retry-'+(raceId===null?'header':'race')+'-'+operation.mark.raceId+'-'+(operation.mark.distanceId??'want')},'Повторить');
+      retry.disabled=teamReadState.writing||Boolean(teamTransfer?.state().busy);
+      retry.onclick=()=>teamReader.write(operation.mark,{retry:true});
+      line.append(' ',retry);
+    }
+    section.append(line);
+  }
+  return section;
+}
+function renderTeamTransfer() {
+  if (!teamConfig) return;
+  const panel=get('team-transfer'),id=teamReadState.memberId;
+  if (teamTransfer&&transferMember!==id) {teamTransfer.cancel();teamTransfer=null;}
+  if (!teamReadState.hasKey||id===null||id===undefined) {panel.hidden=true;return;}
+  if (!teamTransfer&&teamReadState.snapshot?.writable) {
+    transferMember=id;
+    teamTransfer=TeamTransfer.create({storage:teamStorage,memberId:id,records:savedRaces,races,client:teamReader,
+      persist:records=>{try {return ShortlistStorage.write(localStorage,records);} catch {return false;}},
+      onChange:()=>{renderTeamTransfer();drawShortlist();}});
+  }
+  const state=teamTransfer?.state();
+  panel.hidden=!state||(!state.items.length&&!state.unknown.length)||state.decision==='declined';
+  if (panel.hidden) return;
+  panel.replaceChildren();
+  if (state.decision==='done') {
+    panel.append(make('p',{},'Локальные отметки перенесены в таблицу.'));
+  } else {
+    panel.append(make('h2',{},'Перенести отметки с этого устройства?'),
+      make('p',{},'В таблицу участника «'+(teamReadState.me?.nick||'')+'» будут добавлены только перечисленные отметки. Уже сохранённые в таблице останутся.'));
+    const list=make('ul');
+    for (const mark of state.items.slice(state.index)) {
+      const race=races.find(race=>race.id===mark.raceId),slot=race?.detail?.slots?.find(slot=>slot.id===mark.distanceId);
+      list.append(make('li',{},race.name+' · '+(slot?'Купил слот · '+optionLabel(slot):'Хочу')));
+    }
+    panel.append(list);
+    if (state.items.length) {
+      const accept=make('button',{type:'button',class:'plain-button'},state.busy?'Переносится…':state.message?'Продолжить перенос':'Перенести в таблицу');
+      accept.disabled=state.busy||teamReadState.writing||teamReadState.phase!=='ready';
+      accept.onclick=()=>teamTransfer.run();
+      panel.append(accept);
+    }
+    const decline=make('button',{type:'button',class:'plain-button'},'Оставить на устройстве');
+    decline.disabled=state.busy;
+    decline.onclick=()=>teamTransfer.dismiss();panel.append(decline);
+    if (state.busy) panel.append(make('p',{},'Сохранено '+state.index+' из '+state.items.length+'.'));
+    if (state.message) panel.append(make('p',{role:'status'},state.message));
+  }
+  if (state.unknown.length) panel.append(make('p',{},'Не удалось сопоставить '+state.unknown.length+' старых отметок с текущим каталогом. Они останутся на устройстве.'));
+  if (!state.persistent) panel.append(make('p',{},'Браузер не разрешил сохранить результат переноса на устройстве. Локальная копия может появиться снова после перезагрузки.'));
+}
 function teamGroupLine(label,group) {
   const line=make('p',{class:'team-group'});
   const count=group?.count||0;
@@ -39,11 +122,18 @@ function renderTeamState(state) {
   status.textContent=[state.accessError,message,!state.persistent&&state.hasKey?
     'Браузер не разрешил сохранить ключ: личную ссылку нужно будет открыть заново после закрытия вкладки.':''].filter(Boolean).join(' ');
   get('team-retry').hidden=state.phase!=='unavailable';
+  get('team-save-mode').textContent=state.hasKey?
+    'Ваши отметки сохраняются в общей таблице после подтверждения.':
+    'Без личной ссылки отметки сохраняются только на этом устройстве.';
+  get('team-write-status').replaceChildren(teamWriteFeedback());
+  if (state.hasKey&&state.phase==='unavailable') get('team-write-status').append(make('p',{},'Не удалось сохранить: сначала восстановите чтение общих отметок.'));
   const previous=document.activeElement;
   const restore=previous?.closest('#races')?{
     id:previous.id,race:previous.dataset.savedRace,option:previous.dataset.option
   }:null;
   refresh();
+  drawShortlist();
+  renderTeamTransfer();
   if (restore&&!previous.isConnected) {
     const target=restore.id?get(restore.id):restore.race?document.querySelector('[data-saved-race="'+restore.race+'"]'+
       (restore.option?'[data-option="'+restore.option+'"]':':not([data-option])')):null;
@@ -51,9 +141,11 @@ function renderTeamState(state) {
   }
 }
 let teamReader=null;
+let teamTransfer=null,transferMember=null,teamStorage;
 if (teamConfig) {
   let storage;
   try {storage=localStorage;} catch {storage={getItem(){throw Error('storage');},setItem(){throw Error('storage');},removeItem(){throw Error('storage');}};}
+  teamStorage=storage;
   teamReader=TeamRead.create({endpoint:teamConfig.endpoint,storage,location,history,
     fetch:(...args)=>fetch(...args),onChange:renderTeamState});
   get('team-logout').onclick=()=>teamReader.logout();

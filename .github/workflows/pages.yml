@@ -28,8 +28,6 @@ jobs:
         env:
           PREVIOUS_REF: ${{ github.event.before }}
         run: python work/build_report.py --output dist/index.html --previous-ref "$PREVIOUS_REF"
-      - name: Copy isolated stage 0 probe
-        run: cp team/team-probe.html dist/team-probe.html
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist

@@ -93,7 +93,7 @@ test('реальные обработчики страницы находят п
   const option = source.slice(source.indexOf('function optionKey('), source.indexOf('function wantedOptions('));
   const options = source.slice(source.indexOf('function raceOptions('), source.indexOf('function showPrice('));
   vm.runInContext(fs.readFileSync(path.join(root, 'work/shortlist_storage.js'), 'utf8') +
-    '\nconst stableKey=r=>String(r.id); const savedRaces=new Map([["7",{bought:new Set(["distance:1"])}]]);\n' + option + options, context);
+    '\nconst teamConfig=null; const stableKey=r=>String(r.id); const savedRaces=new Map([["7",{bought:new Set(["distance:1"])}]]);\n' + option + options, context);
   const result = context.boughtOptions(race);
   assert.equal(result.length, 1); assert.equal(result[0].id, 1);
 });

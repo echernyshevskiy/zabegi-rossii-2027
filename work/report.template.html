@@ -660,6 +660,7 @@ function raceRow(race) {
   button.onclick=()=>setDetailsOpen(detail.hidden);
   row.append(make('span',{class:'cell-date'},dateText(race)),title,place,km,favorite);
   item.append(row,detail);
+  if (teamConfig&&teamReadState.hasKey) item.insertBefore(teamWriteFeedback(race.id),detail);
   return item;
 }
 function drawMonths(base) {
@@ -738,6 +739,7 @@ for (const [key,control] of Object.entries(controls)) control.addEventListener(k
 });
 __SHORTLIST_STORAGE_JS__
 __TEAM_ACTIVITY_JS__
+__TEAM_TRANSFER_JS__
 __PLANNING_JS__
 __MONTH_CALENDAR_JS__
 const backToTop=get('back-to-top');
