@@ -293,7 +293,10 @@ def russiarunning_slots(payload, dates):
         if not dates[0] <= start.date().isoformat() <= dates[1]:
             raise SourceError('RussiaRunning slot date is outside the event range')
         codes.add(code)
-        slots.append((row, start, ROAD_LENGTHS.get(km, km)))
+        # Some road cards report a half marathon to three decimal places.
+        road_half = (row['disciplineCode'] == 'run' and km == 21.097
+                     and re.search(r'полумарафон|\b21[.,]0975?\s*км\b', name, re.I))
+        slots.append((row, start, 21.1 if road_half else ROAD_LENGTHS.get(km, km)))
     if not slots:
         raise SourceError('RussiaRunning lists no in-person running slots')
     return slots
@@ -355,6 +358,25 @@ def russiarunning_start_times(slots, baseline):
     return fields or [unavailable_field(field_name, 'Платформа не показывает время стартов')]
 
 
+def russiarunning_registration_window(slots, *, incomplete_lineup):
+    windows = []
+    try:
+        for row, start, _ in slots:
+            opens = published_datetime(row.get('registrationOpenDate'))
+            closes = published_datetime(row.get('registrationCloseDate'))
+            if not opens <= closes <= start:
+                raise SourceError('RussiaRunning slot has an inconsistent registration window')
+            windows.append((opens, closes))
+    except SourceError as error:
+        return unavailable_field('registration_window', error)
+    first = min(opens for opens, _ in windows).date().isoformat()
+    last = max(closes for _, closes in windows).date().isoformat()
+    proof = f'{len(slots)} очных слотов'
+    if incomplete_lineup:
+        proof = f'Сроки только по опубликованным слотам ({proof}). Состав дистанций требует сверки'
+    return make_field('registration_window', [first, last], None, proof, review=bool(incomplete_lineup))
+
+
 def parse_russiarunning_api(data, baseline, *, code):
     payload = json.loads(data)
     if not isinstance(payload, dict) or payload.get('code') != code:
@@ -366,29 +388,17 @@ def parse_russiarunning_api(data, baseline, *, code):
     try:
         slots = russiarunning_slots(payload, dates)
     except SourceError as error:
-        return fields + [unavailable_field('slot_start', error), unavailable_field('registration', error)]
+        return fields + [unavailable_field(name, error)
+                         for name in ('slot_start', 'registration_window', 'registration')]
 
     starts = russiarunning_course_starts(slots)
     fields.extend(russiarunning_start_times(starts, baseline))
     lineup_change = russiarunning_lineup_change(starts, baseline['slots'], baseline.get('distances', ()))
+    fields.append(russiarunning_registration_window(slots, incomplete_lineup=lineup_change))
     if lineup_change:
         fields.append(unavailable_field('slot_start', lineup_change))
         fields.append(unavailable_field('registration', lineup_change))
         return fields
-
-    try:
-        windows = []
-        for row, start, _ in slots:
-            opens = published_datetime(row.get('registrationOpenDate'))
-            closes = published_datetime(row.get('registrationCloseDate'))
-            if not opens <= closes <= start:
-                raise SourceError('RussiaRunning slot has an inconsistent registration window')
-            windows.append((opens, closes))
-        first = min(opens for opens, _ in windows).date().isoformat()
-        last = max(closes for _, closes in windows).date().isoformat()
-        fields.append(make_field('registration_window', [first, last], None, f'{len(slots)} очных слотов'))
-    except SourceError as error:
-        fields.append(unavailable_field('registration_window', error))
 
     if all(row.get('isParticipantLimitReached') is True and row.get('availableRegistrationsCount') in (0, None)
            for row, _, _ in slots):
@@ -400,7 +410,11 @@ def parse_russiarunning_api(data, baseline, *, code):
                         and type(row.get('availableRegistrationsCount')) is int and row['availableRegistrationsCount'] > 0
                         for row, _, _ in slots)
         signal = 'available_slots' if available else 'no_verified_availability'
-        fields.append(make_field('registration_signal', signal, None, f'Места показаны на {available} из {len(slots)} дистанций',
+        hidden = sum(row.get('hideAvailabilityParticipantsCount') is True for row, _, _ in slots)
+        proof = f'Места показаны на {available} из {len(slots)} дистанций'
+        if hidden:
+            proof += f'. Остаток мест скрыт у {hidden} из {len(slots)} слотов'
+        fields.append(make_field('registration_signal', signal, None, proof,
                                  review=not available))
     return fields
 

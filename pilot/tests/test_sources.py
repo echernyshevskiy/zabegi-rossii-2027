@@ -352,6 +352,13 @@ class SourceChecks(unittest.TestCase):
             fields = observations(rows)
             self.assertEqual(fields[0]['decision'], 'unchanged')
             self.assertEqual(fields[-1]['decision'], 'review')
+        incomplete = next(field for field in observations([race]) if field['field'] == 'registration_window')
+        self.assertEqual((incomplete['observed'], incomplete['decision']),
+                         (['2026-11-30', '2027-02-08'], 'review'))
+        self.assertIn('только по опубликованным', incomplete['evidence'])
+        invalid = next(field for field in observations([dict(race, registrationCloseDate='2027-03-01T00:00:00')])
+                       if field['field'] == 'registration_window')
+        self.assertEqual(invalid['observed'], 'Данные не подтверждены')
         self.assertTrue(any(field.get('subject') == 'Дневной старт' for field in observations([race])))
         conflict = observations([race, dict(night, availableRegistrationsCount=5)])[-1]
         self.assertEqual((conflict['field'], conflict['decision']), ('registration_signal', 'review'))
@@ -395,6 +402,23 @@ class SourceChecks(unittest.TestCase):
         self.assertEqual(available[-1]['observed'], 'available_slots')
         with_missing = parse_russiarunning_api(json.dumps(dict(data, races=cases[:2])), baseline, code='Sample2027')
         self.assertEqual(with_missing[-1]['decision'], 'review')
+
+    def test_road_half_marathon_label_normalizes_known_precision_without_matching_a_trail(self):
+        baseline = {'dates': ['2027-04-03'] * 2, 'state': 'open', 'distances': [21.1],
+                    'slots': [{'km': 21.1, 'time': '09:00', 'date': '2027-04-03'}]}
+        row = {'name': 'Бег по шоссе 21,0975 км', 'code': 'half', 'distance': 21.097, 'disciplineCode': 'run',
+               'raceDate': '2027-04-03T09:00:00', 'isParticipantLimitReached': False,
+               'availableRegistrationsCount': None, 'hideAvailabilityParticipantsCount': True,
+               'registrationOpenDate': '2026-12-01T09:00:00', 'registrationCloseDate': '2027-04-02T20:00:00'}
+        event = {'code': 'Sample2027', 'beginDate': '2027-04-03T07:00:00', 'endDate': '2027-04-03T12:00:00'}
+        fields = parse_russiarunning_api(json.dumps(dict(event, races=[row])), baseline, code='Sample2027')
+        self.assertEqual([f['decision'] for f in fields if f['field'] == 'slot_start'], ['unchanged'])
+        self.assertEqual(fields[-1]['observed'], 'no_verified_availability')
+        self.assertIn('Остаток мест скрыт', fields[-1]['evidence'])
+        trail = dict(row, name='Лесной трейл 21,097 км', disciplineCode='trail')
+        fields = parse_russiarunning_api(json.dumps(dict(event, races=[trail])), baseline, code='Sample2027')
+        self.assertTrue(any(f['field'] == 'slot_start' and f.get('slot_km') == 21.097 for f in fields))
+        self.assertEqual(fields[-1]['decision'], 'review')
 
     def test_retry_is_limited_to_transient_errors(self):
         source = SOURCES[0]
