@@ -357,6 +357,8 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 .month-race:hover { border-color: currentColor; }
 .month-day-more { min-height: 24px; padding: 2px 5px; text-align: left; font-size: .75rem; font-weight: 650; }
 .catalog .month-view-message { margin-top: 8px; }
+.month-view-matches { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.month-view-matches button { min-height: 44px; }
 .month-view-hint { display: none; }
 .month-agenda { margin-top: 14px; padding: 8px; background: var(--trail-tint); }
 .month-agenda h3 { font-size: 1.06rem; }

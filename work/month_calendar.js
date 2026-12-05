@@ -3,6 +3,8 @@ const calendarToday=new Date();
 const agendaDateFormat=new Intl.DateTimeFormat('ru-RU',{
   weekday:'long',day:'numeric',month:'long',timeZone:'UTC'
 });
+const monthLocations=['в январе','в феврале','в марте','в апреле','в мае','в июне',
+  'в июле','в августе','в сентябре','в октябре','в ноябре','в декабре'];
 const monthPreviewLimit=2;
 let catalogMode=location.hash==='#calendar-month'?'month':'list';
 let calendarMonth=calendarToday.getFullYear()===calendarYear?calendarToday.getMonth()+1:1;
@@ -63,6 +65,28 @@ function monthDayCell(day,list) {
   cell.append(events);
   return cell;
 }
+function drawMonthMatches(list) {
+  const panel=get('month-view-matches');
+  const buttons=[];
+  if (!list.length) {
+    for (const [index, name] of months.entries()) {
+      const month=index+1;
+      if (month===calendarMonth) continue;
+      const count=matchingWithoutMonth.filter(race=>inMonth(race,month)).length;
+      if (!count) continue;
+      const button=make('button',{type:'button',class:'plain-button',
+        'aria-label':'Открыть месяц '+name+' · '+raceCount(count)},name+' · '+raceCount(count));
+      button.onclick=()=>{
+        selectCalendarMonth(month);
+        get('month-view-heading').focus();
+      };
+      buttons.push(button);
+    }
+  }
+  panel.replaceChildren(...buttons);
+  panel.hidden=buttons.length===0;
+  return buttons.length>0;
+}
 function drawMonthGrid(list) {
   const first=new Date(dayKey(calendarMonth,1));
   const offset=(first.getUTCDay()+6)%7;
@@ -96,17 +120,22 @@ function drawCatalog() {
   get('calendar-month').hidden=!monthly;
   let scope=visible;
   let rows=visible;
+  let otherMonths=false;
   if (monthly) {
     scope=visible.filter(race=>inMonth(race,calendarMonth));
     rows=agendaDay&&monthOf(agendaDay)===calendarMonth?racesOnDay(scope,agendaDay):[];
     if (!rows.length) agendaDay='';
     drawMonthGrid(scope);
+    otherMonths=drawMonthMatches(scope);
   }
+  drawFilterResults(visible.length,otherMonths);
   const agendaOpen=monthly&&Boolean(agendaDay);
   get('month-agenda').hidden=!agendaOpen;
   if (agendaOpen) get('month-agenda-heading').textContent=dayLabel(agendaDay);
   get('catalog-rows').hidden=monthly&&!agendaOpen;
-  get('result-count').textContent='Показано '+scope.length+' из '+races.length;
+  get('result-count').textContent=agendaOpen?dayLabel(agendaDay)+' · '+raceCount(rows.length):
+    monthly?raceCount(scope.length)+' '+monthLocations[calendarMonth-1]:
+    'Показано '+scope.length+' из '+races.length;
   const content=rows.map(raceRow);
   if (!monthly&&!rows.length) {
     content.push(make('p',{class:'empty'},quickFilters.has('supportPoint')?supportPointEmptyMessage():
@@ -128,16 +157,19 @@ function setCatalogMode(mode) {
   catalogMode=mode;
   drawCatalog();
 }
-function stepCalendarMonth(delta) {
-  const next=calendarMonth+delta;
-  if (next<1||next>12) return;
+function selectCalendarMonth(next) {
   calendarMonth=next;
   agendaDay='';
-  const previousFocus=document.activeElement;
   if (controls.month.value) {
     controls.month.value=String(next);
     refresh();
   } else drawCatalog();
+}
+function stepCalendarMonth(delta) {
+  const next=calendarMonth+delta;
+  if (next<1||next>12) return;
+  const previousFocus=document.activeElement;
+  selectCalendarMonth(next);
   if (previousFocus.disabled) get(delta<0?'month-next':'month-prev').focus({preventScroll:true});
 }
 get('catalog-view-list').onclick=()=>setCatalogMode('list');

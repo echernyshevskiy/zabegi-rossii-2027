@@ -120,13 +120,14 @@ __INTER_LICENSE__
 </div>
 <div id="calendar-month" hidden>
   <div class="month-view-toolbar">
-    <h3 id="month-view-heading" aria-live="polite"></h3>
+    <h3 id="month-view-heading" tabindex="-1" aria-live="polite"></h3>
     <div class="month-view-nav" role="group" aria-label="Переключение месяцев">
       <button class="plain-button" id="month-prev" type="button" aria-label="Предыдущий месяц" title="Предыдущий месяц"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg></button>
       <button class="plain-button" id="month-next" type="button" aria-label="Следующий месяц" title="Следующий месяц"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button>
     </div>
   </div>
   <p id="month-view-empty" class="month-view-message" hidden>В этом месяце нет забегов по выбранным фильтрам.</p>
+  <div id="month-view-matches" class="month-view-matches" role="group" aria-label="Совпадения в другие месяцы" hidden></div>
   <table class="month-view-grid" aria-labelledby="month-view-heading">
     <thead><tr><th scope="col" aria-label="Понедельник">Пн</th><th scope="col" aria-label="Вторник">Вт</th><th scope="col" aria-label="Среда">Ср</th><th scope="col" aria-label="Четверг">Чт</th><th scope="col" aria-label="Пятница">Пт</th><th scope="col" aria-label="Суббота">Сб</th><th scope="col" aria-label="Воскресенье">Вс</th></tr></thead>
     <tbody id="month-view-days"></tbody>
@@ -182,7 +183,7 @@ for (const name of [...raceOrganizers.values()].flat().sort(organizerOrder.compa
 }
 const map=get('map'), markers=get('markers');
 const regionPaths=new Map(), byId=new Map(races.map(race=>[race.id,race])), opened=new Set();
-let visible=races, counts=new Map(), selected=[], peekCode='';
+let visible=races, matchingWithoutMonth=races, counts=new Map(), selected=[], peekCode='';
 let pointFilter=null;
 let view={x:0,y:0,w:width,h:height}, drag=null, dragged=false, panFrame=0;
 let mapStop=null;
@@ -592,7 +593,8 @@ function raceRow(race) {
   if (race.km.length) {
     const list=make('ul',{class:'race-distances',role:'list'});
     const matches=distanceIsFiltered()?new Set(options.filter(option=>matchesSelectedCourse(race,option)).map(option=>option.km)):null;
-    for (const distance of race.km) {
+    const displayedDistances=matches?.size?race.km.filter(distance=>matches.has(distance)):race.km;
+    for (const distance of displayedDistances) {
       const label=distanceLabel(distance).replace(' ','\u00a0');
       const line=make('li');
       if (matches?.has(distance)) {
@@ -646,11 +648,11 @@ function drawMonths(base) {
 function refresh() {
   const {query,region,kind,organizer,month}=controls;
   const words=normal(query.value).split(/\s+/).filter(Boolean);
-  const base=races.filter(race=>(!pointFilter||pointFilter.ids.has(race.id))&&(!region.value||race.region===region.value)&&
+  matchingWithoutMonth=races.filter(race=>(!pointFilter||pointFilter.ids.has(race.id))&&(!region.value||race.region===region.value)&&
     (!kind.value||race.kind===kind.value)&&(!organizer.value||raceOrganizers.get(race.id).some(name=>organizerKey(name)===organizer.value))&&quickMatches(race)&&
     distanceMatch(race)&&
     words.every(word=>normal([race.name,race.place,race.org,names[race.region]].join(' ')).includes(word)));
-  visible=base.filter(race=>!month.value||inMonth(race,Number(month.value)));
+  visible=matchingWithoutMonth.filter(race=>!month.value||inMonth(race,Number(month.value)));
   counts=new Map();
   for (const race of visible) {
     const summary=counts.get(race.region)||emptyTotals();
@@ -674,9 +676,8 @@ function refresh() {
   peek(peekCode);
   drawMarkers();
   drawSelection();
-  drawMonths(base);
+  drawMonths(matchingWithoutMonth);
   drawFilterChips();
-  drawFilterResults(visible.length);
   drawCatalog();
 }
 for (const [i,month] of months.entries()) controls.month.append(make('option',{value:i+1},month));

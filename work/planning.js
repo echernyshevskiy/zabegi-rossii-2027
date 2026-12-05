@@ -231,16 +231,17 @@ get('back-to-filters').onclick=event=>{
   controls.query.focus({preventScroll:true});
   get('filters').scrollIntoView({block:'start'});
 };
-function drawFilterResults(count) {
+function drawFilterResults(count,otherMonths) {
   const found='В подборке '+raceCount(count);
-  const empty=quickFilters.has('supportPoint')?supportPointEmptyMessage():
+  const empty=otherMonths?'По этим фильтрам есть забеги в другие месяцы.':
+    quickFilters.has('supportPoint')?supportPointEmptyMessage():
     teamActivity===null&&(quickFilters.has('teamWant')||quickFilters.has('teamRun'))?
     'В этой выборке нет ваших отметок.':'По этим фильтрам забегов нет.';
   const text=!count?empty:count===races.length?found:found+' из '+races.length;
   const status=get('filter-results');
   if (status.textContent!==text) status.textContent=text;
-  get('show-results').hidden=!count;
-  get('undo-filter').hidden=!!count||!filterOrder.length;
+  get('show-results').hidden=!count&&!otherMonths;
+  get('undo-filter').hidden=!!count||otherMonths||!filterOrder.length;
 }
 get('undo-filter').onclick=()=>{
   const entry=activeFilters.get(filterOrder.at(-1));
@@ -513,21 +514,19 @@ function courseDetails(race,slots) {
   const caption=columns.length?'Дистанции и условия':'Дистанции';
   const wrapper=make('div',{class:'course-details',tabindex:0,'aria-label':caption});
   const table=make('table',{role:'table'});
-  const title=make('caption',{},caption);
   const filtered=distanceIsFiltered();
   const matches=option=>matchesSelectedCourse(race,option);
-  const sorted=filtered?[...slots].sort((a,b)=>Number(matches(b))-Number(matches(a))):slots;
-  if (filtered&&slots.some(matches)&&slots.some(option=>!matches(option))) {
-    title.append(make('span',{class:'course-filter-note'},'Подходящие дистанции в начале списка'));
-  }
+  const canCollapse=filtered&&slots.some(matches)&&slots.some(option=>!matches(option));
   const header=make('thead',{role:'rowgroup'}), heading=make('tr',{role:'row'}), body=make('tbody',{role:'rowgroup'});
+  const otherId='course-remaining-'+race.id;
+  const other=canCollapse?make('tbody',{role:'rowgroup',id:otherId,hidden:''}):null;
   const favorite=make('th',{scope:'col',role:'columnheader',class:'course-favorite'});
   favorite.textContent='Купил слот';
   heading.append(favorite,make('th',{scope:'col',role:'columnheader'},'Дистанция'),
     ...columns.map(([title])=>make('th',{scope:'col',role:'columnheader'},title)),
     make('th',{scope:'col',role:'columnheader'},'Календарь'));
   header.append(heading);
-  for (const option of sorted) {
+  for (const option of slots) {
     const match=filtered&&matches(option);
     const row=make('tr',{role:'row',class:match?'course-match':''});
     const favorite=make('td',{role:'cell',class:'course-favorite'});
@@ -548,9 +547,20 @@ function courseDetails(race,slots) {
     const calendar=make('td',{role:'cell',class:'course-calendar'});
     calendar.append(calendarButton(race,option));
     row.append(calendar);
-    body.append(row);
+    (other&&!match?other:body).append(row);
   }
-  table.append(title,header,body);
+  table.append(make('caption',{},caption),header,body);
+  if (other) {
+    const toggle=make('button',{type:'button',class:'plain-button course-disclosure',
+      'aria-expanded':'false','aria-controls':otherId},'Все дистанции');
+    toggle.onclick=()=>{
+      other.hidden=!other.hidden;
+      toggle.setAttribute('aria-expanded',String(!other.hidden));
+      toggle.textContent=other.hidden?'Все дистанции':'Свернуть остальные дистанции';
+    };
+    wrapper.append(toggle);
+    table.append(other);
+  }
   wrapper.append(table);
   return wrapper;
 }

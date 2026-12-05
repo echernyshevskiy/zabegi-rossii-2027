@@ -57,7 +57,7 @@
 .course-details caption{padding:5px 8px 2px}
 .matching-distance{color:var(--trail);background:var(--trail-tint);border-radius:3px;padding:0 2px;font-weight:700}
 .course-match{background:var(--trail-tint)}
-.course-filter-note{display:block;color:var(--muted);font-size:.75rem;font-weight:500}
+.course-disclosure{min-height:44px;margin:6px 8px 2px}
 .course-details th,.course-details td{text-align:left;vertical-align:top;padding:5px 8px;border-bottom:1px solid var(--line)}
 .course-details thead th{font-size:.72rem;color:var(--muted);white-space:nowrap}
 .course-details tbody tr:last-child th,.course-details tbody tr:last-child td{border-bottom:0}
