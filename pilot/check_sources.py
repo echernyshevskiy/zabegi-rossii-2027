@@ -842,6 +842,9 @@ def parse_reviewed_regulation(data, baseline, *, document):
     if revision['decision'] != 'unchanged':
         return [revision]
     fields = [revision]
+    if distances := document.get('distances_km'):
+        fields.append(make_field('distances_km', distances, baseline['distances'],
+                                 'Сверено по списку дистанций в положении 2027 года'))
     for fact in document['facts']:
         value = fact['value']
         slots = [slot for slot in baseline['slots']
@@ -849,7 +852,8 @@ def parse_reviewed_regulation(data, baseline, *, document):
                  and ('audience' not in fact or slot.get('audience', 'adult') == fact['audience'])]
         known = f"{value[:10]} {slots[0]['time']}" if len(slots) == 1 and slots[0].get('time') else None
         fields.append(dict(make_field(fact['field'], value, known, 'Сверено по программе положения 2027 года',
-                                      f"{fact['km']:g} км"), slot_code=fact['slot'], slot_km=fact['km']))
+                                      f"{fact['km']:g} км"), slot_code=fact['slot'], slot_km=fact['km'],
+                           slot_audience=fact.get('audience')))
     return fields
 
 
@@ -903,7 +907,8 @@ def configured_sources(baselines):
     )
     regulations = (
         Source(f'regulation-{key}', names[int(key)], document['url'], 'application/pdf',
-               partial(parse_reviewed_regulation, document=document), ('regulation_revision',))
+               partial(parse_reviewed_regulation, document=document),
+               ('regulation_revision',) + (('distances_km',) if 'distances_km' in document else ()))
         for key, document in reviewed_regulations().items() if int(key) in names
     )
     myrace = (

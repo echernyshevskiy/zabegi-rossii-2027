@@ -98,6 +98,8 @@ class ReviewQueueChecks(unittest.TestCase):
         document = dict(reviewed_regulations()['107'], sha256=sha256(content).hexdigest())
         baseline = self.baselines['Челябинский марафон']
         upper = parse_reviewed_regulation(content, baseline, document=document)
+        lengths = next(field for field in upper if field['field'] == 'distances_km')
+        self.assertEqual(lengths['decision'], 'unchanged')
         one_km = {field['slot_code']: field for field in upper if field.get('slot_km') == 1}
         self.assertEqual(one_km['1km']['baseline'], '2027-08-22 12:30')
         self.assertEqual(one_km['kids']['baseline'], '2027-08-22 13:00')

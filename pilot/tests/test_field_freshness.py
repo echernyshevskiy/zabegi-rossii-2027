@@ -101,3 +101,22 @@ class FieldFreshnessChecks(unittest.TestCase):
         individual = dict(legacy, slot_relay=False)
         latest = self.update(self.result(source, 5, individual), previous=state)
         self.assertEqual(race_cells(race, self.entries(latest, source), date(2026, 12, 5))[1], '04.12.2026')
+
+    def test_identical_lengths_keep_adult_and_child_confirmations_separate(self):
+        source = 'regulation-107'
+        race = self.baselines[self.sources[source].race]
+        race = dict(race, slots=[slot for slot in race['slots'] if slot['km'] == 1])
+
+        def timing(time, code, audience=None):
+            value = f'2027-08-22 {time}'
+            return dict(make_field('slot_start', value, value, 'PDF'), slot_km=1, slot_code=code,
+                        slot_audience=audience)
+
+        adult = timing('12:30', '1km', 'adult')
+        child = timing('13:00', 'kids', 'kids')
+        unknown = timing('13:00', 'kids')
+        partial = self.update(self.result(source, 4, adult, unknown))
+        self.assertEqual(race_cells(race, self.entries(partial, source), date(2026, 12, 5))[1],
+                         '04.12.2026 · 1 из 2')
+        full = self.update(self.result(source, 5, adult, child), previous=partial)
+        self.assertEqual(race_cells(race, self.entries(full, source), date(2026, 12, 5))[1], '05.12.2026')
