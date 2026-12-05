@@ -257,19 +257,30 @@ if (teamActivity!==null) {
 function optionKey(option) {
   return ShortlistStorage.optionKey(option);
 }
+function activeSavedRaces() {
+  if (!teamConfig||!teamReadState.hasKey) return savedRaces;
+  const records=new Map();
+  for (const mark of teamReadState.own||[]) {
+    const id=String(mark.raceId),entry=records.get(id)||{want:false,bought:new Set(),previous:[]};
+    if (mark.kind==='хочу') entry.want=true;
+    else entry.bought.add('distance:'+mark.distanceId);
+    records.set(id,entry);
+  }
+  return records;
+}
 function boughtOptions(race) {
-  const purchased=savedRaces.get(stableKey(race))?.bought;
+  const purchased=activeSavedRaces().get(stableKey(race))?.bought;
   return purchased?.size?raceOptions(race).filter(option=>purchased.has(optionKey(option))):[];
 }
 function wantedOptions(race) {
-  const entry=savedRaces.get(stableKey(race));
+  const entry=activeSavedRaces().get(stableKey(race));
   return entry?.want&&entry.previous.length?raceOptions(race).filter(option=>entry.previous.includes(optionKey(option))):[];
 }
-function raceIsSaved(race) {return savedRaces.get(stableKey(race))?.want===true||boughtOptions(race).length>0;}
+function raceIsSaved(race) {return activeSavedRaces().get(stableKey(race))?.want===true||boughtOptions(race).length>0;}
 function shortlistEntries() {
   const want=[], bought=[];
   for (const race of races) {
-    if (savedRaces.get(stableKey(race))?.want) want.push({race,option:null});
+    if (activeSavedRaces().get(stableKey(race))?.want) want.push({race,option:null});
     for (const option of boughtOptions(race)) bought.push({race,option});
   }
   return {want,bought};
@@ -292,6 +303,7 @@ function updateTeamPreview(race) {
   }
 }
 function toggleSaved(race,option) {
+  if (teamConfig&&teamReadState.hasKey) return toggleTeamSaved(race,option);
   const key=stableKey(race);
   const selection=optionKey(option);
   const entry=savedRaces.get(key)||{want:false,bought:new Set(),previous:[]};
@@ -343,13 +355,14 @@ function makeSaveButton(race,option=null) {
 }
 function renderSaveButton(button,race) {
   const option=button.dataset.option;
-  const record=savedRaces.get(stableKey(race));
+  const record=activeSavedRaces().get(stableKey(race));
   const saved=option===undefined?record?.want===true:!!record?.bought.has(option);
   button.classList.toggle('is-saved',saved);
   if (option===undefined) button.setAttribute('aria-label','Хочу пробежать · '+race.name);
   button.title=option===undefined?(saved?'Убрать из «Хочу пробежать»':'Хочу пробежать'):
     (saved?'Снять отметку о покупке':'Купил слот');
   button.setAttribute('aria-pressed',String(saved));
+  if (teamConfig&&teamReadState.hasKey) renderTeamSaveButton(button,race);
 }
 function savedDate(race,option) {
   return slotSchedule(option||{})||dateText(race);

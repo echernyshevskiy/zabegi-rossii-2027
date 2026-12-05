@@ -1,4 +1,4 @@
-// Только чтение общих данных. Ключ и пояснение — отдельно от локального избранного.
+// Общие отметки. Секрет ключа остаётся внутри переходника, запросы не ставятся в офлайн-очередь.
 const TeamRead=(()=>{
   const keyName='russia-races-2027-team-key-v1',introName='russia-races-2027-team-privacy-v1';
   const validKey=value=>typeof value==='string'&&/^[a-f0-9]{64}$/.test(value);
@@ -47,13 +47,28 @@ const TeamRead=(()=>{
       if (!data.me||!positive(data.me.id)||typeof data.me.nick!=='string'||data.me.nick.length>200) throw Error('identity');
       me={id:data.me.id,nick:data.me.nick};
     } else if (data.me||data.own) throw Error('public_identity');
-    // Точки поддержки подключаются отдельно на этапе 5. Здесь их не показываем.
-    return {races,me};
+    const own=[];
+    if (privateRead&&data.own!==undefined) {
+      if (!Array.isArray(data.own)) throw Error('own');
+      const seen=new Set();
+      for (const mark of data.own) {
+        if (!mark||!positive(mark.raceId)||!['хочу','купил'].includes(mark.kind)||
+          (mark.kind==='купил'?!positive(mark.distanceId):mark.distanceId!==null)) throw Error('own_mark');
+        const token=mark.raceId+':'+mark.kind+':'+mark.distanceId;
+        if (seen.has(token)) throw Error('own_duplicate');
+        seen.add(token);own.push({raceId:mark.raceId,kind:mark.kind,distanceId:mark.distanceId});
+      }
+    }
+    // Точки поддержки подключаются отдельно на этапе 5.
+    return {races,me,own,writable:privateRead&&Array.isArray(data.own)};
   }
   function create(options) {
     const {endpoint,storage,location,history,fetch:fetcher,onChange=()=>{},now=Date.now,
-      setTimer=setTimeout,clearTimer=clearTimeout,Controller=AbortController}=options;
+      setTimer=setTimeout,clearTimer=clearTimeout,Controller=AbortController,uuid=()=>crypto.randomUUID()}=options;
     let key=null,intro=false,persistent=true,phase='idle',snapshot=null,accessError='',generation=0,pending=null,controller=null;
+    let own=[],memberId=null,writing=false;
+    const operations=new Map();
+    const token=mark=>mark.raceId+':'+mark.kind+':'+(mark.distanceId??null);
     function save(name,value) {try {if (value===null) storage.removeItem(name);else storage.setItem(name,value);return true;} catch {persistent=false;return false;}}
     function stored(name) {try {return storage.getItem(name);} catch {persistent=false;return null;}}
     if (endpoint) {
@@ -70,11 +85,24 @@ const TeamRead=(()=>{
       }
       intro=Boolean(key)&&stored(introName)!=='yes';
     }
-    function state() {return {enabled:Boolean(endpoint),phase,me:snapshot?.me||null,snapshot,
+    function state() {return {enabled:Boolean(endpoint),phase,me:snapshot?.me||null,snapshot,own,memberId,writing,
+      operations:[...operations.values()].map(({mark,status,message})=>({mark,status,message})),
       hasKey:Boolean(key),intro,persistent,accessError};}
+    function accept(data,privateRead) {
+      const next=normalize(data,privateRead);
+      if (privateRead&&memberId!==null&&next.me.id!==memberId) throw Error('identity_changed');
+      snapshot=next;own=next.own;memberId=next.me?.id??null;phase='ready';
+    }
+    function revoke(error) {
+      key=null;snapshot=null;own=[];memberId=null;intro=false;operations.clear();
+      save(keyName,null);save(introName,null);
+      accessError=error==='inactive'?'Ваш доступ отключён. Обратитесь к владельцу.':'Личная ссылка недействительна. Попросите новую у владельца.';
+      phase='unavailable';
+    }
     function notify() {onChange(state());}
     async function refresh() {
       if (!endpoint) return;
+      if (writing) return;
       if (pending) return pending;
       const id=++generation,readKey=key;
       phase='loading';notify();
@@ -91,11 +119,9 @@ const TeamRead=(()=>{
           const data=await response.json();
           if (id!==generation) return;
           if (data?.ok===false&&['invalid_key','inactive'].includes(data.error)&&readKey) {
-            key=null;snapshot=null;intro=false;save(keyName,null);save(introName,null);
-            accessError=data.error==='inactive'?'Ваш доступ отключён. Обратитесь к владельцу.':'Личная ссылка недействительна. Попросите новую у владельца.';
-            phase='unavailable';publicFallback=true;
+            revoke(data.error);publicFallback=true;
           } else {
-            snapshot=normalize(data,Boolean(readKey));phase='ready';
+            accept(data,Boolean(readKey));
           }
         } catch {
           if (id!==generation) return;
@@ -112,13 +138,60 @@ const TeamRead=(()=>{
     }
     function logout() {
       ++generation;controller?.abort();pending=null;controller=null;
-      key=null;snapshot=null;intro=false;accessError='';
+      key=null;snapshot=null;own=[];memberId=null;writing=false;operations.clear();intro=false;accessError='';
       if (!save(keyName,null)) accessError='Не удалось удалить сохранённый ключ из браузера. Не используйте личную ссылку на общем устройстве до удаления ключа.';
       save(introName,null);
       phase='idle';notify();return refresh();
     }
+    async function write(mark,{retry=false}={}) {
+      if (!endpoint||!key||memberId===null||writing) return false;
+      if (!positive(mark.raceId)||!['хочу','купил'].includes(mark.kind)||!['поставить','снять'].includes(mark.state)||
+        (mark.kind==='купил'?!positive(mark.distanceId):mark.distanceId!=null)) return false;
+      const name=token(mark),previous=operations.get(name);
+      // После неопределённого ответа повторяем прежнее тело и UUID, не переворачиваем состояние.
+      let operation=previous;
+      if (previous?.status==='error'&&!retry) return false;
+      if (!retry) {
+        if (!snapshot?.writable||phase!=='ready') return false;
+        const clean={raceId:mark.raceId,kind:mark.kind,distanceId:mark.distanceId??null,state:mark.state};
+        operation={mark:clean,body:JSON.stringify({protocol:'team-marks-v1',key,requestId:uuid(),...clean}),status:'saving',message:''};
+        operations.set(name,operation);
+      } else if (!operation||operation.status!=='error') return false;
+      const id=++generation;
+      controller?.abort();pending=null;
+      writing=true;operation.status='saving';operation.message='Сохраняется…';notify();
+      const activeController=new Controller();controller=activeController;
+      const timer=setTimer(()=>activeController.abort(),20000);
+      let fallback=false,success=false;
+      try {
+        const response=await fetcher(endpoint,{method:'POST',mode:'cors',credentials:'omit',redirect:'follow',cache:'no-store',
+          headers:{'Content-Type':'text/plain;charset=UTF-8'},body:operation.body,signal:activeController.signal});
+        if (!response.ok) throw Error('http');
+        const data=await response.json();
+        if (id!==generation) return false;
+        if (data?.ok===false&&['invalid_key','inactive'].includes(data.error)) {revoke(data.error);fallback=true;}
+        else {
+          const receipt=data?.receipt,request=JSON.parse(operation.body);
+          if (!data?.ok) {
+            operation.message=data?.error==='rate_limit'?'Не удалось сохранить. Подождите минуту и повторите.':
+              ['invalid_race','invalid_distance'].includes(data?.error)?'Не удалось сохранить. Обновите страницу и проверьте дистанцию.':'Не удалось сохранить. Повторите запрос.';
+            throw Error('rejected');
+          }
+          if (!receipt||['requestId','raceId','kind','distanceId','state'].some(field=>receipt[field]!==request[field])) throw Error('receipt');
+          accept(data,true);operations.delete(name);success=true;
+        }
+      } catch {
+        if (id!==generation) return false;
+        operation.status='error';
+        if (!operation.message||operation.message==='Сохраняется…') operation.message='Не удалось сохранить. Ответ не получен; повторите тот же запрос.';
+      } finally {
+        clearTimer(timer);
+        if (id===generation) {writing=false;controller=null;notify();if (fallback) await refresh();}
+      }
+      return success;
+    }
     function acknowledge() {intro=false;save(introName,'yes');notify();}
-    return {state,refresh,logout,acknowledge};
+    return {state,refresh,logout,acknowledge,write};
   }
   return {keyName,introName,takeLink,normalize,create};
 })();

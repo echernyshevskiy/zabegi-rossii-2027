@@ -245,7 +245,9 @@ account = '''<div class="team-account" aria-label="Общие отметки к�
   <div class="team-account-line"><p id="team-identity">Общие отметки команды</p><button id="team-logout" class="plain-button" type="button" hidden>Выйти</button></div>
   <p id="team-status" class="team-status" role="status">Загружаем общие отметки…</p>
   <button id="team-retry" class="plain-button" type="button" hidden>Повторить чтение</button>
-  <p class="team-local-note">Сердечко и «Купил слот» пока сохраняют отметки только на этом устройстве.</p>
+  <p id="team-save-mode" class="team-local-note">Без личной ссылки отметки сохраняются только на этом устройстве.</p>
+  <div id="team-write-status" class="team-write-status" role="status"></div>
+  <section id="team-transfer" class="team-transfer" aria-label="Перенос отметок с устройства" hidden></section>
   <div id="team-privacy" class="team-privacy" hidden><p>Ваш ник и отметки видят участники команды со своими ссылками. Посетители без ссылки видят только количество. Ссылка — ваш ключ: не пересылайте её. Если потеряли или переслали — попросите новую у владельца.</p><button id="team-privacy-ok" class="plain-button" type="button">Понятно</button></div>
 </div>'''
 assert text.count('__TEAM_ACCOUNT_HTML__') == 1
@@ -260,6 +262,7 @@ text = text.replace('__DATA_DATE__', updated.isoformat()).replace(
 for marker,filename in [('__TERRITORY_CSS__','territory.css'),('__PLANNING_CSS__','planning.css'),
                         ('__SHORTLIST_STORAGE_JS__','shortlist_storage.js'),
                         ('__TEAM_ACTIVITY_JS__','team_activity.js'),('__TEAM_UI_JS__','team_ui.js'),
+                        ('__TEAM_TRANSFER_JS__','team_transfer.js'),
                         ('__PLANNING_JS__','planning.js'),('__MONTH_CALENDAR_JS__','month_calendar.js'),
                         ('__INTER_LICENSE__','territory-inter-license.txt')]:
     assert text.count(marker)==1, marker
