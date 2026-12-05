@@ -241,17 +241,17 @@ text=(WORK/'report.template.html').read_text(encoding='utf-8-sig')
 for marker, value in {'__RECORDS__':records,'__LEGACY_RACE_IDS__':legacy_ids,'__TEAM_ACTIVITY__':None,'__TEAM_CONFIG__':team_config,'__REGIONS__':names,'__SHAPES__':shapes,'__GRID__':grid,'__SIZE__':[width,height]}.items():
     assert text.count(marker)==1, marker
     text=text.replace(marker,js(value))
-account = '''<div class="team-account" aria-label="Общие отметки команды">
-  <div class="team-account-line"><p id="team-identity">Общие отметки команды</p><button id="team-logout" class="plain-button" type="button" hidden>Выйти</button></div>
+account = '''<div id="team-account" class="team-account" aria-label="Участник календаря" hidden>
+  <div id="team-account-line" class="team-account-line" hidden><p id="team-identity"></p><button id="team-logout" class="plain-button" type="button" hidden>Выйти</button></div>
   <p id="team-status" class="team-status" role="status">Загружаем общие отметки…</p>
   <button id="team-retry" class="plain-button" type="button" hidden>Повторить чтение</button>
-  <p id="team-save-mode" class="team-local-note">Без личной ссылки отметки сохраняются только на этом устройстве.</p>
   <div id="team-write-status" class="team-write-status" role="status"></div>
   <section id="team-transfer" class="team-transfer" aria-label="Перенос отметок с устройства" hidden></section>
   <div id="team-privacy" class="team-privacy" hidden><p>Ваш ник и отметки видят участники команды со своими ссылками. Посетители без ссылки видят только количество. Ссылка — ваш ключ: не пересылайте её. Если потеряли или переслали — попросите новую у владельца.</p><button id="team-privacy-ok" class="plain-button" type="button">Понятно</button></div>
 </div>'''
 assert text.count('__TEAM_ACCOUNT_HTML__') == 1
 text = text.replace('__TEAM_ACCOUNT_HTML__', account if team_config else '')
+text = text.replace('__TEAM_SHORTLIST_NOTE__', '<p id="team-shortlist-note">Войдите по личной ссылке, чтобы сохранять отметки между устройствами.</p>' if team_config else '')
 proposal_button = '<button id="proposal-open" type="button" class="plain-button" aria-controls="proposal-panel" aria-expanded="false">Предложить забег</button>'
 proposal_fallback = '<a class="catalog-proposal" href="https://github.com/echernyshevskiy/zabegi-rossii-2027/issues/new?template=race.yml" target="_blank" rel="noopener">Забега нет в списке - добавить <span class="sr-only">через GitHub (новая вкладка)</span></a>'
 text = text.replace('__PROPOSAL_BUTTON__', proposal_button if team_config else proposal_fallback)
