@@ -13,6 +13,7 @@ __INTER_LICENSE__
 -->
 </head>
 <body>
+<div class="page-scroll">
 <header id="page-top">
   <div class="mast">
     <div class="wrap mast-inner">
@@ -147,6 +148,7 @@ __INTER_LICENSE__
 </section>
 <p id="save-notice" class="sr-only" role="status"></p>
 </main>
+</div>
 <button class="plain-button back-to-top" type="button" id="back-to-top" aria-label="В начало страницы" title="В начало страницы" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4m-5 5 5-5 5 5"/></svg></button>
 <svg width="0" height="0" class="icon-definitions" aria-hidden="true">
   <defs>
@@ -708,7 +710,7 @@ __MONTH_CALENDAR_JS__
 const backToTop=get('back-to-top');
 backToTop.onclick=()=>{
   get('page-title').focus({preventScroll:true});
-  window.scrollTo(0,0);
+  get('page-top').scrollIntoView({block:'start'});
 };
 const topObserver=new IntersectionObserver(([entry])=>{backToTop.hidden=entry.isIntersecting;});
 topObserver.observe(get('page-top'));
