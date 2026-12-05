@@ -1,0 +1,116 @@
+// Подготовку запускают в редакторе. Выдачу ссылки — только из меню таблицы.
+function setupTeam() {
+  return teamLocked_(function () {
+    const p = teamProps_();
+    const salt = p.getProperty('TEAM_SALT');
+    if (!salt || salt.length < 24 || salt.length > 200 || salt !== salt.trim()) {
+      throw new Error('В настройках проекта задайте TEAM_SALT: случайную строку длиной 24–200 символов.');
+    }
+    const pin = teamHash_(salt, 'salt-check');
+    if (p.getProperty('TEAM_SALT_FINGERPRINT') && p.getProperty('TEAM_SALT_FINGERPRINT') !== pin) {
+      throw new Error('Соль изменилась. Верните прежнее значение TEAM_SALT: иначе личные ссылки перестанут работать.');
+    }
+    const book = SpreadsheetApp.getActiveSpreadsheet();
+    if (!book) throw new Error('Откройте Apps Script через «Расширения» в рабочей тестовой таблице.');
+    if (p.getProperty('TEAM_SPREADSHEET_ID') && p.getProperty('TEAM_SPREADSHEET_ID') !== book.getId()) {
+      throw new Error('Скрипт уже связан с другой таблицей. Используйте отдельный проект для новой таблицы.');
+    }
+    for (const type of Object.keys(TEAM_SHEETS)) {
+      const [name, headers] = TEAM_SHEETS[type];
+      let sheet = book.getSheetByName(name);
+      if (!sheet) sheet = book.insertSheet(name);
+      if (sheet.getLastRow() === 0) sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
+      else if (JSON.stringify(sheet.getRange(1, 1, 1, headers.length).getValues()[0]) !== JSON.stringify(headers)) {
+        throw new Error('Другие заголовки листа «' + name + '». Данные не удалены; проверьте структуру.');
+      }
+      sheet.setFrozenRows(1);
+      sheet.getRange(1, 1, 1, headers.length).setFontWeight('bold');
+      const description = 'Забеги: защита от случайной правки';
+      let protection = sheet.getProtections(SpreadsheetApp.ProtectionType.SHEET).find(item => item.getDescription() === description);
+      if (!protection) protection = sheet.protect().setDescription(description);
+      protection.setWarningOnly(true);
+      const count = sheet.getMaxRows() - 1;
+      if (type === 'people') {
+        protection.setUnprotectedRanges([sheet.getRange(2, 2, count, 1), sheet.getRange(2, 4, count, 1)]);
+        sheet.getRange(2, 4, count, 1).setDataValidation(SpreadsheetApp.newDataValidation()
+          .requireValueInList(['да', 'нет'], true).setAllowInvalid(false).build());
+        sheet.getRange(2, 5, count, 2).setNumberFormat('dd.mm.yyyy hh:mm:ss');
+      } else if (type === 'points') {
+        protection.setUnprotectedRanges([sheet.getRange(2, 1, count, headers.length)]);
+        sheet.getRange(2, 7, count, 1).setDataValidation(SpreadsheetApp.newDataValidation()
+          .requireValueInList(['да', 'нет'], true).setAllowInvalid(false).build());
+      } else protection.setUnprotectedRanges([]);
+      if (type === 'marks') sheet.getRange(2, 5, count, 1).setNumberFormat('dd.mm.yyyy hh:mm:ss');
+      if (type === 'journal') sheet.getRange(2, 7, count, 1).setNumberFormat('dd.mm.yyyy hh:mm:ss');
+    }
+    const overview = teamSheet_(book, 'overview');
+    // Одноаргументные формулы без разделителей: работают и в русской локали таблицы.
+    const metrics = [
+      ['Участников всего', "=COUNTA('Участники'!B2:B)"],
+      ['Участников хотя бы с одной отметкой', '=SUMPRODUCT((\'Участники\'!A2:A1000<>"")*(COUNTIF(\'Отметки\'!B2:B,\'Участники\'!A2:A1000)>0))'],
+      ['Изменений отметок за последние 7 дней', '=SUMPRODUCT((\'Журнал\'!G2:G>=NOW()-7)*(\'Журнал\'!I2:I="готово")*(\'Журнал\'!J2:J="да"))'],
+      ['Действующих отметок «хочу»', '=SUMPRODUCT((\'Отметки\'!C2:C="хочу")*1)'],
+      ['Действующих отметок «купил»', '=SUMPRODUCT((\'Отметки\'!C2:C="купил")*1)']
+    ];
+    overview.getRange(2, 1, metrics.length, 1).setValues(metrics.map(m => [m[0]]));
+    // COUNTIF имеет два аргумента; разделитель выбирается по локали.
+    const locale = book.getSpreadsheetLocale();
+    const semicolon = /^(ru|uk|be|de|fr|it|es|pt|pl|nl|tr|fi|sv|da|no|cs|sk|hu|ro|bg|el|et|lv|lt)(_|$)/i.test(locale);
+    overview.getRange(2, 2, metrics.length, 1).setFormulas(metrics.map(m => [semicolon ? m[1].replaceAll(',', ';') : m[1]]));
+    p.setProperties({ TEAM_SPREADSHEET_ID: book.getId(), TEAM_SALT_FINGERPRINT: pin,
+      TEAM_MODE: p.getProperty('TEAM_MODE') || 'test',
+      TEAM_SITE_URL: p.getProperty('TEAM_SITE_URL') || 'https://echernyshevskiy.github.io/zabegi-rossii-2027/' });
+    teamInvalidate_();
+    SpreadsheetApp.flush();
+    return 'Таблица готова. Обновите вкладку таблицы, чтобы появилось меню «Забеги».';
+  });
+}
+function onOpen() {
+  SpreadsheetApp.getUi().createMenu('Забеги').addItem('Выдать ссылку', 'issueTeamLink')
+    .addItem('Обновить сводку для сайта', 'refreshTeamSummary').addToUi();
+}
+function refreshTeamSummary() { teamInvalidate_(); }
+function issueTeamLink() {
+  // Получить UI ДО изменения ключа. При запуске из неподходящего контекста доступ не теряется.
+  const ui = SpreadsheetApp.getUi();
+  const link = teamLocked_(function () {
+    const config = teamConfig_();
+    const book = SpreadsheetApp.getActiveSpreadsheet();
+    if (!book || book.getId() !== config.bookId) throw new Error('Откройте нужную таблицу и выберите строку участника.');
+    const range = book.getActiveRange();
+    if (!range || range.getSheet().getName() !== 'Участники' || range.getRow() < 2 || range.getNumRows() !== 1) {
+      throw new Error('На листе «Участники» выберите одну строку с ником.');
+    }
+    const sheet = range.getSheet();
+    const row = range.getRow();
+    const data = sheet.getRange(row, 1, 1, 6).getValues()[0];
+    const nick = String(data[1]).trim();
+    if (!nick || nick.length > 40 || /[\x00-\x1f]/.test(nick) || sheet.getRange(row, 2).getFormula()) {
+      throw new Error('Введите ник обычным текстом: от 1 до 40 символов.');
+    }
+    if (data[3] && data[3] !== 'да') throw new Error('Сначала поставьте «да» в колонке «Активен».');
+    const people = teamPeople_(book);
+    let id = data[0];
+    if (!id) {
+      id = Math.max(Number(teamProps_().getProperty('TEAM_NEXT_PARTICIPANT_ID')) || 1,
+        ...people.filter(p => TeamCore.id(p.id)).map(p => p.id + 1));
+      teamProps_().setProperty('TEAM_NEXT_PARTICIPANT_ID', String(id + 1));
+    }
+    if (!TeamCore.id(id)) throw new Error('Некорректный номер участника. Не меняйте служебную колонку.');
+    const site = teamProps_().getProperty('TEAM_SITE_URL');
+    if (!/^https:\/\/[^\s?#]+\/$/.test(site)) throw new Error('TEAM_SITE_URL должен быть HTTPS-адресом календаря без # и параметров, с / на конце.');
+    const key = (Utilities.getUuid() + Utilities.getUuid()).replaceAll('-', '').toLowerCase();
+    const now = new Date();
+    sheet.getRange(row, 1, 1, 6).setValues([[id, nick, teamHash_(key, config.salt), 'да', data[4] || now, now]]);
+    SpreadsheetApp.flush();
+    teamInvalidate_();
+    return site + '#key=' + key;
+  });
+  // Только одна выдача; ни журналирования, ни сохранения исходного ключа.
+  const escaped = link.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+  const html = HtmlService.createHtmlOutput('<p>Скопируйте личную ссылку и сохраните у себя. Повторно её показать нельзя — только выдать новую.</p>' +
+    '<textarea readonly aria-label="Личная ссылка" style="width:100%;height:100px">' + escaped + '</textarea>' +
+    '<p>Пока не завершены этапы 3–4, календарь ещё не использует эти ссылки. Сейчас выдавайте их только тестовым участникам.</p>')
+    .setWidth(560).setHeight(280);
+  ui.showModalDialog(html, 'Личная ссылка — показывается один раз');
+}
