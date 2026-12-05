@@ -3,14 +3,15 @@ const vm = require('node:vm');
 const path = require('node:path');
 const crypto = require('node:crypto');
 
-function harness() {
-  const state = { now: 1800000000000, busy: false, locked: false, fetches: [], fail: null, logs: [], ui: false };
+function harness(options = {}) {
+  const state = { now: 1800000000000, busy: false, locked: false, fetches: [], fail: null, logs: [], ui: false, calls: [] };
   const props = { TEAM_SALT: crypto.randomUUID() };
   const cache = new Map();
   class Range {
     constructor(sheet, row, col, rows = 1, cols = 1) { Object.assign(this, { sheet, row, col, rows, cols }); }
-    getValues() { return Array.from({ length: this.rows }, (_, i) => Array.from({ length: this.cols }, (_, j) => this.sheet.cells[this.row - 1 + i]?.[this.col - 1 + j] ?? '')); }
+    getValues() { state.calls.push({ method: 'getValues', sheet: this.sheet.name }); return Array.from({ length: this.rows }, (_, i) => Array.from({ length: this.cols }, (_, j) => this.sheet.cells[this.row - 1 + i]?.[this.col - 1 + j] ?? '')); }
     setValues(values) {
+      state.calls.push({ method: 'setValues', sheet: this.sheet.name });
       if (state.fail && state.fail(this)) { state.fail = null; throw new Error('internal-id-secret'); }
       for (let i = 0; i < this.rows; i++) {
         const row = this.row - 1 + i;
@@ -32,7 +33,7 @@ function harness() {
   class Sheet {
     constructor(name) { this.name = name; this.cells = []; this.protections = []; }
     getName() { return this.name; }
-    getLastRow() { let n = this.cells.length; while (n && !(this.cells[n - 1] || []).some(v => v !== '' && v != null)) n--; return n; }
+    getLastRow() { state.calls.push({ method: 'getLastRow', sheet: this.name }); let n = this.cells.length; while (n && !(this.cells[n - 1] || []).some(v => v !== '' && v != null)) n--; return n; }
     getMaxRows() { return this.maxRows || 1000; }
     insertRowsAfter(after, count) { this.maxRows = after + count; }
     getRange(...args) { return new Range(this, ...args); }
@@ -47,17 +48,20 @@ function harness() {
     deleteRow(row) { this.cells.splice(row - 1, 1); }
   }
   const sheets = new Map();
-  const book = { getId: () => 'test-book', getSheetByName: name => sheets.get(name) || null,
+  const book = { getId: () => 'test-book', getSheetByName: name => { state.calls.push({ method: 'getSheetByName' }); return sheets.get(name) || null; },
     insertSheet(name) { const s = new Sheet(name); sheets.set(name, s); return s; },
     getSpreadsheetLocale: () => 'ru_RU', getActiveRange: () => state.selection };
-  const properties = { getProperty: k => props[k] ?? null, setProperty(k, v) { props[k] = String(v); return this; },
+  const properties = { getProperty: k => { state.calls.push({ method: 'getProperty' }); return props[k] ?? null; }, setProperty(k, v) {
+      state.calls.push({ method: 'setProperty' });
+      if (state.failProperty && state.failProperty(k, v)) { state.failProperty = null; throw Error('property-secret'); }
+      props[k] = String(v); return this; },
     setProperties(values) { Object.assign(props, values); return this; }, deleteProperty(k) { delete props[k]; return this; } };
   class TestDate extends Date { constructor(...args) { super(...(args.length ? args : [state.now])); } static now() { return state.now; } }
   const ctx = vm.createContext({ Date: TestDate,
     console: { log: v => state.logs.push(v) },
     PropertiesService: { getScriptProperties: () => properties },
-    SpreadsheetApp: { getActiveSpreadsheet: () => book, openById: id => { if (id !== 'test-book') throw Error('book'); return book; },
-      flush() {}, ProtectionType: { SHEET: 'sheet' },
+    SpreadsheetApp: { getActiveSpreadsheet: () => book, openById: id => { state.calls.push({ method: 'openById' }); if (id !== 'test-book') throw Error('book'); return book; },
+      flush() { state.calls.push({ method: 'flush' }); if (state.failFlush && state.failFlush()) { state.failFlush = null; throw Error('flush-secret'); } }, ProtectionType: { SHEET: 'sheet' },
       newDataValidation() { return { requireValueInList() { return this; }, setAllowInvalid() { return this; }, build() { return {}; } }; },
       getUi() {
         if (!state.ui) throw Error('Cannot call SpreadsheetApp.getUi() from this context.');
@@ -73,7 +77,7 @@ function harness() {
     UrlFetchApp: { fetch(url, options) { state.fetches.push({ url, options }); return state.fetch(url, options); } }
   });
   for (const file of ['Logic.gs', 'Web.gs', 'Owner.gs', 'Acceptance.gs']) {
-    vm.runInContext(fs.readFileSync(path.join(__dirname, '../apps_script', file), 'utf8'), ctx, { filename: file });
+    vm.runInContext(file === 'Web.gs' && options.webSource || fs.readFileSync(path.join(__dirname, '../apps_script', file), 'utf8'), ctx, { filename: file });
   }
   ctx.setupTeam();
   const decode = output => JSON.parse(output.getContent());
