@@ -1,6 +1,6 @@
 # Очередь проверки календаря
 
-Требуют решения — **45**. Одобрены — **0**.
+Требуют решения — **46**. Одобрены — **0**.
 
 Для решения нужны ID и полная ревизия записи из queue.json. Поле last_seen показывает последнюю сверку.
 
@@ -40,6 +40,7 @@
 | 2027-09-04 · Пермский марафон | Состав дистанций | — | Среди слотов отсутствуют дистанции или варианты из календаря, км: 21.1 ([russiarunning-128](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Permskiymarafon2027)) · Среди слотов отсутствуют дистанции или варианты из календаря, км: 21.1 | 2026-12-05 | 128:lineup:event |
 | 2027-09-18 · Ночной забег «Европа — Азия» | Состав дистанций | — | Среди слотов отсутствуют дистанции или варианты из календаря, км: 3 ([russiarunning-58](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegLaserNightRun2027)) · Среди слотов отсутствуют дистанции или варианты из календаря, км: 3 | 2026-12-05 | 58:lineup:event |
 | 2027-10-03 · Осенний Павловский забег | Состав дистанций | — | Среди слотов отсутствуют дистанции или варианты из календаря, км: 21.1 ([russiarunning-79](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OsenniyPavlovskiyzabeg2027)) · Среди слотов отсутствуют дистанции или варианты из календаря, км: 21.1 | 2026-12-05 | 79:lineup:event |
+| 2027-10-03 · Осенний Павловский забег | Время старта · ПОЛУМАРАФОН | 2027-10-03 10:40 | 2027-10-03 09:00 ([russiarunning-79](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OsenniyPavlovskiyzabeg2027)) · 21km: 21.097 км, raceDate=2027-10-03T09:00:00 | 2026-12-05 | 79:slot_start:21km |
 | 2027-10-03 · Осенний Павловский забег | Время старта · 3 КМ | 2027-10-03 10:40 | 2027-10-03 09:00 ([russiarunning-79](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OsenniyPavlovskiyzabeg2027)) · 3km: 3 км, raceDate=2027-10-03T09:00:00 | 2026-12-05 | 79:slot_start:3km |
 
 ## Новые старты
