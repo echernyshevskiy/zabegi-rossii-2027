@@ -114,17 +114,18 @@ function renderTeamState(state) {
     [id,{want:race.want.count,run:race.run.count}]));
   const identity=get('team-identity'),status=get('team-status');
   identity.textContent=state.me?'Вы: '+state.me.nick:state.hasKey?
-    (state.phase==='loading'?'Проверяем личную ссылку…':'Вход по личной ссылке'):'Общие отметки команды';
+    (state.phase==='loading'?'Проверяем личную ссылку…':'Вход по личной ссылке'):'';
+  get('team-account-line').hidden=!state.hasKey;
+  get('team-shortlist-note').hidden=state.hasKey;
   get('team-logout').hidden=!state.hasKey;
   get('team-privacy').hidden=!state.intro;
   const message=state.phase==='unavailable'?'Общие отметки временно недоступны':
-    state.phase==='loading'?'Обновляем общие отметки…':state.me?'Ники видны участникам команды.':'Посетителям без личной ссылки видны только количества.';
+    state.phase==='loading'?'Обновляем общие отметки…':'';
   status.textContent=[state.accessError,message,!state.persistent&&state.hasKey?
     'Браузер не разрешил сохранить ключ: личную ссылку нужно будет открыть заново после закрытия вкладки.':''].filter(Boolean).join(' ');
+  status.hidden=!status.textContent;
+  get('team-account').hidden=!state.hasKey&&!status.textContent&&!state.intro;
   get('team-retry').hidden=state.phase!=='unavailable';
-  get('team-save-mode').textContent=state.hasKey?
-    'Ваши отметки сохраняются в общей таблице после подтверждения.':
-    'Без личной ссылки отметки сохраняются только на этом устройстве.';
   get('team-write-status').replaceChildren(teamWriteFeedback());
   if (state.hasKey&&state.phase==='unavailable') get('team-write-status').append(make('p',{},'Не удалось сохранить: сначала восстановите чтение общих отметок.'));
   const previous=document.activeElement;
