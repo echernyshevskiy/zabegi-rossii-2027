@@ -439,6 +439,19 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 .links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .empty { padding-block: 22px; font-size: 1rem !important; }
 
+.site-footer { border-block-start: 1px solid var(--line); background: var(--soft); }
+.site-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px clamp(24px, 6vw, 80px);
+  padding-block: 22px;
+}
+.site-footer h2 { font-size: 1.25rem; }
+.site-footer-links { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 0; padding: 0; list-style: none; }
+.site-footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.site-footer-links a:hover { color: var(--ink); }
+
 @media (max-width: 1050px) {
   .wrap { width: calc(100% - 46px); }
   .filters { grid-template-columns: repeat(4, minmax(0,1fr)); gap: 8px; }
@@ -514,6 +527,7 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
   .source-state { margin-top: 0; }
   .race-main .save-race { grid-column: 3; grid-row: 1/3; margin-top: -3px; }
   .race-detail { padding: 8px 9px 11px; }
+  .site-footer-inner, .site-footer-links { flex-direction: column; }
 }
 
 @media (max-width: 580px) {
