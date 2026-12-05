@@ -15,7 +15,6 @@ const raceUtcOffsets={
   CHU:'+12:00',KAM:'+12:00'
 };
 let registrationNow=new Date();
-const shortlistKey='russia-races-2027-shortlist-v4';
 let shortlistOrigin=null;
 const stableKey=race=>String(race.id);
 const legacyRaceKey=race=>[race.start,race.region,race.name].join('|');
@@ -23,42 +22,10 @@ const calendarRaceKeys=new Map(Object.entries(legacyRaceIds).map(([key,id])=>[id
 const utf8=new TextEncoder();
 const savedRaces=readShortlist();
 function readShortlist() {
-  function load(key) {
-    try {
-      const items=JSON.parse(localStorage.getItem(key));
-      return Array.isArray(items)?items:null;
-    } catch {return null;}
-  }
-  const strings=items=>Array.isArray(items)?items.filter(item=>typeof item==='string'):[];
-  const parseRecords=items=>items
-    .filter(entry=>Array.isArray(entry)&&typeof entry[0]==='string'&&entry[1]&&typeof entry[1]==='object')
-    .map(([key,entry])=>[key,{want:entry.want===true,bought:new Set(strings(entry.bought)),previous:strings(entry.previous)}]);
-  const current=load(shortlistKey);
-  if (current) return new Map(parseRecords(current));
-  const v3=load('russia-races-2027-shortlist-v3');
-  const v2=load('russia-races-2027-shortlist-v2');
-  const v1=strings(load('russia-races-2027-shortlist-v1'));
-  const legacy=v3?parseRecords(v3):v2?v2
-    .filter(entry=>Array.isArray(entry)&&typeof entry[0]==='string'&&Array.isArray(entry[1])&&entry[1].length)
-    .map(([key,options])=>[key,{want:true,bought:new Set(),previous:strings(options)}]):
-    v1.map(key=>[key,{want:true,bought:new Set(),previous:[]}]);
-  const migrated=new Map();
-  for (const [key,entry] of legacy) {
-    const id=legacyRaceIds[key];
-    if (!id) continue;
-    const existing=migrated.get(String(id));
-    migrated.set(String(id),existing?{
-      want:existing.want||entry.want,
-      bought:new Set([...existing.bought,...entry.bought]),
-      previous:[...new Set([...existing.previous,...entry.previous])]
-    }:entry);
-  }
-  if (migrated.size) writeShortlist(migrated);
-  return migrated;
+  try {return ShortlistStorage.read(localStorage,races,legacyRaceIds);} catch {return new Map();}
 }
 function writeShortlist(saved) {
-  try {localStorage.setItem(shortlistKey,JSON.stringify([...saved].map(([key,entry])=>
-    [key,{...entry,bought:[...entry.bought]}])));} catch {}
+  try {ShortlistStorage.write(localStorage,saved);} catch {}
 }
 function civilDate(date) {return new Date(date+'T00:00:00Z');}
 function dateLabel(date,includeYear=false) {
@@ -283,8 +250,7 @@ if (teamActivity!==null) {
   }
 }
 function optionKey(option) {
-  // Use the prior key when the published course length is refined.
-  return option?JSON.stringify([option.nominalKm??option.km,option.name||'']):null;
+  return ShortlistStorage.optionKey(option);
 }
 function boughtOptions(race) {
   const purchased=savedRaces.get(stableKey(race))?.bought;
@@ -503,8 +469,7 @@ function optionLabel(option) {
     : name+' (при регистрации '+distanceLabel(option.nominalKm)+')';
 }
 function raceOptions(race) {
-  const listed=race.detail?.slots||[];
-  return [...listed,...race.km.filter(km=>!listed.some(slot=>slot.km===km)).map(km=>({km}))];
+  return race.detail?.slots||[];
 }
 function showPrice(price) {return price===0?'Бесплатно':nf.format(price)+' ₽';}
 function ascentLabel(option) {
