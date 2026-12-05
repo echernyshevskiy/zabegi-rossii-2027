@@ -42,6 +42,22 @@
 #shortlist-text{resize:vertical;width:min(100%,67ch);padding:7px 9px;border:1px solid var(--line);background:var(--white);color:var(--ink);font:inherit}
 .small-status:empty{display:none}
 .small-status{margin-top:6px}
+.team-cover{flex-wrap:wrap}
+.team-account{margin-top:8px;flex:0 0 100%;width:100%;font-size:.84rem}
+.team-account p{max-width:74ch}
+.team-account-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#team-identity{font-weight:700;overflow-wrap:anywhere}
+.team-account .plain-button{min-height:44px}
+.team-status,.team-local-note{color:var(--muted);margin-top:4px}
+.team-privacy{margin-top:12px;padding:12px 14px;background:var(--soft);border-radius:6px}
+.team-privacy p{max-width:70ch}
+.team-privacy button{margin-top:8px}
+.team-race-summary{display:grid;gap:4px;border-bottom:1px solid var(--line);padding-bottom:10px}
+.team-group{font-size:.8rem;line-height:1.5;overflow-wrap:anywhere;font-weight:400}
+.team-distance-summary{margin-top:5px!important;color:var(--muted);max-width:60ch}
+.race-team-mark.race-team-count{display:inline-flex;gap:4px;flex-basis:auto;min-width:30px;font-size:.76rem;font-weight:700}
+.marker .map-team-mark text{fill:var(--white)}
+@media(max-width:750px){.team-account{flex-basis:auto;margin-top:6px}}
 .source-open{color:var(--trail);font-weight:700}
 .race-planning{display:grid;gap:10px;max-width:900px}
 .race-planning p{margin:0}
