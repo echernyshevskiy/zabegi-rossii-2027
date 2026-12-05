@@ -1,6 +1,6 @@
 # Очередь проверки календаря
 
-Требуют решения — **41**. Одобрены — **0**.
+Требуют решения — **44**. Одобрены — **0**.
 
 Для решения нужны ID и полная ревизия записи из queue.json. Поле last_seen показывает последнюю сверку.
 
@@ -27,6 +27,8 @@
 | 2027-04-25 · Новосибирский весенний полумарафон | Взнос, ₽ · 5 км | 2290 | 1950 ([myrace-15](https://myrace.info/events/2255)) · 1 950 руб | 2026-12-05 | 15:price_rub:5 |
 | 2027-05-10 · Царскосельский марафон | Время старта · 11 км | 2027-05-10 11:30 | 2027-05-10 08:30 ([russiarunning-23](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TsarskoselskiyMarafon2027)) · 11km: 11 км, raceDate=2027-05-10T08:30:00 | 2026-12-05 | 23:slot_start:11km |
 | 2027-05-10 · Царскосельский марафон | Время старта · 3 км | 2027-05-10 11:30 | 2027-05-10 08:30 ([russiarunning-23](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TsarskoselskiyMarafon2027)) · 3km: 3 км, raceDate=2027-05-10T08:30:00 | 2026-12-05 | 23:slot_start:3km |
+| 2027-06-25 · Altai Ultra-Trail | Взнос, ₽ · AUT-XS | 4500 | 5000 ([myrace-35](https://myrace.info/events/2246)) · 5 000 руб | 2026-12-05 | 35:price_rub:10 |
+| 2027-06-25 · Altai Ultra-Trail | Взнос, ₽ · AUT-S | 6500 | 7000 ([myrace-35](https://myrace.info/events/2246)) · 7 000 руб | 2026-12-05 | 35:price_rub:25 |
 | 2027-06-26 · Балтийский трейл «Белые ночи» | Время старта · 10 км | 2027-06-26 20:30 | 2027-06-26 20:00 ([russiarunning-38](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BaltiyskiytreylBelyenochi2027)) · 10km: 10 км, raceDate=2027-06-26T20:00:00 | 2026-12-05 | 38:slot_start:10km |
 | 2027-06-26 · Балтийский трейл «Белые ночи» | Время старта · 5 км | 2027-06-26 22:15 | 2027-06-26 20:00 ([russiarunning-38](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BaltiyskiytreylBelyenochi2027)) · 5km: 5 км, raceDate=2027-06-26T20:00:00 | 2026-12-05 | 38:slot_start:5km |
 | 2027-06-27 · Марафон «Алые паруса» | Состав дистанций | — | Среди слотов отсутствуют дистанции или варианты из календаря, км: 5.275, 10.55, 21.1, 42.2, 63.3 ([russiarunning-119](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SCARLETSAILS2027)) · Среди слотов отсутствуют дистанции или варианты из календаря, км: 5.275, 10.55, 21.1, 42.2, 63.3 | 2026-12-05 | 119:lineup:event |
@@ -47,6 +49,7 @@
 | 2027-04-17 · Открытое первенство города Ставрополя по бэкъярду | Даты забега | — | 2027-04-17 ([myrace-index](https://myrace.info/events/2186)) · Ставрополь | 2026-12-05 | discovery:9b7b767884aac1309730 |
 | 2027-05-16 · VII горный трейл &quot;Ромашка&quot; | Даты забега | — | 2027-05-16 ([myrace-index](https://myrace.info/events/2174)) · Слюдорудник | 2026-12-05 | discovery:232d8e5ea69bc6e5a4ca |
 | 2027-05-22 · МАРИЙ ФОРЕСТ RUN | Даты забега | — | 2027-05-22 ([myrace-index](https://myrace.info/events/2143)) · Йошкар-Ола | 2026-12-05 | discovery:41275901993eeccb515e |
+| 2027-06-04 · Каменск Урбан Трейл | Даты забега | — | 2027-06-04 ([myrace-index](https://myrace.info/events/2256)) · Каменск-Уральский | 2026-12-05 | discovery:9f493c0739e67dd57f90 |
 | 2027-07-31 · VI Метеоритный GRUT «Путь к Олимпу» /Grand Race Universe Trail/ | Даты забега | — | 2027-07-31 ([myrace-index](https://myrace.info/events/2106)) · Чебаркуль | 2026-12-05 | discovery:a4917006fa0c217af2f6 |
 | 2027-08-01 · Вышний Волочёк Race 2027 | Даты забега | — | 2027-08-01 ([myrace-index](https://myrace.info/events/2085)) · Вышний Волочёк | 2026-12-05 | discovery:d09ca3941ab925480a21 |
 | 2027-10-02 · Беговой фестиваль &quot;Путь к Роднику&quot; | Даты забега | — | 2027-10-02 ([myrace-index](https://myrace.info/events/2175)) · Слюдорудник | 2026-12-05 | discovery:310cd9edb1d7215be546 |
