@@ -97,7 +97,10 @@ function drawMonthGrid(list) {
   if (get('month-view-heading').textContent!==heading) get('month-view-heading').textContent=heading;
   get('month-prev').disabled=calendarMonth===1;
   get('month-next').disabled=calendarMonth===12;
-  get('month-view-empty').hidden=Boolean(list.length);
+  const empty=get('month-view-empty');
+  empty.hidden=Boolean(list.length);
+  empty.textContent=(!matchingWithoutMonth.length&&filterEmptyMessage())||
+    'В этом месяце нет забегов по выбранным фильтрам.';
   get('month-view-hint').hidden=!list.length||Boolean(agendaDay);
   const rows=[];
   for (let week=0;week<weeks;week++) {
@@ -138,7 +141,7 @@ function drawCatalog() {
     'Показано '+scope.length+' из '+races.length;
   const content=rows.map(raceRow);
   if (!monthly&&!rows.length) {
-    content.push(make('p',{class:'empty'},quickFilters.has('supportPoint')?supportPointEmptyMessage():
+    content.push(make('p',{class:'empty'},filterEmptyMessage()||
       'В этой выборке нет забегов. Попробуйте изменить или сбросить фильтры.'));
   }
   get('races').replaceChildren(...content);

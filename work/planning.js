@@ -145,6 +145,15 @@ function supportPointEmptyMessage() {
   return races.some(hasSupportPoint)?'В этой выборке нет забегов с нашей точкой поддержки.':
     'Точки поддержки пока не отмечены.';
 }
+function filterEmptyMessage() {
+  if (teamActivity===null) {
+    const want=quickFilters.has('teamWant'), run=quickFilters.has('teamRun');
+    if (want&&run) return 'В этой выборке нет ваших отметок.';
+    if (want) return 'В этой выборке нет ваших отметок «Хочу пробежать».';
+    if (run) return 'В этой выборке нет ваших отметок «Купил слот».';
+  }
+  return quickFilters.has('supportPoint')?supportPointEmptyMessage():'';
+}
 function updateRegistrationClock() {
   const next=new Date();
   const changed=races.some(race=>{
@@ -234,9 +243,7 @@ get('back-to-filters').onclick=event=>{
 function drawFilterResults(count,otherMonths) {
   const found='В подборке '+raceCount(count);
   const empty=otherMonths?'По этим фильтрам есть забеги в другие месяцы.':
-    quickFilters.has('supportPoint')?supportPointEmptyMessage():
-    teamActivity===null&&(quickFilters.has('teamWant')||quickFilters.has('teamRun'))?
-    'В этой выборке нет ваших отметок.':'По этим фильтрам забегов нет.';
+    filterEmptyMessage()||'По этим фильтрам забегов нет.';
   const text=!count?empty:count===races.length?found:found+' из '+races.length;
   const status=get('filter-results');
   if (status.textContent!==text) status.textContent=text;
@@ -592,7 +599,8 @@ function racePlanning(race,slots) {
   registration.append(make('h3',{class:className},label));
   if (scheduleNote) registration.append(make('span',{class:'as-of'},scheduleNote));
   if (info.deadline&&state!=='closed') {
-    const deadline='Приём заявок до '+dateLabel(info.deadline)+(info.deadlineTime?', '+info.deadlineTime:'');
+    const timeZone=raceUtcOffsets[race.region]==='+03:00'?'мск':'по местному времени';
+    const deadline='Приём заявок до '+dateLabel(info.deadline)+(info.deadlineTime?', '+info.deadlineTime+' '+timeZone:'');
     registration.append(make('span',{class:'as-of'},deadline));
   }
   wrapper.append(registration);

@@ -188,7 +188,8 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 .dot.city { background: var(--city); }
 .dot.area { background: var(--white); border: 1.5px solid var(--ink); }
 
-.map-viewport { position: relative; }
+.map-body { display: grid; grid-template-columns: minmax(0,1fr); }
+.map-viewport { position: relative; grid-area: 1/1; }
 #map {
   display: block;
   width: 100%;
@@ -233,7 +234,7 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 .map-team-mark circle { fill: var(--trail); stroke: var(--white); stroke-width: .8; }
 .marker.area .map-team-mark:not(:has(circle)) { color: var(--marker-color); }
 .icon-definitions { position: absolute; pointer-events: none; }
-.map-buttons { position: absolute; right: 10px; bottom: 10px; display: flex; gap: 4px; }
+.map-buttons { grid-area: 1/1; align-self: end; justify-self: end; z-index: 1; display: flex; gap: 4px; margin: 0 10px 10px; }
 .map-buttons button { min-width: 36px; min-height: 36px; padding: 0 7px; }
 .map-buttons svg { display: block; width: 17px; height: 17px; margin: auto; fill: none; stroke: currentColor; stroke-width: 1.65; }
 .map-bottom { flex-wrap: wrap; border-top: 1px solid var(--line); background: var(--soft); color: var(--muted); font-size: .9rem; }
@@ -396,10 +397,11 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
   z-index: 2;
   display: grid;
   flex: none;
-  place-items: center;
-  min-width: 25px;
-  min-height: 25px;
-  margin-top: -3px;
+  place-items: start center;
+  min-width: 44px;
+  min-height: 44px;
+  margin-block: -8px -11px;
+  padding-top: 11px;
   border-radius: 5px;
 }
 .race-site:hover { background: var(--brand); }
@@ -411,9 +413,6 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
   stroke-width: 1.35;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-@media (pointer: coarse) {
-  .race-site { min-width: 37px; min-height: 37px; margin-top: -5px; }
 }
 .race-org, .cell-region, .source-state { display: block; margin-top: 4px; color: var(--muted); font-size: .75rem; line-height: 1.33; }
 .cell-date { font-size: .86rem; font-weight: 650; }
@@ -464,10 +463,13 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
   .filters { grid-template-columns: 1fr 1fr; }
   .map-section, .map-section.summary-open { grid-template-columns: minmax(0,1fr); gap: 13px; margin-top: 16px; }
   .map-top,.map-bottom { flex-wrap: wrap; padding: 8px 10px; }
-  .map-top { grid-template-columns: minmax(0,1fr) auto; gap: 6px 12px; }
+  .map-top { grid-template-columns: minmax(0,1fr) auto; gap: 6px 12px; border-bottom: 0; }
   #toggle-summary { grid-column: 2; min-height: 44px; }
   .map-top .legend { grid-column: 1/-1; grid-row: 2; }
   .legend { justify-content: start; gap: 4px 8px; }
+  .map-viewport, .map-buttons { grid-area: auto; }
+  .map-buttons { justify-self: stretch; justify-content: flex-end; margin: 0; padding: 0 10px 8px; border-bottom: 1px solid var(--line); background: var(--soft); }
+  .map-buttons button { min-width: 44px; min-height: 44px; }
   .side { padding-top: 8px; }
   .side h2 { font-size: 1.34rem; }
   .side .sub { margin-bottom: 2px; }

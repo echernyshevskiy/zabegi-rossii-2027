@@ -57,9 +57,9 @@ __INTER_LICENSE__
     <button class="plain-button quick-filter filter-extra" type="button" id="quick-weekend" data-filter="weekend" aria-pressed="false">В выходные</button>
     <button class="plain-button quick-filter filter-extra" type="button" id="quick-support-point" data-filter="supportPoint" aria-pressed="false">Есть наша точка поддержки</button>
     <div class="team-filters" role="group" aria-label="Наши атлеты">
+      <p id="team-activity-note">Предпросмотр · ваши отметки в этом браузере</p>
       <button class="plain-button quick-filter" type="button" data-filter="teamWant" aria-describedby="team-activity-note" aria-pressed="false">Хотят наши атлеты</button>
       <button class="plain-button quick-filter" type="button" data-filter="teamRun" aria-describedby="team-activity-note" aria-pressed="false">Бегут наши атлеты</button>
-      <p id="team-activity-note">Предпросмотр по вашим отметкам в этом браузере.</p>
     </div>
   </div>
 </div>
@@ -90,13 +90,15 @@ __INTER_LICENSE__
 <section class="map-section" aria-labelledby="map-title">
 <div class="map-card"><div class="map-top"><h2 id="map-title" tabindex="-1">Карта стартов</h2><button type="button" id="toggle-summary" class="plain-button" aria-controls="map-summary" aria-expanded="false">Сводка <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 6 4 4-4 4"/></svg></button><div class="legend"><span><i class="dot"></i>Асфальт</span><span><i class="dot city"></i>Сититрейл</span><span><i class="dot mountain-trail"></i>Горный трейл</span><span><i class="dot general-trail"></i>Трейл</span><span id="map-area-legend" hidden><i class="dot area"></i>Ориентир</span></div></div>
 <p id="map-keyboard-help" class="sr-only">Стрелки переключают точки и регионы. Нажмите Enter для выбора. На увеличенной карте Shift и стрелки перемещают область просмотра.</p>
-<div class="map-viewport">
-<svg id="map" xmlns="http://www.w3.org/2000/svg" aria-labelledby="map-svg-title" aria-describedby="map-keyboard-help"><title id="map-svg-title">Карта России с границами регионов и точками забегов</title><g id="grid" aria-hidden="true"></g><g id="regions"></g><g id="markers"></g></svg>
-<div id="peek" class="peek-summary" aria-hidden="true" hidden></div>
-<div class="map-buttons" aria-label="Масштаб карты">
+<div class="map-body">
+<div class="map-buttons" role="group" aria-label="Масштаб карты">
 <button class="plain-button" type="button" id="zoom-in" aria-label="Приблизить карту" title="Приблизить карту"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4v12"/></svg></button>
 <button class="plain-button" type="button" id="zoom-out" aria-label="Отдалить карту" title="Отдалить карту"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12"/></svg></button>
 <button class="plain-button" type="button" id="zoom-reset" aria-label="Сбросить масштаб карты" title="Сбросить масштаб карты"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4m0 6v4h-4M3 13v4h4"/></svg></button>
+</div>
+<div class="map-viewport">
+<svg id="map" xmlns="http://www.w3.org/2000/svg" aria-labelledby="map-svg-title" aria-describedby="map-keyboard-help"><title id="map-svg-title">Карта России с границами регионов и точками забегов</title><g id="grid" aria-hidden="true"></g><g id="regions"></g><g id="markers"></g></svg>
+<div id="peek" class="peek-summary" aria-hidden="true" hidden></div>
 </div></div>
 <div class="map-selection" id="selection" aria-labelledby="selection-title" hidden></div>
 <div class="map-bottom"><span>Выберите регион для фильтрации или точку для списка стартов.</span><a href="#catalog" id="map-to-catalog">К календарю</a><button class="plain-button map-clear" type="button" id="map-clear" hidden>Сбросить выбор на карте</button><a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/" target="_blank" rel="noopener">Границы · Natural Earth</a><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Точки · © OpenStreetMap</a><p id="map-coverage" class="map-coverage" hidden></p></div></div>

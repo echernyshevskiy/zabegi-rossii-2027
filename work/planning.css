@@ -3,7 +3,8 @@
 .planning-toolbar{justify-content:space-between;margin-top:9px}
 .quick-filter{min-height:35px;font-size:.8rem}
 .quick-filter[aria-pressed=true]{background:var(--brand);border-color:#788f63}
-#team-activity-note{color:var(--muted);font-size:.76rem}
+.team-filters:has(#team-activity-note:not([hidden])){flex-basis:100%}
+#team-activity-note{flex-basis:100%;color:var(--muted);font-size:.76rem;font-weight:650}
 .save-button{display:grid;place-items:center;inline-size:44px;min-block-size:44px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--ink)}
 .save-button svg{inline-size:24px;block-size:24px;fill:transparent;stroke:currentColor;stroke-width:1.45;stroke-linejoin:round;transition:fill .13s ease,color .13s ease}
 .save-distance svg{inline-size:21px;block-size:21px}
@@ -130,7 +131,6 @@
   .search-panel:has(.filters:not(.expanded-filters)) .filter-extra{display:none}
   .planning-toolbar .quick-filter{min-height:44px}
   .team-filters{flex-basis:100%}
-  #team-activity-note{flex-basis:100%}
   .shortlist-groups{grid-template-columns:minmax(0,1fr)}
 }
 .shortlist-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
