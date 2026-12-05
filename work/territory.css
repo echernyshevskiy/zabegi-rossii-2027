@@ -74,7 +74,7 @@ button:disabled { opacity: .58; cursor: default; }
   padding-block: 8px;
   gap: 12px 20px;
 }
-.mast-brand, .mast-community, .mast nav { display: flex; align-items: center; }
+.mast-brand, .mast nav { display: flex; align-items: center; }
 .mast-brand { gap: 10px; font-weight: 750; }
 .mast-mark {
   display: grid;
@@ -95,8 +95,7 @@ button:disabled { opacity: .58; cursor: default; }
 }
 .mast nav a { display: grid; place-items: center; padding: 6px 14px; border-radius: 6px; }
 .mast nav a:hover { background: var(--soft); }
-.mast-community { justify-self: end; gap: 8px; text-align: right; font-size: .88rem; }
-.mast-community:hover { text-decoration: underline; }
+.mast-community { display: grid; place-items: center; justify-self: end; min-width: 44px; }
 .mast-telegram {
   display: grid;
   place-items: center;
@@ -522,8 +521,7 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
   .mast-brand { gap: 8px; font-size: .84rem; }
   .mast-mark { width: 34px; height: 34px; }
   .mast-mark img { width: 21px; }
-  .mast-community { grid-column: 2; grid-row: 1; font-size: .75rem; }
-  .mast-community > span:first-child { max-width: 11ch; line-height: 1.25; }
+  .mast-community { grid-column: 2; grid-row: 1; }
   .mast nav { grid-column: 1 / -1; font-size: .9rem; }
 }
 
