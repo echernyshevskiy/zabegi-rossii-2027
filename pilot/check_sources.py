@@ -28,7 +28,7 @@ from pypdf.errors import PdfReadError
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from work.course_data import catalog_distances
+from work.course_data import catalog_distances, is_relay_course
 
 SOURCE_REGISTRY = json.loads((ROOT / 'pilot/source_registry.json').read_text(encoding='utf-8'))
 MAX_BYTES = 5_000_000
@@ -282,11 +282,13 @@ def russiarunning_slots(payload, dates):
         if not isinstance(row, dict):
             raise SourceError('RussiaRunning slot is malformed')
         name = row.get('name')
-        if (row.get('disciplineCode') not in ('run', 'trail') or row.get('isVirtualRace') is True
+        discipline = row.get('disciplineCode')
+        if (discipline not in ('run', 'trail', 'run-relay') or row.get('isVirtualRace') is True
                 or (isinstance(name, str) and VIRTUAL_RUN.search(name))):
             continue
         km, code = (row.get(key) for key in ('distance', 'code'))
-        if (type(km) not in (int, float) or not 0 < km <= 1000 or not isinstance(code, str)
+        unknown_relay_length = discipline == 'run-relay' and km == 0
+        if (type(km) not in (int, float) or (not 0 < km <= 1000 and not unknown_relay_length) or not isinstance(code, str)
                 or not code or code in codes or not isinstance(name, str) or not name.strip()):
             raise SourceError('RussiaRunning slot identity or distance is ambiguous')
         start = published_datetime(row.get('raceDate'))
@@ -294,22 +296,26 @@ def russiarunning_slots(payload, dates):
             raise SourceError('RussiaRunning slot date is outside the event range')
         codes.add(code)
         # Some road cards report a half marathon to three decimal places.
-        road_half = (row['disciplineCode'] == 'run' and km == 21.097
+        road_half = (discipline == 'run' and km == 21.097
                      and re.search(r'полумарафон|\b21[.,]0975?\s*км\b', name, re.I))
-        slots.append((row, start, 21.1 if road_half else ROAD_LENGTHS.get(km, km)))
+        length = None if unknown_relay_length else 21.1 if road_half else ROAD_LENGTHS.get(km, km)
+        slots.append((row, start, length))
     if not slots:
         raise SourceError('RussiaRunning lists no in-person running slots')
     return slots
 
 
 def russiarunning_lineup_change(slots, known_slots, catalog_distances):
-    known = Counter(slot['km'] for slot in known_slots) | Counter(catalog_distances)
-    missing = known - Counter(km for _, _, km in slots)
+    detailed = {slot['km'] for slot in known_slots}
+    known = Counter((slot['km'], is_relay_course(slot)) for slot in known_slots)
+    known.update((km, False) for km in catalog_distances if km not in detailed)
+    missing = known - Counter((km, is_relay_course(row)) for row, _, km in slots)
     if missing:
-        return 'Среди слотов отсутствуют дистанции или варианты из календаря, км: ' + ', '.join(map(str, sorted(missing)))
-    known_repeated = Counter((slot['km'], slot.get('date')) for slot in known_slots
-                             if known[slot['km']] > 1 and slot.get('date'))
-    observed_days = Counter((km, start.date().isoformat()) for _, start, km in slots)
+        labels = [f"{km:g}{' (эстафета)' if relay else ''}" for km, relay in sorted(missing)]
+        return 'Среди слотов отсутствуют дистанции или варианты из календаря, км: ' + ', '.join(labels)
+    known_repeated = Counter((slot['km'], is_relay_course(slot), slot['date']) for slot in known_slots
+                             if known[slot['km'], is_relay_course(slot)] > 1 and slot.get('date'))
+    observed_days = Counter((km, is_relay_course(row), start.date().isoformat()) for row, start, km in slots)
     if known_repeated - observed_days:
         return 'Повторяющиеся дистанции не совпадают с календарём по дням'
     return None
@@ -320,7 +326,7 @@ def russiarunning_course_starts(slots):
     for item in slots:
         row, start, km = item
         label = KITS.sub('', row['name']).strip()
-        groups[race_name_key(label), start, km].append((item, bool(KITS.search(row['name']))))
+        groups[race_name_key(label), start, km, is_relay_course(row)].append((item, bool(KITS.search(row['name']))))
     starts = []
     for group in groups.values():
         plain_count = sum(not kit for _, kit in group)
@@ -337,24 +343,27 @@ def russiarunning_course_starts(slots):
 def russiarunning_start_times(slots, baseline):
     field_name = 'slot_start'
     known_slots = baseline['slots']
-    matching_days = Counter((km, start.date().isoformat()) for _, start, km in slots)
-    slots_by_length = Counter(km for _, _, km in slots)
+    matching_days = Counter((km, is_relay_course(row), start.date().isoformat()) for row, start, km in slots)
+    slots_by_length = Counter((km, is_relay_course(row)) for row, _, km in slots)
     fields = []
     for row, start, km in slots:
-        if row.get('hideRaceDate') is True:
+        if km is None or row.get('hideRaceDate') is True:
             continue
+        relay = is_relay_course(row)
         day = start.date().isoformat()
-        possible = [slot for slot in known_slots if slot['km'] == km]
+        possible = [slot for slot in known_slots if slot['km'] == km and is_relay_course(slot) == relay]
         same_day = [slot for slot in possible if slot.get('date') == day]
         match = same_day or possible
         old = match[0] if len(match) == 1 else {}
-        ambiguous = bool(old.get('time')) and (matching_days[km, day] if same_day else slots_by_length[km]) != 1
+        ambiguous = bool(old.get('time')) and (matching_days[km, relay, day] if same_day
+                                               else slots_by_length[km, relay]) != 1
         known = f"{old.get('date', baseline['dates'][0])} {old['time']}" if old.get('time') else None
         proof = f"{row['code']}: {row['distance']} км, raceDate={row['raceDate']}"
         timestamp = start.isoformat(' ', timespec='minutes')
         fields.append(dict(make_field(field_name, timestamp, known, proof, row['name'],
                                       review=ambiguous or (len(match) > 1 and any(slot.get('time') for slot in match))
-                                      or start.time() == datetime.min.time()), slot_code=row['code'], slot_km=km))
+                                      or start.time() == datetime.min.time()),
+                           slot_code=row['code'], slot_km=km, slot_relay=relay))
     return fields or [unavailable_field(field_name, 'Платформа не показывает время стартов')]
 
 
@@ -399,6 +408,8 @@ def parse_russiarunning_api(data, baseline, *, code):
         fields.append(unavailable_field('slot_start', lineup_change))
         fields.append(unavailable_field('registration', lineup_change))
         return fields
+    lineup = 'Слоты календаря найдены на площадке'
+    fields.append(make_field('lineup', lineup, lineup, lineup))
 
     if all(row.get('isParticipantLimitReached') is True and row.get('availableRegistrationsCount') in (0, None)
            for row, _, _ in slots):
@@ -408,7 +419,7 @@ def parse_russiarunning_api(data, baseline, *, code):
         available = sum(row.get('isParticipantLimitReached') is False and row.get('disableRegistration') is False
                         and row.get('hideAvailabilityParticipantsCount') is not True
                         and type(row.get('availableRegistrationsCount')) is int and row['availableRegistrationsCount'] > 0
-                        for row, _, _ in slots)
+                        and km is not None for row, _, km in slots)
         signal = 'available_slots' if available else 'no_verified_availability'
         hidden = sum(row.get('hideAvailabilityParticipantsCount') is True for row, _, _ in slots)
         proof = f'Места показаны на {available} из {len(slots)} дистанций'
@@ -521,7 +532,8 @@ def grut_course_fields(text, baseline, dates):
             continue
         value, proof = starts[0]
         old = f"{slot.get('date', baseline['dates'][0])} {slot['time']}" if slot.get('time') else None
-        fields.append(dict(make_field('slot_start', value, old, proof, name), slot_km=slot['km']))
+        fields.append(dict(make_field('slot_start', value, old, proof, name),
+                           slot_km=slot['km'], slot_relay=is_relay_course(slot)))
     return fields
 
 

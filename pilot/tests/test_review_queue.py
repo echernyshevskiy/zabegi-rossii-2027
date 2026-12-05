@@ -141,3 +141,23 @@ class ReviewQueueChecks(unittest.TestCase):
         self.assertEqual(detail['slots'], [{'km': 1, 'audience': 'kids'}])
         self.assertTrue(apply('registration', 'open', 'soldout'))
         self.assertEqual(detail['registrationCheck']['state'], 'soldout')
+
+    def test_relay_change_targets_only_relay_and_resolves_old_lineup_warning(self):
+        source = 'russiarunning-113'
+        old_lineup = make_field('slot_start', 'Данные не подтверждены', None,
+                                'Среди слотов отсутствуют дистанции или варианты из календаря, км: 12',
+                                review=True)
+        previous, _ = self.update(self.source(source, old_lineup))
+        observed = 'Слоты календаря найдены на площадке'
+        lineup = make_field('lineup', observed, observed, observed)
+        start = dict(make_field('slot_start', '2027-01-07 09:20', '2027-01-07 09:00', 'timing', 'Эстафета'),
+                     slot_km=12, slot_code='relay12', slot_relay=True)
+        report = self.source(source, lineup, start, checked='2026-12-05T08:00:00Z')
+        updated, _ = self.update(report, previous=previous)
+        self.assertEqual(updated['entries']['113:lineup:event']['status'], 'resolved')
+        proposed = updated['entries']['113:slot_start:relay12']
+        self.assertIs(proposed['proposal_evidence']['slot_relay'], True)
+        race = self.baselines['Зимний забег DAGRUN']
+        detail = {'slots': deepcopy(race['slots'])}
+        self.assertTrue(apply_field(proposed, [], detail, race))
+        self.assertEqual([slot['time'] for slot in detail['slots'] if slot['km'] == 12], ['09:00', '09:20'])

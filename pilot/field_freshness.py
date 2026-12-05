@@ -7,6 +7,7 @@ from math import isfinite
 
 from pilot.check_sources import MOSCOW, configured_sources, evidence_url, reviewed_regulations
 from pilot.review_queue import classify_field, fingerprint, role_rank, safe_link, service_time_reason, table_cell
+from work.course_data import is_relay_course
 
 
 TRACKED = {'date_range', 'slot_start', 'distances_km', 'km', 'price_rub', 'registration'}
@@ -92,6 +93,7 @@ def report_facts(report, baselines, documents):
                 'target': target, 'race_id': race['id'], 'field': name, 'subject': subject,
                 'source': source.key, 'url': url, 'rank': role_rank(name, source.key), 'slot_km': km,
                 'slot_day': (current or value)[:10] if name == 'slot_start' else None,
+                'slot_relay': field.get('slot_relay'),
                 'last_observed': {'value': value, 'at': at},
                 'last_confirmed': {'value': value, 'at': at}
                 if value == current and (name == 'date_range' or same_dates) else None,
@@ -175,15 +177,21 @@ def race_cells(race, facts, today):
     for fact in facts:
         by_kind[fact['field']].append(fact)
     published_starts = defaultdict(list)
+    start_types = defaultdict(set)
     published_prices = defaultdict(list)
     for slot in race['slots']:
+        day = slot.get('date', race['dates'][0])
+        key = (slot['km'], day)
+        relay = is_relay_course(slot)
+        start_types[key].add(relay)
         if slot.get('time'):
-            day = slot.get('date', race['dates'][0])
-            published_starts[(slot['km'], day)].append(f"{day} {slot['time']}")
+            published_starts[key, relay].append(f"{day} {slot['time']}")
         if 'price' in slot:
             published_prices[slot['km']].append(slot['price'])
-    starts = [confirmations([fact for fact in by_kind['slot_start'] if (fact['slot_km'], fact['slot_day']) == slot],
-                            values[0] if len(values) == 1 else None) for slot, values in published_starts.items()]
+    starts = [confirmations([fact for fact in by_kind['slot_start'] if (fact['slot_km'], fact['slot_day']) == key
+                             and (fact.get('slot_relay') == relay or
+                                  (fact.get('slot_relay') is None and len(start_types[key]) == 1))],
+                            values[0] if len(values) == 1 else None) for (key, relay), values in published_starts.items()]
     prices = [confirmations([fact for fact in by_kind['price_rub'] if fact['slot_km'] == km],
                             values[0] if len(values) == 1 else None)
               for km, values in published_prices.items()]

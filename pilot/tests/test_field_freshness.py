@@ -86,3 +86,18 @@ class FieldFreshnessChecks(unittest.TestCase):
         good = dict(make_field('slot_start', '2027-02-13 11:00', '2027-02-13 11:00', 'time'), slot_km=10)
         self.assertEqual(self.entries(self.update(self.result(source, 4, good, bad)), source), [])
         self.assertEqual(self.entries(self.update(self.result(source, 5, midnight)), source), [])
+
+    def test_relay_cannot_confirm_an_individual_start_at_the_same_time(self):
+        source = 'russiarunning-113'
+        race = self.baselines[self.sources[source].race]
+        race = dict(race, slots=[slot for slot in race['slots'] if slot['km'] == 12])
+        value = '2027-01-07 09:00'
+        legacy = dict(make_field('slot_start', value, value, 'timing', '12 км'), slot_km=12)
+        relay = dict(make_field('slot_start', value, value, 'timing', 'Эстафета'),
+                     slot_km=12, slot_relay=True)
+        state = self.update(self.result(source, 4, legacy, relay))
+        facts = self.entries(state, source)
+        self.assertEqual(race_cells(race, facts, date(2026, 12, 5))[1], '04.12.2026 · 1 из 2')
+        individual = dict(legacy, slot_relay=False)
+        latest = self.update(self.result(source, 5, individual), previous=state)
+        self.assertEqual(race_cells(race, self.entries(latest, source), date(2026, 12, 5))[1], '04.12.2026')

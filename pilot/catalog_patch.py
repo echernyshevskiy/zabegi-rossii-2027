@@ -3,7 +3,7 @@
 from datetime import date, datetime
 from math import isfinite
 
-from work.course_data import catalog_distances
+from work.course_data import catalog_distances, is_relay_course
 
 
 PATCHABLE = {'date_range', 'slot_start', 'distances_km', 'km', 'registration'}
@@ -72,7 +72,9 @@ def apply_field(item, columns, detail, race):
         return True
     if field == 'slot_start' and isinstance(new, str):
         km = evidence['slot_km']
-        matches = [slot for slot in slots if slot_timestamp(slot, start) == old and km == slot['km']]
+        relay = evidence.get('slot_relay')
+        matches = [slot for slot in slots if slot_timestamp(slot, start) == old and km == slot['km']
+                   and (relay is None or is_relay_course(slot) == relay)]
         try:
             change = datetime.strptime(new, '%Y-%m-%d %H:%M')
         except ValueError:

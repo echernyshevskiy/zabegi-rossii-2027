@@ -95,6 +95,8 @@ def classify_field(field, race_id):
         label = KITS.sub('', subject).strip()
         if label != subject:
             code = race_name_key(label)
+            if field.get('slot_relay') is True:
+                code = f'relay:{code}'
             subject = label
     if key == 'price_rub':
         code = field.get('slot_km')
@@ -173,7 +175,8 @@ def field_observations(report, baselines, configured, verified_documents):
                         'observations': [dict(source=source.key, url=evidence_url(source, result), value=value,
                                               evidence=reason or field['evidence'],
                                               rank=role_rank(field_name, source.key), decision=decision,
-                                              slot_km=field.get('slot_km'), checked_at=result['checked_at'])]}
+                                              slot_km=field.get('slot_km'), slot_relay=field.get('slot_relay'),
+                                              checked_at=result['checked_at'])]}
 
 
 def review_entries(report, baselines, configured, verified_documents):

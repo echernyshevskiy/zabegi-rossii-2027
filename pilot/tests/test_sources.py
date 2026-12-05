@@ -420,6 +420,36 @@ class SourceChecks(unittest.TestCase):
         self.assertTrue(any(f['field'] == 'slot_start' and f.get('slot_km') == 21.097 for f in fields))
         self.assertEqual(fields[-1]['decision'], 'review')
 
+    def test_relay_and_individual_start_use_separate_times_at_the_same_distance(self):
+        baseline = self.baselines['Зимний забег DAGRUN']
+        individual = {'name': '12km', 'code': 'solo', 'distance': 12, 'disciplineCode': 'run',
+                      'raceDate': '2027-01-07T09:00:00', 'isParticipantLimitReached': True,
+                      'disableRegistration': False, 'availableRegistrationsCount': 0,
+                      'registrationOpenDate': '2026-12-01T09:00:00',
+                      'registrationCloseDate': '2027-01-06T20:00:00'}
+        relay = dict(individual, name='ЭСТАФЕТА', code='relay', disciplineCode='run-relay',
+                     raceDate='2027-01-07T09:20:00', isParticipantLimitReached=False, availableRegistrationsCount=3)
+        child = dict(individual, name='Детский забег', code='kids', distance=1, raceDate='2027-01-07T10:30:00')
+        event = {'code': 'TestDAGRUN', 'beginDate': '2027-01-07T09:00:00', 'endDate': '2027-01-07T17:00:00'}
+
+        def observations(team):
+            return parse_russiarunning_api(json.dumps(dict(event, races=[individual, team, child])),
+                                          baseline, code=event['code'])
+
+        fields = observations(relay)
+        times = {field.get('slot_code'): field for field in fields if field['field'] == 'slot_start'}
+        self.assertEqual((times['solo']['decision'], times['solo']['slot_relay']), ('unchanged', False))
+        self.assertEqual((times['relay']['decision'], times['relay']['slot_relay']), ('candidate', True))
+        self.assertEqual(times['relay']['baseline'], '2027-01-07 09:00')
+        self.assertEqual(fields[-1]['observed'], 'available_slots')
+        self.assertTrue(any(field['field'] == 'lineup' for field in fields))
+
+        unknown = observations(dict(relay, distance=0))
+        self.assertFalse(any(field.get('slot_code') == 'relay' for field in unknown))
+        self.assertEqual(unknown[-1]['decision'], 'review')
+        self.assertIn('12 (эстафета)', unknown[-1]['evidence'])
+        self.assertTrue(any(field.get('slot_code') == 'solo' for field in unknown))
+
     def test_retry_is_limited_to_transient_errors(self):
         source = SOURCES[0]
         opener = Mock()
