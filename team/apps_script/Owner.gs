@@ -16,6 +16,7 @@ function setupTeam() {
       throw new Error('Скрипт уже связан с другой таблицей. Используйте отдельный проект для новой таблицы.');
     }
     for (const type of Object.keys(TEAM_SHEETS)) {
+      if (type === 'proposals') { teamSetupProposals_(book); continue; }
       const [name, headers] = TEAM_SHEETS[type];
       let sheet = book.getSheetByName(name);
       if (!sheet) sheet = book.insertSheet(name);
@@ -67,7 +68,29 @@ function setupTeam() {
 }
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('Забеги').addItem('Выдать ссылку', 'issueTeamLink')
+    .addItem('Подготовить предложения забегов', 'setupTeamProposals')
     .addItem('Обновить сводку для сайта', 'refreshTeamSummary').addToUi();
+}
+function teamSetupProposals_(book) {
+  const [name, headers] = TEAM_SHEETS.proposals;
+  const sheet = book.getSheetByName(name) || book.insertSheet(name);
+  if (!sheet.getLastRow()) sheet.getRange(1, 1, 1, headers.length).setValues([headers]);
+  else if (JSON.stringify(sheet.getRange(1, 1, 1, headers.length).getValues()[0]) !== JSON.stringify(headers)) throw Error('Проверьте заголовки листа «Предложения забегов». Данные не изменены.');
+  sheet.setFrozenRows(1);sheet.getRange(1, 1, 1, headers.length).setFontWeight('bold');
+  const count = sheet.getMaxRows() - 1, description = 'Забеги: предложения — служебные поля';
+  const protection = sheet.getProtections(SpreadsheetApp.ProtectionType.SHEET).find(p => p.getDescription() === description) || sheet.protect().setDescription(description);
+  protection.setWarningOnly(true);protection.setUnprotectedRanges([sheet.getRange(2, 11, count, 2)]);
+  sheet.getRange(2, 2, count, 1).setNumberFormat('dd.mm.yyyy hh:mm:ss');
+  sheet.getRange(2, 11, count, 1).setDataValidation(SpreadsheetApp.newDataValidation()
+    .requireValueInList(['Новое', 'На проверке', 'Добавлено', 'Отклонено'], true).setAllowInvalid(false).build());
+}
+function setupTeamProposals() {
+  return teamLocked_(function () {
+    const config = teamConfig_(), book = SpreadsheetApp.getActiveSpreadsheet();
+    if (!book || book.getId() !== config.bookId) throw Error('Откройте рабочую таблицу календаря.');
+    teamSetupProposals_(book);SpreadsheetApp.flush();
+    return 'Лист «Предложения забегов» готов. Существующие данные сохранены.';
+  });
 }
 function refreshTeamSummary() { teamInvalidate_(); }
 function issueTeamLink() {

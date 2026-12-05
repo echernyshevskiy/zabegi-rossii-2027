@@ -67,9 +67,11 @@ __INTER_LICENSE__
 <div id="active-filters" class="active-filters" aria-label="Выбранные фильтры" hidden></div>
 <div class="result-bar">
   <p id="filter-results" role="status"></p>
+  __PROPOSAL_BUTTON__
   <a href="#catalog" id="show-results" class="plain-button">Показать забеги</a>
   <button type="button" id="undo-filter" class="plain-button" hidden>Снять последний фильтр</button>
 </div>
+__PROPOSAL_FORM__
 </div>
 <section id="shortlist" class="shortlist" aria-labelledby="shortlist-title">
   <h2 id="shortlist-title" tabindex="-1"><button type="button" id="open-shortlist" class="shortlist-trigger" aria-controls="shortlist-panel" aria-expanded="false">Избранное <span id="saved-count"></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></button></h2>
@@ -124,7 +126,6 @@ __INTER_LICENSE__
 <div class="catalog-filterbar">
   <div id="catalog-filters" class="active-filters" aria-label="Активные фильтры календаря" hidden></div>
   <div class="catalog-actions">
-    <a class="catalog-proposal" href="https://github.com/echernyshevskiy/zabegi-rossii-2027/issues/new?template=race.yml" target="_blank" rel="noopener">Забега нет в списке - добавить <span class="sr-only">через GitHub (новая вкладка)</span></a>
     <a href="#filters" id="back-to-filters">К фильтрам</a>
   </div>
 </div>
@@ -758,6 +759,7 @@ refresh();
 new ResizeObserver(()=>drawMarkers()).observe(map);
 coarseMap.addEventListener('change',drawMarkers);
 __TEAM_UI_JS__
+__PROPOSAL_UI_JS__
 </script>
 </body>
 </html>

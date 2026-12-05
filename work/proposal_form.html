@@ -1,0 +1,18 @@
+<section id="proposal-panel" class="proposal-panel" aria-labelledby="proposal-title" hidden>
+  <h2 id="proposal-title" tabindex="-1">Предложить забег</h2>
+  <p id="proposal-access">Откройте личную ссылку участника, чтобы отправить заявку. Её можно получить у владельца календаря.</p>
+  <form id="proposal-form" class="proposal-form" hidden>
+    <p>Название, место, дата и источник обязательны. Заявку и ваш ник увидит владелец календаря. Забег появится в календаре после проверки.</p>
+    <fieldset id="proposal-fields">
+      <label for="proposal-name">Название забега<input id="proposal-name" name="name" required maxlength="150" autocomplete="off"></label>
+      <label for="proposal-place">Город или локация и регион<input id="proposal-place" name="place" required maxlength="200" autocomplete="off"></label>
+      <label for="proposal-date">Дата или месяц в 2027 году<input id="proposal-date" name="date" required maxlength="80" pattern=".*2027.*" placeholder="Например: 15 мая 2027" title="Укажите дату или месяц и год 2027" autocomplete="off"></label>
+      <label for="proposal-source">Ссылка на источник<input id="proposal-source" name="source" type="url" required maxlength="1000" placeholder="https://" aria-describedby="proposal-source-hint"><span id="proposal-source-hint">Сайт организатора, положение или страница регистрации.</span></label>
+      <label for="proposal-type">Тип забега<select id="proposal-type" name="type"><option>Уточняется</option><option>Асфальт</option><option>Сититрейл</option><option>Горный трейл</option><option>Трейл</option></select></label>
+      <label for="proposal-details" class="proposal-details">Дистанции и другие детали — необязательно<textarea id="proposal-details" name="details" rows="3" maxlength="1200"></textarea></label>
+    </fieldset>
+    <div class="proposal-actions"><button id="proposal-submit" type="submit" class="plain-button">Отправить заявку</button><button id="proposal-retry" type="button" class="plain-button" hidden>Повторить отправку</button></div>
+  </form>
+  <p id="proposal-status" class="proposal-status" role="status"></p>
+  <button id="proposal-close" type="button" class="plain-button">Свернуть форму</button>
+</section>

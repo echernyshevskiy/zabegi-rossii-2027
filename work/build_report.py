@@ -252,6 +252,10 @@ account = '''<div class="team-account" aria-label="Общие отметки к�
 </div>'''
 assert text.count('__TEAM_ACCOUNT_HTML__') == 1
 text = text.replace('__TEAM_ACCOUNT_HTML__', account if team_config else '')
+proposal_button = '<button id="proposal-open" type="button" class="plain-button" aria-controls="proposal-panel" aria-expanded="false">Предложить забег</button>'
+proposal_fallback = '<a class="catalog-proposal" href="https://github.com/echernyshevskiy/zabegi-rossii-2027/issues/new?template=race.yml" target="_blank" rel="noopener">Забега нет в списке - добавить <span class="sr-only">через GitHub (новая вкладка)</span></a>'
+text = text.replace('__PROPOSAL_BUTTON__', proposal_button if team_config else proposal_fallback)
+text = text.replace('__PROPOSAL_FORM__', (WORK/'proposal_form.html').read_text(encoding='utf-8-sig') if team_config else '')
 if team_config:
     text = text.replace('class="wrap cover"', 'class="wrap cover team-cover"')
 updated = data_updated_on()
@@ -263,6 +267,7 @@ for marker,filename in [('__TERRITORY_CSS__','territory.css'),('__PLANNING_CSS__
                         ('__SHORTLIST_STORAGE_JS__','shortlist_storage.js'),
                         ('__TEAM_ACTIVITY_JS__','team_activity.js'),('__TEAM_UI_JS__','team_ui.js'),
                         ('__TEAM_TRANSFER_JS__','team_transfer.js'),
+                        ('__PROPOSAL_UI_JS__','proposal_ui.js'),
                         ('__PLANNING_JS__','planning.js'),('__MONTH_CALENDAR_JS__','month_calendar.js'),
                         ('__INTER_LICENSE__','territory-inter-license.txt')]:
     assert text.count(marker)==1, marker

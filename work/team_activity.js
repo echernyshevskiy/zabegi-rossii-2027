@@ -67,6 +67,7 @@ const TeamRead=(()=>{
       setTimer=setTimeout,clearTimer=clearTimeout,Controller=AbortController,uuid=()=>crypto.randomUUID()}=options;
     let key=null,intro=false,persistent=true,phase='idle',snapshot=null,accessError='',generation=0,pending=null,controller=null;
     let own=[],memberId=null,writing=false;
+    let proposal={status:'idle',message:'',retryable:false},proposalOperation=null;
     const operations=new Map();
     const token=mark=>mark.raceId+':'+mark.kind+':'+(mark.distanceId??null);
     function save(name,value) {try {if (value===null) storage.removeItem(name);else storage.setItem(name,value);return true;} catch {persistent=false;return false;}}
@@ -85,7 +86,7 @@ const TeamRead=(()=>{
       }
       intro=Boolean(key)&&stored(introName)!=='yes';
     }
-    function state() {return {enabled:Boolean(endpoint),phase,me:snapshot?.me||null,snapshot,own,memberId,writing,
+    function state() {return {enabled:Boolean(endpoint),phase,me:snapshot?.me||null,snapshot,own,memberId,writing,proposal,
       operations:[...operations.values()].map(({mark,status,message})=>({mark,status,message})),
       hasKey:Boolean(key),intro,persistent,accessError};}
     function accept(data,privateRead) {
@@ -95,6 +96,7 @@ const TeamRead=(()=>{
     }
     function revoke(error) {
       key=null;snapshot=null;own=[];memberId=null;intro=false;operations.clear();
+      proposal={status:'idle',message:'',retryable:false};proposalOperation=null;
       save(keyName,null);save(introName,null);
       accessError=error==='inactive'?'Ваш доступ отключён. Обратитесь к владельцу.':'Личная ссылка недействительна. Попросите новую у владельца.';
       phase='unavailable';
@@ -139,6 +141,7 @@ const TeamRead=(()=>{
     function logout() {
       ++generation;controller?.abort();pending=null;controller=null;
       key=null;snapshot=null;own=[];memberId=null;writing=false;operations.clear();intro=false;accessError='';
+      proposal={status:'idle',message:'',retryable:false};proposalOperation=null;
       if (!save(keyName,null)) accessError='Не удалось удалить сохранённый ключ из браузера. Не используйте личную ссылку на общем устройстве до удаления ключа.';
       save(introName,null);
       phase='idle';notify();return refresh();
@@ -191,7 +194,53 @@ const TeamRead=(()=>{
       return success;
     }
     function acknowledge() {intro=false;save(introName,'yes');notify();}
-    return {state,refresh,logout,acknowledge,write};
+    async function submitProposal(data,{retry=false}={}) {
+      if (!endpoint||!key||memberId===null||writing) return false;
+      if (retry) {if (!proposalOperation||!proposal.retryable) return false;}
+      else {
+        if (phase!=='ready'||proposal.retryable) return false;
+        const clean={};
+        for (const field of ['name','place','date','source','type','details']) clean[field]=data?.[field];
+        proposalOperation={requestId:uuid(),body:null};
+        proposalOperation.body=JSON.stringify({protocol:'team-marks-v1',action:'proposal',key,requestId:proposalOperation.requestId,data:clean});
+      }
+      const operation=proposalOperation,id=++generation;
+      controller?.abort();pending=null;writing=true;
+      if (phase==='loading') phase=snapshot?'ready':'unavailable';
+      proposal={status:'saving',message:'Заявка отправляется…',retryable:false};notify();
+      const activeController=new Controller();controller=activeController;
+      const timer=setTimer(()=>activeController.abort(),20000);
+      let success=false,fallback=false;
+      try {
+        const response=await fetcher(endpoint,{method:'POST',mode:'cors',credentials:'omit',redirect:'follow',cache:'no-store',
+          headers:{'Content-Type':'text/plain;charset=UTF-8'},body:operation.body,signal:activeController.signal});
+        if (!response.ok) throw Error('http');
+        const result=await response.json();
+        if (id!==generation) return false;
+        if (!result?.ok) {
+          if (['invalid_key','inactive'].includes(result?.error)) {revoke(result.error);fallback=true;}
+          else {
+            const messages={invalid_proposal:'Проверьте поля: название, место, дату с годом 2027 и ссылку на источник.',
+              proposals_not_configured:'Приём заявок ещё не настроен. Сообщите владельцу календаря.',
+              proposal_limit:'Достигнут лимит: 10 заявок за час. Повторите позже.',busy:'Хранилище занято. Повторите отправку.'};
+            proposal={status:'error',message:messages[result?.error]||'Не удалось отправить заявку. Повторите отправку.',
+              retryable:!['invalid_proposal','invalid_request','request_conflict'].includes(result?.error)};
+            if (!proposal.retryable) proposalOperation=null;
+          }
+        } else {
+          if (result.proposal?.requestId!==operation.requestId||typeof result.proposal.duplicate!=='boolean') throw Error('receipt');
+          proposalOperation=null;proposal={status:'success',message:'Заявка отправлена. Владелец проверит её перед добавлением в календарь.',retryable:false};success=true;
+        }
+      } catch {
+        if (id!==generation) return false;
+        proposal={status:'error',message:'Не удалось получить подтверждение. Не закрывайте страницу; нажмите «Повторить отправку» — второй заявки не будет.',retryable:true};
+      } finally {
+        clearTimer(timer);
+        if (id===generation) {writing=false;controller=null;notify();if (fallback) await refresh();}
+      }
+      return success;
+    }
+    return {state,refresh,logout,acknowledge,write,submitProposal};
   }
   return {keyName,introName,takeLink,normalize,create};
 })();
