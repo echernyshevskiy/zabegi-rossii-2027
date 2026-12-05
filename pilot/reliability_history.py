@@ -178,6 +178,9 @@ def render_history(days):
         'Сегодняшние данные предварительные. Для сводки за день выбирается последний успешный, '
         'затем последний частичный или последний завершившийся ошибкой прогон.',
         '',
+        'Сигналы регистрации вынесены из числа полей с данными в новых отчётах. '
+        'В отчётах прежнего формата они могли входить в это число.',
+        '',
         '| День (мск) | Сверки | Источники: полные / частичные / ошибки | Поля с данными | Прогон |',
         '|---|---|---:|---:|---|',
     ])
@@ -200,6 +203,8 @@ def render_history(days):
                 sources = f"{counts.get('observed', 0)} прочитано, {counts.get('error', 0)} ошибок"
             if checks := metrics['check_status']:
                 fields = f"{checks.get('observed', 0)} из {sum(checks.values())}"
+                if checks.get('signal'):
+                    fields += f" · сигналов {checks['signal']}"
         attempt = day['representative']
         link = f"[Прогон]({attempt['url']})" if attempt else '—'
         lines.append(f'| {stamp} | {status} | {sources} | {fields} | {link} |')

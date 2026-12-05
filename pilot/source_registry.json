@@ -504,6 +504,50 @@
     "хабаровска": "хабаровск"
   },
   "regulations": {
+    "107": {
+      "url": "https://reg.russiarunning.com/file/6a53c27d-2cd0-4bf9-b231-778274a22b5b/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A7%D0%B5%D0%BB%D1%8F%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027%20%D1%81.pdf/download",
+      "sha256": "db67e7a773ff5e20a07ba20039f28a4bf2eca624a5936bbd387bfba8d0d8fd85",
+      "facts": [
+        {
+          "field": "slot_start",
+          "slot": "42km",
+          "km": 42.2,
+          "value": "2027-08-22 08:00"
+        },
+        {
+          "field": "slot_start",
+          "slot": "21km",
+          "km": 21.1,
+          "value": "2027-08-22 08:00"
+        },
+        {
+          "field": "slot_start",
+          "slot": "10km",
+          "km": 10,
+          "value": "2027-08-22 11:00"
+        },
+        {
+          "field": "slot_start",
+          "slot": "5km",
+          "km": 5,
+          "value": "2027-08-22 11:30"
+        },
+        {
+          "field": "slot_start",
+          "slot": "1km",
+          "km": 1,
+          "audience": "adult",
+          "value": "2027-08-22 12:30"
+        },
+        {
+          "field": "slot_start",
+          "slot": "kids",
+          "km": 1,
+          "audience": "kids",
+          "value": "2027-08-22 13:00"
+        }
+      ]
+    },
     "116": {
       "url": "https://reg.russiarunning.com/file/afa36c6e-d1d5-4d31-b50c-a1d0cb32d0db/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20Novgorod%20ICE%202027.pdf/download",
       "sha256": "eae2aba544ad02b63918e7a0e3d74e36e53603179b26669884d04e43902e176d",

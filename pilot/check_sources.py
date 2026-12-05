@@ -845,7 +845,8 @@ def parse_reviewed_regulation(data, baseline, *, document):
     for fact in document['facts']:
         value = fact['value']
         slots = [slot for slot in baseline['slots']
-                 if slot['km'] == fact['km'] and slot.get('date', baseline['dates'][0]) == value[:10]]
+                 if slot['km'] == fact['km'] and slot.get('date', baseline['dates'][0]) == value[:10]
+                 and ('audience' not in fact or slot.get('audience', 'adult') == fact['audience'])]
         known = f"{value[:10]} {slots[0]['time']}" if len(slots) == 1 and slots[0].get('time') else None
         fields.append(dict(make_field(fact['field'], value, known, 'Сверено по программе положения 2027 года',
                                       f"{fact['km']:g} км"), slot_code=fact['slot'], slot_km=fact['km']))
@@ -986,15 +987,20 @@ def evidence_url(source, result):
 
 def source_checks(source, result):
     decisions = {}
+    fields = defaultdict(list)
+    for item in result.get('fields', ()):
+        fields[item['field']].append(item['decision'])
     for field in source.checks:
-        names = {field, 'registration_signal'} if field == 'registration' else {field}
-        matches = [item['decision'] for item in result.get('fields', []) if item['field'] in names]
+        matches = fields[field]
+        signal = fields['registration_signal'] if field == 'registration' and not matches else ()
         if 'error' in result:
             decisions[field] = 'error'
-        elif 'review' in matches:
+        elif 'review' in matches or 'review' in signal:
             decisions[field] = 'review'
+        elif matches:
+            decisions[field] = 'observed'
         else:
-            decisions[field] = 'observed' if matches else 'missing'
+            decisions[field] = 'signal' if signal else 'missing'
     return decisions
 
 
@@ -1048,7 +1054,8 @@ def check_source(source, baseline, fixture_dir, *, shared=None):
                 result['retryable'] |= is_temporary(fallback_error)
     result['checks'] = source_checks(source, result)
     result['status'] = ('error' if 'error' in result else
-                        'partial' if result.get('primary_error') or any(value != 'observed' for value in result['checks'].values())
+                        'partial' if result.get('primary_error')
+                        or any(value not in ('observed', 'signal') for value in result['checks'].values())
                         else 'observed')
     return result
 
@@ -1097,6 +1104,8 @@ def run(fixture_dir=None, *, previous=None, trigger='manual'):
         'monitored_races': len({source.race for source in sources if source.race}),
         'source_status': dict(Counter(result['status'] for result in results)),
         'check_status': dict(Counter(status for result in results for status in result['checks'].values())),
+        'registration_checks': dict(Counter(result['checks']['registration'] for result in results
+                                            if 'registration' in result['checks'])),
     }
     failed = coverage['source_status'].get('error', 0)
     if not selected:

@@ -84,8 +84,17 @@ def render_summary(report, proposed, run_url='', *, queue=None, blocked=()):
         checks = coverage['check_status']
         summary.extend([
             f"Прямая проверка охватывает **{coverage['monitored_races']} из {coverage['catalog_races']}** стартов.",
-            f"Данные прочитаны в **{checks.get('observed', 0)} из {sum(checks.values())}** проверок полей.", '',
+            f"Данные получены в **{checks.get('observed', 0)} из {sum(checks.values())}** проверок полей.", '',
         ])
+        if registration := coverage.get('registration_checks'):
+            summary.extend([
+                '### Статус регистрации', '',
+                '| Явный статус | Только сигнал | Требует проверки | Нет данных | Ошибка источника |',
+                '|---:|---:|---:|---:|---:|',
+                '| ' + ' | '.join(str(registration.get(key, 0))
+                                   for key in ('observed', 'signal', 'review', 'missing', 'error')) + ' |', '',
+                'Ссылка на оформление, видимый остаток слотов и анонс без даты учитываются как сигналы.', '',
+            ])
     if run_url:
         summary.extend([f'[Прогон с источниками и отчётом]({run_url})', ''])
     summary.extend(['### Правки в черновике', ''])
@@ -102,15 +111,18 @@ def render_summary(report, proposed, run_url='', *, queue=None, blocked=()):
                         *[f"- {table_cell(key)}" for key in blocked]])
     summary.extend(['', render_queue(queue, 'Вопросы для проверки').rstrip(), ''])
     statuses = {'observed': 'Данные получены', 'partial': 'Данные частичны или спорны', 'error': 'Ошибка'}
+    registration_labels = {'observed': 'Явный статус', 'signal': 'Только сигнал', 'review': 'Требует проверки',
+                           'missing': 'Нет данных', 'error': 'Ошибка источника'}
     summary.extend(['<details>', '<summary>Диагностика источников</summary>', '',
-                    '| Источник | Состояние | Совпадения | Кандидаты | Наблюдения | Спорно |',
-                    '|---|---|---:|---:|---:|---:|'])
+                    '| Источник | Состояние | Регистрация | Совпадения | Кандидаты | Наблюдения | Спорно |',
+                    '|---|---|---|---:|---:|---:|---:|'])
     for result in report['sources']:
         decisions = [field['decision'] for field in result.get('fields', [])]
         counts = [decisions.count(key) for key in ('unchanged', 'candidate', 'observed_only', 'review')]
         status = result.get('status', 'error' if 'error' in result else 'observed')
         label = ' · '.join(value for value in (result['race'], result['source']) if value)
-        summary.append(f"| {table_cell(label)} | {statuses[status]} | {' | '.join(map(str, counts))} |")
+        registration = registration_labels.get(result.get('checks', {}).get('registration'), '—')
+        summary.append(f"| {table_cell(label)} | {statuses[status]} | {registration} | {' | '.join(map(str, counts))} |")
     if errors := [result for result in report['sources'] if 'error' in result]:
         summary.extend(['', '### Ошибки источников', ''])
         for result in errors:

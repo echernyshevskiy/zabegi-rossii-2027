@@ -7,9 +7,9 @@ from unittest.mock import MagicMock, Mock, patch
 from urllib.error import HTTPError, URLError
 
 from pilot.check_sources import (
-    SOURCES, SourceError, check_source, configured_sources, extract_date, fetch, fetch_remote, load_baselines, parse_grut_page,
+    SOURCES, SourceError, check_source, configured_sources, extract_date, fetch, fetch_remote, load_baselines, make_field, parse_grut_page,
     parse_grut_rules, parse_heroleague, parse_kazan, parse_marathonec, parse_myrace, parse_myrace_index, parse_russiarunning,
-    parse_russiarunning_api, parse_runningcommunity, parse_wildtrail, run,
+    parse_russiarunning_api, parse_runningcommunity, parse_wildtrail, run, source_checks,
 )
 
 
@@ -26,6 +26,17 @@ class SourceChecks(unittest.TestCase):
     def grut(self, date, registration):
         sample = GRUT_PAGE.format(date=date, registration=registration)
         return parse_grut_page(sample, self.baselines['Golden Ring Ultra Trail 100'])
+
+    def test_registration_coverage_distinguishes_status_from_signal(self):
+        source = SOURCES[0]
+        status = make_field('registration', 'open', None, 'Регистрация открыта')
+        signal = make_field('registration_signal', 'checkout_link', None, 'Ссылка на оформление')
+        unclear = make_field('registration_signal', 'no_verified_availability', None, 'Места скрыты', review=True)
+        for fields, expected in (([], 'missing'), ([signal], 'signal'), ([unclear], 'review'),
+                                 ([status], 'observed'), ([status, unclear], 'observed')):
+            with self.subTest(expected=expected):
+                self.assertEqual(source_checks(source, {'fields': fields})['registration'], expected)
+        self.assertEqual(source_checks(source, {'fields': [status], 'error': 'timeout'})['registration'], 'error')
 
     def test_discovery_deduplicates_and_preserves_possible_date_changes(self):
         header = '<tr><th>Дата</th><th>Название забега</th><th>Дистанции</th><th>Город</th></tr>'

@@ -28,6 +28,16 @@ class DraftChecks(unittest.TestCase):
         self.details = json.loads((ROOT / 'work/race_details.json').read_text(encoding='utf-8-sig'))
         self.report = report_for()
 
+    def test_summary_reports_registration_signals_separately(self):
+        self.report['coverage'] = {'monitored_races': 2, 'catalog_races': 10,
+                                   'check_status': {'observed': 4, 'signal': 1, 'error': 1},
+                                   'registration_checks': {'observed': 1, 'signal': 1, 'error': 1}}
+        self.report['sources'][0]['checks'] = {'registration': 'signal'}
+        summary = render_summary(self.report, [])
+        self.assertIn('**4 из 6**', summary)
+        self.assertIn('| 1 | 1 | 0 | 0 | 1 |', summary)
+        self.assertIn('| Данные получены | Только сигнал |', summary)
+
     def test_only_one_existing_price_changes(self):
         original = copy.deepcopy(self.details)
         prior = original[MYRACE.race]['slots'][0]
