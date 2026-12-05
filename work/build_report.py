@@ -10,9 +10,14 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from course_data import catalog_distances
+from distance_data import validate_distances, previous_registry, race_catalog
 
 WORK = Path(__file__).resolve().parent
 OUTPUT = WORK.parent / 'outputs' / 'zabegi-rossii-2027.html'
+parser = argparse.ArgumentParser(description='Сборка автономного HTML-календаря и races.json.')
+parser.add_argument('--output', type=Path, default=OUTPUT)
+parser.add_argument('--previous-ref', help='Коммит предыдущей публикации; локально по умолчанию origin/main или HEAD.')
+args = parser.parse_args()
 REGION_NAMES = {
     'AL': 'Республика Алтай', 'ALT': 'Алтайский край',
     'BA': 'Республика Башкортостан', 'BU': 'Республика Бурятия',
@@ -160,6 +165,7 @@ with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
             continue
         assert 14 <= len(fields) <= 15, fields
         race_id, start, end, code, lat, lon, kind, status, name, place, organizer, distances, note, evidence, *site = fields
+        assert not distances, (name, 'Move every distance into race_details.json slots with a permanent id')
         assert re.fullmatch(r'[1-9]\d*', race_id), fields
         from_date, through = '2027-'+start, '2027-'+(end or start)
         assert date.fromisoformat(from_date) <= date.fromisoformat(through), fields
@@ -225,6 +231,9 @@ assert details.keys() <= {r['name'] for r in records}, details.keys() - {r['name
 assert len({r['id'] for r in records}) == len(records), 'Duplicate race IDs'
 assert len({(r['start'],r['name'],r['region']) for r in records}) == len(records)
 records.sort(key=lambda r:(r['start'],r['name']))
+registry = json.loads((WORK/'distance_ids.json').read_text(encoding='utf-8'))
+validate_distances(records, registry, previous_registry(WORK, args.previous_ref))
+catalog = race_catalog(records)
 text=(WORK/'report.template.html').read_text(encoding='utf-8-sig')
 for marker, value in {'__RECORDS__':records,'__LEGACY_RACE_IDS__':legacy_ids,'__TEAM_ACTIVITY__':None,'__REGIONS__':names,'__SHAPES__':shapes,'__GRID__':grid,'__SIZE__':[width,height]}.items():
     assert text.count(marker)==1, marker
@@ -235,6 +244,7 @@ text = text.replace('__DATA_DATE__', updated.isoformat()).replace(
     '__DATA_DATE_LABEL__', f'{updated.day} {months[updated.month-1]} {updated.year}'
 )
 for marker,filename in [('__TERRITORY_CSS__','territory.css'),('__PLANNING_CSS__','planning.css'),
+                        ('__SHORTLIST_STORAGE_JS__','shortlist_storage.js'),
                         ('__PLANNING_JS__','planning.js'),('__MONTH_CALENDAR_JS__','month_calendar.js'),
                         ('__INTER_LICENSE__','territory-inter-license.txt')]:
     assert text.count(marker)==1, marker
@@ -242,14 +252,14 @@ for marker,filename in [('__TERRITORY_CSS__','territory.css'),('__PLANNING_CSS__
 for marker,filename in [('__POR_FLAME__','por-flame.png'),('__INTER_FONT__','territory-inter.woff2')]:
     assert text.count(marker)==1, marker
     text=text.replace(marker,base64.b64encode((WORK/filename).read_bytes()).decode('ascii'))
-parser = argparse.ArgumentParser(description='Сборка автономного HTML-календаря.')
-parser.add_argument('--output', type=Path, default=OUTPUT)
-output = parser.parse_args().output
+output = args.output
 output.parent.mkdir(parents=True, exist_ok=True)
 output.write_text(text,encoding='utf-8')
+(output.parent/'races.json').write_text(json.dumps(catalog, ensure_ascii=False, separators=(',', ':'))+'\n', encoding='utf-8')
 print({ 'records': len(records), 'road': sum(r['kind']=='A' for r in records), 'city_trail':sum(r['kind']=='C' for r in records),
         'mountain_trail':sum(r['kind']=='M' for r in records), 'trail':sum(r['kind']=='T' for r in records),
         'regions':len({r['region'] for r in records}), 'map_regions':len(shapes), 'mapped':sum(r['xy'] is not None for r in records),
         'mapped_as_area':sum(r.get('mapPrecision') == 'area' for r in records),
-        'known_distances':sum(bool(r['km']) for r in records), 'size':output.stat().st_size })
+        'known_distances':sum(bool(r['km']) for r in records),
+        'distance_ids':sum(len(r['distances']) for r in catalog['races']), 'size':output.stat().st_size })
 

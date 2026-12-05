@@ -201,3 +201,16 @@ test('журнал расширяется за пределы первой ты�
   assert.equal(h.post(h.make(key)).ok, true);
   assert.equal(sheet.getLastRow(), 1001); assert.ok(sheet.getMaxRows() > 1000);
 });
+test('приёмка live использует реальные номера каталога, отклоняет неверные и не засчитывает резервный формат', () => {
+  const h = harness(); const key = h.add(1); h.props.TEAM_MODE = 'live';
+  h.props.TEAM_WEB_APP_URL = 'https://script.google.com/macros/s/test/exec'; h.props.TEAM_CHECK_KEY_ONCE = key;
+  const route = h.state.fetch;
+  const real = { version: 1, races: [{ id: 3, name: 'Старт', distances: [{ id: 2, name: 'А' }, { id: 5, name: 'Б' }] }] };
+  h.state.fetch = (url, options) => url.endsWith('/races.json') ?
+    { getResponseCode: () => 200, getContentText: () => JSON.stringify(real) } : route(url, options);
+  const result = h.ctx.runTeamAcceptance();
+  assert.equal(result.length, 18); assert.ok(result.every(r => r.результат === 'успешно'));
+  assert.ok(h.ctx.teamJournal_(h.book).every(j => j.raceId === 3 && j.validation === 'по каталогу'));
+  h.cache.clear(); h.state.now += 3600001; h.state.fetch = route; h.props.TEAM_CHECK_KEY_ONCE = key;
+  assert.throws(() => h.ctx.runTeamAcceptance(), /Каталог недоступен/);
+});

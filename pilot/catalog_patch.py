@@ -54,6 +54,10 @@ def apply_field(item, columns, detail, race):
                 or not all(valid_km(km) for km in new) or len(new) != len(set(new))):
             return False
         adult = {slot['km'] for slot in slots if slot.get('audience') != 'kids'}
+        # A changed list does not identify which permanent course was replaced.
+        # Keep these proposals for editorial review; never drop IDs or invent them.
+        if any('id' in slot for slot in slots) and set(new) != adult:
+            return False
         children_only = {slot['km'] for slot in slots} - adult
         if children_only.intersection(new):
             return False
