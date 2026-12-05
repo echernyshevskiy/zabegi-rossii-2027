@@ -238,6 +238,7 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 .map-buttons svg { display: block; width: 17px; height: 17px; margin: auto; fill: none; stroke: currentColor; stroke-width: 1.65; }
 .map-bottom { flex-wrap: wrap; border-top: 1px solid var(--line); background: var(--soft); color: var(--muted); font-size: .9rem; }
 .map-bottom a { color: inherit; white-space: nowrap; }
+.map-credit { font-size: .78rem; }
 .map-coverage { flex-basis: 100%; }
 .back-to-top {
   position: fixed;

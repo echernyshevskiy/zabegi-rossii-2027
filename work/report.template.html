@@ -101,7 +101,14 @@ __INTER_LICENSE__
 <div id="peek" class="peek-summary" aria-hidden="true" hidden></div>
 </div></div>
 <div class="map-selection" id="selection" aria-labelledby="selection-title" hidden></div>
-<div class="map-bottom"><span>Выберите регион для фильтрации или точку для списка стартов.</span><a href="#catalog" id="map-to-catalog">К календарю</a><button class="plain-button map-clear" type="button" id="map-clear" hidden>Сбросить выбор на карте</button><a href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/" target="_blank" rel="noopener">Границы · Natural Earth</a><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Точки · © OpenStreetMap</a><p id="map-coverage" class="map-coverage" hidden></p></div></div>
+<div class="map-bottom">
+  <span>Выберите регион для фильтрации или точку для списка стартов.</span>
+  <a href="#catalog" id="map-to-catalog">К календарю</a>
+  <button class="plain-button map-clear" type="button" id="map-clear" hidden>Сбросить выбор на карте</button>
+  <a class="map-credit" href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/" target="_blank" rel="noopener">Границы · Natural Earth</a>
+  <a class="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Точки · © OpenStreetMap</a>
+  <p id="map-coverage" class="map-coverage" hidden></p>
+</div></div>
 <aside class="side" id="map-summary" aria-labelledby="summary-title" hidden><h2 id="summary-title">Сводка по выборке</h2><p id="result-scope" class="sub"></p><dl id="stats" class="stats"></dl></aside>
 </section>
 <section class="month-panel" aria-labelledby="month-heading"><h2 id="month-heading">Старты по месяцам</h2><div class="months" id="months"></div></section>
@@ -680,8 +687,8 @@ function refresh() {
   get('map-area-legend').hidden=approximate===0;
   coverage.hidden=unmapped===0&&approximate===0;
   coverage.textContent=[
-    approximate?'На карте ориентировочно — '+raceCount(approximate)+'.':'',
-    unmapped?'Без точки на карте — '+raceCount(unmapped)+' из выборки. Эти старты есть в календаре.':'',
+    approximate?raceCount(approximate)+' на карте — примерная локация (без точных координат от организатора).':'',
+    unmapped?raceCount(unmapped)+' — даже без примерной локации.':'',
   ].filter(Boolean).join(' ');
   get('reset').disabled=!pointFilter&&!Object.values(controls).some(control=>control.value)&&quickFilters.size===0;
   drawStats();
