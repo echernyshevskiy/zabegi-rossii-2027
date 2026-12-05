@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Проверка связи с Google-таблицей</title>
+<style>
+  :root { color-scheme: light; color: #171912; background: #fff; font: 16px/1.5 'Segoe UI', Arial, sans-serif; }
+  * { box-sizing: border-box; }
+  body { max-width: 76rem; padding: clamp(16px, 4vw, 48px); margin: auto; }
+  h1 { font-size: clamp(1.7rem, 4vw, 2.5rem); line-height: 1.15; margin: 0 0 20px; }
+  p { max-width: 72ch; } a { color: #3d592b; text-underline-offset: .2em; }
+  label { display: block; margin-top: 18px; font-weight: 600; }
+  input, select, button { font: inherit; color: inherit; min-height: 44px; border: 1px solid #889080; border-radius: 6px; padding: 10px 12px; }
+  input { width: 100%; background: #fff; } form { max-width: 48rem; }
+  .context { display: flex; flex-wrap: wrap; gap: 0 20px; } .context label { flex: 1 1 150px; }
+  select { display: block; width: 100%; background: #fff; }
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0; }
+  button { background: #dce9c0; cursor: pointer; } button:hover { background: #cfe2ab; }
+  button:disabled { opacity: .6; cursor: wait; } :focus-visible { outline: 3px solid #365619; outline-offset: 3px; }
+  ::selection { background: #cfe2ab; } input { caret-color: #365619; }
+  #status { min-height: 3em; } .scroll { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { text-align: left; padding: 12px; border-bottom: 1px solid #d9ddd4; vertical-align: top; }
+  th { background: #f5f6f3; } caption { text-align: left; font-weight: 600; margin: 16px 0 8px; }
+  pre { background: #f5f6f3; padding: 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  small { font-weight: 400; color: #50564c; } .error { color: #983b13; }
+</style>
+<main>
+  <h1>Проверка связи с Google-таблицей</h1>
+  <p>Этап 0: отдельная тестовая отметка. Календарь и ваши отметки в нём не меняются.
+    Проверяйте без входа в Google. Сначала укажите устройство, сеть и режим окна.</p>
+  <form id="probe">
+    <label>Адрес веб-приложения Apps Script
+      <input id="endpoint" type="url" required placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off">
+    </label>
+    <label>Тестовый ключ
+      <input id="key" type="password" required autocomplete="off" spellcheck="false">
+      <small>Ключ не сохраняется в браузере, адресе страницы и отчёте.</small>
+    </label>
+    <div class="context">
+      <label>Устройство<select id="device"><option>Компьютер</option><option>Телефон</option></select></label>
+      <label>Сеть<select id="network"><option value="">Выберите сеть</option><option>Wi-Fi</option><option>Мобильный интернет</option></select></label>
+      <label>Окно<select id="window"><option>Обычное</option><option>Приватное</option></select></label>
+    </div>
+    <div class="actions">
+      <button type="submit">Проверить весь цикл</button>
+      <button type="button" id="read">Прочитать</button>
+      <button type="button" id="set">Поставить отметку</button>
+      <button type="button" id="clear">Снять отметку</button>
+    </div>
+  </form>
+  <p id="status" role="status" aria-live="polite">Ожидает проверки. Полный цикл: чтение → поставить → прочитать → снять → прочитать.</p>
+  <div class="scroll"><table>
+    <caption>Результаты этого окна</caption>
+    <thead><tr><th>Устройство</th><th>Сеть</th><th>Окно</th><th>Проверка</th><th>Результат</th><th>Время, мс</th><th>Ответ с другого домена</th></tr></thead>
+    <tbody id="results"></tbody>
+  </table></div>
+  <details><summary>Последний ответ сервера</summary><pre id="response">Пока нет ответа.</pre></details>
+  <div class="actions"><button type="button" id="download">Скачать отчёт</button></div>
+  <p><a href="./">Вернуться к календарю</a></p>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const results = [];
+const errors = { invalid_key: 'Неверный тестовый ключ.', invalid_request: 'Скрипт отклонил запрос.',
+  busy: 'Хранилище занято. Повторите вручную.', storage_unavailable: 'Тестовая таблица недоступна.' };
+let running = false;
+function settings(needsKey) {
+  const url = new URL($('endpoint').value.trim());
+  if (url.origin !== 'https://script.google.com' || !/^\/macros\/s\/[\w-]+\/exec$/.test(url.pathname) || url.search || url.hash) {
+    throw new Error('Укажите адрес Apps Script на script.google.com, заканчивающийся на /exec.');
+  }
+  if (!$('network').value) throw new Error('Укажите текущую сеть.');
+  if (needsKey && !$('key').value.trim()) throw new Error('Введите тестовый ключ.');
+  return { url: url.href, key: $('key').value.trim(), device: $('device').value,
+    network: $('network').value, window: $('window').value };
+}
+async function request(config, marked, expected) {
+  const write = typeof marked === 'boolean';
+  const requestId = crypto.randomUUID();
+  const record = { device: config.device, network: config.network, window: config.window,
+    operation: write ? (marked ? 'Запись: поставить' : 'Запись: снять') : 'Чтение',
+    result: '', ms: 0, redirect: 'Не установлено', at: new Date().toISOString() };
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 30000);
+  const start = performance.now();
+  try {
+    const options = { mode: 'cors', credentials: 'omit', redirect: 'follow', signal: controller.signal };
+    let url = config.url;
+    if (write) {
+      options.method = 'POST';
+      options.headers = { 'Content-Type': 'text/plain;charset=UTF-8' };
+      options.body = JSON.stringify({ protocol: 'team-probe-v1', key: config.key,
+        raceId: 0, marked, requestId });
+    } else url += '?probe=' + Date.now() + '-' + requestId;
+    const response = await fetch(url, options);
+    const raw = await response.text();
+    record.redirect = response.redirected ? new URL(response.url).hostname : 'Нет перенаправления';
+    if (!response.ok) throw new Error('Ответ HTTP ' + response.status + '.');
+    let data;
+    try { data = JSON.parse(raw); } catch { throw new Error('Пришёл ответ не в JSON. Проверьте публикацию и доступ «Все».'); }
+    // Не выводим произвольный HTML и неизвестные поля ответа.
+    const safe = { protocol: data.protocol, ok: data.ok, error: data.error,
+      requestId: data.requestId, summary: data.summary && { raceId: data.summary.raceId,
+        marked: data.summary.marked, count: data.summary.count, revision: data.summary.revision,
+        updatedAt: data.summary.updatedAt } };
+    $('response').textContent = JSON.stringify(safe, null, 2);
+    if (data.protocol !== 'team-probe-v1') throw new Error('Адрес отвечает другим протоколом.');
+    if (data.ok !== true) throw new Error(errors[data.error] || 'Скрипт сообщил об ошибке.');
+    const s = data.summary;
+    if (!s || s.raceId !== 0 || typeof s.marked !== 'boolean' || s.count !== (s.marked ? 1 : 0) || !Number.isInteger(s.revision)) {
+      throw new Error('Некорректная тестовая сводка.');
+    }
+    if (write && (data.requestId !== requestId || s.marked !== marked)) throw new Error('Нет подтверждения нужной записи.');
+    if (typeof expected === 'boolean' && s.marked !== expected) throw new Error('Повторное чтение не подтвердило запись.');
+    record.result = 'Успешно; отметка ' + (s.marked ? 'стоит' : 'снята');
+  } catch (error) {
+    record.result = 'Ошибка: ' + (error.name === 'AbortError' ? 'Нет ответа за 30 секунд. Запись могла сохраниться; прочитайте состояние перед повтором.' :
+      error instanceof TypeError ? 'Браузер не смог прочитать ответ. Возможна ошибка сети, CORS или доступа к скрипту.' : error.message);
+    throw error;
+  } finally {
+    clearTimeout(timeout);
+    record.ms = Math.round(performance.now() - start);
+    results.push(record);
+    const row = document.createElement('tr');
+    for (const value of [record.device, record.network, record.window, record.operation, record.result, record.ms, record.redirect]) {
+      const cell = document.createElement('td'); cell.textContent = value; row.append(cell);
+    }
+    $('results').append(row);
+  }
+}
+async function run(action) {
+  if (running) return;
+  let config;
+  try { config = settings(action !== 'read'); } catch (error) { $('status').textContent = error.message; return; }
+  running = true;
+  document.querySelectorAll('form input, form select, form button').forEach(el => el.disabled = true);
+  $('status').className = '';
+  $('status').textContent = 'Идёт проверка. Дождитесь ответа…';
+  $('response').textContent = 'Ожидает ответа…';
+  try {
+    if (action === 'cycle') {
+      await request(config);
+      await request(config, true);
+      await request(config, undefined, true);
+      await request(config, false);
+      await request(config, undefined, false);
+    } else await request(config, action === 'read' ? undefined : action === 'set');
+    $('status').textContent = action === 'cycle' ? 'Цикл прошёл: запись и снятие подтверждены повторным чтением. Сверьте строку в Google-таблице и скачайте отчёт.' : 'Ответ получен. Результат добавлен в таблицу.';
+  } catch {
+    $('status').className = 'error';
+    $('status').textContent = 'Проверка остановлена. Причина — в последней строке. Автоматического повтора нет. После ошибки записи сначала нажмите «Прочитать».';
+  } finally {
+    running = false;
+    document.querySelectorAll('form input, form select, form button').forEach(el => el.disabled = false);
+  }
+}
+$('probe').addEventListener('submit', event => { event.preventDefault(); run('cycle'); });
+for (const action of ['read', 'set', 'clear']) $(action).addEventListener('click', () => run(action));
+$('download').addEventListener('click', () => {
+  const lines = ['# Проверка этапа 0', '', 'Источник страницы: ' + location.origin + location.pathname,
+    'Браузер: ' + navigator.userAgent, '',
+    '| Устройство | Сеть | Окно | Проверка | Результат | Время, мс | Перенаправление | Время UTC |',
+    '|---|---|---|---|---|---|---|---|',
+    ...results.map(r => '| ' + [r.device, r.network, r.window, r.operation, r.result, r.ms, r.redirect, r.at]
+      .map(v => String(v).replaceAll('|', '/').replaceAll('\n', ' ')).join(' | ') + ' |')];
+  const url = URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/markdown;charset=utf-8' }));
+  const link = document.createElement('a'); link.href = url; link.download = 'team-probe-report.md'; link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+</script>
+</html>
