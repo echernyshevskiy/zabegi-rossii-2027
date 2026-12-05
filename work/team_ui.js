@@ -134,6 +134,7 @@ function renderTeamState(state) {
   refresh();
   drawShortlist();
   renderTeamTransfer();
+  renderProposalState(state);
   if (restore&&!previous.isConnected) {
     const target=restore.id?get(restore.id):restore.race?document.querySelector('[data-saved-race="'+restore.race+'"]'+
       (restore.option?'[data-option="'+restore.option+'"]':':not([data-option])')):null;

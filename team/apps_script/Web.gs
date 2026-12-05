@@ -7,6 +7,9 @@ var TEAM_SHEETS = {
   points: ['Точки поддержки', ['Номер старта', 'Номер дистанции', 'Где', 'Время работы', 'Что есть', 'Контакт или чат', 'Активна']],
   overview: ['Сводка', ['Показатель', 'Значение']]
 };
+TEAM_SHEETS.proposals = ['Предложения забегов', ['Номер заявки', 'Отправлено', 'Номер участника', 'Ник',
+  'Название забега', 'Город или локация и регион', 'Дата или месяц', 'Ссылка на источник', 'Тип забега',
+  'Дистанции и детали', 'Статус', 'Комментарий владельца', 'Состав заявки']];
 function teamProps_() { return PropertiesService.getScriptProperties(); }
 function teamConfig_() {
   const p = teamProps_();
@@ -238,11 +241,57 @@ function teamWrite_(value) {
 }
 function doPost(e) {
   try {
-    if (!e || !e.postData || typeof e.postData.contents !== 'string' || e.postData.contents.length > 4096) TeamCore.fail('invalid_request');
+    if (!e || !e.postData || typeof e.postData.contents !== 'string' || e.postData.contents.length > 8192) TeamCore.fail('invalid_request');
     let body;
     try { body = JSON.parse(e.postData.contents); } catch (_) { TeamCore.fail('invalid_request'); }
-    return teamReply_(teamWrite_(body));
+    if ((!body || body.action !== 'proposal') && e.postData.contents.length > 4096) TeamCore.fail('invalid_request');
+    return teamReply_(body && body.action === 'proposal' ? teamSubmitProposal_(body) : teamWrite_(body));
   } catch (error) { return teamReply_(teamError_(error)); }
+}
+function teamProposalRequest_(value) {
+  const allowed = ['protocol', 'key', 'requestId', 'action', 'data'];
+  if (!value || Object.keys(value).some(k => !allowed.includes(k)) || value.protocol !== TeamCore.protocol ||
+    value.action !== 'proposal' || typeof value.key !== 'string' || !/^[a-f0-9]{64}$/.test(value.key) ||
+    typeof value.requestId !== 'string' || !/^[a-f0-9]{8}(?:-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i.test(value.requestId)) TeamCore.fail('invalid_request');
+  const data = value.data, fields = { name: 150, place: 200, date: 80, source: 1000, type: 30, details: 1200 };
+  if (!data || Array.isArray(data) || typeof data !== 'object' || Object.keys(data).some(k => !Object.prototype.hasOwnProperty.call(fields, k))) TeamCore.fail('invalid_request');
+  const clean = {};
+  for (const [name, max] of Object.entries(fields)) {
+    if (data[name] !== undefined && typeof data[name] !== 'string') TeamCore.fail('invalid_proposal');
+    const text = (data[name] || '').trim();
+    if (text.length > max || /[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]/.test(text)) TeamCore.fail('invalid_proposal');
+    clean[name] = text;
+  }
+  if (!clean.name || !clean.place || !clean.date || !clean.source || !clean.date.includes('2027') ||
+    !/^https?:\/\/[^\s/?#@<>]+(?:[/?#][^\s<>]*)?$/.test(clean.source) ||
+    !['Уточняется', 'Асфальт', 'Сититрейл', 'Горный трейл', 'Трейл'].includes(clean.type)) TeamCore.fail('invalid_proposal');
+  return { requestId: value.requestId, data: clean };
+}
+function teamSubmitProposal_(value) {
+  const request = teamProposalRequest_(value);
+  return teamLocked_(function () {
+    const config = teamConfig_(), book = teamBook_(config);
+    const member = TeamCore.authenticate(teamPeople_(book), teamHash_(value.key, config.salt));
+    const sheet = book.getSheetByName(TEAM_SHEETS.proposals[0]);
+    if (!sheet) TeamCore.fail('proposals_not_configured');
+    const rows = teamRows_(book, 'proposals'), fingerprint = teamHash_(JSON.stringify(request.data), 'proposal');
+    const previous = rows.find(row => row[0] === request.requestId && row[2] === member.id);
+    if (previous) {
+      if (previous[12] !== fingerprint) TeamCore.fail('request_conflict');
+      return { protocol: TeamCore.protocol, ok: true, proposal: { requestId: request.requestId, duplicate: true } };
+    }
+    const now = Date.now();
+    if (rows.filter(row => row[2] === member.id && now - new Date(row[1]).getTime() < 3600000 && now >= new Date(row[1]).getTime()).length >= 10) TeamCore.fail('proposal_limit');
+    // Все внешние строки записываем как текст: '=…' не превращается в формулу Sheets.
+    const literal = text => "'" + text;
+    const d = request.data, row = sheet.getLastRow() + 1;
+    teamEnsureRows_(sheet, row);
+    sheet.getRange(row, 1, 1, 13).setValues([[request.requestId, new Date(now), member.id, literal(member.nick),
+      literal(d.name), literal(d.place), literal(d.date), literal(d.source), literal(d.type), literal(d.details),
+      'Новое', '', fingerprint]]);
+    SpreadsheetApp.flush();
+    return { protocol: TeamCore.protocol, ok: true, proposal: { requestId: request.requestId, duplicate: false } };
+  });
 }
 function onEdit(e) {
   if (e && e.range && ['Участники', 'Точки поддержки'].includes(e.range.getSheet().getName())) teamInvalidate_();
