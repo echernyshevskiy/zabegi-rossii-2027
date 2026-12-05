@@ -23,7 +23,7 @@ function teamHash_(key, salt) {
   return Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, salt + ':' + key, Utilities.Charset.UTF_8)
     .map(b => ('0' + ((b + 256) % 256).toString(16)).slice(-2)).join('');
 }
-function teamBook_() { return SpreadsheetApp.openById(teamConfig_().bookId); }
+function teamBook_(config) { return SpreadsheetApp.openById((config || teamConfig_()).bookId); }
 function teamSheet_(book, type) {
   const sheet = book.getSheetByName(TEAM_SHEETS[type][0]);
   if (!sheet) TeamCore.fail('not_configured');
@@ -31,7 +31,8 @@ function teamSheet_(book, type) {
 }
 function teamRows_(book, type) {
   const sheet = teamSheet_(book, type);
-  return sheet.getLastRow() < 2 ? [] : sheet.getRange(2, 1, sheet.getLastRow() - 1, TEAM_SHEETS[type][1].length).getValues();
+  const last = sheet.getLastRow();
+  return last < 2 ? [] : sheet.getRange(2, 1, last - 1, TEAM_SHEETS[type][1].length).getValues();
 }
 function teamEnsureRows_(sheet, lastRow) {
   if (lastRow > sheet.getMaxRows()) sheet.insertRowsAfter(sheet.getMaxRows(), Math.max(100, lastRow - sheet.getMaxRows()));
@@ -93,9 +94,9 @@ function teamCatalog_(config, now) {
     return catalog;
   } catch (_) { return null; }
 }
-function teamPersistMark_(book, entry) {
+function teamPersistMark_(book, entry, knownMarks) {
   const sheet = teamSheet_(book, 'marks');
-  const marks = teamMarks_(book);
+  const marks = knownMarks || teamMarks_(book);
   const matches = marks.filter(m => TeamCore.identity(m) === TeamCore.identity(entry)).map(m => m.row);
   if (entry.state === 'поставить') {
     const values = [[entry.raceId, entry.participantId, entry.kind, entry.distanceId || '', new Date(entry.at)]];
@@ -109,39 +110,53 @@ function teamPersistMark_(book, entry) {
   } else for (const row of matches.reverse()) sheet.deleteRow(row);
   SpreadsheetApp.flush();
 }
-function teamFinishEntry_(book, entry) {
-  teamInvalidate_();
-  if (entry.changed) teamPersistMark_(book, entry);
+function teamFinishEntry_(book, entry, knownMarks) {
+  // Версия меняется ДО записи: даже оборванный запрос не оставляет старую сводку действующей.
+  // Другой API-запрос не читает промежуточное состояние: общая блокировка ещё удерживается.
+  if (entry.changed) {
+    teamInvalidate_();
+    teamPersistMark_(book, entry, knownMarks);
+  }
   teamSheet_(book, 'journal').getRange(entry.row, 9).setValue('готово');
   SpreadsheetApp.flush();
-  teamInvalidate_();
+  entry.status = 'готово';
 }
-function teamRecover_(book) {
+function teamRecover_(book, knownJournal) {
   // Сбой между записью отметки и подтверждением журнала восстанавливается до новых операций.
-  const pending = teamJournal_(book).filter(j => j.status === 'ожидает');
-  for (const entry of pending) teamFinishEntry_(book, entry);
-}
-function teamSnapshot_(book, people, member) {
   const p = teamProps_();
-  const config = teamConfig_();
+  if (!knownJournal && p.getProperty('TEAM_JOURNAL_STATE') === 'clean') return;
+  // Отсутствие метки (в том числе после обновления старого скрипта) требует полной проверки.
+  const journal = knownJournal || teamJournal_(book);
+  const pending = journal.filter(j => j.status === 'ожидает');
+  for (const entry of pending) teamFinishEntry_(book, entry);
+  if (p.getProperty('TEAM_JOURNAL_STATE') !== 'clean') p.setProperty('TEAM_JOURNAL_STATE', 'clean');
+  return journal;
+}
+function teamSnapshot_(book, people, member, options) {
+  const p = teamProps_();
+  const config = options && options.config || teamConfig_();
+  let marks = options && options.marks;
+  const readMarks = () => marks || (marks = teamMarks_(book));
   const version = p.getProperty('TEAM_CACHE_VERSION') || 'initial';
   const key = 'summary:' + (member ? 'members:' : 'public:') + (config.publicDetails ? 'details:' : 'flags:') + version;
   let shared = teamGetCache_(key);
   if (!shared) {
-    shared = { ...TeamCore.summary(people, teamMarks_(book), teamPoints_(book), Boolean(member), config.publicDetails),
+    shared = { ...TeamCore.summary(people, readMarks(), teamPoints_(book), Boolean(member), config.publicDetails),
       updatedAt: new Date().toISOString() };
     teamPutCache_(key, shared, 25);
   }
   const response = { protocol: TeamCore.protocol, ok: true, ...shared, mode: config.mode };
   if (member) {
     response.me = { id: member.id, nick: member.nick };
-    response.own = TeamCore.own(teamMarks_(book), member.id);
+    response.own = TeamCore.own(readMarks(), member.id);
   }
   return response;
 }
-function teamLocked_(callback) {
+function teamLocked_(callback, timing) {
   const lock = LockService.getScriptLock();
+  const started = Date.now();
   if (!lock.tryLock(5000)) TeamCore.fail('busy');
+  if (timing) timing.lockWaitMs = Date.now() - started;
   try { return callback(); } finally { lock.releaseLock(); }
 }
 function teamReply_(data) {
@@ -151,16 +166,33 @@ function teamError_(error) {
   const code = error && Object.prototype.hasOwnProperty.call(TeamCore.messages, error.code) ? error.code : 'storage_unavailable';
   return { protocol: TeamCore.protocol, ok: false, error: code, message: TeamCore.messages[code] };
 }
+function teamTiming_() {
+  const enabled = teamProps_().getProperty('TEAM_TIMING') === 'да';
+  const started = Date.now(), steps = {};
+  const timing = { lockWaitMs: 0 };
+  function measure(name, callback) {
+    if (!enabled) return callback();
+    const before = Date.now();
+    try { return callback(); } finally { steps[name] = (steps[name] || 0) + Date.now() - before; }
+  }
+  function finish(data) {
+    // Только длительности, без ключей, ников, номеров участников и содержимого запросов.
+    if (enabled) data.timing = { serverMs: Date.now() - started, lockWaitMs: timing.lockWaitMs, steps };
+    return data;
+  }
+  return { measure, finish, timing };
+}
 function teamRead_(key) {
+  const t = teamTiming_();
   return teamLocked_(function () {
-    const config = teamConfig_();
-    const book = teamBook_();
-    teamRecover_(book);
-    const people = teamPeople_(book);
+    const config = t.measure('config', teamConfig_);
+    const book = t.measure('open', () => teamBook_(config));
+    t.measure('recovery', () => teamRecover_(book));
+    const people = t.measure('people', () => teamPeople_(book));
     if (key && (typeof key !== 'string' || !/^[a-f0-9]{64}$/.test(key))) TeamCore.fail('invalid_key');
     const member = key ? TeamCore.authenticate(people, teamHash_(key, config.salt)) : null;
-    return teamSnapshot_(book, people, member);
-  });
+    return t.finish(t.measure('snapshot', () => teamSnapshot_(book, people, member, { config })));
+  }, t.timing);
 }
 function doGet(e) {
   try { return teamReply_(teamRead_(e && e.parameter && e.parameter.key)); }
@@ -168,33 +200,41 @@ function doGet(e) {
 }
 function teamWrite_(value) {
   const request = TeamCore.request(value);
+  const t = teamTiming_();
   return teamLocked_(function () {
     const now = Date.now();
-    const config = teamConfig_();
-    const book = teamBook_();
-    teamRecover_(book);
-    const people = teamPeople_(book);
+    const config = t.measure('config', teamConfig_);
+    const book = t.measure('open', () => teamBook_(config));
+    const journal = t.measure('journal', () => teamJournal_(book));
+    t.measure('recovery', () => teamRecover_(book, journal));
+    const people = t.measure('people', () => teamPeople_(book));
     const member = TeamCore.authenticate(people, teamHash_(value.key, config.salt));
-    const journal = teamJournal_(book);
     // Повтор не требует сети и не расходует лимит.
     const seen = journal.some(j => j.participantId === member.id && j.requestId === request.requestId);
-    const catalog = seen ? null : teamCatalog_(config, now);
-    const planned = TeamCore.plan(request, member, teamMarks_(book), journal, catalog, now);
+    const catalog = seen ? null : t.measure('catalog', () => teamCatalog_(config, now));
+    const marks = t.measure('marks', () => teamMarks_(book));
+    const planned = TeamCore.plan(request, member, marks, journal, catalog, now);
     const entry = planned.entry;
     if (!planned.duplicate) {
       const sheet = teamSheet_(book, 'journal');
       entry.row = sheet.getLastRow() + 1;
       teamEnsureRows_(sheet, entry.row);
-      sheet.getRange(entry.row, 1, 1, 11).setValues([[entry.requestId, entry.participantId, entry.raceId,
-        entry.kind, entry.distanceId || '', entry.state, new Date(entry.at), entry.validation,
-        'ожидает', entry.changed ? 'да' : 'нет', entry.fingerprint]]);
-      SpreadsheetApp.flush();
-      teamFinishEntry_(book, entry);
+      // Долговечная метка ДО первой записи. CacheService для восстановления не используется.
+      teamProps_().setProperty('TEAM_JOURNAL_STATE', 'check');
+      t.measure('persist', () => {
+        sheet.getRange(entry.row, 1, 1, 11).setValues([[entry.requestId, entry.participantId, entry.raceId,
+          entry.kind, entry.distanceId || '', entry.state, new Date(entry.at), entry.validation,
+          'ожидает', entry.changed ? 'да' : 'нет', entry.fingerprint]]);
+        SpreadsheetApp.flush();
+        teamFinishEntry_(book, entry, marks);
+        teamProps_().setProperty('TEAM_JOURNAL_STATE', 'clean');
+      });
     }
-    return { ...teamSnapshot_(book, people, member), receipt: { requestId: entry.requestId,
+    return t.finish({ ...t.measure('snapshot', () => teamSnapshot_(book, people, member,
+      { config, marks: planned.duplicate || !entry.changed ? marks : undefined })), receipt: { requestId: entry.requestId,
       duplicate: planned.duplicate, changed: entry.changed, raceId: entry.raceId, kind: entry.kind,
-      distanceId: entry.distanceId, state: entry.state, validation: entry.validation } };
-  });
+      distanceId: entry.distanceId, state: entry.state, validation: entry.validation } });
+  }, t.timing);
 }
 function doPost(e) {
   try {
