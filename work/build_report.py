@@ -254,7 +254,7 @@ account = '''<div id="team-account" class="team-account" aria-label="Участ�
 assert text.count('__TEAM_ACCOUNT_HTML__') == 1
 text = text.replace('__TEAM_ACCOUNT_HTML__', account if team_config else '')
 feedback_url = escape(team_config.get('feedbackUrl', ''), quote=True) if team_config else ''
-text = text.replace('__TEAM_FEEDBACK_LINK__', '<li><a class="plain-button" href="'+feedback_url+'" target="_blank" rel="noopener noreferrer">Предложить улучшение<span class="sr-only"> (новая вкладка)</span></a></li>' if feedback_url else '')
+text = text.replace('__TEAM_FEEDBACK_LINK__', '<li class="site-footer-feedback"><a class="plain-button" href="'+feedback_url+'" target="_blank" rel="noopener noreferrer">Предложить улучшение<span class="sr-only"> (новая вкладка)</span></a></li>' if feedback_url else '')
 participant_help = '''<details class="team-help"><summary>Как пользоваться общими отметками</summary>
 <p>Откройте свою личную ссылку на каждом устройстве. Это ваш ключ — не пересылайте его. При входе в шапке появится ваш ник. Для отметок не нужен вход в Google.</p>
 <p>Сердечко добавляет забег в «Хочу». «Купил слот» у дистанции отмечает покупку. Повторное нажатие снимает выбор. Дождитесь подтверждения; при ошибке нажмите «Повторить». Не закрывайте страницу до результата.</p>

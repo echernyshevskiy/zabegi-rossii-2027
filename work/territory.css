@@ -450,6 +450,7 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 }
 .site-footer h2 { font-size: 1.25rem; }
 .site-footer-links { display: flex; flex-wrap: wrap; gap: 0 24px; margin: 0; padding: 0; list-style: none; }
+.site-footer-feedback { flex-basis: 100%; }
 .site-footer-links a { display: inline-flex; align-items: center; min-height: 44px; }
 .site-footer-links a:hover { color: var(--ink); }
 
