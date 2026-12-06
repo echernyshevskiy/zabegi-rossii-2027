@@ -1,6 +1,7 @@
 import argparse
 import base64
 import csv
+from html import escape
 import json
 import math
 import re
@@ -251,6 +252,16 @@ account = '''<div id="team-account" class="team-account" aria-label="Участ�
 </div>'''
 assert text.count('__TEAM_ACCOUNT_HTML__') == 1
 text = text.replace('__TEAM_ACCOUNT_HTML__', account if team_config else '')
+feedback_url = escape(team_config.get('feedbackUrl', ''), quote=True) if team_config else ''
+text = text.replace('__TEAM_FEEDBACK_LINK__', '<li><a class="plain-button" href="'+feedback_url+'" target="_blank" rel="noopener noreferrer">Предложить улучшение<span class="sr-only"> (новая вкладка)</span></a></li>' if feedback_url else '')
+participant_help = '''<details class="team-help"><summary>Как пользоваться общими отметками</summary>
+<p>Откройте свою личную ссылку на каждом устройстве. Это ваш ключ — не пересылайте его. При входе в шапке появится ваш ник. Для отметок не нужен вход в Google.</p>
+<p>Сердечко добавляет забег в «Хочу». «Купил слот» у дистанции отмечает покупку. Повторное нажатие снимает выбор. Дождитесь подтверждения; при ошибке нажмите «Повторить». Не закрывайте страницу до результата.</p>
+<p>Ник и отметки видят участники по личным ссылкам; гости видят только количества. Купивший слот показывается только в «Купили». Для свежих отметок команды обновите страницу или вернитесь на её вкладку.</p>
+<p>На общем устройстве нажмите «Выйти». Если ссылка потеряна или переслана — попросите новую у владельца.</p>
+__CONTACT__</details>'''
+contact_help = '<p><a href="'+feedback_url+'" target="_blank" rel="noopener noreferrer">Написать владельцу<span class="sr-only"> (новая вкладка)</span></a> — если что-то не работает или есть предложение. Личную ссылку не прикладывайте.</p>' if feedback_url else ''
+text = text.replace('__TEAM_PARTICIPANT_HELP__', participant_help.replace('__CONTACT__', contact_help) if team_config else '')
 text = text.replace('__TEAM_SHORTLIST_NOTE__', '<p id="team-shortlist-note">Войдите по личной ссылке, чтобы сохранять отметки между устройствами.</p>' if team_config else '')
 proposal_button = '<button id="proposal-open" type="button" class="plain-button" aria-controls="proposal-panel" aria-expanded="false">Предложить забег</button>'
 proposal_fallback = '<a class="catalog-proposal" href="https://github.com/echernyshevskiy/zabegi-rossii-2027/issues/new?template=race.yml" target="_blank" rel="noopener">Забега нет в списке - добавить <span class="sr-only">через GitHub (новая вкладка)</span></a>'
