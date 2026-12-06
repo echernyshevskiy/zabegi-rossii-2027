@@ -79,7 +79,7 @@ __PROPOSAL_FORM__
     __TEAM_SHORTLIST_NOTE__
     <div class="shortlist-groups">
       <section aria-labelledby="want-title"><h3 id="want-title">Хочу пробежать</h3><p id="empty-want">Нажмите на сердечко в строке забега.</p><ul id="saved-want" class="saved-races"></ul></section>
-      <section aria-labelledby="bought-title"><h3 id="bought-title">Купил слот</h3><p id="empty-bought">Поставьте галочку у дистанции в карточке.</p><ul id="saved-bought" class="saved-races"></ul></section>
+      <section aria-labelledby="bought-title"><h3 id="bought-title">Купил слот</h3><p id="empty-bought">Нажмите на корзину рядом с дистанцией в карточке.</p><ul id="saved-bought" class="saved-races"></ul></section>
     </div>
     <div class="shortlist-actions">
       <button type="button" id="download-shortlist" class="plain-button">Всё в календарь</button>
@@ -170,7 +170,6 @@ __PROPOSAL_FORM__
 </div>
 <button class="plain-button back-to-top" type="button" id="back-to-top" aria-label="В начало страницы" title="В начало страницы" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4m-5 5 5-5 5 5"/></svg></button>
 <svg width="0" height="0" class="icon-definitions" aria-hidden="true">
-<symbol id="support-handshake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1.5 1.5 0 0 0 3-1.5m-2.5-3 3 3a1.5 1.5 0 0 0 2.5-2l-5-5a3 3 0 0 0-4 0l-1 1a1.5 1.5 0 0 1-2-2l3-3a5 5 0 0 1 6-1l1 .5M5 5 2 12l3 2 3-7-3-2Zm14 0 3 7-3 2-3-7 3-2ZM5 14l5 5a1.5 1.5 0 0 0 2-2M8 7l2-1"/></symbol>
   <defs>
     <path id="territory-mark-shape" d="m19.442 4.416-.059.029c-.944.38-4.278 1.842-7.847 3.919C5.192 12.136 1.652 15.967.738 20.119c-.708 3.247.206 6.493 2.625 9.066.295.292.59.585.885.848L0 46l10.945-4.445h.03c.944-.38 4.278-1.813 7.848-3.919 6.372-3.743 9.913-7.603 10.827-11.756.708-3.245-.206-6.492-2.625-9.065-.295-.292-.59-.585-.885-.848L30.388 0 19.442 4.416Z"/>
     <clipPath id="territory-mark-clip"><use href="#territory-mark-shape"/></clipPath>
@@ -479,9 +478,10 @@ function drawMarkers() {
       marker.append(badge);
     }
     if (support) {
-      const badge=svg('g',{class:'map-support-mark','aria-hidden':'true',transform:'translate('+(-2.8*radius)+' '+(-3*radius)+')'});
+      const offsetY=(team&&!grouped?-4.8:-3)*radius;
+      const badge=svg('g',{class:'map-support-mark','aria-hidden':'true',transform:'translate('+(-2.8*radius)+' '+offsetY+')'});
       badge.append(svg('rect',{width:3.6*radius,height:3.6*radius,rx:.7*radius,fill:'var(--white)'}),
-        svg('use',{href:'#support-handshake',x:.2*radius,y:.2*radius,width:3.2*radius,height:3.2*radius}));
+        svg('use',{href:'#territory-mark',x:.8*radius,y:.3*radius,width:2*radius,height:3*radius}));
       marker.append(badge);
     }
     attachPeek(marker,items.every(race=>race.region===items[0].region)?items[0].region:'');

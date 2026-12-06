@@ -12,8 +12,8 @@ function distanceHasSupportPoint(race,option) {
 }
 function supportBadge(className,label='Наша точка поддержки') {
   const badge=make('span',{class:className});
-  const icon=svg('svg',{viewBox:'0 0 24 24','aria-hidden':'true',focusable:'false'});
-  icon.append(svg('use',{href:'#support-handshake'}));
+  const icon=svg('svg',{viewBox:'0 0 31 46','aria-hidden':'true',focusable:'false'});
+  icon.append(svg('use',{href:'#territory-mark'}));
   badge.append(icon,make('span',{},label));
   return badge;
 }

@@ -43,7 +43,8 @@
 .small-status:empty{display:none}
 .small-status{margin-top:6px}
 .team-cover{flex-wrap:wrap}
-.race-support-point svg,.course-support-point svg{width:20px;height:20px;flex:none;color:var(--trail)}
+.race-support-point svg,.course-support-point svg{width:14px;height:20px;flex:none;color:var(--trail)}
+.course-details th>.course-support-point{margin-inline-start:6px;vertical-align:middle}
 .map-support-mark{color:var(--trail);pointer-events:none}
 .support-details{margin-block:12px;max-width:74ch}
 .support-details-point{margin-top:10px}

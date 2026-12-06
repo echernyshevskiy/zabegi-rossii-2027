@@ -243,7 +243,7 @@ for marker, value in {'__RECORDS__':records,'__LEGACY_RACE_IDS__':legacy_ids,'__
     text=text.replace(marker,js(value))
 account = '''<div id="team-account" class="team-account" aria-label="Участник календаря" hidden>
   <div id="team-account-line" class="team-account-line" hidden><p id="team-identity"></p><button id="team-logout" class="plain-button" type="button" hidden>Выйти</button></div>
-  <p id="team-status" class="team-status" role="status">Загружаем общие отметки…</p>
+  <p id="team-status" class="team-status" role="status" hidden></p>
   <button id="team-retry" class="plain-button" type="button" hidden>Повторить чтение</button>
   <div id="team-write-status" class="team-write-status" role="status"></div>
   <section id="team-transfer" class="team-transfer" aria-label="Перенос отметок с устройства" hidden></section>

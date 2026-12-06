@@ -119,8 +119,7 @@ function renderTeamState(state) {
   get('team-shortlist-note').hidden=state.hasKey;
   get('team-logout').hidden=!state.hasKey;
   get('team-privacy').hidden=!state.intro;
-  const message=state.phase==='unavailable'?'Общие отметки временно недоступны':
-    state.phase==='loading'?'Обновляем общие отметки…':'';
+  const message=state.phase==='unavailable'?'Общие отметки временно недоступны':'';
   status.textContent=[state.accessError,message,!state.persistent&&state.hasKey?
     'Браузер не разрешил сохранить ключ: личную ссылку нужно будет открыть заново после закрытия вкладки.':''].filter(Boolean).join(' ');
   status.hidden=!status.textContent;

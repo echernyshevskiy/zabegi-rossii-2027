@@ -349,8 +349,14 @@ function makeSaveButton(race,option=null) {
     button.setAttribute('aria-label','Купил слот · '+race.name+' · '+optionLabel(option));
   }
   const icon=svg('svg',{viewBox:'0 0 24 24','aria-hidden':'true'});
-  icon.append(svg('path',{d:option?'M9.2 18.3 3.6 12.7l2.3-2.3 3.3 3.3 8.9-8.9 2.3 2.3z':
-    'M12 20.5l-1.1-1C6.7 15.8 4 13.3 4 9.9a4.4 4.4 0 0 1 8-2.6 4.4 4.4 0 0 1 8 2.6c0 3.4-2.7 5.9-6.9 9.6z'}));
+  if (option) {
+    icon.append(svg('path',{d:'M5.7 6.5H21L19 15H8Z'}),
+      svg('path',{d:'M2.5 4h2.5l.7 2.5',fill:'none','stroke-linecap':'round'}),
+      svg('circle',{cx:9.5,cy:19.5,r:1.2,fill:'currentColor',stroke:'none'}),
+      svg('circle',{cx:18,cy:19.5,r:1.2,fill:'currentColor',stroke:'none'}));
+  } else {
+    icon.append(svg('path',{d:'M12 20.5l-1.1-1C6.7 15.8 4 13.3 4 9.9a4.4 4.4 0 0 1 8-2.6 4.4 4.4 0 0 1 8 2.6c0 3.4-2.7 5.9-6.9 9.6z'}));
+  }
   button.append(icon);
   renderSaveButton(button,race);
   button.onclick=()=>toggleSaved(race,option);
