@@ -43,6 +43,14 @@
 .small-status:empty{display:none}
 .small-status{margin-top:6px}
 .team-cover{flex-wrap:wrap}
+.race-support-point svg,.course-support-point svg{width:20px;height:20px;flex:none;color:var(--trail)}
+.map-support-mark{color:var(--trail);pointer-events:none}
+.support-details{margin-block:12px;max-width:74ch}
+.support-details-point{margin-top:10px}
+.support-details dl{display:grid;grid-template-columns:minmax(100px,auto) minmax(0,1fr);gap:4px 16px;margin-top:6px}
+.support-details dt{font-weight:600}
+.support-details dd{margin:0;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:750px){.support-details dl{grid-template-columns:minmax(0,1fr);gap:3px}.support-details dd{margin-bottom:6px}}
 .team-account{margin-top:8px;flex:0 0 100%;width:100%;font-size:.84rem}
 .team-account p{max-width:74ch}
 .team-account-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
@@ -106,7 +114,7 @@
 .course-details tbody th{font-weight:600}
 .course-details td{white-space:nowrap}
 .course-audience{display:block;font-size:.74rem;font-weight:500;color:var(--muted)}
-.race-support-point,.course-support-point{display:block;color:var(--trail);font-size:.75rem;font-weight:650}
+.race-support-point,.course-support-point{display:inline-flex;align-items:center;gap:6px;color:var(--trail);font-size:.75rem;font-weight:650}
 .course-details .course-favorite{width:1%;padding:0 2px;vertical-align:middle}
 .course-details thead .course-favorite{text-align:center}
 .course-details tbody th,.course-details tbody td{vertical-align:middle}

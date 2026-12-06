@@ -98,21 +98,24 @@ function quickMatches(race) {
   return (!quickFilters.has('weekend')||includesWeekend(race))&&matchesTeamFilters(race);
 }
 function hasSupportPoint(race) {
-  return race.detail?.supportPoint===true||Boolean(race.detail?.slots?.some(option=>option.supportPoint===true));
+  return teamConfig?raceSupportPoints(race).length>0:raceHasSupportPoint(race)||Boolean(race.detail?.slots?.some(option=>option.supportPoint===true));
 }
 function matchesSelectedCourse(race,option) {
   return option.audience!=='kids'&&matchesDistance(option.km)&&
-    (!quickFilters.has('supportPoint')||race.detail?.supportPoint===true||option.supportPoint===true);
+    (!quickFilters.has('supportPoint')||raceHasSupportPoint(race)||distanceHasSupportPoint(race,option));
 }
 function supportPointMatches(race) {
-  if (!distanceIsFiltered()||race.detail?.supportPoint===true) return hasSupportPoint(race);
+  if (!distanceIsFiltered()||raceHasSupportPoint(race)) return hasSupportPoint(race);
   return Boolean(race.detail?.slots?.some(option=>matchesSelectedCourse(race,option)));
 }
 function supportPointEmptyMessage() {
+  if (teamConfig&&!teamReadState.snapshot) return teamReadState.phase==='unavailable'?
+    'Данные о точках поддержки временно недоступны':'Загружаем данные о точках поддержки…';
   return races.some(hasSupportPoint)?'В этой выборке нет забегов с нашей точкой поддержки.':
     'Точки поддержки пока не отмечены.';
 }
 function filterEmptyMessage() {
+  if (teamConfig&&quickFilters.has('supportPoint')&&!teamReadState.snapshot) return supportPointEmptyMessage();
   if (teamConfig&&(quickFilters.has('teamWant')||quickFilters.has('teamRun'))) {
     if (teamReadState.phase==='unavailable') return 'Общие отметки временно недоступны.';
     if (!teamReadState.snapshot) return 'Загружаем общие отметки…';
@@ -524,7 +527,7 @@ function courseDetails(race,slots) {
     const name=make('th',{scope:'row',role:'rowheader'},optionLabel(option));
     if (match) name.prepend(make('span',{class:'sr-only'},'По фильтру: '));
     if (option.audience==='kids') name.append(make('span',{class:'course-audience'},'Детская дистанция'));
-    if (option.supportPoint===true) name.append(make('span',{class:'course-support-point'},'Наша точка поддержки'));
+    if (distanceHasSupportPoint(race,option)) name.append(supportBadge('course-support-point'));
     name.append(make('span',{class:'option-save-feedback',role:'status'}));
     const buyers=teamDistanceSummary(race,option);
     if (buyers) name.append(buyers);
@@ -591,7 +594,9 @@ function racePlanning(race,slots) {
     registration.append(make('span',{class:'as-of'},deadline));
   }
   wrapper.append(registration);
-  if (info.supportPoint===true) wrapper.append(make('p',{class:'course-support-point'},'Наша точка поддержки для всего забега'));
+  if (raceHasSupportPoint(race)) wrapper.append(supportBadge('course-support-point','Наша точка поддержки для всего забега'));
+  const support=supportDetails(race);
+  if (support) wrapper.append(support);
   if (info.registrationNote) wrapper.append(make('p',{class:'subtle'},info.registrationNote));
   const actions=make('div',{class:'race-actions'});
   if (info.regUrl&&(state==='open'||info.regUrl!==race.site)) {

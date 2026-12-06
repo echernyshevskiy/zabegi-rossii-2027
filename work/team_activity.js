@@ -59,8 +59,21 @@ const TeamRead=(()=>{
         seen.add(token);own.push({raceId:mark.raceId,kind:mark.kind,distanceId:mark.distanceId});
       }
     }
-    // Точки поддержки подключаются отдельно на этапе 5.
-    return {races,me,own,writable:privateRead&&Array.isArray(data.own)};
+    const points=data.supportPoints??[];
+    if (!Array.isArray(points)||points.length>2000) throw Error('support_points');
+    const supportPoints=points.map(point=>{
+      if (!point||!positive(point.raceId)||(point.distanceId!==null&&!positive(point.distanceId))) throw Error('support_point');
+      const result={raceId:point.raceId,distanceId:point.distanceId};
+      const fields=['place','hours','supplies','contact'];
+      if (fields.some(field=>Object.hasOwn(point,field))) {
+        for (const field of fields) {
+          if (typeof point[field]!=='string'||point[field].length>50000) throw Error('support_detail');
+          result[field]=point[field];
+        }
+      }
+      return result;
+    });
+    return {races,me,own,supportPoints,writable:privateRead&&Array.isArray(data.own)};
   }
   function create(options) {
     const {endpoint,storage,location,history,fetch:fetcher,onChange=()=>{},now=Date.now,
