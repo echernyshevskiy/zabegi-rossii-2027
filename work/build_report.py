@@ -18,6 +18,7 @@ OUTPUT = WORK.parent / 'outputs' / 'zabegi-rossii-2027.html'
 parser = argparse.ArgumentParser(description='Сборка автономного HTML-календаря и races.json.')
 parser.add_argument('--output', type=Path, default=OUTPUT)
 parser.add_argument('--previous-ref', help='Коммит предыдущей публикации; локально по умолчанию origin/main или HEAD.')
+parser.add_argument('--verified-on', type=date.fromisoformat, help='Дата последней завершённой сверки источников по Москве.')
 parser.add_argument('--team-config', type=Path, default=WORK/'team_config.json', help='Необязательный файл публичного адреса хранилища.')
 args = parser.parse_args()
 REGION_NAMES = {
@@ -259,6 +260,8 @@ text = text.replace('__PROPOSAL_FORM__', (WORK/'proposal_form.html').read_text(e
 if team_config:
     text = text.replace('class="wrap cover"', 'class="wrap cover team-cover"')
 updated = data_updated_on()
+if args.verified_on is not None:
+    updated = max(updated, args.verified_on)
 months = 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split()
 text = text.replace('__DATA_DATE__', updated.isoformat()).replace(
     '__DATA_DATE_LABEL__', f'{updated.day} {months[updated.month-1]} {updated.year}'
