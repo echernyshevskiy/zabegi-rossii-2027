@@ -76,7 +76,7 @@ function harness(options = {}) {
     HtmlService: { createHtmlOutput(value) { return { value, setWidth() { return this; }, setHeight() { return this; } }; } },
     UrlFetchApp: { fetch(url, options) { state.fetches.push({ url, options }); return state.fetch(url, options); } }
   });
-  for (const file of ['Logic.gs', 'Web.gs', 'Owner.gs', 'Acceptance.gs']) {
+  for (const file of ['Logic.gs', 'Web.gs', 'Owner.gs', 'Acceptance.gs', 'Pilot.gs']) {
     vm.runInContext(file === 'Web.gs' && options.webSource || fs.readFileSync(path.join(__dirname, '../apps_script', file), 'utf8'), ctx, { filename: file });
   }
   ctx.setupTeam();

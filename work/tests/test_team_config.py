@@ -27,5 +27,17 @@ class TeamConfigChecks(unittest.TestCase):
             path.write_text(json.dumps(value),encoding='utf-8')
             self.assertEqual(load_team_config(path),value)
 
+    def test_public_feedback_url_is_optional_and_validated(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path=Path(directory)/'config.json'
+            endpoint='https://script.google.com/macros/s/public-id/exec'
+            for feedback in ['javascript:alert(1)', 'http://example.com', 'https://user:pass@example.com',
+                             'https://example.com/?key=secret', 'https://example.com/\npath', [], 42]:
+                path.write_text(json.dumps({'endpoint':endpoint,'feedbackUrl':feedback}),encoding='utf-8')
+                with self.assertRaises(ValueError):load_team_config(path)
+            value={'endpoint':endpoint,'feedbackUrl':'https://example.com/form?type=feedback&lang=ru'}
+            path.write_text(json.dumps(value),encoding='utf-8')
+            self.assertEqual(load_team_config(path),value)
+
 
 if __name__=='__main__':unittest.main()

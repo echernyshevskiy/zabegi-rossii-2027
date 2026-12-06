@@ -19,6 +19,10 @@
 .shortlist-trigger[aria-expanded=true] svg{transform:rotate(180deg)}
 #saved-count{color:var(--trail);font-size:.84rem;font-weight:650}
 #shortlist-panel{padding-block:4px 13px}
+.team-help{margin-block:8px 12px;max-width:74ch}
+.team-help summary{cursor:pointer;min-height:44px;align-content:center;color:var(--trail);font-weight:600}
+.team-help p{margin-top:8px;line-height:1.5}
+.team-help a{overflow-wrap:anywhere}
 .shortlist-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}
 .shortlist-groups section{min-width:0;border-top:1px solid var(--line);padding:10px 4px 0}
 .shortlist-groups h3{margin-bottom:4px;font-size:.94rem;font-weight:650}

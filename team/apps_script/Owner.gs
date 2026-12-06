@@ -70,6 +70,8 @@ function onOpen() {
   SpreadsheetApp.getUi().createMenu('Забеги').addItem('Выдать ссылку', 'issueTeamLink')
     .addItem('Подготовить предложения забегов', 'setupTeamProposals')
     .addItem('Обновить списки точек поддержки', 'setupTeamSupportPoints')
+    .addItem('Подготовить пилот команды', 'setupTeamPilot')
+    .addItem('Обновить отчёт пилота', 'refreshTeamPilotReport')
     .addItem('Обновить сводку для сайта', 'refreshTeamSummary').addToUi();
 }
 function teamSetupProposals_(book) {
@@ -167,7 +169,7 @@ function issueTeamLink() {
   const escaped = link.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
   const html = HtmlService.createHtmlOutput('<p>Скопируйте личную ссылку и сохраните у себя. Повторно её показать нельзя — только выдать новую.</p>' +
     '<textarea readonly aria-label="Личная ссылка" style="width:100%;height:100px">' + escaped + '</textarea>' +
-    '<p>Пока не завершены этапы 3–4, календарь ещё не использует эти ссылки. Сейчас выдавайте их только тестовым участникам.</p>')
+    '<p>Передавайте ссылку только её участнику. Если она потеряна или переслана — выдайте новую: прежняя перестанет работать.</p>')
     .setWidth(560).setHeight(280);
   ui.showModalDialog(html, 'Личная ссылка — показывается один раз');
 }
