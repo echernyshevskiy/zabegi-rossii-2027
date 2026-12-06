@@ -22,7 +22,7 @@ function harness(options = {}) {
     }
     setValue(value) { return this.setValues([[value]]); }
     setFontWeight() { return this; }
-    setDataValidation() { return this; }
+    setDataValidation(value) { this.sheet.validations ||= []; this.sheet.validations.push({row:this.row,col:this.col,rows:this.rows,cols:this.cols,value}); return this; }
     setNumberFormat() { return this; }
     setFormulas(formulas) { this.sheet.formulas = formulas; return this; }
     getFormula() { return ''; }
@@ -62,7 +62,7 @@ function harness(options = {}) {
     PropertiesService: { getScriptProperties: () => properties },
     SpreadsheetApp: { getActiveSpreadsheet: () => book, openById: id => { state.calls.push({ method: 'openById' }); if (id !== 'test-book') throw Error('book'); return book; },
       flush() { state.calls.push({ method: 'flush' }); if (state.failFlush && state.failFlush()) { state.failFlush = null; throw Error('flush-secret'); } }, ProtectionType: { SHEET: 'sheet' },
-      newDataValidation() { return { requireValueInList() { return this; }, setAllowInvalid() { return this; }, build() { return {}; } }; },
+      newDataValidation() { return { requireValueInList(values) { this.values=values; return this; }, requireValueInRange(range) { this.range=range; return this; }, setAllowInvalid(value) { this.allowInvalid=value; return this; }, build() { return {...this}; } }; },
       getUi() {
         if (!state.ui) throw Error('Cannot call SpreadsheetApp.getUi() from this context.');
         return { showModalDialog(html) { state.dialog = html.value; }, createMenu() { return { addItem() { return this; }, addToUi() {} }; } };

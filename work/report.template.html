@@ -170,6 +170,7 @@ __PROPOSAL_FORM__
 </div>
 <button class="plain-button back-to-top" type="button" id="back-to-top" aria-label="В начало страницы" title="В начало страницы" hidden><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4m-5 5 5-5 5 5"/></svg></button>
 <svg width="0" height="0" class="icon-definitions" aria-hidden="true">
+<symbol id="support-handshake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m11 17 2 2a1.5 1.5 0 0 0 3-1.5m-2.5-3 3 3a1.5 1.5 0 0 0 2.5-2l-5-5a3 3 0 0 0-4 0l-1 1a1.5 1.5 0 0 1-2-2l3-3a5 5 0 0 1 6-1l1 .5M5 5 2 12l3 2 3-7-3-2Zm14 0 3 7-3 2-3-7 3-2ZM5 14l5 5a1.5 1.5 0 0 0 2-2M8 7l2-1"/></symbol>
   <defs>
     <path id="territory-mark-shape" d="m19.442 4.416-.059.029c-.944.38-4.278 1.842-7.847 3.919C5.192 12.136 1.652 15.967.738 20.119c-.708 3.247.206 6.493 2.625 9.066.295.292.59.585.885.848L0 46l10.945-4.445h.03c.944-.38 4.278-1.813 7.848-3.919 6.372-3.743 9.913-7.603 10.827-11.756.708-3.245-.206-6.492-2.625-9.065-.295-.292-.59-.585-.885-.848L30.388 0 19.442 4.416Z"/>
     <clipPath id="territory-mark-clip"><use href="#territory-mark-shape"/></clipPath>
@@ -456,7 +457,8 @@ function drawMarkers() {
     const groupedTeamLabel=teamActivity===null?'В группе есть ваши отметки':'Командных отметок в группе · '+teamCount;
     const team=grouped?(items.some(teamLabel)?groupedTeamLabel:''):teamLabel(items[0]);
     const locationHint=approximate===0?'':grouped?'Ориентировочных точек: '+approximate:'Ориентир на карте';
-    const title=[label,locationHint,team].filter(Boolean).join('. ');
+    const support=items.some(hasSupportPoint);
+    const title=[label,locationHint,team,support?(grouped?'В группе есть наша точка поддержки':'Наша точка поддержки'):''].filter(Boolean).join('. ');
     const category=types.size>1?'mixed':colors[items[0].kind];
     const active=items.some(race=>selected.includes(race.id));
     const marker=svg('g',{class:'marker '+category+(approximate===items.length?' area':'')+(active?' chosen':''),role:'button',tabindex:-1,'data-map-key':'race-'+items[0].id,'aria-label':title,'aria-pressed':active,transform:'translate('+x+' '+y+')'});
@@ -474,6 +476,12 @@ function drawMarkers() {
         if (grouped) badge.append(svg('circle',{r:1.24*radius}));
         badge.append(svg('use',{href:'#territory-mark',x:-.82*radius,y:-1.13*radius,width:1.64*radius,height:2.26*radius}));
       }
+      marker.append(badge);
+    }
+    if (support) {
+      const badge=svg('g',{class:'map-support-mark','aria-hidden':'true',transform:'translate('+(-2.8*radius)+' '+(-3*radius)+')'});
+      badge.append(svg('rect',{width:3.6*radius,height:3.6*radius,rx:.7*radius,fill:'var(--white)'}),
+        svg('use',{href:'#support-handshake',x:.2*radius,y:.2*radius,width:3.2*radius,height:3.2*radius}));
       marker.append(badge);
     }
     attachPeek(marker,items.every(race=>race.region===items[0].region)?items[0].region:'');
@@ -621,7 +629,7 @@ function raceRow(race) {
     name.append(site);
   }
   title.append(name,make('span',{class:'race-org'},race.org||'Организатор уточняется'));
-  if (hasSupportPoint(race)) title.append(make('span',{class:'race-support-point'},'Наша точка поддержки'));
+  if (hasSupportPoint(race)) title.append(supportBadge('race-support-point'));
   const place=make('span',{class:'cell-place'},race.place);
   if (race.place!==names[race.region]) place.append(make('span',{class:'cell-region'},names[race.region]));
   const km=make('div',{class:'cell-distance'});
@@ -742,6 +750,7 @@ for (const [key,control] of Object.entries(controls)) control.addEventListener(k
 __SHORTLIST_STORAGE_JS__
 __TEAM_ACTIVITY_JS__
 __TEAM_TRANSFER_JS__
+__TEAM_SUPPORT_JS__
 __PLANNING_JS__
 __MONTH_CALENDAR_JS__
 const backToTop=get('back-to-top');

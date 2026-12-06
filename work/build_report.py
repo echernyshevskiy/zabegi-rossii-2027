@@ -267,6 +267,7 @@ for marker,filename in [('__TERRITORY_CSS__','territory.css'),('__PLANNING_CSS__
                         ('__SHORTLIST_STORAGE_JS__','shortlist_storage.js'),
                         ('__TEAM_ACTIVITY_JS__','team_activity.js'),('__TEAM_UI_JS__','team_ui.js'),
                         ('__TEAM_TRANSFER_JS__','team_transfer.js'),
+                        ('__TEAM_SUPPORT_JS__','team_support.js'),
                         ('__PROPOSAL_UI_JS__','proposal_ui.js'),
                         ('__PLANNING_JS__','planning.js'),('__MONTH_CALENDAR_JS__','month_calendar.js'),
                         ('__INTER_LICENSE__','territory-inter-license.txt')]:

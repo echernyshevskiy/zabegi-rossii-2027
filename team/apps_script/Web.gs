@@ -60,8 +60,17 @@ function teamJournal_(book) {
     at: new Date(r[6]).getTime(), validation: r[7], status: r[8], changed: r[9] === 'да', fingerprint: r[10] })).filter(j => j.requestId !== '');
 }
 function teamPoints_(book) {
-  return teamRows_(book, 'points').map(r => ({ raceId: r[0], distanceId: r[1] === '' ? null : r[1],
-    place: String(r[2]), hours: String(r[3]), supplies: String(r[4]), contact: String(r[5]), active: r[6] === 'да' }));
+  const number = value => {
+    if (TeamCore.id(value)) return value;
+    const match = typeof value === 'string' && value.match(/^([1-9]\d*)(?: · .+)?$/);
+    return match && TeamCore.id(Number(match[1])) ? Number(match[1]) : null;
+  };
+  return teamRows_(book, 'points').map(r => {
+    const raceId = number(r[0]), choice = typeof r[1] === 'string' && r[1].match(/^([1-9]\d*) \/ ([1-9]\d*) · .+$/);
+    const distanceId = r[1] === '' ? null : choice ? Number(choice[2]) : number(r[1]);
+    const valid = raceId && (r[1] === '' || TeamCore.id(distanceId)) && (!choice || Number(choice[1]) === raceId);
+    return { raceId, distanceId, place: String(r[2]), hours: String(r[3]), supplies: String(r[4]), contact: String(r[5]), active: Boolean(valid) && r[6] === 'да' };
+  });
 }
 function teamInvalidate_() { teamProps_().setProperty('TEAM_CACHE_VERSION', Utilities.getUuid()); }
 function teamPutCache_(key, value, seconds) {
