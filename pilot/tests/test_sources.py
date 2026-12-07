@@ -526,7 +526,8 @@ class SourceChecks(unittest.TestCase):
         </div>'''
         baseline = self.baselines['СберПрайм Московский марафон']
         sample = card.format(index=1, year=2026) + card.format(index=2, year=2027) + panel
-        date_field, distances, badge = parse_runningcommunity(sample, baseline)
+        date_field, distances, badge, documents = parse_runningcommunity(sample, baseline)
+        self.assertEqual(documents['field'],'regulation_links')
         self.assertEqual(date_field['decision'], 'unchanged')
         self.assertEqual(distances['observed'], [10, 42.2])
         self.assertEqual((badge['field'], badge['decision']), ('registration_signal', 'observed_only'))

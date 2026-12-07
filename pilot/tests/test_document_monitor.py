@@ -7,7 +7,7 @@ from zipfile import ZipFile
 
 from pilot.check_sources import Source,make_field
 from pilot.document_links import clean_url,page_links,rr_link,parse_document_page
-from pilot.document_monitor import update,validate,compact,extract,document_key,allowed_url
+from pilot.document_monitor import update,validate,compact,extract,document_key,allowed_url,inspect_content
 from pilot.review_queue import classify_field,fingerprint,field_observations,update_queue
 
 
@@ -66,6 +66,15 @@ class DocumentControls(TestCase):
         with self.assertRaises(ValueError):parse_document_page(html+'<iframe src="https://drive.google.com/file/d/other/preview"></iframe>',self.base,event=event)
         self.assertIn('%20',clean_url('/Положение 2027.pdf','https://example.org'))
 
+    def test_shared_organizer_calendar_keeps_regulations_inside_selected_panel(self):
+        from pilot.check_sources import parse_runningcommunity
+        html='<a class="marathon-tiles-item" href="#marathonItem1"><span class="marathon-tiles-item__name">Snow Valley</span><span class="marathon-tiles-item__year">2027</span><span class="marathon-tiles-item__day">1</span><span class="marathon-tiles-item__month">мая</span></a>'
+        html+='<div id="marathonItem1"><h2 class="big-slider-item__info-name">Snow Valley</h2><a href="/correct.pdf">Регламент</a></div>'
+        html+='<div id="marathonItem2"><h2 class="big-slider-item__info-name">Other Race</h2><a href="/wrong.pdf">Регламент</a></div>'
+        fields=parse_runningcommunity(html,self.base['Snow Valley'],titles=['Snow Valley'],distances=False)
+        links=next(f['observed'] for f in fields if f['field']=='regulation_links')
+        self.assertEqual([r['url'] for r in links],['https://runc.run/correct.pdf'])
+
     def test_season_is_not_taken_from_filename_legal_references_or_tariffs(self):
         aliases=[compact('Snow Valley')]
         self.assertEqual(validate(VALID,aliases)['validation'],'valid')
@@ -87,6 +96,20 @@ class DocumentControls(TestCase):
         self.assertEqual(result['season'],2027)
         text='Положение 2027 — Snow Valley. Правила. Snow Valley 2027. '+('Правила. '*20)
         self.assertEqual(validate(text,[compact('Snow Valley')])['validation'],'valid')
+        text='Положение Snow Valley. Мероприятие Snow Valley проводится с 2005 года. 3. Время и место проведения. 2-3 октября 2027 года. '+('Правила. '*20)
+        self.assertEqual(validate(text,[compact('Snow Valley')])['validation'],'valid')
+        self.assertTrue(allowed_url('https://пример.рф/rules',{'пример.рф'}).isascii())
+
+    def test_public_archive_requires_one_valid_bounded_document(self):
+        def archive(files):
+            stream=BytesIO()
+            with ZipFile(stream,'w') as value:
+                for name,text in files.items():value.writestr(name,text)
+            return stream.getvalue()
+        value=inspect_content(archive({'rules.txt':VALID,'other.txt':'Other race 2026. '+('Правила. '*20)}),'application/zip',[compact('Snow Valley')])
+        self.assertEqual(value['validation'],'valid');self.assertEqual(value['member'],'rules.txt')
+        value=inspect_content(archive({'rules.txt':VALID,'second.txt':VALID+' Second.'}),'application/zip',[compact('Snow Valley')])
+        self.assertEqual(value['validation'],'archive_unconfirmed')
 
     def test_new_valid_unreferenced_document_is_information_until_edition_changes(self):
         self.sources=self.sources[:1];self.base['Snow Valley']['regulation_url']=None

@@ -1280,7 +1280,8 @@
       "date": {
         "selector": ".event-list-item:has(a[href=\"/maytrail\"]) .date",
         "pattern": "^(?P<date>\\d{1,2}(?:\\s*[-–—]\\s*\\d{1,2})?\\s+[а-яА-Я]+\\s+20\\d{2})$"
-      }
+      },
+      "document_selector": ".event-list-item:has(a[href=\"/maytrail\"])"
     },
     "72": {
       "url": "https://goldenultra.ru/crazyowl/",
@@ -1336,7 +1337,8 @@
       "date": {
         "selector": ".event-list-item:has(a[href=\"/octobertrail\"]) .date",
         "pattern": "^(?P<date>\\d{1,2}(?:\\s*[-–—]\\s*\\d{1,2})?\\s+[а-яА-Я]+\\s+20\\d{2})$"
-      }
+      },
+      "document_selector": ".event-list-item:has(a[href=\"/octobertrail\"])"
     },
     "92": {
       "url": "https://auroratrail.run/conditions",

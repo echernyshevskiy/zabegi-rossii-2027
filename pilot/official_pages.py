@@ -62,6 +62,10 @@ def parse_page(data, baseline, *, event):
             fields.append(make_field('registration',states.pop(),baseline.get('state'),'Явное состояние в блоке регистрации организатора'))
         else:
             fields.append(unavailable_field('registration','Нет однозначного явного статуса; ссылка на регистрацию не доказывает наличие мест'))
+    if selector:=event.get('document_selector'):
+        from pilot.document_links import page_links
+        links={r['url']:r for node in page.select(selector) for r in page_links(str(node),event['url'])}
+        fields.append(make_field('regulation_links',sorted(links.values(),key=lambda r:r['url']),None,'Положение в блоке конкретного этапа'))
     return fields
 
 

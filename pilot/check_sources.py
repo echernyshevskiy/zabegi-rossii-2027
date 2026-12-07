@@ -961,10 +961,11 @@ def parse_toplist(data, baseline, *, url, today=None):
 
 
 def parse_hard_calendar(data, baseline, *, title):
+    from pilot.document_links import page_links
     page = BeautifulSoup(data, 'html.parser')
     require_title(visible_text(page.title), 'HARD TRAIL 2027')
     labels = page.find_all(string=lambda value: value and normalize(value) == title)
-    dates = set()
+    dates = set();links={}
     for label in labels:
         for parent in list(label.parents)[:8]:
             try:
@@ -972,10 +973,12 @@ def parse_hard_calendar(data, baseline, *, title):
             except SourceError:
                 continue
             dates.add(tuple(value))
+            for link in page_links(str(parent),'https://hardadventure.ru/hardtrail2027'):links[link['url']]=link
             break
     if len(dates) != 1:
         raise SourceError('HARD TRAIL calendar card is missing or ambiguous')
-    return [make_field('date_range', list(dates.pop()), baseline['dates'], title)]
+    return [make_field('date_range', list(dates.pop()), baseline['dates'], title),
+            make_field('regulation_links',sorted(links.values(),key=lambda r:r['url']),None,'Ссылки в карточке выбранного этапа')]
 
 
 def parse_season_watch(data, baseline, *, title, url):
@@ -1036,6 +1039,7 @@ def community_dates(card):
 
 
 def parse_runningcommunity(data, baseline, *, titles=MOSCOW_MARATHON_TITLES, occurrence=None, distances=True):
+    from pilot.document_links import page_links
     page = BeautifulSoup(data, 'html.parser')
     names = {race_name_key(name) for name in titles}
     matching = [card for card in page.select('.marathon-tiles-item')
@@ -1051,10 +1055,13 @@ def parse_runningcommunity(data, baseline, *, titles=MOSCOW_MARATHON_TITLES, occ
             raise SourceError('Running Community spring and autumn editions are ambiguous')
     card = matching[occurrence or 0]
     fields = [make_field('date_range', community_dates(card), baseline['dates'], 'Календарь Бегового сообщества')]
+    documents=make_field('regulation_links',[],None,'Положение выбранного события Бегового сообщества')
     target = card.get('href', '')
     if not re.fullmatch(r'#marathonItem\d+', target):
-        return fields + [unavailable_field('distances_km', 'Running Community details panel link is missing')] if distances else fields
+        return fields + ([unavailable_field('distances_km', 'Running Community details panel link is missing')] if distances else [])+[documents]
     panel = page.select_one(target)
+    if panel is not None and race_name_key(visible_text(panel.select_one('.big-slider-item__info-name'))) in names:
+        documents['observed']=page_links(str(panel),COMMUNITY_URL)
     if distances:
         if panel is None or race_name_key(visible_text(panel.select_one('.big-slider-item__info-name'))) not in names:
             fields.append(unavailable_field('distances_km', 'Running Community details panel identity does not match'))
@@ -1067,7 +1074,7 @@ def parse_runningcommunity(data, baseline, *, titles=MOSCOW_MARATHON_TITLES, occ
     badge = visible_text(card.select_one('.marathon-tiles-item__badge'))
     if badge:
         fields.append(make_field('registration_signal', badge, None, badge))
-    return fields
+    return fields+[documents]
 
 
 def parse_heroleague(data, baseline, *, city='Ижевск', code=None):

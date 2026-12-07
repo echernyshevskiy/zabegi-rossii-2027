@@ -20,7 +20,7 @@ def page_links(data,url):
         node.decompose()
     for anchor in page.select('a[href]'):
         label=' '.join(anchor.get_text(' ',strip=True).split())
-        if (not re.match(r'^(?:скачать\s+)?(?:положение\b|регламент\s+(?:участия|соревнован)|regulations?\b|race rules\b)',label,re.I)
+        if (not re.match(r'^(?:скачать\s+)?(?:положение\b|регламент\b|regulations?\b|race rules\b)',label,re.I)
                 or re.search(r'страхован|персональн|конфиденц|cookie|оферт',label,re.I)):
             continue
         try:target=clean_url(anchor['href'],url)

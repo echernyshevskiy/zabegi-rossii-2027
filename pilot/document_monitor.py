@@ -27,7 +27,7 @@ from zipfile import ZipFile
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
 
-from pilot.check_sources import (MAX_BYTES, ROOT, SOURCE_REGISTRY, configured_sources,
+from pilot.check_sources import (MAX_BYTES, ROOT, SOURCE_REGISTRY, SOURCES, MOSCOW_MARATHON_TITLES, configured_sources,
                                  is_temporary, make_field, reviewed_regulations, unavailable_field)
 from pilot.document_links import clean_url
 from pilot.review_queue import classify_field, fingerprint, safe_link, table_cell
@@ -60,24 +60,25 @@ def document_key(url):
 
 def allowed_url(url,hosts):
     p=urlsplit(clean_url(url));host=p.hostname
-    if (host not in hosts and not any(host.endswith('.'+h.removeprefix('www.')) for h in hosts if h)
-            and host not in CLOUD_HOSTS and not host.endswith('.yandex.net')
-            and not host.endswith('.googleusercontent.com') and not host.endswith('.userapi.com')):
+    ascii_host=host.encode('idna').decode('ascii')
+    approved={h.encode('idna').decode('ascii') for h in hosts if h}
+    if (ascii_host not in approved and not any(ascii_host.endswith('.'+h.removeprefix('www.')) for h in approved)
+            and ascii_host not in CLOUD_HOSTS and not ascii_host.endswith('.yandex.net')
+            and not ascii_host.endswith('.googleusercontent.com') and not ascii_host.endswith('.userapi.com')):
         raise ValueError('New document host requires review')
-    return p.geturl()
+    return urlunsplit((p.scheme,ascii_host,p.path,p.query,''))
 
 
 class SafeRedirect(HTTPRedirectHandler):
     def __init__(self,hosts):self.hosts=hosts
     def redirect_request(self,request,fp,code,msg,headers,newurl):
-        allowed_url(newurl,self.hosts)
-        return super().redirect_request(request,fp,code,msg,headers,newurl)
+        return super().redirect_request(request,fp,code,msg,headers,allowed_url(newurl,self.hosts))
 
 
 def download(url,hosts):
     opener=build_opener(SafeRedirect(hosts))
     def read(target):
-        allowed_url(target,hosts)
+        target=allowed_url(target,hosts)
         with opener.open(Request(target,headers={'User-Agent':'PowerOfRunningCalendarRegulations/1.0'}),timeout=20) as response:
             raw=response.read(MAX_BYTES+1)
             if not raw or len(raw)>MAX_BYTES:raise ValueError('Empty or oversized document')
@@ -130,6 +131,8 @@ def extract(data,mime):
 
 def aliases_for(race,baselines):
     aliases=[race['name']]
+    aliases.extend(SOURCE_REGISTRY.get('community_events',{}).get(str(race['id']),{}).get('titles',[]))
+    if any(s.key=='runningcommunity' and s.race==race['name'] for s in SOURCES):aliases.extend(MOSCOW_MARATHON_TITLES)
     event=SOURCE_REGISTRY.get('myrace_events',{}).get(str(race['id']),{})
     if event.get('title'):aliases.append(event['title'])
     quoted=re.findall(r'[«"]([^»"]+)[»"]',race['name'])
@@ -157,7 +160,7 @@ def validate(text,aliases):
     year_indices={i for i,p in enumerate(positions) if p in real_year_positions}
     identity=''.join(c for i,c in enumerate(chars) if i not in year_indices)
     identity_positions=[p for i,p in enumerate(positions) if i not in year_indices]
-    matches=[(match.start(),alias) for alias in aliases for match in list(re.finditer(re.escape(alias),identity))[:10]
+    matches=[(match.start(),alias) for alias in aliases for match in list(re.finditer(re.escape(alias),identity))[:2]
              if identity_positions[match.start()]<4000]
     if not matches:return dict(validation='identity_unconfirmed',reason='Название события не найдено в заголовке или вводной части')
     years=set()
@@ -170,8 +173,8 @@ def validate(text,aliases):
         tail=header[end:end+100]
         if match:=re.search(r'(?<!\d)20\d{2}(?!\d)',tail):
             before=tail[:match.start()].casefold()
-            if len(before)<=65 and not re.search(r'редакц|утвержд|приказ|стоим|регистр|зако|федеральн|постановлен',before):years.add(int(match[0]))
-    for match in re.finditer(r'(?:дат[аы](?:ивремя|время)?(?:иместо|место)?проведения(?:мероприятия|соревнования)?|срокипроведения|(?:полумарафон|марафон|забег|соревнование|мероприятие)проводится)',joined):
+            if len(before)<=65 and not re.search(r'редакц|утвержд|приказ|стоим|регистр|зако|федеральн|постановлен|провод|основан|истори',before):years.add(int(match[0]))
+    for match in re.finditer(r'(?:дат[аы](?:ивремя|время)?(?:иместо|место)?проведения(?:мероприятия|соревнования)?|(?:время|место)(?:иместо|ивремя)?проведения|срокипроведения|(?:полумарафон|марафон|забег|соревнование|мероприятие)проводится)',joined):
         tail=header[positions[match.end()-1]+1:positions[match.end()-1]+241]
         if year:=re.search(r'(?<!\d)20\d{2}(?!\d)',tail):
             before=tail[:year.start()]
@@ -183,14 +186,36 @@ def validate(text,aliases):
     return dict(validation='season_unconfirmed',seasons=sorted(years),reason='Сезон отсутствует или противоречив; даты тарифов и имя файла не являются подтверждением')
 
 
-def inspect(url,hosts,aliases,loader=download):
-    data,mime=loader(url,hosts)
+def inspect_content(data,mime,aliases,*,archive_allowed=True):
+    if data.startswith(b'PK'):
+        with ZipFile(BytesIO(data)) as archive:
+            if 'word/document.xml' not in archive.namelist():
+                members=[i for i in archive.infolist() if not i.is_dir() and re.search(r'\.(?:pdf|docx?|txt)$',i.filename,re.I)]
+                base=dict(format='archive',sha256=sha256(data).hexdigest(),edition=sha256(data).hexdigest())
+                if (not archive_allowed or not members or len(members)>8 or sum(i.file_size for i in members)>MAX_BYTES*2
+                        or any(i.file_size>MAX_BYTES for i in members)):
+                    return dict(base,validation='archive_unconfirmed',reason='Архив требует ручного выбора документа или превышает лимит чтения')
+                candidates=[]
+                for item in members:
+                    try:
+                        value=inspect_content(archive.read(item),'text/plain' if item.filename.lower().endswith('.txt') else 'application/octet-stream',aliases,archive_allowed=False)
+                        if value['validation']=='valid':candidates.append((item.filename,value))
+                    except Exception:continue
+                if len(candidates)!=1:return dict(base,validation='archive_unconfirmed',reason='В архиве не найден единственный документ с подтверждёнными названием и сезоном')
+                name,value=candidates[0]
+                return dict(value,format='archive/'+value['format'],member=name,member_sha256=value['sha256'],
+                            sha256=base['sha256'],edition=fingerprint([name,value['edition']]))
     text,extra=extract(data,mime)
-    info=dict(url=url,sha256=sha256(data).hexdigest(),text_sha256=sha256(' '.join(text.split()).encode()).hexdigest(),
+    info=dict(sha256=sha256(data).hexdigest(),text_sha256=sha256(' '.join(text.split()).encode()).hexdigest(),
               title=' '.join(text[:600].split())[:240],**extra,**validate(text,aliases))
     if extra['format']=='html':info['edition']=fingerprint([info['text_sha256'],extra['links_sha256']])
     else:info['edition']=info['sha256']
     return info
+
+
+def inspect(url,hosts,aliases,loader=download):
+    data,mime=loader(url,hosts)
+    return dict(inspect_content(data,mime,aliases),url=url)
 
 
 def snapshots(report,baselines):
