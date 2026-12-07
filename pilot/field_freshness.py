@@ -11,7 +11,7 @@ from work.course_data import is_relay_course
 
 
 TRACKED = {'date_range', 'slot_start', 'distances_km', 'km', 'price_rub', 'registration',
-           'regulation_revision', 'document_read'}
+           'regulation_revision', 'document_read', 'lineup'}
 REGISTRATION_STATES = {'open', 'closed', 'soldout', 'planned'}
 STALE_AFTER_DAYS = 7
 
@@ -39,7 +39,7 @@ def comparable(field, value):
             except ValueError:
                 pass
         return None
-    if field == 'distances_km':
+    if field in ('distances_km', 'lineup'):
         if isinstance(value, list) and value and all(km_value(item) is not None for item in value):
             return sorted({km_value(item) for item in value})
         return None
@@ -88,13 +88,13 @@ def report_facts(report, baselines, documents):
                     or service_time_reason(field, source.key, race['id'], documents)):
                 continue
             classified = classify_field(field, race['id'])
-            value = comparable(name, field['observed'])
+            value = comparable(name, field.get('matched_distances') if name == 'lineup' else field['observed'])
             if name == 'document_read':
                 classified = (f"{race['id']}:document_read:event", name, value, 'event')
             if classified is None or value is None:
                 continue
             target, _, _, subject = classified
-            current = comparable(name, field['baseline'])
+            current = comparable(name, field.get('matched_distances') if name == 'lineup' else field['baseline'])
             km = km_value(field.get('slot_km'))
             if name in ('slot_start', 'price_rub') and km is None:
                 continue

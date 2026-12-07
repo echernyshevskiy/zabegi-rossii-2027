@@ -521,7 +521,7 @@ def parse_russiarunning_api(data, baseline, *, code, course_map=None):
         fields.append(unavailable_field('registration', lineup_change))
         return fields
     lineup = 'Слоты календаря найдены на площадке'
-    fields.append(make_field('lineup', lineup, lineup, lineup))
+    fields.append(dict(make_field('lineup', lineup, lineup, lineup), matched_distances=baseline.get('distances', [])))
 
     if all(row.get('isParticipantLimitReached') is True and row.get('availableRegistrationsCount') in (0, None)
            for row, _, _ in slots):
@@ -1067,7 +1067,7 @@ def russiarunning_api_source(key, race, code, html_identity=None, course_map=Non
     fallback = Source(key, race, f'https://events.run-rus.com/event/{code}', 'text/html',
                       partial(parse_registration_page, identity=html_identity), ('date_range',)) if html_identity else None
     return Source(key, race, url, 'application/json', partial(parse_russiarunning_api, code=code, course_map=course_map),
-                  ('date_range', 'slot_start', 'registration_window', 'registration'), fallback=fallback)
+                  ('date_range', 'lineup', 'slot_start', 'registration_window', 'registration'), fallback=fallback)
 
 
 def reviewed_regulations():

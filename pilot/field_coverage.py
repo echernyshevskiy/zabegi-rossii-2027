@@ -12,11 +12,12 @@ from work.course_data import is_relay_course
 FIELDS = {'dates': 'Даты', 'distances': 'Дистанции взрослых', 'prices': 'Цены',
           'registration': 'Регистрация', 'times': 'Время старта', 'regulations': 'Положение'}
 GROUP = {'date_range': 'dates', 'distances_km': 'distances', 'km': 'distances',
+         'lineup': 'distances',
          'price_rub': 'prices', 'registration': 'registration', 'slot_start': 'times',
          'regulation_revision': 'regulations', 'regulation_link': 'regulations', 'document_read': 'regulations'}
 LABELS = {'fresh': 'Подтверждено', 'partial': 'Частично', 'stale': 'Давно',
           'unconfirmed': 'Нет подтверждений', 'unmonitored': 'Нет автоматики',
-          'missing': 'Нет данных', 'review': 'Расхождение', 'read': 'Файл прочитан'}
+          'missing': 'Нет данных', 'review': 'Расхождение', 'read': 'Файл прочитан', 'matched': 'Сопоставлено'}
 
 
 def capabilities(source, documents):
@@ -57,6 +58,7 @@ def units_for(field, race, facts, manual, today):
         if not lengths:
             return [assessment(None, [], [], today, subject='adult_lineup')]
         full = select('distances_km')
+        matched_on, matched_conflict = confirmations(select('lineup'), lengths)
         result = []
         for km in lengths:
             matching = []
@@ -70,7 +72,9 @@ def units_for(field, race, facts, manual, today):
             whole = assessment(lengths, full, [], today, km=km)
             candidates = [unit for unit in (length, whole) if unit['confirmed_on']]
             selected = max(candidates, key=lambda unit: unit['confirmed_on']) if candidates else length
-            result.append(dict(selected, conflict=length['conflict'] or whole['conflict']))
+            result.append(dict(selected, conflict=length['conflict'] or whole['conflict'] or matched_conflict,
+                               matched_on=matched_on.isoformat() if matched_on else None,
+                               matched_fresh=bool(matched_on and 0 <= (today-matched_on).days <= STALE_AFTER_DAYS)))
         return result
     slots = race['slots']
     if not slots:
@@ -169,6 +173,9 @@ def build_coverage(state, baselines, report, queue, today):
             units = units_for(field, race, evidence, manual, today)
             cells[field] = summarize(units, source_rows, issues, errors)
             if field == 'distances':
+                cells[field]['matched_units'] = sum(u.get('matched_fresh', False) for u in units)
+                if cells[field]['status'] in ('partial','unconfirmed') and cells[field]['matched_units'] == len(units):
+                    cells[field]['status'] = 'matched'
                 cells[field]['full_list_confirmed_on'] = next((stamp.isoformat() for stamp, _ in [confirmations(
                     [f for f in evidence if f['field'] == 'distances_km'], race.get('distances') or None)] if stamp), None)
             if field == 'registration':
@@ -216,6 +223,9 @@ def cell_text(cell):
         parts.append('ошибка источника')
     if cell['status'] == 'review' and cell['editorial_notes']:
         parts.append('есть решение редактора')
+    if cell.get('matched_units'):
+        stamps=[u['matched_on'] for u in cell['units'] if u.get('matched_fresh')]
+        parts.append(f"известные дистанции {cell['matched_units']}/{cell['total']} · {min(stamps)}")
     if cell['sources']:
         parts.append(' '.join(f"[{table_cell(s['id'])}]({safe_link(s['url'])})" for s in cell['sources']))
     return ' · '.join(parts)
@@ -229,14 +239,15 @@ def render_coverage(coverage, *, include_races=True):
              'время и цены учитывают все опубликованные варианты, включая детские. Неопубликованные значения остаются пробелами.',
              'Ручная проверка и сигнал регистрации не входят в автоматические подтверждения. '
              '«Файл прочитан» не означает проверку всех фактов положения. Изменённая редакция требует сверки. '
-             'Учтённые редактором расхождения помечены отдельно и не означают новую открытую задачу.', '',
+             'Учтённые редактором расхождения помечены отдельно и не означают новую открытую задачу. '
+             '«Сопоставлено» означает, что площадка содержит известные дистанции; наличие новых дистанций эта проверка не исключает.', '',
              '[Подробные данные по дистанциям и источникам](coverage.json) · [Свежесть](freshness.md) · [Очередь](README.md)', '',
-             '| Поле | Настроено, стартов | Подтверждено | Частично | Давно | Расхождение / вопрос | Нет автоматики | Нет данных | Нет подтверждений | Файл прочитан |',
-             '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|']
+             '| Поле | Настроено, стартов | Подтверждено | Частично | Сопоставлено | Давно | Расхождение / вопрос | Нет автоматики | Нет данных | Нет подтверждений | Файл прочитан |',
+             '|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|']
     for field, title in FIELDS.items():
         row = coverage['summary'][field];counts = row['statuses']
         lines.append(f"| {title} | {row['configured']}/{total} | " + ' | '.join(str(counts.get(key, 0)) for key in
-                     ('fresh','partial','stale','review','unmonitored','missing','unconfirmed','read')) + ' |')
+                     ('fresh','partial','matched','stale','review','unmonitored','missing','unconfirmed','read')) + ' |')
     lines.extend(['', 'Числа в статусах — количество стартов. В ячейках ниже указаны доли по отдельным значениям. '
                   'Если состав дистанций неизвестен, учитывается один пробел без предположения о числе дистанций.'])
     lines.extend(['', '## Полнота базы и подтверждений', '',

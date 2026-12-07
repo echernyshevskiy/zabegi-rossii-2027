@@ -100,6 +100,14 @@ class CoverageChecks(unittest.TestCase):
         self.assertEqual((cell['fresh'],cell['total']),(1,2))
         self.assertIsNone(cell['full_list_confirmed_on'])
 
+    def test_matching_known_courses_is_separate_from_checking_full_composition(self):
+        fact=self.fact('lineup',[5,10])
+        cell=self.build(('lineup',),[fact])['races'][0]['fields']['distances']
+        self.assertEqual(cell['status'],'matched')
+        self.assertEqual(cell['fresh'],0)
+        self.assertEqual(cell['matched_units'],2)
+        self.assertIsNone(cell['full_list_confirmed_on'])
+
     def test_status_counts_partition_all_races(self):
         coverage=self.build(('date_range',))
         for field, summary in coverage['summary'].items():

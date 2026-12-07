@@ -139,3 +139,11 @@ class FieldFreshnessChecks(unittest.TestCase):
         self.assertIn('12-04',records['regulation_revision']['last_confirmed']['at'])
         invalid=self.update(self.result(source,7,sha256='b'*64,regulation_current=False),previous=changed)
         self.assertEqual(invalid,changed)
+
+    def test_lineup_confirmation_is_bound_to_recorded_lengths_not_a_constant_label(self):
+        field=make_field('lineup','Слоты календаря найдены на площадке','Слоты календаря найдены на площадке','lineup')
+        self.assertEqual(self.entries(self.update(self.result('russiarunning-3',4,field)), 'russiarunning-3'), [])
+        field['matched_distances']=[3,21.1]
+        state=self.update(self.result('russiarunning-3',5,field))
+        fact=self.entries(state,'russiarunning-3')[0]
+        self.assertEqual(fact['last_confirmed']['value'],[3,21.1])
