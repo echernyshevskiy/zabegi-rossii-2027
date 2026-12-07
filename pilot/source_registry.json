@@ -330,13 +330,81 @@
       "code": "ICE2027"
     },
     "4": {
-      "code": "BeshtaugorskiyKrestZimniy2027"
+      "code": "BeshtaugorskiyKrestZimniy2027",
+      "course_map": {
+        "1": {
+          "id": 2,
+          "name": "Крест",
+          "reported_km": 17,
+          "km": 16.5,
+          "source": "https://k-run.ru/beshtaugorskyi-krest-zimniy"
+        }
+      }
     },
     "5": {
-      "code": "snow2027"
+      "code": "snow2027",
+      "course_map": {
+        "snow2027": {
+          "id": 4,
+          "name": "Т-7",
+          "reported_km": 7
+        },
+        "snow2027dog": {
+          "id": 2,
+          "name": "Догтрейл 7км",
+          "reported_km": 7
+        },
+        "snow2027_1": {
+          "id": 3,
+          "name": "1км",
+          "reported_km": 1
+        },
+        "3c4a7b55-235b-44f7-ac12-97bc9d89280f": {
+          "id": 1,
+          "name": "500м",
+          "reported_km": 0.5
+        }
+      }
     },
     "8": {
-      "code": "storm2027"
+      "code": "storm2027",
+      "course_map": {
+        "storm2027t20": {
+          "id": 5,
+          "name": "Т-20",
+          "reported_km": 20
+        },
+        "storm2027t12": {
+          "id": 6,
+          "name": "Т-12",
+          "reported_km": 12
+        },
+        "storm2027t6": {
+          "id": 7,
+          "name": "Т-7",
+          "reported_km": 7
+        },
+        "storm20271km": {
+          "id": 3,
+          "name": "1км",
+          "reported_km": 1
+        },
+        "storm2027500m": {
+          "id": 2,
+          "name": "500м",
+          "reported_km": 0.5
+        },
+        "strom2027dt": {
+          "id": 4,
+          "name": "Догтрейл 7км",
+          "reported_km": 7
+        },
+        "storm2027morj": {
+          "id": 1,
+          "name": "Забег Моржей",
+          "reported_km": 1
+        }
+      }
     },
     "9": {
       "code": "SiriusAutodrom2027",
@@ -395,7 +463,16 @@
       "code": "BZK_Yaroslavl_27"
     },
     "58": {
-      "code": "NochnoyzabegLaserNightRun2027"
+      "code": "NochnoyzabegLaserNightRun2027",
+      "course_map": {
+        "LaserNightRun3": {
+          "id": 1,
+          "name": "3 км",
+          "reported_km": 5,
+          "km": 3,
+          "source": "https://reg.russiarunning.com/file/10ce2b0c-d817-46a5-b3ce-c1c45d5a9d90/3_Polozhenie_Nochnoi_zabeg_Evropa-Aziya_2027.pdf/download"
+        }
+      }
     },
     "61": {
       "code": "BZK_Moscow_27"
@@ -446,7 +523,44 @@
       "code": "argamak2027"
     },
     "119": {
-      "code": "SCARLETSAILS2027"
+      "code": "SCARLETSAILS2027",
+      "course_map": {
+        "a98f79d5-00ec-453b-bcdf-7aab8ece4356": {
+          "id": 2,
+          "name": "5,275 БЕГ",
+          "reported_km": 5,
+          "km": 5.275,
+          "source": "https://reg.russiarunning.com/event/SCARLETSAILS2027"
+        },
+        "5ba5eda0-c5bf-4d1a-a894-4ea41d787337": {
+          "id": 3,
+          "name": "10,55 км БЕГ",
+          "reported_km": 10,
+          "km": 10.55,
+          "source": "https://reg.russiarunning.com/event/SCARLETSAILS2027"
+        },
+        "37bc2d1c-f5a4-4d42-a582-ac1b8954aa59": {
+          "id": 4,
+          "name": "21,1 км БЕГ",
+          "reported_km": 21,
+          "km": 21.1,
+          "source": "https://reg.russiarunning.com/event/SCARLETSAILS2027"
+        },
+        "c70c9f58-fbf6-4429-b562-0abde9261b9b": {
+          "id": 5,
+          "name": "42,2 КМ БЕГ",
+          "reported_km": 42,
+          "km": 42.2,
+          "source": "https://reg.russiarunning.com/event/SCARLETSAILS2027"
+        },
+        "21cc7252-6787-4870-b237-ca4ee99363a2": {
+          "id": 6,
+          "name": "63, 3 км БЕГ",
+          "reported_km": 63,
+          "km": 63.3,
+          "source": "https://reg.russiarunning.com/event/SCARLETSAILS2027"
+        }
+      }
     },
     "120": {
       "code": "POMARUNCUP2027",
@@ -511,7 +625,13 @@
     "107": {
       "url": "https://reg.russiarunning.com/file/6a53c27d-2cd0-4bf9-b231-778274a22b5b/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A7%D0%B5%D0%BB%D1%8F%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027%20%D1%81.pdf/download",
       "sha256": "db67e7a773ff5e20a07ba20039f28a4bf2eca624a5936bbd387bfba8d0d8fd85",
-      "distances_km": [1, 5, 10, 21.1, 42.2],
+      "distances_km": [
+        1,
+        5,
+        10,
+        21.1,
+        42.2
+      ],
       "facts": [
         {
           "field": "slot_start",
@@ -588,6 +708,35 @@
           "value": "2027-07-18 11:00"
         }
       ]
+    },
+    "58": {
+      "url": "https://reg.russiarunning.com/file/10ce2b0c-d817-46a5-b3ce-c1c45d5a9d90/3_Polozhenie_Nochnoi_zabeg_Evropa-Aziya_2027.pdf/download",
+      "sha256": "41c339ffe8d63fbe56c14809e28b7aca8969d69a02629aab2b0f3dcf5b232278",
+      "distances_km": [
+        3,
+        10
+      ],
+      "facts": [
+        {
+          "field": "slot_start",
+          "slot": "LaserNightRun3",
+          "km": 3,
+          "value": "2027-09-18 20:45"
+        },
+        {
+          "field": "slot_start",
+          "slot": "LaserNightRun10",
+          "km": 10,
+          "value": "2027-09-18 20:30"
+        },
+        {
+          "field": "slot_start",
+          "slot": "LaserNightRunKids",
+          "km": 0.8,
+          "audience": "kids",
+          "value": "2027-09-18 19:30"
+        }
+      ]
     }
   },
   "service_times": {
@@ -613,6 +762,41 @@
         "sha256": "6a91a83be0d9222feacde7bb701c309da3ea223e07075a733972c86281204f68",
         "facts": []
       }
+    },
+    "58": {
+      "values": [
+        "2027-09-18 19:00"
+      ],
+      "reason": "Время открытия стартового городка вместо стартов дистанций",
+      "document": {
+        "url": "https://reg.russiarunning.com/file/10ce2b0c-d817-46a5-b3ce-c1c45d5a9d90/3_Polozhenie_Nochnoi_zabeg_Evropa-Aziya_2027.pdf/download",
+        "sha256": "41c339ffe8d63fbe56c14809e28b7aca8969d69a02629aab2b0f3dcf5b232278",
+        "distances_km": [
+          3,
+          10
+        ],
+        "facts": [
+          {
+            "field": "slot_start",
+            "slot": "LaserNightRun3",
+            "km": 3,
+            "value": "2027-09-18 20:45"
+          },
+          {
+            "field": "slot_start",
+            "slot": "LaserNightRun10",
+            "km": 10,
+            "value": "2027-09-18 20:30"
+          },
+          {
+            "field": "slot_start",
+            "slot": "LaserNightRunKids",
+            "km": 0.8,
+            "audience": "kids",
+            "value": "2027-09-18 19:30"
+          }
+        ]
+      }
     }
   },
   "discovery_dismissed": [
@@ -631,5 +815,80 @@
       "date": "2027-10-23",
       "reason": "Карточка организатора относится к 2026 году"
     }
-  ]
+  ],
+  "html_programmes": {
+    "5": {
+      "url": "https://hardadventure.ru/snow2027",
+      "title": "HARD TRAIL SNOW",
+      "courses": {
+        "snow2027": {
+          "id": 4,
+          "pattern": "Старт Т-7\\b"
+        },
+        "snow2027dog": {
+          "id": 2,
+          "pattern": "Старт Догтрейл 7км\\b"
+        },
+        "snow2027_1": {
+          "id": 3,
+          "pattern": "Детский забег на 1км\\b"
+        },
+        "3c4a7b55-235b-44f7-ac12-97bc9d89280f": {
+          "id": 1,
+          "pattern": "Детский забег на 500м\\b"
+        }
+      }
+    },
+    "8": {
+      "url": "https://hardadventure.ru/storm2027",
+      "title": "HARD TRAIL STORM",
+      "courses": {
+        "storm2027t20": {
+          "id": 5,
+          "pattern": "Старт Т-20 и Т-12\\b"
+        },
+        "storm2027t12": {
+          "id": 6,
+          "pattern": "Старт Т-20 и Т-12\\b"
+        },
+        "storm2027t6": {
+          "id": 7,
+          "pattern": "Старт Т-7\\b"
+        },
+        "storm20271km": {
+          "id": 3,
+          "pattern": "Детский забег на 1км\\b"
+        },
+        "storm2027500m": {
+          "id": 2,
+          "pattern": "Детский забег на 500м\\b"
+        },
+        "strom2027dt": {
+          "id": 4,
+          "pattern": "Старт Догтрейл 7км\\b"
+        },
+        "storm2027morj": {
+          "id": 1,
+          "pattern": "Забег Моржей на 1км\\b"
+        }
+      }
+    }
+  },
+  "hard_calendar": {
+    "20": "HARD TRAIL | MUD",
+    "30": "HARD TRAIL | ROCK",
+    "54": "HARD TRAIL | SWAMP",
+    "60": "HARD TRAIL | SAND",
+    "63": "HARD TRAIL | NIGHT"
+  },
+  "season_watches": {
+    "openband": {
+      "title": "Open Band",
+      "url": "https://openband.run/"
+    },
+    "zelrun": {
+      "title": "ЗЕЛРАН",
+      "url": "https://zelrun.com/"
+    }
+  }
 }

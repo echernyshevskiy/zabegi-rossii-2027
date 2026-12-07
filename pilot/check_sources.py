@@ -5,6 +5,7 @@ import calendar
 import csv
 import hashlib
 import json
+import os
 import re
 import sys
 import time
@@ -14,13 +15,13 @@ from concurrent.futures import Future, ThreadPoolExecutor
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from functools import partial
-from http.client import HTTPException, IncompleteRead
+from http.client import HTTPException, HTTPSConnection, IncompleteRead
 from io import BytesIO
 from pathlib import Path
 from socket import EAI_AGAIN, gaierror
 from urllib.error import HTTPError, URLError
 from urllib.parse import urljoin, urlsplit
-from urllib.request import HTTPRedirectHandler, Request, build_opener
+from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_opener
 
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
@@ -67,6 +68,30 @@ class SourceError(ValueError):
 class NoRedirect(HTTPRedirectHandler):
     def redirect_request(self, request, fp, code, msg, headers, new_url):
         raise SourceError(f'HTTP {code}: redirect; source location needs review')
+
+
+class ReadTimeoutConnection(HTTPSConnection):
+    def __init__(self, *args, read_timeout, **kwargs):
+        super().__init__(*args, **kwargs)
+        self.read_timeout = read_timeout
+
+    def connect(self):
+        super().connect()
+        self.sock.settimeout(self.read_timeout)
+
+
+class ReadTimeoutHandler(HTTPSHandler):
+    def __init__(self, read_timeout):
+        super().__init__()
+        self.read_timeout = read_timeout
+
+    def https_open(self, request):
+        return self.do_open(partial(ReadTimeoutConnection, read_timeout=self.read_timeout),
+                            request, context=self._context)
+
+
+def source_opener(source):
+    return build_opener(NoRedirect(), ReadTimeoutHandler(source.timeout))
 
 
 def normalize(value):
@@ -336,7 +361,7 @@ def published_datetime(value):
         raise SourceError('RussiaRunning timestamp is invalid') from error
 
 
-def russiarunning_slots(payload, dates):
+def russiarunning_slots(payload, dates, course_map=None):
     rows = payload.get('races')
     if not isinstance(rows, list) or not rows:
         raise SourceError('RussiaRunning slot list is missing')
@@ -363,6 +388,12 @@ def russiarunning_slots(payload, dates):
         road_half = (discipline == 'run' and km == 21.097
                      and re.search(r'полумарафон|\b21[.,]0975?\s*км\b', name, re.I))
         length = None if unknown_relay_length else 21.1 if road_half else ROAD_LENGTHS.get(km, km)
+        rule = (course_map or {}).get(code)
+        if rule:
+            if name.strip() != rule['name'] or km != rule['reported_km']:
+                raise SourceError('Reviewed platform course changed its name or reported distance')
+            length = rule.get('km', length)
+            row = dict(row, catalog_slot_id=rule['id'])
         slots.append((row, start, length))
     if not slots:
         raise SourceError('RussiaRunning lists no in-person running slots')
@@ -416,6 +447,8 @@ def russiarunning_start_times(slots, baseline):
         relay = is_relay_course(row)
         day = start.date().isoformat()
         possible = [slot for slot in known_slots if slot['km'] == km and is_relay_course(slot) == relay]
+        if row.get('catalog_slot_id') is not None:
+            possible = [slot for slot in possible if slot.get('id') == row['catalog_slot_id']]
         same_day = [slot for slot in possible if slot.get('date') == day]
         match = same_day or possible
         old = match[0] if len(match) == 1 else {}
@@ -450,7 +483,7 @@ def russiarunning_registration_window(slots, *, incomplete_lineup):
     return make_field('registration_window', [first, last], None, proof, review=bool(incomplete_lineup))
 
 
-def parse_russiarunning_api(data, baseline, *, code):
+def parse_russiarunning_api(data, baseline, *, code, course_map=None):
     payload = json.loads(data)
     if not isinstance(payload, dict) or payload.get('code') != code:
         raise SourceError('RussiaRunning event code does not match')
@@ -459,7 +492,7 @@ def parse_russiarunning_api(data, baseline, *, code):
         raise SourceError('RussiaRunning event dates are inconsistent with the season')
     fields = [make_field('date_range', dates, baseline['dates'], f'{code}: beginDate / endDate')]
     try:
-        slots = russiarunning_slots(payload, dates)
+        slots = russiarunning_slots(payload, dates, course_map)
     except SourceError as error:
         return fields + [unavailable_field(name, error)
                          for name in ('slot_start', 'registration_window', 'registration')]
@@ -612,6 +645,132 @@ def compare_distance_list(labels, baseline, *, provider):
     return make_field('distances_km', sorted(observed), baseline['distances'] or None, ' / '.join(labels))
 
 
+def parse_html_programme(data, baseline, *, event):
+    page = BeautifulSoup(data, 'html.parser')
+    require_title(visible_text(page.title), event['title'])
+    sections = [node for node in page.select('.t-rec') if 'Предварительное Расписание' in visible_text(node)]
+    if len(sections) != 1:
+        raise SourceError('Programme section is missing or ambiguous')
+    text = visible_text(sections[0])
+    require_title(text, event['title'])
+    dates = extract_date(text, expected_year=SOURCE_REGISTRY['season'])
+    if dates[0] != dates[1]:
+        raise SourceError('Programme has more than one competition day')
+    fields = [make_field('date_range', dates, baseline['dates'], text)]
+    entries = re.findall(r'—\s*(\d{1,2}:\d{2})\s*-\s*(.*?)(?=—|$)', text)
+    for code, rule in event['courses'].items():
+        slots = [slot for slot in baseline['slots'] if slot['id'] == rule['id']]
+        if len(slots) != 1:
+            raise SourceError('Programme course no longer matches a permanent distance')
+        slot = slots[0]
+        matches = [(dates[0] + ' ' + time, label) for time, label in entries
+                   if re.match(rule['pattern'], label, re.I)]
+        if not matches:
+            fields.append(unavailable_field('slot_start', 'Старт не найден в программе', slot.get('name', code)))
+            continue
+        old = f"{slot.get('date', baseline['dates'][0])} {slot['time']}" if slot.get('time') else None
+        times = sorted({value for value, _ in matches})
+        if len(times) > 1:
+            fields.append(dict(make_field('start_waves', times, None, 'Несколько возрастных волн', code),
+                               slot_code=code, slot_km=slot['km']))
+        fields.append(dict(make_field('slot_start', times[0] if len(times) == 1 else None, old,
+                                      ' / '.join(label for _, label in matches), slot.get('name', code),
+                                      review=len(times) > 1 and old is not None),
+                           slot_code=code, slot_km=slot['km'], slot_relay=is_relay_course(slot),
+                           slot_audience=slot.get('audience', 'adult')))
+    return fields
+
+
+def parse_toplist(data, baseline, *, url, today=None):
+    today = today or datetime.now(MOSCOW).date()
+    page = BeautifulSoup(data, 'html.parser')
+    events = []
+    for node in page.select('script[type="application/ld+json"]'):
+        value = json.loads(node.string or '')
+        if isinstance(value, dict) and value.get('@type') == 'Event':
+            events.append(value)
+    if len(events) != 1 or event_url_key(events[0].get('url')) != event_url_key(url):
+        raise SourceError('TopList event identity is missing or ambiguous')
+    event = events[0]
+    if (not isinstance(event.get('name'), str) or not event['name'].strip()
+            or any(not isinstance(event.get(key), str) for key in ('startDate', 'endDate'))):
+        raise SourceError('TopList event name or dates are malformed')
+    require_title(visible_text(page.title), event['name'])
+    dates = [date.fromisoformat(event[key][:10]).isoformat() for key in ('startDate', 'endDate')]
+    if dates[0] > dates[1] or any(not value.startswith('2027-') for value in dates):
+        raise SourceError('TopList event belongs to another season or has invalid dates')
+    fields = [make_field('date_range', dates, baseline['dates'], f"TopList {event['name']}")]
+    amounts = []
+    for card in page.select('.race-distance-card'):
+        label = visible_text(card.select_one('.race-distance-card__title'))
+        match = re.match(r'^(\d+(?:[.,]\d+)?)\s*км\b', label, re.I)
+        amount = visible_text(card.select_one('.distance-registration-card__price'))
+        if not match or not amount:
+            continue
+        km = float(match[1].replace(',', '.'))
+        known = [slot for slot in baseline['slots'] if slot['km'] == km]
+        if len(known) != 1:
+            continue
+        field = check_price(amount, baseline, km, label)
+        try:
+            future_dates = []
+            for notice in card.select('.distance-price-notice__item'):
+                notice_text = visible_text(notice)
+                next_price = re.fullmatch(r'С (\d{2})\.(\d{2})(?:\.(\d{4}))?\s*[—–-]\s*(\d[\d ]*) ₽', notice_text)
+                if not next_price:
+                    raise SourceError('Unsupported future tariff format')
+                day, month, year, price = next_price.groups()
+                event_day = date.fromisoformat(dates[0])
+                year = int(year) if year else event_day.year - (int(month) > event_day.month)
+                changes_on = date(year, int(month), int(day))
+                if changes_on <= today or changes_on > event_day:
+                    raise SourceError('Displayed current price conflicts with its tariff change date')
+                future_dates.append(changes_on)
+            if future_dates:
+                field['valid_through'] = (min(future_dates) - timedelta(days=1)).isoformat()
+        except (SourceError, ValueError) as error:
+            field.update(decision='review', evidence=normalize(str(error)))
+        amounts.append(field)
+    if len({field['slot_km'] for field in amounts}) != len(amounts):
+        fields.append(unavailable_field('price_rub', 'TopList has duplicate distances with different purchase options'))
+    else:
+        fields.extend(amounts)
+    return fields
+
+
+def parse_hard_calendar(data, baseline, *, title):
+    page = BeautifulSoup(data, 'html.parser')
+    require_title(visible_text(page.title), 'HARD TRAIL 2027')
+    labels = page.find_all(string=lambda value: value and normalize(value) == title)
+    dates = set()
+    for label in labels:
+        for parent in list(label.parents)[:8]:
+            try:
+                value = extract_date(visible_text(parent), expected_year=2027)
+            except SourceError:
+                continue
+            dates.add(tuple(value))
+            break
+    if len(dates) != 1:
+        raise SourceError('HARD TRAIL calendar card is missing or ambiguous')
+    return [make_field('date_range', list(dates.pop()), baseline['dates'], title)]
+
+
+def parse_season_watch(data, baseline, *, title, url):
+    page = BeautifulSoup(data, 'html.parser')
+    require_title(visible_text(page.title), title)
+    candidates = [visible_text(page.title)]
+    candidates.extend(visible_text(node) for node in page.select('h1,h2,h3,.tn-atom')
+                      if len(visible_text(node)) < 100)
+    pattern = rf'\b(?:сезон|календарь|забеги|трейлы)\s+{SOURCE_REGISTRY["season"]}\b'
+    proof = next((text for text in candidates if re.search(pattern, text, re.I)), '')
+    if str(SOURCE_REGISTRY['season']) in candidates[0]:
+        proof = candidates[0]
+    return [make_field('season_announcement', {'announced': bool(proof), 'organizer': title,
+                                              'season': SOURCE_REGISTRY['season'], 'url': url},
+                       None, proof or 'Анонс сезона не найден в заголовке или календаре организатора')]
+
+
 def parse_wildtrail(data, baseline):
     page = BeautifulSoup(data, 'html.parser')
     require_title(visible_text(page.title), 'Dagestan Wild Trail')
@@ -721,7 +880,7 @@ MARATHONEC_URL = 'https://marathonec.ru/calendar-beg/'
 MYRACE_URL = 'https://myrace.info/'
 COMMUNITY_URL = 'https://runc.run/'
 HERO_CITIES_URL = 'https://xn--80acghh.xn--p1ai/cities.json'
-DISCOVERY_SOURCES = {'marathonec', 'myrace-index'}
+DISCOVERY_SOURCES = {'marathonec', 'myrace-index', 'watch-openband', 'watch-zelrun'}
 
 
 def race_name_key(name):
@@ -878,6 +1037,7 @@ class Source:
     checks: tuple[str, ...]
     timeout: int = 20
     fallback: 'Source | None' = None
+    connect_timeout: int | None = None
 
 
 def parse_registration_page(data, baseline, *, identity):
@@ -886,11 +1046,11 @@ def parse_registration_page(data, baseline, *, identity):
     return [show_date(visible_text(page.select_one('.event-date')), baseline)]
 
 
-def russiarunning_api_source(key, race, code, html_identity=None):
+def russiarunning_api_source(key, race, code, html_identity=None, course_map=None):
     url = f'https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode={code}'
     fallback = Source(key, race, f'https://events.run-rus.com/event/{code}', 'text/html',
                       partial(parse_registration_page, identity=html_identity), ('date_range',)) if html_identity else None
-    return Source(key, race, url, 'application/json', partial(parse_russiarunning_api, code=code),
+    return Source(key, race, url, 'application/json', partial(parse_russiarunning_api, code=code, course_map=course_map),
                   ('date_range', 'slot_start', 'registration_window', 'registration'), fallback=fallback)
 
 
@@ -927,11 +1087,11 @@ SOURCES = (
     Source('russiarunning', 'Арктический марафон', 'https://events.run-rus.com/event/ArcticMarathon_2027',
            'text/html', parse_russiarunning, ('date_range', 'price_rub', 'registration')),
     Source('grut', 'Golden Ring Ultra Trail 100', 'https://goldenultra.ru/grut/ru', 'text/html', parse_grut_page,
-           ('date_range', 'registration'), timeout=90,
+           ('date_range', 'registration'), timeout=90, connect_timeout=15,
            fallback=Source('grut', 'Golden Ring Ultra Trail 100', 'https://video.goldenultra.ru/grut/',
-                           'text/html', parse_grut_mirror, ('date_range',), timeout=60)),
+                           'text/html', parse_grut_mirror, ('date_range',), timeout=60, connect_timeout=15)),
     Source('rules', 'Golden Ring Ultra Trail 100', 'https://goldenultra.ru/files/regulations/grut_regulation.pdf',
-           'application/pdf', parse_grut_rules, ('date_range', 'km', 'ascent_m', 'slot_start'), timeout=90),
+           'application/pdf', parse_grut_rules, ('date_range', 'km', 'ascent_m', 'slot_start'), timeout=90, connect_timeout=15),
     Source('wildtrail', 'Dagestan Wild Trail', 'https://wildtrail.ru/dwt/', 'text/html', parse_wildtrail,
            ('date_range', 'distances_km', 'registration')),
     Source('runningcommunity', 'СберПрайм Московский марафон', COMMUNITY_URL, 'text/html', parse_runningcommunity,
@@ -966,7 +1126,8 @@ def load_baselines():
 def configured_sources(baselines):
     names = {race['id']: name for name, race in baselines.items()}
     russiarunning = (
-        russiarunning_api_source(event.get('key', f'russiarunning-{key}'), names[int(key)], event['code'], event.get('html_identity'))
+        russiarunning_api_source(event.get('key', f'russiarunning-{key}'), names[int(key)], event['code'],
+                                event.get('html_identity'), event.get('course_map'))
         for key, event in SOURCE_REGISTRY['platform_events'].items() if int(key) in names
     )
     regulations = (
@@ -998,7 +1159,32 @@ def configured_sources(baselines):
                partial(parse_tariff_schedule, event=SOURCE_REGISTRY['myrace_events'][key]), ('tariff_rub',))
         for key, url in SOURCE_REGISTRY.get('tariff_sources', {}).items() if int(key) in names
     )
-    return (*SOURCES, *russiarunning, *regulations, *myrace, *community, *hero_cities, *tariffs)
+    programmes = (
+        Source(f'programme-{key}', names[int(key)], event['url'], 'text/html',
+               partial(parse_html_programme, event=event), ('date_range', 'slot_start'))
+        for key, event in SOURCE_REGISTRY.get('html_programmes', {}).items() if int(key) in names
+    )
+    toplist = []
+    for name, baseline in baselines.items():
+        urls = {link for link in baseline['links'] if link and urlsplit(link).hostname == 'toplist.run'
+                and urlsplit(link).path.startswith('/race/')}
+        if len(urls) == 1:
+            url = urls.pop()
+            toplist.append(Source(f"toplist-{baseline['id']}", name, url, 'text/html',
+                                  partial(parse_toplist, url=url),
+                                  ('date_range',) + (('price_rub',) if baseline['prices'] else ())))
+    hard_calendar = (
+        Source(f'hardcalendar-{key}', names[int(key)], 'https://hardadventure.ru/hardtrail2027', 'text/html',
+               partial(parse_hard_calendar, title=title), ('date_range',))
+        for key, title in SOURCE_REGISTRY.get('hard_calendar', {}).items() if int(key) in names
+    )
+    watches = (
+        Source(f'watch-{key}', None, event['url'], 'text/html',
+               partial(parse_season_watch, **event), ('season_announcement',))
+        for key, event in SOURCE_REGISTRY.get('season_watches', {}).items()
+    )
+    return (*SOURCES, *russiarunning, *regulations, *myrace, *community, *hero_cities, *tariffs, *programmes,
+            *toplist, *hard_calendar, *watches)
 
 
 def fetch_remote(source, opener):
@@ -1009,7 +1195,7 @@ def fetch_remote(source, opener):
                                            'Accept': ', '.join(sorted(accepted_types))})
     for attempt in range(2):
         try:
-            with opener.open(request, timeout=source.timeout) as reader:
+            with opener.open(request, timeout=source.connect_timeout or source.timeout) as reader:
                 media_type = reader.headers.get_content_type()
                 if reader.status != 200 or media_type not in accepted_types:
                     raise SourceError(f'unexpected HTTP {reader.status} or content type {media_type}')
@@ -1108,7 +1294,7 @@ SOURCE_EXCEPTIONS = (ValueError, HTTPException, URLError, OSError, PdfReadError)
 def check_source(source, baseline, fixture_dir, *, shared=None):
     result = {'source': source.key, 'race': source.race, 'url': source.url,
               'checked_at': datetime.now(timezone.utc).isoformat()}
-    opener = build_opener(NoRedirect())
+    opener = source_opener(source)
     started = time.monotonic()
     stage = 'download'
     try:
@@ -1125,7 +1311,7 @@ def check_source(source, baseline, fixture_dir, *, shared=None):
             try:
                 fallback = source.fallback
                 fallback_started = time.monotonic()
-                data = fetch(fallback, opener, fixture_dir)
+                data = fetch(fallback, source_opener(fallback), fixture_dir)
                 result['fallback_download_seconds'] = round(time.monotonic() - fallback_started, 3)
                 fields = fallback.parse(data, baseline)
                 result.update(fields=fields, evidence_url=fallback.url, sha256=hashlib.sha256(data).hexdigest(),
@@ -1147,7 +1333,7 @@ def check_group(sources, baselines, fixture_dir):
     if len(sources) > 1:
         shared = Future()
         try:
-            shared.set_result(fetch(sources[0], build_opener(NoRedirect()), fixture_dir))
+            shared.set_result(fetch(sources[0], source_opener(sources[0]), fixture_dir))
         except SOURCE_EXCEPTIONS as error:
             shared.set_exception(error)
     return [check_source(source, baselines if source.race is None else baselines[source.race], fixture_dir,
@@ -1200,6 +1386,7 @@ def run(fixture_dir=None, *, previous=None, trigger='manual'):
         status = 'complete'
     recovery = 'selective' if morning is not None else 'full' if trigger == 'evening' else None
     return {'mode': 'compare_only', 'input': input_kind, 'sources': results, 'failed': failed, 'status': status,
+            'workflow_event': os.environ.get('GITHUB_EVENT_NAME', 'local'),
             'trigger': trigger, 'day': day, 'snapshot': snapshot, 'recovery': recovery,
             'attempted_sources': [source.key for source in selected],
             'reused_sources': [item['source'] for item in results if item.get('reused')],

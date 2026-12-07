@@ -310,7 +310,7 @@ class SourceChecks(unittest.TestCase):
             with self.assertRaises(HTTPError):
                 fetch_remote(source, opener)
         self.assertEqual(opener.open.call_count, 1)
-        self.assertEqual(opener.open.call_args.kwargs['timeout'], 90)
+        self.assertEqual(opener.open.call_args.kwargs['timeout'], 15)
         delay.assert_not_called()
         self.assertEqual(next(item for item in SOURCES if item.key == 'rules').timeout, 90)
         self.assertEqual(source.fallback.timeout, 60)

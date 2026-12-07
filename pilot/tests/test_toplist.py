@@ -1,0 +1,62 @@
+import json
+import unittest
+from datetime import date
+
+from pilot.check_sources import parse_toplist, parse_hard_calendar, parse_season_watch
+from pilot.validate_draft_prices import changed_prices
+
+
+class ToplistChecks(unittest.TestCase):
+    url = 'https://toplist.run/race/example-2027'
+
+    def sample(self, current='3000 ₽', notice='С 15.03 — 4000 ₽', year=2027):
+        event = {'@type': 'Event', 'name': f'Пример {year}', 'url': self.url,
+                 'startDate': f'{year}-04-11', 'endDate': f'{year}-04-11'}
+        return (f'<title>Пример {year}</title><script type="application/ld+json">'
+                + json.dumps(event) + '</script><div class="race-distance-card">'
+                '<div class="race-distance-card__title">7.8 км / +145 м</div>'
+                f'<div class="distance-registration-card__price">{current}</div>'
+                f'<div class="distance-price-notice__item">{notice}</div></div>')
+
+    def parse(self, day, **kwargs):
+        baseline = {'dates': ['2027-04-11']*2, 'slots': [{'id': 1, 'km': 7.8, 'price': 2900}],
+                    'prices': {7.8: 2900}}
+        return parse_toplist(self.sample(**kwargs), baseline, url=self.url, today=date.fromisoformat(day))
+
+    def test_current_price_and_next_price_are_not_confused(self):
+        field = self.parse('2027-03-14')[1]
+        self.assertEqual(field['observed'], 3000)
+        self.assertEqual(field['valid_through'], '2027-03-14')
+        self.assertEqual(field['decision'], 'candidate')
+        self.assertEqual(self.parse('2027-03-15')[1]['decision'], 'review')
+        self.assertEqual(self.parse('2027-03-14', notice='цена зависит от числа мест')[1]['decision'], 'review')
+
+    def test_wrong_season_and_wrong_event_are_rejected(self):
+        with self.assertRaises(ValueError):
+            self.parse('2026-12-07', year=2026)
+        with self.assertRaises(ValueError):
+            parse_toplist(self.sample(), {}, url='https://toplist.run/race/other-2027')
+
+    def test_hard_calendar_requires_the_date_of_the_exact_card(self):
+        baseline = {'dates': ['2027-05-01']*2}
+        sample = ('<title>Серия HARD TRAIL 2027</title><div><span>HARD TRAIL | MUD</span>'
+                  '<span>1 мая 2027</span></div><div><span>HARD TRAIL | ROCK</span>'
+                  '<span>5 июня 2027</span></div>')
+        fields = parse_hard_calendar(sample, baseline, title='HARD TRAIL | MUD')
+        self.assertEqual(fields[0]['decision'], 'unchanged')
+        with self.assertRaises(ValueError):
+            parse_hard_calendar(sample, baseline, title='HARD TRAIL | SAND')
+
+    def test_season_watch_does_not_promote_last_year_or_footer_year(self):
+        for text in ('<title>Open Band 2026</title><p>Правила 2027</p>',
+                     '<title>Open Band 2026</title><h2>Сезон 2027</h2>'):
+            field = parse_season_watch(text, {}, title='Open Band', url='https://openband.run/')[0]
+            self.assertEqual(field['observed']['announced'], 'Сезон 2027' in text)
+
+    def test_price_recheck_uses_permanent_ids_and_rejects_combined_length_changes(self):
+        before = {'Race': {'slots': [{'id': 4, 'km': 10, 'price': 4000}]}}
+        after = {'Race': {'slots': [{'id': 4, 'km': 10, 'price': 4500}]}}
+        self.assertEqual(changed_prices(before, after), [('Race', 10, 4500)])
+        after['Race']['slots'][0]['km'] = 11
+        with self.assertRaises(ValueError):
+            changed_prices(before, after)

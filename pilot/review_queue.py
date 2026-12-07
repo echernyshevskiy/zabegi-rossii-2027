@@ -19,9 +19,11 @@ FIELD_NAMES = {
     'registration': 'Статус регистрации', 'slot_start': 'Время старта', 'km': 'Длина дистанции',
     'ascent_m': 'Набор высоты, м', 'lineup': 'Состав дистанций', 'regulation_revision': 'Редакция положения',
     'registration_signal': 'Признак регистрации',
+    'season_announcement': 'Анонс сезона',
 }
 DISCOVERY_SECTIONS = {
     'new': 'Новые старты', 'date_conflict': 'Расхождения у известных стартов', 'ambiguous': 'Неоднозначные совпадения',
+    'announcement': 'Анонсы организаторов',
 }
 TECHNICAL_SIGNALS = {'no_verified_availability', 'missing', 'no_online_links'}
 
@@ -55,9 +57,9 @@ def role_rank(field, source):
         role = 'regulation'
     if source.startswith('russiarunning-'):
         role = 'registration'
-    elif source.startswith('myrace-'):
+    elif source.startswith(('myrace-', 'toplist-')):
         role = 'registration'
-    elif source.startswith(('runningcommunity-', 'heroleague-')):
+    elif source.startswith(('runningcommunity-', 'heroleague-', 'programme-')):
         role = 'organizer'
     if field in ('price_rub', 'registration', 'registration_signal'):
         return {'registration': 3, 'organizer': 2, 'regulation': 1}.get(role, 0)
@@ -112,6 +114,16 @@ def classified_discoveries(report, baselines):
         if result['source'] not in DISCOVERY_SOURCES or 'error' in result:
             continue
         for field in result.get('fields', ()):
+            if field['field'] == 'season_announcement' and field['observed'].get('announced'):
+                announcement = field['observed']
+                key = f"announcement:{result['source']}:{announcement['season']}"
+                yield key, {
+                    'category': 'announcement', 'race_id': None, 'race': announcement['organizer'],
+                    'start': '', 'field': 'season_announcement', 'subject': 'event', 'current': None,
+                    'observations': [dict(source=result['source'], url=announcement['url'],
+                                          value=f"Анонсирован сезон {announcement['season']}", rank=2,
+                                          evidence=field['evidence'], checked_at=result['checked_at'])],
+                }
             if field['field'] != 'race_lead':
                 continue
             lead = field['observed']

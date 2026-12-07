@@ -12,6 +12,7 @@ from pilot.catalog_patch import propose_approved
 from pilot.check_sources import MOSCOW, ROOT, SOURCE_REGISTRY, configured_sources, load_baselines, price_change_needs_review
 from pilot.field_freshness import render_freshness, update_freshness
 from pilot.review_queue import FIELD_NAMES, render_queue, safe_link, table_cell, update_queue
+from pilot.quality_history import render_history, update_history
 
 
 def price_observations(report, baselines):
@@ -172,6 +173,7 @@ def main():
     parser.add_argument('--report', type=Path, default=Path('.pilot/report.json'))
     parser.add_argument('--previous-queue', type=Path, default=Path('.pilot/previous-queue.json'))
     parser.add_argument('--previous-freshness', type=Path, default=Path('.pilot/previous-freshness.json'))
+    parser.add_argument('--previous-quality-history', type=Path, default=Path('.pilot/previous-quality-history.json'))
     parser.add_argument('--decisions', type=Path, default=ROOT / 'pilot/review_decisions.json')
     parser.add_argument('--out-dir', type=Path, default=Path('.pilot'))
     parser.add_argument('--run-url', default='')
@@ -195,11 +197,15 @@ def main():
         races, approved, blocked = propose_approved(queue, fresh, baselines, races, details)
         proposed.extend(approved)
     args.out_dir.mkdir(parents=True, exist_ok=True)
+    previous_quality = json.loads(args.previous_quality_history.read_text(encoding='utf-8')) if args.previous_quality_history.exists() else {}
+    quality = update_history(previous_quality, report, queue, previous, args.run_url)
+    (args.out_dir / 'quality-history.json').write_text(json.dumps(quality, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    (args.out_dir / 'quality-history.md').write_text(render_history(quality), encoding='utf-8')
     (args.out_dir / 'summary.md').write_text(render_summary(report, proposed, args.run_url, queue=queue, blocked=blocked),
                                             encoding='utf-8')
     (args.out_dir / 'review-state.json').write_text(json.dumps(queue, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (args.out_dir / 'review-queue.md').write_text(
-        render_queue(queue) + '\n[Свежесть полей календаря](freshness.md)\n', encoding='utf-8')
+        render_queue(queue) + '\n[Свежесть полей календаря](freshness.md) · [Качество сборщика](quality-history.md)\n', encoding='utf-8')
     (args.out_dir / 'freshness.json').write_text(json.dumps(freshness, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (args.out_dir / 'freshness.md').write_text(render_freshness(freshness, baselines, today), encoding='utf-8')
     outputs = tuple(args.out_dir / name for name in ('race_details.json', 'races.txt', 'draft-key.txt'))

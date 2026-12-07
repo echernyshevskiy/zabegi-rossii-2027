@@ -92,6 +92,9 @@ jobs:
             if git cat-file -e FETCH_HEAD:freshness.json; then
               git show FETCH_HEAD:freshness.json > .pilot/previous-freshness.json
             fi
+            if git cat-file -e FETCH_HEAD:quality-history.json; then
+              git show FETCH_HEAD:quality-history.json > .pilot/previous-quality-history.json
+            fi
             git rev-parse FETCH_HEAD > .pilot/review-base.txt
           else
             printf 'initial\n' > .pilot/review-base.txt
@@ -117,6 +120,7 @@ jobs:
             .pilot/
             !.pilot/morning-report.json
             !.pilot/previous-freshness.json
+            !.pilot/previous-quality-history.json
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 30
@@ -156,7 +160,8 @@ jobs:
           cp .pilot/review-state.json queue.json
           cp .pilot/review-queue.md README.md
           cp .pilot/freshness.json .pilot/freshness.md .
-          git add -- queue.json README.md freshness.json freshness.md
+          cp .pilot/quality-history.json .pilot/quality-history.md .
+          git add -- queue.json README.md freshness.json freshness.md quality-history.json quality-history.md
           if jq -e '.input == "live" and .status == "complete"' .pilot/report.json >/dev/null; then
             checked_on="$(jq -er '.day | select(test("^[0-9]{4}-[0-9]{2}-[0-9]{2}$"))' .pilot/report.json)"
             previous_on=''
@@ -205,6 +210,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
+      actions: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -230,6 +236,7 @@ jobs:
           if [[ -n "$prior" ]]; then
             printf '[Уже есть черновик по этим правкам](%s)\n' "$prior" >> "$GITHUB_STEP_SUMMARY"
             if [[ "$(gh pr view "$prior" --json state,isDraft --jq '.state == "OPEN" and .isDraft')" == true ]]; then
+              gh workflow run validate-catalog-pr.yml --ref main -f "pr_number=${prior##*/}"
               python -m pilot.superseded_drafts --repo "$GITHUB_REPOSITORY" --new-pr "${prior##*/}" --apply >> "$GITHUB_STEP_SUMMARY"
             fi
             exit 0
@@ -257,4 +264,5 @@ jobs:
           url="$(gh pr create --base main --head "$branch" --draft \
             --title 'Пилот: проверенные изменения календаря' --body-file .pilot/summary.md)"
           printf '[Черновик правок](%s)\n' "$url" >> "$GITHUB_STEP_SUMMARY"
+          gh workflow run validate-catalog-pr.yml --ref main -f "pr_number=${url##*/}"
           python -m pilot.superseded_drafts --repo "$GITHUB_REPOSITORY" --new-pr "${url##*/}" --apply >> "$GITHUB_STEP_SUMMARY"

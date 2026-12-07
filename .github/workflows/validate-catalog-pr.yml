@@ -1,0 +1,57 @@
+name: Validate draft prices
+on:
+  pull_request:
+    branches: [main]
+    paths: [work/race_details.json]
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: 'Номер PR для повторной проверки цен'
+        required: true
+        type: string
+permissions:
+  contents: read
+  checks: write
+jobs:
+  prices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-pilot.txt
+      - name: Read the proposed revision
+        id: revision
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
+        run: |
+          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]]
+          git fetch --no-tags origin "refs/pull/$PR_NUMBER/head"
+          printf 'sha=%s\n' "$(git rev-parse FETCH_HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Check current prices using trusted collector code
+        id: prices
+        continue-on-error: true
+        run: |
+          python -m pilot.validate_draft_prices
+      - name: Attach the manual verification to the proposed commit
+        if: always() && github.event_name == 'workflow_dispatch' && steps.revision.outputs.sha != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_SHA: ${{ steps.revision.outputs.sha }}
+          OUTCOME: ${{ steps.prices.outcome }}
+        run: |
+          result=failure
+          if [[ "$OUTCOME" == success ]]; then result=success; fi
+          jq -n --arg sha "$PR_SHA" --arg conclusion "$result" \
+            --arg url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            '{name:"Current catalogue prices",head_sha:$sha,status:"completed",conclusion:$conclusion,details_url:$url}' > /tmp/price-check.json
+          gh api --method POST "repos/$GITHUB_REPOSITORY/check-runs" --input /tmp/price-check.json > /dev/null
+      - name: Require current confirmation
+        if: always() && steps.prices.outcome != 'success'
+        run: exit 1

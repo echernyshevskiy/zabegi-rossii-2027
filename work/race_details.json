@@ -193,7 +193,9 @@
             3,
             ""
           ]
-        ]
+        ],
+        "date": "2027-09-18",
+        "time": "20:45"
       },
       {
         "km": 10,
@@ -205,10 +207,27 @@
             10,
             ""
           ]
+        ],
+        "date": "2027-09-18",
+        "time": "20:30"
+      },
+      {
+        "id": 3,
+        "km": 0.8,
+        "name": "Детский забег · 800 м",
+        "date": "2027-09-18",
+        "time": "19:30",
+        "audience": "kids",
+        "legacyKeys": [
+          [
+            0.8,
+            "Детский забег · 800 м"
+          ]
         ]
       }
     ],
-    "registrationNote": "Взнос повышается с 1 января 2027 года."
+    "registrationNote": "Взнос повышается с 1 января 2027 года.",
+    "regulationUrl": "https://reg.russiarunning.com/file/10ce2b0c-d817-46a5-b3ce-c1c45d5a9d90/3_Polozhenie_Nochnoi_zabeg_Evropa-Aziya_2027.pdf/download"
   },
   "Майская гроза": {
     "state": "open",
@@ -5506,14 +5525,16 @@
     },
     "slots": [
       {
-        "km": 7.2,
+        "km": 6,
         "id": 1,
         "legacyKeys": [
           [
             7.2,
             ""
           ]
-        ]
+        ],
+        "name": "Пять Звёзд · 6 км",
+        "nominalKm": 7
       },
       {
         "km": 12,
@@ -5526,14 +5547,16 @@
         ]
       },
       {
-        "km": 21,
+        "km": 22,
         "id": 3,
         "legacyKeys": [
           [
             21,
             ""
           ]
-        ]
+        ],
+        "name": "Хехцир · 22 км",
+        "nominalKm": 20
       }
     ]
   },
