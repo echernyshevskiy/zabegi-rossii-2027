@@ -2,11 +2,11 @@ name: Validate draft prices
 on:
   pull_request:
     branches: [main]
-    paths: [work/race_details.json]
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
     inputs:
       pr_number:
-        description: 'Номер PR для повторной проверки цен'
+        description: 'Номер PR для повторной проверки данных'
         required: true
         type: string
 permissions:
@@ -15,7 +15,7 @@ permissions:
 jobs:
   prices:
     runs-on: ubuntu-latest
-    timeout-minutes: 6
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
         with:
@@ -34,35 +34,71 @@ jobs:
           [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]]
           git fetch --no-tags origin "refs/pull/$PR_NUMBER/head"
           printf 'sha=%s\n' "$(git rev-parse FETCH_HEAD)" >> "$GITHUB_OUTPUT"
+      - name: Mark the proposed commit as awaiting fresh confirmation
+        id: checks
+        if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_SHA: ${{ steps.revision.outputs.sha }}
+        run: |
+          mkdir -p .pilot
+          printf '{}\n' > .pilot/pr-check-runs.json
+          for key in prices registration courses; do
+            case "$key" in
+              prices) name='Current catalogue prices' ;;
+              registration) name='Current registration status' ;;
+              courses) name='Current schedule and course facts' ;;
+            esac
+            jq -n --arg sha "$PR_SHA" --arg name "$name" \
+              --arg url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+              '{name:$name,head_sha:$sha,status:"in_progress",details_url:$url}' > /tmp/catalogue-check.json
+            id="$(gh api --method POST "repos/$GITHUB_REPOSITORY/check-runs" --input /tmp/catalogue-check.json --jq .id)"
+            [[ "$id" =~ ^[1-9][0-9]*$ ]]
+            jq --arg key "$key" --arg id "$id" '. + {($key):$id}' .pilot/pr-check-runs.json > /tmp/catalogue-check-ids.json
+            cp /tmp/catalogue-check-ids.json .pilot/pr-check-runs.json
+          done
       - name: Check current prices using trusted collector code
         id: prices
         continue-on-error: true
-        run: |
-          python -m pilot.validate_draft_prices
+        run: python -m pilot.validate_draft_prices
       - name: Check registration using trusted collector code
         id: registration
         continue-on-error: true
         run: python -m pilot.validate_draft_registration
-      - name: Attach the manual verification to the proposed commit
-        if: always() && github.event_name == 'workflow_dispatch' && steps.revision.outputs.sha != ''
+      - name: Check dates starts lengths and durations using trusted collector code
+        id: courses
+        continue-on-error: true
+        run: python -m pilot.validate_draft_courses --head '${{ steps.revision.outputs.sha }}'
+      - name: Save schedule and course evidence
+        if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: pr-course-verification
+          path: .pilot/pr-course-verification.json
+          if-no-files-found: ignore
+          retention-days: 30
+      - name: Attach verification to the exact proposed commit
+        if: always() && steps.checks.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
           PR_SHA: ${{ steps.revision.outputs.sha }}
           OUTCOME: ${{ steps.prices.outcome }}
           REGISTRATION_OUTCOME: ${{ steps.registration.outcome }}
+          COURSES_OUTCOME: ${{ steps.courses.outcome }}
         run: |
-          result=failure
-          if [[ "$OUTCOME" == success ]]; then result=success; fi
-          jq -n --arg sha "$PR_SHA" --arg conclusion "$result" \
-            --arg url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
-            '{name:"Current catalogue prices",head_sha:$sha,status:"completed",conclusion:$conclusion,details_url:$url}' > /tmp/price-check.json
-          gh api --method POST "repos/$GITHUB_REPOSITORY/check-runs" --input /tmp/price-check.json > /dev/null
-          result=failure
-          if [[ "$REGISTRATION_OUTCOME" == success ]]; then result=success; fi
-          jq -n --arg sha "$PR_SHA" --arg conclusion "$result" \
-            --arg url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
-            '{name:"Current registration status",head_sha:$sha,status:"completed",conclusion:$conclusion,details_url:$url}' > /tmp/registration-check.json
-          gh api --method POST "repos/$GITHUB_REPOSITORY/check-runs" --input /tmp/registration-check.json > /dev/null
+          for key in prices registration courses; do
+            case "$key" in
+              prices) outcome="$OUTCOME" ;;
+              registration) outcome="$REGISTRATION_OUTCOME" ;;
+              courses) outcome="$COURSES_OUTCOME" ;;
+            esac
+            result=failure
+            if [[ "$outcome" == success ]]; then result=success; fi
+            id="$(jq -r --arg key "$key" '.[$key]' .pilot/pr-check-runs.json)"
+            [[ "$id" =~ ^[1-9][0-9]*$ ]]
+            jq -n --arg conclusion "$result" '{status:"completed",conclusion:$conclusion}' > /tmp/catalogue-check-result.json
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/check-runs/$id" --input /tmp/catalogue-check-result.json > /dev/null
+          done
       - name: Require current confirmation
-        if: always() && (steps.prices.outcome != 'success' || steps.registration.outcome != 'success')
+        if: always() && (steps.prices.outcome != 'success' || steps.registration.outcome != 'success' || steps.courses.outcome != 'success')
         run: exit 1

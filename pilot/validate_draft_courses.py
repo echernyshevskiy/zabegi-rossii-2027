@@ -1,0 +1,173 @@
+"""Fresh schedule/course verification of PR data using only trusted main code."""
+import argparse,csv,json,subprocess
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime,timezone
+from io import StringIO
+from pathlib import Path
+
+from pilot.check_sources import MOSCOW,configured_sources,load_baselines,check_group,reviewed_regulations,source_checks
+from pilot.document_monitor import update as monitor_documents
+from pilot.document_schedule import profiles,definitions as document_definitions,observations
+from pilot.review_queue import role_rank,service_time_reason
+from work.course_data import is_relay_course
+
+FIELDS={'slot_start','km','time_limit_min','date_range'}
+
+
+def catalogue(text,details):
+    rows={}
+    for c in csv.reader(StringIO(text.lstrip('\ufeff')),delimiter='|',quoting=csv.QUOTE_NONE):
+        if not c or c[0].startswith('#'):continue
+        if len(c)<14:raise ValueError('Malformed race row')
+        rid=int(c[0]);name=c[8]
+        if rid in rows:raise ValueError('Duplicate race ID')
+        slots=details.get(name,{}).get('slots',[])
+        if any(type(s.get('id')) is not int or s['id']<=0 for s in slots) or len({s['id'] for s in slots})!=len(slots):
+            raise ValueError(f'{rid}: missing or duplicate course ID')
+        rows[rid]=dict(id=rid,name=name,dates=['2027-'+c[1],'2027-'+(c[2] or c[1])],slots=slots)
+    return rows
+
+
+def start(slot,day):
+    return f"{slot.get('date',day)} {slot['time']}" if slot.get('time') else None
+
+
+def changed_fields(before,after):
+    changes=[]
+    if set(before)!=set(after):raise ValueError('Добавление/удаление стартов требует отдельного сопоставления источников')
+    for rid,old in before.items():
+        new=after[rid]
+        old_slots={s['id']:s for s in old['slots']};new_slots={s['id']:s for s in new['slots']}
+        if set(old_slots)!=set(new_slots):raise ValueError(f'{rid}: изменился состав постоянных номеров дистанций')
+        pairs=[]
+        if old['dates']!=new['dates']:pairs.append(('date_range',None,old['dates'],new['dates']))
+        for sid,slot in old_slots.items():
+            target=new_slots[sid]
+            for key in ('name','audience','nominalKm','relay'):
+                if slot.get(key)!=target.get(key):raise ValueError(f'{rid}/{sid}: изменена идентичность дистанции ({key})')
+            if slot.get('end')!=target.get('end'):raise ValueError(f'{rid}/{sid}: изменение дня окончания требует отдельной проверки')
+            for field,a,b in [('km',slot['km'],target['km']),('time_limit_min',slot.get('limit'),target.get('limit')),
+                              ('slot_start',start(slot,old['dates'][0]),start(target,new['dates'][0]))]:
+                if a!=b:pairs.append((field,sid,a,b))
+        for field,sid,a,b in pairs:
+            if b is None:raise ValueError(f'{rid}/{sid}: удаление {field} не подтверждается отсутствием ответа источника')
+            if field=='km' and (type(b) not in (int,float) or not 0<b<=1000):raise ValueError('Invalid course length')
+            if field=='time_limit_min' and (type(b) is not int or not 0<b<=43200):raise ValueError('Invalid duration')
+            if field=='date_range':
+                try:
+                    days=[datetime.strptime(v,'%Y-%m-%d').date() for v in b]
+                    if any(d.year!=2027 for d in days) or days[0]>days[1]:raise ValueError()
+                except (ValueError,TypeError):raise ValueError('Invalid event dates')
+            if field=='slot_start':
+                try:
+                    value=datetime.strptime(b,'%Y-%m-%d %H:%M')
+                    if value.year!=2027 or not new['dates'][0]<=b[:10]<=new['dates'][1]:raise ValueError()
+                except (ValueError,TypeError):raise ValueError('Invalid start timestamp')
+            changes.append(dict(race_id=rid,slot_id=sid,field=field,old=a,new=b))
+    return changes
+
+
+def claims(source,change,race):
+    field=change['field'];sid=change['slot_id']
+    if source.key.startswith('regulation-schedule-'):
+        profile=profiles().get(str(race['id']),{})
+        if field=='date_range':return True
+        rules=profile.get('times',[]) if field=='slot_start' else [r for r in profile.get('course_facts',[]) if r['field']==field]
+        return any(r['slot_id']==sid for r in rules)
+    if field in source.checks:return True
+    doc=reviewed_regulations().get(str(race['id']),{})
+    if source.key==f"regulation-{race['id']}" and sid is not None:
+        slot=next(s for s in race['slots'] if s['id']==sid)
+        return any(f['field']==field and f.get('km')==slot['km'] and
+                   (field!='slot_start' or f['value'][:10]==slot.get('date',race['dates'][0])) for f in doc.get('facts',[]))
+    return False
+
+
+def mapped_slot(field,race):
+    if field.get('slot_id') is not None:
+        return field['slot_id'] if any(s['id']==field['slot_id'] and s['km']==field.get('slot_km') for s in race['slots']) else None
+    slots=[s for s in race['slots'] if s['km']==field.get('slot_km')
+           and (field.get('slot_relay') is None or is_relay_course(s)==field['slot_relay'])
+           and (field.get('slot_audience') is None or s.get('audience','adult')==field['slot_audience'])]
+    if field['field']=='slot_start':
+        slots=[s for s in slots if start(s,race['dates'][0])==field.get('baseline')]
+        if len(slots)>1 and isinstance(field.get('observed'),str):
+            slots=[s for s in slots if s.get('date',race['dates'][0])==field['observed'][:10]]
+    if field['field']=='km':slots=[s for s in race['slots'] if s.get('name','').startswith(field['subject']) and s['km']==field['baseline']]
+    return slots[0]['id'] if len(slots)==1 else None
+
+
+def validate(report,changes,baselines):
+    sources={s.key:s for s in (*configured_sources(baselines),*document_definitions(baselines))}
+    byid={r['id']:dict(r,name=n) for n,r in baselines.items()};failures=[];evidence=[]
+    for change in changes:
+        race=byid.get(change['race_id']);field=change['field'];sid=change['slot_id']
+        if not race:
+            failures.append(dict(change,reason='Старт отсутствует в доверенной базе main'));continue
+        if field=='date_range':current=race['dates']
+        else:
+            slot=next((s for s in race['slots'] if s['id']==sid),None)
+            if slot is None:failures.append(dict(change,reason='Нет постоянного номера в main'));continue
+            current=slot['km'] if field=='km' else slot.get('limit') if field=='time_limit_min' else start(slot,race['dates'][0])
+        if current!=change['old']:
+            failures.append(dict(change,reason='Значение в main изменилось; обновите ветку PR'));continue
+        eligible=[s for s in sources.values() if s.race==race['name'] and claims(s,change,race)]
+        rank=max((role_rank(field,s.key) for s in eligible),default=0)
+        found=[];ambiguous=False
+        for result in observations(report):
+            source=sources.get(result['source'])
+            if (source not in eligible or result.get('race')!=race['name'] or result.get('url')!=source.url
+                    or role_rank(field,source.key)!=rank or 'error' in result or result.get('regulation_current') is False):continue
+            if any(i['field']==field and (sid is None or i.get('slot_id') in (None,sid)) for i in result.get('issues',[])):ambiguous=True
+            for f in result.get('fields',[]):
+                if f['field']!=field or (sid is not None and mapped_slot(f,race)!=sid):continue
+                if f.get('baseline')!=change['old']:continue
+                if f['decision']=='review':ambiguous=True;continue
+                if f['decision'] not in ('unchanged','candidate','observed_only'):continue
+                if field=='slot_start' and (service_time_reason(f,source.key,race['id'],{int(k) for k in reviewed_regulations()})
+                    or (rank<2 and isinstance(f['observed'],str) and f['observed'].endswith(' 00:00'))):
+                    ambiguous=True;continue
+                found.append(dict(value=f['observed'],source=source.key,url=result['url'],checked_at=result['checked_at'],
+                                  fragment=f.get('fragment') or f['evidence'],page=f.get('page'),document_edition=result.get('document_edition')))
+        if rank<=0 or not found or ambiguous or any(v['value']!=change['new'] for v in found):
+            failures.append(dict(change,reason='Нет однозначного свежего подтверждения старшего источника',observations=found))
+        else:evidence.append(dict(change,observations=found))
+    return failures,evidence
+
+
+def collect(changes,baselines):
+    ids={c['race_id'] for c in changes};selected_bases={n:r for n,r in baselines.items() if r['id'] in ids}
+    selected=[s for s in configured_sources(baselines) if s.race in selected_bases]
+    groups={}
+    for source in selected:groups.setdefault((source.url,source.media_type),[]).append(source)
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        batches=pool.map(lambda group:check_group(group,selected_bases,None),groups.values())
+        results=[r for batch in batches for r in batch]
+    report=dict(sources=results,input='live',day=datetime.now(MOSCOW).date().isoformat(),status='complete',
+                snapshot='pr-live-verification',trigger='manual',document_checked_at=datetime.now(timezone.utc).isoformat())
+    monitor_documents(report,selected_bases,{}, {})
+    return report
+
+
+def read_catalogue(ref):
+    def read(path):return subprocess.check_output(['git','show',f'{ref}:{path}']).decode('utf-8-sig')
+    return catalogue(read('work/races.txt'),json.loads(read('work/race_details.json')))
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--head',default='FETCH_HEAD')
+    parser.add_argument('--output',type=Path,default=Path('.pilot/pr-course-verification.json'));args=parser.parse_args()
+    head=subprocess.check_output(['git','rev-parse','--verify','--end-of-options',f'{args.head}^{{commit}}'],text=True).strip()
+    base=subprocess.check_output(['git','merge-base','origin/main',head],text=True).strip()
+    changes=changed_fields(read_catalogue(base),read_catalogue(head))
+    if not changes:
+        print('No dates, start times, course lengths or durations changed.');return
+    baselines=load_baselines();report=collect(changes,baselines);failures,evidence=validate(report,changes,baselines)
+    args.output.parent.mkdir(parents=True,exist_ok=True)
+    args.output.write_text(json.dumps(dict(head=head,base=base,changes=changes,failures=failures,evidence=evidence,
+                                         document_schedules=report.get('document_schedules',[])),ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    if failures:raise ValueError('Schedule/course validation failed: '+'; '.join(f"{c['race_id']}/{c['slot_id']} {c['field']}: {c['reason']}" for c in failures))
+    print(f'Confirmed {len(evidence)} schedule/course changes against fresh trusted sources.')
+
+
+if __name__=='__main__':main()
