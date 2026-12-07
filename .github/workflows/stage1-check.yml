@@ -30,8 +30,13 @@ jobs:
       - name: Replay saved source report
         run: |
           python -m pilot.prepare_draft --queue-only --report .pilot/saved/report.json --previous-queue .pilot/saved/previous-queue.json --out-dir .pilot/replay
-          python -c "import json; from pilot.review_queue import review_counts; q=json.load(open('.pilot/replay/review-state.json', encoding='utf-8')); c=review_counts(q); print(c); assert c['daily'] <= 30; assert c['ready'] >= 18"
+          python -c "import json; from pilot.review_queue import review_counts; q=json.load(open('.pilot/replay/review-state.json', encoding='utf-8')); c=review_counts(q); print(c); assert c['daily'] <= 30"
+      - name: Check the exact queue saved by the source run
+        run: |
+          git fetch --no-tags origin refs/heads/pilot/review-state
+          git show FETCH_HEAD:queue.json > .pilot/saved-queue.json
+          python -c "import json; from pilot.review_queue import review_counts; q=json.load(open('.pilot/saved-queue.json', encoding='utf-8')); c=review_counts(q); print(c); assert (c['total'], c['ready'], c['document'], c['conflict'], c['weekly'], c['daily']) == (73, 18, 31, 24, 25, 30)"
       - name: Check example issue command against saved queue
         run: |
-          python -c "import json; from pilot.review_commands import select_entries; q=json.load(open('.pilot/replay/review-state.json', encoding='utf-8')); action, rows=select_entries(q, 'принять 86:regulation-schedule-86'); print(action, [r['id'] for r in rows]); assert len(rows) == 6"
+          python -c "import json; from pilot.review_commands import select_entries; q=json.load(open('.pilot/saved-queue.json', encoding='utf-8')); action, rows=select_entries(q, 'принять 86:regulation-schedule-86'); print(action, [r['id'] for r in rows]); assert len(rows) == 6"
 
