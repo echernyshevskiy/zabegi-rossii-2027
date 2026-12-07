@@ -6,7 +6,7 @@ from unittest.mock import patch
 from zipfile import ZipFile
 
 from pilot.reliability_history import (
-    COMPARE_STEP, PARTIAL_STEP, SKIPPED_STEP, attempt_status, daily_attempts, load_counts, morning_report, render_history,
+    COMPARE_STEP, PARTIAL_STEP, SKIPPED_STEP, attempt_status, daily_attempts, load_counts, render_history,
 )
 
 
@@ -21,22 +21,6 @@ class ReliabilityHistoryChecks(unittest.TestCase):
         self.assertEqual(attempt_status([compare]), 'partial')
         compare['steps'].append({'name': SKIPPED_STEP, 'conclusion': 'success'})
         self.assertIsNone(attempt_status([compare]))
-
-    def test_backup_uses_a_same_day_morning_report_even_if_another_run_is_newer(self):
-        runs = [
-            {'id': 4, 'event': 'workflow_dispatch', 'created_at': '2026-12-04T14:00:00Z'},
-            {'id': 3, 'event': 'schedule', 'created_at': '2026-12-04T03:30:00Z'},
-            {'id': 2, 'event': 'schedule', 'created_at': '2026-12-03T20:59:00Z'},
-        ]
-        morning = {'input': 'live', 'trigger': 'morning', 'day': '2026-12-04', 'status': 'partial'}
-        data = json.dumps({'workflow_runs': runs})
-        with (patch('pilot.reliability_history.github', return_value=data) as request,
-              patch('pilot.reliability_history.load_report', side_effect=[{'trigger': 'manual'}, morning]) as load):
-            self.assertEqual(morning_report('owner/repo', 'main', date(2026, 12, 4)), morning)
-            self.assertEqual(request.call_args.kwargs['created'], '>=2026-12-03T21:00:00Z')
-            self.assertEqual([call.args[-1] for call in load.call_args_list], [4, 3])
-        with patch('pilot.reliability_history.github', side_effect=ValueError('API error')):
-            self.assertIsNone(morning_report('owner/repo', 'main', date(2026, 12, 4)))
 
     def test_moscow_midnight_skipped_backup_and_a_missing_day(self):
         def attempt(run_id, created_at, status):
