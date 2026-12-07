@@ -1,0 +1,1756 @@
+{
+  "9": [
+    {
+      "code": "10_km_f",
+      "name": "10 км",
+      "km": 10,
+      "raw_km": 10,
+      "date": "2027-04-04",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "10_km_f",
+          "name": "10 км"
+        },
+        {
+          "code": "10km",
+          "name": "10 км с футболкой"
+        }
+      ]
+    },
+    {
+      "code": "10km_elite",
+      "name": "10 км Элита",
+      "km": 10,
+      "raw_km": 10,
+      "date": "2027-04-02",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "10km_elite",
+          "name": "10 км Элита"
+        }
+      ]
+    },
+    {
+      "code": "21_km_f",
+      "name": "21.1 км",
+      "km": 21.1,
+      "raw_km": 21.1,
+      "date": "2027-04-04",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "21_km_f",
+          "name": "21.1 км"
+        },
+        {
+          "code": "21km",
+          "name": "21.1 км с футболкой"
+        }
+      ]
+    },
+    {
+      "code": "2_km_f",
+      "name": "2.3 км",
+      "km": 2.3,
+      "raw_km": 2.3,
+      "date": "2027-04-03",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "2300m",
+          "name": " 2.3 км с футболкой"
+        },
+        {
+          "code": "2_km_f",
+          "name": "2.3 км"
+        }
+      ]
+    },
+    {
+      "code": "42_km",
+      "name": "42.2 км",
+      "km": 42.2,
+      "raw_km": 42.2,
+      "date": "2027-04-04",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "42_km",
+          "name": "42.2 км"
+        },
+        {
+          "code": "42_kmf",
+          "name": "42.2 км с футболкой"
+        }
+      ]
+    },
+    {
+      "code": "5_km1",
+      "name": "5 км",
+      "km": 5,
+      "raw_km": 5,
+      "date": "2027-04-03",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "5_km",
+          "name": " 5 км с футболкой"
+        },
+        {
+          "code": "5_km1",
+          "name": "5 км"
+        }
+      ]
+    },
+    {
+      "code": "elite_f",
+      "name": "Детская элита",
+      "km": 1.6,
+      "raw_km": 1.6,
+      "date": "2027-04-03",
+      "relay": false,
+      "audience": "kids",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "elite_f",
+          "name": "Детская элита"
+        },
+        {
+          "code": "kids_elite",
+          "name": " Детская элита. Слот с футболкой"
+        }
+      ]
+    },
+    {
+      "code": "mile_f",
+      "name": "Детская миля",
+      "km": 1.2,
+      "raw_km": 1.2,
+      "date": "2027-04-03",
+      "relay": false,
+      "audience": "kids",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "kids_mile",
+          "name": " Детская миля с футболкой"
+        },
+        {
+          "code": "mile_f",
+          "name": "Детская миля"
+        }
+      ]
+    }
+  ],
+  "10": [
+    {
+      "code": "1",
+      "name": "Крест Плюс",
+      "km": 23,
+      "raw_km": 23,
+      "date": "2027-04-03",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "1",
+          "name": "Крест Плюс"
+        }
+      ]
+    },
+    {
+      "code": "1tau",
+      "name": "Тау",
+      "km": 6,
+      "raw_km": 6,
+      "date": "2027-04-04",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "1tau",
+          "name": "Тау"
+        }
+      ]
+    },
+    {
+      "code": "63d61cae-fed8-4c6b-a1a6-c7f75473ccc7",
+      "name": "Траверс",
+      "km": 15,
+      "raw_km": 15,
+      "date": "2027-04-04",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "63d61cae-fed8-4c6b-a1a6-c7f75473ccc7",
+          "name": "Траверс"
+        }
+      ]
+    },
+    {
+      "code": "95fd97d2-4e10-4088-82c1-365eabb745e6",
+      "name": "Детский",
+      "km": 1,
+      "raw_km": 1,
+      "date": "2027-04-03",
+      "relay": false,
+      "audience": "kids",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "95fd97d2-4e10-4088-82c1-365eabb745e6",
+          "name": "Детский"
+        }
+      ]
+    },
+    {
+      "code": "chistybeshtau26",
+      "name": "Чистый Бештау",
+      "km": 0.1,
+      "raw_km": 0.1,
+      "date": "2027-04-04",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "chistybeshtau26",
+          "name": "Чистый Бештау"
+        }
+      ]
+    },
+    {
+      "code": "e1253841-bea1-4688-8cda-af673d91728b",
+      "name": "Крест",
+      "km": 17,
+      "raw_km": 17,
+      "date": "2027-04-03",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "e1253841-bea1-4688-8cda-af673d91728b",
+          "name": "Крест"
+        }
+      ]
+    }
+  ],
+  "16": [
+    {
+      "code": "maystorm10km",
+      "name": "10 км",
+      "km": 10,
+      "raw_km": 10,
+      "date": "2027-04-25",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "maystorm10km",
+          "name": "10 км"
+        }
+      ]
+    },
+    {
+      "code": "maystorm5km",
+      "name": "5 км",
+      "km": 5,
+      "raw_km": 5,
+      "date": "2027-04-25",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "maystorm5km",
+          "name": "5 км"
+        }
+      ]
+    },
+    {
+      "code": "maystormkids800m",
+      "name": "Kids (0-12 лет)",
+      "km": 0.8,
+      "raw_km": 0.8,
+      "date": "2027-04-25",
+      "relay": false,
+      "audience": "kids",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "maystormkids800m",
+          "name": "Kids (0-12 лет) "
+        }
+      ]
+    }
+  ],
+  "27": [
+    {
+      "code": "1993dd86-81b9-436f-b23f-24d2b2e72b63",
+      "name": "Дистанция 10 км",
+      "km": 10,
+      "raw_km": 10,
+      "date": "2027-05-22",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "1993dd86-81b9-436f-b23f-24d2b2e72b63",
+          "name": "Дистанция 10 км"
+        }
+      ]
+    },
+    {
+      "code": "351a6117-3fbe-4e3a-8999-c4336b3b1488",
+      "name": "Дистанция 5 км",
+      "km": 5,
+      "raw_km": 5,
+      "date": "2027-05-22",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "351a6117-3fbe-4e3a-8999-c4336b3b1488",
+          "name": "Дистанция 5 км"
+        }
+      ]
+    },
+    {
+      "code": "3c5fa0c6-2a0c-43b2-9f68-ff68c34c1c37",
+      "name": "Дистанция 1 км (18+)",
+      "km": 1,
+      "raw_km": 1,
+      "date": "2027-05-22",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "3c5fa0c6-2a0c-43b2-9f68-ff68c34c1c37",
+          "name": "Дистанция 1 км (18+)"
+        }
+      ]
+    },
+    {
+      "code": "3d41d91d-94e6-4d6b-8ed4-08bead940eb6",
+      "name": "Детский забег 1км (10-13, 14-17 лет)",
+      "km": 1,
+      "raw_km": 1,
+      "date": "2027-05-22",
+      "relay": false,
+      "audience": "kids",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "3d41d91d-94e6-4d6b-8ed4-08bead940eb6",
+          "name": "Детский забег 1км (10-13, 14-17 лет)"
+        }
+      ]
+    },
+    {
+      "code": "f4565a8c-0d9d-49d0-8115-78fd825be243",
+      "name": "Командный зачет (3 по 5 км)",
+      "km": null,
+      "raw_km": null,
+      "date": "2027-05-22",
+      "relay": true,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "f4565a8c-0d9d-49d0-8115-78fd825be243",
+          "name": "Командный зачет (3 по 5 км)"
+        }
+      ]
+    },
+    {
+      "code": "f4648a6c-691d-409b-8d46-6d1b531cabac",
+      "name": "Дистанция 21,1 км",
+      "km": 21.1,
+      "raw_km": 21.1,
+      "date": "2027-05-22",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "f4648a6c-691d-409b-8d46-6d1b531cabac",
+          "name": "Дистанция 21,1 км"
+        }
+      ]
+    },
+    {
+      "code": "fd4c29cf-f80c-4f4b-9353-0d8126fda369",
+      "name": "Детский забег 500м (0-9 лет)",
+      "km": 0.5,
+      "raw_km": 0.5,
+      "date": "2027-05-22",
+      "relay": false,
+      "audience": "kids",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "fd4c29cf-f80c-4f4b-9353-0d8126fda369",
+          "name": "Детский забег 500м (0-9 лет)"
+        }
+      ]
+    }
+  ],
+  "38": [
+    {
+      "code": "10km",
+      "name": "10 км",
+      "km": 10,
+      "raw_km": 10,
+      "date": "2027-06-26",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "10km",
+          "name": "10 км"
+        }
+      ]
+    },
+    {
+      "code": "5km",
+      "name": "5 км",
+      "km": 5,
+      "raw_km": 5,
+      "date": "2027-06-26",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "5km",
+          "name": "5 км"
+        }
+      ]
+    },
+    {
+      "code": "5km10km",
+      "name": "5 км + 10 км",
+      "km": 15,
+      "raw_km": 15,
+      "date": "2027-06-26",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "5km10km",
+          "name": "5 км + 10 км"
+        }
+      ]
+    },
+    {
+      "code": "d501290f-1298-4d20-b71f-544a2e892806",
+      "name": "Пижамный забег",
+      "km": 1,
+      "raw_km": 1,
+      "date": "2027-06-26",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "d501290f-1298-4d20-b71f-544a2e892806",
+          "name": "Пижамный забег"
+        }
+      ]
+    }
+  ],
+  "42": [
+    {
+      "code": "trail10",
+      "name": "10 км",
+      "km": 10,
+      "raw_km": 10,
+      "date": "2027-07-11",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "trail10",
+          "name": "10 км"
+        }
+      ]
+    },
+    {
+      "code": "trail21",
+      "name": "21.1 км",
+      "km": 21.1,
+      "raw_km": 21.1,
+      "date": "2027-07-11",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "trail21",
+          "name": "21.1 км"
+        }
+      ]
+    },
+    {
+      "code": "trailkids",
+      "name": "Детский забег",
+      "km": 0.8,
+      "raw_km": 0.8,
+      "date": "2027-07-11",
+      "relay": false,
+      "audience": "kids",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "trailkids",
+          "name": "Детский забег"
+        }
+      ]
+    }
+  ],
+  "56": [
+    {
+      "code": "10km",
+      "name": "10 км",
+      "km": 10,
+      "raw_km": 10,
+      "date": "2027-09-05",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "10km",
+          "name": "10 км"
+        }
+      ]
+    },
+    {
+      "code": "30km",
+      "name": "30 км",
+      "km": 30,
+      "raw_km": 30,
+      "date": "2027-09-05",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "30km",
+          "name": "30 км"
+        }
+      ]
+    },
+    {
+      "code": "42_elite",
+      "name": "ЭЛИТА 42,195",
+      "km": 42.2,
+      "raw_km": 42.2,
+      "date": "2027-09-05",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "42_elite",
+          "name": "ЭЛИТА 42,195"
+        }
+      ]
+    },
+    {
+      "code": "42km",
+      "name": "42,2 км",
+      "km": 42.2,
+      "raw_km": 42.2,
+      "date": "2027-09-05",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "42km",
+          "name": "42,2 км"
+        }
+      ]
+    },
+    {
+      "code": "5km",
+      "name": "5 км",
+      "km": 5,
+      "raw_km": 5,
+      "date": "2027-09-05",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "5km",
+          "name": "5 км"
+        }
+      ]
+    },
+    {
+      "code": "champ42",
+      "name": "Чемпионат Санкт-Петербурга по марафону",
+      "km": 42.2,
+      "raw_km": 42.2,
+      "date": "2027-09-05",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "champ42",
+          "name": "Чемпионат Санкт-Петербурга по марафону"
+        }
+      ]
+    }
+  ],
+  "64": [
+    {
+      "code": "10km",
+      "name": "10 км",
+      "km": 10,
+      "raw_km": 10,
+      "date": "2027-10-31",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "10km",
+          "name": "10 км"
+        }
+      ]
+    },
+    {
+      "code": "21cup",
+      "name": "Кубок России по полумарафону",
+      "km": 21.1,
+      "raw_km": 21.1,
+      "date": "2027-10-31",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "21cup",
+          "name": "Кубок России по полумарафону"
+        }
+      ]
+    },
+    {
+      "code": "21km",
+      "name": "Полумарафон",
+      "km": 21.1,
+      "raw_km": 21.1,
+      "date": "2027-10-31",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "21km",
+          "name": "Полумарафон"
+        }
+      ]
+    },
+    {
+      "code": "42km",
+      "name": "Марафон",
+      "km": 42.2,
+      "raw_km": 42.2,
+      "date": "2027-10-31",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "42km",
+          "name": "Марафон"
+        }
+      ]
+    },
+    {
+      "code": "5km",
+      "name": "5 км",
+      "km": 5,
+      "raw_km": 5,
+      "date": "2027-10-31",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "5km",
+          "name": "5 км"
+        }
+      ]
+    }
+  ],
+  "89": [
+    {
+      "code": "10km",
+      "name": "10 км",
+      "km": 10,
+      "raw_km": 10,
+      "date": "2027-02-13",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "10km",
+          "name": "10 км"
+        }
+      ]
+    },
+    {
+      "code": "15km",
+      "name": "15 км MixTrail",
+      "km": 15,
+      "raw_km": 15,
+      "date": "2027-02-13",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "15km",
+          "name": "15 км MixTrail"
+        }
+      ]
+    },
+    {
+      "code": "1km",
+      "name": "1 км (Детский забег)",
+      "km": 1,
+      "raw_km": 1,
+      "date": "2027-02-13",
+      "relay": false,
+      "audience": "kids",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "1km",
+          "name": "1 км (Детский забег)"
+        }
+      ]
+    },
+    {
+      "code": "21km",
+      "name": "21,1 км",
+      "km": 21.1,
+      "raw_km": 21.1,
+      "date": "2027-02-13",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "21km",
+          "name": "21,1 км"
+        }
+      ]
+    },
+    {
+      "code": "21km_pair",
+      "name": "21,1 км Love Marathon (парный забег)",
+      "km": null,
+      "raw_km": null,
+      "date": "2027-02-13",
+      "relay": true,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "21km_pair",
+          "name": "21,1 км Love Marathon (парный забег)"
+        }
+      ]
+    },
+    {
+      "code": "5km",
+      "name": "5 км",
+      "km": 5,
+      "raw_km": 5,
+      "date": "2027-02-13",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "5km",
+          "name": "5 км"
+        }
+      ]
+    }
+  ],
+  "112": [
+    {
+      "code": "21eb0c65-643e-4d51-a770-372726235818",
+      "name": "Детский забег 300 метров (до 5 лет)",
+      "km": 0.3,
+      "raw_km": 0.3,
+      "date": "2027-01-05",
+      "relay": false,
+      "audience": "kids",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "21eb0c65-643e-4d51-a770-372726235818",
+          "name": "Детский забег 300 метров (до 5 лет)"
+        }
+      ]
+    },
+    {
+      "code": "65bc4908-40f9-4fa3-ae75-6c1893d0d96c",
+      "name": "Детский забег 600 метров (от 6 до 10 лет)",
+      "km": 0.6,
+      "raw_km": 0.6,
+      "date": "2027-01-05",
+      "relay": false,
+      "audience": "kids",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "65bc4908-40f9-4fa3-ae75-6c1893d0d96c",
+          "name": "Детский забег 600 метров (от 6 до 10 лет)"
+        }
+      ]
+    },
+    {
+      "code": "ad6dde56-3bbf-4439-8934-f35afb534fab",
+      "name": "Т6",
+      "km": 6,
+      "raw_km": 6,
+      "date": "2027-01-05",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "ad6dde56-3bbf-4439-8934-f35afb534fab",
+          "name": "Т6"
+        }
+      ]
+    },
+    {
+      "code": "de8b80c3-d941-471a-83b4-aeaae3b63e87",
+      "name": "Детский забег 1000 метров (от 11 до 14 лет)",
+      "km": 1,
+      "raw_km": 1,
+      "date": "2027-01-05",
+      "relay": false,
+      "audience": "kids",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "de8b80c3-d941-471a-83b4-aeaae3b63e87",
+          "name": "Детский забег 1000 метров (от 11 до 14 лет)"
+        }
+      ]
+    },
+    {
+      "code": "e4500c08-ed16-412b-a2d5-1cb293b3d0cb",
+      "name": "Т15",
+      "km": 15,
+      "raw_km": 15,
+      "date": "2027-01-05",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "e4500c08-ed16-412b-a2d5-1cb293b3d0cb",
+          "name": "Т15"
+        }
+      ]
+    }
+  ],
+  "119": [
+    {
+      "code": "21cc7252-6787-4870-b237-ca4ee99363a2",
+      "name": "63, 3 км БЕГ",
+      "km": 63.3,
+      "raw_km": 63,
+      "date": "2027-06-27",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": 6,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "21cc7252-6787-4870-b237-ca4ee99363a2",
+          "name": "63, 3 км БЕГ"
+        }
+      ]
+    },
+    {
+      "code": "3316e53a-ed26-429d-89c0-957a2097074c",
+      "name": "1 км для взрослых \"Бегом за мечтой\"",
+      "km": 1,
+      "raw_km": 1,
+      "date": "2027-06-27",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "3316e53a-ed26-429d-89c0-957a2097074c",
+          "name": "1 км для взрослых \"Бегом за мечтой\""
+        }
+      ]
+    },
+    {
+      "code": "37bc2d1c-f5a4-4d42-a582-ac1b8954aa59",
+      "name": "21,1 км БЕГ",
+      "km": 21.1,
+      "raw_km": 21,
+      "date": "2027-06-27",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": 4,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "37bc2d1c-f5a4-4d42-a582-ac1b8954aa59",
+          "name": "21,1 км БЕГ"
+        }
+      ]
+    },
+    {
+      "code": "5ba5eda0-c5bf-4d1a-a894-4ea41d787337",
+      "name": "10,55 км БЕГ",
+      "km": 10.55,
+      "raw_km": 10,
+      "date": "2027-06-27",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": 3,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "5ba5eda0-c5bf-4d1a-a894-4ea41d787337",
+          "name": "10,55 км БЕГ"
+        }
+      ]
+    },
+    {
+      "code": "89c5eb83-794b-481a-93b0-01fd8de28faa",
+      "name": "FUN старты 1 км КОТОкросс, КАНИкросс, ТАКСОход, БЭБИстарт",
+      "km": 1,
+      "raw_km": 1,
+      "date": "2027-06-27",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "89c5eb83-794b-481a-93b0-01fd8de28faa",
+          "name": "FUN старты 1 км КОТОкросс, КАНИкросс, ТАКСОход, БЭБИстарт"
+        }
+      ]
+    },
+    {
+      "code": "a98f79d5-00ec-453b-bcdf-7aab8ece4356",
+      "name": "5,275 БЕГ",
+      "km": 5.275,
+      "raw_km": 5,
+      "date": "2027-06-27",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": 2,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "a98f79d5-00ec-453b-bcdf-7aab8ece4356",
+          "name": "5,275 БЕГ"
+        }
+      ]
+    },
+    {
+      "code": "c70c9f58-fbf6-4429-b562-0abde9261b9b",
+      "name": "42,2 КМ БЕГ",
+      "km": 42.2,
+      "raw_km": 42,
+      "date": "2027-06-27",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": 5,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "c70c9f58-fbf6-4429-b562-0abde9261b9b",
+          "name": "42,2 КМ БЕГ"
+        }
+      ]
+    },
+    {
+      "code": "f3a6070f-27c4-4fbf-b599-6d488771f27b",
+      "name": "Детский старт 1 км бег",
+      "km": 1,
+      "raw_km": 1,
+      "date": "2027-06-27",
+      "relay": false,
+      "audience": "kids",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "f3a6070f-27c4-4fbf-b599-6d488771f27b",
+          "name": "Детский старт 1 км бег"
+        }
+      ]
+    }
+  ],
+  "123": [
+    {
+      "code": "10km",
+      "name": "Десятка",
+      "km": 10,
+      "raw_km": 10,
+      "date": "2027-10-10",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "10km",
+          "name": "Десятка"
+        }
+      ]
+    },
+    {
+      "code": "21km",
+      "name": "Полумарафон",
+      "km": 21.1,
+      "raw_km": 21.1,
+      "date": "2027-10-10",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "21km",
+          "name": "Полумарафон"
+        }
+      ]
+    },
+    {
+      "code": "2km",
+      "name": "Двойка",
+      "km": 2.6,
+      "raw_km": 2.6,
+      "date": "2027-10-09",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "2km",
+          "name": "Двойка"
+        }
+      ]
+    },
+    {
+      "code": "42km",
+      "name": "Марафон",
+      "km": 42.2,
+      "raw_km": 42.2,
+      "date": "2027-10-10",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "42km",
+          "name": "Марафон"
+        }
+      ]
+    },
+    {
+      "code": "5km",
+      "name": "Пятерка",
+      "km": 4.7,
+      "raw_km": 4.7,
+      "date": "2027-10-09",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "5km",
+          "name": "Пятерка"
+        }
+      ]
+    },
+    {
+      "code": "deti_3-6",
+      "name": "Детский забег (3-6 лет)",
+      "km": 0.5,
+      "raw_km": 0.5,
+      "date": "2027-10-09",
+      "relay": false,
+      "audience": "kids",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "deti_3-6",
+          "name": "Детский забег (3-6 лет) "
+        }
+      ]
+    },
+    {
+      "code": "deti_7-10",
+      "name": "Детский забег (7-10 лет)",
+      "km": 0.5,
+      "raw_km": 0.5,
+      "date": "2027-10-09",
+      "relay": false,
+      "audience": "kids",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "deti_7-10",
+          "name": "Детский забег (7-10 лет) "
+        }
+      ]
+    },
+    {
+      "code": "karnaval",
+      "name": "Карнавальный забег",
+      "km": 1,
+      "raw_km": 1,
+      "date": "2027-10-09",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "karnaval",
+          "name": "Карнавальный забег"
+        }
+      ]
+    },
+    {
+      "code": "teamsrun",
+      "name": "Эстафета 4*10",
+      "km": 42.2,
+      "raw_km": 42.2,
+      "date": "2027-10-10",
+      "relay": true,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "teamsrun",
+          "name": "Эстафета 4*10"
+        }
+      ]
+    },
+    {
+      "code": "tri_desytki",
+      "name": "Тридцатка",
+      "km": 31.7,
+      "raw_km": 31.7,
+      "date": "2027-10-10",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "tri_desytki",
+          "name": "Тридцатка"
+        }
+      ]
+    }
+  ],
+  "128": [
+    {
+      "code": "10km",
+      "name": "Бег 10 000 м",
+      "km": 10,
+      "raw_km": 10,
+      "date": "2027-09-05",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "10km",
+          "name": "Бег 10 000 м"
+        }
+      ]
+    },
+    {
+      "code": "1km",
+      "name": "Бег 1000 м (6-10 лет)",
+      "km": 1,
+      "raw_km": 1,
+      "date": "2027-09-04",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "1km",
+          "name": "Бег 1000 м (6-10 лет)"
+        }
+      ]
+    },
+    {
+      "code": "1km_little",
+      "name": "Бег 1000 м (Дети от 3-х до 5 лет с сопровождением)",
+      "km": 1,
+      "raw_km": 1,
+      "date": "2027-09-04",
+      "relay": false,
+      "audience": "kids",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "1km_little",
+          "name": "Бег 1000 м (Дети от 3-х до 5 лет с сопровождением)"
+        }
+      ]
+    },
+    {
+      "code": "21km",
+      "name": "Бег по шоссе 21,0975 км",
+      "km": 21.1,
+      "raw_km": 21.1,
+      "date": "2027-09-05",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "21km",
+          "name": "Бег по шоссе 21,0975 км"
+        }
+      ]
+    },
+    {
+      "code": "2500mm",
+      "name": "Бег 2 500 м",
+      "km": 2.5,
+      "raw_km": 2.5,
+      "date": "2027-09-04",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "2500mm",
+          "name": "Бег 2 500 м"
+        }
+      ]
+    },
+    {
+      "code": "42km",
+      "name": "Бег по шоссе 42,195 км",
+      "km": 42.2,
+      "raw_km": 42.2,
+      "date": "2027-09-05",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "42km",
+          "name": "Бег по шоссе 42,195 км"
+        }
+      ]
+    },
+    {
+      "code": "5km",
+      "name": "Бег 5 000 м",
+      "km": 5,
+      "raw_km": 5,
+      "date": "2027-09-05",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "5km",
+          "name": "Бег 5 000 м"
+        }
+      ]
+    },
+    {
+      "code": "relay",
+      "name": "Экиден (Эстафета Бег по шоссе 42,195 км)",
+      "km": 42.2,
+      "raw_km": 42.2,
+      "date": "2027-09-05",
+      "relay": true,
+      "audience": "unknown",
+      "catalog_id": null,
+      "mapping_changed": false,
+      "variants": [
+        {
+          "code": "relay",
+          "name": "Экиден (Эстафета Бег по шоссе 42,195 км)"
+        }
+      ]
+    }
+  ],
+  "95": [
+    {
+      "code": "44176",
+      "name": "1.1 км / +10 м",
+      "km": 1.1,
+      "date": "2027-04-11",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "variants": [
+        {
+          "code": "44176",
+          "name": "1.1 км / +10 м"
+        }
+      ]
+    },
+    {
+      "code": "44177",
+      "name": "7.8 км / +145 м",
+      "km": 7.8,
+      "date": "2027-04-11",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "variants": [
+        {
+          "code": "44177",
+          "name": "7.8 км / +145 м"
+        }
+      ]
+    },
+    {
+      "code": "44178",
+      "name": "13.1 км / +280 м",
+      "km": 13.1,
+      "date": "2027-04-11",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "variants": [
+        {
+          "code": "44178",
+          "name": "13.1 км / +280 м"
+        }
+      ]
+    },
+    {
+      "code": "44179",
+      "name": "27.2 км / +430 м",
+      "km": 27.2,
+      "date": "2027-04-11",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "variants": [
+        {
+          "code": "44179",
+          "name": "27.2 км / +430 м"
+        }
+      ]
+    }
+  ],
+  "125": [
+    {
+      "code": "45529",
+      "name": "6.7 км / +20 м",
+      "km": 6.7,
+      "date": "2027-06-12",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "variants": [
+        {
+          "code": "45529",
+          "name": "6.7 км / +20 м"
+        }
+      ]
+    },
+    {
+      "code": "45530",
+      "name": "0.5 км / +10 м",
+      "km": 0.5,
+      "date": "2027-06-12",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "variants": [
+        {
+          "code": "45530",
+          "name": "0.5 км / +10 м"
+        }
+      ]
+    },
+    {
+      "code": "45531",
+      "name": "0.6 км / +10 м",
+      "km": 0.6,
+      "date": "2027-06-12",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "variants": [
+        {
+          "code": "45531",
+          "name": "0.6 км / +10 м"
+        }
+      ]
+    },
+    {
+      "code": "45532",
+      "name": "0.7 км / +10 м",
+      "km": 0.7,
+      "date": "2027-06-12",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "variants": [
+        {
+          "code": "45532",
+          "name": "0.7 км / +10 м"
+        }
+      ]
+    }
+  ],
+  "131": [
+    {
+      "code": "45256",
+      "name": "1 км",
+      "km": 1,
+      "date": "2027-05-15",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "variants": [
+        {
+          "code": "45256",
+          "name": "1 км"
+        }
+      ]
+    },
+    {
+      "code": "45258",
+      "name": "8 км / +640 м",
+      "km": 8,
+      "date": "2027-05-15",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "variants": [
+        {
+          "code": "45258",
+          "name": "8 км / +640 м"
+        }
+      ]
+    },
+    {
+      "code": "45259",
+      "name": "21 км / +1220 м",
+      "km": 21,
+      "date": "2027-05-15",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "variants": [
+        {
+          "code": "45259",
+          "name": "21 км / +1220 м"
+        }
+      ]
+    },
+    {
+      "code": "45260",
+      "name": "50 км / +1450 м",
+      "km": 50,
+      "date": "2027-05-15",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "variants": [
+        {
+          "code": "45260",
+          "name": "50 км / +1450 м"
+        }
+      ]
+    }
+  ],
+  "132": [
+    {
+      "code": "46929",
+      "name": "1 км",
+      "km": 1,
+      "date": "2027-06-05",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "variants": [
+        {
+          "code": "46929",
+          "name": "1 км"
+        }
+      ]
+    },
+    {
+      "code": "46930",
+      "name": "1.6 км",
+      "km": 1.6,
+      "date": "2027-06-05",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "variants": [
+        {
+          "code": "46930",
+          "name": "1.6 км"
+        }
+      ]
+    }
+  ],
+  "134": [
+    {
+      "code": "45790",
+      "name": "24.5 км / +470 м",
+      "km": 24.5,
+      "date": "2027-07-04",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "variants": [
+        {
+          "code": "45790",
+          "name": "24.5 км / +470 м"
+        }
+      ]
+    },
+    {
+      "code": "45791",
+      "name": "17.4 км / +310 м",
+      "km": 17.4,
+      "date": "2027-07-04",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "variants": [
+        {
+          "code": "45791",
+          "name": "17.4 км / +310 м"
+        }
+      ]
+    },
+    {
+      "code": "45792",
+      "name": "7.4 км / +135 м",
+      "km": 7.4,
+      "date": "2027-07-04",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "variants": [
+        {
+          "code": "45792",
+          "name": "7.4 км / +135 м"
+        }
+      ]
+    },
+    {
+      "code": "45793",
+      "name": "3 км",
+      "km": 3,
+      "date": "2027-07-04",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "variants": [
+        {
+          "code": "45793",
+          "name": "3 км"
+        }
+      ]
+    },
+    {
+      "code": "45794",
+      "name": "1 км",
+      "km": 1,
+      "date": "2027-07-04",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "variants": [
+        {
+          "code": "45794",
+          "name": "1 км"
+        }
+      ]
+    }
+  ],
+  "139": [
+    {
+      "code": "47334",
+      "name": "0.5 км",
+      "km": 0.5,
+      "date": "2027-10-16",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "variants": [
+        {
+          "code": "47334",
+          "name": "0.5 км"
+        }
+      ]
+    },
+    {
+      "code": "47337",
+      "name": "7 км / +50 м / Трек по Сосновому лесу без пункта питания. Угощения на финише.",
+      "km": 7,
+      "date": "2027-10-16",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "variants": [
+        {
+          "code": "47337",
+          "name": "7 км / +50 м / Трек по Сосновому лесу без пункта питания. Угощения на финише."
+        }
+      ]
+    },
+    {
+      "code": "47338",
+      "name": "7.1 км / +110 м / Трек по Сосновому лесу без пункта питания.",
+      "km": 7.1,
+      "date": "2027-10-16",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "variants": [
+        {
+          "code": "47338",
+          "name": "7.1 км / +110 м / Трек по Сосновому лесу без пункта питания."
+        }
+      ]
+    },
+    {
+      "code": "47339",
+      "name": "14.2 км / +220 м / Трек в 2 круга по 7 км через старт. Без пункта питания.",
+      "km": 14.2,
+      "date": "2027-10-16",
+      "relay": false,
+      "audience": "unknown",
+      "catalog_id": null,
+      "variants": [
+        {
+          "code": "47339",
+          "name": "14.2 км / +220 м / Трек в 2 круга по 7 км через старт. Без пункта питания."
+        }
+      ]
+    }
+  ]
+}

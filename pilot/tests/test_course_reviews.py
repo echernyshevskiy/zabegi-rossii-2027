@@ -1,0 +1,68 @@
+from copy import deepcopy
+import json
+from pathlib import Path
+import unittest
+
+from pilot.check_sources import COURSE_REVIEWS, inventory_field, inventory_fields, load_baselines
+from pilot.course_matching import apply_reviews, catalogue_gaps
+from work.course_data import catalog_distances
+
+
+class ReviewedCourses(unittest.TestCase):
+    def setUp(self):
+        self.row=dict(code='same',name='Детский 1 км',km=1,date='2027-05-01',
+                      audience='kids',relay=False,variants=[dict(code='same',name='Детский 1 км')])
+        self.rule=dict(expected={k:self.row.get(k) for k in
+                      ('name','km','raw_km','date','relay','audience','variants')},
+                       set={'catalog_id':1},note='Reviewed regulation',url='https://example.org/rules')
+
+    def test_age_options_can_share_existing_id_only_with_explicit_review(self):
+        second=dict(self.row,code='other')
+        race=dict(slots=[dict(id=1,km=1,audience='kids')])
+        self.assertIn('unlisted_courses',catalogue_gaps([self.row,second],race,'running_courses',[1]))
+        mapped=apply_reviews([self.row],{'same':self.rule})+[dict(second,catalog_id=1)]
+        self.assertEqual(catalogue_gaps(mapped,race,'running_courses',[1]),{})
+
+    def test_every_identity_edit_invalidates_exclusions_and_mappings(self):
+        self.rule['set']={'exclude_from_catalogue':True}
+        for key,value in [('name','Other'),('km',1.1),('raw_km',1.1),('date','2027-05-02'),
+                          ('relay',True),('audience','adult'),('variants',[dict(code='new',name='New')])]:
+            changed=dict(self.row,**{key:value})
+            result=apply_reviews([changed],{'same':self.rule})[0]
+            self.assertTrue(result['mapping_changed'],key)
+            self.assertNotIn('exclude_from_catalogue',result,key)
+            self.assertIn('unlisted_courses',catalogue_gaps([result],{'slots':[]},'running_courses',[]))
+
+    def test_mapping_does_not_hide_catalogue_length_age_date_or_format_change(self):
+        row=apply_reviews([self.row],{'same':self.rule})
+        for patch in [dict(km=2),dict(audience='adult'),dict(date='2027-05-02'),dict(disciplineCode='run-relay')]:
+            slot=dict(id=1,km=1,audience='kids',date='2027-05-01',**{})
+            slot.update(patch)
+            self.assertIn('identity_or_length_changed',catalogue_gaps(row,{'slots':[slot]},'running_courses',[1]))
+
+    def test_review_is_not_generic_rounding_and_keeps_original(self):
+        rule=deepcopy(self.rule);rule['set']={'catalog_id':1,'km':1.009}
+        result=apply_reviews([self.row],{'same':rule})[0]
+        self.assertEqual(result['km'],1.009)
+        self.assertEqual(result['reviewed_original']['km'],1)
+        self.assertEqual(self.row['km'],1)
+        changed=dict(self.row,km=1.01)
+        self.assertEqual(apply_reviews([changed],{'same':rule})[0]['km'],1.01)
+
+    def test_real_reviewed_batches_and_pending_unknowns(self):
+        fixture=json.loads((Path(__file__).parent/'fixtures/course-review-inventory.json').read_text(encoding='utf-8'))
+        baselines={v['id']:v for v in load_baselines().values()}
+        closed={10,16,27,38,42,64,89,112,119,123,128,95}
+        for key,records in fixture.items():
+            race=baselines[int(key)]
+            field=inventory_fields(inventory_field(records,tracked_ids=[s['id'] for s in race['slots']]),race)[0]
+            gap=catalogue_gaps(field['observed'],race,'running_courses',field['tracked_ids'])
+            self.assertEqual(not gap,int(key) in closed,key)
+        # Kids remain in cards, without contaminating adult distance filters.
+        self.assertEqual(baselines[112]['distances'],[6,15])
+        self.assertEqual(baselines[95]['distances'],[7.8,13.1,27.2])
+        self.assertNotIn(15,baselines[38]['distances'])
+
+
+if __name__=='__main__':
+    unittest.main()

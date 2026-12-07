@@ -6,6 +6,33 @@ from work.course_data import is_relay_course
 
 IDENTITY=('name','km','raw_km','date','relay','audience','mapping_changed')
 
+# Editorial exceptions are bound to the complete published identity, never just
+# a similar number or a title. Keep the original observation in the inventory.
+REVIEW_IDENTITY=('name','km','raw_km','date','relay','audience','variants')
+
+
+def apply_reviews(records, rules):
+    result=deepcopy(records)
+    for row in result:
+        rule=rules.get(row['code'])
+        if rule is None:
+            continue
+        if not rule.get('note') or not rule.get('url','').startswith('https://'):
+            raise ValueError('Course review requires an explanation and source')
+        expected=rule['expected']
+        if set(expected)!=set(REVIEW_IDENTITY):
+            raise ValueError('Course review must guard the complete identity')
+        if any(row.get(k)!=expected[k] for k in REVIEW_IDENTITY):
+            row['mapping_changed']=True
+            continue
+        row['reviewed_original']={k:deepcopy(row.get(k)) for k in REVIEW_IDENTITY}
+        for key,value in rule['set'].items():
+            if key not in ('catalog_id','km','relay','audience','exclude_from_catalogue'):
+                raise ValueError('Unsupported reviewed course override')
+            row[key]=value
+        row['review_url']=rule['url']
+    return result
+
 
 def validated(records):
     if not isinstance(records,list) or not records or len(records)>1000:
@@ -57,7 +84,9 @@ def compare(before,after):
 def catalogue_gaps(records,race,scope,tracked):
     slots=race['slots'];used=set();unmapped=[];changed=[]
     for row in sorted(records,key=lambda r:(r.get('catalog_id') is None,r['audience']=='unknown',r['code'])):
-        candidates=[s for s in slots if s['id'] not in used and (
+        if row.get('exclude_from_catalogue') and not row.get('mapping_changed'):
+            continue
+        candidates=[s for s in slots if (s['id'] not in used or row.get('catalog_id')==s['id']) and (
             s['id']==row.get('catalog_id') if row.get('catalog_id') is not None else
             s['km']==row.get('km') and is_relay_course(s)==row['relay']
             and (row['audience']=='unknown' or s.get('audience','adult')==row['audience'])
@@ -66,7 +95,10 @@ def catalogue_gaps(records,race,scope,tracked):
             unmapped.append(row)
             continue
         slot=candidates[0];used.add(slot['id'])
-        if row.get('mapping_changed') or (row.get('catalog_id') is not None and row.get('km') is not None and row['km']!=slot['km']):
+        if row.get('mapping_changed') or (row.get('catalog_id') is not None and (
+                row.get('km')!=slot['km'] or row['relay']!=is_relay_course(slot)
+                or (row['audience']!='unknown' and row['audience']!=slot.get('audience','adult'))
+                or (slot.get('date') and row.get('date') and slot['date']!=row['date']))):
             changed.append(dict(code=row['code'],catalog_id=slot['id'],catalog_km=slot['km'],source_km=row['km'],name=row['name']))
     result={}
     if scope=='running_courses' and unmapped:

@@ -1,0 +1,867 @@
+{
+  "9": {
+    "elite_f": {
+      "expected": {
+        "name": "Детская элита",
+        "km": 1.6,
+        "raw_km": 1.6,
+        "date": "2027-04-03",
+        "relay": false,
+        "audience": "kids",
+        "variants": [
+          {
+            "code": "elite_f",
+            "name": "Детская элита"
+          },
+          {
+            "code": "kids_elite",
+            "name": " Детская элита. Слот с футболкой"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 5,
+        "km": 1.2
+      },
+      "note": "Программа положения 2027, стр.2: детская элита 1200 м; на площадке 1600 м.",
+      "url": "https://reg.russiarunning.com/file/093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download",
+      "checked_at": "2026-12-07"
+    },
+    "mile_f": {
+      "expected": {
+        "name": "Детская миля",
+        "km": 1.2,
+        "raw_km": 1.2,
+        "date": "2027-04-03",
+        "relay": false,
+        "audience": "kids",
+        "variants": [
+          {
+            "code": "kids_mile",
+            "name": " Детская миля с футболкой"
+          },
+          {
+            "code": "mile_f",
+            "name": "Детская миля"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 6
+      },
+      "note": "Программа положения 2027, стр.2: миля 11–14 лет 1200 м. Для младших возрастов отдельные 800 и 400 м.",
+      "url": "https://reg.russiarunning.com/file/093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download",
+      "checked_at": "2026-12-07"
+    }
+  },
+  "10": {
+    "95fd97d2-4e10-4088-82c1-365eabb745e6": {
+      "expected": {
+        "name": "Детский",
+        "km": 1,
+        "raw_km": 1,
+        "date": "2027-04-03",
+        "relay": false,
+        "audience": "kids",
+        "variants": [
+          {
+            "code": "95fd97d2-4e10-4088-82c1-365eabb745e6",
+            "name": "Детский"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 5
+      },
+      "note": "Детская дистанция подтверждена положением 2027 и карточкой регистрации.",
+      "url": "https://reg.russiarunning.com/file/2748e982-2a32-40d3-aed3-b0106ae7e346/10.04.2026%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%91%D0%B5%D1%88%D1%82%D0%B0%D1%83%20%D0%9A%D1%80%D0%B5%D1%81%D1%82%2027%20.pdf/download",
+      "checked_at": "2026-12-07"
+    },
+    "chistybeshtau26": {
+      "expected": {
+        "name": "Чистый Бештау",
+        "km": 0.1,
+        "raw_km": 0.1,
+        "date": "2027-04-04",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "chistybeshtau26",
+            "name": "Чистый Бештау"
+          }
+        ]
+      },
+      "set": {
+        "exclude_from_catalogue": true
+      },
+      "note": "Положение 2027, раздел 10: экологическая акция по уборке, не забег на 100 м.",
+      "url": "https://reg.russiarunning.com/file/2748e982-2a32-40d3-aed3-b0106ae7e346/10.04.2026%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%91%D0%B5%D1%88%D1%82%D0%B0%D1%83%20%D0%9A%D1%80%D0%B5%D1%81%D1%82%2027%20.pdf/download",
+      "checked_at": "2026-12-07"
+    }
+  },
+  "16": {
+    "maystormkids800m": {
+      "expected": {
+        "name": "Kids (0-12 лет)",
+        "km": 0.8,
+        "raw_km": 0.8,
+        "date": "2027-04-25",
+        "relay": false,
+        "audience": "kids",
+        "variants": [
+          {
+            "code": "maystormkids800m",
+            "name": "Kids (0-12 лет) "
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 3
+      },
+      "note": "Детская дистанция подтверждена положением 2027 и карточкой регистрации.",
+      "url": "https://reg.russiarunning.com/file/e0b1da04-0be3-4e41-b7c9-8f72b0603324/1_Polozhenie_Maiskaya_groza_2027.pdf/download",
+      "checked_at": "2026-12-07"
+    }
+  },
+  "42": {
+    "trailkids": {
+      "expected": {
+        "name": "Детский забег",
+        "km": 0.8,
+        "raw_km": 0.8,
+        "date": "2027-07-11",
+        "relay": false,
+        "audience": "kids",
+        "variants": [
+          {
+            "code": "trailkids",
+            "name": "Детский забег"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 3
+      },
+      "note": "Детская дистанция подтверждена положением 2027 и карточкой регистрации.",
+      "url": "https://reg.russiarunning.com/file/775720f0-9301-4a58-b3aa-42b9ee9e8446/6_Polozhenie_Shigirskiy_idol_2027.pdf/download",
+      "checked_at": "2026-12-07"
+    }
+  },
+  "27": {
+    "fd4c29cf-f80c-4f4b-9353-0d8126fda369": {
+      "expected": {
+        "name": "Детский забег 500м (0-9 лет)",
+        "km": 0.5,
+        "raw_km": 0.5,
+        "date": "2027-05-22",
+        "relay": false,
+        "audience": "kids",
+        "variants": [
+          {
+            "code": "fd4c29cf-f80c-4f4b-9353-0d8126fda369",
+            "name": "Детский забег 500м (0-9 лет)"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 1
+      },
+      "note": "Положение содержит дату 22.05.2027, дистанции и возрастные условия; площадка разделяет взрослый и детский 1 км.",
+      "url": "https://reg.russiarunning.com/file/9186af9f-eaab-4afc-bee1-a61a81b745b7/23_05_2026_g_Polozhenia_Zabeg_rf_1.docx/download",
+      "checked_at": "2026-12-07"
+    },
+    "3d41d91d-94e6-4d6b-8ed4-08bead940eb6": {
+      "expected": {
+        "name": "Детский забег 1км (10-13, 14-17 лет)",
+        "km": 1,
+        "raw_km": 1,
+        "date": "2027-05-22",
+        "relay": false,
+        "audience": "kids",
+        "variants": [
+          {
+            "code": "3d41d91d-94e6-4d6b-8ed4-08bead940eb6",
+            "name": "Детский забег 1км (10-13, 14-17 лет)"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 2
+      },
+      "note": "Положение содержит дату 22.05.2027, дистанции и возрастные условия; площадка разделяет взрослый и детский 1 км.",
+      "url": "https://reg.russiarunning.com/file/9186af9f-eaab-4afc-bee1-a61a81b745b7/23_05_2026_g_Polozhenia_Zabeg_rf_1.docx/download",
+      "checked_at": "2026-12-07"
+    },
+    "3c5fa0c6-2a0c-43b2-9f68-ff68c34c1c37": {
+      "expected": {
+        "name": "Дистанция 1 км (18+)",
+        "km": 1,
+        "raw_km": 1,
+        "date": "2027-05-22",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "3c5fa0c6-2a0c-43b2-9f68-ff68c34c1c37",
+            "name": "Дистанция 1 км (18+)"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 3
+      },
+      "note": "Положение содержит дату 22.05.2027, дистанции и возрастные условия; площадка разделяет взрослый и детский 1 км.",
+      "url": "https://reg.russiarunning.com/file/9186af9f-eaab-4afc-bee1-a61a81b745b7/23_05_2026_g_Polozhenia_Zabeg_rf_1.docx/download",
+      "checked_at": "2026-12-07"
+    },
+    "351a6117-3fbe-4e3a-8999-c4336b3b1488": {
+      "expected": {
+        "name": "Дистанция 5 км",
+        "km": 5,
+        "raw_km": 5,
+        "date": "2027-05-22",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "351a6117-3fbe-4e3a-8999-c4336b3b1488",
+            "name": "Дистанция 5 км"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 4
+      },
+      "note": "Положение содержит дату 22.05.2027, дистанции и возрастные условия; площадка разделяет взрослый и детский 1 км.",
+      "url": "https://reg.russiarunning.com/file/9186af9f-eaab-4afc-bee1-a61a81b745b7/23_05_2026_g_Polozhenia_Zabeg_rf_1.docx/download",
+      "checked_at": "2026-12-07"
+    },
+    "f4565a8c-0d9d-49d0-8115-78fd825be243": {
+      "expected": {
+        "name": "Командный зачет (3 по 5 км)",
+        "km": null,
+        "raw_km": null,
+        "date": "2027-05-22",
+        "relay": true,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "f4565a8c-0d9d-49d0-8115-78fd825be243",
+            "name": "Командный зачет (3 по 5 км)"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 4,
+        "km": 5,
+        "relay": false
+      },
+      "note": "Положение: каждый из трёх участников команды бежит 5 км. Командный зачёт той же дистанции, не эстафета.",
+      "url": "https://reg.russiarunning.com/file/9186af9f-eaab-4afc-bee1-a61a81b745b7/23_05_2026_g_Polozhenia_Zabeg_rf_1.docx/download",
+      "checked_at": "2026-12-07"
+    },
+    "1993dd86-81b9-436f-b23f-24d2b2e72b63": {
+      "expected": {
+        "name": "Дистанция 10 км",
+        "km": 10,
+        "raw_km": 10,
+        "date": "2027-05-22",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "1993dd86-81b9-436f-b23f-24d2b2e72b63",
+            "name": "Дистанция 10 км"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 5
+      },
+      "note": "Положение содержит дату 22.05.2027, дистанции и возрастные условия; площадка разделяет взрослый и детский 1 км.",
+      "url": "https://reg.russiarunning.com/file/9186af9f-eaab-4afc-bee1-a61a81b745b7/23_05_2026_g_Polozhenia_Zabeg_rf_1.docx/download",
+      "checked_at": "2026-12-07"
+    },
+    "f4648a6c-691d-409b-8d46-6d1b531cabac": {
+      "expected": {
+        "name": "Дистанция 21,1 км",
+        "km": 21.1,
+        "raw_km": 21.1,
+        "date": "2027-05-22",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "f4648a6c-691d-409b-8d46-6d1b531cabac",
+            "name": "Дистанция 21,1 км"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 6
+      },
+      "note": "Положение содержит дату 22.05.2027, дистанции и возрастные условия; площадка разделяет взрослый и детский 1 км.",
+      "url": "https://reg.russiarunning.com/file/9186af9f-eaab-4afc-bee1-a61a81b745b7/23_05_2026_g_Polozhenia_Zabeg_rf_1.docx/download",
+      "checked_at": "2026-12-07"
+    }
+  },
+  "38": {
+    "d501290f-1298-4d20-b71f-544a2e892806": {
+      "expected": {
+        "name": "Пижамный забег",
+        "km": 1,
+        "raw_km": 1,
+        "date": "2027-06-26",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "d501290f-1298-4d20-b71f-544a2e892806",
+            "name": "Пижамный забег"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 3
+      },
+      "note": "Регламент 2027: пижамный забег 1 км открыт участникам от 5 лет, не только детям.",
+      "url": "https://reg.russiarunning.com/file/15dc6f07-e55c-4236-b915-7b3a17203836/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%91%D0%B0%D0%BB%D1%82%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9%20%D1%82%D1%80%D0%B5%D0%B9%D0%BB%202027.pdf/download",
+      "checked_at": "2026-12-07"
+    },
+    "5km10km": {
+      "expected": {
+        "name": "5 км + 10 км",
+        "km": 15,
+        "raw_km": 15,
+        "date": "2027-06-26",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "5km10km",
+            "name": "5 км + 10 км"
+          }
+        ]
+      },
+      "set": {
+        "exclude_from_catalogue": true
+      },
+      "note": "Регламент перечисляет отдельные старты 5 и 10 км. Опция «5 км + 10 км» объединяет их покупку; отдельную непрерывную дистанцию 15 км не создаём.",
+      "url": "https://reg.russiarunning.com/file/15dc6f07-e55c-4236-b915-7b3a17203836/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%91%D0%B0%D0%BB%D1%82%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9%20%D1%82%D1%80%D0%B5%D0%B9%D0%BB%202027.pdf/download",
+      "checked_at": "2026-12-07"
+    }
+  },
+  "56": {
+    "42_elite": {
+      "expected": {
+        "name": "ЭЛИТА 42,195",
+        "km": 42.2,
+        "raw_km": 42.2,
+        "date": "2027-09-05",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "42_elite",
+            "name": "ЭЛИТА 42,195"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 5
+      },
+      "note": "Регламент 2027: элитный кластер стартует отдельно в 08:40, квалификационный отбор обязателен.",
+      "url": "https://reg.russiarunning.com/file/c51183f8-4c9c-4781-a930-d5bba137a5d4/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%202027.pdf/download",
+      "checked_at": "2026-12-07"
+    },
+    "42km": {
+      "expected": {
+        "name": "42,2 км",
+        "km": 42.2,
+        "raw_km": 42.2,
+        "date": "2027-09-05",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "42km",
+            "name": "42,2 км"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 4
+      },
+      "note": "Массовый марафон сохраняет постоянный ID 4, отдельно от элитного старта.",
+      "url": "https://reg.russiarunning.com/file/c51183f8-4c9c-4781-a930-d5bba137a5d4/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%202027.pdf/download",
+      "checked_at": "2026-12-07"
+    }
+  },
+  "64": {
+    "21km": {
+      "expected": {
+        "name": "Полумарафон",
+        "km": 21.1,
+        "raw_km": 21.1,
+        "date": "2027-10-31",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "21km",
+            "name": "Полумарафон"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 3
+      },
+      "note": "В регламенте 2027 одна дистанция полумарафона. «Кубок России» — отдельный зачёт на 21,1 км; условия допуска к Кубку этим сопоставлением не подтверждаются.",
+      "url": "https://reg.russiarunning.com/file/c0e15dc5-d47d-4bf5-98e3-fcc8720efb73/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%90%D1%80%D0%B5%D0%BD%D0%B0%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027.pdf/download",
+      "checked_at": "2026-12-07"
+    },
+    "21cup": {
+      "expected": {
+        "name": "Кубок России по полумарафону",
+        "km": 21.1,
+        "raw_km": 21.1,
+        "date": "2027-10-31",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "21cup",
+            "name": "Кубок России по полумарафону"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 3
+      },
+      "note": "В регламенте 2027 одна дистанция полумарафона. «Кубок России» — отдельный зачёт на 21,1 км; условия допуска к Кубку этим сопоставлением не подтверждаются.",
+      "url": "https://reg.russiarunning.com/file/c0e15dc5-d47d-4bf5-98e3-fcc8720efb73/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%90%D1%80%D0%B5%D0%BD%D0%B0%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027.pdf/download",
+      "checked_at": "2026-12-07"
+    }
+  },
+  "89": {
+    "1km": {
+      "expected": {
+        "name": "1 км (Детский забег)",
+        "km": 1,
+        "raw_km": 1,
+        "date": "2027-02-13",
+        "relay": false,
+        "audience": "kids",
+        "variants": [
+          {
+            "code": "1km",
+            "name": "1 км (Детский забег)"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 5
+      },
+      "note": "Положение 2027, стр.3: детский 1 км для 6–13 лет.",
+      "url": "https://reg.russiarunning.com/file/b5b9a839-8131-4c07-a4e7-408f3b447a2e/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%9B%D0%B5%D0%B4%D0%BE%D0%B2%D1%8B%D0%B8%CC%86_%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD_2027_%D1%81%D0%BA_%D0%B4%D0%BB%D1%8F_%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2_2610-2.pdf/download",
+      "checked_at": "2026-12-07"
+    },
+    "21km_pair": {
+      "expected": {
+        "name": "21,1 км Love Marathon (парный забег)",
+        "km": null,
+        "raw_km": null,
+        "date": "2027-02-13",
+        "relay": true,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "21km_pair",
+            "name": "21,1 км Love Marathon (парный забег)"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 6,
+        "km": 21.1,
+        "relay": false
+      },
+      "note": "Положение 2027, стр.3–4: мужчина и женщина бегут парой 21,1 км; не эстафета.",
+      "url": "https://reg.russiarunning.com/file/b5b9a839-8131-4c07-a4e7-408f3b447a2e/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%9B%D0%B5%D0%B4%D0%BE%D0%B2%D1%8B%D0%B8%CC%86_%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD_2027_%D1%81%D0%BA_%D0%B4%D0%BB%D1%8F_%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2_2610-2.pdf/download",
+      "checked_at": "2026-12-07"
+    }
+  },
+  "112": {
+    "21eb0c65-643e-4d51-a770-372726235818": {
+      "expected": {
+        "name": "Детский забег 300 метров (до 5 лет)",
+        "km": 0.3,
+        "raw_km": 0.3,
+        "date": "2027-01-05",
+        "relay": false,
+        "audience": "kids",
+        "variants": [
+          {
+            "code": "21eb0c65-643e-4d51-a770-372726235818",
+            "name": "Детский забег 300 метров (до 5 лет)"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 3
+      },
+      "note": "Длина и возраст явно указаны в карточке RussiaRunning 2027; время старта не подтверждено.",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TWT2027",
+      "checked_at": "2026-12-07"
+    },
+    "65bc4908-40f9-4fa3-ae75-6c1893d0d96c": {
+      "expected": {
+        "name": "Детский забег 600 метров (от 6 до 10 лет)",
+        "km": 0.6,
+        "raw_km": 0.6,
+        "date": "2027-01-05",
+        "relay": false,
+        "audience": "kids",
+        "variants": [
+          {
+            "code": "65bc4908-40f9-4fa3-ae75-6c1893d0d96c",
+            "name": "Детский забег 600 метров (от 6 до 10 лет)"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 4
+      },
+      "note": "Длина и возраст явно указаны в карточке RussiaRunning 2027; время старта не подтверждено.",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TWT2027",
+      "checked_at": "2026-12-07"
+    },
+    "de8b80c3-d941-471a-83b4-aeaae3b63e87": {
+      "expected": {
+        "name": "Детский забег 1000 метров (от 11 до 14 лет)",
+        "km": 1,
+        "raw_km": 1,
+        "date": "2027-01-05",
+        "relay": false,
+        "audience": "kids",
+        "variants": [
+          {
+            "code": "de8b80c3-d941-471a-83b4-aeaae3b63e87",
+            "name": "Детский забег 1000 метров (от 11 до 14 лет)"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 5
+      },
+      "note": "Длина и возраст явно указаны в карточке RussiaRunning 2027; время старта не подтверждено.",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TWT2027",
+      "checked_at": "2026-12-07"
+    }
+  },
+  "119": {
+    "3316e53a-ed26-429d-89c0-957a2097074c": {
+      "expected": {
+        "name": "1 км для взрослых \"Бегом за мечтой\"",
+        "km": 1,
+        "raw_km": 1,
+        "date": "2027-06-27",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "3316e53a-ed26-429d-89c0-957a2097074c",
+            "name": "1 км для взрослых \"Бегом за мечтой\""
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 1
+      },
+      "note": "Существующий ID 1 сохраняется за взрослым 1 км, отдельный старт 18+ подтверждён положением 2027.",
+      "url": "https://reg.russiarunning.com/file/ad82a9dc-09af-47d7-9b8b-ce331a53e506/%D0%9C%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%90%D0%BB%D1%8B%D0%B5%20%D0%9F%D0%B0%D1%80%D1%83%D1%81%D0%B0%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%202027.pdf/download",
+      "checked_at": "2026-12-07"
+    },
+    "f3a6070f-27c4-4fbf-b599-6d488771f27b": {
+      "expected": {
+        "name": "Детский старт 1 км бег",
+        "km": 1,
+        "raw_km": 1,
+        "date": "2027-06-27",
+        "relay": false,
+        "audience": "kids",
+        "variants": [
+          {
+            "code": "f3a6070f-27c4-4fbf-b599-6d488771f27b",
+            "name": "Детский старт 1 км бег"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 7
+      },
+      "note": "Положение 2027 отдельно описывает взрослый и детский забеги на 1 км.",
+      "url": "https://reg.russiarunning.com/file/ad82a9dc-09af-47d7-9b8b-ce331a53e506/%D0%9C%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%90%D0%BB%D1%8B%D0%B5%20%D0%9F%D0%B0%D1%80%D1%83%D1%81%D0%B0%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%202027.pdf/download",
+      "checked_at": "2026-12-07"
+    },
+    "89c5eb83-794b-481a-93b0-01fd8de28faa": {
+      "expected": {
+        "name": "FUN старты 1 км КОТОкросс, КАНИкросс, ТАКСОход, БЭБИстарт",
+        "km": 1,
+        "raw_km": 1,
+        "date": "2027-06-27",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "89c5eb83-794b-481a-93b0-01fd8de28faa",
+            "name": "FUN старты 1 км КОТОкросс, КАНИкросс, ТАКСОход, БЭБИстарт"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 8
+      },
+      "note": "Положение 2027: отдельные семейные FUN-форматы 1 км, включающие бег и ходьбу с питомцами и колясками.",
+      "url": "https://reg.russiarunning.com/file/ad82a9dc-09af-47d7-9b8b-ce331a53e506/%D0%9C%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%90%D0%BB%D1%8B%D0%B5%20%D0%9F%D0%B0%D1%80%D1%83%D1%81%D0%B0%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%202027.pdf/download",
+      "checked_at": "2026-12-07"
+    }
+  },
+  "123": {
+    "deti_3-6": {
+      "expected": {
+        "name": "Детский забег (3-6 лет)",
+        "km": 0.5,
+        "raw_km": 0.5,
+        "date": "2027-10-09",
+        "relay": false,
+        "audience": "kids",
+        "variants": [
+          {
+            "code": "deti_3-6",
+            "name": "Детский забег (3-6 лет) "
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 7
+      },
+      "note": "Две возрастные опции детского забега 500 м сохраняют один существующий ID 7; отметки не дробятся.",
+      "url": "https://reg.russiarunning.com/file/0b852a33-61c2-43c3-bd36-caa9fa061e48/%D0%9A%D0%B8%D1%81%D0%BB%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D0%BA%20%D0%BF%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%202027.pdf/download",
+      "checked_at": "2026-12-07"
+    },
+    "deti_7-10": {
+      "expected": {
+        "name": "Детский забег (7-10 лет)",
+        "km": 0.5,
+        "raw_km": 0.5,
+        "date": "2027-10-09",
+        "relay": false,
+        "audience": "kids",
+        "variants": [
+          {
+            "code": "deti_7-10",
+            "name": "Детский забег (7-10 лет) "
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 7
+      },
+      "note": "Две возрастные опции детского забега 500 м сохраняют один существующий ID 7; отметки не дробятся.",
+      "url": "https://reg.russiarunning.com/file/0b852a33-61c2-43c3-bd36-caa9fa061e48/%D0%9A%D0%B8%D1%81%D0%BB%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D0%BA%20%D0%BF%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%202027.pdf/download",
+      "checked_at": "2026-12-07"
+    },
+    "karnaval": {
+      "expected": {
+        "name": "Карнавальный забег",
+        "km": 1,
+        "raw_km": 1,
+        "date": "2027-10-09",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "karnaval",
+            "name": "Карнавальный забег"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 8,
+        "km": 0.8
+      },
+      "note": "Положение 2027, разделы 1 и 8: 800 м; 1 км на площадке не принимается за точную длину.",
+      "url": "https://reg.russiarunning.com/file/0b852a33-61c2-43c3-bd36-caa9fa061e48/%D0%9A%D0%B8%D1%81%D0%BB%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D0%BA%20%D0%BF%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%202027.pdf/download",
+      "checked_at": "2026-12-07"
+    },
+    "teamsrun": {
+      "expected": {
+        "name": "Эстафета 4*10",
+        "km": 42.2,
+        "raw_km": 42.2,
+        "date": "2027-10-10",
+        "relay": true,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "teamsrun",
+            "name": "Эстафета 4*10"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 9
+      },
+      "note": "Положение 2027: четыре этапа по 10,55 км; полный маршрут 42,2 км. В одном из абзацев сокращено до 4×10.",
+      "url": "https://reg.russiarunning.com/file/0b852a33-61c2-43c3-bd36-caa9fa061e48/%D0%9A%D0%B8%D1%81%D0%BB%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D0%BA%20%D0%BF%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%202027.pdf/download",
+      "checked_at": "2026-12-07"
+    }
+  },
+  "128": {
+    "1km": {
+      "expected": {
+        "name": "Бег 1000 м (6-10 лет)",
+        "km": 1,
+        "raw_km": 1,
+        "date": "2027-09-04",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "1km",
+            "name": "Бег 1000 м (6-10 лет)"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 1,
+        "audience": "kids"
+      },
+      "note": "Положение 2027: детские возрастные группы 3–5 и 6–10 лет бегут по 1000 м. Сохраняется объединённый ID 1.",
+      "url": "https://reg.russiarunning.com/file/5a423611-ce7f-4d96-aab2-52596194d239/%D0%A0%D0%95%D0%93%D0%9B%D0%90%D0%9C%D0%95%D0%9D%D0%A2%20%D0%9F%D0%95%D0%A0%D0%9C%D0%A1%D0%9A%D0%98%D0%99%20%D0%9C%D0%90%D0%A0%D0%90%D0%A4%D0%9E%D0%9D%202027.docx/download",
+      "checked_at": "2026-12-07"
+    },
+    "1km_little": {
+      "expected": {
+        "name": "Бег 1000 м (Дети от 3-х до 5 лет с сопровождением)",
+        "km": 1,
+        "raw_km": 1,
+        "date": "2027-09-04",
+        "relay": false,
+        "audience": "kids",
+        "variants": [
+          {
+            "code": "1km_little",
+            "name": "Бег 1000 м (Дети от 3-х до 5 лет с сопровождением)"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 1,
+        "audience": "kids"
+      },
+      "note": "Положение 2027: детские возрастные группы 3–5 и 6–10 лет бегут по 1000 м. Сохраняется объединённый ID 1.",
+      "url": "https://reg.russiarunning.com/file/5a423611-ce7f-4d96-aab2-52596194d239/%D0%A0%D0%95%D0%93%D0%9B%D0%90%D0%9C%D0%95%D0%9D%D0%A2%20%D0%9F%D0%95%D0%A0%D0%9C%D0%A1%D0%9A%D0%98%D0%99%20%D0%9C%D0%90%D0%A0%D0%90%D0%A4%D0%9E%D0%9D%202027.docx/download",
+      "checked_at": "2026-12-07"
+    },
+    "relay": {
+      "expected": {
+        "name": "Экиден (Эстафета Бег по шоссе 42,195 км)",
+        "km": 42.2,
+        "raw_km": 42.2,
+        "date": "2027-09-05",
+        "relay": true,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "relay",
+            "name": "Экиден (Эстафета Бег по шоссе 42,195 км)"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 7
+      },
+      "note": "Регламент 2027: экиден на марафонскую дистанцию, 6 участников. В календаре применяется дорожное обозначение 42,2 км.",
+      "url": "https://reg.russiarunning.com/file/5a423611-ce7f-4d96-aab2-52596194d239/%D0%A0%D0%95%D0%93%D0%9B%D0%90%D0%9C%D0%95%D0%9D%D0%A2%20%D0%9F%D0%95%D0%A0%D0%9C%D0%A1%D0%9A%D0%98%D0%99%20%D0%9C%D0%90%D0%A0%D0%90%D0%A4%D0%9E%D0%9D%202027.docx/download",
+      "checked_at": "2026-12-07"
+    }
+  },
+  "95": {
+    "44176": {
+      "expected": {
+        "name": "1.1 км / +10 м",
+        "km": 1.1,
+        "raw_km": null,
+        "date": "2027-04-11",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "44176",
+            "name": "1.1 км / +10 м"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 4,
+        "audience": "kids"
+      },
+      "note": "Программа страницы 2027 явно называет детский старт в 11:00; короткая дистанция 1,1 км.",
+      "url": "https://toplist.run/race/khimkinskii-les-2027-yubilei-2027",
+      "checked_at": "2026-12-07"
+    }
+  },
+  "125": {
+    "45529": {
+      "expected": {
+        "name": "6.7 км / +20 м",
+        "km": 6.7,
+        "raw_km": null,
+        "date": "2027-06-12",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "45529",
+            "name": "6.7 км / +20 м"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 1,
+        "km": 6.706
+      },
+      "note": "Текст страницы события 2027 явно определяет круг 6706 м; поле карточки округлено до 6,7 км. Положение по ссылке относится к 2026, короткие старты им не подтверждаются.",
+      "url": "https://toplist.run/race/debut-2027-2026",
+      "checked_at": "2026-12-07"
+    }
+  },
+  "132": {
+    "46930": {
+      "expected": {
+        "name": "1.6 км",
+        "km": 1.6,
+        "raw_km": null,
+        "date": "2027-06-05",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "46930",
+            "name": "1.6 км"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 1,
+        "km": 1.609
+      },
+      "note": "В тексте события 2027 прямо указано 1609 м. Сохраняем существующую длину и ID; 1,6 км в карточке — номинальное обозначение. Связанный документ 2026 не подтверждает назначение второй опции 1 км.",
+      "url": "https://toplist.run/race/zakatnaya-milya-2027",
+      "checked_at": "2026-12-07"
+    }
+  }
+}

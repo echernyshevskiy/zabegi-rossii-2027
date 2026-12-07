@@ -33,9 +33,10 @@ sys.path.insert(0, str(ROOT))
 from work.course_data import catalog_distances, is_relay_course
 from pilot.registration_status import text_status, rr_course, aggregate as registration_aggregate
 from pilot.toplist_payload import read_event as read_toplist_event
-from pilot.course_matching import catalogue_gaps
+from pilot.course_matching import catalogue_gaps, apply_reviews
 
 SOURCE_REGISTRY = json.loads((ROOT / 'pilot/source_registry.json').read_text(encoding='utf-8'))
+COURSE_REVIEWS = json.loads((ROOT / 'pilot/course_reviews.json').read_text(encoding='utf-8'))
 MAX_BYTES = 5_000_000
 MOSCOW = timezone(timedelta(hours=3))
 TEMPORARY_HTTP = {408, 429, 500, 502, 503, 504}
@@ -125,13 +126,17 @@ def inventory_field(records, *, scope='running_courses', tracked_ids=()):
 
 
 def inventory_fields(field,baseline):
+    rules=COURSE_REVIEWS.get(str(baseline.get('id')), {})
+    if rules:
+        field['observed']=apply_reviews(field['observed'],rules)
+        field['schema']=3
     fields=[field]
     if field['scope']!='running_courses' or not baseline.get('distances'):
         return fields
     if any('id' not in slot for slot in baseline.get('slots',[])):
         return fields
     gaps=catalogue_gaps(field['observed'],baseline,field['scope'],field['tracked_ids'])
-    if (not gaps and all(r.get('km') is not None and not r.get('mapping_changed') for r in field['observed'])
+    if (not gaps and all((r.get('km') is not None or r.get('exclude_from_catalogue')) and not r.get('mapping_changed') for r in field['observed'])
             and set(field['tracked_ids'])=={s.get('id') for s in baseline['slots']}):
         fields.append(make_field('distances_km',baseline['distances'],baseline['distances'],
                                  'Полный опубликованный состав сопоставлен с календарём, включая детские старты и варианты'))
