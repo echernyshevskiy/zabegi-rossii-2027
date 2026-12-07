@@ -674,8 +674,8 @@
       ]
     },
     "116": {
-      "url": "https://reg.russiarunning.com/file/afa36c6e-d1d5-4d31-b50c-a1d0cb32d0db/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20Novgorod%20ICE%202027.pdf/download",
-      "sha256": "eae2aba544ad02b63918e7a0e3d74e36e53603179b26669884d04e43902e176d",
+      "url": "https://reg.russiarunning.com/file/3aec38fa-59da-4f10-a53c-7f097fa3d4ef/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20Novgorod%20ICE-2027.pdf/download",
+      "sha256": "3d4b2320c7b6af5e29db00d23cf4a0420ea93ab5c926bd6faf6af3ed2109563c",
       "facts": [
         {
           "field": "slot_start",
@@ -912,6 +912,41 @@
             "km": 0.8,
             "audience": "kids",
             "value": "2027-09-18 19:30"
+          }
+        ]
+      }
+    },
+    "116": {
+      "values": [
+        "2027-02-14 10:00"
+      ],
+      "slots": [
+        "6km",
+        "15km",
+        "21km"
+      ],
+      "reason": "На площадке указано общее время, актуальная программа положения задаёт 10:25 для 6 км и 10:30 для дневных 15/21 км.",
+      "document": {
+        "url": "https://reg.russiarunning.com/file/3aec38fa-59da-4f10-a53c-7f097fa3d4ef/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20Novgorod%20ICE-2027.pdf/download",
+        "sha256": "3d4b2320c7b6af5e29db00d23cf4a0420ea93ab5c926bd6faf6af3ed2109563c",
+        "facts": [
+          {
+            "field": "slot_start",
+            "slot": "6km",
+            "km": 6,
+            "value": "2027-02-14 10:25"
+          },
+          {
+            "field": "slot_start",
+            "slot": "15km",
+            "km": 15,
+            "value": "2027-02-14 10:30"
+          },
+          {
+            "field": "slot_start",
+            "slot": "21km",
+            "km": 21,
+            "value": "2027-02-14 10:30"
           }
         ]
       }
