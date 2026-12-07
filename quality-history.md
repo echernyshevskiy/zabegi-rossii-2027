@@ -5,6 +5,7 @@
 
 | День | Режим | Результат | Охват стартов | Ошибки источников | Очередь | Новых | Закрыто | Отклонено | Возраст старейшего, дни |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| [2026-12-07](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/47829800792) | manual / workflow_dispatch | partial | 123 / 149 | 2 / 149 | 29 | 29 | 0 | 9 | 0 |
 | [2026-12-07](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/47824181845) | manual / workflow_dispatch | complete | 123 / 149 | 0 / 149 | 0 | 0 | 0 | 9 | 0 |
 | [2026-12-07](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/47823672343) | manual / workflow_dispatch | complete | 123 / 149 | 0 / 149 | 0 | 0 | 0 | 9 | 0 |
 | [2026-12-07](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/47820288259) | manual / workflow_dispatch | complete | 123 / 149 | 0 / 149 | 0 | 0 | 0 | 9 | 0 |
@@ -36,10 +37,12 @@
 
 | Поле | Вопросов |
 |---|---:|
+| course_changes | 21 |
+| registration | 8 |
 
 ## Повторяющиеся ошибки источников
 
 | Источник | Прогонов с ошибкой | Проверок |
 |---|---:|---:|
-| grut | 12 | 26 |
-| rules | 12 | 26 |
+| grut | 13 | 27 |
+| rules | 13 | 27 |
