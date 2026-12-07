@@ -70,6 +70,7 @@ def compare(before,after):
     changed=[]
     for a,b in pairs:
         fields={k:{'before':a.get(k),'after':b.get(k)} for k in IDENTITY if
+                not (k=='mapping_changed' and not b.get(k)) and
                 (' '.join(a[k].split()).casefold()!= ' '.join(b[k].split()).casefold() if k=='name' else a.get(k)!=b.get(k))}
         av={v['code']:v['name'] for v in a['variants']};bv={v['code']:v['name'] for v in b['variants']}
         if {k:' '.join(v.split()).casefold() for k,v in av.items()}!={k:' '.join(v.split()).casefold() for k,v in bv.items()}:
@@ -96,7 +97,8 @@ def catalogue_gaps(records,race,scope,tracked):
             continue
         slot=candidates[0];used.add(slot['id'])
         if row.get('mapping_changed') or (row.get('catalog_id') is not None and (
-                row.get('km')!=slot['km'] or row['relay']!=is_relay_course(slot)
+                (row.get('km')!=slot['km'] and (row.get('km') is not None or scope!='activities'))
+                or row['relay']!=is_relay_course(slot)
                 or (row['audience']!='unknown' and row['audience']!=slot.get('audience','adult'))
                 or (slot.get('date') and row.get('date') and slot['date']!=row['date']))):
             changed.append(dict(code=row['code'],catalog_id=slot['id'],catalog_km=slot['km'],source_km=row['km'],name=row['name']))

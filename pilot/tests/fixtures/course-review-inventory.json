@@ -871,7 +871,6 @@
       "relay": false,
       "audience": "kids",
       "catalog_id": null,
-      "mapping_changed": false,
       "variants": [
         {
           "code": "21eb0c65-643e-4d51-a770-372726235818",
@@ -888,7 +887,6 @@
       "relay": false,
       "audience": "kids",
       "catalog_id": null,
-      "mapping_changed": false,
       "variants": [
         {
           "code": "65bc4908-40f9-4fa3-ae75-6c1893d0d96c",
@@ -905,7 +903,6 @@
       "relay": false,
       "audience": "unknown",
       "catalog_id": null,
-      "mapping_changed": false,
       "variants": [
         {
           "code": "ad6dde56-3bbf-4439-8934-f35afb534fab",
@@ -915,18 +912,17 @@
     },
     {
       "code": "de8b80c3-d941-471a-83b4-aeaae3b63e87",
-      "name": "Детский забег 1000 метров (от 11 до 14 лет)",
+      "name": "Детский забег 1000 метров (от 11 до 16 лет)",
       "km": 1,
       "raw_km": 1,
       "date": "2027-01-05",
       "relay": false,
       "audience": "kids",
       "catalog_id": null,
-      "mapping_changed": false,
       "variants": [
         {
           "code": "de8b80c3-d941-471a-83b4-aeaae3b63e87",
-          "name": "Детский забег 1000 метров (от 11 до 14 лет)"
+          "name": "Детский забег 1000 метров (от 11 до 16 лет)"
         }
       ]
     },
@@ -939,7 +935,6 @@
       "relay": false,
       "audience": "unknown",
       "catalog_id": null,
-      "mapping_changed": false,
       "variants": [
         {
           "code": "e4500c08-ed16-412b-a2d5-1cb293b3d0cb",

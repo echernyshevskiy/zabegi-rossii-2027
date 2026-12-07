@@ -4,7 +4,7 @@ from pathlib import Path
 import unittest
 
 from pilot.check_sources import COURSE_REVIEWS, inventory_field, inventory_fields, load_baselines
-from pilot.course_matching import apply_reviews, catalogue_gaps
+from pilot.course_matching import apply_reviews, catalogue_gaps, compare
 from work.course_data import catalog_distances
 
 
@@ -48,6 +48,18 @@ class ReviewedCourses(unittest.TestCase):
         self.assertEqual(self.row['km'],1)
         changed=dict(self.row,km=1.01)
         self.assertEqual(apply_reviews([changed],{'same':rule})[0]['km'],1.01)
+
+    def test_named_myrace_activity_without_explicit_length_is_not_a_length_change(self):
+        row=dict(self.row,km=None,catalog_id=1)
+        race=dict(slots=[dict(id=1,km=1,audience='kids')])
+        self.assertEqual(catalogue_gaps([row],race,'activities',[1]),{})
+        self.assertIn('identity_or_length_changed',catalogue_gaps([row],race,'running_courses',[1]))
+
+    def test_clearing_a_review_guard_is_not_an_organizer_course_change(self):
+        self.assertEqual(compare([dict(self.row,mapping_changed=True)],
+                                 [dict(self.row,mapping_changed=False)]),{})
+        self.assertIn('changed',compare([dict(self.row,mapping_changed=False)],
+                                       [dict(self.row,mapping_changed=True)]))
 
     def test_real_reviewed_batches_and_pending_unknowns(self):
         fixture=json.loads((Path(__file__).parent/'fixtures/course-review-inventory.json').read_text(encoding='utf-8'))
