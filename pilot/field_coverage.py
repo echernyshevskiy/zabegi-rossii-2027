@@ -14,7 +14,7 @@ FIELDS = {'dates': 'Даты', 'distances': 'Дистанции взрослых
 GROUP = {'date_range': 'dates', 'distances_km': 'distances', 'km': 'distances',
          'lineup': 'distances',
          'course_inventory': 'distances', 'course_changes': 'distances',
-         'price_rub': 'prices', 'registration': 'registration', 'slot_start': 'times',
+         'price_rub': 'prices', 'registration': 'registration', 'slot_start': 'times','schedule_review':'times',
           'regulation_revision': 'regulations', 'regulation_link': 'regulations', 'document_read': 'regulations',
           'regulation_changes': 'regulations'}
 LABELS = {'fresh': 'Подтверждено', 'partial': 'Частично', 'stale': 'Давно',
@@ -123,7 +123,8 @@ def summarize(units, sources, issues, errors):
 
 
 def build_coverage(state, baselines, report, queue, today, inventory=None):
-    definitions = configured_sources(baselines)
+    from pilot.document_schedule import definitions as schedule_definitions,observations
+    definitions = (*configured_sources(baselines),*schedule_definitions(baselines))
     documents = reviewed_regulations()
     sources = {s.key: s for s in definitions}
     grouped = defaultdict(list)
@@ -133,7 +134,7 @@ def build_coverage(state, baselines, report, queue, today, inventory=None):
                 and baselines[source.race]['id'] == fact['race_id']
                 and fact['url'] in {source.url, source.fallback.url if source.fallback else None}):
             grouped[fact['race_id']].append(fact)
-    latest = {r['source']: r for r in report['sources'] if r['source'] in sources
+    latest = {r['source']: r for r in observations(report) if r['source'] in sources
               and r['url'] == sources[r['source']].url}
     records = []
     for name, race in sorted(baselines.items(), key=lambda item: (item[1]['dates'][0], item[0])):
@@ -152,6 +153,8 @@ def build_coverage(state, baselines, report, queue, today, inventory=None):
                               f['field'] == 'regulation_revision' and f['decision'] in ('candidate','review')
                               for f in latest.get(s.key, {}).get('fields', [])))
             errors = [s.key for s in configured if latest.get(s.key, {}).get('error')]
+            issues.extend(s.key+':schedule_incomplete' for s in configured if any(
+                GROUP.get(name)==field for name in latest.get(s.key,{}).get('blocked_fields',[])))
             source_rows = [dict(id=s.key, url=s.url,
                                 checked_at=latest.get(s.key, {}).get('checked_at'),
                                 error=latest.get(s.key, {}).get('error')) for s in configured]

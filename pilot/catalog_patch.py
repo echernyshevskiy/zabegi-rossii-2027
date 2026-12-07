@@ -78,6 +78,7 @@ def apply_field(item, columns, detail, race):
         km = evidence['slot_km']
         relay = evidence.get('slot_relay')
         matches = [slot for slot in slots if slot_timestamp(slot, start) == old and km == slot['km']
+                   and (evidence.get('slot_id') is None or slot.get('id')==evidence['slot_id'])
                    and (relay is None or is_relay_course(slot) == relay)]
         try:
             change = datetime.strptime(new, '%Y-%m-%d %H:%M')

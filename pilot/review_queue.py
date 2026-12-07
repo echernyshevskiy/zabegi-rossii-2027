@@ -23,6 +23,7 @@ FIELD_NAMES = {
     'regulation_link': 'Ссылка на новую редакцию положения',
     'course_changes': 'Изменения дистанций и вариантов',
     'regulation_changes': 'Изменения и проверка положений',
+    'schedule_review': 'Расписание положения: требует проверки',
 }
 DISCOVERY_SECTIONS = {
     'new': 'Новые старты', 'date_conflict': 'Расхождения у известных стартов', 'ambiguous': 'Неоднозначные совпадения',
@@ -186,7 +187,8 @@ def document_revisions(report, configured, previous):
 
 
 def field_observations(report, baselines, configured, verified_documents):
-    for result in report['sources']:
+    from pilot.document_schedule import observations
+    for result in observations(report):
         source = configured.get(result['source'])
         name = result.get('race')
         if not source or source.race != name or source.url != result['url'] or name not in baselines or 'error' in result:
@@ -214,6 +216,9 @@ def field_observations(report, baselines, configured, verified_documents):
                                               evidence=reason or field['evidence'],
                                               rank=role_rank(field_name, source.key), decision=decision,
                                               slot_km=field.get('slot_km'), slot_relay=field.get('slot_relay'),
+                                              document_edition=result.get('document_edition'),
+                                              extractor_signature=result.get('extractor_signature'),
+                                              page=field.get('page'),fragment=field.get('fragment'),slot_id=field.get('slot_id'),
                                               checked_at=result['checked_at'])]}
 
 
@@ -240,7 +245,10 @@ def decide_entry(key, item, old, decisions):
             item['field'] == 'price_rub' and item['current'] is None
             and evidence.get('decision') == 'observed_only'))
         and evidence['value'] != item['current'] for evidence in strongest)
-    revision = fingerprint([item['current'], sorted(values)])
+    revision_data=[item['current'],sorted(values)]
+    provenance=sorted({(e['source'],e['document_edition'],e.get('extractor_signature')) for e in strongest if e.get('document_edition')})
+    if provenance:revision_data.append(provenance)
+    revision=fingerprint(revision_data)
     stamp = max(evidence['checked_at'] for evidence in observations)
     state = 'pending' if relevant else 'resolved'
     confirmed_current = any(evidence['value'] == item['current'] for evidence in concrete)
@@ -268,15 +276,18 @@ def update_queue(report, baselines, previous, decisions):
         raise ValueError('Unsupported review queue state')
     entries = dict(previous.get('entries', {}))
     configured = {source.key: source for source in configured_sources(baselines)}
+    from pilot.document_schedule import definitions,observations
+    configured.update({s.key:s for s in definitions(baselines)})
     revisions = document_revisions(report, configured, previous.get('document_revisions', {}))
     verified = {int(key) for key, document in reviewed_regulations().items() if revisions.get(key) == document['sha256']}
     groups = review_entries(report, baselines, configured, verified)
     fresh = set()
-    unavailable = {result['source'] for result in report['sources'] if 'error' in result}
+    unavailable = {result['source'] for result in observations(report) if 'error' in result}
+    blocked={r['source']:set(r.get('blocked_fields',[])) for r in report.get('document_schedules',[])}
     for key, item in groups.items():
         old = entries.get(key)
         newest_rank = max(evidence['rank'] for evidence in item['observations'])
-        if old and any(evidence['source'] in unavailable and evidence['rank'] >= newest_rank
+        if old and any((evidence['source'] in unavailable or item['field'] in blocked.get(evidence['source'],set())) and evidence['rank'] >= newest_rank
                        for evidence in old['observations']):
             continue
         current = decide_entry(key, item, old, decisions)

@@ -63,7 +63,9 @@ def timestamp(value):
 
 def report_facts(report, baselines, documents):
     configured = {source.key: source for source in configured_sources(baselines)}
-    for result in report['sources']:
+    from pilot.document_schedule import definitions,observations
+    configured.update({s.key:s for s in definitions(baselines)})
+    for result in observations(report):
         source = configured.get(result['source'])
         race = baselines.get(result.get('race'))
         if not source or not race or source.race != result['race'] or source.url != result['url'] or 'error' in result:

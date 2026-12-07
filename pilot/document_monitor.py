@@ -97,12 +97,18 @@ def download(url,hosts):
     return read(url)
 
 
-def extract(data,mime):
+def extract(data,mime,*,include_pages=False):
     if data.startswith(b'%PDF-'):
         pdf=PdfReader(BytesIO(data))
         if pdf.is_encrypted and not pdf.decrypt(''):raise ValueError('Password-protected regulation requires manual reading')
-        text='\n'.join(page.extract_text(extraction_mode='layout') or '' for page in pdf.pages[:MAX_PAGES])
-        return text,dict(format='pdf',pages=len(pdf.pages),extracted_pages=min(MAX_PAGES,len(pdf.pages)))
+        texts=[page.extract_text(extraction_mode='layout') or '' for page in pdf.pages[:MAX_PAGES]]
+        text='\n'.join(texts)
+        extra=dict(format='pdf',pages=len(pdf.pages),extracted_pages=min(MAX_PAGES,len(pdf.pages)))
+        if include_pages:
+            starts=[];offset=0
+            for value in texts:starts.append(offset);offset+=len(value)+1
+            extra['_page_starts']=starts
+        return text,extra
     if data.startswith(b'PK'):
         with ZipFile(BytesIO(data)) as archive:
             info=archive.getinfo('word/document.xml')
@@ -190,7 +196,7 @@ def validate(text,aliases):
     return dict(validation='season_unconfirmed',seasons=sorted(years),reason='Сезон отсутствует или противоречив; даты тарифов и имя файла не являются подтверждением')
 
 
-def inspect_content(data,mime,aliases,*,archive_allowed=True):
+def inspect_content(data,mime,aliases,*,archive_allowed=True,include_text=False):
     if data.startswith(b'PK'):
         with ZipFile(BytesIO(data)) as archive:
             if 'word/document.xml' not in archive.namelist():
@@ -209,7 +215,7 @@ def inspect_content(data,mime,aliases,*,archive_allowed=True):
                 name,value=candidates[0]
                 return dict(value,format='archive/'+value['format'],member=name,member_sha256=value['sha256'],
                             sha256=base['sha256'],edition=fingerprint([name,value['edition']]))
-    text,extra=extract(data,mime)
+    text,extra=extract(data,mime,include_pages=include_text)
     if extra['format']=='html' and len(compact(text))<80:
         return dict(sha256=sha256(data).hexdigest(),edition=fingerprint([text,extra['links_sha256']]),
                     **extra,validation='unreadable_html',reason='HTML не содержит читаемого положения; требуется проверка загрузки страницы')
@@ -217,12 +223,13 @@ def inspect_content(data,mime,aliases,*,archive_allowed=True):
               title=' '.join(text[:600].split())[:240],**extra,**validate(text,aliases))
     if extra['format']=='html':info['edition']=fingerprint([info['text_sha256'],extra['links_sha256']])
     else:info['edition']=info['sha256']
+    if include_text:info['_text']=text
     return info
 
 
-def inspect(url,hosts,aliases,loader=download):
+def inspect(url,hosts,aliases,loader=download,*,include_text=False):
     data,mime=loader(url,hosts)
-    return dict(inspect_content(data,mime,aliases),url=url)
+    return dict(inspect_content(data,mime,aliases,include_text=include_text),url=url)
 
 
 def confirmed_replacements(rid,batch,current,verified):
@@ -287,6 +294,8 @@ def update(report,baselines,previous,decisions,*,loader=download):
         report['document_monitor']=dict(state.get('summary',{}),skipped=True)
         return state
     definitions=configured_sources(baselines)
+    from pilot.document_schedule import profiles,extract_schedule,attach
+    schedule_profiles=profiles()
     hosts={urlsplit(u).hostname for race in baselines.values() for u in race['links'] if u}
     hosts.update(urlsplit(s.url).hostname for s in definitions)
     hosts.update(SOURCE_REGISTRY.get('document_hosts',{}))
@@ -304,7 +313,16 @@ def update(report,baselines,previous,decisions,*,loader=download):
             jobs.append((rid,key,link['url'],aliases_for(batch['race'],baselines)))
     def work(job):
         rid,key,url,aliases=job
-        try:return rid,key,dict(inspect(url,hosts,aliases,loader),checked_at=now)
+        try:
+            profile=schedule_profiles.get(rid)
+            if profile and document_key(profile['url'])==key:
+                info=inspect(url,hosts,aliases,loader,include_text=True)
+                text=info.pop('_text',None);pages=info.pop('_page_starts',[])
+                if text and info['validation']=='valid':
+                    info['schedule']=extract_schedule(text,batches[rid]['race'],profile,pages)
+                    info['schedule']['document_edition']=info['edition']
+            else:info=inspect(url,hosts,aliases,loader)
+            return rid,key,dict(info,checked_at=now)
         except Exception as error:
             if isinstance(error,(KeyboardInterrupt,SystemExit)):raise
             value=dict(url=url,validation='error',error=str(error)[:180],retryable=is_temporary(error) or isinstance(error,TemporaryDocumentError),checked_at=now)
@@ -444,6 +462,7 @@ def update(report,baselines,previous,decisions,*,loader=download):
                           informational=sum(row.get('informational',False) for row in state['races'].values()),
                           deferred=max(0,len(jobs)-MAX_DOCUMENTS))
     report['document_monitor']=state['summary']
+    attach(report,state,baselines,verified)
     if counts.get('error',0)>diagnostic_errors and report.get('status')=='complete':report['status']='partial'
     return state
 
@@ -463,6 +482,14 @@ def render(state):
             lines.append('| '+' | '.join([table_cell(row['race']),f'[Документ]({safe_link(info["url"])})',
                          result,
                          table_cell(info.get('checked_at',row['last_seen'])),table_cell(good.get('sha256'))])+' |')
+    lines.extend(['','## Извлечённое расписание','','Фрагменты ниже — наблюдения, а не опубликованные правки. Доверие и текущая ссылка проверяются отдельно перед очередью.',''])
+    for row in state['races'].values():
+        for info in row['latest'].values():
+            schedule=info.get('schedule',{})
+            for field in schedule.get('fields',[]):
+                lines.append(f'- {table_cell(row["race"])} · {field["field"]} · {table_cell(field["baseline"])} → {table_cell(field["observed"])} · [Источник]({safe_link(info["url"])}) · {table_cell(field["evidence"])}')
+            for issue in schedule.get('issues',[]):
+                lines.append(f'- {table_cell(row["race"])} · {issue["field"]} · {table_cell(issue["reason"])}')
     return '\n'.join(lines)+'\n'
 
 
