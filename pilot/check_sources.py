@@ -20,7 +20,7 @@ from io import BytesIO
 from pathlib import Path
 from socket import EAI_AGAIN, gaierror
 from urllib.error import HTTPError, URLError
-from urllib.parse import urljoin, urlsplit
+from urllib.parse import quote, urljoin, urlsplit
 from urllib.request import HTTPRedirectHandler, HTTPSHandler, Request, build_opener
 
 from bs4 import BeautifulSoup
@@ -491,6 +491,18 @@ def parse_russiarunning_api(data, baseline, *, code, course_map=None):
     if any(not day.startswith('2027-') for day in dates) or dates[0] > dates[1]:
         raise SourceError('RussiaRunning event dates are inconsistent with the season')
     fields = [make_field('date_range', dates, baseline['dates'], f'{code}: beginDate / endDate')]
+    document = reviewed_regulations().get(str(baseline.get('id')), {})
+    expected = document.get('url', '')
+    expected_code = re.search(r'/file/([^/]+)/', expected)
+    if expected_code:
+        current_code, filename = payload.get('termsFileCode'), payload.get('termsFilePath')
+        if (not isinstance(current_code, str) or not re.fullmatch(r'[0-9a-fA-F-]{36}', current_code)
+                or not isinstance(filename, str) or not filename):
+            fields.append(unavailable_field('regulation_link', 'Платформа не показывает ссылку на текущее положение'))
+        else:
+            current = (expected if current_code.casefold() == expected_code[1].casefold()
+                       else f'https://reg.russiarunning.com/file/{current_code}/{quote(filename, safe="")}/download')
+            fields.append(make_field('regulation_link', current, expected, 'Ссылка на текущее положение на площадке'))
     try:
         slots = russiarunning_slots(payload, dates, course_map)
     except SourceError as error:
@@ -648,16 +660,17 @@ def compare_distance_list(labels, baseline, *, provider):
 def parse_html_programme(data, baseline, *, event):
     page = BeautifulSoup(data, 'html.parser')
     require_title(visible_text(page.title), event['title'])
-    sections = [node for node in page.select('.t-rec') if 'Предварительное Расписание' in visible_text(node)]
+    marker = event.get('marker', 'Предварительное Расписание')
+    sections = [node for node in page.select('.t-rec') if marker in visible_text(node)]
     if len(sections) != 1:
         raise SourceError('Programme section is missing or ambiguous')
     text = visible_text(sections[0])
-    require_title(text, event['title'])
+    require_title(text, event.get('section_identity', event['title']))
     dates = extract_date(text, expected_year=SOURCE_REGISTRY['season'])
     if dates[0] != dates[1]:
         raise SourceError('Programme has more than one competition day')
     fields = [make_field('date_range', dates, baseline['dates'], text)]
-    entries = re.findall(r'—\s*(\d{1,2}:\d{2})\s*-\s*(.*?)(?=—|$)', text)
+    entries = re.findall(r'(\d{1,2}:\d{2})\s*[-–—]\s*(.*?)(?=(?:—\s*)?\d{1,2}:\d{2}\s*[-–—]|$)', text)
     for code, rule in event['courses'].items():
         slots = [slot for slot in baseline['slots'] if slot['id'] == rule['id']]
         if len(slots) != 1:
@@ -1131,7 +1144,7 @@ def configured_sources(baselines):
         for key, event in SOURCE_REGISTRY['platform_events'].items() if int(key) in names
     )
     regulations = (
-        Source(f'regulation-{key}', names[int(key)], document['url'], 'application/pdf',
+        Source(f'regulation-{key}', names[int(key)], document['url'], document.get('media_type', 'application/pdf'),
                partial(parse_reviewed_regulation, document=document),
                ('regulation_revision',) + (('distances_km',) if 'distances_km' in document else ()))
         for key, document in reviewed_regulations().items() if int(key) in names
@@ -1189,7 +1202,7 @@ def configured_sources(baselines):
 
 def fetch_remote(source, opener):
     accepted_types = {source.media_type}
-    if source.media_type == 'application/pdf':
+    if source.media_type in ('application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'):
         accepted_types.add('application/octet-stream')
     request = Request(source.url, headers={'User-Agent': 'ZabegiRossii2027SourceCheck/0.1',
                                            'Accept': ', '.join(sorted(accepted_types))})
@@ -1226,6 +1239,8 @@ def fetch(source, opener, fixture_dir):
         raise SourceError('empty response or resource exceeds size limit')
     if source.media_type == 'application/pdf' and not data.startswith(b'%PDF-'):
         raise SourceError('response is not a PDF')
+    if source.media_type == 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' and not data.startswith(b'PK'):
+        raise SourceError('response is not a DOCX')
     return data
 
 
@@ -1340,6 +1355,21 @@ def check_group(sources, baselines, fixture_dir):
                          shared=shared) for source in sources]
 
 
+def invalidate_superseded_documents(results, baselines, sources):
+    changed = {str(baselines[result['race']]['id']) for result in results if result.get('race') in baselines
+               for field in result.get('fields', ()) if field['field'] == 'regulation_link'
+               and field['decision'] in ('candidate', 'review')}
+    configured = {source.key: source for source in sources}
+    for result in results:
+        if result['source'].removeprefix('regulation-') in changed and result['source'].startswith('regulation-'):
+            result['regulation_current'] = False
+            if 'error' in result:
+                continue
+            result['fields'] = [unavailable_field('regulation_revision', 'Текущая ссылка на положение требует повторной сверки')]
+            result['checks'] = source_checks(configured[result['source']], result)
+            result['status'] = 'partial'
+
+
 def run(fixture_dir=None, *, previous=None, trigger='manual'):
     baselines = load_baselines()
     sources = configured_sources(baselines)
@@ -1366,6 +1396,7 @@ def run(fixture_dir=None, *, previous=None, trigger='manual'):
             results.append(dict(saved, reused=True, evening_error=current['error'], evening_checked_at=current['checked_at']))
         else:
             results.append(current)
+    invalidate_superseded_documents(results, baselines, sources)
     decisions = Counter(field['decision'] for result in results for field in result.get('fields', ()))
     coverage = {
         'catalog_races': len(baselines),

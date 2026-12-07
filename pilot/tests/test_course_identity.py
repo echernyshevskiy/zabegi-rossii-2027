@@ -3,11 +3,27 @@ from unittest.mock import Mock, patch
 
 from pilot.check_sources import (
     HTTPSConnection, ReadTimeoutConnection, SOURCE_REGISTRY, load_baselines,
-    parse_html_programme, russiarunning_slots,
+    parse_html_programme, russiarunning_slots, configured_sources, invalidate_superseded_documents, make_field,
 )
 
 
 class CourseIdentityChecks(unittest.TestCase):
+    def test_new_document_url_invalidates_facts_from_the_old_available_pdf(self):
+        baseline = load_baselines()
+        sources = configured_sources(baseline)
+        definition = next(source for source in sources if source.key == 'regulation-107')
+        fields = [make_field('regulation_link', 'new-url', 'old-url', 'new file')]
+        platform = {'source': 'russiarunning-107', 'race': definition.race, 'fields': fields}
+        document = {'source': definition.key, 'fields': [make_field('slot_start', '08:00', '08:00', 'old PDF')],
+                    'status': 'observed'}
+        invalidate_superseded_documents([platform, document], baseline, sources)
+        self.assertFalse(document['regulation_current'])
+        self.assertEqual([f['field'] for f in document['fields']], ['regulation_revision'])
+        self.assertEqual(document['status'], 'partial')
+        failed = dict(document, status='error', error='timeout')
+        invalidate_superseded_documents([platform, failed], baseline, sources)
+        self.assertEqual(failed['status'], 'error')
+
     def test_connection_and_body_have_independent_timeouts(self):
         connection = ReadTimeoutConnection('example.org', timeout=15, read_timeout=90)
         connection.sock = Mock()

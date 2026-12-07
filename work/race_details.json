@@ -95,7 +95,8 @@
       }
     ],
     "startPoint": "Соборная площадь, Омск.",
-    "bib": "Комиссия по допуску работает 6 января с 10:00 до 20:00."
+    "bib": "Комиссия по допуску работает 6 января с 10:00 до 20:00.",
+    "regulationUrl": "https://reg.russiarunning.com/file/5f9c93eb-f851-4d46-b9c9-abb80e484681/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD-2027.pdf/download"
   },
   "Baikal Ice Trail": {
     "state": "closed",
@@ -326,7 +327,8 @@
     "trailTerrain": {
       "kind": "mountain",
       "source": "https://ea-m.org/events/shigirskiy-idol-2027"
-    }
+    },
+    "regulationUrl": "https://reg.russiarunning.com/file/775720f0-9301-4a58-b3aa-42b9ee9e8446/6_Polozhenie_Shigirskiy_idol_2027.pdf/download"
   },
   "СберПрайм Казанский марафон": {
     "state": "open",
@@ -3006,7 +3008,8 @@
         ]
       }
     ],
-    "startPoint": "Петербургское шоссе, перекрёсток с Детскосельским бульваром."
+    "startPoint": "Петербургское шоссе, перекрёсток с Детскосельским бульваром.",
+    "regulationUrl": "https://reg.russiarunning.com/file/3585e9bf-d630-49dd-8db6-76178cbef866/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%A6%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D1%81%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027.pdf/download"
   },
   "Балтийский трейл «Белые ночи»": {
     "state": "open",
@@ -3045,7 +3048,8 @@
     "trailTerrain": {
       "kind": "plain",
       "source": "https://pushkin-run.ru/whitenights2027"
-    }
+    },
+    "regulationUrl": "https://reg.russiarunning.com/file/15dc6f07-e55c-4236-b915-7b3a17203836/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%91%D0%B0%D0%BB%D1%82%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9%20%D1%82%D1%80%D0%B5%D0%B9%D0%BB%202027.pdf/download"
   },
   "ЗаБег.РФ · Зеленоградск": {
     "state": "open",
@@ -3251,7 +3255,8 @@
     "trailTerrain": {
       "kind": "mountain",
       "source": "https://k-run.ru/beshtaugorskyi-krest-zimniy"
-    }
+    },
+    "regulationUrl": "https://reg.russiarunning.com/file/f30a74e1-2204-4c99-ac56-6b6f459ac6ae/19.10.2026%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%91%D0%9A%D0%97%2027%20.pdf/download"
   },
   "Белая Невеста Геленджик · White Bride Ultra": {
     "opensOn": "2026-10-01",
@@ -4065,7 +4070,8 @@
     "startPoint": "Площадь Гуляний в Павловском парке. Ближайший вход — Николаевские ворота.",
     "terrain": "Грунтовые и лесные дороги Павловского парка.",
     "state": "open",
-    "regUrl": "https://events.run-rus.com/event/OsenniyPavlovskiyzabeg2027"
+    "regUrl": "https://events.run-rus.com/event/OsenniyPavlovskiyzabeg2027",
+    "regulationUrl": "https://reg.russiarunning.com/file/cc2bcc99-1964-4d53-ba39-ab5a314fa013/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%9E%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9%20%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3%202027.pdf/download"
   },
   "Эстафета по Садовому кольцу": {
     "state": "open",
@@ -4665,19 +4671,9 @@
   },
   "Полумарафон «Сергиевым путём»": {
     "regUrl": "https://reg.russiarunning.com/event/BZK_SPosad_27",
-    "regulationUrl": "https://disk.yandex.ru/i/dW1Todw0U727ow",
+    "regulationUrl": "https://reg.russiarunning.com/file/3aada457-b791-4845-a1ef-d8947c54e284/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%A1%D0%B5%D1%80%D0%B3%D0%B8%D0%B5%D0%B2%20%D0%9F%D0%BE%D1%81%D0%B0%D0%B4%20%D0%91%D0%97%D0%9A%202027.pdf/download",
     "regulationDraft": true,
     "slots": [
-      {
-        "km": 3,
-        "id": 1,
-        "legacyKeys": [
-          [
-            3,
-            ""
-          ]
-        ]
-      },
       {
         "km": 5,
         "id": 2,
@@ -4707,6 +4703,20 @@
             ""
           ]
         ]
+      }
+    ],
+    "retiredSlots": [
+      {
+        "km": 3,
+        "id": 1,
+        "legacyKeys": [
+          [
+            3,
+            ""
+          ]
+        ],
+        "replacedBy": null,
+        "reason": "В актуальном положении и на регистрации 2027 опубликованы 5, 10 и 21,1 км. Дистанция 3 км не подтверждена."
       }
     ]
   },
@@ -6211,7 +6221,8 @@
           ]
         ]
       }
-    ]
+    ],
+    "regulationUrl": "https://reg.russiarunning.com/file/ad82a9dc-09af-47d7-9b8b-ce331a53e506/%D0%9C%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%90%D0%BB%D1%8B%D0%B5%20%D0%9F%D0%B0%D1%80%D1%83%D1%81%D0%B0%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%202027.pdf/download"
   },
   "PŌMA RUN CUP": {
     "state": "open",

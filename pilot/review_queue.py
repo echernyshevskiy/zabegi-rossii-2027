@@ -20,6 +20,7 @@ FIELD_NAMES = {
     'ascent_m': 'Набор высоты, м', 'lineup': 'Состав дистанций', 'regulation_revision': 'Редакция положения',
     'registration_signal': 'Признак регистрации',
     'season_announcement': 'Анонс сезона',
+    'regulation_link': 'Ссылка на новую редакцию положения',
 }
 DISCOVERY_SECTIONS = {
     'new': 'Новые старты', 'date_conflict': 'Расхождения у известных стартов', 'ambiguous': 'Неоднозначные совпадения',
@@ -156,7 +157,12 @@ def document_revisions(report, configured, previous):
     for result in report['sources']:
         source = configured.get(result['source'])
         if (not source or not source.key.startswith('regulation-') or source.url != result['url']
-                or source.race != result['race'] or 'error' in result):
+                or source.race != result['race']):
+            continue
+        if result.get('regulation_current') is False:
+            revisions[source.key.removeprefix('regulation-')] = 'unverified-current-link'
+            continue
+        if 'error' in result:
             continue
         values = [field['observed'] for field in result.get('fields', ()) if field['field'] == 'regulation_revision']
         if len(values) == 1 and isinstance(values[0], str) and re.fullmatch(r'[\da-f]{64}', values[0]):

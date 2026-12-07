@@ -10,11 +10,11 @@ import re
 from urllib.parse import quote
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
-from zipfile import ZipFile
+from zipfile import BadZipFile, ZipFile
 
 from pypdf import PdfReader
 
-from pilot.check_sources import MAX_BYTES, SOURCE_REGISTRY, load_baselines
+from pilot.check_sources import MAX_BYTES, SOURCE_EXCEPTIONS, SOURCE_REGISTRY
 
 
 def download(url):
@@ -31,7 +31,8 @@ def inspect(race_id, directory):
         code = SOURCE_REGISTRY['platform_events'][str(race_id)]['code']
         payload = json.loads(download('https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=' + quote(code)))
         file_code, filename = payload['termsFileCode'], payload['termsFilePath']
-        if not re.fullmatch(r'[0-9a-fA-F-]{36}', file_code):
+        if (not isinstance(file_code, str) or not re.fullmatch(r'[0-9a-fA-F-]{36}', file_code)
+                or not isinstance(filename, str) or not filename):
             raise ValueError('Regulation file identifier is missing')
         url = f'https://reg.russiarunning.com/file/{file_code}/{quote(filename, safe="")}/download'
         data = download(url)
@@ -52,7 +53,7 @@ def inspect(race_id, directory):
         (directory / f'{race_id}{suffix}').write_bytes(data)
         (directory / f'{race_id}.txt').write_text(text, encoding='utf-8')
         result.update(url=url, filename=filename, sha256=sha256(data).hexdigest(), status='read')
-    except (OSError, ValueError, KeyError) as error:
+    except (*SOURCE_EXCEPTIONS, KeyError, BadZipFile, ElementTree.ParseError) as error:
         result.update(status='error', error=str(error)[:200])
     return result
 

@@ -85,7 +85,8 @@ test('все покупки текущего календаря переходя
     assert.equal(records.get(String(r.id)).bought.has('distance:' + slot.id), true, r.id + '/' + slot.id); count++;
   }
   const registered = JSON.parse(fs.readFileSync(path.join(root, 'work/distance_ids.json'), 'utf8'));
-  assert.equal(count, Object.values(registered.races).reduce((sum, ids) => sum + ids.length, 0));
+  const retiredCount = races.reduce((sum, race) => sum + (race.detail.retiredSlots || []).length, 0);
+  assert.equal(count + retiredCount, Object.values(registered.races).reduce((sum, ids) => sum + ids.length, 0));
 });
 test('реальные обработчики страницы находят перенесённые покупки по номеру дистанции', () => {
   const context = vm.createContext({});

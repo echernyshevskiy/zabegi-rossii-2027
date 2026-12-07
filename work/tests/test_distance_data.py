@@ -112,7 +112,13 @@ class DistanceChecks(unittest.TestCase):
             self.assertEqual(catalog['version'], 1)
             registry = json.loads((ROOT / 'work/distance_ids.json').read_text(encoding='utf-8'))
             self.assertEqual(len(catalog['races']), len(registry['races']))
-            self.assertEqual({str(r['id']): [s['id'] for s in r['distances']] for r in catalog['races']}, registry['races'])
+            details = json.loads((ROOT / 'work/race_details.json').read_text(encoding='utf-8'))
+            active_registry = {}
+            for race in catalog['races']:
+                retired = {slot['id'] for slot in details.get(race['name'], {}).get('retiredSlots', [])}
+                active_registry[str(race['id'])] = [number for number in registry['races'][str(race['id'])]
+                                                   if number not in retired]
+            self.assertEqual({str(r['id']): [s['id'] for s in r['distances']] for r in catalog['races']}, active_registry)
             self.assertIn('ShortlistStorage', output.read_text(encoding='utf-8'))
 
 
