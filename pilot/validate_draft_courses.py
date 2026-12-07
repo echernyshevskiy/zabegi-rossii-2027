@@ -143,7 +143,8 @@ def collect(changes,baselines):
     with ThreadPoolExecutor(max_workers=4) as pool:
         batches=pool.map(lambda group:check_group(group,selected_bases,None),groups.values())
         results=[r for batch in batches for r in batch]
-    report=dict(sources=results,input='live',day=datetime.now(MOSCOW).date().isoformat(),status='complete',
+    report=dict(sources=results,input='live',day=datetime.now(MOSCOW).date().isoformat(),
+                status='partial' if any('error' in r or r.get('status')=='partial' for r in results) else 'complete',
                 snapshot='pr-live-verification',trigger='manual',document_checked_at=datetime.now(timezone.utc).isoformat())
     monitor_documents(report,selected_bases,{}, {})
     return report

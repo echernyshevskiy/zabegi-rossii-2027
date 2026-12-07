@@ -5,7 +5,7 @@ from unittest import TestCase
 from unittest.mock import patch
 from pilot.check_sources import load_baselines,configured_sources,Source,make_field
 from pilot.document_schedule import profiles,extract_schedule,signature
-from pilot.validate_draft_courses import catalogue,changed_fields,validate
+from pilot.validate_draft_courses import catalogue,changed_fields,validate,collect
 
 class DraftCourseValidation(TestCase):
     def setUp(self):
@@ -97,3 +97,9 @@ class DraftCourseValidation(TestCase):
         self.assertEqual(set(catalogue(text,details)),set(self.r))
         row=next(s for s in text.splitlines() if s and not s.startswith('#'))
         with self.assertRaises(ValueError):catalogue(text+'\n'+row,details)
+    def test_live_collection_records_partial_source_failures(self):
+        source=Source('fake',self.r[26]['name'],'https://example.org','text/plain',None,('time_limit_min',))
+        with patch('pilot.validate_draft_courses.configured_sources',return_value=[source]),\
+             patch('pilot.validate_draft_courses.check_group',return_value=[dict(source='fake',error='timeout',status='error')]),\
+             patch('pilot.validate_draft_courses.monitor_documents'):
+            self.assertEqual(collect([self.change()],self.b)['status'],'partial')
