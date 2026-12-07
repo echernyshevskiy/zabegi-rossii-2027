@@ -39,12 +39,17 @@ jobs:
         continue-on-error: true
         run: |
           python -m pilot.validate_draft_prices
+      - name: Check registration using trusted collector code
+        id: registration
+        continue-on-error: true
+        run: python -m pilot.validate_draft_registration
       - name: Attach the manual verification to the proposed commit
         if: always() && github.event_name == 'workflow_dispatch' && steps.revision.outputs.sha != ''
         env:
           GH_TOKEN: ${{ github.token }}
           PR_SHA: ${{ steps.revision.outputs.sha }}
           OUTCOME: ${{ steps.prices.outcome }}
+          REGISTRATION_OUTCOME: ${{ steps.registration.outcome }}
         run: |
           result=failure
           if [[ "$OUTCOME" == success ]]; then result=success; fi
@@ -52,6 +57,12 @@ jobs:
             --arg url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
             '{name:"Current catalogue prices",head_sha:$sha,status:"completed",conclusion:$conclusion,details_url:$url}' > /tmp/price-check.json
           gh api --method POST "repos/$GITHUB_REPOSITORY/check-runs" --input /tmp/price-check.json > /dev/null
+          result=failure
+          if [[ "$REGISTRATION_OUTCOME" == success ]]; then result=success; fi
+          jq -n --arg sha "$PR_SHA" --arg conclusion "$result" \
+            --arg url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
+            '{name:"Current registration status",head_sha:$sha,status:"completed",conclusion:$conclusion,details_url:$url}' > /tmp/registration-check.json
+          gh api --method POST "repos/$GITHUB_REPOSITORY/check-runs" --input /tmp/registration-check.json > /dev/null
       - name: Require current confirmation
-        if: always() && steps.prices.outcome != 'success'
+        if: always() && (steps.prices.outcome != 'success' || steps.registration.outcome != 'success')
         run: exit 1
