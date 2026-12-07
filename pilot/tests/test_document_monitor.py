@@ -151,6 +151,16 @@ class DocumentControls(TestCase):
         second=self.run_monitor(self.report(stamp='2026-12-07T10:00:00Z'),first)
         self.assertFalse(second['races']['900']['changes'])
 
+    def test_failed_primary_pages_without_fields_do_not_abort_document_monitoring(self):
+        first=self.run_monitor(self.report())
+        report=self.report(stamp='2026-12-07T10:00:00Z');report['status']='partial'
+        for source in report['sources']:source.pop('fields');source['error']='primary page timeout'
+        self.responses[self.url]=VALID.replace('2027','2026').encode()
+        second=self.run_monitor(report,first)
+        self.assertEqual(first['races']['900']['last_good'],second['races']['900']['last_good'])
+        self.assertTrue(second['races']['900']['question'])
+        self.assertEqual([f['field'] for f in report['sources'][0]['fields']],['regulation_changes'])
+
     def test_new_link_stops_facts_from_old_available_pdf_even_on_first_run(self):
         new='https://example.org/new.pdf';self.responses[new]=VALID.encode()
         report=self.report([new]);state=self.run_monitor(report)

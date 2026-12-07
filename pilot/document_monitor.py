@@ -381,7 +381,7 @@ def update(report,baselines,previous,decisions,*,loader=download):
             if lost_link or uncertain_link or (active and expected not in active) or (info and info['validation']!='valid'):
                 result['regulation_current']=False
                 result['fields']=[unavailable_field('regulation_revision','Положение требует сверки названия, сезона или текущей ссылки')]
-        if changes or old.get('changes'):batch['result']['fields'].append(field)
+        if changes or old.get('changes'):batch['result'].setdefault('fields',[]).append(field)
     cutoff=datetime.fromisoformat(now)-timedelta(days=90)
     state['history']=[r for r in state.get('history',[]) if datetime.fromisoformat(r['at'])>=cutoff][-2000:]
     state['summary']=dict(documents=sum(counts.values()),races=len(state['races']),validation=counts,attempted=min(len(jobs),MAX_DOCUMENTS),
