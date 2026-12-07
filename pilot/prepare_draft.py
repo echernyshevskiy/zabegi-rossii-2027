@@ -95,6 +95,29 @@ def draft_id(proposed):
     return hashlib.sha256(content.encode('utf-8')).hexdigest()
 
 
+def render_draft_body(proposed,run_url,queue):
+    lines=[f'Предлагает {len(proposed)} подтверждённых изменений календаря. Источники сверены сборщиком; слияние остаётся отдельным действием.',
+           '', '| Забег | Поле | Было | Стало | Источник |', '|---|---|---|---|---|']
+    shown=0
+    for item in proposed:
+        label=f"{item['km']} км · цена" if 'km' in item else FIELD_NAMES[item['field']]
+        row=f"| {table_cell(item['race'])} | {table_cell(label)} | {table_cell(item['old'])} | {table_cell(item['new'])} | [Источник]({safe_link(item['url'])}) |"
+        if sum(len(s)+1 for s in lines)+len(row)>45000:
+            break
+        lines.append(row);shown+=1
+    if shown<len(proposed):
+        lines.extend(['',f'В таблице показано {shown} из {len(proposed)} изменений; полный список — в отчёте прогона.'])
+    pending=sum(e['status']=='pending' for e in queue['entries'].values())
+    base=run_url.partition('/actions/runs/')[0] if '/actions/runs/' in run_url else ''
+    lines.extend(['',f'В очереди остаётся вопросов: {pending}. Они не включены в этот PR автоматически.'])
+    if safe_link(run_url):lines.extend(['',f'[Прогон и полные доказательства]({safe_link(run_url)})'])
+    if safe_link(base):
+        lines.extend(['',f'[Очередь]({base}/blob/pilot/review-state/README.md) · '
+                      f'[Состав дистанций]({base}/blob/pilot/review-state/course-inventory.md) · '
+                      f'[Покрытие]({base}/blob/pilot/review-state/coverage.md)'])
+    return '\n'.join(lines)+'\n'
+
+
 def render_summary(report, proposed, run_url='', *, queue=None, blocked=()):
     if queue is None:
         queue, _ = update_queue(report, load_baselines(), {}, {})
@@ -225,6 +248,7 @@ def main():
     (args.out_dir / 'summary.md').write_text(render_summary(report, proposed, args.run_url, queue=queue, blocked=blocked)
                                             + '\n' + render_coverage(coverage, include_races=False),
                                             encoding='utf-8')
+    (args.out_dir / 'draft-body.md').write_text(render_draft_body(proposed,args.run_url,queue),encoding='utf-8')
     (args.out_dir / 'review-state.json').write_text(json.dumps(queue, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (args.out_dir / 'review-queue.md').write_text(
         render_queue(queue) + '\n[Состав дистанций](course-inventory.md) · [Покрытие по полям](coverage.md) · [Свежесть полей календаря](freshness.md) · [Качество сборщика](quality-history.md)\n', encoding='utf-8')

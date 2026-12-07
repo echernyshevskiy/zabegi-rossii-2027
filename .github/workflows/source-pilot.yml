@@ -270,7 +270,7 @@ jobs:
             git push origin "HEAD:refs/heads/$branch"
           fi
           url="$(gh pr create --base main --head "$branch" --draft \
-            --title 'Пилот: проверенные изменения календаря' --body-file .pilot/summary.md)"
+            --title 'Пилот: проверенные изменения календаря' --body-file .pilot/draft-body.md)"
           printf '[Черновик правок](%s)\n' "$url" >> "$GITHUB_STEP_SUMMARY"
           gh workflow run validate-catalog-pr.yml --ref main -f "pr_number=${url##*/}"
           python -m pilot.superseded_drafts --repo "$GITHUB_REPOSITORY" --new-pr "${url##*/}" --apply >> "$GITHUB_STEP_SUMMARY"

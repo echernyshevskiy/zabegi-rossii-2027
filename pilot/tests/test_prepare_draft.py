@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 from pilot.check_sources import ROOT, SOURCES, make_field
-from pilot.prepare_draft import draft_id, main, propose_prices, render_summary
+from pilot.prepare_draft import draft_id, main, propose_prices, render_summary, render_draft_body
 
 
 MYRACE = SOURCES[0]
@@ -24,6 +24,14 @@ def report_for(source=MYRACE, *, km=5.8, old=4000, new=4500):
 
 
 class DraftChecks(unittest.TestCase):
+    def test_draft_body_is_bounded_and_links_to_full_evidence(self):
+        rows=[dict(race='Example '+str(i),km=5,old=4000,new=4500,url='https://example.org/'+('a'*200)) for i in range(1000)]
+        body=render_draft_body(rows,'https://github.com/owner/repo/actions/runs/123',{'entries':{}})
+        self.assertLess(len(body),50000)
+        self.assertIn('полный список',body)
+        self.assertIn('/blob/pilot/review-state/README.md',body)
+        self.assertTrue(body.endswith('\n'))
+
     def setUp(self):
         self.details = json.loads((ROOT / 'work/race_details.json').read_text(encoding='utf-8-sig'))
         self.report = report_for()
