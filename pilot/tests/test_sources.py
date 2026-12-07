@@ -207,17 +207,18 @@ class SourceChecks(unittest.TestCase):
         self.assertEqual({source['status'] for source in report['sources']}, {'observed'})
 
     def test_arctic_does_not_round_unrelated_lengths_into_existing_slots(self):
-        baseline = self.baselines['Арктический марафон']
+        baseline = {'dates': ['2027-07-03'] * 2,
+                    'prices': {0.6: 700, 3: 1200, 10: 1500, 21.1: 1700, 42.2: 2100}}
         rows = ''.join(f'<tr class="info"><td><b class="event-name">{name}</b></td>'
                        f'<td class="text-center"><span class="main-color">{price} ₽</span></td></tr>'
-                       for name, price in [('3000 м', 1200), ('10 км', 1500), ('21,0975 км', 1700),
+                       for name, price in [('600 м', 700), ('3000 м', 1200), ('10 км', 1500), ('21,0975 км', 1700),
                                            ('42,195 км', 2100)])
         template = ('<div id="sub-header"><h1>Арктический марафон 2027</h1></div>'
                     '<p class="event-date">3 июля 2027</p><div class="distance-registration">'
                     '<table class="registration">{}</table></div>')
         fields = parse_russiarunning(template.format(rows), baseline)
-        self.assertEqual([field['slot_km'] for field in fields if field['field'] == 'price_rub'], [3, 10, 21.1, 42.2])
-        for corrupted in (rows.replace('10 км', '9,98 км'), rows.replace('1500 ₽', '')):
+        self.assertEqual([field['slot_km'] for field in fields if field['field'] == 'price_rub'], [0.6, 3, 10, 21.1, 42.2])
+        for corrupted in (rows.replace('10 км', '9,98 км'), rows.replace('1500 ₽', ''), rows.split('</tr>', 1)[1]):
             fields = parse_russiarunning(template.format(corrupted), baseline)
             self.assertEqual(fields[0]['decision'], 'unchanged')
             self.assertEqual(fields[1]['decision'], 'review')
