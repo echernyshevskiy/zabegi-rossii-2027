@@ -1,0 +1,32 @@
+name: Build and test pull request
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-pilot.txt
+      - name: Install test dependencies
+        run: python -m pip install -r requirements-pilot.txt
+      - name: Build calendar
+        run: python work/build_report.py --output dist/index.html
+      - name: Test build
+        run: python -m unittest discover -s work/tests
+      - name: Test source collector without network
+        run: python -m unittest discover -s pilot/tests
+      - name: Test team marks
+        run: node --test team/tests/*.test.cjs
