@@ -1,0 +1,427 @@
+[
+  {
+    "race_id": "26",
+    "url": "https://reg.russiarunning.com/file/297a0634-25b3-4775-8534-ace8c56b73ab/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%9C%D1%8B%D1%88%D0%BA%D0%B8%D0%BD%20%20%D0%91%D0%97%D0%9A%202027.pdf/download",
+    "sha256": "48a8142a200c5146d2247418a3259e170562c9717a6d133c5eff93a8872b913a",
+    "edition": "48a8142a200c5146d2247418a3259e170562c9717a6d133c5eff93a8872b913a",
+    "kind": "offline_cached_documents",
+    "fields": [
+      {
+        "field": "date_range",
+        "subject": "event",
+        "observed": [
+          "2027-05-16",
+          "2027-05-16"
+        ],
+        "baseline": [
+          "2027-05-16",
+          "2027-05-16"
+        ],
+        "decision": "unchanged",
+        "evidence": "с. 2: 2.2. Дата проведения: 16.05.2027",
+        "fragment": "2.2. Дата проведения: 16.05.2027",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "race_id": "49",
+    "url": "https://reg.russiarunning.com/file/d79219cc-ccc7-4f1f-8b4d-0dc4a8e62545/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%A0%D1%8B%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%20%D0%91%D0%97%D0%9A%202027.pdf/download",
+    "sha256": "1db7322559b585970bbad90be9a3d984e955e9cdd585f1be9f5cdcb126125016",
+    "edition": "1db7322559b585970bbad90be9a3d984e955e9cdd585f1be9f5cdcb126125016",
+    "kind": "offline_cached_documents",
+    "fields": [
+      {
+        "field": "date_range",
+        "subject": "event",
+        "observed": [
+          "2027-08-14",
+          "2027-08-14"
+        ],
+        "baseline": [
+          "2027-08-14",
+          "2027-08-14"
+        ],
+        "decision": "unchanged",
+        "evidence": "с. 2: 2.2. Дата проведения: 14.08.2027",
+        "fragment": "2.2. Дата проведения: 14.08.2027",
+        "page": 2
+      }
+    ]
+  },
+  {
+    "race_id": "65",
+    "url": "https://taigatrail.run/upload/uf/3f3/Reglament_Belyy_2027.pdf",
+    "sha256": "4a671e02024033bd7ddeb50a3048ef96c8c5452f847f15412ef10f14c56a4a48",
+    "edition": "4a671e02024033bd7ddeb50a3048ef96c8c5452f847f15412ef10f14c56a4a48",
+    "kind": "offline_cached_documents",
+    "fields": [
+      {
+        "field": "date_range",
+        "subject": "event",
+        "observed": [
+          "2027-01-30",
+          "2027-01-31"
+        ],
+        "baseline": [
+          "2027-01-30",
+          "2027-01-31"
+        ],
+        "decision": "unchanged",
+        "evidence": "с. 2: Мероприятие проводится 30-31 января 2027",
+        "fragment": "Мероприятие проводится 30-31 января 2027",
+        "page": 2
+      },
+      {
+        "field": "slot_start",
+        "subject": "XS · около 7 км",
+        "observed": "2027-01-31 11:30",
+        "baseline": "2027-01-31 11:30",
+        "decision": "unchanged",
+        "evidence": "с. 6: 11.30: Старт забега на дистанцию XS",
+        "slot_code": "course-1",
+        "slot_id": 1,
+        "slot_km": 7,
+        "slot_audience": "adult",
+        "slot_relay": false,
+        "page": 6,
+        "fragment": "11.30: Старт забега на дистанцию XS"
+      },
+      {
+        "field": "slot_start",
+        "subject": "S · около 14 км",
+        "observed": "2027-01-31 11:00",
+        "baseline": "2027-01-31 11:00",
+        "decision": "unchanged",
+        "evidence": "с. 6: 11.00: Старт забега на дистанцию S",
+        "slot_code": "course-2",
+        "slot_id": 2,
+        "slot_km": 14,
+        "slot_audience": "adult",
+        "slot_relay": false,
+        "page": 6,
+        "fragment": "11.00: Старт забега на дистанцию S"
+      },
+      {
+        "field": "slot_start",
+        "subject": "M · около 23 км",
+        "observed": "2027-01-31 10:00",
+        "baseline": "2027-01-31 10:00",
+        "decision": "unchanged",
+        "evidence": "с. 6: 10.00: Старт забега на дистанцию M",
+        "slot_code": "course-3",
+        "slot_id": 3,
+        "slot_km": 23,
+        "slot_audience": "adult",
+        "slot_relay": false,
+        "page": 6,
+        "fragment": "10.00: Старт забега на дистанцию M"
+      },
+      {
+        "field": "slot_start",
+        "subject": "L · около 42 км",
+        "observed": "2027-01-31 09:30",
+        "baseline": "2027-01-31 09:30",
+        "decision": "unchanged",
+        "evidence": "с. 6: 09.30: Старт забега на дистанцию L",
+        "slot_code": "course-4",
+        "slot_id": 4,
+        "slot_km": 42,
+        "slot_audience": "adult",
+        "slot_relay": false,
+        "page": 6,
+        "fragment": "09.30: Старт забега на дистанцию L"
+      }
+    ]
+  },
+  {
+    "race_id": "67",
+    "url": "https://goldenultra.ru/files/regulations/zv_regulation_2027.pdf",
+    "sha256": "559cd3b4a01dedb6bf9a722c1ba5465ffceb20e649b2a72f3040bd7abf12b30a",
+    "edition": "559cd3b4a01dedb6bf9a722c1ba5465ffceb20e649b2a72f3040bd7abf12b30a",
+    "kind": "offline_cached_documents",
+    "fields": [
+      {
+        "field": "date_range",
+        "subject": "event",
+        "observed": [
+          "2027-02-27",
+          "2027-02-27"
+        ],
+        "baseline": [
+          "2027-02-27",
+          "2027-02-27"
+        ],
+        "decision": "unchanged",
+        "evidence": "с. 1: 3.1. Дата проведения: 27 февраля 2027",
+        "fragment": "3.1. Дата проведения: 27 февраля 2027",
+        "page": 1
+      },
+      {
+        "field": "slot_start",
+        "subject": "10 км",
+        "observed": "2027-02-27 12:00",
+        "baseline": null,
+        "decision": "candidate",
+        "evidence": "с. 1: 12:00 - Старт для участников дистанции 10 km",
+        "slot_code": "course-1",
+        "slot_id": 1,
+        "slot_km": 10,
+        "slot_audience": "adult",
+        "slot_relay": false,
+        "page": 1,
+        "fragment": "12:00 - Старт для участников дистанции 10 km"
+      },
+      {
+        "field": "slot_start",
+        "subject": "20 км",
+        "observed": "2027-02-27 11:45",
+        "baseline": null,
+        "decision": "candidate",
+        "evidence": "с. 1: 11:45 - Старт для участников дистанции 20 km",
+        "slot_code": "course-2",
+        "slot_id": 2,
+        "slot_km": 20,
+        "slot_audience": "adult",
+        "slot_relay": false,
+        "page": 1,
+        "fragment": "11:45 - Старт для участников дистанции 20 km"
+      },
+      {
+        "field": "slot_start",
+        "subject": "30 км",
+        "observed": "2027-02-27 11:15",
+        "baseline": null,
+        "decision": "candidate",
+        "evidence": "с. 1: 11:15 - Старт для участников дистанции 30 km",
+        "slot_code": "course-3",
+        "slot_id": 3,
+        "slot_km": 30,
+        "slot_audience": "adult",
+        "slot_relay": false,
+        "page": 1,
+        "fragment": "11:15 - Старт для участников дистанции 30 km"
+      }
+    ]
+  },
+  {
+    "race_id": "72",
+    "url": "https://goldenultra.ru/files/regulations/owl27_regulation.pdf",
+    "sha256": "0fe1ba5ee5a3bed43b8e2b86fe65749f03282b805b848516155f7fcf04c23953",
+    "edition": "0fe1ba5ee5a3bed43b8e2b86fe65749f03282b805b848516155f7fcf04c23953",
+    "kind": "offline_cached_documents",
+    "fields": [
+      {
+        "field": "date_range",
+        "subject": "event",
+        "observed": [
+          "2027-06-12",
+          "2027-06-13"
+        ],
+        "baseline": [
+          "2027-06-12",
+          "2027-06-13"
+        ],
+        "decision": "unchanged",
+        "evidence": "с. 1: 3.1. Дата проведения: 12-13 июня 2027",
+        "fragment": "3.1. Дата проведения: 12-13 июня 2027",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "race_id": "76",
+    "url": "https://goldenultra.ru/files/regulations/vmr_regulation_27.pdf",
+    "sha256": "73af2ac7b7e18d5e46f05c8443d2b2b7643a8fd0a6eb6d5774178a163849f80f",
+    "edition": "73af2ac7b7e18d5e46f05c8443d2b2b7643a8fd0a6eb6d5774178a163849f80f",
+    "kind": "offline_cached_documents",
+    "fields": [
+      {
+        "field": "date_range",
+        "subject": "event",
+        "observed": [
+          "2027-09-04",
+          "2027-09-05"
+        ],
+        "baseline": [
+          "2027-09-04",
+          "2027-09-05"
+        ],
+        "decision": "unchanged",
+        "evidence": "с. 1: 3.1. Дата проведения: 04-05 сентября 2027",
+        "fragment": "3.1. Дата проведения: 04-05 сентября 2027",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "race_id": "86",
+    "url": "https://docs.google.com/document/d/14B1LuC9FMMmtubtg6TyJoKVE7TzYd6uv/edit?usp=sharing&ouid=116518675824500330081&rtpof=true&sd=true",
+    "sha256": "1ca468c7f99808c0a74dc6b97872055093d2324db879f5fd334ff6c66f84279b",
+    "edition": "1ca468c7f99808c0a74dc6b97872055093d2324db879f5fd334ff6c66f84279b",
+    "kind": "offline_cached_documents",
+    "fields": [
+      {
+        "field": "date_range",
+        "subject": "event",
+        "observed": [
+          "2027-01-23",
+          "2027-01-24"
+        ],
+        "baseline": [
+          "2027-01-23",
+          "2027-01-24"
+        ],
+        "decision": "unchanged",
+        "evidence": "Мероприятие проводится 23-24 января 2027",
+        "fragment": "Мероприятие проводится 23-24 января 2027",
+        "page": null
+      },
+      {
+        "field": "slot_start",
+        "subject": "3 км",
+        "observed": "2027-01-23 20:00",
+        "baseline": null,
+        "decision": "candidate",
+        "evidence": "20:00 - Старт на ночной забег 3 км",
+        "slot_code": "course-1",
+        "slot_id": 1,
+        "slot_km": 3,
+        "slot_audience": "adult",
+        "slot_relay": false,
+        "page": null,
+        "fragment": "20:00 - Старт на ночной забег 3 км"
+      },
+      {
+        "field": "slot_start",
+        "subject": "10 км",
+        "observed": "2027-01-24 11:30",
+        "baseline": null,
+        "decision": "candidate",
+        "evidence": "11:30 - Старт участников на 10 км",
+        "slot_code": "course-2",
+        "slot_id": 2,
+        "slot_km": 10,
+        "slot_audience": "adult",
+        "slot_relay": false,
+        "page": null,
+        "fragment": "11:30 - Старт участников на 10 км"
+      },
+      {
+        "field": "slot_start",
+        "subject": "22 км",
+        "observed": "2027-01-24 11:00",
+        "baseline": null,
+        "decision": "candidate",
+        "evidence": "11:00 - Старт участников на 22 км",
+        "slot_code": "course-3",
+        "slot_id": 3,
+        "slot_km": 22,
+        "slot_audience": "adult",
+        "slot_relay": false,
+        "page": null,
+        "fragment": "11:00 - Старт участников на 22 км"
+      }
+    ]
+  },
+  {
+    "race_id": "116",
+    "url": "https://reg.russiarunning.com/file/3aec38fa-59da-4f10-a53c-7f097fa3d4ef/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20Novgorod%20ICE-2027.pdf/download",
+    "sha256": "3d4b2320c7b6af5e29db00d23cf4a0420ea93ab5c926bd6faf6af3ed2109563c",
+    "edition": "3d4b2320c7b6af5e29db00d23cf4a0420ea93ab5c926bd6faf6af3ed2109563c",
+    "kind": "offline_cached_documents",
+    "fields": [
+      {
+        "field": "date_range",
+        "subject": "event",
+        "observed": [
+          "2027-02-13",
+          "2027-02-14"
+        ],
+        "baseline": [
+          "2027-02-13",
+          "2027-02-14"
+        ],
+        "decision": "unchanged",
+        "evidence": "с. 2: Ночной забег состоится 13 февраля 2027 / с. 2: Дневные соревнования состоятся 14 февраля 2027",
+        "fragment": "Ночной забег состоится 13 февраля 2027",
+        "page": 2
+      },
+      {
+        "field": "slot_start",
+        "subject": "6 км",
+        "observed": "2027-02-14 10:25",
+        "baseline": "2027-02-14 10:25",
+        "decision": "unchanged",
+        "evidence": "с. 2: старт на 6 км в 10:25",
+        "slot_code": "6km",
+        "slot_id": 1,
+        "slot_km": 6,
+        "slot_audience": "adult",
+        "slot_relay": false,
+        "page": 2,
+        "fragment": "старт на 6 км в 10:25"
+      },
+      {
+        "field": "slot_start",
+        "subject": "Дневные 15 км",
+        "observed": "2027-02-14 10:30",
+        "baseline": "2027-02-14 10:30",
+        "decision": "unchanged",
+        "evidence": "с. 2: общий старт на 21 км и 15 км в 10:30",
+        "slot_code": "15km",
+        "slot_id": 2,
+        "slot_km": 15,
+        "slot_audience": "adult",
+        "slot_relay": false,
+        "page": 2,
+        "fragment": "общий старт на 21 км и 15 км в 10:30"
+      },
+      {
+        "field": "slot_start",
+        "subject": "21 км",
+        "observed": "2027-02-14 10:30",
+        "baseline": "2027-02-14 10:30",
+        "decision": "unchanged",
+        "evidence": "с. 2: общий старт на 21 км и 15 км в 10:30",
+        "slot_code": "21km",
+        "slot_id": 4,
+        "slot_km": 21,
+        "slot_audience": "adult",
+        "slot_relay": false,
+        "page": 2,
+        "fragment": "общий старт на 21 км и 15 км в 10:30"
+      },
+      {
+        "field": "slot_start",
+        "subject": "Ночные 15 км",
+        "observed": "2027-02-13 22:30",
+        "baseline": "2027-02-13 22:30",
+        "decision": "unchanged",
+        "evidence": "с. 2: Старт на дистанцию Ночного забега, 15 км в 22:30",
+        "slot_code": "b50e26c4-2d56-42db-918b-b86a001bd2ff",
+        "slot_id": 3,
+        "slot_km": 15,
+        "slot_audience": "adult",
+        "slot_relay": false,
+        "page": 2,
+        "fragment": "Старт на дистанцию Ночного забега, 15 км в 22:30"
+      },
+      {
+        "field": "slot_start",
+        "subject": "Детская верста",
+        "observed": "2027-02-14 10:00",
+        "baseline": "2027-02-14 10:00",
+        "decision": "unchanged",
+        "evidence": "с. 2: 1,066 км. «Детская верста» (детский забег) в 10:00",
+        "slot_code": "1km",
+        "slot_id": 5,
+        "slot_km": 1.066,
+        "slot_audience": "kids",
+        "slot_relay": false,
+        "page": 2,
+        "fragment": "1,066 км. «Детская верста» (детский забег) в 10:00"
+      }
+    ]
+  }
+]
