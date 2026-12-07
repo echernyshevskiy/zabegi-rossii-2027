@@ -43,6 +43,8 @@ def changed_fields(before,after):
         if old['dates']!=new['dates']:pairs.append(('date_range',None,old['dates'],new['dates']))
         for sid,slot in old_slots.items():
             target=new_slots[sid]
+            if not {tuple(k) for k in slot.get('legacyKeys',[])} <= {tuple(k) for k in target.get('legacyKeys',[])}:
+                raise ValueError(f'{rid}/{sid}: удалены ключи прежних отметок пользователей')
             for key in ('name','audience','nominalKm','relay'):
                 if slot.get(key)!=target.get(key):raise ValueError(f'{rid}/{sid}: изменена идентичность дистанции ({key})')
             if slot.get('end')!=target.get('end'):raise ValueError(f'{rid}/{sid}: изменение дня окончания требует отдельной проверки')

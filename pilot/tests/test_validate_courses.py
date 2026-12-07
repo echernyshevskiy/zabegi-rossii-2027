@@ -103,3 +103,8 @@ class DraftCourseValidation(TestCase):
              patch('pilot.validate_draft_courses.check_group',return_value=[dict(source='fake',error='timeout',status='error')]),\
              patch('pilot.validate_draft_courses.monitor_documents'):
             self.assertEqual(collect([self.change()],self.b)['status'],'partial')
+    def test_old_browser_marks_cannot_lose_their_keys(self):
+        before={1:dict(id=1,dates=['2027-01-01']*2,slots=[dict(id=1,km=5,legacyKeys=[[5,'']])])}
+        after=deepcopy(before)
+        after[1]['slots'][0]['legacyKeys']=[]
+        with self.assertRaises(ValueError):changed_fields(before,after)
