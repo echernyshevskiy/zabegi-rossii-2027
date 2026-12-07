@@ -19,7 +19,7 @@
           "decision": "candidate",
           "slot_km": 3,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:37.306955+00:00"
+          "checked_at": "2026-12-07T11:40:27.947032+00:00"
         },
         {
           "source": "regulation-3",
@@ -30,14 +30,14 @@
           "decision": "unchanged",
           "slot_km": 3,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:36:53.016847+00:00"
+          "checked_at": "2026-12-07T11:40:40.543949+00:00"
         }
       ],
       "id": "3:slot_start:3",
       "status": "resolved",
       "revision": "db3aa9e419c99cf0f1999dcff979d79bc46e3509dc18f7d7a591c34cdb8b4f02",
       "first_seen": "2026-12-04T16:14:57.987983+00:00",
-      "last_seen": "2026-12-07T11:36:53.016847+00:00",
+      "last_seen": "2026-12-07T11:40:40.543949+00:00",
       "proposed": "2027-01-07 13:10",
       "proposal_evidence": {
         "source": "regulation-3",
@@ -48,7 +48,7 @@
         "decision": "unchanged",
         "slot_km": 3,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:36:53.016847+00:00"
+        "checked_at": "2026-12-07T11:40:40.543949+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -71,14 +71,14 @@
           "decision": "unchanged",
           "slot_km": null,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:36:37.866807+00:00"
+          "checked_at": "2026-12-07T11:40:28.103286+00:00"
         }
       ],
       "id": "4:lineup:event",
       "status": "resolved",
       "revision": "91944fddefca2f244acacb61ce789a2dc98e4ab889730529a088fe8e4a28b6af",
       "first_seen": "2026-12-04T16:14:58.914103+00:00",
-      "last_seen": "2026-12-07T11:36:37.866807+00:00",
+      "last_seen": "2026-12-07T11:40:28.103286+00:00",
       "proposed": "Слоты календаря найдены на площадке",
       "proposal_evidence": {
         "source": "russiarunning-4",
@@ -89,7 +89,7 @@
         "decision": "unchanged",
         "slot_km": null,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:36:37.866807+00:00"
+        "checked_at": "2026-12-07T11:40:28.103286+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -112,7 +112,7 @@
           "decision": "review",
           "slot_km": 7,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:38.108136+00:00"
+          "checked_at": "2026-12-07T11:40:28.896284+00:00"
         },
         {
           "source": "programme-5",
@@ -123,14 +123,14 @@
           "decision": "unchanged",
           "slot_km": 7,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:37:06.889277+00:00"
+          "checked_at": "2026-12-07T11:40:50.881035+00:00"
         }
       ],
       "id": "5:slot_start:snow2027",
       "status": "resolved",
       "revision": "871c14fdbadac916042693bd233641c25c5027d58155abc48268446f940b1cc4",
       "first_seen": "2026-12-04T16:14:59.518716+00:00",
-      "last_seen": "2026-12-07T11:37:06.889277+00:00",
+      "last_seen": "2026-12-07T11:40:50.881035+00:00",
       "proposed": "2027-01-17 13:30",
       "proposal_evidence": {
         "source": "programme-5",
@@ -141,7 +141,7 @@
         "decision": "unchanged",
         "slot_km": 7,
         "slot_relay": false,
-        "checked_at": "2026-12-07T11:37:06.889277+00:00"
+        "checked_at": "2026-12-07T11:40:50.881035+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -164,7 +164,7 @@
           "decision": "review",
           "slot_km": 7,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:38.108136+00:00"
+          "checked_at": "2026-12-07T11:40:28.896284+00:00"
         },
         {
           "source": "programme-5",
@@ -175,14 +175,14 @@
           "decision": "unchanged",
           "slot_km": 7,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:37:06.889277+00:00"
+          "checked_at": "2026-12-07T11:40:50.881035+00:00"
         }
       ],
       "id": "5:slot_start:snow2027dog",
       "status": "resolved",
       "revision": "a33b539b35c6607c38ac31b9f46a091877219499efc978d06e0319d608b25749",
       "first_seen": "2026-12-04T16:14:59.518716+00:00",
-      "last_seen": "2026-12-07T11:37:06.889277+00:00",
+      "last_seen": "2026-12-07T11:40:50.881035+00:00",
       "proposed": "2027-01-17 12:00",
       "proposal_evidence": {
         "source": "programme-5",
@@ -193,7 +193,7 @@
         "decision": "unchanged",
         "slot_km": 7,
         "slot_relay": false,
-        "checked_at": "2026-12-07T11:37:06.889277+00:00"
+        "checked_at": "2026-12-07T11:40:50.881035+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -216,7 +216,7 @@
           "decision": "candidate",
           "slot_km": 0.5,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:38.108136+00:00"
+          "checked_at": "2026-12-07T11:40:28.896284+00:00"
         },
         {
           "source": "programme-5",
@@ -227,14 +227,14 @@
           "decision": "unchanged",
           "slot_km": 0.5,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:37:06.889277+00:00"
+          "checked_at": "2026-12-07T11:40:50.881035+00:00"
         }
       ],
       "id": "5:slot_start:3c4a7b55-235b-44f7-ac12-97bc9d89280f",
       "status": "resolved",
       "revision": "3d72b899b6b67394866c49f5dbb8e9c5cd5adf714a4a736a50f2f32fe223f467",
       "first_seen": "2026-12-04T16:14:59.518716+00:00",
-      "last_seen": "2026-12-07T11:37:06.889277+00:00",
+      "last_seen": "2026-12-07T11:40:50.881035+00:00",
       "proposed": "2027-01-17 11:40",
       "proposal_evidence": {
         "source": "programme-5",
@@ -245,7 +245,7 @@
         "decision": "unchanged",
         "slot_km": 0.5,
         "slot_relay": false,
-        "checked_at": "2026-12-07T11:37:06.889277+00:00"
+        "checked_at": "2026-12-07T11:40:50.881035+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -268,7 +268,7 @@
           "decision": "candidate",
           "slot_km": 20,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:38.432255+00:00"
+          "checked_at": "2026-12-07T11:40:28.928875+00:00"
         },
         {
           "source": "programme-8",
@@ -279,14 +279,14 @@
           "decision": "unchanged",
           "slot_km": 20,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:37:06.924370+00:00"
+          "checked_at": "2026-12-07T11:40:51.339927+00:00"
         }
       ],
       "id": "8:slot_start:storm2027t20",
       "status": "resolved",
       "revision": "566301e4ece93e0f9259e1519c070edcb98be395cba0dea5d07e109efea6eca9",
       "first_seen": "2026-12-04T16:14:59.651568+00:00",
-      "last_seen": "2026-12-07T11:37:06.924370+00:00",
+      "last_seen": "2026-12-07T11:40:51.339927+00:00",
       "proposed": "2027-03-06 12:20",
       "proposal_evidence": {
         "source": "programme-8",
@@ -297,7 +297,7 @@
         "decision": "unchanged",
         "slot_km": 20,
         "slot_relay": false,
-        "checked_at": "2026-12-07T11:37:06.924370+00:00"
+        "checked_at": "2026-12-07T11:40:51.339927+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -320,7 +320,7 @@
           "decision": "candidate",
           "slot_km": 12,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:38.432255+00:00"
+          "checked_at": "2026-12-07T11:40:28.928875+00:00"
         },
         {
           "source": "programme-8",
@@ -331,14 +331,14 @@
           "decision": "unchanged",
           "slot_km": 12,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:37:06.924370+00:00"
+          "checked_at": "2026-12-07T11:40:51.339927+00:00"
         }
       ],
       "id": "8:slot_start:storm2027t12",
       "status": "resolved",
       "revision": "566301e4ece93e0f9259e1519c070edcb98be395cba0dea5d07e109efea6eca9",
       "first_seen": "2026-12-04T16:14:59.651568+00:00",
-      "last_seen": "2026-12-07T11:37:06.924370+00:00",
+      "last_seen": "2026-12-07T11:40:51.339927+00:00",
       "proposed": "2027-03-06 12:20",
       "proposal_evidence": {
         "source": "programme-8",
@@ -349,7 +349,7 @@
         "decision": "unchanged",
         "slot_km": 12,
         "slot_relay": false,
-        "checked_at": "2026-12-07T11:37:06.924370+00:00"
+        "checked_at": "2026-12-07T11:40:51.339927+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -372,7 +372,7 @@
           "decision": "review",
           "slot_km": 7,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:38.432255+00:00"
+          "checked_at": "2026-12-07T11:40:28.928875+00:00"
         },
         {
           "source": "programme-8",
@@ -383,14 +383,14 @@
           "decision": "unchanged",
           "slot_km": 7,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:37:06.924370+00:00"
+          "checked_at": "2026-12-07T11:40:51.339927+00:00"
         }
       ],
       "id": "8:slot_start:storm2027t6",
       "status": "resolved",
       "revision": "f81b41273ac41bcaa5c355190b3b759c82364df69bc20a3f0701a531e7c4ead6",
       "first_seen": "2026-12-04T16:14:59.651568+00:00",
-      "last_seen": "2026-12-07T11:37:06.924370+00:00",
+      "last_seen": "2026-12-07T11:40:51.339927+00:00",
       "proposed": "2027-03-06 12:35",
       "proposal_evidence": {
         "source": "programme-8",
@@ -401,7 +401,7 @@
         "decision": "unchanged",
         "slot_km": 7,
         "slot_relay": false,
-        "checked_at": "2026-12-07T11:37:06.924370+00:00"
+        "checked_at": "2026-12-07T11:40:51.339927+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -424,7 +424,7 @@
           "decision": "observed_only",
           "slot_km": 1,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:38.432255+00:00"
+          "checked_at": "2026-12-07T11:40:28.928875+00:00"
         },
         {
           "source": "programme-8",
@@ -435,14 +435,14 @@
           "decision": "observed_only",
           "slot_km": 1,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:37:06.924370+00:00"
+          "checked_at": "2026-12-07T11:40:51.339927+00:00"
         }
       ],
       "id": "8:slot_start:storm20271km",
       "status": "resolved",
       "revision": "3045e4be03256640b92672d53654f64c3c627ed2a7255fc187325fecb201c184",
       "first_seen": "2026-12-04T16:14:59.651568+00:00",
-      "last_seen": "2026-12-07T11:37:06.924370+00:00",
+      "last_seen": "2026-12-07T11:40:51.339927+00:00",
       "proposed": null,
       "proposal_evidence": {
         "source": "programme-8",
@@ -453,7 +453,7 @@
         "decision": "observed_only",
         "slot_km": 1,
         "slot_relay": false,
-        "checked_at": "2026-12-07T11:37:06.924370+00:00"
+        "checked_at": "2026-12-07T11:40:51.339927+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -476,7 +476,7 @@
           "decision": "candidate",
           "slot_km": 0.5,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:38.432255+00:00"
+          "checked_at": "2026-12-07T11:40:28.928875+00:00"
         },
         {
           "source": "programme-8",
@@ -487,14 +487,14 @@
           "decision": "unchanged",
           "slot_km": 0.5,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:37:06.924370+00:00"
+          "checked_at": "2026-12-07T11:40:51.339927+00:00"
         }
       ],
       "id": "8:slot_start:storm2027500m",
       "status": "resolved",
       "revision": "b7078e812fd31e79e6182d54a89cf8a089f5bb80f61dfedb0fcc93a861646289",
       "first_seen": "2026-12-04T16:14:59.651568+00:00",
-      "last_seen": "2026-12-07T11:37:06.924370+00:00",
+      "last_seen": "2026-12-07T11:40:51.339927+00:00",
       "proposed": "2027-03-06 10:55",
       "proposal_evidence": {
         "source": "programme-8",
@@ -505,7 +505,7 @@
         "decision": "unchanged",
         "slot_km": 0.5,
         "slot_relay": false,
-        "checked_at": "2026-12-07T11:37:06.924370+00:00"
+        "checked_at": "2026-12-07T11:40:51.339927+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -528,7 +528,7 @@
           "decision": "review",
           "slot_km": 7,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:38.432255+00:00"
+          "checked_at": "2026-12-07T11:40:28.928875+00:00"
         },
         {
           "source": "programme-8",
@@ -539,14 +539,14 @@
           "decision": "unchanged",
           "slot_km": 7,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:37:06.924370+00:00"
+          "checked_at": "2026-12-07T11:40:51.339927+00:00"
         }
       ],
       "id": "8:slot_start:strom2027dt",
       "status": "resolved",
       "revision": "03ef93038af0e20b5d76e1492b50d88d460cf249f4d83d038e9fabc55b2bb028",
       "first_seen": "2026-12-04T16:14:59.651568+00:00",
-      "last_seen": "2026-12-07T11:37:06.924370+00:00",
+      "last_seen": "2026-12-07T11:40:51.339927+00:00",
       "proposed": "2027-03-06 12:10",
       "proposal_evidence": {
         "source": "programme-8",
@@ -557,7 +557,7 @@
         "decision": "unchanged",
         "slot_km": 7,
         "slot_relay": false,
-        "checked_at": "2026-12-07T11:37:06.924370+00:00"
+        "checked_at": "2026-12-07T11:40:51.339927+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -580,7 +580,7 @@
           "decision": "review",
           "slot_km": 1,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:38.432255+00:00"
+          "checked_at": "2026-12-07T11:40:28.928875+00:00"
         },
         {
           "source": "programme-8",
@@ -591,14 +591,14 @@
           "decision": "unchanged",
           "slot_km": 1,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:37:06.924370+00:00"
+          "checked_at": "2026-12-07T11:40:51.339927+00:00"
         }
       ],
       "id": "8:slot_start:storm2027morj",
       "status": "resolved",
       "revision": "0299792afd09b72bdfd909d463026659826293869bf0fc3debf49333f3b02e66",
       "first_seen": "2026-12-04T16:14:59.651568+00:00",
-      "last_seen": "2026-12-07T11:37:06.924370+00:00",
+      "last_seen": "2026-12-07T11:40:51.339927+00:00",
       "proposed": "2027-03-06 10:40",
       "proposal_evidence": {
         "source": "programme-8",
@@ -609,7 +609,7 @@
         "decision": "unchanged",
         "slot_km": 1,
         "slot_relay": false,
-        "checked_at": "2026-12-07T11:37:06.924370+00:00"
+        "checked_at": "2026-12-07T11:40:51.339927+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -632,7 +632,7 @@
           "decision": "candidate",
           "slot_km": 11,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:40.226908+00:00"
+          "checked_at": "2026-12-07T11:40:31.161058+00:00"
         },
         {
           "source": "regulation-23",
@@ -643,14 +643,14 @@
           "decision": "unchanged",
           "slot_km": 11,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:36:53.152250+00:00"
+          "checked_at": "2026-12-07T11:40:40.721743+00:00"
         }
       ],
       "id": "23:slot_start:11km",
       "status": "resolved",
       "revision": "e9dccad0660b789c9a14a4e46033fa24e46d0a42ace097a9480afc3a4db1620a",
       "first_seen": "2026-12-04T16:15:01.272702+00:00",
-      "last_seen": "2026-12-07T11:36:53.152250+00:00",
+      "last_seen": "2026-12-07T11:40:40.721743+00:00",
       "proposed": "2027-05-10 11:30",
       "proposal_evidence": {
         "source": "regulation-23",
@@ -661,7 +661,7 @@
         "decision": "unchanged",
         "slot_km": 11,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:36:53.152250+00:00"
+        "checked_at": "2026-12-07T11:40:40.721743+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -684,7 +684,7 @@
           "decision": "candidate",
           "slot_km": 3,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:40.226908+00:00"
+          "checked_at": "2026-12-07T11:40:31.161058+00:00"
         },
         {
           "source": "regulation-23",
@@ -695,14 +695,14 @@
           "decision": "unchanged",
           "slot_km": 3,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:36:53.152250+00:00"
+          "checked_at": "2026-12-07T11:40:40.721743+00:00"
         }
       ],
       "id": "23:slot_start:3km",
       "status": "resolved",
       "revision": "e9dccad0660b789c9a14a4e46033fa24e46d0a42ace097a9480afc3a4db1620a",
       "first_seen": "2026-12-04T16:15:01.272702+00:00",
-      "last_seen": "2026-12-07T11:36:53.152250+00:00",
+      "last_seen": "2026-12-07T11:40:40.721743+00:00",
       "proposed": "2027-05-10 11:30",
       "proposal_evidence": {
         "source": "regulation-23",
@@ -713,7 +713,7 @@
         "decision": "unchanged",
         "slot_km": 3,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:36:53.152250+00:00"
+        "checked_at": "2026-12-07T11:40:40.721743+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -736,7 +736,7 @@
           "decision": "candidate",
           "slot_km": 5,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:42.078859+00:00"
+          "checked_at": "2026-12-07T11:40:32.102789+00:00"
         },
         {
           "source": "regulation-38",
@@ -747,14 +747,14 @@
           "decision": "unchanged",
           "slot_km": 5,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:36:54.246655+00:00"
+          "checked_at": "2026-12-07T11:40:41.260831+00:00"
         }
       ],
       "id": "38:slot_start:5km",
       "status": "resolved",
       "revision": "560a90f8d12dc38f77ce15ebfa6efba3be1aaef0c7524dc14297936ab5119331",
       "first_seen": "2026-12-04T16:15:02.095623+00:00",
-      "last_seen": "2026-12-07T11:36:54.246655+00:00",
+      "last_seen": "2026-12-07T11:40:41.260831+00:00",
       "proposed": "2027-06-26 22:15",
       "proposal_evidence": {
         "source": "regulation-38",
@@ -765,7 +765,7 @@
         "decision": "unchanged",
         "slot_km": 5,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:36:54.246655+00:00"
+        "checked_at": "2026-12-07T11:40:41.260831+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -788,7 +788,7 @@
           "decision": "candidate",
           "slot_km": 10,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:42.078859+00:00"
+          "checked_at": "2026-12-07T11:40:32.102789+00:00"
         },
         {
           "source": "regulation-38",
@@ -799,14 +799,14 @@
           "decision": "unchanged",
           "slot_km": 10,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:36:54.246655+00:00"
+          "checked_at": "2026-12-07T11:40:41.260831+00:00"
         }
       ],
       "id": "38:slot_start:10km",
       "status": "resolved",
       "revision": "5313c900465ea3b2ef0a2c47b7f018cb8458e17111fc0ca18235be77dba50041",
       "first_seen": "2026-12-04T16:15:02.095623+00:00",
-      "last_seen": "2026-12-07T11:36:54.246655+00:00",
+      "last_seen": "2026-12-07T11:40:41.260831+00:00",
       "proposed": "2027-06-26 20:30",
       "proposal_evidence": {
         "source": "regulation-38",
@@ -817,7 +817,7 @@
         "decision": "unchanged",
         "slot_km": 10,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:36:54.246655+00:00"
+        "checked_at": "2026-12-07T11:40:41.260831+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -840,14 +840,14 @@
           "decision": "unchanged",
           "slot_km": null,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:36:42.662221+00:00"
+          "checked_at": "2026-12-07T11:40:32.861606+00:00"
         }
       ],
       "id": "41:lineup:event",
       "status": "resolved",
       "revision": "91944fddefca2f244acacb61ce789a2dc98e4ab889730529a088fe8e4a28b6af",
       "first_seen": "2026-12-04T16:15:02.436778+00:00",
-      "last_seen": "2026-12-07T11:36:42.662221+00:00",
+      "last_seen": "2026-12-07T11:40:32.861606+00:00",
       "proposed": "Слоты календаря найдены на площадке",
       "proposal_evidence": {
         "source": "russiarunning-41",
@@ -858,7 +858,7 @@
         "decision": "unchanged",
         "slot_km": null,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:36:42.662221+00:00"
+        "checked_at": "2026-12-07T11:40:32.861606+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -881,7 +881,7 @@
           "decision": "candidate",
           "slot_km": 10,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:42.774679+00:00"
+          "checked_at": "2026-12-07T11:40:32.872190+00:00"
         },
         {
           "source": "regulation-42",
@@ -892,14 +892,14 @@
           "decision": "unchanged",
           "slot_km": 10,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:36:54.344615+00:00"
+          "checked_at": "2026-12-07T11:40:41.634494+00:00"
         }
       ],
       "id": "42:slot_start:trail10",
       "status": "resolved",
       "revision": "53c7e22f1228b6d2cee3f9b79f9b99e1283b2fc42aa4538e835b0dfc6c33cd13",
       "first_seen": "2026-12-04T16:15:02.664021+00:00",
-      "last_seen": "2026-12-07T11:36:54.344615+00:00",
+      "last_seen": "2026-12-07T11:40:41.634494+00:00",
       "proposed": "2027-07-11 10:15",
       "proposal_evidence": {
         "source": "regulation-42",
@@ -910,7 +910,7 @@
         "decision": "unchanged",
         "slot_km": 10,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:36:54.344615+00:00"
+        "checked_at": "2026-12-07T11:40:41.634494+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -933,7 +933,7 @@
           "decision": "candidate",
           "slot_km": 21.1,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:42.774679+00:00"
+          "checked_at": "2026-12-07T11:40:32.872190+00:00"
         },
         {
           "source": "regulation-42",
@@ -944,14 +944,14 @@
           "decision": "unchanged",
           "slot_km": 21.1,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:36:54.344615+00:00"
+          "checked_at": "2026-12-07T11:40:41.634494+00:00"
         }
       ],
       "id": "42:slot_start:trail21",
       "status": "resolved",
       "revision": "188fe90c518b47e0e8095b5af43297775d86dc8bd09082360357107019746157",
       "first_seen": "2026-12-04T16:15:02.664021+00:00",
-      "last_seen": "2026-12-07T11:36:54.344615+00:00",
+      "last_seen": "2026-12-07T11:40:41.634494+00:00",
       "proposed": "2027-07-11 10:00",
       "proposal_evidence": {
         "source": "regulation-42",
@@ -962,7 +962,7 @@
         "decision": "unchanged",
         "slot_km": 21.1,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:36:54.344615+00:00"
+        "checked_at": "2026-12-07T11:40:41.634494+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -985,14 +985,14 @@
           "decision": "unchanged",
           "slot_km": null,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:36:44.614281+00:00"
+          "checked_at": "2026-12-07T11:40:34.194159+00:00"
         }
       ],
       "id": "58:lineup:event",
       "status": "resolved",
       "revision": "91944fddefca2f244acacb61ce789a2dc98e4ab889730529a088fe8e4a28b6af",
       "first_seen": "2026-12-04T16:15:03.447755+00:00",
-      "last_seen": "2026-12-07T11:36:44.614281+00:00",
+      "last_seen": "2026-12-07T11:40:34.194159+00:00",
       "proposed": "Слоты календаря найдены на площадке",
       "proposal_evidence": {
         "source": "russiarunning-58",
@@ -1003,7 +1003,7 @@
         "decision": "unchanged",
         "slot_km": null,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:36:44.614281+00:00"
+        "checked_at": "2026-12-07T11:40:34.194159+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -1026,7 +1026,7 @@
           "decision": "candidate",
           "slot_km": 3,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:45.847851+00:00"
+          "checked_at": "2026-12-07T11:40:35.203891+00:00"
         },
         {
           "source": "programme-79",
@@ -1037,14 +1037,14 @@
           "decision": "unchanged",
           "slot_km": 3,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:37:07.772261+00:00"
+          "checked_at": "2026-12-07T11:40:51.415716+00:00"
         }
       ],
       "id": "79:slot_start:3km",
       "status": "resolved",
       "revision": "df5ef84d5569023a15a6fefc4a7b605417ec476d5be2ab2df560e1831ec067bf",
       "first_seen": "2026-12-04T16:15:04.086012+00:00",
-      "last_seen": "2026-12-07T11:37:07.772261+00:00",
+      "last_seen": "2026-12-07T11:40:51.415716+00:00",
       "proposed": "2027-10-03 10:40",
       "proposal_evidence": {
         "source": "programme-79",
@@ -1055,7 +1055,7 @@
         "decision": "unchanged",
         "slot_km": 3,
         "slot_relay": false,
-        "checked_at": "2026-12-07T11:37:07.772261+00:00"
+        "checked_at": "2026-12-07T11:40:51.415716+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -1078,14 +1078,14 @@
           "decision": "unchanged",
           "slot_km": null,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:36:45.847851+00:00"
+          "checked_at": "2026-12-07T11:40:35.203891+00:00"
         }
       ],
       "id": "79:lineup:event",
       "status": "resolved",
       "revision": "91944fddefca2f244acacb61ce789a2dc98e4ab889730529a088fe8e4a28b6af",
       "first_seen": "2026-12-04T16:15:04.086012+00:00",
-      "last_seen": "2026-12-07T11:36:45.847851+00:00",
+      "last_seen": "2026-12-07T11:40:35.203891+00:00",
       "proposed": "Слоты календаря найдены на площадке",
       "proposal_evidence": {
         "source": "russiarunning-79",
@@ -1096,7 +1096,7 @@
         "decision": "unchanged",
         "slot_km": null,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:36:45.847851+00:00"
+        "checked_at": "2026-12-07T11:40:35.203891+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -1119,14 +1119,14 @@
           "decision": "unchanged",
           "slot_km": null,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:36:46.546063+00:00"
+          "checked_at": "2026-12-07T11:40:35.921399+00:00"
         }
       ],
       "id": "96:lineup:event",
       "status": "resolved",
       "revision": "91944fddefca2f244acacb61ce789a2dc98e4ab889730529a088fe8e4a28b6af",
       "first_seen": "2026-12-04T16:15:04.330635+00:00",
-      "last_seen": "2026-12-07T11:36:46.546063+00:00",
+      "last_seen": "2026-12-07T11:40:35.921399+00:00",
       "proposed": "Слоты календаря найдены на площадке",
       "proposal_evidence": {
         "source": "russiarunning-96",
@@ -1137,7 +1137,7 @@
         "decision": "unchanged",
         "slot_km": null,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:36:46.546063+00:00"
+        "checked_at": "2026-12-07T11:40:35.921399+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -1166,14 +1166,14 @@
           "decision": "candidate",
           "slot_km": null,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:36:46.870333+00:00"
+          "checked_at": "2026-12-07T11:40:36.510198+00:00"
         }
       ],
       "id": "103:date_range:event",
       "status": "dismissed",
       "revision": "bd37cdf830a6ab1981bc7b6ee920882b38777de4fbc0a0e40ddc12d7c31b1374",
       "first_seen": "2026-12-04T16:15:04.489625+00:00",
-      "last_seen": "2026-12-07T11:36:46.870333+00:00",
+      "last_seen": "2026-12-07T11:40:36.510198+00:00",
       "proposed": [
         "2027-07-15",
         "2027-07-18"
@@ -1190,7 +1190,7 @@
         "decision": "candidate",
         "slot_km": null,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:36:46.870333+00:00"
+        "checked_at": "2026-12-07T11:40:36.510198+00:00"
       },
       "decision_note": "Организатор указывает старт 17 июля 2027.",
       "decision_url": "https://k-run.ru/8_marshrut"
@@ -1219,14 +1219,14 @@
           "decision": "unchanged",
           "slot_km": null,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:36:47.082715+00:00"
+          "checked_at": "2026-12-07T11:40:36.512109+00:00"
         }
       ],
       "id": "107:date_range:event",
       "status": "resolved",
       "revision": "df8220ae717abc7f147cf0a23be8467a308b9774d08f5f3df8f76dc4338f8aa2",
       "first_seen": "2026-12-04T16:15:04.660692+00:00",
-      "last_seen": "2026-12-07T11:36:47.082715+00:00",
+      "last_seen": "2026-12-07T11:40:36.512109+00:00",
       "proposed": [
         "2027-08-22",
         "2027-08-22"
@@ -1243,7 +1243,7 @@
         "decision": "unchanged",
         "slot_km": null,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:36:47.082715+00:00"
+        "checked_at": "2026-12-07T11:40:36.512109+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -1266,14 +1266,14 @@
           "decision": "unchanged",
           "slot_km": null,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:36:47.082715+00:00"
+          "checked_at": "2026-12-07T11:40:36.512109+00:00"
         }
       ],
       "id": "107:lineup:event",
       "status": "resolved",
       "revision": "91944fddefca2f244acacb61ce789a2dc98e4ab889730529a088fe8e4a28b6af",
       "first_seen": "2026-12-04T16:15:04.660692+00:00",
-      "last_seen": "2026-12-07T11:36:47.082715+00:00",
+      "last_seen": "2026-12-07T11:40:36.512109+00:00",
       "proposed": "Слоты календаря найдены на площадке",
       "proposal_evidence": {
         "source": "russiarunning-107",
@@ -1284,7 +1284,7 @@
         "decision": "unchanged",
         "slot_km": null,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:36:47.082715+00:00"
+        "checked_at": "2026-12-07T11:40:36.512109+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -1307,7 +1307,7 @@
           "decision": "candidate",
           "slot_km": 1,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:47.619235+00:00"
+          "checked_at": "2026-12-07T11:40:37.086446+00:00"
         },
         {
           "source": "regulation-111",
@@ -1318,14 +1318,14 @@
           "decision": "unchanged",
           "slot_km": 1,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:36:55.512706+00:00"
+          "checked_at": "2026-12-07T11:40:42.195926+00:00"
         }
       ],
       "id": "111:slot_start:detskaya",
       "status": "resolved",
       "revision": "991332e979ac93e610bf486d72b3d976bc30adacbeec4dd3fe97cb7edaa0e7f4",
       "first_seen": "2026-12-04T16:15:04.964280+00:00",
-      "last_seen": "2026-12-07T11:36:55.512706+00:00",
+      "last_seen": "2026-12-07T11:40:42.195926+00:00",
       "proposed": "2027-01-06 14:30",
       "proposal_evidence": {
         "source": "regulation-111",
@@ -1336,7 +1336,7 @@
         "decision": "unchanged",
         "slot_km": 1,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:36:55.512706+00:00"
+        "checked_at": "2026-12-07T11:40:42.195926+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -1359,14 +1359,14 @@
           "decision": "unchanged",
           "slot_km": 12,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:48.132991+00:00"
+          "checked_at": "2026-12-07T11:40:37.256054+00:00"
         }
       ],
       "id": "113:slot_start:zima2025",
       "status": "resolved",
       "revision": "99d778cd91aa08c6b716793a4f22939b73a6475f3aa019dcf78b628ae00b9ded",
       "first_seen": "2026-12-04T16:15:05.238855+00:00",
-      "last_seen": "2026-12-07T11:36:48.132991+00:00",
+      "last_seen": "2026-12-07T11:40:37.256054+00:00",
       "proposed": "2027-01-07 09:00",
       "proposal_evidence": {
         "source": "russiarunning-113",
@@ -1377,7 +1377,7 @@
         "decision": "unchanged",
         "slot_km": 12,
         "slot_relay": false,
-        "checked_at": "2026-12-07T11:36:48.132991+00:00"
+        "checked_at": "2026-12-07T11:40:37.256054+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -1400,14 +1400,14 @@
           "decision": "unchanged",
           "slot_km": null,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:36:48.132991+00:00"
+          "checked_at": "2026-12-07T11:40:37.256054+00:00"
         }
       ],
       "id": "113:lineup:event",
       "status": "resolved",
       "revision": "91944fddefca2f244acacb61ce789a2dc98e4ab889730529a088fe8e4a28b6af",
       "first_seen": "2026-12-04T16:15:05.238855+00:00",
-      "last_seen": "2026-12-07T11:36:48.132991+00:00",
+      "last_seen": "2026-12-07T11:40:37.256054+00:00",
       "proposed": "Слоты календаря найдены на площадке",
       "proposal_evidence": {
         "source": "russiarunning-113",
@@ -1418,7 +1418,7 @@
         "decision": "unchanged",
         "slot_km": null,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:36:48.132991+00:00"
+        "checked_at": "2026-12-07T11:40:37.256054+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -1436,30 +1436,41 @@
           "source": "russiarunning-novgorod",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVGORODICE2027",
           "value": "2027-02-14 10:00",
-          "evidence": "21km: 21 км, raceDate=2027-02-14T10:00:00",
+          "evidence": "На площадке указано общее время, актуальная программа положения задаёт 10:25 для 6 км и 10:30 для дневных 15/21 км.",
           "rank": 1,
-          "decision": "candidate",
+          "decision": "ignored",
           "slot_km": 21,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:48.235981+00:00"
+          "checked_at": "2026-12-07T11:40:37.634083+00:00"
+        },
+        {
+          "source": "regulation-116",
+          "url": "https://reg.russiarunning.com/file/3aec38fa-59da-4f10-a53c-7f097fa3d4ef/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20Novgorod%20ICE-2027.pdf/download",
+          "value": "2027-02-14 10:30",
+          "evidence": "Сверено по программе положения 2027 года",
+          "rank": 3,
+          "decision": "unchanged",
+          "slot_km": 21,
+          "slot_relay": null,
+          "checked_at": "2026-12-07T11:40:39.123220+00:00"
         }
       ],
       "id": "116:slot_start:21km",
-      "status": "pending",
-      "revision": "0bd7116188fab33e803c81f66c1d8b560334dea422d003efab96859d0e17d8f6",
+      "status": "resolved",
+      "revision": "66fb9b61d78b2e1f7ee5c176dbb625fba7a683280c4008dcfd36e17098f9d2ae",
       "first_seen": "2026-12-04T16:15:05.263447+00:00",
-      "last_seen": "2026-12-07T11:36:48.235981+00:00",
-      "proposed": "2027-02-14 10:00",
+      "last_seen": "2026-12-07T11:40:39.123220+00:00",
+      "proposed": "2027-02-14 10:30",
       "proposal_evidence": {
-        "source": "russiarunning-novgorod",
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVGORODICE2027",
-        "value": "2027-02-14 10:00",
-        "evidence": "21km: 21 км, raceDate=2027-02-14T10:00:00",
-        "rank": 1,
-        "decision": "candidate",
+        "source": "regulation-116",
+        "url": "https://reg.russiarunning.com/file/3aec38fa-59da-4f10-a53c-7f097fa3d4ef/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20Novgorod%20ICE-2027.pdf/download",
+        "value": "2027-02-14 10:30",
+        "evidence": "Сверено по программе положения 2027 года",
+        "rank": 3,
+        "decision": "unchanged",
         "slot_km": 21,
-        "slot_relay": false,
-        "checked_at": "2026-12-07T11:36:48.235981+00:00"
+        "slot_relay": null,
+        "checked_at": "2026-12-07T11:40:39.123220+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -1477,30 +1488,41 @@
           "source": "russiarunning-novgorod",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVGORODICE2027",
           "value": "2027-02-14 10:00",
-          "evidence": "15km: 15 км, raceDate=2027-02-14T10:00:00",
+          "evidence": "На площадке указано общее время, актуальная программа положения задаёт 10:25 для 6 км и 10:30 для дневных 15/21 км.",
           "rank": 1,
-          "decision": "candidate",
+          "decision": "ignored",
           "slot_km": 15,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:48.235981+00:00"
+          "checked_at": "2026-12-07T11:40:37.634083+00:00"
+        },
+        {
+          "source": "regulation-116",
+          "url": "https://reg.russiarunning.com/file/3aec38fa-59da-4f10-a53c-7f097fa3d4ef/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20Novgorod%20ICE-2027.pdf/download",
+          "value": "2027-02-14 10:30",
+          "evidence": "Сверено по программе положения 2027 года",
+          "rank": 3,
+          "decision": "unchanged",
+          "slot_km": 15,
+          "slot_relay": null,
+          "checked_at": "2026-12-07T11:40:39.123220+00:00"
         }
       ],
       "id": "116:slot_start:15km",
-      "status": "pending",
-      "revision": "0bd7116188fab33e803c81f66c1d8b560334dea422d003efab96859d0e17d8f6",
+      "status": "resolved",
+      "revision": "66fb9b61d78b2e1f7ee5c176dbb625fba7a683280c4008dcfd36e17098f9d2ae",
       "first_seen": "2026-12-04T16:15:05.263447+00:00",
-      "last_seen": "2026-12-07T11:36:48.235981+00:00",
-      "proposed": "2027-02-14 10:00",
+      "last_seen": "2026-12-07T11:40:39.123220+00:00",
+      "proposed": "2027-02-14 10:30",
       "proposal_evidence": {
-        "source": "russiarunning-novgorod",
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVGORODICE2027",
-        "value": "2027-02-14 10:00",
-        "evidence": "15km: 15 км, raceDate=2027-02-14T10:00:00",
-        "rank": 1,
-        "decision": "candidate",
+        "source": "regulation-116",
+        "url": "https://reg.russiarunning.com/file/3aec38fa-59da-4f10-a53c-7f097fa3d4ef/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20Novgorod%20ICE-2027.pdf/download",
+        "value": "2027-02-14 10:30",
+        "evidence": "Сверено по программе положения 2027 года",
+        "rank": 3,
+        "decision": "unchanged",
         "slot_km": 15,
-        "slot_relay": false,
-        "checked_at": "2026-12-07T11:36:48.235981+00:00"
+        "slot_relay": null,
+        "checked_at": "2026-12-07T11:40:39.123220+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -1518,30 +1540,41 @@
           "source": "russiarunning-novgorod",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVGORODICE2027",
           "value": "2027-02-14 10:00",
-          "evidence": "6km: 6 км, raceDate=2027-02-14T10:00:00",
+          "evidence": "На площадке указано общее время, актуальная программа положения задаёт 10:25 для 6 км и 10:30 для дневных 15/21 км.",
           "rank": 1,
-          "decision": "candidate",
+          "decision": "ignored",
           "slot_km": 6,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:48.235981+00:00"
+          "checked_at": "2026-12-07T11:40:37.634083+00:00"
+        },
+        {
+          "source": "regulation-116",
+          "url": "https://reg.russiarunning.com/file/3aec38fa-59da-4f10-a53c-7f097fa3d4ef/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20Novgorod%20ICE-2027.pdf/download",
+          "value": "2027-02-14 10:25",
+          "evidence": "Сверено по программе положения 2027 года",
+          "rank": 3,
+          "decision": "unchanged",
+          "slot_km": 6,
+          "slot_relay": null,
+          "checked_at": "2026-12-07T11:40:39.123220+00:00"
         }
       ],
       "id": "116:slot_start:6km",
-      "status": "pending",
-      "revision": "22af19da978ab1f3dc601c3f266bba89b94eb6e75b13c189012e44d6294e7195",
+      "status": "resolved",
+      "revision": "bf04c5e51107e337a11332642dfd912ae4aa3d6f452d16c967a9b287d16f656c",
       "first_seen": "2026-12-04T16:15:05.263447+00:00",
-      "last_seen": "2026-12-07T11:36:48.235981+00:00",
-      "proposed": "2027-02-14 10:00",
+      "last_seen": "2026-12-07T11:40:39.123220+00:00",
+      "proposed": "2027-02-14 10:25",
       "proposal_evidence": {
-        "source": "russiarunning-novgorod",
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVGORODICE2027",
-        "value": "2027-02-14 10:00",
-        "evidence": "6km: 6 км, raceDate=2027-02-14T10:00:00",
-        "rank": 1,
-        "decision": "candidate",
+        "source": "regulation-116",
+        "url": "https://reg.russiarunning.com/file/3aec38fa-59da-4f10-a53c-7f097fa3d4ef/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20Novgorod%20ICE-2027.pdf/download",
+        "value": "2027-02-14 10:25",
+        "evidence": "Сверено по программе положения 2027 года",
+        "rank": 3,
+        "decision": "unchanged",
         "slot_km": 6,
-        "slot_relay": false,
-        "checked_at": "2026-12-07T11:36:48.235981+00:00"
+        "slot_relay": null,
+        "checked_at": "2026-12-07T11:40:39.123220+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -1564,14 +1597,14 @@
           "decision": "unchanged",
           "slot_km": null,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:36:48.751520+00:00"
+          "checked_at": "2026-12-07T11:40:37.832409+00:00"
         }
       ],
       "id": "119:lineup:event",
       "status": "resolved",
       "revision": "91944fddefca2f244acacb61ce789a2dc98e4ab889730529a088fe8e4a28b6af",
       "first_seen": "2026-12-04T16:15:05.545325+00:00",
-      "last_seen": "2026-12-07T11:36:48.751520+00:00",
+      "last_seen": "2026-12-07T11:40:37.832409+00:00",
       "proposed": "Слоты календаря найдены на площадке",
       "proposal_evidence": {
         "source": "russiarunning-119",
@@ -1582,7 +1615,7 @@
         "decision": "unchanged",
         "slot_km": null,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:36:48.751520+00:00"
+        "checked_at": "2026-12-07T11:40:37.832409+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -1605,7 +1638,7 @@
           "decision": "candidate",
           "slot_km": 10,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:49.463474+00:00"
+          "checked_at": "2026-12-07T11:40:37.847842+00:00"
         },
         {
           "source": "regulation-120",
@@ -1616,14 +1649,14 @@
           "decision": "unchanged",
           "slot_km": 10,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:36:51.847585+00:00"
+          "checked_at": "2026-12-07T11:40:39.773038+00:00"
         }
       ],
       "id": "120:slot_start:2571f733-549b-4ab2-b90b-0c6db6722f47",
       "status": "resolved",
       "revision": "31c190dedcb1c8d031919a1d1049fc4a0ec8092e73eb47d83b5c743ceed5d1e0",
       "first_seen": "2026-12-04T16:15:05.680911+00:00",
-      "last_seen": "2026-12-07T11:36:51.847585+00:00",
+      "last_seen": "2026-12-07T11:40:39.773038+00:00",
       "proposed": "2027-07-18 11:00",
       "proposal_evidence": {
         "source": "regulation-120",
@@ -1634,7 +1667,7 @@
         "decision": "unchanged",
         "slot_km": 10,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:36:51.847585+00:00"
+        "checked_at": "2026-12-07T11:40:39.773038+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -1657,14 +1690,14 @@
           "decision": "ignored",
           "slot_km": 42.2,
           "slot_relay": true,
-          "checked_at": "2026-12-07T11:36:50.001113+00:00"
+          "checked_at": "2026-12-07T11:40:38.420541+00:00"
         }
       ],
       "id": "123:slot_start:teamsrun",
       "status": "resolved",
       "revision": "da113e92722cfa62d284c2b7f8628fb77c346a761c363f57fcb5307cf652158e",
       "first_seen": "2026-12-04T16:15:06.199271+00:00",
-      "last_seen": "2026-12-07T11:36:50.001113+00:00",
+      "last_seen": "2026-12-07T11:40:38.420541+00:00",
       "proposed": "2027-10-10 07:00",
       "proposal_evidence": {
         "source": "russiarunning-123",
@@ -1675,7 +1708,7 @@
         "decision": "ignored",
         "slot_km": 42.2,
         "slot_relay": true,
-        "checked_at": "2026-12-07T11:36:50.001113+00:00"
+        "checked_at": "2026-12-07T11:40:38.420541+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -1698,14 +1731,14 @@
           "decision": "ignored",
           "slot_km": 42.2,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:50.001113+00:00"
+          "checked_at": "2026-12-07T11:40:38.420541+00:00"
         }
       ],
       "id": "123:slot_start:42km",
       "status": "resolved",
       "revision": "7875c505073280e71eec34713e412640e82bcfa94c356268aaeea86fb781bcad",
       "first_seen": "2026-12-04T16:15:06.199271+00:00",
-      "last_seen": "2026-12-07T11:36:50.001113+00:00",
+      "last_seen": "2026-12-07T11:40:38.420541+00:00",
       "proposed": "2027-10-10 07:00",
       "proposal_evidence": {
         "source": "russiarunning-123",
@@ -1716,7 +1749,7 @@
         "decision": "ignored",
         "slot_km": 42.2,
         "slot_relay": false,
-        "checked_at": "2026-12-07T11:36:50.001113+00:00"
+        "checked_at": "2026-12-07T11:40:38.420541+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -1739,14 +1772,14 @@
           "decision": "ignored",
           "slot_km": 31.7,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:50.001113+00:00"
+          "checked_at": "2026-12-07T11:40:38.420541+00:00"
         }
       ],
       "id": "123:slot_start:tri_desytki",
       "status": "resolved",
       "revision": "7875c505073280e71eec34713e412640e82bcfa94c356268aaeea86fb781bcad",
       "first_seen": "2026-12-04T16:15:06.199271+00:00",
-      "last_seen": "2026-12-07T11:36:50.001113+00:00",
+      "last_seen": "2026-12-07T11:40:38.420541+00:00",
       "proposed": "2027-10-10 07:00",
       "proposal_evidence": {
         "source": "russiarunning-123",
@@ -1757,7 +1790,7 @@
         "decision": "ignored",
         "slot_km": 31.7,
         "slot_relay": false,
-        "checked_at": "2026-12-07T11:36:50.001113+00:00"
+        "checked_at": "2026-12-07T11:40:38.420541+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -1780,14 +1813,14 @@
           "decision": "ignored",
           "slot_km": 21.1,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:50.001113+00:00"
+          "checked_at": "2026-12-07T11:40:38.420541+00:00"
         }
       ],
       "id": "123:slot_start:21km",
       "status": "resolved",
       "revision": "c68690a0240ad4a2ed5c6312f226a3858d69cd1cf9ba9df0157c96b6779608b7",
       "first_seen": "2026-12-04T16:15:06.199271+00:00",
-      "last_seen": "2026-12-07T11:36:50.001113+00:00",
+      "last_seen": "2026-12-07T11:40:38.420541+00:00",
       "proposed": "2027-10-10 07:00",
       "proposal_evidence": {
         "source": "russiarunning-123",
@@ -1798,7 +1831,7 @@
         "decision": "ignored",
         "slot_km": 21.1,
         "slot_relay": false,
-        "checked_at": "2026-12-07T11:36:50.001113+00:00"
+        "checked_at": "2026-12-07T11:40:38.420541+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -1821,14 +1854,14 @@
           "decision": "ignored",
           "slot_km": 10,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:50.001113+00:00"
+          "checked_at": "2026-12-07T11:40:38.420541+00:00"
         }
       ],
       "id": "123:slot_start:10km",
       "status": "resolved",
       "revision": "9b27749829464cb884fad3e4c5eeeb8e54359c177b1ffed87bdb2e5031e1743f",
       "first_seen": "2026-12-04T16:15:06.199271+00:00",
-      "last_seen": "2026-12-07T11:36:50.001113+00:00",
+      "last_seen": "2026-12-07T11:40:38.420541+00:00",
       "proposed": "2027-10-10 07:00",
       "proposal_evidence": {
         "source": "russiarunning-123",
@@ -1839,7 +1872,7 @@
         "decision": "ignored",
         "slot_km": 10,
         "slot_relay": false,
-        "checked_at": "2026-12-07T11:36:50.001113+00:00"
+        "checked_at": "2026-12-07T11:40:38.420541+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -1862,14 +1895,14 @@
           "decision": "ignored",
           "slot_km": 4.7,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:50.001113+00:00"
+          "checked_at": "2026-12-07T11:40:38.420541+00:00"
         }
       ],
       "id": "123:slot_start:5km",
       "status": "resolved",
       "revision": "bace9215f77eabbadd66d6ecffe97852dc00515d93547700480dd73178d093fe",
       "first_seen": "2026-12-04T16:15:06.199271+00:00",
-      "last_seen": "2026-12-07T11:36:50.001113+00:00",
+      "last_seen": "2026-12-07T11:40:38.420541+00:00",
       "proposed": "2027-10-09 07:00",
       "proposal_evidence": {
         "source": "russiarunning-123",
@@ -1880,7 +1913,7 @@
         "decision": "ignored",
         "slot_km": 4.7,
         "slot_relay": false,
-        "checked_at": "2026-12-07T11:36:50.001113+00:00"
+        "checked_at": "2026-12-07T11:40:38.420541+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -1903,14 +1936,14 @@
           "decision": "ignored",
           "slot_km": 2.6,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:50.001113+00:00"
+          "checked_at": "2026-12-07T11:40:38.420541+00:00"
         }
       ],
       "id": "123:slot_start:2km",
       "status": "resolved",
       "revision": "4d89ce84befee2de0d3a1449977ec9fe4f6cdb4292bfca252b778d4cc200b589",
       "first_seen": "2026-12-04T16:15:06.199271+00:00",
-      "last_seen": "2026-12-07T11:36:50.001113+00:00",
+      "last_seen": "2026-12-07T11:40:38.420541+00:00",
       "proposed": "2027-10-09 07:00",
       "proposal_evidence": {
         "source": "russiarunning-123",
@@ -1921,7 +1954,7 @@
         "decision": "ignored",
         "slot_km": 2.6,
         "slot_relay": false,
-        "checked_at": "2026-12-07T11:36:50.001113+00:00"
+        "checked_at": "2026-12-07T11:40:38.420541+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -1944,14 +1977,14 @@
           "decision": "ignored",
           "slot_km": 0.5,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:50.001113+00:00"
+          "checked_at": "2026-12-07T11:40:38.420541+00:00"
         }
       ],
       "id": "123:slot_start:deti_7-10",
       "status": "resolved",
       "revision": "42d007019a4415d328144ab5e3703d2211548fd35e4d227ebeef8d515a68551e",
       "first_seen": "2026-12-04T16:15:06.199271+00:00",
-      "last_seen": "2026-12-07T11:36:50.001113+00:00",
+      "last_seen": "2026-12-07T11:40:38.420541+00:00",
       "proposed": "2027-10-09 07:00",
       "proposal_evidence": {
         "source": "russiarunning-123",
@@ -1962,7 +1995,7 @@
         "decision": "ignored",
         "slot_km": 0.5,
         "slot_relay": false,
-        "checked_at": "2026-12-07T11:36:50.001113+00:00"
+        "checked_at": "2026-12-07T11:40:38.420541+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -1985,14 +2018,14 @@
           "decision": "ignored",
           "slot_km": 0.5,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:50.001113+00:00"
+          "checked_at": "2026-12-07T11:40:38.420541+00:00"
         }
       ],
       "id": "123:slot_start:deti_3-6",
       "status": "resolved",
       "revision": "42d007019a4415d328144ab5e3703d2211548fd35e4d227ebeef8d515a68551e",
       "first_seen": "2026-12-04T16:15:06.199271+00:00",
-      "last_seen": "2026-12-07T11:36:50.001113+00:00",
+      "last_seen": "2026-12-07T11:40:38.420541+00:00",
       "proposed": "2027-10-09 07:00",
       "proposal_evidence": {
         "source": "russiarunning-123",
@@ -2003,7 +2036,7 @@
         "decision": "ignored",
         "slot_km": 0.5,
         "slot_relay": false,
-        "checked_at": "2026-12-07T11:36:50.001113+00:00"
+        "checked_at": "2026-12-07T11:40:38.420541+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -2026,14 +2059,14 @@
           "decision": "unchanged",
           "slot_km": null,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:36:50.016260+00:00"
+          "checked_at": "2026-12-07T11:40:38.802224+00:00"
         }
       ],
       "id": "128:lineup:event",
       "status": "resolved",
       "revision": "91944fddefca2f244acacb61ce789a2dc98e4ab889730529a088fe8e4a28b6af",
       "first_seen": "2026-12-04T16:15:06.276730+00:00",
-      "last_seen": "2026-12-07T11:36:50.016260+00:00",
+      "last_seen": "2026-12-07T11:40:38.802224+00:00",
       "proposed": "Слоты календаря найдены на площадке",
       "proposal_evidence": {
         "source": "russiarunning-128",
@@ -2044,7 +2077,7 @@
         "decision": "unchanged",
         "slot_km": null,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:36:50.016260+00:00"
+        "checked_at": "2026-12-07T11:40:38.802224+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -2067,14 +2100,14 @@
           "value": "2027-07-29",
           "rank": 0,
           "evidence": "Ергаки · 10 км , 23 км , 42 км , 7 км · SkyRunFest",
-          "checked_at": "2026-12-07T11:36:34.353682+00:00"
+          "checked_at": "2026-12-07T11:40:26.490173+00:00"
         }
       ],
       "id": "discovery:13671077b66a29874a25",
       "status": "pending",
       "revision": "8abd91c32f84321a85ee2fec046f5f6bae2b7dac93a6be339e31734fbbb6018c",
       "first_seen": "2026-12-04T16:14:57.620395+00:00",
-      "last_seen": "2026-12-07T11:36:34.353682+00:00",
+      "last_seen": "2026-12-07T11:40:26.490173+00:00",
       "proposed": "2027-07-29",
       "proposal_evidence": {
         "source": "marathonec",
@@ -2082,7 +2115,7 @@
         "value": "2027-07-29",
         "rank": 0,
         "evidence": "Ергаки · 10 км , 23 км , 42 км , 7 км · SkyRunFest",
-        "checked_at": "2026-12-07T11:36:34.353682+00:00"
+        "checked_at": "2026-12-07T11:40:26.490173+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -2105,14 +2138,14 @@
           "value": "2027-02-21",
           "rank": 0,
           "evidence": "Берёзово · 12 км , 22 км , 40 км , 5 км · Ladoga Winter Trail",
-          "checked_at": "2026-12-07T11:36:34.353682+00:00"
+          "checked_at": "2026-12-07T11:40:26.490173+00:00"
         }
       ],
       "id": "discovery:69f59c273b6e669ac32a",
       "status": "dismissed",
       "revision": "4cd47b96de87d2dba53ce84d9e467c1f33d70fe84aa44e88777649e6716ef2da",
       "first_seen": "2026-12-04T16:14:57.620395+00:00",
-      "last_seen": "2026-12-07T11:36:34.353682+00:00",
+      "last_seen": "2026-12-07T11:40:26.490173+00:00",
       "proposed": "2027-02-21",
       "proposal_evidence": {
         "source": "marathonec",
@@ -2120,7 +2153,7 @@
         "value": "2027-02-21",
         "rank": 0,
         "evidence": "Берёзово · 12 км , 22 км , 40 км , 5 км · Ladoga Winter Trail",
-        "checked_at": "2026-12-07T11:36:34.353682+00:00"
+        "checked_at": "2026-12-07T11:40:26.490173+00:00"
       },
       "decision_note": "Организатор подтвердил 14 февраля 2027.",
       "decision_url": "https://startrail.ru/lwtrail"
@@ -2143,14 +2176,14 @@
           "value": "2027-08-01",
           "rank": 0,
           "evidence": "Терскол · 100 км · Alpindustria Elbrus World Race",
-          "checked_at": "2026-12-07T11:36:34.353682+00:00"
+          "checked_at": "2026-12-07T11:40:26.490173+00:00"
         }
       ],
       "id": "discovery:482d9673cfee5de391f9",
       "status": "dismissed",
       "revision": "f5e746abda336f8ea35c7c3fa85b97dc8bdd4e9c522564c6506cd4b5eff005aa",
       "first_seen": "2026-12-04T16:14:57.620395+00:00",
-      "last_seen": "2026-12-07T11:36:34.353682+00:00",
+      "last_seen": "2026-12-07T11:40:26.490173+00:00",
       "proposed": "2027-08-01",
       "proposal_evidence": {
         "source": "marathonec",
@@ -2158,7 +2191,7 @@
         "value": "2027-08-01",
         "rank": 0,
         "evidence": "Терскол · 100 км · Alpindustria Elbrus World Race",
-        "checked_at": "2026-12-07T11:36:34.353682+00:00"
+        "checked_at": "2026-12-07T11:40:26.490173+00:00"
       },
       "decision_note": "Положение указывает старт 30 июля и резервные дни 31 июля и 1 августа.",
       "decision_url": "https://www.elbrusworldrace.com/rules-2027/"
@@ -2181,14 +2214,14 @@
           "value": "2027-08-16",
           "rank": 0,
           "evidence": "Красноярск · 101 км , 167 км , 22 км , 39 км , 4.8 км , 73 км · Большой Енисейский трейл",
-          "checked_at": "2026-12-07T11:36:34.353682+00:00"
+          "checked_at": "2026-12-07T11:40:26.490173+00:00"
         }
       ],
       "id": "discovery:922c7954216ccfe7a61d",
       "status": "pending",
       "revision": "06610467ab8be22e9c9804aab13d9a8a4a4e043eff7b89f8389be52d94e2868a",
       "first_seen": "2026-12-04T16:14:57.620395+00:00",
-      "last_seen": "2026-12-07T11:36:34.353682+00:00",
+      "last_seen": "2026-12-07T11:40:26.490173+00:00",
       "proposed": "2027-08-16",
       "proposal_evidence": {
         "source": "marathonec",
@@ -2196,7 +2229,7 @@
         "value": "2027-08-16",
         "rank": 0,
         "evidence": "Красноярск · 101 км , 167 км , 22 км , 39 км , 4.8 км , 73 км · Большой Енисейский трейл",
-        "checked_at": "2026-12-07T11:36:34.353682+00:00"
+        "checked_at": "2026-12-07T11:40:26.490173+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -2216,14 +2249,14 @@
           "value": "2027-07-17",
           "rank": 0,
           "evidence": "Карабаш · 10 км , 15 км , 21 км , 25 км , 45 км , 5 км · Марафон.Карабаш · шоссе, Марафон.Карабаш · трейл",
-          "checked_at": "2026-12-07T11:36:34.353682+00:00"
+          "checked_at": "2026-12-07T11:40:26.490173+00:00"
         }
       ],
       "id": "discovery:577e5e1f3bcd71f92c04",
       "status": "pending",
       "revision": "103d8876aab93d46b4c505eb3d44f68648dc8cb1f1f6641206318ec325a1056f",
       "first_seen": "2026-12-04T16:14:57.620395+00:00",
-      "last_seen": "2026-12-07T11:36:34.353682+00:00",
+      "last_seen": "2026-12-07T11:40:26.490173+00:00",
       "proposed": "2027-07-17",
       "proposal_evidence": {
         "source": "marathonec",
@@ -2231,7 +2264,7 @@
         "value": "2027-07-17",
         "rank": 0,
         "evidence": "Карабаш · 10 км , 15 км , 21 км , 25 км , 45 км , 5 км · Марафон.Карабаш · шоссе, Марафон.Карабаш · трейл",
-        "checked_at": "2026-12-07T11:36:34.353682+00:00"
+        "checked_at": "2026-12-07T11:40:26.490173+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -2254,14 +2287,14 @@
           "decision": "candidate",
           "slot_km": 5,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:36:59.759519+00:00"
+          "checked_at": "2026-12-07T11:40:45.170510+00:00"
         }
       ],
       "id": "15:price_rub:5",
       "status": "pending",
       "revision": "e7351dcde25ab9c669ace32837c16079f4688d70c2bd40f077e72a3e92cacc52",
       "first_seen": "2026-12-04T20:17:37.447630+00:00",
-      "last_seen": "2026-12-07T11:36:59.759519+00:00",
+      "last_seen": "2026-12-07T11:40:45.170510+00:00",
       "proposed": 1950,
       "proposal_evidence": {
         "source": "myrace-15",
@@ -2272,7 +2305,7 @@
         "decision": "candidate",
         "slot_km": 5,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:36:59.759519+00:00"
+        "checked_at": "2026-12-07T11:40:45.170510+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -2295,14 +2328,14 @@
           "decision": "candidate",
           "slot_km": 10,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:36:59.759519+00:00"
+          "checked_at": "2026-12-07T11:40:45.170510+00:00"
         }
       ],
       "id": "15:price_rub:10",
       "status": "pending",
       "revision": "a057cc00db2aad7482be5284affcc054ca40b4c8b8d5412860ff921349062099",
       "first_seen": "2026-12-04T20:17:37.447630+00:00",
-      "last_seen": "2026-12-07T11:36:59.759519+00:00",
+      "last_seen": "2026-12-07T11:40:45.170510+00:00",
       "proposed": 2250,
       "proposal_evidence": {
         "source": "myrace-15",
@@ -2313,7 +2346,7 @@
         "decision": "candidate",
         "slot_km": 10,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:36:59.759519+00:00"
+        "checked_at": "2026-12-07T11:40:45.170510+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -2336,14 +2369,14 @@
           "decision": "candidate",
           "slot_km": 21.1,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:36:59.759519+00:00"
+          "checked_at": "2026-12-07T11:40:45.170510+00:00"
         }
       ],
       "id": "15:price_rub:21.1",
       "status": "pending",
       "revision": "5e55b00fb2be380c2ff206d538ad2c5ed2a2aba90505bb44b0ad1fd9608b425f",
       "first_seen": "2026-12-04T20:17:37.447630+00:00",
-      "last_seen": "2026-12-07T11:36:59.759519+00:00",
+      "last_seen": "2026-12-07T11:40:45.170510+00:00",
       "proposed": 2550,
       "proposal_evidence": {
         "source": "myrace-15",
@@ -2354,7 +2387,7 @@
         "decision": "candidate",
         "slot_km": 21.1,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:36:59.759519+00:00"
+        "checked_at": "2026-12-07T11:40:45.170510+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -2374,14 +2407,14 @@
           "value": "2027-01-01",
           "rank": 1,
           "evidence": "Армавир",
-          "checked_at": "2026-12-07T11:36:36.253365+00:00"
+          "checked_at": "2026-12-07T11:40:26.826510+00:00"
         }
       ],
       "id": "discovery:4a51c816cea02af1ec96",
       "status": "pending",
       "revision": "49f87faedae6c4c53520514f70153454dce523d3f170ea63aec2364203e735a3",
       "first_seen": "2026-12-04T20:17:12.472833+00:00",
-      "last_seen": "2026-12-07T11:36:36.253365+00:00",
+      "last_seen": "2026-12-07T11:40:26.826510+00:00",
       "proposed": "2027-01-01",
       "proposal_evidence": {
         "source": "myrace-index",
@@ -2389,7 +2422,7 @@
         "value": "2027-01-01",
         "rank": 1,
         "evidence": "Армавир",
-        "checked_at": "2026-12-07T11:36:36.253365+00:00"
+        "checked_at": "2026-12-07T11:40:26.826510+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -2409,14 +2442,14 @@
           "value": "2027-02-14",
           "rank": 1,
           "evidence": "Пенза",
-          "checked_at": "2026-12-07T11:36:36.253365+00:00"
+          "checked_at": "2026-12-07T11:40:26.826510+00:00"
         }
       ],
       "id": "discovery:e74207e0c0840f5172e8",
       "status": "pending",
       "revision": "87207a227b73a692c0da6c0022244a240d7545941048f2b60cdb7dd75a1da36c",
       "first_seen": "2026-12-04T20:17:12.472833+00:00",
-      "last_seen": "2026-12-07T11:36:36.253365+00:00",
+      "last_seen": "2026-12-07T11:40:26.826510+00:00",
       "proposed": "2027-02-14",
       "proposal_evidence": {
         "source": "myrace-index",
@@ -2424,7 +2457,7 @@
         "value": "2027-02-14",
         "rank": 1,
         "evidence": "Пенза",
-        "checked_at": "2026-12-07T11:36:36.253365+00:00"
+        "checked_at": "2026-12-07T11:40:26.826510+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -2444,14 +2477,14 @@
           "value": "2027-04-17",
           "rank": 1,
           "evidence": "Ставрополь",
-          "checked_at": "2026-12-07T11:36:36.253365+00:00"
+          "checked_at": "2026-12-07T11:40:26.826510+00:00"
         }
       ],
       "id": "discovery:9b7b767884aac1309730",
       "status": "pending",
       "revision": "9a70fafadf40ac0099212b9169ac1b880b7a79ea6ff6b40ed22e34cb0cdbfdf4",
       "first_seen": "2026-12-04T20:17:12.472833+00:00",
-      "last_seen": "2026-12-07T11:36:36.253365+00:00",
+      "last_seen": "2026-12-07T11:40:26.826510+00:00",
       "proposed": "2027-04-17",
       "proposal_evidence": {
         "source": "myrace-index",
@@ -2459,7 +2492,7 @@
         "value": "2027-04-17",
         "rank": 1,
         "evidence": "Ставрополь",
-        "checked_at": "2026-12-07T11:36:36.253365+00:00"
+        "checked_at": "2026-12-07T11:40:26.826510+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -2479,14 +2512,14 @@
           "value": "2027-05-16",
           "rank": 1,
           "evidence": "Слюдорудник",
-          "checked_at": "2026-12-07T11:36:36.253365+00:00"
+          "checked_at": "2026-12-07T11:40:26.826510+00:00"
         }
       ],
       "id": "discovery:232d8e5ea69bc6e5a4ca",
       "status": "pending",
       "revision": "ced94afe22c115823e11286e32162c51b3c18b794e1ccfd24be0f71e467a7f7a",
       "first_seen": "2026-12-04T20:17:12.472833+00:00",
-      "last_seen": "2026-12-07T11:36:36.253365+00:00",
+      "last_seen": "2026-12-07T11:40:26.826510+00:00",
       "proposed": "2027-05-16",
       "proposal_evidence": {
         "source": "myrace-index",
@@ -2494,7 +2527,7 @@
         "value": "2027-05-16",
         "rank": 1,
         "evidence": "Слюдорудник",
-        "checked_at": "2026-12-07T11:36:36.253365+00:00"
+        "checked_at": "2026-12-07T11:40:26.826510+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -2514,14 +2547,14 @@
           "value": "2027-05-22",
           "rank": 1,
           "evidence": "Йошкар-Ола",
-          "checked_at": "2026-12-07T11:36:36.253365+00:00"
+          "checked_at": "2026-12-07T11:40:26.826510+00:00"
         }
       ],
       "id": "discovery:41275901993eeccb515e",
       "status": "pending",
       "revision": "a434a5b8810f8ec686f7aeb6dc8603df3b6db4079c0ea406efb887c8ac4658a5",
       "first_seen": "2026-12-04T20:17:12.472833+00:00",
-      "last_seen": "2026-12-07T11:36:36.253365+00:00",
+      "last_seen": "2026-12-07T11:40:26.826510+00:00",
       "proposed": "2027-05-22",
       "proposal_evidence": {
         "source": "myrace-index",
@@ -2529,7 +2562,7 @@
         "value": "2027-05-22",
         "rank": 1,
         "evidence": "Йошкар-Ола",
-        "checked_at": "2026-12-07T11:36:36.253365+00:00"
+        "checked_at": "2026-12-07T11:40:26.826510+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -2549,14 +2582,14 @@
           "value": "2027-07-31",
           "rank": 1,
           "evidence": "Чебаркуль",
-          "checked_at": "2026-12-07T11:36:36.253365+00:00"
+          "checked_at": "2026-12-07T11:40:26.826510+00:00"
         }
       ],
       "id": "discovery:a4917006fa0c217af2f6",
       "status": "pending",
       "revision": "21b62ec774198ced5f72e1217f3887bbe8783a4cbc556603fa7393bc4318b92d",
       "first_seen": "2026-12-04T20:17:12.472833+00:00",
-      "last_seen": "2026-12-07T11:36:36.253365+00:00",
+      "last_seen": "2026-12-07T11:40:26.826510+00:00",
       "proposed": "2027-07-31",
       "proposal_evidence": {
         "source": "myrace-index",
@@ -2564,7 +2597,7 @@
         "value": "2027-07-31",
         "rank": 1,
         "evidence": "Чебаркуль",
-        "checked_at": "2026-12-07T11:36:36.253365+00:00"
+        "checked_at": "2026-12-07T11:40:26.826510+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -2584,14 +2617,14 @@
           "value": "2027-08-01",
           "rank": 1,
           "evidence": "Вышний Волочёк",
-          "checked_at": "2026-12-07T11:36:36.253365+00:00"
+          "checked_at": "2026-12-07T11:40:26.826510+00:00"
         }
       ],
       "id": "discovery:d09ca3941ab925480a21",
       "status": "pending",
       "revision": "627563a796507ff5b3629b757f4205fbe2d599df910e48522a5b2dc592ba53ad",
       "first_seen": "2026-12-04T20:17:12.472833+00:00",
-      "last_seen": "2026-12-07T11:36:36.253365+00:00",
+      "last_seen": "2026-12-07T11:40:26.826510+00:00",
       "proposed": "2027-08-01",
       "proposal_evidence": {
         "source": "myrace-index",
@@ -2599,7 +2632,7 @@
         "value": "2027-08-01",
         "rank": 1,
         "evidence": "Вышний Волочёк",
-        "checked_at": "2026-12-07T11:36:36.253365+00:00"
+        "checked_at": "2026-12-07T11:40:26.826510+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -2619,14 +2652,14 @@
           "value": "2027-10-02",
           "rank": 1,
           "evidence": "Слюдорудник",
-          "checked_at": "2026-12-07T11:36:36.253365+00:00"
+          "checked_at": "2026-12-07T11:40:26.826510+00:00"
         }
       ],
       "id": "discovery:310cd9edb1d7215be546",
       "status": "pending",
       "revision": "72ca887a51ea1ff43afc19cc30f13f8bb0d58cf6910413759756ba7d93dd104e",
       "first_seen": "2026-12-04T20:17:12.472833+00:00",
-      "last_seen": "2026-12-07T11:36:36.253365+00:00",
+      "last_seen": "2026-12-07T11:40:26.826510+00:00",
       "proposed": "2027-10-02",
       "proposal_evidence": {
         "source": "myrace-index",
@@ -2634,7 +2667,7 @@
         "value": "2027-10-02",
         "rank": 1,
         "evidence": "Слюдорудник",
-        "checked_at": "2026-12-07T11:36:36.253365+00:00"
+        "checked_at": "2026-12-07T11:40:26.826510+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -2654,14 +2687,14 @@
           "value": "2027-10-10",
           "rank": 1,
           "evidence": "Дилижан",
-          "checked_at": "2026-12-07T11:36:36.253365+00:00"
+          "checked_at": "2026-12-07T11:40:26.826510+00:00"
         }
       ],
       "id": "discovery:c0ae39b1fdbda82b5c5b",
       "status": "pending",
       "revision": "d5057fbdc096dd7c434b468e2834d824ce39b59ef59138a6d6cf52d77e3e6b32",
       "first_seen": "2026-12-05T12:18:03.607351+00:00",
-      "last_seen": "2026-12-07T11:36:36.253365+00:00",
+      "last_seen": "2026-12-07T11:40:26.826510+00:00",
       "proposed": "2027-10-10",
       "proposal_evidence": {
         "source": "myrace-index",
@@ -2669,7 +2702,7 @@
         "value": "2027-10-10",
         "rank": 1,
         "evidence": "Дилижан",
-        "checked_at": "2026-12-07T11:36:36.253365+00:00"
+        "checked_at": "2026-12-07T11:40:26.826510+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -2692,14 +2725,14 @@
           "decision": "candidate",
           "slot_km": null,
           "slot_relay": null,
-          "checked_at": "2026-12-07T10:37:46.112817+00:00"
+          "checked_at": "2026-12-07T11:40:23.196631+00:00"
         }
       ],
       "id": "44:km:летняя эстафета",
       "status": "pending",
       "revision": "92b5ea91be55d76af7163dfb61eaf5b44ee13fce14fd71281d4462a1d069ca2e",
       "first_seen": "2026-12-05T17:06:06.754875+00:00",
-      "last_seen": "2026-12-07T10:37:46.112817+00:00",
+      "last_seen": "2026-12-07T11:40:23.196631+00:00",
       "proposed": 34.3,
       "proposal_evidence": {
         "source": "rules",
@@ -2710,7 +2743,7 @@
         "decision": "candidate",
         "slot_km": null,
         "slot_relay": null,
-        "checked_at": "2026-12-07T10:37:46.112817+00:00"
+        "checked_at": "2026-12-07T11:40:23.196631+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -2733,7 +2766,7 @@
           "decision": "candidate",
           "slot_km": 21.1,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:45.847851+00:00"
+          "checked_at": "2026-12-07T11:40:35.203891+00:00"
         },
         {
           "source": "programme-79",
@@ -2744,14 +2777,14 @@
           "decision": "unchanged",
           "slot_km": 21.1,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:37:07.772261+00:00"
+          "checked_at": "2026-12-07T11:40:51.415716+00:00"
         }
       ],
       "id": "79:slot_start:21km",
       "status": "resolved",
       "revision": "df5ef84d5569023a15a6fefc4a7b605417ec476d5be2ab2df560e1831ec067bf",
       "first_seen": "2026-12-05T18:42:07.539904+00:00",
-      "last_seen": "2026-12-07T11:37:07.772261+00:00",
+      "last_seen": "2026-12-07T11:40:51.415716+00:00",
       "proposed": "2027-10-03 10:40",
       "proposal_evidence": {
         "source": "programme-79",
@@ -2762,7 +2795,7 @@
         "decision": "unchanged",
         "slot_km": 21.1,
         "slot_relay": false,
-        "checked_at": "2026-12-07T11:37:07.772261+00:00"
+        "checked_at": "2026-12-07T11:40:51.415716+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -2785,7 +2818,7 @@
           "decision": "candidate",
           "slot_km": 42.2,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:47.082715+00:00"
+          "checked_at": "2026-12-07T11:40:36.512109+00:00"
         },
         {
           "source": "regulation-107",
@@ -2796,14 +2829,14 @@
           "decision": "unchanged",
           "slot_km": 42.2,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:36:50.662160+00:00"
+          "checked_at": "2026-12-07T11:40:38.937392+00:00"
         }
       ],
       "id": "107:slot_start:42km",
       "status": "resolved",
       "revision": "63ec9ea71e80553fd6f1a4f6fa21bf43618b7c0e632476e5d854dbe77ffe6837",
       "first_seen": "2026-12-05T19:02:25.842253+00:00",
-      "last_seen": "2026-12-07T11:36:50.662160+00:00",
+      "last_seen": "2026-12-07T11:40:38.937392+00:00",
       "proposed": "2027-08-22 08:00",
       "proposal_evidence": {
         "source": "regulation-107",
@@ -2814,7 +2847,7 @@
         "decision": "unchanged",
         "slot_km": 42.2,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:36:50.662160+00:00"
+        "checked_at": "2026-12-07T11:40:38.937392+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -2837,7 +2870,7 @@
           "decision": "candidate",
           "slot_km": 21.1,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:47.082715+00:00"
+          "checked_at": "2026-12-07T11:40:36.512109+00:00"
         },
         {
           "source": "regulation-107",
@@ -2848,14 +2881,14 @@
           "decision": "unchanged",
           "slot_km": 21.1,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:36:50.662160+00:00"
+          "checked_at": "2026-12-07T11:40:38.937392+00:00"
         }
       ],
       "id": "107:slot_start:21km",
       "status": "resolved",
       "revision": "63ec9ea71e80553fd6f1a4f6fa21bf43618b7c0e632476e5d854dbe77ffe6837",
       "first_seen": "2026-12-05T19:02:25.842253+00:00",
-      "last_seen": "2026-12-07T11:36:50.662160+00:00",
+      "last_seen": "2026-12-07T11:40:38.937392+00:00",
       "proposed": "2027-08-22 08:00",
       "proposal_evidence": {
         "source": "regulation-107",
@@ -2866,7 +2899,7 @@
         "decision": "unchanged",
         "slot_km": 21.1,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:36:50.662160+00:00"
+        "checked_at": "2026-12-07T11:40:38.937392+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -2889,7 +2922,7 @@
           "decision": "candidate",
           "slot_km": 10,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:47.082715+00:00"
+          "checked_at": "2026-12-07T11:40:36.512109+00:00"
         },
         {
           "source": "regulation-107",
@@ -2900,14 +2933,14 @@
           "decision": "unchanged",
           "slot_km": 10,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:36:50.662160+00:00"
+          "checked_at": "2026-12-07T11:40:38.937392+00:00"
         }
       ],
       "id": "107:slot_start:10km",
       "status": "resolved",
       "revision": "d1c1286fef67c6c0fe5130ccabaecd84fbdde0caffb529258fcb2be86db3fa0a",
       "first_seen": "2026-12-05T19:02:25.842253+00:00",
-      "last_seen": "2026-12-07T11:36:50.662160+00:00",
+      "last_seen": "2026-12-07T11:40:38.937392+00:00",
       "proposed": "2027-08-22 11:00",
       "proposal_evidence": {
         "source": "regulation-107",
@@ -2918,7 +2951,7 @@
         "decision": "unchanged",
         "slot_km": 10,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:36:50.662160+00:00"
+        "checked_at": "2026-12-07T11:40:38.937392+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -2941,7 +2974,7 @@
           "decision": "candidate",
           "slot_km": 5,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:47.082715+00:00"
+          "checked_at": "2026-12-07T11:40:36.512109+00:00"
         },
         {
           "source": "regulation-107",
@@ -2952,14 +2985,14 @@
           "decision": "unchanged",
           "slot_km": 5,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:36:50.662160+00:00"
+          "checked_at": "2026-12-07T11:40:38.937392+00:00"
         }
       ],
       "id": "107:slot_start:5km",
       "status": "resolved",
       "revision": "d737e676ec9684b4c3b747b7a44476a0388f910f6f39729efa4e973c5206d3c4",
       "first_seen": "2026-12-05T19:02:25.842253+00:00",
-      "last_seen": "2026-12-07T11:36:50.662160+00:00",
+      "last_seen": "2026-12-07T11:40:38.937392+00:00",
       "proposed": "2027-08-22 11:30",
       "proposal_evidence": {
         "source": "regulation-107",
@@ -2970,7 +3003,7 @@
         "decision": "unchanged",
         "slot_km": 5,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:36:50.662160+00:00"
+        "checked_at": "2026-12-07T11:40:38.937392+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -2993,7 +3026,7 @@
           "decision": "review",
           "slot_km": 1,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:47.082715+00:00"
+          "checked_at": "2026-12-07T11:40:36.512109+00:00"
         },
         {
           "source": "regulation-107",
@@ -3004,14 +3037,14 @@
           "decision": "unchanged",
           "slot_km": 1,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:36:50.662160+00:00"
+          "checked_at": "2026-12-07T11:40:38.937392+00:00"
         }
       ],
       "id": "107:slot_start:1km",
       "status": "resolved",
       "revision": "3e37e266ac94d92a2fcceb7909a222c3f025f55834282aa68128015d3a12df32",
       "first_seen": "2026-12-05T19:02:25.842253+00:00",
-      "last_seen": "2026-12-07T11:36:50.662160+00:00",
+      "last_seen": "2026-12-07T11:40:38.937392+00:00",
       "proposed": "2027-08-22 12:30",
       "proposal_evidence": {
         "source": "regulation-107",
@@ -3022,7 +3055,7 @@
         "decision": "unchanged",
         "slot_km": 1,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:36:50.662160+00:00"
+        "checked_at": "2026-12-07T11:40:38.937392+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -3045,7 +3078,7 @@
           "decision": "review",
           "slot_km": 1,
           "slot_relay": false,
-          "checked_at": "2026-12-07T11:36:47.082715+00:00"
+          "checked_at": "2026-12-07T11:40:36.512109+00:00"
         },
         {
           "source": "regulation-107",
@@ -3056,14 +3089,14 @@
           "decision": "unchanged",
           "slot_km": 1,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:36:50.662160+00:00"
+          "checked_at": "2026-12-07T11:40:38.937392+00:00"
         }
       ],
       "id": "107:slot_start:kids",
       "status": "resolved",
       "revision": "eb10d209101940040d17f38e9fb53891d5adcf607742c4183a335efe0e5d8e8e",
       "first_seen": "2026-12-05T19:02:25.842253+00:00",
-      "last_seen": "2026-12-07T11:36:50.662160+00:00",
+      "last_seen": "2026-12-07T11:40:38.937392+00:00",
       "proposed": "2027-08-22 13:00",
       "proposal_evidence": {
         "source": "regulation-107",
@@ -3074,7 +3107,7 @@
         "decision": "unchanged",
         "slot_km": 1,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:36:50.662160+00:00"
+        "checked_at": "2026-12-07T11:40:38.937392+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -3097,14 +3130,14 @@
           "decision": "candidate",
           "slot_km": 10,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:37:01.257525+00:00"
+          "checked_at": "2026-12-07T11:40:46.104446+00:00"
         }
       ],
       "id": "35:price_rub:10",
       "status": "pending",
       "revision": "bdcb949bf220d16ec90a09d5ee6a4b563a0721ecf31676e3dbc0a3be572c10e6",
       "first_seen": "2026-12-05T22:44:41.064414+00:00",
-      "last_seen": "2026-12-07T11:37:01.257525+00:00",
+      "last_seen": "2026-12-07T11:40:46.104446+00:00",
       "proposed": 5000,
       "proposal_evidence": {
         "source": "myrace-35",
@@ -3115,7 +3148,7 @@
         "decision": "candidate",
         "slot_km": 10,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:37:01.257525+00:00"
+        "checked_at": "2026-12-07T11:40:46.104446+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -3138,14 +3171,14 @@
           "decision": "candidate",
           "slot_km": 25,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:37:01.257525+00:00"
+          "checked_at": "2026-12-07T11:40:46.104446+00:00"
         }
       ],
       "id": "35:price_rub:25",
       "status": "pending",
       "revision": "faa5b0a4b9fa7732a6225696b72569d1dd4fb5d6279b7570d9ed4213a6cf51aa",
       "first_seen": "2026-12-05T22:44:41.064414+00:00",
-      "last_seen": "2026-12-07T11:37:01.257525+00:00",
+      "last_seen": "2026-12-07T11:40:46.104446+00:00",
       "proposed": 7000,
       "proposal_evidence": {
         "source": "myrace-35",
@@ -3156,7 +3189,7 @@
         "decision": "candidate",
         "slot_km": 25,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:37:01.257525+00:00"
+        "checked_at": "2026-12-07T11:40:46.104446+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -3176,14 +3209,14 @@
           "value": "2027-06-04",
           "rank": 1,
           "evidence": "Каменск-Уральский",
-          "checked_at": "2026-12-07T11:36:36.253365+00:00"
+          "checked_at": "2026-12-07T11:40:26.826510+00:00"
         }
       ],
       "id": "discovery:9f493c0739e67dd57f90",
       "status": "pending",
       "revision": "4d72cf619bfe21e7c70d2c4c43dad4255d017e916c7c13bf3753c3a5a719480b",
       "first_seen": "2026-12-05T22:44:28.049446+00:00",
-      "last_seen": "2026-12-07T11:36:36.253365+00:00",
+      "last_seen": "2026-12-07T11:40:26.826510+00:00",
       "proposed": "2027-06-04",
       "proposal_evidence": {
         "source": "myrace-index",
@@ -3191,7 +3224,7 @@
         "value": "2027-06-04",
         "rank": 1,
         "evidence": "Каменск-Уральский",
-        "checked_at": "2026-12-07T11:36:36.253365+00:00"
+        "checked_at": "2026-12-07T11:40:26.826510+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -3214,14 +3247,14 @@
           "decision": "candidate",
           "slot_km": 43,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:37:01.257525+00:00"
+          "checked_at": "2026-12-07T11:40:46.104446+00:00"
         }
       ],
       "id": "35:price_rub:43",
       "status": "pending",
       "revision": "f86dd68ce5c4c376e23c7a6a8aee6cb39ae702fedc2a3d8c004820549246d70c",
       "first_seen": "2026-12-06T22:50:53.116100+00:00",
-      "last_seen": "2026-12-07T11:37:01.257525+00:00",
+      "last_seen": "2026-12-07T11:40:46.104446+00:00",
       "proposed": 9500,
       "proposal_evidence": {
         "source": "myrace-35",
@@ -3232,7 +3265,7 @@
         "decision": "candidate",
         "slot_km": 43,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:37:01.257525+00:00"
+        "checked_at": "2026-12-07T11:40:46.104446+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -3255,14 +3288,14 @@
           "decision": "candidate",
           "slot_km": 70,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:37:01.257525+00:00"
+          "checked_at": "2026-12-07T11:40:46.104446+00:00"
         }
       ],
       "id": "35:price_rub:70",
       "status": "pending",
       "revision": "1cb5917c8ee263bdcd037332085fe2476dc40d1932eadabd0e832513ac9a04b9",
       "first_seen": "2026-12-06T22:50:53.116100+00:00",
-      "last_seen": "2026-12-07T11:37:01.257525+00:00",
+      "last_seen": "2026-12-07T11:40:46.104446+00:00",
       "proposed": 12000,
       "proposal_evidence": {
         "source": "myrace-35",
@@ -3273,7 +3306,7 @@
         "decision": "candidate",
         "slot_km": 70,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:37:01.257525+00:00"
+        "checked_at": "2026-12-07T11:40:46.104446+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -3296,14 +3329,14 @@
           "decision": "candidate",
           "slot_km": 107,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:37:01.257525+00:00"
+          "checked_at": "2026-12-07T11:40:46.104446+00:00"
         }
       ],
       "id": "35:price_rub:107",
       "status": "pending",
       "revision": "0704fbe51500a7a098d306804d8575b44fa70585ceb8e36319269187e8afda02",
       "first_seen": "2026-12-06T22:50:53.116100+00:00",
-      "last_seen": "2026-12-07T11:37:01.257525+00:00",
+      "last_seen": "2026-12-07T11:40:46.104446+00:00",
       "proposed": 14000,
       "proposal_evidence": {
         "source": "myrace-35",
@@ -3314,7 +3347,7 @@
         "decision": "candidate",
         "slot_km": 107,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:37:01.257525+00:00"
+        "checked_at": "2026-12-07T11:40:46.104446+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -3337,14 +3370,14 @@
           "decision": "candidate",
           "slot_km": 165,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:37:01.257525+00:00"
+          "checked_at": "2026-12-07T11:40:46.104446+00:00"
         }
       ],
       "id": "35:price_rub:165",
       "status": "pending",
       "revision": "d0a54f282dd5585350e70a33c1e9b92dd60c5b39a5bdafede1698de42e3db9d7",
       "first_seen": "2026-12-06T22:50:53.116100+00:00",
-      "last_seen": "2026-12-07T11:37:01.257525+00:00",
+      "last_seen": "2026-12-07T11:40:46.104446+00:00",
       "proposed": 16500,
       "proposal_evidence": {
         "source": "myrace-35",
@@ -3355,7 +3388,7 @@
         "decision": "candidate",
         "slot_km": 165,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:37:01.257525+00:00"
+        "checked_at": "2026-12-07T11:40:46.104446+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -3410,14 +3443,14 @@
           "value": "2027-01-16",
           "rank": 1,
           "evidence": "Соликамск",
-          "checked_at": "2026-12-07T11:36:36.253365+00:00"
+          "checked_at": "2026-12-07T11:40:26.826510+00:00"
         }
       ],
       "id": "discovery:9405e2612e9fd0f406c0",
       "status": "pending",
       "revision": "602dfe6fe6c3b46a7bbe97bd098d1a9f328eb1bfd29f4e1f34a2a5d367b56b7f",
       "first_seen": "2026-12-07T10:37:49.616057+00:00",
-      "last_seen": "2026-12-07T11:36:36.253365+00:00",
+      "last_seen": "2026-12-07T11:40:26.826510+00:00",
       "proposed": "2027-01-16",
       "proposal_evidence": {
         "source": "myrace-index",
@@ -3425,7 +3458,7 @@
         "value": "2027-01-16",
         "rank": 1,
         "evidence": "Соликамск",
-        "checked_at": "2026-12-07T11:36:36.253365+00:00"
+        "checked_at": "2026-12-07T11:40:26.826510+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -3448,14 +3481,14 @@
           "decision": "review",
           "slot_km": 0.5,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:37:07.828636+00:00"
+          "checked_at": "2026-12-07T11:40:51.890724+00:00"
         }
       ],
       "id": "65:price_rub:0.5",
       "status": "pending",
       "revision": "df6afe906b6eb87b02dab663b7d72735ccc5e7d12b9b1cf3b781938b504ecb80",
       "first_seen": "2026-12-07T11:20:37.238708+00:00",
-      "last_seen": "2026-12-07T11:37:07.828636+00:00",
+      "last_seen": "2026-12-07T11:40:51.890724+00:00",
       "proposed": 1600,
       "proposal_evidence": null,
       "decision_note": "",
@@ -3479,14 +3512,14 @@
           "decision": "review",
           "slot_km": 1.0,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:37:07.828636+00:00"
+          "checked_at": "2026-12-07T11:40:51.890724+00:00"
         }
       ],
       "id": "65:price_rub:1.0",
       "status": "pending",
       "revision": "df6afe906b6eb87b02dab663b7d72735ccc5e7d12b9b1cf3b781938b504ecb80",
       "first_seen": "2026-12-07T11:20:37.238708+00:00",
-      "last_seen": "2026-12-07T11:37:07.828636+00:00",
+      "last_seen": "2026-12-07T11:40:51.890724+00:00",
       "proposed": 1600,
       "proposal_evidence": null,
       "decision_note": "",
@@ -3510,14 +3543,14 @@
           "decision": "review",
           "slot_km": 7.0,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:37:07.828636+00:00"
+          "checked_at": "2026-12-07T11:40:51.890724+00:00"
         }
       ],
       "id": "65:price_rub:7.0",
       "status": "pending",
       "revision": "b66f0abb8c03af98b659b63d649845c716a132882fc17e57431848d95520e37e",
       "first_seen": "2026-12-07T11:20:37.238708+00:00",
-      "last_seen": "2026-12-07T11:37:07.828636+00:00",
+      "last_seen": "2026-12-07T11:40:51.890724+00:00",
       "proposed": 4300,
       "proposal_evidence": null,
       "decision_note": "",
@@ -3541,14 +3574,14 @@
           "decision": "review",
           "slot_km": 14.0,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:37:07.828636+00:00"
+          "checked_at": "2026-12-07T11:40:51.890724+00:00"
         }
       ],
       "id": "65:price_rub:14.0",
       "status": "pending",
       "revision": "97b9e9a713f584a4503ce4f81e48dd43de449e787b8e3cc205de95cc6bb98eb8",
       "first_seen": "2026-12-07T11:20:37.238708+00:00",
-      "last_seen": "2026-12-07T11:37:07.828636+00:00",
+      "last_seen": "2026-12-07T11:40:51.890724+00:00",
       "proposed": 4800,
       "proposal_evidence": null,
       "decision_note": "",
@@ -3572,14 +3605,14 @@
           "decision": "review",
           "slot_km": 23.0,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:37:07.828636+00:00"
+          "checked_at": "2026-12-07T11:40:51.890724+00:00"
         }
       ],
       "id": "65:price_rub:23.0",
       "status": "pending",
       "revision": "11699666dad138e41c2ad392e6525f0605b1eb0c4eef1b6cf5eda09b28d1baed",
       "first_seen": "2026-12-07T11:20:37.238708+00:00",
-      "last_seen": "2026-12-07T11:37:07.828636+00:00",
+      "last_seen": "2026-12-07T11:40:51.890724+00:00",
       "proposed": 5300,
       "proposal_evidence": null,
       "decision_note": "",
@@ -3603,14 +3636,14 @@
           "decision": "review",
           "slot_km": 42.0,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:37:07.828636+00:00"
+          "checked_at": "2026-12-07T11:40:51.890724+00:00"
         }
       ],
       "id": "65:price_rub:42.0",
       "status": "pending",
       "revision": "a4d984a389aa716bd4c67865ee2a0eca3588c68576217df2935fe0b7f59839f2",
       "first_seen": "2026-12-07T11:20:37.238708+00:00",
-      "last_seen": "2026-12-07T11:37:07.828636+00:00",
+      "last_seen": "2026-12-07T11:40:51.890724+00:00",
       "proposed": 5800,
       "proposal_evidence": null,
       "decision_note": "",
@@ -3634,14 +3667,14 @@
           "decision": "review",
           "slot_km": 4.8,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:37:11.549361+00:00"
+          "checked_at": "2026-12-07T11:40:55.158370+00:00"
         }
       ],
       "id": "127:price_rub:4.8",
       "status": "pending",
       "revision": "24f9c7701fcc72a533b01244bd015a6b75ed48aa9d8c4cde9d07336aabc1af1e",
       "first_seen": "2026-12-07T11:20:40.674139+00:00",
-      "last_seen": "2026-12-07T11:37:11.549361+00:00",
+      "last_seen": "2026-12-07T11:40:55.158370+00:00",
       "proposed": 2790,
       "proposal_evidence": null,
       "decision_note": "",
@@ -3665,14 +3698,14 @@
           "decision": "review",
           "slot_km": 22.5,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:37:11.549361+00:00"
+          "checked_at": "2026-12-07T11:40:55.158370+00:00"
         }
       ],
       "id": "127:price_rub:22.5",
       "status": "pending",
       "revision": "3d21916df0d61858ec46118518641b36b5236c0c586824169d61a859fa4425df",
       "first_seen": "2026-12-07T11:20:40.674139+00:00",
-      "last_seen": "2026-12-07T11:37:11.549361+00:00",
+      "last_seen": "2026-12-07T11:40:55.158370+00:00",
       "proposed": 4000,
       "proposal_evidence": null,
       "decision_note": "",
@@ -3696,14 +3729,14 @@
           "decision": "review",
           "slot_km": 39.9,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:37:11.549361+00:00"
+          "checked_at": "2026-12-07T11:40:55.158370+00:00"
         }
       ],
       "id": "127:price_rub:39.9",
       "status": "pending",
       "revision": "29108770774d6e72fcc07f37f0506b51359a4313bcc1629f7c6655048f0fc983",
       "first_seen": "2026-12-07T11:20:40.674139+00:00",
-      "last_seen": "2026-12-07T11:37:11.549361+00:00",
+      "last_seen": "2026-12-07T11:40:55.158370+00:00",
       "proposed": 6500,
       "proposal_evidence": null,
       "decision_note": "",
@@ -3727,14 +3760,14 @@
           "decision": "review",
           "slot_km": 73.8,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:37:11.549361+00:00"
+          "checked_at": "2026-12-07T11:40:55.158370+00:00"
         }
       ],
       "id": "127:price_rub:73.8",
       "status": "pending",
       "revision": "3e9ed50a608292ae95a1594afe789f30ba4951444a18340ac8a462169404ab3d",
       "first_seen": "2026-12-07T11:20:40.674139+00:00",
-      "last_seen": "2026-12-07T11:37:11.549361+00:00",
+      "last_seen": "2026-12-07T11:40:55.158370+00:00",
       "proposed": 9000,
       "proposal_evidence": null,
       "decision_note": "",
@@ -3758,14 +3791,14 @@
           "decision": "review",
           "slot_km": 101.0,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:37:11.549361+00:00"
+          "checked_at": "2026-12-07T11:40:55.158370+00:00"
         }
       ],
       "id": "127:price_rub:101.0",
       "status": "pending",
       "revision": "2b7f86bbea984f4564e7c0e89eb2588a22a3630acb7db27b54dffe986a2f7240",
       "first_seen": "2026-12-07T11:20:40.674139+00:00",
-      "last_seen": "2026-12-07T11:37:11.549361+00:00",
+      "last_seen": "2026-12-07T11:40:55.158370+00:00",
       "proposed": 10500,
       "proposal_evidence": null,
       "decision_note": "",
@@ -3789,14 +3822,14 @@
           "decision": "review",
           "slot_km": 167.0,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:37:11.549361+00:00"
+          "checked_at": "2026-12-07T11:40:55.158370+00:00"
         }
       ],
       "id": "127:price_rub:167.0",
       "status": "pending",
       "revision": "a25cc203195ae795025613ced6862234f740cea977d93b2d7f364d6a37c2f5ca",
       "first_seen": "2026-12-07T11:20:40.674139+00:00",
-      "last_seen": "2026-12-07T11:37:11.549361+00:00",
+      "last_seen": "2026-12-07T11:40:55.158370+00:00",
       "proposed": 11900,
       "proposal_evidence": null,
       "decision_note": "",
@@ -3826,14 +3859,14 @@
           "decision": "candidate",
           "slot_km": null,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:37:12.542530+00:00"
+          "checked_at": "2026-12-07T11:40:56.027063+00:00"
         }
       ],
       "id": "130:date_range:event",
       "status": "pending",
       "revision": "262451af5cf3241f4209abba4364df3100014d44f0d036a73af47940aca96094",
       "first_seen": "2026-12-07T11:20:40.785035+00:00",
-      "last_seen": "2026-12-07T11:37:12.542530+00:00",
+      "last_seen": "2026-12-07T11:40:56.027063+00:00",
       "proposed": [
         "2027-04-24",
         "2027-04-24"
@@ -3850,7 +3883,7 @@
         "decision": "candidate",
         "slot_km": null,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:37:12.542530+00:00"
+        "checked_at": "2026-12-07T11:40:56.027063+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -3879,14 +3912,14 @@
           "decision": "candidate",
           "slot_km": null,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:37:13.947354+00:00"
+          "checked_at": "2026-12-07T11:40:57.382633+00:00"
         }
       ],
       "id": "134:date_range:event",
       "status": "pending",
       "revision": "8dd91da3c6e635b63d3df1180c36e6a3c027380013cbba1a1981561df3582359",
       "first_seen": "2026-12-07T11:20:42.857986+00:00",
-      "last_seen": "2026-12-07T11:37:13.947354+00:00",
+      "last_seen": "2026-12-07T11:40:57.382633+00:00",
       "proposed": [
         "2027-07-04",
         "2027-07-04"
@@ -3903,7 +3936,7 @@
         "decision": "candidate",
         "slot_km": null,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:37:13.947354+00:00"
+        "checked_at": "2026-12-07T11:40:57.382633+00:00"
       },
       "decision_note": "",
       "decision_url": ""
@@ -3915,7 +3948,7 @@
       "field": "regulation_link",
       "start": "2027-02-13",
       "subject": "event",
-      "current": "https://reg.russiarunning.com/file/afa36c6e-d1d5-4d31-b50c-a1d0cb32d0db/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20Novgorod%20ICE%202027.pdf/download",
+      "current": "https://reg.russiarunning.com/file/3aec38fa-59da-4f10-a53c-7f097fa3d4ef/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20Novgorod%20ICE-2027.pdf/download",
       "observations": [
         {
           "source": "russiarunning-novgorod",
@@ -3923,17 +3956,17 @@
           "value": "https://reg.russiarunning.com/file/3aec38fa-59da-4f10-a53c-7f097fa3d4ef/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20Novgorod%20ICE-2027.pdf/download",
           "evidence": "Ссылка на текущее положение на площадке",
           "rank": 1,
-          "decision": "candidate",
+          "decision": "unchanged",
           "slot_km": null,
           "slot_relay": null,
-          "checked_at": "2026-12-07T11:36:48.235981+00:00"
+          "checked_at": "2026-12-07T11:40:37.634083+00:00"
         }
       ],
       "id": "116:regulation_link:event",
-      "status": "pending",
-      "revision": "f8a15b1e7a13c0e285de54aa9c93f238746f1f873e8290a70cee47f26516df72",
+      "status": "resolved",
+      "revision": "7fc378b769772122517221d117249cf89b433f5e3492bb6745be6d423f794981",
       "first_seen": "2026-12-07T11:36:48.235981+00:00",
-      "last_seen": "2026-12-07T11:36:48.235981+00:00",
+      "last_seen": "2026-12-07T11:40:37.634083+00:00",
       "proposed": "https://reg.russiarunning.com/file/3aec38fa-59da-4f10-a53c-7f097fa3d4ef/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20Novgorod%20ICE-2027.pdf/download",
       "proposal_evidence": {
         "source": "russiarunning-novgorod",
@@ -3941,17 +3974,17 @@
         "value": "https://reg.russiarunning.com/file/3aec38fa-59da-4f10-a53c-7f097fa3d4ef/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20Novgorod%20ICE-2027.pdf/download",
         "evidence": "Ссылка на текущее положение на площадке",
         "rank": 1,
-        "decision": "candidate",
+        "decision": "unchanged",
         "slot_km": null,
         "slot_relay": null,
-        "checked_at": "2026-12-07T11:36:48.235981+00:00"
+        "checked_at": "2026-12-07T11:40:37.634083+00:00"
       },
       "decision_note": "",
       "decision_url": ""
     }
   },
   "document_revisions": {
-    "116": "unverified-current-link",
+    "116": "3d4b2320c7b6af5e29db00d23cf4a0420ea93ab5c926bd6faf6af3ed2109563c",
     "120": "8980d60e79be7f20811f6ebf040492b3da5ea8b25de45f4a0540223c094a8567",
     "123": "6a91a83be0d9222feacde7bb701c309da3ea223e07075a733972c86281204f68",
     "107": "db67e7a773ff5e20a07ba20039f28a4bf2eca624a5936bbd387bfba8d0d8fd85",
