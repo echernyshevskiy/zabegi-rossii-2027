@@ -14,18 +14,21 @@ def clean_url(url,base=''):
                        quote(value.query,safe="%=&:/?+@!$'()*+,;=-._~"),''))
 
 
-def page_links(data,url):
+def page_links(data,url,*,excluded_prefixes=()):
     page=BeautifulSoup(data,'html.parser');links={}
     for node in page.select('script,style,template,noscript'):
         node.decompose()
     for anchor in page.select('a[href]'):
         label=' '.join(anchor.get_text(' ',strip=True).split())
         if (not re.match(r'^(?:скачать\s+)?(?:положение\b|регламент\b|regulations?\b|race rules\b)',label,re.I)
-                or re.search(r'страхован|персональн|конфиденц|cookie|оферт',label,re.I)):
+                or re.search(r'страхован|персональн|конфиденц|cookie|оферт|членств',label,re.I)):
             continue
         try:target=clean_url(anchor['href'],url)
         except ValueError:continue
         if target==clean_url(url):continue
+        candidate=urlsplit(target)
+        if any(candidate.hostname==prefix.hostname and candidate.path.startswith(prefix.path)
+               for prefix in (urlsplit(clean_url(value)) for value in excluded_prefixes)):continue
         links[target]=dict(url=target,label=label[:200])
     return sorted(links.values(),key=lambda r:r['url'])
 

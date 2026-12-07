@@ -150,6 +150,8 @@ def validate(text,aliases):
     if len(compact(text))<80:return dict(validation='needs_ocr',reason='Нет достаточного читаемого текста; скан не подтверждён')
     if 'положениеоприобретенииабонементов' in compact(text[:1000]):
         return dict(validation='out_of_scope',reason='Регламент абонементов серии, не положение отдельного забега')
+    if 'положениеочленстве' in compact(text[:1000]):
+        return dict(validation='out_of_scope',reason='Положение о членстве в организации, не положение отдельного забега')
     header=' '.join(text.split())[:12000];chars=[];positions=[]
     if not re.search(r'положен|регламент|правила|regulations?|\brules\b|условия\s+участия',header[:4000],re.I):
         return dict(validation='regulation_unconfirmed',reason='В начале документа не найден заголовок положения или правил')
@@ -167,7 +169,9 @@ def validate(text,aliases):
     for offset,alias in matches:
         start=identity_positions[offset];end=identity_positions[offset+len(alias)-1]+1
         years.update(int(y) for y in re.findall(r'(?<!\d)20\d{2}(?!\d)',header[start:end]))
-        prefix=header[max(0,start-100):start]
+        # Keep the qualifier of a preceding date (e.g. «редакция от»).
+        # A 100-character window cut that word off in real GoldenUltra PDFs.
+        prefix=header[max(0,start-240):start]
         if not re.search(r'редакц|утвержд|приказ|согласован|стоим|регистр|тариф|взнос|зако|федеральн',prefix,re.I):
             years.update(int(y) for y in re.findall(r'\d{1,2}\s+(?:января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)\s+(20\d{2})',prefix,re.I))
         tail=header[end:end+100]
@@ -179,7 +183,7 @@ def validate(text,aliases):
         if year:=re.search(r'(?<!\d)20\d{2}(?!\d)',tail):
             before=tail[:year.start()]
             if (re.search(r'\d{1,2}\s*(?:[./]\s*\d{1,2}\s*[./]|января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)\s*$',before,re.I)
-                    and not re.search(r'регистр|стоим|взнос|приказ|редакц|федеральн|зако|постановлен',before,re.I)):
+                    and not re.search(r'регистр|стоим|взнос|приказ|редакц|федеральн|зако|постановлен|\bФЗ\b',before,re.I)):
                 years.add(int(year[0]))
     if years=={2027}:return dict(validation='valid',season=2027,reason='Название и сезон подтверждены по содержимому')
     if years and 2027 not in years:return dict(validation='wrong_season',seasons=sorted(years),reason='В документе указан другой сезон')
@@ -206,6 +210,9 @@ def inspect_content(data,mime,aliases,*,archive_allowed=True):
                 return dict(value,format='archive/'+value['format'],member=name,member_sha256=value['sha256'],
                             sha256=base['sha256'],edition=fingerprint([name,value['edition']]))
     text,extra=extract(data,mime)
+    if extra['format']=='html' and len(compact(text))<80:
+        return dict(sha256=sha256(data).hexdigest(),edition=fingerprint([text,extra['links_sha256']]),
+                    **extra,validation='unreadable_html',reason='HTML не содержит читаемого положения; требуется проверка загрузки страницы')
     info=dict(sha256=sha256(data).hexdigest(),text_sha256=sha256(' '.join(text.split()).encode()).hexdigest(),
               title=' '.join(text[:600].split())[:240],**extra,**validate(text,aliases))
     if extra['format']=='html':info['edition']=fingerprint([info['text_sha256'],extra['links_sha256']])
@@ -336,8 +343,8 @@ def update(report,baselines,previous,decisions,*,loader=download):
             if property not in changes and old.get('changes',{}).get(property):
                 values=deepcopy(old['changes'][property])
                 if property=='new_links':
-                    values=[dict(v,validation=current.get(document_key(v['url']),{}).get('validation',v['validation'])) for v in values
-                            if current.get(document_key(v['url']),{}).get('validation')!='out_of_scope']
+                    values=[dict(v,validation=current[document_key(v['url'])].get('validation',v['validation'])) for v in values
+                            if document_key(v['url']) in current and current[document_key(v['url'])].get('validation')!='out_of_scope']
                 if values:changes[property]=values
         for values in changes.values():values.sort(key=lambda row:json.dumps(row,sort_keys=True))
         signature=fingerprint([{

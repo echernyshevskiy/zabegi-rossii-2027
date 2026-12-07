@@ -1571,7 +1571,8 @@ def check_source(source, baseline, fixture_dir, *, shared=None):
         if (source.race is not None and source.media_type=='text/html'
                 and not any(f['field']=='regulation_links' for f in result['fields'])):
             from pilot.document_links import page_links
-            result['fields'].append(make_field('regulation_links',page_links(data,source.url),None,
+            exclusions=SOURCE_REGISTRY.get('document_link_exclusions',{}).get(str(baseline['id']),[])
+            result['fields'].append(make_field('regulation_links',page_links(data,source.url,excluded_prefixes=exclusions),None,
                                                'Явно подписанные ссылки на положения'))
     except SOURCE_EXCEPTIONS as error:
         result['error_phase'] = stage

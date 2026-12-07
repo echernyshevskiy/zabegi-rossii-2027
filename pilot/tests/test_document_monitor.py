@@ -4,6 +4,8 @@ import json
 from unittest import TestCase
 from unittest.mock import patch
 from zipfile import ZipFile
+import gzip
+from pathlib import Path
 
 from pilot.check_sources import Source,make_field
 from pilot.document_links import clean_url,page_links,rr_link,parse_document_page
@@ -15,6 +17,37 @@ VALID='Snow Valley 2027. Дата проведения мероприятия: 1
 
 
 class DocumentControls(TestCase):
+    def test_real_regulation_text_corpus(self):
+        from pilot.check_sources import load_baselines
+        from pilot.document_monitor import aliases_for
+        baselines=load_baselines()
+        byid={r['id']:dict(r,name=name) for name,r in baselines.items()}
+        path=Path(__file__).parent/'fixtures/regulation-texts.json.gz'
+        cases=json.loads(gzip.decompress(path.read_bytes()))
+        self.assertEqual(len(cases),16)
+        for case in cases:
+            with self.subTest(race_id=case['race_id'],url=case['url']):
+                self.assertRegex(case['sha256'],r'^[a-f0-9]{64}$')
+                result=validate(case['text'],aliases_for(byid[case['race_id']],baselines))
+                self.assertEqual(result['validation'],case['expected'])
+
+    def test_empty_html_is_not_misreported_as_a_pdf_scan(self):
+        value=inspect_content(b'<html><title>Rules</title><script>load()</script></html>',
+                              'text/html',[compact('Snow Valley')])
+        self.assertEqual(value['validation'],'unreadable_html')
+
+    def test_verified_foreign_event_paths_do_not_hide_new_document_hosts(self):
+        html='<a href="/aut/rules/">Регламент</a><a href="/bkt/rules/">Регламент</a>' \
+             '<a href="/waut/rules/">Регламент</a><a href="https://new.example/rules.pdf">Положение</a>'
+        links=page_links(html,'https://altai-trail.ru/aut/',excluded_prefixes=[
+            'https://altai-trail.ru/bkt/','https://altai-trail.ru/waut/'])
+        self.assertEqual([r['url'] for r in links],[
+            'https://altai-trail.ru/aut/rules/','https://new.example/rules.pdf'])
+        self.assertEqual(page_links('<a href="/members">Положение о членстве</a>',
+                                    'https://example.org/event'),[])
+        text='Положение о членстве в организации. '+('Общие правила. '*20)
+        self.assertEqual(validate(text,[compact('Snow Valley')])['validation'],'out_of_scope')
+
     def setUp(self):
         self.url='https://example.org/rules.pdf'
         self.base={'Snow Valley':dict(id=900,name='Snow Valley',links=['https://example.org/event'],
@@ -194,6 +227,17 @@ class DocumentControls(TestCase):
         self.responses[self.url]+=b' Changed.'
         newer=self.run_monitor(self.report(stamp='2026-12-07T13:00:00Z'),again,decisions)
         self.assertTrue(newer['races']['900']['changes'])
+
+    def test_removed_foreign_link_does_not_remain_as_a_new_document(self):
+        foreign='https://example.org/foreign.pdf'
+        self.responses[foreign]=VALID.replace('Snow Valley','Another event').encode()
+        first=self.run_monitor(self.report([self.url,foreign]))
+        self.assertIn('new_links',first['races']['900']['changes'])
+        second=self.run_monitor(self.report([self.url],stamp='2026-12-07T10:00:00Z'),first)
+        self.assertNotIn('new_links',second['races']['900']['changes'])
+        self.assertIn('links_changed',second['races']['900']['changes'])
+        self.assertEqual(first['races']['900']['last_good'][self.url]['sha256'],
+                         second['races']['900']['last_good'][self.url]['sha256'])
 
     def test_evening_retries_only_failed_documents_without_refreshing_good_timestamps(self):
         new='https://example.org/second.pdf';self.responses[new]=TimeoutError('timeout')

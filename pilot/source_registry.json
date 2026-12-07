@@ -1487,6 +1487,26 @@
       "aliases": [
         "Drive Effort Backyard Ultra Trail"
       ]
+    },
+    "12": {
+      "aliases": [
+        "Арена Полумарафон"
+      ]
+    },
+    "86": {
+      "aliases": [
+        "Lake Ice Race"
+      ]
+    },
+    "107": {
+      "aliases": [
+        "Челябинского легкоатлетического марафона"
+      ]
+    },
+    "116": {
+      "aliases": [
+        "Снежные километры истории"
+      ]
     }
   },
   "document_pages": {
@@ -1506,10 +1526,20 @@
     "106": {
       "url": "https://www.elbrusworldrace.com/rules-2027/",
       "identity": "ALPINDUSTRIA ELBRUS RACE 2027"
+    },
+    "36": {
+      "url": "https://wildtrail.ru/awt/statement",
+      "identity": "Arkhyz Wild Trail 2027"
     }
   },
   "document_hosts": {
     "souz-svobod.ru": "https://toplist.run/race/treil-zolotaya-versta-2027",
     "красноярскиймарафон.рф": "https://toplist.run/race/krasnoyarskie-mosty-2027"
+  },
+  "document_link_exclusions": {
+    "35": [
+      "https://altai-trail.ru/bkt/",
+      "https://altai-trail.ru/waut/"
+    ]
   }
 }
