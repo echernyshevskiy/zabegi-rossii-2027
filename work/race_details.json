@@ -464,7 +464,7 @@
     "terrain": "Городская трасса. Для полумарафона организатор показывает предварительный маршрут по центру и вдоль Урала."
   },
   "Новосибирский весенний полумарафон": {
-    "state": "planned",
+    "state": "open",
     "regUrl": "https://springrun.ru/",
     "dataUrl": "https://springrun.ru/",
     "slots": [
@@ -512,7 +512,12 @@
         ]
       }
     ],
-    "opensMonth": "2026-12"
+    "opensMonth": "2026-12",
+    "registrationCheck": {
+      "on": "2026-12-07",
+      "state": "open",
+      "url": "https://myrace.info/events/2255"
+    }
   },
   "Галичское Заозерье · городской полумарафон": {
     "state": "open",
@@ -7837,7 +7842,7 @@
     }
   },
   "SNOWY LYNX 2027": {
-    "state": "unknown",
+    "state": "open",
     "regUrl": "https://myrace.info/events/2284",
     "slots": [
       {
@@ -7867,7 +7872,12 @@
         ]
       }
     ],
-    "regulationUrl": "https://disk.yandex.ru/i/cWBQ3RxqpG259Q"
+    "regulationUrl": "https://disk.yandex.ru/i/cWBQ3RxqpG259Q",
+    "registrationCheck": {
+      "on": "2026-12-07",
+      "state": "open",
+      "url": "https://myrace.info/events/2284"
+    }
   },
   "Вядь трейл. Горячее сердце зимы": {
     "state": "open",
@@ -7934,7 +7944,7 @@
     "deadline": "2027-04-12"
   },
   "VII горный трейл «Ромашка»": {
-    "state": "unknown",
+    "state": "open",
     "regUrl": "https://myrace.info/events/2174",
     "slots": [
       {
@@ -7984,16 +7994,26 @@
     "trailTerrain": {
       "kind": "mountain",
       "source": "https://myrace.info/static/29830c89-d3d6-4d94-b46c-05b0009c7ac8.pdf"
+    },
+    "registrationCheck": {
+      "on": "2026-12-07",
+      "state": "open",
+      "url": "https://myrace.info/events/2174"
     }
   },
   "МАРИЙ ФОРЕСТ RUN": {
-    "state": "unknown",
+    "state": "open",
     "regUrl": "https://myrace.info/events/2143",
     "slots": [],
-    "regulationDraft": true
+    "regulationDraft": true,
+    "registrationCheck": {
+      "on": "2026-12-07",
+      "state": "open",
+      "url": "https://myrace.info/events/2143"
+    }
   },
   "VI Метеоритный GRUT «Путь к Олимпу»": {
-    "state": "unknown",
+    "state": "open",
     "regUrl": "https://myrace.info/events/2106",
     "slots": [
       {
@@ -8095,10 +8115,15 @@
         "price": 2500
       }
     ],
-    "regulationUrl": "https://myrace.info/static/3934a15b-9e70-4179-90cb-7fd00beb698d.pdf"
+    "regulationUrl": "https://myrace.info/static/3934a15b-9e70-4179-90cb-7fd00beb698d.pdf",
+    "registrationCheck": {
+      "on": "2026-12-07",
+      "state": "open",
+      "url": "https://myrace.info/events/2106"
+    }
   },
   "Вышний Волочёк Race 2027": {
-    "state": "unknown",
+    "state": "open",
     "regUrl": "https://myrace.info/events/2085",
     "slots": [
       {
@@ -8118,10 +8143,15 @@
       }
     ],
     "regulationUrl": "https://disk.yandex.ru/i/j1FOEWzaAfnPEg",
-    "organizer": "ИП Тульских Вадим Геннадьевич"
+    "organizer": "ИП Тульских Вадим Геннадьевич",
+    "registrationCheck": {
+      "on": "2026-12-07",
+      "state": "open",
+      "url": "https://myrace.info/events/2085"
+    }
   },
   "Беговой фестиваль «Путь к Роднику»": {
-    "state": "unknown",
+    "state": "open",
     "regUrl": "https://myrace.info/events/2175",
     "slots": [
       {
@@ -8224,10 +8254,15 @@
       }
     ],
     "regulationUrl": "https://myrace.info/static/d2516d24-16a6-4eed-962e-cfcfb2c17ae7.pdf",
-    "organizer": "Акимов Андрей Васильевич"
+    "organizer": "Акимов Андрей Васильевич",
+    "registrationCheck": {
+      "on": "2026-12-07",
+      "state": "open",
+      "url": "https://myrace.info/events/2175"
+    }
   },
   "Каменск Урбан Трейл": {
-    "state": "unknown",
+    "state": "open",
     "regUrl": "https://myrace.info/events/2256",
     "slots": [
       {
@@ -8292,6 +8327,11 @@
       }
     ],
     "regulationUrl": "https://myrace.info/static/2eabaaa2-730b-4cac-aad5-d505b6d73649.pdf",
-    "regulationDraft": true
+    "regulationDraft": true,
+    "registrationCheck": {
+      "on": "2026-12-07",
+      "state": "open",
+      "url": "https://myrace.info/events/2256"
+    }
   }
 }
