@@ -34,3 +34,13 @@ class InspectionChecks(unittest.TestCase):
             with tempfile.TemporaryDirectory() as temp, patch('pilot.inspect_regulations.download', side_effect=replies), patch(
                     'pilot.inspect_regulations.PdfReader', return_value=Mock(pages=[Mock(extract_text=lambda: 'Программа')])):
                 self.assertEqual(inspect(142, Path(temp))['status'], expected)
+
+    def test_legacy_word_regulation_is_extracted_with_bounded_reader(self):
+        doc = bytes.fromhex('d0cf11e0a1b11ae1') + b'example'
+        with tempfile.TemporaryDirectory() as temp, patch('pilot.inspect_regulations.download', side_effect=[
+                self.page(link='https://myrace.info/static/example.doc'), doc]), patch(
+                'pilot.inspect_regulations.subprocess.run', return_value=Mock(stdout='Дистанции'.encode())) as reader:
+            result = inspect(142, Path(temp))
+            self.assertEqual(result['status'], 'read')
+            self.assertEqual((Path(temp)/'142.doc').read_bytes(), doc)
+            self.assertEqual(reader.call_args.kwargs['timeout'], 30)

@@ -7,6 +7,7 @@ from io import BytesIO
 import json
 from pathlib import Path
 import re
+import subprocess
 from urllib.parse import quote, urlsplit
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
@@ -75,12 +76,18 @@ def inspect(race_id, directory):
                 tree = ElementTree.fromstring(archive.read('word/document.xml'))
                 text = '\n'.join(''.join(node.itertext()) for node in tree.iter() if node.tag.endswith('}p'))
             suffix = '.docx'
+        elif data.startswith(bytes.fromhex('d0cf11e0a1b11ae1')):
+            suffix = '.doc'
+            path = directory / f'{race_id}{suffix}'
+            path.write_bytes(data)
+            text = subprocess.run(['antiword', '-m', 'UTF-8.txt', str(path)], check=True,
+                                  capture_output=True, timeout=30).stdout.decode('utf-8')
         else:
-            raise ValueError('Downloaded content is not a PDF or DOCX')
+            raise ValueError('Downloaded content is not a PDF, DOCX or legacy DOC')
         (directory / f'{race_id}{suffix}').write_bytes(data)
         (directory / f'{race_id}.txt').write_text(text, encoding='utf-8')
         result.update(url=url, filename=filename, sha256=sha256(data).hexdigest(), status='read')
-    except (*SOURCE_EXCEPTIONS, KeyError, BadZipFile, ElementTree.ParseError) as error:
+    except (*SOURCE_EXCEPTIONS, KeyError, BadZipFile, ElementTree.ParseError, subprocess.SubprocessError) as error:
         result.update(status='error', error=str(error)[:200])
     return result
 
