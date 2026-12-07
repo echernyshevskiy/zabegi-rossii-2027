@@ -331,6 +331,16 @@ class DocumentControls(TestCase):
         self.assertTrue(second['races']['900']['question'])
         self.assertIn('links_changed',second['races']['900']['changes'])
 
+    def test_deferred_old_snapshot_cannot_confirm_a_replacement(self):
+        new,policy=self.replacement_setup()
+        first=self.run_monitor(self.report([new]))
+        self.responses[self.url]=HTTPError(self.url,404,'Not Found',{},None)
+        with policy,patch('pilot.document_monitor.MAX_DOCUMENTS',1):
+            second=self.run_monitor(self.report([new],stamp='2026-12-07T10:00:00Z'),first)
+        self.assertEqual(second['summary']['deferred'],1)
+        self.assertFalse(second['races']['900']['latest'][self.url].get('diagnostic_only'))
+        self.assertTrue(second['races']['900']['question'])
+
     def test_evening_retries_only_failed_documents_without_refreshing_good_timestamps(self):
         new='https://example.org/second.pdf';self.responses[new]=TimeoutError('timeout')
         first=self.run_monitor(self.report([self.url,new]));self.calls=[]

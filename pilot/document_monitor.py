@@ -225,7 +225,7 @@ def inspect(url,hosts,aliases,loader=download):
     return dict(inspect_content(data,mime,aliases),url=url)
 
 
-def confirmed_replacements(rid,batch,current):
+def confirmed_replacements(rid,batch,current,verified):
     """Demote only an exact obsolete 404, with live first-party proof and a pinned edition."""
     for info in current.values():
         for key in ('diagnostic_only','superseded_by','authority_source'):info.pop(key,None)
@@ -233,7 +233,8 @@ def confirmed_replacements(rid,batch,current):
     for rule in SOURCE_REGISTRY.get('document_replacements',{}).get(rid,[]):
         old_key=document_key(rule['obsolete_url']);new_key=document_key(rule['url'])
         old=current.get(old_key,{});new=current.get(new_key,{})
-        if (old_key==new_key or old.get('validation')!='error' or old.get('http_status')!=404
+        if (old_key==new_key or old_key not in verified or new_key not in verified
+                or old.get('validation')!='error' or old.get('http_status')!=404
                 or new.get('validation')!='valid' or new.get('edition')!=rule['edition']
                 or new_key not in batch['origins'].get(rule['source'],{})):
             continue
@@ -290,7 +291,7 @@ def update(report,baselines,previous,decisions,*,loader=download):
     hosts.update(urlsplit(s.url).hostname for s in definitions)
     hosts.update(SOURCE_REGISTRY.get('document_hosts',{}))
     hosts.update({'reg.russiarunning.com','myrace.info','toplist.run'})
-    batches=snapshots(report,baselines);jobs=[];outputs={}
+    batches=snapshots(report,baselines);jobs=[];outputs={};verified=set()
     now=report.get('document_checked_at') or max((r['checked_at'] for r in report['sources']),default=datetime.now(timezone.utc).isoformat())
     for rid,batch in batches.items():
         if not batch['urls'] or batch['result'] is None:continue
@@ -299,7 +300,7 @@ def update(report,baselines,previous,decisions,*,loader=download):
             saved=old.get('latest',{}).get(key)
             if (report.get('trigger')=='evening' and old.get('day')==report.get('day')
                     and old.get('snapshot')==report.get('snapshot') and saved and not saved.get('retryable')):
-                outputs[rid,key]=deepcopy(saved);continue
+                outputs[rid,key]=deepcopy(saved);verified.add((rid,key));continue
             jobs.append((rid,key,link['url'],aliases_for(batch['race'],baselines)))
     def work(job):
         rid,key,url,aliases=job
@@ -312,7 +313,8 @@ def update(report,baselines,previous,decisions,*,loader=download):
     # Bound work per run; deferred records retain the previous good snapshot.
     jobs.sort(key=lambda j:state['races'].get(j[0],{}).get('latest',{}).get(j[1],{}).get('checked_at',''))
     with ThreadPoolExecutor(max_workers=6) as executor:
-        for rid,key,value in executor.map(work,jobs[:MAX_DOCUMENTS]):outputs[rid,key]=value
+        for rid,key,value in executor.map(work,jobs[:MAX_DOCUMENTS]):
+            outputs[rid,key]=value;verified.add((rid,key))
     for rid,key,_,_ in jobs[MAX_DOCUMENTS:]:
         if saved:=state['races'].get(rid,{}).get('latest',{}).get(key):outputs[rid,key]=deepcopy(saved)
     counts={};diagnostic_errors=0
@@ -320,7 +322,7 @@ def update(report,baselines,previous,decisions,*,loader=download):
         current={key:outputs[rid,key] for key in batch['urls'] if (rid,key) in outputs}
         if not current or batch['result'] is None:continue
         old=state['races'].get(rid,{})
-        ignored=confirmed_replacements(rid,batch,current)
+        ignored=confirmed_replacements(rid,batch,current,{key for race_id,key in verified if race_id==rid})
         link_ignored=ignored | {document_key(current[k]['superseded_by']) for k in ignored}
         diagnostic_errors+=len(ignored)
         reference=deepcopy(old.get('reference',{}));good=deepcopy(old.get('last_good',{}));changes={}
