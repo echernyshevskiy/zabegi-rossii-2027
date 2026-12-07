@@ -23,16 +23,17 @@ def failure_streaks(current, previous):
     """
     current_id = int(current['run_id'])
     active = {key: (1, current_id, row) for key, row in failed_sources(current).items()}
+    open_keys = set(active)
     for run_id, report in previous:
-        if not active:
+        if not open_keys:
             break
         if report is None or report.get('trigger') != 'scheduled':
             break
         errors = failed_sources(report)
         identities = {(row['source'], row['url'], row.get('race')) for row in report.get('sources', [])}
-        for key in list(active):
+        for key in list(open_keys):
             if key not in identities or key not in errors:
-                del active[key]
+                open_keys.remove(key)
             else:
                 count, _, row = active[key]
                 active[key] = (count + 1, run_id, row)
