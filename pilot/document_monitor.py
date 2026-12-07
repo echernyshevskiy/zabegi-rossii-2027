@@ -225,6 +225,27 @@ def inspect(url,hosts,aliases,loader=download):
     return dict(inspect_content(data,mime,aliases),url=url)
 
 
+def confirmed_replacements(rid,batch,current):
+    """Demote only an exact obsolete 404, with live first-party proof and a pinned edition."""
+    for info in current.values():
+        for key in ('diagnostic_only','superseded_by','authority_source'):info.pop(key,None)
+    ignored=set()
+    for rule in SOURCE_REGISTRY.get('document_replacements',{}).get(rid,[]):
+        old_key=document_key(rule['obsolete_url']);new_key=document_key(rule['url'])
+        old=current.get(old_key,{});new=current.get(new_key,{})
+        if (old_key==new_key or old.get('validation')!='error' or old.get('http_status')!=404
+                or new.get('validation')!='valid' or new.get('edition')!=rule['edition']
+                or new_key not in batch['origins'].get(rule['source'],{})):
+            continue
+        old.update(diagnostic_only=True,superseded_by=rule['url'],authority_source=rule['source'])
+        ignored.add(old_key)
+    return ignored
+
+
+def meaningful_link_change(before,after,ignored):
+    return {document_key(u) for u in before}-ignored != {document_key(u) for u in after}-ignored
+
+
 def snapshots(report,baselines):
     definitions={s.key:s for s in configured_sources(baselines)};rows={}
     reviewed=reviewed_regulations()
@@ -285,19 +306,29 @@ def update(report,baselines,previous,decisions,*,loader=download):
         try:return rid,key,dict(inspect(url,hosts,aliases,loader),checked_at=now)
         except Exception as error:
             if isinstance(error,(KeyboardInterrupt,SystemExit)):raise
-            return rid,key,dict(url=url,validation='error',error=str(error)[:180],retryable=is_temporary(error) or isinstance(error,TemporaryDocumentError),checked_at=now)
+            value=dict(url=url,validation='error',error=str(error)[:180],retryable=is_temporary(error) or isinstance(error,TemporaryDocumentError),checked_at=now)
+            if isinstance(error,HTTPError):value['http_status']=error.code
+            return rid,key,value
     # Bound work per run; deferred records retain the previous good snapshot.
     jobs.sort(key=lambda j:state['races'].get(j[0],{}).get('latest',{}).get(j[1],{}).get('checked_at',''))
     with ThreadPoolExecutor(max_workers=6) as executor:
         for rid,key,value in executor.map(work,jobs[:MAX_DOCUMENTS]):outputs[rid,key]=value
     for rid,key,_,_ in jobs[MAX_DOCUMENTS:]:
         if saved:=state['races'].get(rid,{}).get('latest',{}).get(key):outputs[rid,key]=deepcopy(saved)
-    counts={}
+    counts={};diagnostic_errors=0
     for rid,batch in batches.items():
         current={key:outputs[rid,key] for key in batch['urls'] if (rid,key) in outputs}
         if not current or batch['result'] is None:continue
         old=state['races'].get(rid,{})
+        ignored=confirmed_replacements(rid,batch,current)
+        link_ignored=ignored | {document_key(current[k]['superseded_by']) for k in ignored}
+        diagnostic_errors+=len(ignored)
         reference=deepcopy(old.get('reference',{}));good=deepcopy(old.get('last_good',{}));changes={}
+        for rule in SOURCE_REGISTRY.get('document_replacements',{}).get(rid,[]):
+            info=current.get(document_key(rule['obsolete_url']),{})
+            if info.get('validation')=='valid':
+                changes.setdefault('needs_review',[]).append(dict(url=info['url'],validation='obsolete_link_recovered',
+                    reason='Прежняя устаревшая ссылка снова содержит положение; требуется сверка с выбранной редакцией'))
         known=set()
         for url in [batch['race'].get('regulation_url'),reviewed_regulations().get(rid,{}).get('url'),*batch['race'].get('links',[])]:
             try:
@@ -307,20 +338,20 @@ def update(report,baselines,previous,decisions,*,loader=download):
             kind=info['validation'];counts[kind]=counts.get(kind,0)+1
             if kind=='valid':good[key]=deepcopy(info)
             before=reference.get(key)
-            if kind not in ('valid','out_of_scope'):changes.setdefault('needs_review',[]).append({k:info[k] for k in ('url','validation','reason','error') if k in info})
+            if kind not in ('valid','out_of_scope') and key not in ignored:changes.setdefault('needs_review',[]).append({k:info[k] for k in ('url','validation','reason','error') if k in info})
             if before and info.get('edition') and before.get('edition')!=info['edition']:
                 changes.setdefault('editions',[]).append(dict(url=info['url'],before=before.get('edition'),after=info['edition'],validation=kind))
             elif not before:
-                if key not in known and kind!='out_of_scope':changes.setdefault('new_links',[]).append(dict(url=info['url'],validation=kind))
+                if key not in known and kind!='out_of_scope' and key not in ignored:changes.setdefault('new_links',[]).append(dict(url=info['url'],validation=kind))
                 if kind=='valid':reference[key]=deepcopy(info)
         origins=deepcopy(old.get('origins',{}))
         for key,links in batch['origins'].items():
             before=origins.get(key)
-            if before is not None and set(before)!=set(links):
+            if before is not None and set(before)-link_ignored!=set(links)-link_ignored:
                 changes.setdefault('links_changed',[]).append(dict(source=key,before=sorted(before.values()),after=sorted(links.values())))
             origins[key]=links
         for origin,before in old.get('origins',{}).items():
-            if before and any(r['source']==origin and 'error' in r for r in report['sources']):
+            if set(before)-ignored and any(r['source']==origin and 'error' in r for r in report['sources']):
                 url=next(r['url'] for r in report['sources'] if r['source']==origin)
                 changes.setdefault('needs_review',[]).append(dict(url=url,validation='current_link_unconfirmed',
                     reason='Страница, подтверждавшая текущую ссылку, недоступна'))
@@ -330,12 +361,18 @@ def update(report,baselines,previous,decisions,*,loader=download):
         wrapper=SOURCE_REGISTRY.get('document_pages',{}).get(rid,{})
         expected={document_key(u):u for u in filter(None,expected_urls)
                   if not (wrapper.get('embedded') and document_key(u)==document_key(wrapper['url']))}
+        active={k:u for k,u in active.items() if k not in ignored}
+        expected={k:u for k,u in expected.items() if k not in ignored}
         if active and expected and not set(expected).intersection(active):
             changes.setdefault('links_changed',[]).append(dict(source='catalogue',before=sorted(expected.values()),after=sorted(active.values())))
         for result in report['sources']:
             if result.get('race')!=batch['race']['name']:continue
             for value in result.get('fields',[]):
                 if value['field']=='regulation_link' and value['decision']=='review':
+                    if isinstance(value.get('observed'),str):
+                        try:
+                            if document_key(value['observed']) in ignored:continue
+                        except ValueError:pass
                     changes.setdefault('needs_review',[]).append(dict(url=result['url'],validation='current_link_unconfirmed',reason=value['evidence']))
         # Keep an unanswered finding until an exact editorial decision, rather
         # than forgetting a newly discovered URL on the second identical run.
@@ -344,15 +381,20 @@ def update(report,baselines,previous,decisions,*,loader=download):
                 values=deepcopy(old['changes'][property])
                 if property=='new_links':
                     values=[dict(v,validation=current.get(document_key(v['url']),{}).get('validation',v['validation'])) for v in values
-                            if current.get(document_key(v['url']),{}).get('validation')!='out_of_scope'
+                            if document_key(v['url']) not in ignored
+                            and current.get(document_key(v['url']),{}).get('validation')!='out_of_scope'
                             and (document_key(v['url']) in current or any(
                                 document_key(v['url']) in links and origin not in batch['origins']
                                 for origin,links in old.get('origins',{}).items()))]
+                elif property=='links_changed':
+                    values=[v for v in values if meaningful_link_change(v['before'],v['after'],link_ignored)]
                 if values:changes[property]=values
         for values in changes.values():values.sort(key=lambda row:json.dumps(row,sort_keys=True))
-        signature=fingerprint([{
+        signature_data=[{
             key:{k:info.get(k) for k in ('url','edition','validation','reason','error')} for key,info in current.items()},
-            origins,reviewed_regulations().get(rid,{}).get('sha256'),batch['race'].get('regulation_url')])
+            origins,reviewed_regulations().get(rid,{}).get('sha256'),batch['race'].get('regulation_url')]
+        if rules:=SOURCE_REGISTRY.get('document_replacements',{}).get(rid):signature_data.append(rules)
+        signature=fingerprint(signature_data)
         informational=bool(changes) and set(changes)=={'new_links'} and all(v['validation']=='valid' for v in changes['new_links'])
         queue_changes={} if informational else changes
         field=make_field('regulation_changes',queue_changes,{},'Контроль ссылок, редакций, названия и сезона положения','event')
@@ -381,12 +423,12 @@ def update(report,baselines,previous,decisions,*,loader=download):
             if any(v.get('retryable') for v in current.values()):result['retryable']=True
             if not result['source'].startswith('regulation-'):continue
             expected=document_key(result['url']);info=current.get(expected)
-            active={key for links in batch['origins'].values() for key in links}
+            active={key for links in batch['origins'].values() for key in links}-ignored
             lost_link=any(expected in before and expected not in batch['origins'].get(origin,before)
                           for origin,before in old.get('origins',{}).items())
-            lost_link |= any(before and origin in batch['origins'] and not batch['origins'][origin]
+            lost_link |= any(set(before)-ignored and origin in batch['origins'] and not (set(batch['origins'][origin])-ignored)
                              for origin,before in old.get('origins',{}).items())
-            uncertain_link=any(before and any(r['source']==origin and 'error' in r for r in report['sources'])
+            uncertain_link=any(set(before)-ignored and any(r['source']==origin and 'error' in r for r in report['sources'])
                                for origin,before in old.get('origins',{}).items())
             if lost_link or uncertain_link or (active and expected not in active) or (info and info['validation']!='valid'):
                 result['regulation_current']=False
@@ -395,11 +437,12 @@ def update(report,baselines,previous,decisions,*,loader=download):
     cutoff=datetime.fromisoformat(now)-timedelta(days=90)
     state['history']=[r for r in state.get('history',[]) if datetime.fromisoformat(r['at'])>=cutoff][-2000:]
     state['summary']=dict(documents=sum(counts.values()),races=len(state['races']),validation=counts,attempted=min(len(jobs),MAX_DOCUMENTS),
+                          diagnostic_errors=diagnostic_errors,
                           questions=sum(row.get('question',bool(row['changes'])) for row in state['races'].values()),
                           informational=sum(row.get('informational',False) for row in state['races'].values()),
                           deferred=max(0,len(jobs)-MAX_DOCUMENTS))
     report['document_monitor']=state['summary']
-    if counts.get('error') and report.get('status')=='complete':report['status']='partial'
+    if counts.get('error',0)>diagnostic_errors and report.get('status')=='complete':report['status']='partial'
     return state
 
 
@@ -412,8 +455,11 @@ def render(state):
     for rid,row in sorted(state['races'].items(),key=lambda item:int(item[0])):
         for key,info in row['latest'].items():
             good=row['last_good'].get(key,{})
+            result=table_cell(info.get('reason') or info.get('error') or info['validation'])
+            if info.get('diagnostic_only'):
+                result+=f' · Устаревшая ссылка; [подтверждённая замена]({safe_link(info["superseded_by"])})'
             lines.append('| '+' | '.join([table_cell(row['race']),f'[Документ]({safe_link(info["url"])})',
-                         table_cell(info.get('reason') or info.get('error') or info['validation']),
+                         result,
                          table_cell(info.get('checked_at',row['last_seen'])),table_cell(good.get('sha256'))])+' |')
     return '\n'.join(lines)+'\n'
 

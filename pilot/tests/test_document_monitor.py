@@ -6,6 +6,7 @@ from unittest.mock import patch
 from zipfile import ZipFile
 import gzip
 from pathlib import Path
+from urllib.error import HTTPError
 
 from pilot.check_sources import Source,make_field
 from pilot.document_links import clean_url,page_links,rr_link,parse_document_page
@@ -250,6 +251,85 @@ class DocumentControls(TestCase):
         self.assertEqual(second['races']['900']['changes']['new_links'],
                          first['races']['900']['changes']['new_links'])
         self.assertTrue(second['races']['900']['question'])
+
+    def replacement_setup(self):
+        new='https://example.org/new.pdf'
+        self.base['Snow Valley']['links'].append(new)
+        self.responses[new]=VALID.encode()
+        edition=inspect_content(VALID.encode(),'text/plain',[compact('Snow Valley')])['edition']
+        rule=dict(obsolete_url=self.url,url=new,edition=edition,source='official-900')
+        return new,patch.dict('pilot.document_monitor.SOURCE_REGISTRY',{'document_replacements':{'900':[rule]}})
+
+    def test_replacement_registry_has_event_scoped_proof_sources_and_pinned_editions(self):
+        from pilot.check_sources import SOURCE_REGISTRY,configured_sources,load_baselines
+        baselines=load_baselines();sources={s.key:s for s in configured_sources(baselines)}
+        for rid,rules in SOURCE_REGISTRY['document_replacements'].items():
+            for rule in rules:
+                with self.subTest(race_id=rid):
+                    self.assertRegex(rule['edition'],r'^[a-f0-9]{64}$')
+                    self.assertNotEqual(document_key(rule['url']),document_key(rule['obsolete_url']))
+                    self.assertEqual(baselines[sources[rule['source']].race]['id'],int(rid))
+
+    def test_confirmed_replacement_resolves_old_404_but_retains_diagnostics_and_last_good(self):
+        new,policy=self.replacement_setup()
+        first=self.run_monitor(self.report())
+        self.responses[self.url]=HTTPError(self.url,404,'Not Found',{},None)
+        unresolved=self.run_monitor(self.report([new]),first)
+        self.assertTrue(unresolved['races']['900']['question'])
+        with policy:
+            report=self.report([new]);resolved=self.run_monitor(report,unresolved)
+        row=resolved['races']['900'];info=row['latest'][self.url]
+        self.assertFalse(row['question'])
+        self.assertEqual(info['validation'],'error')
+        self.assertEqual(info['http_status'],404)
+        self.assertTrue(info['diagnostic_only'])
+        self.assertEqual(info['superseded_by'],new)
+        self.assertEqual(row['last_good'][self.url],first['races']['900']['last_good'][self.url])
+        self.assertEqual(resolved['summary']['diagnostic_errors'],1)
+        self.assertEqual(report['status'],'complete')
+        self.assertFalse(report['sources'][1]['regulation_current'])
+        self.assertTrue(any(f['field']=='regulation_changes' and not f['observed']
+                            for r in report['sources'] for f in r.get('fields',[])))
+
+    def test_replacement_requires_exact_http_status_edition_and_live_authority_link(self):
+        for failure in ['timeout','500','untyped_404','changed_edition','wrong_season','no_link','recovered']:
+            with self.subTest(failure=failure):
+                self.setUp();new,policy=self.replacement_setup()
+                self.responses[self.url]=HTTPError(self.url,404,'Not Found',{},None)
+                links=[new]
+                if failure=='timeout':self.responses[self.url]=TimeoutError('timeout')
+                if failure=='500':self.responses[self.url]=HTTPError(self.url,500,'error',{},None)
+                if failure=='untyped_404':self.responses[self.url]=ValueError('HTTP 404')
+                if failure=='changed_edition':self.responses[new]=(VALID+' New programme.').encode()
+                if failure=='wrong_season':self.responses[new]=VALID.replace('2027','2026').encode()
+                if failure=='no_link':links=[self.url]
+                if failure=='recovered':self.responses[self.url]=VALID.encode()
+                with policy:state=self.run_monitor(self.report(links))
+                row=state['races']['900']
+                self.assertTrue(row['question'])
+                self.assertFalse(row['latest'][self.url].get('diagnostic_only'))
+
+    def test_replacement_is_revoked_when_proof_page_fails_even_with_cached_evening_files(self):
+        new,policy=self.replacement_setup()
+        self.responses[self.url]=HTTPError(self.url,404,'Not Found',{},None)
+        with policy:
+            first=self.run_monitor(self.report([new]))
+            report=self.report([new],stamp='2026-12-07T18:00:00Z',trigger='evening')
+            report['sources'][0].pop('fields');report['sources'][0]['error']='HTTP 503'
+            second=self.run_monitor(report,first)
+        self.assertTrue(first['races']['900']['latest'][self.url]['diagnostic_only'])
+        self.assertFalse(second['races']['900']['latest'][self.url].get('diagnostic_only'))
+        self.assertTrue(second['races']['900']['question'])
+
+    def test_replacement_does_not_hide_a_third_document(self):
+        new,policy=self.replacement_setup()
+        self.responses[self.url]=HTTPError(self.url,404,'Not Found',{},None)
+        third='https://example.org/third.pdf';self.responses[third]=(VALID+' Different.').encode()
+        with policy:
+            first=self.run_monitor(self.report([new]))
+            second=self.run_monitor(self.report([new,third]),first)
+        self.assertTrue(second['races']['900']['question'])
+        self.assertIn('links_changed',second['races']['900']['changes'])
 
     def test_evening_retries_only_failed_documents_without_refreshing_good_timestamps(self):
         new='https://example.org/second.pdf';self.responses[new]=TimeoutError('timeout')

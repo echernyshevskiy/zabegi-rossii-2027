@@ -1452,6 +1452,14 @@
         "pattern": "^(?P<date>\\d{1,2}(?:\\s*[-–—]\\s*\\d{1,2})?\\s+[а-яА-Я]+\\s+20\\d{2}),"
       },
       "secondary": true
+    },
+    "65": {
+      "url": "https://taigatrail.run/detail.php?start=40",
+      "identity": {
+        "selector": "h1",
+        "pattern": "БЕЛЫЙ ТРЕЙЛ"
+      },
+      "document_selector": "#rules"
     }
   },
   "hero_api_events": {
@@ -1540,6 +1548,26 @@
     "35": [
       "https://altai-trail.ru/bkt/",
       "https://altai-trail.ru/waut/"
+    ]
+  },
+  "document_replacements": {
+    "36": [
+      {
+        "obsolete_url": "https://wildtrail.ru/awt27/statement",
+        "url": "https://wildtrail.ru/awt/statement",
+        "edition": "af16f2ae4915a26d0ca1d1741f2dcd0c5070e806055da3157b9c958ca146191f",
+        "source": "document-page-36",
+        "note": "Проверено 7 декабря 2026: прежний адрес 404, действующее положение 2027 на сайте организатора."
+      }
+    ],
+    "65": [
+      {
+        "obsolete_url": "https://taigatrail.run/upload/uf/15f/Reglament_Belyy_2027.pdf",
+        "url": "https://taigatrail.run/upload/uf/3f3/Reglament_Belyy_2027.pdf",
+        "edition": "4a671e02024033bd7ddeb50a3048ef96c8c5452f847f15412ef10f14c56a4a48",
+        "source": "official-65",
+        "note": "Проверено 7 декабря 2026: ссылка #rules на странице конкретного старта ведёт на /3f3/, прежний /15f/ даёт 404."
+      }
     ]
   }
 }

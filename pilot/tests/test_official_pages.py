@@ -31,6 +31,12 @@ class OfficialPages(unittest.TestCase):
         baselines={v['id']:v for v in load_baselines().values()}
         for key,event in SOURCE_REGISTRY['official_events'].items():
             fields=parse_page(fixtures[key],baselines[int(key)],event=event)
+            if 'date' not in event:
+                self.assertEqual(key,'65')
+                self.assertEqual([f['field'] for f in fields],['regulation_links'])
+                self.assertEqual(fields[0]['observed'][0]['url'],
+                                 'https://taigatrail.run/upload/uf/3f3/Reglament_Belyy_2027.pdf')
+                continue
             dates=next(f for f in fields if f['field']=='date_range')
             if key=='14':self.assertEqual(dates['decision'],'review')
             elif key=='122':
