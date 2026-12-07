@@ -1,0 +1,73 @@
+"""Download public regulations for editorial inspection on a workflow runner."""
+
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from hashlib import sha256
+from io import BytesIO
+import json
+from pathlib import Path
+import re
+from urllib.parse import quote
+from urllib.request import Request, urlopen
+from xml.etree import ElementTree
+from zipfile import ZipFile
+
+from pypdf import PdfReader
+
+from pilot.check_sources import MAX_BYTES, SOURCE_REGISTRY, load_baselines
+
+
+def download(url):
+    with urlopen(Request(url, headers={'User-Agent': 'ZabegiRossii2027SourceCheck/0.1'}), timeout=20) as response:
+        data = response.read(MAX_BYTES + 1)
+    if len(data) > MAX_BYTES or not data:
+        raise ValueError('Document exceeds the size limit or is empty')
+    return data
+
+
+def inspect(race_id, directory):
+    result = {'race_id': race_id}
+    try:
+        code = SOURCE_REGISTRY['platform_events'][str(race_id)]['code']
+        payload = json.loads(download('https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=' + quote(code)))
+        file_code, filename = payload['termsFileCode'], payload['termsFilePath']
+        if not re.fullmatch(r'[0-9a-fA-F-]{36}', file_code):
+            raise ValueError('Regulation file identifier is missing')
+        url = f'https://reg.russiarunning.com/file/{file_code}/{quote(filename, safe="")}/download'
+        data = download(url)
+        if data.startswith(b'%PDF-'):
+            pdf = PdfReader(BytesIO(data))
+            text = '\n\n'.join(page.extract_text() for page in pdf.pages[:30])
+            suffix = '.pdf'
+            result.update(pages=len(pdf.pages), extracted_pages=min(30, len(pdf.pages)))
+        elif data.startswith(b'PK'):
+            with ZipFile(BytesIO(data)) as archive:
+                if archive.getinfo('word/document.xml').file_size > 10_000_000:
+                    raise ValueError('Document XML is too large')
+                tree = ElementTree.fromstring(archive.read('word/document.xml'))
+                text = '\n'.join(''.join(node.itertext()) for node in tree.iter() if node.tag.endswith('}p'))
+            suffix = '.docx'
+        else:
+            raise ValueError('Downloaded content is not a PDF or DOCX')
+        (directory / f'{race_id}{suffix}').write_bytes(data)
+        (directory / f'{race_id}.txt').write_text(text, encoding='utf-8')
+        result.update(url=url, filename=filename, sha256=sha256(data).hexdigest(), status='read')
+    except (OSError, ValueError, KeyError) as error:
+        result.update(status='error', error=str(error)[:200])
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--race-id', type=int, nargs='+', required=True)
+    args = parser.parse_args()
+    root = Path('.pilot/document-inspection')
+    root.mkdir(parents=True, exist_ok=True)
+    with ThreadPoolExecutor(max_workers=4) as executor:
+        results = list(executor.map(lambda race_id: inspect(race_id, root), args.race_id))
+    (root / 'manifest.json').write_text(json.dumps(results, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    print(json.dumps(results, ensure_ascii=False))
+
+
+if __name__ == '__main__':
+    main()

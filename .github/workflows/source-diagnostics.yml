@@ -1,12 +1,17 @@
 name: Diagnose GRUT network
 on:
   workflow_dispatch:
+    inputs:
+      document_ids:
+        description: 'Номера стартов для чтения положений вместо сетевой диагностики'
+        type: string
+        default: ''
 permissions:
   contents: read
 jobs:
   diagnose:
     runs-on: ubuntu-latest
-    timeout-minutes: 3
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v7
         with:
@@ -14,9 +19,27 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
-      - run: python -m pilot.diagnose_grut
+      - if: inputs.document_ids == ''
+        run: python -m pilot.diagnose_grut
+      - if: inputs.document_ids != ''
+        run: python -m pip install -r requirements-pilot.txt
+      - if: inputs.document_ids != ''
+        env:
+          DOCUMENT_IDS: ${{ inputs.document_ids }}
+        run: |
+          [[ "$DOCUMENT_IDS" =~ ^[0-9\ ]+$ ]]
+          read -ra ids <<< "$DOCUMENT_IDS"
+          python -m pilot.inspect_regulations --race-id "${ids[@]}"
       - uses: actions/upload-artifact@v6
+        if: inputs.document_ids == ''
         with:
           name: grut-network
           path: grut-network.json
+          retention-days: 30
+      - uses: actions/upload-artifact@v6
+        if: inputs.document_ids != ''
+        with:
+          name: regulation-inspection
+          path: .pilot/document-inspection/
+          include-hidden-files: true
           retention-days: 30
