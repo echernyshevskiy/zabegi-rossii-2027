@@ -7826,7 +7826,34 @@
   "SNOWY LYNX 2027": {
     "state": "unknown",
     "regUrl": "https://myrace.info/events/2284",
-    "slots": [],
+    "slots": [
+      {
+        "id": 1,
+        "km": 5,
+        "name": "К5",
+        "time": "14:00",
+        "price": 800,
+        "legacyKeys": [
+          [
+            5,
+            "К5"
+          ]
+        ]
+      },
+      {
+        "id": 2,
+        "km": 15,
+        "name": "К15",
+        "time": "14:00",
+        "price": 1200,
+        "legacyKeys": [
+          [
+            15,
+            "К15"
+          ]
+        ]
+      }
+    ],
     "regulationUrl": "https://disk.yandex.ru/i/cWBQ3RxqpG259Q"
   },
   "Вядь трейл. Горячее сердце зимы": {
