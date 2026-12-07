@@ -250,6 +250,7 @@ def main():
                                             encoding='utf-8')
     (args.out_dir / 'draft-body.md').write_text(render_draft_body(proposed,args.run_url,queue),encoding='utf-8')
     (args.out_dir / 'review-state.json').write_text(json.dumps(queue, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    (args.out_dir / 'weekly-review.md').write_text(render_queue(queue, 'Еженедельная проверка документов', weekly=True), encoding='utf-8')
     (args.out_dir / 'review-queue.md').write_text(
         render_queue(queue) + '\n[Состав дистанций](course-inventory.md) · [Покрытие по полям](coverage.md) · [Свежесть полей календаря](freshness.md) · [Качество сборщика](quality-history.md)\n', encoding='utf-8')
     (args.out_dir / 'freshness.json').write_text(json.dumps(freshness, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
