@@ -1,6 +1,6 @@
 # Очередь проверки календаря
 
-Требуют решения — **22**. Одобрены — **0**.
+Требуют решения — **23**. Одобрены — **0**.
 
 Для решения нужны ID и полная ревизия записи из queue.json. Поле last_seen показывает последнюю сверку.
 
@@ -19,6 +19,7 @@
 | 2027-05-15 · Кунтаг Ультра Трейл | Изменения дистанций и вариантов · inventory:toplist-131:s2:47df623fe397 | Без изменений | Нет в календаре: 1 (1 км) ([toplist-131](https://toplist.run/race/kuntag-ultra-treil-2027)) · Изменения состава и вариантов площадки | 2026-12-07 | 131:course_changes:inventory toplist 131 s2 47df623fe397 |
 | 2027-06-05 · Закатная миля | Изменения дистанций и вариантов · inventory:toplist-132:s3:7085389d1ecc | Без изменений | Нет в календаре: 1 (1 км) ([toplist-132](https://toplist.run/race/zakatnaya-milya-2027)) · Изменения состава и вариантов площадки | 2026-12-07 | 132:course_changes:inventory toplist 132 s3 7085389d1ecc |
 | 2027-06-12 · DEBUT Backyard Ultra | Изменения дистанций и вариантов · inventory:toplist-125:s3:0208af6e21c1 | Без изменений | Нет в календаре: 3 (0.5 км / +10 м, 0.6 км / +10 м, 0.7 км / +10 м) ([toplist-125](https://toplist.run/race/debut-2027-2026)) · Изменения состава и вариантов площадки | 2026-12-07 | 125:course_changes:inventory toplist 125 s3 0208af6e21c1 |
+| 2027-06-26 · Ночной полумарафон «Серые ночи» | Изменения дистанций и вариантов · inventory:russiarunning-37:s2:43e96897e910 | Без изменений | Нет в календаре: 1 (Kids 800m) ([russiarunning-37](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoypolumarafonSERYENOChI2027)) · Изменения состава и вариантов площадки | 2026-12-07 | 37:course_changes:inventory russiarunning 37 s2 43e96897e910 |
 | 2027-06-27 · Марафон «Алые паруса» | Время старта · 1 км для взрослых &quot;Бегом за мечтой&quot; | — | 2027-06-27 09:30 ([russiarunning-119](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SCARLETSAILS2027)) · 3316e53a-ed26-429d-89c0-957a2097074c: 1 км, raceDate=2027-06-27T09:30:00 | 2026-12-07 | 119:slot_start:3316e53a-ed26-429d-89c0-957a2097074c |
 | 2027-06-27 · Марафон «Алые паруса» | Время старта · FUN старты 1 км КОТОкросс, КАНИкросс, ТАКСОход, БЭБИстарт | — | 2027-06-27 09:30 ([russiarunning-119](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SCARLETSAILS2027)) · 89c5eb83-794b-481a-93b0-01fd8de28faa: 1 км, raceDate=2027-06-27T09:30:00 | 2026-12-07 | 119:slot_start:89c5eb83-794b-481a-93b0-01fd8de28faa |
 | 2027-06-27 · Марафон «Алые паруса» | Время старта · Детский старт 1 км бег | — | 2027-06-27 09:30 ([russiarunning-119](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SCARLETSAILS2027)) · f3a6070f-27c4-4fbf-b599-6d488771f27b: 1 км, raceDate=2027-06-27T09:30:00 | 2026-12-07 | 119:slot_start:f3a6070f-27c4-4fbf-b599-6d488771f27b |
