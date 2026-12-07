@@ -10,13 +10,14 @@ from pilot.review_queue import classify_field, fingerprint, role_rank, safe_link
 from work.course_data import is_relay_course
 
 
-TRACKED = {'date_range', 'slot_start', 'distances_km', 'km', 'price_rub', 'registration',
+TRACKED = {'date_range', 'slot_start', 'distances_km', 'km', 'time_limit_min','price_rub', 'registration',
            'regulation_revision', 'document_read', 'lineup'}
 REGISTRATION_STATES = {'open', 'closed', 'soldout', 'planned'}
 STALE_AFTER_DAYS = 7
 
 
 def comparable(field, value):
+    if field=='time_limit_min':return value if type(value) is int and 0<value<=43200 else None
     if field in ('regulation_revision', 'document_read'):
         return value if isinstance(value, str) and len(value) == 64 and all(c in '0123456789abcdef' for c in value) else None
     if field == 'registration':
@@ -106,6 +107,7 @@ def report_facts(report, baselines, documents):
                 'slot_day': (current or value)[:10] if name == 'slot_start' else None,
                 'slot_relay': field.get('slot_relay'),
                 'slot_audience': field.get('slot_audience'),
+                'slot_id':field.get('slot_id'),
                 'last_observed': {'value': value, 'at': at},
                 'last_confirmed': {'value': value, 'at': at}
                 if value == current and (name == 'date_range' or same_dates) else None,
@@ -218,7 +220,8 @@ def race_cells(race, facts, today):
     if full_list == (None, False) and by_kind['km'] and race.get('distances'):
         checked = defaultdict(list)
         for fact in by_kind['km']:
-            slots = [slot for slot in race['slots'] if slot.get('name', '').startswith(fact['subject'])]
+            slots = [slot for slot in race['slots'] if slot.get('audience')!='kids' and
+                     (slot['id']==fact['slot_id'] if fact.get('slot_id') is not None else slot.get('name', '').startswith(fact['subject']))]
             if len(slots) == 1:
                 checked[slots[0]['km']].append(fact)
         distances = [confirmations(checked[km], km) for km in race['distances']]
@@ -228,6 +231,8 @@ def race_cells(race, facts, today):
         freshness_cell(distances, today),
         freshness_cell(prices, today),
         freshness_cell([confirmations(by_kind['registration'], race.get('state'))], today),
+        freshness_cell([confirmations([f for f in by_kind['time_limit_min'] if f.get('slot_id')==s['id']],s['limit'])
+                        for s in race['slots'] if type(s.get('limit')) is int],today),
     )
 
 
@@ -243,8 +248,8 @@ def render_freshness(state, baselines, today):
         'при неполном охвате. Расхождение отмечается отдельно.',
         '', f"Изменений ранее прочитанных значений в журнале — **{len(state['history'])}**.",
         '[Журнал по источникам и отдельным дистанциям](freshness.json) · [Очередь правок](README.md)', '',
-        '| Забег | Даты | Время старта | Дистанции | Цена | Статус регистрации |',
-        '|---|---|---|---|---|---|',
+        '| Забег | Даты | Время старта | Дистанции | Цена | Статус регистрации | Лимиты времени |',
+        '|---|---|---|---|---|---|---|',
     ]
     for name, race in sorted(baselines.items(), key=lambda item: (item[1]['dates'][0], item[0])):
         cells = race_cells(race, by_race[race['id']], today)

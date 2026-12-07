@@ -14,7 +14,8 @@ def profiles():
 
 def signature(profile):
     code=Path(__file__).read_text(encoding='utf-8-sig').replace('\r\n','\n').encode()
-    return sha256(code+json.dumps(profile,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+    courses=(ROOT/'pilot/document_courses.py').read_text(encoding='utf-8-sig').replace('\r\n','\n').encode()
+    return sha256(code+courses+json.dumps(profile,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
 
 
 def baseline_signature(race):
@@ -24,7 +25,9 @@ def baseline_signature(race):
 def definitions(baselines):
     names={str(r['id']):n for n,r in baselines.items()}
     return tuple(Source(f'regulation-schedule-{rid}',names[rid],p['url'],'text/plain',None,
-                        ('date_range',)+(('slot_start',) if p.get('times') else ()))
+                        ('date_range',)+(('slot_start',) if p.get('times') else ())
+                        +tuple(sorted({r['field'] for r in p.get('course_facts',[]) if r['field']!='distance_bound_km'}))
+                        +(('distances_km',) if p.get('adult_lineup') else ()))
                  for rid,p in profiles().items() if rid in names)
 
 
@@ -120,6 +123,9 @@ def extract_schedule(text,race,profile,page_starts=()):
             result['fields'].append(field)
         except (ValueError,KeyError,TypeError) as error:
             result['issues'].append(dict(field='slot_start',slot_id=rule['slot_id'],reason=str(error),fragment=day_text))
+    from pilot.document_courses import course_fields
+    fields,issues=course_fields(normalized,race,profile,proof)
+    result['fields'].extend(fields);result['issues'].extend(issues)
     return result
 
 
@@ -158,5 +164,9 @@ def attach(report,state,baselines,verified):
     report['schedule_summary']=dict(sources=len(rows),unavailable=sum('error' in r for r in rows),
         dates=sum(f['field']=='date_range' for r in rows for f in r['fields']),
         starts=sum(f['field']=='slot_start' for r in rows for f in r['fields']),
+        lengths=sum(f['field']=='km' for r in rows for f in r['fields']),
+        adult_lineups=sum(f['field']=='distances_km' for r in rows for f in r['fields']),
+        bounds=sum(f['field']=='distance_bound_km' for r in rows for f in r['fields']),
+        limits=sum(f['field']=='time_limit_min' for r in rows for f in r['fields']),
         issues=sum(len(r['issues']) for r in rows))
     state['summary']['schedule']=report['schedule_summary']

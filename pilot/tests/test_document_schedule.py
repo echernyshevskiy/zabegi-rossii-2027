@@ -36,7 +36,7 @@ class ScheduleTests(TestCase):
         self.assertEqual(next(f for f in result['fields'] if f.get('slot_id')==1)['observed'],'2027-02-28 12:17')
 
     def test_tariffs_laws_opening_and_registration_are_not_start_times(self):
-        self.assertEqual(len(self.parse('26')['fields']),1)
+        self.assertFalse(any(f['field']=='slot_start' for f in self.parse('26')['fields']))
         text=' '.join(self.cases['67']['text'].split()).replace('12:00 - Старт для участников дистанции 10 km','12:00 - Выдача стартовых пакетов 10 km')
         result=self.parse(text=text)
         self.assertNotIn(1,[f.get('slot_id') for f in result['fields']])
@@ -145,7 +145,8 @@ class ScheduleTests(TestCase):
         derived['fields'].append(make_field('schedule_review',{'needs_review':issues},{},'В программе 31.01.2026'))
         q,_=update_queue(r,self.baselines,{}, {})
         pending=[v for v in q['entries'].values() if v['status']=='pending']
-        self.assertEqual(len(pending),1);self.assertEqual(pending[0]['field'],'schedule_review')
+        self.assertEqual(sum(v['field']=='schedule_review' for v in pending),1)
+        self.assertFalse(any(v['field']=='slot_start' for v in pending))
 
     def test_pdf_page_evidence_survives_whitespace_normalization(self):
         text=self.cases['67']['text'];start=text.index('3.1.')

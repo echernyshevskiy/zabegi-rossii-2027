@@ -482,7 +482,7 @@ def render(state):
             lines.append('| '+' | '.join([table_cell(row['race']),f'[Документ]({safe_link(info["url"])})',
                          result,
                          table_cell(info.get('checked_at',row['last_seen'])),table_cell(good.get('sha256'))])+' |')
-    lines.extend(['','## Извлечённое расписание','','Фрагменты ниже — наблюдения, а не опубликованные правки. Доверие и текущая ссылка проверяются отдельно перед очередью.',''])
+    lines.extend(['','## Извлечённые данные положений','','Фрагменты ниже — наблюдения, а не опубликованные правки. Доверие и текущая ссылка проверяются отдельно перед очередью.',''])
     for row in state['races'].values():
         for info in row['latest'].values():
             schedule=info.get('schedule',{})

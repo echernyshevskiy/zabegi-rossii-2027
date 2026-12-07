@@ -6,7 +6,7 @@ from math import isfinite
 from work.course_data import catalog_distances, is_relay_course
 
 
-PATCHABLE = {'date_range', 'slot_start', 'distances_km', 'km', 'registration'}
+PATCHABLE = {'date_range', 'slot_start', 'distances_km', 'km', 'time_limit_min','registration'}
 
 
 def valid_day(value):
@@ -68,11 +68,21 @@ def apply_field(item, columns, detail, race):
         return True
     if field == 'km':
         matches = [slot for slot in slots
-                   if slot['km'] == old and slot.get('name', '').startswith(item['subject'])]
+                   if slot['km'] == old and (slot.get('id')==evidence['slot_id'] if evidence.get('slot_id') is not None
+                                            else slot.get('name', '').startswith(item['subject']))]
         if (len(matches) != 1 or not valid_km(new)
                 or new in {float(km) for km in columns[11].split(',') if km}):
             return False
+        target=matches[0]
+        if any(s is not target and s['km']==new and s.get('date',start)==target.get('date',start)
+               and s.get('name','')==target.get('name','') and s.get('audience','adult')==target.get('audience','adult') for s in slots):return False
         matches[0]['km'] = new
+        return True
+    if field=='time_limit_min':
+        matches=[s for s in slots if evidence.get('slot_id') is not None and s.get('id')==evidence['slot_id']
+                 and s.get('limit')==old and s['km']==evidence.get('slot_km')]
+        if len(matches)!=1 or type(new) is not int or not 0<new<=43200:return False
+        matches[0]['limit']=new
         return True
     if field == 'slot_start' and isinstance(new, str):
         km = evidence['slot_km']
@@ -111,7 +121,9 @@ def propose_approved(state, fresh, baselines, races_text, details):
         field = item['field']
         field_group = 'course' if field in ('km', 'distances_km') else 'schedule' if field in ('date_range', 'slot_start') else field
         current_groups = occupied.setdefault(race_id, set())
-        if ((field_group in current_groups and field != 'slot_start')
+        per_slot=field in ('slot_start','time_limit_min') or (field=='km' and item['proposal_evidence'].get('slot_id') is not None)
+        if ((field_group in current_groups and not per_slot)
+                or (field=='km' and 'distances_km' in current_groups)
                 or (field == 'slot_start' and 'date_range' in current_groups)):
             blocked.append(key)
             continue

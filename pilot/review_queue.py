@@ -23,7 +23,8 @@ FIELD_NAMES = {
     'regulation_link': 'Ссылка на новую редакцию положения',
     'course_changes': 'Изменения дистанций и вариантов',
     'regulation_changes': 'Изменения и проверка положений',
-    'schedule_review': 'Расписание положения: требует проверки',
+    'schedule_review': 'Данные положения: требуют проверки',
+    'time_limit_min': 'Лимит времени, мин',
 }
 DISCOVERY_SECTIONS = {
     'new': 'Новые старты', 'date_conflict': 'Расхождения у известных стартов', 'ambiguous': 'Неоднозначные совпадения',
@@ -102,6 +103,7 @@ def classify_field(field, race_id):
     value = field['observed']
     subject = ' '.join(field['subject'].split())
     code = slot_code(field) if key == 'slot_start' else None
+    if key in ('km','time_limit_min') and field.get('slot_id') is not None:code=f"course-{field['slot_id']}"
     if key == 'registration_signal' and isinstance(value, str) and value in TECHNICAL_SIGNALS:
         return None
     if value == 'Данные не подтверждены':

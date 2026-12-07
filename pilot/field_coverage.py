@@ -10,11 +10,12 @@ from work.course_data import is_relay_course
 
 
 FIELDS = {'dates': 'Даты', 'distances': 'Дистанции взрослых', 'prices': 'Цены',
-          'registration': 'Регистрация', 'times': 'Время старта', 'regulations': 'Положение'}
+          'registration': 'Регистрация', 'times': 'Время старта','limits':'Лимиты времени', 'regulations': 'Положение'}
 GROUP = {'date_range': 'dates', 'distances_km': 'distances', 'km': 'distances',
          'lineup': 'distances',
          'course_inventory': 'distances', 'course_changes': 'distances',
-         'price_rub': 'prices', 'registration': 'registration', 'slot_start': 'times','schedule_review':'times',
+         'price_rub': 'prices', 'registration': 'registration', 'slot_start': 'times','schedule_review':'regulations',
+         'time_limit_min':'limits','distance_bound_km':'distances',
           'regulation_revision': 'regulations', 'regulation_link': 'regulations', 'document_read': 'regulations',
           'regulation_changes': 'regulations'}
 LABELS = {'fresh': 'Подтверждено', 'partial': 'Частично', 'stale': 'Давно',
@@ -65,7 +66,8 @@ def units_for(field, race, facts, manual, today):
         for km in lengths:
             matching = []
             for fact in select('km'):
-                slots = [s for s in race['slots'] if s.get('name', '').startswith(fact['subject'])]
+                slots = [s for s in race['slots'] if s.get('audience')!='kids' and
+                         (s['id']==fact['slot_id'] if fact.get('slot_id') is not None else s.get('name', '').startswith(fact['subject']))]
                 if len(slots) == 1 and slots[0]['km'] == km:
                     matching.append(fact)
             # A full adult list and a single course length have different values;
@@ -89,6 +91,10 @@ def units_for(field, race, facts, manual, today):
             candidates = [s for s in slots if s['km'] == km]
             matching = [f for f in select('price_rub') if f['slot_km'] == km] if len(candidates) == 1 else []
             expected = comparable('price_rub', slot.get('price'))
+        elif field=='limits':
+            expected=comparable('time_limit_min',slot.get('limit'))
+            matching=[f for f in select('time_limit_min') if (f.get('slot_id')==slot['id'] if f.get('slot_id') is not None
+                else f.get('slot_km')==km and sum(s['km']==km for s in slots)==1)]
         else:
             expected = comparable('slot_start', f"{day} {slot['time']}") if slot.get('time') else None
             if slot.get('time') == '00:00':

@@ -5,7 +5,81 @@
     "dates": [
       "2\\.2\\.\\s*Дата проведения:\\s*(?P<date>\\d{1,2}\\.\\d{1,2}\\.20\\d{2})"
     ],
-    "times": []
+    "times": [],
+    "course_facts": [
+      {
+        "slot_id": 1,
+        "identity": {
+          "audience": "adult",
+          "name": ""
+        },
+        "field": "km",
+        "pattern": "«Новички»\\s*(?P<value>\\d+(?:[.,]\\d+)?)\\s*км\\b"
+      },
+      {
+        "slot_id": 1,
+        "identity": {
+          "audience": "adult",
+          "name": ""
+        },
+        "field": "time_limit_min",
+        "pattern": "«Новички»\\s*\\d+(?:[.,]\\d+)?\\s*км\\s*(?P<value>\\d+(?:[.,]\\d+)?\\s*(?:час(?:а|ов)?|ч\\.?|минут(?:а|ы)?|мин\\.?)(?:\\s+\\d+\\s*(?:минут(?:а|ы)?|мин\\.?))?)"
+      },
+      {
+        "slot_id": 2,
+        "identity": {
+          "audience": "adult",
+          "name": ""
+        },
+        "field": "km",
+        "pattern": "«Энтузиасты»\\s*(?P<value>\\d+(?:[.,]\\d+)?)\\s*км\\b"
+      },
+      {
+        "slot_id": 2,
+        "identity": {
+          "audience": "adult",
+          "name": ""
+        },
+        "field": "time_limit_min",
+        "pattern": "«Энтузиасты»\\s*\\d+(?:[.,]\\d+)?\\s*км\\s*(?P<value>\\d+(?:[.,]\\d+)?\\s*(?:час(?:а|ов)?|ч\\.?|минут(?:а|ы)?|мин\\.?)(?:\\s+\\d+\\s*(?:минут(?:а|ы)?|мин\\.?))?)"
+      },
+      {
+        "slot_id": 3,
+        "identity": {
+          "audience": "adult",
+          "name": ""
+        },
+        "field": "km",
+        "pattern": "«Любители»\\s*(?P<value>\\d+(?:[.,]\\d+)?)\\s*км\\b"
+      },
+      {
+        "slot_id": 3,
+        "identity": {
+          "audience": "adult",
+          "name": ""
+        },
+        "field": "time_limit_min",
+        "pattern": "«Любители»\\s*\\d+(?:[.,]\\d+)?\\s*км\\s*(?P<value>\\d+(?:[.,]\\d+)?\\s*(?:час(?:а|ов)?|ч\\.?|минут(?:а|ы)?|мин\\.?)(?:\\s+\\d+\\s*(?:минут(?:а|ы)?|мин\\.?))?)"
+      },
+      {
+        "slot_id": 4,
+        "identity": {
+          "audience": "adult",
+          "name": ""
+        },
+        "field": "km",
+        "pattern": "«Профессионалы»\\s*(?P<value>\\d+(?:[.,]\\d+)?)\\s*км\\b"
+      },
+      {
+        "slot_id": 4,
+        "identity": {
+          "audience": "adult",
+          "name": ""
+        },
+        "field": "time_limit_min",
+        "pattern": "«Профессионалы»\\s*\\d+(?:[.,]\\d+)?\\s*км\\s*(?P<value>\\d+(?:[.,]\\d+)?\\s*(?:час(?:а|ов)?|ч\\.?|минут(?:а|ы)?|мин\\.?)(?:\\s+\\d+\\s*(?:минут(?:а|ы)?|мин\\.?))?)"
+      }
+    ]
   },
   "49": {
     "url": "https://reg.russiarunning.com/file/d79219cc-ccc7-4f1f-8b4d-0dc4a8e62545/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%A0%D1%8B%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%20%D0%91%D0%97%D0%9A%202027.pdf/download",
@@ -13,7 +87,81 @@
     "dates": [
       "2\\.2\\.\\s*Дата проведения:\\s*(?P<date>\\d{1,2}\\.\\d{1,2}\\.20\\d{2})"
     ],
-    "times": []
+    "times": [],
+    "course_facts": [
+      {
+        "slot_id": 1,
+        "identity": {
+          "audience": "adult",
+          "name": ""
+        },
+        "field": "km",
+        "pattern": "«Новички»\\s*(?P<value>\\d+(?:[.,]\\d+)?)\\s*км\\b"
+      },
+      {
+        "slot_id": 1,
+        "identity": {
+          "audience": "adult",
+          "name": ""
+        },
+        "field": "time_limit_min",
+        "pattern": "«Новички»\\s*\\d+(?:[.,]\\d+)?\\s*км\\s*(?P<value>\\d+(?:[.,]\\d+)?\\s*(?:час(?:а|ов)?|ч\\.?|минут(?:а|ы)?|мин\\.?)(?:\\s+\\d+\\s*(?:минут(?:а|ы)?|мин\\.?))?)"
+      },
+      {
+        "slot_id": 2,
+        "identity": {
+          "audience": "adult",
+          "name": ""
+        },
+        "field": "km",
+        "pattern": "«Энтузиасты»\\s*(?P<value>\\d+(?:[.,]\\d+)?)\\s*км\\b"
+      },
+      {
+        "slot_id": 2,
+        "identity": {
+          "audience": "adult",
+          "name": ""
+        },
+        "field": "time_limit_min",
+        "pattern": "«Энтузиасты»\\s*\\d+(?:[.,]\\d+)?\\s*км\\s*(?P<value>\\d+(?:[.,]\\d+)?\\s*(?:час(?:а|ов)?|ч\\.?|минут(?:а|ы)?|мин\\.?)(?:\\s+\\d+\\s*(?:минут(?:а|ы)?|мин\\.?))?)"
+      },
+      {
+        "slot_id": 3,
+        "identity": {
+          "audience": "adult",
+          "name": ""
+        },
+        "field": "km",
+        "pattern": "«Любители»\\s*(?P<value>\\d+(?:[.,]\\d+)?)\\s*км\\b"
+      },
+      {
+        "slot_id": 3,
+        "identity": {
+          "audience": "adult",
+          "name": ""
+        },
+        "field": "time_limit_min",
+        "pattern": "«Любители»\\s*\\d+(?:[.,]\\d+)?\\s*км\\s*(?P<value>\\d+(?:[.,]\\d+)?\\s*(?:час(?:а|ов)?|ч\\.?|минут(?:а|ы)?|мин\\.?)(?:\\s+\\d+\\s*(?:минут(?:а|ы)?|мин\\.?))?)"
+      },
+      {
+        "slot_id": 4,
+        "identity": {
+          "audience": "adult",
+          "name": ""
+        },
+        "field": "km",
+        "pattern": "«Профессионалы»\\s*(?P<value>\\d+(?:[.,]\\d+)?)\\s*км\\b"
+      },
+      {
+        "slot_id": 4,
+        "identity": {
+          "audience": "adult",
+          "name": ""
+        },
+        "field": "time_limit_min",
+        "pattern": "«Профессионалы»\\s*\\d+(?:[.,]\\d+)?\\s*км\\s*(?P<value>\\d+(?:[.,]\\d+)?\\s*(?:час(?:а|ов)?|ч\\.?|минут(?:а|ы)?|мин\\.?)(?:\\s+\\d+\\s*(?:минут(?:а|ы)?|мин\\.?))?)"
+      }
+    ]
   },
   "65": {
     "url": "https://taigatrail.run/upload/uf/3f3/Reglament_Belyy_2027.pdf",
@@ -62,6 +210,80 @@
         "pattern": "(?P<time>\\d{1,2}[:.]\\d{2}):\\s*Старт забега на дистанцию L\\b",
         "block": "8\\.\\s*ПРОГРАММА МЕРОПРИЯТИЯ.*?(?:Понедельник|Вторник|Среда|Четверг|Пятница|Суббота|Воскресенье)\\s*(?P<date>\\d{1,2}(?:\\s*[-–—]\\s*\\d{1,2})?\\s+[а-яё]+\\s+20\\d{2})\\s+(?P<body>(?:(?!(?:Понедельник|Вторник|Среда|Четверг|Пятница|Суббота|Воскресенье)).)*?Старт забега.*?)(?=9\\.\\s*ОБЕСПЕЧЕНИЕ)"
       }
+    ],
+    "course_facts": [
+      {
+        "slot_id": 1,
+        "identity": {
+          "audience": "adult",
+          "name": "XS · около 7 км"
+        },
+        "field": "distance_bound_km",
+        "pattern": "трейл дистанция XS\\s*\\(не более (?P<value>\\d+(?:[.,]\\d+)?)\\s*км"
+      },
+      {
+        "slot_id": 1,
+        "identity": {
+          "audience": "adult",
+          "name": "XS · около 7 км"
+        },
+        "field": "time_limit_min",
+        "pattern": "Лимит времени на прохождение дистанций:\\s*(?:(?!Участник).)*?\\bXS\\s*—\\s*(?P<value>\\d+(?:[.,]\\d+)?\\s*(?:час(?:а|ов)?|ч\\.?|минут(?:а|ы)?|мин\\.?)(?:\\s+\\d+\\s*(?:минут(?:а|ы)?|мин\\.?))?)"
+      },
+      {
+        "slot_id": 2,
+        "identity": {
+          "audience": "adult",
+          "name": "S · около 14 км"
+        },
+        "field": "distance_bound_km",
+        "pattern": "трейл дистанция S\\s*\\(не более (?P<value>\\d+(?:[.,]\\d+)?)\\s*км"
+      },
+      {
+        "slot_id": 2,
+        "identity": {
+          "audience": "adult",
+          "name": "S · около 14 км"
+        },
+        "field": "time_limit_min",
+        "pattern": "Лимит времени на прохождение дистанций:\\s*(?:(?!Участник).)*?\\bS\\s*—\\s*(?P<value>\\d+(?:[.,]\\d+)?\\s*(?:час(?:а|ов)?|ч\\.?|минут(?:а|ы)?|мин\\.?)(?:\\s+\\d+\\s*(?:минут(?:а|ы)?|мин\\.?))?)"
+      },
+      {
+        "slot_id": 3,
+        "identity": {
+          "audience": "adult",
+          "name": "M · около 23 км"
+        },
+        "field": "distance_bound_km",
+        "pattern": "трейл дистанция M\\s*\\(не более (?P<value>\\d+(?:[.,]\\d+)?)\\s*км"
+      },
+      {
+        "slot_id": 3,
+        "identity": {
+          "audience": "adult",
+          "name": "M · около 23 км"
+        },
+        "field": "time_limit_min",
+        "pattern": "Лимит времени на прохождение дистанций:\\s*(?:(?!Участник).)*?\\bM\\s*—\\s*(?P<value>\\d+(?:[.,]\\d+)?\\s*(?:час(?:а|ов)?|ч\\.?|минут(?:а|ы)?|мин\\.?)(?:\\s+\\d+\\s*(?:минут(?:а|ы)?|мин\\.?))?)"
+      },
+      {
+        "slot_id": 4,
+        "identity": {
+          "audience": "adult",
+          "name": "L · около 42 км"
+        },
+        "field": "distance_bound_km",
+        "pattern": "трейл дистанция L\\s*\\(не более (?P<value>\\d+(?:[.,]\\d+)?)\\s*км"
+      },
+      {
+        "slot_id": 4,
+        "identity": {
+          "audience": "adult",
+          "name": "L · около 42 км"
+        },
+        "field": "time_limit_min",
+        "pattern": "Лимит времени на прохождение дистанций:\\s*(?:(?!Участник).)*?\\bL\\s*—\\s*(?P<value>\\d+(?:[.,]\\d+)?\\s*(?:час(?:а|ов)?|ч\\.?|минут(?:а|ы)?|мин\\.?)(?:\\s+\\d+\\s*(?:минут(?:а|ы)?|мин\\.?))?)"
+      }
     ]
   },
   "67": {
@@ -95,7 +317,11 @@
         },
         "pattern": "(?P<time>\\d{1,2}[:.]\\d{2})\\s*[-–—]\\s*Старт для участников дистанции\\s*30\\s*km\\b"
       }
-    ]
+    ],
+    "adult_lineup": {
+      "pattern": "3\\.4\\.\\s*Дистанции:\\s*(?P<values>.*?)(?=4\\.\\s*Руководство)",
+      "scope": "reviewed_adult_only"
+    }
   },
   "72": {
     "url": "https://goldenultra.ru/files/regulations/owl27_regulation.pdf",
@@ -103,7 +329,36 @@
     "dates": [
       "3\\.1\\.\\s*Дата проведения:\\s*(?P<date>\\d{1,2}(?:\\s*[-–—]\\s*\\d{1,2})?\\s+[а-яё]+\\s+20\\d{2})"
     ],
-    "times": []
+    "times": [],
+    "course_facts": [
+      {
+        "slot_id": 1,
+        "identity": {
+          "audience": "adult",
+          "name": ""
+        },
+        "field": "km",
+        "pattern": "(?<!\\w)Полет ласточки 3[КK]\\s*[-–—]\\s*(?P<value>\\d+(?:[.,]\\d+)?)\\s*км"
+      },
+      {
+        "slot_id": 2,
+        "identity": {
+          "audience": "adult",
+          "name": ""
+        },
+        "field": "km",
+        "pattern": "(?<!\\w)20[КK]\\s*[-–—]\\s*(?P<value>\\d+(?:[.,]\\d+)?)\\s*км"
+      },
+      {
+        "slot_id": 3,
+        "identity": {
+          "audience": "adult",
+          "name": ""
+        },
+        "field": "km",
+        "pattern": "(?<!\\w)50[КK]\\s*[-–—]\\s*(?P<value>\\d+(?:[.,]\\d+)?)\\s*км"
+      }
+    ]
   },
   "76": {
     "url": "https://goldenultra.ru/files/regulations/vmr_regulation_27.pdf",
@@ -111,7 +366,81 @@
     "dates": [
       "3\\.1\\.\\s*Дата проведения:\\s*(?P<date>\\d{1,2}(?:\\s*[-–—]\\s*\\d{1,2})?\\s+[а-яё]+\\s+20\\d{2})"
     ],
-    "times": []
+    "times": [],
+    "course_facts": [
+      {
+        "slot_id": 1,
+        "identity": {
+          "audience": "kids",
+          "name": "Karelia Fun Run · 1 км"
+        },
+        "field": "km",
+        "pattern": "Карелия Веселый забег \\(Karelia Fun Run\\)\\s*[-–—]\\s*(?P<value>\\d+(?:[.,]\\d+)?)\\s*км"
+      },
+      {
+        "slot_id": 2,
+        "identity": {
+          "audience": "kids",
+          "name": ""
+        },
+        "field": "km",
+        "pattern": "Карелия спринт \\(Karelia Sprint\\)\\s*[-–—]\\s*(?P<value>\\d+(?:[.,]\\d+)?)\\s*км"
+      },
+      {
+        "slot_id": 3,
+        "identity": {
+          "audience": "adult",
+          "name": ""
+        },
+        "field": "km",
+        "pattern": "14 км\\s*[-–—]\\s*(?P<value>\\d+(?:[.,]\\d+)?)\\s*км"
+      },
+      {
+        "slot_id": 4,
+        "identity": {
+          "audience": "adult",
+          "name": ""
+        },
+        "field": "km",
+        "pattern": "Воттозеро Экстремальный Прорыв \\(Votto Lake Extreme Breakout\\)\\s*[-–—]\\s*(?P<value>\\d+(?:[.,]\\d+)?)\\s*км"
+      },
+      {
+        "slot_id": 5,
+        "identity": {
+          "audience": "adult",
+          "name": ""
+        },
+        "field": "km",
+        "pattern": "55 км\\s*[-–—]\\s*(?P<value>\\d+(?:[.,]\\d+)?)\\s*км"
+      },
+      {
+        "slot_id": 6,
+        "identity": {
+          "audience": "adult",
+          "name": ""
+        },
+        "field": "km",
+        "pattern": "Тишина Воттоваары \\(Vottovaara Mountain Race Silence\\)\\s*[-–—]\\s*(?P<value>\\d+(?:[.,]\\d+)?)\\s*км"
+      },
+      {
+        "slot_id": 7,
+        "identity": {
+          "audience": "adult",
+          "name": ""
+        },
+        "field": "km",
+        "pattern": "50 миль\\s*[-–—]\\s*(?P<value>\\d+(?:[.,]\\d+)?)\\s*км"
+      },
+      {
+        "slot_id": 8,
+        "identity": {
+          "audience": "adult",
+          "name": ""
+        },
+        "field": "km",
+        "pattern": "Воттоваара Ультра 100 миль \\(Vottovaara Mountain Race 100 miles\\)\\s*[-–—]\\s*(?P<value>\\d+(?:[.,]\\d+)?)\\s*км"
+      }
+    ]
   },
   "86": {
     "url": "https://docs.google.com/document/d/14B1LuC9FMMmtubtg6TyJoKVE7TzYd6uv/edit?usp=sharing&ouid=116518675824500330081&rtpof=true&sd=true",
@@ -146,6 +475,35 @@
         },
         "pattern": "(?P<time>\\d{1,2}[:.]\\d{2})\\s*[-–—]\\s*Старт участников на 22 км",
         "block": "(?P<date>\\d{1,2}\\s+января)\\s+(?P<body>(?:(?!\\d{1,2}\\s+января).)*?Старт участников на 22 км.*?)(?=5\\.\\s*Порядок регистрации)"
+      }
+    ],
+    "course_facts": [
+      {
+        "slot_id": 1,
+        "identity": {
+          "audience": "adult",
+          "name": ""
+        },
+        "field": "time_limit_min",
+        "pattern": "Общее контрольное время:\\s*(?:(?!5\\. Порядок).)*?\\b3\\s*км\\s*–\\s*(?P<value>\\d+(?:[.,]\\d+)?\\s*(?:час(?:а|ов)?|ч\\.?|минут(?:а|ы)?|мин\\.?)(?:\\s+\\d+\\s*(?:минут(?:а|ы)?|мин\\.?))?)"
+      },
+      {
+        "slot_id": 2,
+        "identity": {
+          "audience": "adult",
+          "name": ""
+        },
+        "field": "time_limit_min",
+        "pattern": "Общее контрольное время:\\s*(?:(?!5\\. Порядок).)*?\\b10\\s*км\\s*–\\s*(?P<value>\\d+(?:[.,]\\d+)?\\s*(?:час(?:а|ов)?|ч\\.?|минут(?:а|ы)?|мин\\.?)(?:\\s+\\d+\\s*(?:минут(?:а|ы)?|мин\\.?))?)"
+      },
+      {
+        "slot_id": 3,
+        "identity": {
+          "audience": "adult",
+          "name": ""
+        },
+        "field": "time_limit_min",
+        "pattern": "Общее контрольное время:\\s*(?:(?!5\\. Порядок).)*?\\b22\\s*км\\s*–\\s*(?P<value>\\d+(?:[.,]\\d+)?\\s*(?:час(?:а|ов)?|ч\\.?|минут(?:а|ы)?|мин\\.?)(?:\\s+\\d+\\s*(?:минут(?:а|ы)?|мин\\.?))?)"
       }
     ]
   },
