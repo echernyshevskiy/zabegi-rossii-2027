@@ -1,0 +1,459 @@
+{
+  "head": "4220b42200542df77ae8bc9f5ae771a157272d5f",
+  "base": "3dcb964c87a1ac2abc73e101f92c2d36cf83c06b",
+  "changes": [
+    {
+      "race_id": 26,
+      "slot_id": 1,
+      "field": "time_limit_min",
+      "old": null,
+      "new": 30
+    },
+    {
+      "race_id": 26,
+      "slot_id": 2,
+      "field": "time_limit_min",
+      "old": null,
+      "new": 45
+    },
+    {
+      "race_id": 26,
+      "slot_id": 3,
+      "field": "time_limit_min",
+      "old": null,
+      "new": 90
+    },
+    {
+      "race_id": 26,
+      "slot_id": 4,
+      "field": "time_limit_min",
+      "old": null,
+      "new": 180
+    },
+    {
+      "race_id": 49,
+      "slot_id": 1,
+      "field": "time_limit_min",
+      "old": null,
+      "new": 30
+    },
+    {
+      "race_id": 49,
+      "slot_id": 2,
+      "field": "time_limit_min",
+      "old": null,
+      "new": 45
+    },
+    {
+      "race_id": 49,
+      "slot_id": 3,
+      "field": "time_limit_min",
+      "old": null,
+      "new": 90
+    },
+    {
+      "race_id": 49,
+      "slot_id": 4,
+      "field": "time_limit_min",
+      "old": null,
+      "new": 180
+    },
+    {
+      "race_id": 65,
+      "slot_id": 4,
+      "field": "time_limit_min",
+      "old": null,
+      "new": 480
+    },
+    {
+      "race_id": 67,
+      "slot_id": 1,
+      "field": "slot_start",
+      "old": null,
+      "new": "2027-02-27 12:00"
+    },
+    {
+      "race_id": 67,
+      "slot_id": 2,
+      "field": "slot_start",
+      "old": null,
+      "new": "2027-02-27 11:45"
+    },
+    {
+      "race_id": 67,
+      "slot_id": 3,
+      "field": "slot_start",
+      "old": null,
+      "new": "2027-02-27 11:15"
+    },
+    {
+      "race_id": 86,
+      "slot_id": 1,
+      "field": "time_limit_min",
+      "old": null,
+      "new": 40
+    },
+    {
+      "race_id": 86,
+      "slot_id": 1,
+      "field": "slot_start",
+      "old": null,
+      "new": "2027-01-23 20:00"
+    },
+    {
+      "race_id": 86,
+      "slot_id": 2,
+      "field": "time_limit_min",
+      "old": null,
+      "new": 120
+    },
+    {
+      "race_id": 86,
+      "slot_id": 2,
+      "field": "slot_start",
+      "old": null,
+      "new": "2027-01-24 11:30"
+    },
+    {
+      "race_id": 86,
+      "slot_id": 3,
+      "field": "time_limit_min",
+      "old": null,
+      "new": 270
+    },
+    {
+      "race_id": 86,
+      "slot_id": 3,
+      "field": "slot_start",
+      "old": null,
+      "new": "2027-01-24 11:00"
+    }
+  ],
+  "failures": [],
+  "evidence": [
+    {
+      "race_id": 26,
+      "slot_id": 1,
+      "field": "time_limit_min",
+      "old": null,
+      "new": 30,
+      "observations": [
+        {
+          "value": 30,
+          "source": "regulation-schedule-26",
+          "url": "https://reg.russiarunning.com/file/297a0634-25b3-4775-8534-ace8c56b73ab/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%9C%D1%8B%D1%88%D0%BA%D0%B8%D0%BD%20%20%D0%91%D0%97%D0%9A%202027.pdf/download",
+          "checked_at": "2026-12-07T23:31:44.445620+00:00",
+          "fragment": "«Новички» 3 км 30 минут",
+          "page": 4,
+          "document_edition": "48a8142a200c5146d2247418a3259e170562c9717a6d133c5eff93a8872b913a"
+        }
+      ]
+    },
+    {
+      "race_id": 26,
+      "slot_id": 2,
+      "field": "time_limit_min",
+      "old": null,
+      "new": 45,
+      "observations": [
+        {
+          "value": 45,
+          "source": "regulation-schedule-26",
+          "url": "https://reg.russiarunning.com/file/297a0634-25b3-4775-8534-ace8c56b73ab/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%9C%D1%8B%D1%88%D0%BA%D0%B8%D0%BD%20%20%D0%91%D0%97%D0%9A%202027.pdf/download",
+          "checked_at": "2026-12-07T23:31:44.445620+00:00",
+          "fragment": "«Энтузиасты» 5 км 45 минут",
+          "page": 4,
+          "document_edition": "48a8142a200c5146d2247418a3259e170562c9717a6d133c5eff93a8872b913a"
+        }
+      ]
+    },
+    {
+      "race_id": 26,
+      "slot_id": 3,
+      "field": "time_limit_min",
+      "old": null,
+      "new": 90,
+      "observations": [
+        {
+          "value": 90,
+          "source": "regulation-schedule-26",
+          "url": "https://reg.russiarunning.com/file/297a0634-25b3-4775-8534-ace8c56b73ab/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%9C%D1%8B%D1%88%D0%BA%D0%B8%D0%BD%20%20%D0%91%D0%97%D0%9A%202027.pdf/download",
+          "checked_at": "2026-12-07T23:31:44.445620+00:00",
+          "fragment": "«Любители» 10 км 1,5 часа",
+          "page": 4,
+          "document_edition": "48a8142a200c5146d2247418a3259e170562c9717a6d133c5eff93a8872b913a"
+        }
+      ]
+    },
+    {
+      "race_id": 26,
+      "slot_id": 4,
+      "field": "time_limit_min",
+      "old": null,
+      "new": 180,
+      "observations": [
+        {
+          "value": 180,
+          "source": "regulation-schedule-26",
+          "url": "https://reg.russiarunning.com/file/297a0634-25b3-4775-8534-ace8c56b73ab/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%9C%D1%8B%D1%88%D0%BA%D0%B8%D0%BD%20%20%D0%91%D0%97%D0%9A%202027.pdf/download",
+          "checked_at": "2026-12-07T23:31:44.445620+00:00",
+          "fragment": "«Профессионалы» 21,1 км 3 часа",
+          "page": 4,
+          "document_edition": "48a8142a200c5146d2247418a3259e170562c9717a6d133c5eff93a8872b913a"
+        }
+      ]
+    },
+    {
+      "race_id": 49,
+      "slot_id": 1,
+      "field": "time_limit_min",
+      "old": null,
+      "new": 30,
+      "observations": [
+        {
+          "value": 30,
+          "source": "regulation-schedule-49",
+          "url": "https://reg.russiarunning.com/file/d79219cc-ccc7-4f1f-8b4d-0dc4a8e62545/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%A0%D1%8B%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%20%D0%91%D0%97%D0%9A%202027.pdf/download",
+          "checked_at": "2026-12-07T23:31:44.445620+00:00",
+          "fragment": "«Новички» 3 км 30 минут",
+          "page": 4,
+          "document_edition": "1db7322559b585970bbad90be9a3d984e955e9cdd585f1be9f5cdcb126125016"
+        }
+      ]
+    },
+    {
+      "race_id": 49,
+      "slot_id": 2,
+      "field": "time_limit_min",
+      "old": null,
+      "new": 45,
+      "observations": [
+        {
+          "value": 45,
+          "source": "regulation-schedule-49",
+          "url": "https://reg.russiarunning.com/file/d79219cc-ccc7-4f1f-8b4d-0dc4a8e62545/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%A0%D1%8B%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%20%D0%91%D0%97%D0%9A%202027.pdf/download",
+          "checked_at": "2026-12-07T23:31:44.445620+00:00",
+          "fragment": "«Энтузиасты» 5 км 45 минут",
+          "page": 4,
+          "document_edition": "1db7322559b585970bbad90be9a3d984e955e9cdd585f1be9f5cdcb126125016"
+        }
+      ]
+    },
+    {
+      "race_id": 49,
+      "slot_id": 3,
+      "field": "time_limit_min",
+      "old": null,
+      "new": 90,
+      "observations": [
+        {
+          "value": 90,
+          "source": "regulation-schedule-49",
+          "url": "https://reg.russiarunning.com/file/d79219cc-ccc7-4f1f-8b4d-0dc4a8e62545/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%A0%D1%8B%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%20%D0%91%D0%97%D0%9A%202027.pdf/download",
+          "checked_at": "2026-12-07T23:31:44.445620+00:00",
+          "fragment": "«Любители» 10 км 1,5 часа",
+          "page": 4,
+          "document_edition": "1db7322559b585970bbad90be9a3d984e955e9cdd585f1be9f5cdcb126125016"
+        }
+      ]
+    },
+    {
+      "race_id": 49,
+      "slot_id": 4,
+      "field": "time_limit_min",
+      "old": null,
+      "new": 180,
+      "observations": [
+        {
+          "value": 180,
+          "source": "regulation-schedule-49",
+          "url": "https://reg.russiarunning.com/file/d79219cc-ccc7-4f1f-8b4d-0dc4a8e62545/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%A0%D1%8B%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%20%D0%91%D0%97%D0%9A%202027.pdf/download",
+          "checked_at": "2026-12-07T23:31:44.445620+00:00",
+          "fragment": "«Профессионалы» 21,1 км 3 часа",
+          "page": 4,
+          "document_edition": "1db7322559b585970bbad90be9a3d984e955e9cdd585f1be9f5cdcb126125016"
+        }
+      ]
+    },
+    {
+      "race_id": 65,
+      "slot_id": 4,
+      "field": "time_limit_min",
+      "old": null,
+      "new": 480,
+      "observations": [
+        {
+          "value": 480,
+          "source": "regulation-schedule-65",
+          "url": "https://taigatrail.run/upload/uf/3f3/Reglament_Belyy_2027.pdf",
+          "checked_at": "2026-12-07T23:31:44.445620+00:00",
+          "fragment": "Лимит времени на прохождение дистанций: XS — 2 ч., S — 4 ч., M — 6 ч., L — 8 ч.",
+          "page": 4,
+          "document_edition": "4a671e02024033bd7ddeb50a3048ef96c8c5452f847f15412ef10f14c56a4a48"
+        }
+      ]
+    },
+    {
+      "race_id": 67,
+      "slot_id": 1,
+      "field": "slot_start",
+      "old": null,
+      "new": "2027-02-27 12:00",
+      "observations": [
+        {
+          "value": "2027-02-27 12:00",
+          "source": "regulation-schedule-67",
+          "url": "https://goldenultra.ru/files/regulations/zv_regulation_2027.pdf",
+          "checked_at": "2026-12-07T23:31:44.445620+00:00",
+          "fragment": "12:00 - Старт для участников дистанции 10 km",
+          "page": 1,
+          "document_edition": "559cd3b4a01dedb6bf9a722c1ba5465ffceb20e649b2a72f3040bd7abf12b30a"
+        }
+      ]
+    },
+    {
+      "race_id": 67,
+      "slot_id": 2,
+      "field": "slot_start",
+      "old": null,
+      "new": "2027-02-27 11:45",
+      "observations": [
+        {
+          "value": "2027-02-27 11:45",
+          "source": "regulation-schedule-67",
+          "url": "https://goldenultra.ru/files/regulations/zv_regulation_2027.pdf",
+          "checked_at": "2026-12-07T23:31:44.445620+00:00",
+          "fragment": "11:45 - Старт для участников дистанции 20 km",
+          "page": 1,
+          "document_edition": "559cd3b4a01dedb6bf9a722c1ba5465ffceb20e649b2a72f3040bd7abf12b30a"
+        }
+      ]
+    },
+    {
+      "race_id": 67,
+      "slot_id": 3,
+      "field": "slot_start",
+      "old": null,
+      "new": "2027-02-27 11:15",
+      "observations": [
+        {
+          "value": "2027-02-27 11:15",
+          "source": "regulation-schedule-67",
+          "url": "https://goldenultra.ru/files/regulations/zv_regulation_2027.pdf",
+          "checked_at": "2026-12-07T23:31:44.445620+00:00",
+          "fragment": "11:15 - Старт для участников дистанции 30 km",
+          "page": 1,
+          "document_edition": "559cd3b4a01dedb6bf9a722c1ba5465ffceb20e649b2a72f3040bd7abf12b30a"
+        }
+      ]
+    },
+    {
+      "race_id": 86,
+      "slot_id": 1,
+      "field": "time_limit_min",
+      "old": null,
+      "new": 40,
+      "observations": [
+        {
+          "value": 40,
+          "source": "regulation-schedule-86",
+          "url": "https://docs.google.com/document/d/14B1LuC9FMMmtubtg6TyJoKVE7TzYd6uv/edit?usp=sharing&ouid=116518675824500330081&rtpof=true&sd=true",
+          "checked_at": "2026-12-07T23:31:44.445620+00:00",
+          "fragment": "Общее контрольное время: 10 км – 2 часа, 22 км – 4,5 часа, 3 км – 40 мин.",
+          "page": null,
+          "document_edition": "1ca468c7f99808c0a74dc6b97872055093d2324db879f5fd334ff6c66f84279b"
+        }
+      ]
+    },
+    {
+      "race_id": 86,
+      "slot_id": 1,
+      "field": "slot_start",
+      "old": null,
+      "new": "2027-01-23 20:00",
+      "observations": [
+        {
+          "value": "2027-01-23 20:00",
+          "source": "regulation-schedule-86",
+          "url": "https://docs.google.com/document/d/14B1LuC9FMMmtubtg6TyJoKVE7TzYd6uv/edit?usp=sharing&ouid=116518675824500330081&rtpof=true&sd=true",
+          "checked_at": "2026-12-07T23:31:44.445620+00:00",
+          "fragment": "20:00 - Старт на ночной забег 3 км",
+          "page": null,
+          "document_edition": "1ca468c7f99808c0a74dc6b97872055093d2324db879f5fd334ff6c66f84279b"
+        }
+      ]
+    },
+    {
+      "race_id": 86,
+      "slot_id": 2,
+      "field": "time_limit_min",
+      "old": null,
+      "new": 120,
+      "observations": [
+        {
+          "value": 120,
+          "source": "regulation-schedule-86",
+          "url": "https://docs.google.com/document/d/14B1LuC9FMMmtubtg6TyJoKVE7TzYd6uv/edit?usp=sharing&ouid=116518675824500330081&rtpof=true&sd=true",
+          "checked_at": "2026-12-07T23:31:44.445620+00:00",
+          "fragment": "Общее контрольное время: 10 км – 2 часа",
+          "page": null,
+          "document_edition": "1ca468c7f99808c0a74dc6b97872055093d2324db879f5fd334ff6c66f84279b"
+        }
+      ]
+    },
+    {
+      "race_id": 86,
+      "slot_id": 2,
+      "field": "slot_start",
+      "old": null,
+      "new": "2027-01-24 11:30",
+      "observations": [
+        {
+          "value": "2027-01-24 11:30",
+          "source": "regulation-schedule-86",
+          "url": "https://docs.google.com/document/d/14B1LuC9FMMmtubtg6TyJoKVE7TzYd6uv/edit?usp=sharing&ouid=116518675824500330081&rtpof=true&sd=true",
+          "checked_at": "2026-12-07T23:31:44.445620+00:00",
+          "fragment": "11:30 - Старт участников на 10 км",
+          "page": null,
+          "document_edition": "1ca468c7f99808c0a74dc6b97872055093d2324db879f5fd334ff6c66f84279b"
+        }
+      ]
+    },
+    {
+      "race_id": 86,
+      "slot_id": 3,
+      "field": "time_limit_min",
+      "old": null,
+      "new": 270,
+      "observations": [
+        {
+          "value": 270,
+          "source": "regulation-schedule-86",
+          "url": "https://docs.google.com/document/d/14B1LuC9FMMmtubtg6TyJoKVE7TzYd6uv/edit?usp=sharing&ouid=116518675824500330081&rtpof=true&sd=true",
+          "checked_at": "2026-12-07T23:31:44.445620+00:00",
+          "fragment": "Общее контрольное время: 10 км – 2 часа, 22 км – 4,5 часа",
+          "page": null,
+          "document_edition": "1ca468c7f99808c0a74dc6b97872055093d2324db879f5fd334ff6c66f84279b"
+        }
+      ]
+    },
+    {
+      "race_id": 86,
+      "slot_id": 3,
+      "field": "slot_start",
+      "old": null,
+      "new": "2027-01-24 11:00",
+      "observations": [
+        {
+          "value": "2027-01-24 11:00",
+          "source": "regulation-schedule-86",
+          "url": "https://docs.google.com/document/d/14B1LuC9FMMmtubtg6TyJoKVE7TzYd6uv/edit?usp=sharing&ouid=116518675824500330081&rtpof=true&sd=true",
+          "checked_at": "2026-12-07T23:31:44.445620+00:00",
+          "fragment": "11:00 - Старт участников на 22 км",
+          "page": null,
+          "document_edition": "1ca468c7f99808c0a74dc6b97872055093d2324db879f5fd334ff6c66f84279b"
+        }
+      ]
+    }
+  ]
+}

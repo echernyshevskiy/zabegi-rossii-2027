@@ -100,7 +100,7 @@ def render_draft_body(proposed,run_url,queue):
            '', '| Забег | Поле | Было | Стало | Источник |', '|---|---|---|---|---|']
     shown=0
     for item in proposed:
-        label=f"{item['km']} км · цена" if 'km' in item else FIELD_NAMES[item['field']]
+        label=f"{item['km']} км · цена" if 'km' in item else ' · '.join(filter(None,(FIELD_NAMES[item['field']],item.get('subject'))))
         row=f"| {table_cell(item['race'])} | {table_cell(label)} | {table_cell(item['old'])} | {table_cell(item['new'])} | [Источник]({safe_link(item['url'])}) |"
         if sum(len(s)+1 for s in lines)+len(row)>45000:
             break

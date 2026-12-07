@@ -358,5 +358,113 @@
     "outcome": "dismiss",
     "note": "Сверены обе версии PDF 7 декабря: весь текст от заголовка положения до конца совпадает после нормализации пробелов (SHA-256 921f7b05621699331fef7a19fb3d712595fb4bf661b6d915d8ecfb8e84ae3a22), встроенные изображения совпадают на всех 13 страницах. Отличаются блок утверждения и оформление. Изменений дат, дистанций, программы или условий участия не обнаружено; файлы не объявляются побайтно одинаковыми. Только эта ревизия.",
     "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/blob/main/reviews/regulation-priority-2026-12-07.md"
+  },
+  "67:slot_start:course-1": {
+    "revision": "ca00a1741a11c60132f8fff39b0a009f948a6dc29a5ec188572a727d1abcd868",
+    "outcome": "approve",
+    "note": "Значение заново прочитано из текущего положения; проверены ссылка источника, редакция, привязка дистанции и фрагмент. Публикация через черновик с отдельной живой проверкой PR.",
+    "url": "https://goldenultra.ru/files/regulations/zv_regulation_2027.pdf"
+  },
+  "67:slot_start:course-2": {
+    "revision": "6a13d00d75c7f949536b8e4ade84bd011e7e582dabedd252cd5ccc71078ad398",
+    "outcome": "approve",
+    "note": "Значение заново прочитано из текущего положения; проверены ссылка источника, редакция, привязка дистанции и фрагмент. Публикация через черновик с отдельной живой проверкой PR.",
+    "url": "https://goldenultra.ru/files/regulations/zv_regulation_2027.pdf"
+  },
+  "67:slot_start:course-3": {
+    "revision": "c14342d674d85e56c30fe4a817f38c25597ae65cd1038b3c80ba7dbd9237d1ab",
+    "outcome": "approve",
+    "note": "Значение заново прочитано из текущего положения; проверены ссылка источника, редакция, привязка дистанции и фрагмент. Публикация через черновик с отдельной живой проверкой PR.",
+    "url": "https://goldenultra.ru/files/regulations/zv_regulation_2027.pdf"
+  },
+  "86:slot_start:course-1": {
+    "revision": "aa8f15e08b553d54675ebc3d841425964ef26ba6fc2ed1ba6b23f2108fadc39d",
+    "outcome": "approve",
+    "note": "Значение заново прочитано из текущего положения; проверены ссылка источника, редакция, привязка дистанции и фрагмент. Публикация через черновик с отдельной живой проверкой PR.",
+    "url": "https://docs.google.com/document/d/14B1LuC9FMMmtubtg6TyJoKVE7TzYd6uv/edit?usp=sharing&ouid=116518675824500330081&rtpof=true&sd=true"
+  },
+  "86:slot_start:course-2": {
+    "revision": "7016efc07e6bb434910a065acbabd74db8e31f9b4ae01f8f5aaed84596c62db3",
+    "outcome": "approve",
+    "note": "Значение заново прочитано из текущего положения; проверены ссылка источника, редакция, привязка дистанции и фрагмент. Публикация через черновик с отдельной живой проверкой PR.",
+    "url": "https://docs.google.com/document/d/14B1LuC9FMMmtubtg6TyJoKVE7TzYd6uv/edit?usp=sharing&ouid=116518675824500330081&rtpof=true&sd=true"
+  },
+  "86:slot_start:course-3": {
+    "revision": "516cd6ddedc4703e5258dc2c3e0057c3f6aa53029a743b6ffc5579e993b54ee2",
+    "outcome": "approve",
+    "note": "Значение заново прочитано из текущего положения; проверены ссылка источника, редакция, привязка дистанции и фрагмент. Публикация через черновик с отдельной живой проверкой PR.",
+    "url": "https://docs.google.com/document/d/14B1LuC9FMMmtubtg6TyJoKVE7TzYd6uv/edit?usp=sharing&ouid=116518675824500330081&rtpof=true&sd=true"
+  },
+  "26:time_limit_min:course-1": {
+    "revision": "4a68a6a4b650455b0ca78bdba181965c6a7033043b3c86f1d6c03b72fce3266d",
+    "outcome": "approve",
+    "note": "Значение заново прочитано из текущего положения; проверены ссылка источника, редакция, привязка дистанции и фрагмент. Публикация через черновик с отдельной живой проверкой PR.",
+    "url": "https://reg.russiarunning.com/file/297a0634-25b3-4775-8534-ace8c56b73ab/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%9C%D1%8B%D1%88%D0%BA%D0%B8%D0%BD%20%20%D0%91%D0%97%D0%9A%202027.pdf/download"
+  },
+  "26:time_limit_min:course-2": {
+    "revision": "9b3a60e9808159a1c4535c5f46b83304804ad0576eca480b1864a573c9c66891",
+    "outcome": "approve",
+    "note": "Значение заново прочитано из текущего положения; проверены ссылка источника, редакция, привязка дистанции и фрагмент. Публикация через черновик с отдельной живой проверкой PR.",
+    "url": "https://reg.russiarunning.com/file/297a0634-25b3-4775-8534-ace8c56b73ab/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%9C%D1%8B%D1%88%D0%BA%D0%B8%D0%BD%20%20%D0%91%D0%97%D0%9A%202027.pdf/download"
+  },
+  "26:time_limit_min:course-3": {
+    "revision": "0ef1e3802404ad3c8f4d17a0163f51e7227ba2d4ab1aabd8ea68edca1c3dbc2f",
+    "outcome": "approve",
+    "note": "Значение заново прочитано из текущего положения; проверены ссылка источника, редакция, привязка дистанции и фрагмент. Публикация через черновик с отдельной живой проверкой PR.",
+    "url": "https://reg.russiarunning.com/file/297a0634-25b3-4775-8534-ace8c56b73ab/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%9C%D1%8B%D1%88%D0%BA%D0%B8%D0%BD%20%20%D0%91%D0%97%D0%9A%202027.pdf/download"
+  },
+  "26:time_limit_min:course-4": {
+    "revision": "f4615d4720ff3dd290314e217ad7c17c00650af0c523c22ec67985be93a97540",
+    "outcome": "approve",
+    "note": "Значение заново прочитано из текущего положения; проверены ссылка источника, редакция, привязка дистанции и фрагмент. Публикация через черновик с отдельной живой проверкой PR.",
+    "url": "https://reg.russiarunning.com/file/297a0634-25b3-4775-8534-ace8c56b73ab/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%9C%D1%8B%D1%88%D0%BA%D0%B8%D0%BD%20%20%D0%91%D0%97%D0%9A%202027.pdf/download"
+  },
+  "49:time_limit_min:course-1": {
+    "revision": "87033322debc804843848496a9bfd9fa230038339d796e72ccf55dc5727837dd",
+    "outcome": "approve",
+    "note": "Значение заново прочитано из текущего положения; проверены ссылка источника, редакция, привязка дистанции и фрагмент. Публикация через черновик с отдельной живой проверкой PR.",
+    "url": "https://reg.russiarunning.com/file/d79219cc-ccc7-4f1f-8b4d-0dc4a8e62545/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%A0%D1%8B%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%20%D0%91%D0%97%D0%9A%202027.pdf/download"
+  },
+  "49:time_limit_min:course-2": {
+    "revision": "f40b9378efa8f87173fb74cc9cbeda081dee0ff1ea1865b19b4b23d1dbe0d970",
+    "outcome": "approve",
+    "note": "Значение заново прочитано из текущего положения; проверены ссылка источника, редакция, привязка дистанции и фрагмент. Публикация через черновик с отдельной живой проверкой PR.",
+    "url": "https://reg.russiarunning.com/file/d79219cc-ccc7-4f1f-8b4d-0dc4a8e62545/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%A0%D1%8B%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%20%D0%91%D0%97%D0%9A%202027.pdf/download"
+  },
+  "49:time_limit_min:course-3": {
+    "revision": "1159356d4e271c4dcae4a898c3d59b17cc05dcde2f61c206d394d186b039804c",
+    "outcome": "approve",
+    "note": "Значение заново прочитано из текущего положения; проверены ссылка источника, редакция, привязка дистанции и фрагмент. Публикация через черновик с отдельной живой проверкой PR.",
+    "url": "https://reg.russiarunning.com/file/d79219cc-ccc7-4f1f-8b4d-0dc4a8e62545/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%A0%D1%8B%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%20%D0%91%D0%97%D0%9A%202027.pdf/download"
+  },
+  "49:time_limit_min:course-4": {
+    "revision": "62c3cb3d026073d929efe866c64fecc21a546a56be5e663df89f51c429d79e27",
+    "outcome": "approve",
+    "note": "Значение заново прочитано из текущего положения; проверены ссылка источника, редакция, привязка дистанции и фрагмент. Публикация через черновик с отдельной живой проверкой PR.",
+    "url": "https://reg.russiarunning.com/file/d79219cc-ccc7-4f1f-8b4d-0dc4a8e62545/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%A0%D1%8B%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%20%D0%91%D0%97%D0%9A%202027.pdf/download"
+  },
+  "65:time_limit_min:course-4": {
+    "revision": "5612d6c9bc2e092621d5684036c795469fa246dfc27e69171a57c625622f5a17",
+    "outcome": "approve",
+    "note": "Значение заново прочитано из текущего положения; проверены ссылка источника, редакция, привязка дистанции и фрагмент. Публикация через черновик с отдельной живой проверкой PR.",
+    "url": "https://taigatrail.run/upload/uf/3f3/Reglament_Belyy_2027.pdf"
+  },
+  "86:time_limit_min:course-1": {
+    "revision": "181d6b7e7eb23d351b578a78598f3996496d401c7cbf6182a64cd5287dc581ba",
+    "outcome": "approve",
+    "note": "Значение заново прочитано из текущего положения; проверены ссылка источника, редакция, привязка дистанции и фрагмент. Публикация через черновик с отдельной живой проверкой PR.",
+    "url": "https://docs.google.com/document/d/14B1LuC9FMMmtubtg6TyJoKVE7TzYd6uv/edit?usp=sharing&ouid=116518675824500330081&rtpof=true&sd=true"
+  },
+  "86:time_limit_min:course-2": {
+    "revision": "17eadd30abc8ad65908a8f5b5b51e0cd6971bd200a53dba46dd4e0c66f156a68",
+    "outcome": "approve",
+    "note": "Значение заново прочитано из текущего положения; проверены ссылка источника, редакция, привязка дистанции и фрагмент. Публикация через черновик с отдельной живой проверкой PR.",
+    "url": "https://docs.google.com/document/d/14B1LuC9FMMmtubtg6TyJoKVE7TzYd6uv/edit?usp=sharing&ouid=116518675824500330081&rtpof=true&sd=true"
+  },
+  "86:time_limit_min:course-3": {
+    "revision": "65ffe87bb9f68f3a4dac174e697b5545f8930cd9d0d6b65b450fdbba460c2899",
+    "outcome": "approve",
+    "note": "Значение заново прочитано из текущего положения; проверены ссылка источника, редакция, привязка дистанции и фрагмент. Публикация через черновик с отдельной живой проверкой PR.",
+    "url": "https://docs.google.com/document/d/14B1LuC9FMMmtubtg6TyJoKVE7TzYd6uv/edit?usp=sharing&ouid=116518675824500330081&rtpof=true&sd=true"
   }
 }

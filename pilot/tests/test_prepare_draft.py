@@ -24,6 +24,10 @@ def report_for(source=MYRACE, *, km=5.8, old=4000, new=4500):
 
 
 class DraftChecks(unittest.TestCase):
+    def test_course_facts_show_the_target_distance(self):
+        body=render_draft_body([dict(race='Example',field='time_limit_min',subject='10 км',old=None,new=90,url='https://example.org')],'',{'entries':{}})
+        self.assertIn('Лимит времени, мин · 10 км',body)
+
     def test_draft_body_is_bounded_and_links_to_full_evidence(self):
         rows=[dict(race='Example '+str(i),km=5,old=4000,new=4500,url='https://example.org/'+('a'*200)) for i in range(1000)]
         body=render_draft_body(rows,'https://github.com/owner/repo/actions/runs/123',{'entries':{}})
