@@ -4,6 +4,7 @@ import argparse
 import calendar
 import csv
 import hashlib
+import gzip
 import json
 import os
 import re
@@ -1286,6 +1287,8 @@ def parse_reviewed_regulation(data, baseline, *, document):
     if revision['decision'] != 'unchanged':
         return [revision]
     fields = [revision]
+    if dates := document.get('dates'):
+        fields.append(make_field('date_range', dates, baseline['dates'], 'Даты сверены по неизменившейся редакции положения 2027'))
     if distances := document.get('distances_km'):
         fields.append(make_field('distances_km', distances, baseline['distances'],
                                  'Сверено по списку дистанций в положении 2027 года'))
@@ -1345,6 +1348,7 @@ def load_baselines():
 
 
 def configured_sources(baselines):
+    from pilot.official_pages import parse_page, parse_hero_city
     names = {race['id']: name for name, race in baselines.items()}
     russiarunning = (
         russiarunning_api_source(event.get('key', f'russiarunning-{key}'), names[int(key)], event['code'],
@@ -1354,7 +1358,8 @@ def configured_sources(baselines):
     regulations = (
         Source(f'regulation-{key}', names[int(key)], document['url'], document.get('media_type', 'application/pdf'),
                partial(parse_reviewed_regulation, document=document),
-               ('regulation_revision',) + (('distances_km',) if 'distances_km' in document else ()))
+               ('regulation_revision',) + (('distances_km',) if 'distances_km' in document else ())
+               + (('date_range',) if 'dates' in document else ()))
         for key, document in reviewed_regulations().items() if int(key) in names
     )
     myrace = (
@@ -1405,8 +1410,19 @@ def configured_sources(baselines):
                partial(parse_season_watch, **event), ('season_announcement',))
         for key, event in SOURCE_REGISTRY.get('season_watches', {}).items()
     )
+    official = (
+        Source(f'official-{key}',names[int(key)],event['url'],'text/html',partial(parse_page,event=event),
+               (('date_range',) if 'date' in event else ()) + (('registration',) if 'registration' in event else ()),
+               timeout=event.get('timeout',30),connect_timeout=15)
+        for key,event in SOURCE_REGISTRY.get('official_events',{}).items() if int(key) in names
+    )
+    hero_api = (
+        Source(f'heroleague-api-{key}',names[int(key)],event['url'],'application/json',
+               partial(parse_hero_city,event=event),('date_range',))
+        for key,event in SOURCE_REGISTRY.get('hero_api_events',{}).items() if int(key) in names
+    )
     return (*SOURCES, *russiarunning, *regulations, *myrace, *community, *hero_cities, *tariffs, *programmes,
-            *toplist, *hard_calendar, *watches)
+            *toplist, *hard_calendar, *watches, *official, *hero_api)
 
 
 def fetch_remote(source, opener):
@@ -1429,6 +1445,12 @@ def fetch_remote(source, opener):
                     expected = int(content_length)
                     if len(data) < expected:
                         raise IncompleteRead(data, expected - len(data))
+                if reader.headers.get('Content-Encoding') == 'gzip':
+                    try:
+                        with gzip.GzipFile(fileobj=BytesIO(data)) as compressed:
+                            data=compressed.read(MAX_BYTES+1)
+                    except (OSError,EOFError) as error:
+                        raise SourceError('Invalid or truncated gzip response') from error
                 return data
         except (URLError, OSError, IncompleteRead) as error:
             if isinstance(error, HTTPError):
@@ -1492,7 +1514,8 @@ def source_checks(source, result):
 
 def snapshot_signature():
     paths = ('work/races.txt', 'work/race_details.json', 'work/course_data.py',
-             'pilot/source_registry.json', 'pilot/check_sources.py')
+             'pilot/source_registry.json', 'pilot/check_sources.py', 'pilot/official_pages.py',
+             'pilot/course_matching.py', 'pilot/course_reviews.json')
     return hashlib.sha256(b''.join(hashlib.sha256((ROOT / path).read_bytes()).digest() for path in paths)).hexdigest()
 
 

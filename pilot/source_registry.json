@@ -652,6 +652,9 @@
     },
     "128": {
       "code": "Permskiymarafon2027"
+    },
+    "37": {
+      "code": "NochnoypolumarafonSERYENOChI2027"
     }
   },
   "source_roles": {
@@ -663,7 +666,28 @@
     "wildtrail": "organizer",
     "runningcommunity": "organizer",
     "heroleague-cities": "registration",
-    "marathonec": "discovery"
+    "marathonec": "discovery",
+    "official-1": "organizer",
+    "official-2": "organizer",
+    "official-6": "organizer",
+    "official-14": "registration",
+    "official-22": "organizer",
+    "official-67": "organizer",
+    "official-71": "organizer",
+    "official-72": "organizer",
+    "official-76": "organizer",
+    "official-77": "organizer",
+    "official-78": "organizer",
+    "official-92": "organizer",
+    "official-93": "organizer",
+    "official-100": "organizer",
+    "official-102": "organizer",
+    "official-108": "organizer",
+    "official-110": "organizer",
+    "official-97": "registration",
+    "official-101": "registration",
+    "official-106": "organizer",
+    "official-122": "secondary"
   },
   "discovery_aliases": {
     "https://marathonec.ru/altai-ultra-trail/": 35,
@@ -933,6 +957,36 @@
       "sha256": "637aef764a3ea8027faa4d678384aee2b5e35ef8b41025994f80e3ca60c0e13b",
       "facts": [],
       "notes": "Основная часть мероприятия указана 03.10.2027, но заголовок программы содержит 10.10.2027. Время подтверждается отдельной HTML-программой на странице организатора."
+    },
+    "68": {
+      "url": "https://goldenultra.ru/mdc/mdc_regulation_spring_2027.pdf",
+      "sha256": "8c8c69056d37185dfb9cd9ff4146072d6699eb2907859f5554afafa56c553bee",
+      "facts": [],
+      "media_type": "application/pdf",
+      "reviewed_on": "2026-12-07",
+      "dates": [
+        "2027-03-20",
+        "2027-03-20"
+      ]
+    },
+    "98": {
+      "url": "https://drive.usercontent.google.com/download?id=1seneqIbf0WxpRtgQzae-3hPQLdZfOhU_&export=download",
+      "sha256": "b0614f3b7de0eb72a7f1bc215c8098586c342fe91042aaf48c5853e43290bdb4",
+      "facts": [],
+      "media_type": "application/pdf",
+      "reviewed_on": "2026-12-07",
+      "dates": [
+        "2027-05-21",
+        "2027-05-22"
+      ]
+    },
+    "50": {
+      "url": "https://calderatrail.com/statement",
+      "sha256": "98200dae3846999e5fde3d366ac2001ca46b73f04d5213da78c4012df741cd7f",
+      "facts": [],
+      "media_type": "text/html",
+      "reviewed_on": "2026-12-07",
+      "note": "Контроль редакции страницы положения. Даты фестиваля 22–29 августа не подтверждают дату отдельного забега в базе."
     }
   },
   "service_times": {
@@ -1136,6 +1190,274 @@
     "zelrun": {
       "title": "ЗЕЛРАН",
       "url": "https://zelrun.com/"
+    }
+  },
+  "official_events": {
+    "1": {
+      "url": "https://newyear.sport.mos.ru/",
+      "identity": {
+        "selector": "h1",
+        "pattern": "Новогодний Забег 2027"
+      },
+      "date": {
+        "selector": ".cta__facts span",
+        "pattern": "^(?P<date>\\d{1,2}(?:\\s*[-–—]\\s*\\d{1,2})?\\s+[а-яА-Я]+\\s+20\\d{2})"
+      }
+    },
+    "2": {
+      "url": "https://amberman.net/events/run/576-budet-ochen-interesno.html",
+      "identity": {
+        "selector": "h1",
+        "pattern": "Забег исполнения желаний 2027"
+      },
+      "date": {
+        "selector": "[itemprop=\"startDate\"]",
+        "pattern": "^(?P<date>\\d{1,2}(?:\\s*[-–—]\\s*\\d{1,2})?\\s+[а-яА-Я]+\\s+20\\d{2})$"
+      },
+      "registration": {
+        "selector": ".description-text"
+      }
+    },
+    "6": {
+      "url": "https://baikalicetrail.ru/rules2027",
+      "identity": {
+        "selector": ".t225__descr",
+        "pattern": ".*BAIKAL ICE TRAIL 2027.*"
+      },
+      "date": {
+        "selector": ".t225__descr",
+        "pattern": "(?P<date>\\d{2}\\.\\d{2}\\.20\\d{2})(?:(?!\\d{2}\\.\\d{2}\\.20\\d{2}).){0,500}?Старт 10 и 21 км"
+      }
+    },
+    "14": {
+      "url": "https://racetime.online/orenburg/OPM2027-fine",
+      "identity": {
+        "selector": "h1",
+        "pattern": "Полумарафон Оренбург 2027"
+      },
+      "date": {
+        "selector": "h1 + p",
+        "pattern": "^(?P<date>\\d{1,2}(?:\\s*[-–—]\\s*\\d{1,2})?\\s+[а-яА-Я]+\\s+20\\d{2}),"
+      },
+      "date_scope": "programme_header"
+    },
+    "22": {
+      "url": "https://goldenultra.ru/bud/",
+      "identity": {
+        "selector": "h1",
+        "pattern": "Баскунчак Ультра Дискавери"
+      },
+      "date": {
+        "selector": "#rules-01",
+        "pattern": "Дата проведения мероприятия:\\s*(?P<date>\\d{1,2}(?:\\s*[-–—]\\s*\\d{1,2})?\\s+[а-яА-Я]+\\s+20\\d{2})"
+      },
+      "registration": {
+        "selector": "#registration"
+      },
+      "timeout": 60
+    },
+    "67": {
+      "url": "https://goldenultra.ru/waltz/",
+      "identity": {
+        "selector": "title",
+        "pattern": ".*(?:Зимний вальс|Winter Waltz).*"
+      },
+      "date": {
+        "selector": "#rules-01",
+        "pattern": "Дата проведения:\\s*(?P<date>\\d{1,2}(?:\\s*[-–—]\\s*\\d{1,2})?\\s+[а-яА-Я]+\\s+20\\d{2})"
+      },
+      "registration": {
+        "selector": "#registration"
+      },
+      "timeout": 60
+    },
+    "71": {
+      "url": "https://taigatrail.run/",
+      "identity": {
+        "selector": "title",
+        "pattern": "Taiga Trail series"
+      },
+      "date": {
+        "selector": ".event-list-item:has(a[href=\"/maytrail\"]) .date",
+        "pattern": "^(?P<date>\\d{1,2}(?:\\s*[-–—]\\s*\\d{1,2})?\\s+[а-яА-Я]+\\s+20\\d{2})$"
+      }
+    },
+    "72": {
+      "url": "https://goldenultra.ru/crazyowl/",
+      "identity": {
+        "selector": "title",
+        "pattern": ".*(?:Сумасшедшая Сова|CrazyOwl50).*"
+      },
+      "date": {
+        "selector": "#about h2",
+        "pattern": "^(?P<date>\\d{1,2}(?:\\s*[-–—]\\s*\\d{1,2})?\\s+[а-яА-Я]+\\s+20\\d{2})$"
+      },
+      "registration": {
+        "selector": "#registration"
+      },
+      "timeout": 60
+    },
+    "76": {
+      "url": "https://goldenultra.ru/vmr/",
+      "identity": {
+        "selector": "h1",
+        "pattern": "Воттоваара Ультра \\(Vottovaara Mountain Race\\)"
+      },
+      "date": {
+        "selector": "#rules-01",
+        "pattern": "Дата проведения:\\s*(?P<date>\\d{1,2}(?:\\s*[-–—]\\s*\\d{1,2})?\\s+[а-яА-Я]+\\s+20\\d{2})"
+      },
+      "registration": {
+        "selector": "#registration"
+      },
+      "timeout": 60
+    },
+    "77": {
+      "url": "https://goldenultra.ru/wbu/",
+      "identity": {
+        "selector": "title",
+        "pattern": "Белая Невеста Геленджик \\(White Bride Ultra Gelendzhik\\)"
+      },
+      "date": {
+        "selector": "#rules",
+        "pattern": "Дата проведения Мероприятия:\\s*(?P<date>\\d{1,2}(?:\\s*[-–—]\\s*\\d{1,2})?\\s+[а-яА-Я]+\\s+20\\d{2})"
+      },
+      "registration": {
+        "selector": "#registration"
+      },
+      "timeout": 60
+    },
+    "78": {
+      "url": "https://taigatrail.run/",
+      "identity": {
+        "selector": "title",
+        "pattern": "Taiga Trail series"
+      },
+      "date": {
+        "selector": ".event-list-item:has(a[href=\"/octobertrail\"]) .date",
+        "pattern": "^(?P<date>\\d{1,2}(?:\\s*[-–—]\\s*\\d{1,2})?\\s+[а-яА-Я]+\\s+20\\d{2})$"
+      }
+    },
+    "92": {
+      "url": "https://auroratrail.run/conditions",
+      "identity": {
+        "selector": "h1",
+        "pattern": ".*«АВРОРА ТРЕЙЛ»"
+      },
+      "date": {
+        "selector": "h2 + p",
+        "pattern": "^(?P<date>\\d{1,2}(?:\\s*[-–—]\\s*\\d{1,2})?\\s+[а-яА-Я]+\\s+20\\d{2}) года, Россия, Мурманская область"
+      }
+    },
+    "93": {
+      "url": "https://krasmarafon.ru/nightrun",
+      "identity": {
+        "selector": "title",
+        "pattern": "Красмарафон Ночной\\ забег \\| .*"
+      },
+      "date": {
+        "selector": "title",
+        "pattern": "\\| (?P<date>\\d{1,2}(?:\\s*[-–—]\\s*\\d{1,2})?\\s+[а-яА-Я]+\\s+20\\d{2})$"
+      }
+    },
+    "100": {
+      "url": "https://krasmarafon.ru/colorrun",
+      "identity": {
+        "selector": "title",
+        "pattern": "Красмарафон «Красочный\\ забег» \\| .*"
+      },
+      "date": {
+        "selector": "title",
+        "pattern": "\\| (?P<date>\\d{1,2}(?:\\s*[-–—]\\s*\\d{1,2})?\\s+[а-яА-Я]+\\s+20\\d{2})$"
+      }
+    },
+    "102": {
+      "url": "https://krasmarafon.ru/girlseven",
+      "identity": {
+        "selector": "title",
+        "pattern": "Красмарафон «Женская\\ семерка» \\| .*"
+      },
+      "date": {
+        "selector": "title",
+        "pattern": "\\| (?P<date>\\d{1,2}(?:\\s*[-–—]\\s*\\d{1,2})?\\s+[а-яА-Я]+\\s+20\\d{2})$"
+      }
+    },
+    "108": {
+      "url": "https://krasmarafon.ru/zhara",
+      "identity": {
+        "selector": "title",
+        "pattern": "Красмарафон «Жара» \\| .*"
+      },
+      "date": {
+        "selector": "title",
+        "pattern": "\\| (?P<date>\\d{1,2}(?:\\s*[-–—]\\s*\\d{1,2})?\\s+[а-яА-Я]+\\s+20\\d{2})$"
+      }
+    },
+    "110": {
+      "url": "https://krasmarafon.ru/xtrailrun",
+      "identity": {
+        "selector": "title",
+        "pattern": "Красмарафон Х\\ Трейл \\| .*"
+      },
+      "date": {
+        "selector": "title",
+        "pattern": "\\| (?P<date>\\d{1,2}(?:\\s*[-–—]\\s*\\d{1,2})?\\s+[а-яА-Я]+\\s+20\\d{2})$"
+      }
+    },
+    "97": {
+      "url": "https://sib-events.ru/reg/medovyy-zabeg-2027/",
+      "identity": {
+        "selector": "h1",
+        "pattern": "Медовый забег 2027"
+      },
+      "date": {
+        "selector": ".main-image-container .date",
+        "pattern": "^(?P<date>\\d{2}\\.\\d{2}\\.20\\d{2})\\s+\\d{2}:\\d{2}:\\d{2}$"
+      }
+    },
+    "101": {
+      "url": "https://racetime.online/Rutropa/Tropa2027",
+      "identity": {
+        "selector": "h1",
+        "pattern": "Русская тропа 2027"
+      },
+      "date": {
+        "selector": ".seo-snapshot p",
+        "pattern": "^(?P<date>\\d{1,2}(?:\\s*[-–—]\\s*\\d{1,2})?\\s+[а-яА-Я]+\\s+20\\d{2})г\\., луг"
+      }
+    },
+    "106": {
+      "url": "https://www.elbrusworldrace.com/rules-2027/",
+      "identity": {
+        "selector": "h1",
+        "pattern": "ALPINDUSTRIA ELBRUS RACE 2027"
+      },
+      "date": {
+        "selector": "p",
+        "pattern": "^Elbrus World Race .*Старт с .* (?P<date>\\d{1,2} [а-я]+) в \\d{2}:\\d{2}",
+        "year_from_identity": true
+      },
+      "timeout": 60
+    },
+    "122": {
+      "url": "https://racetime.online/event/fury-trail-2027-2",
+      "identity": {
+        "selector": "h1",
+        "pattern": "Fury trail 2027"
+      },
+      "date": {
+        "selector": "h1 + p",
+        "pattern": "^(?P<date>\\d{1,2}(?:\\s*[-–—]\\s*\\d{1,2})?\\s+[а-яА-Я]+\\s+20\\d{2}),"
+      },
+      "secondary": true
+    }
+  },
+  "hero_api_events": {
+    "88": {
+      "url": "https://heroleague.ru/api/event_city/type/doroga",
+      "public_id": "doroga2027",
+      "type": "doroga",
+      "title": "Зимний марафон «Дорога жизни»"
     }
   }
 }
