@@ -34,7 +34,8 @@ from pilot.review_queue import classify_field, fingerprint, safe_link, table_cel
 
 MAX_PAGES=30
 MAX_DOCUMENTS=120
-CLOUD_HOSTS={'disk.yandex.ru','cloud-api.yandex.net','docs.google.com','drive.google.com','drive.usercontent.google.com'}
+CLOUD_HOSTS={'disk.yandex.ru','disk.360.yandex.ru','downloader.disk.yandex.ru','cloud-api.yandex.net',
+             'docs.google.com','drive.google.com','drive.usercontent.google.com','vk.com'}
 
 
 class TemporaryDocumentError(ValueError):
@@ -61,7 +62,7 @@ def allowed_url(url,hosts):
     p=urlsplit(clean_url(url));host=p.hostname
     if (host not in hosts and not any(host.endswith('.'+h.removeprefix('www.')) for h in hosts if h)
             and host not in CLOUD_HOSTS and not host.endswith('.yandex.net')
-            and not host.endswith('.googleusercontent.com')):
+            and not host.endswith('.googleusercontent.com') and not host.endswith('.userapi.com')):
         raise ValueError('New document host requires review')
     return p.geturl()
 
@@ -85,7 +86,7 @@ def download(url,hosts):
             if not raw or len(raw)>MAX_BYTES:raise ValueError('Empty or oversized decoded document')
             return raw,response.headers.get_content_type()
     parsed=urlsplit(url)
-    if parsed.hostname=='disk.yandex.ru' and re.match(r'/[id]/',parsed.path):
+    if parsed.hostname in ('disk.yandex.ru','disk.360.yandex.ru') and re.match(r'/[id]/',parsed.path):
         raw,_=read('https://cloud-api.yandex.net/v1/disk/public/resources/download?public_key='+quote(url,safe=''))
         url=json.loads(raw)['href']
     elif parsed.hostname=='docs.google.com' and (match:=re.search(r'/document/d/([\w-]+)',parsed.path)):
@@ -98,7 +99,7 @@ def download(url,hosts):
 def extract(data,mime):
     if data.startswith(b'%PDF-'):
         pdf=PdfReader(BytesIO(data))
-        if pdf.is_encrypted:raise ValueError('Encrypted regulation requires manual reading')
+        if pdf.is_encrypted and not pdf.decrypt(''):raise ValueError('Password-protected regulation requires manual reading')
         text='\n'.join(page.extract_text(extraction_mode='layout') or '' for page in pdf.pages[:MAX_PAGES])
         return text,dict(format='pdf',pages=len(pdf.pages),extracted_pages=min(MAX_PAGES,len(pdf.pages)))
     if data.startswith(b'PK'):
@@ -134,9 +135,9 @@ def aliases_for(race,baselines):
     quoted=re.findall(r'[«"]([^»"]+)[»"]',race['name'])
     for label in quoted:
         # A quoted series name shared by several events is not event identity.
-        if len(compact(label))>=8 and len(label.split())>=2 and sum(label.casefold() in n.casefold() for n in baselines)==1:
+        if len(compact(label))>=6 and sum(label.casefold() in n.casefold() for n in baselines)==1:
             aliases.append(label)
-    result=[compact(re.sub(r'20\d{2}','',a)) for a in aliases if len(compact(re.sub(r'20\d{2}','',a)))>=8]
+    result=[compact(re.sub(r'20\d{2}','',a)) for a in aliases if len(compact(re.sub(r'20\d{2}','',a)))>=6]
     result.extend(compact(re.sub(r'20\d{2}','',a)) for a in SOURCE_REGISTRY.get('document_identity',{}).get(str(race['id']),{}).get('aliases',[])
                   if len(compact(re.sub(r'20\d{2}','',a)))>=6)
     return result
@@ -144,33 +145,39 @@ def aliases_for(race,baselines):
 
 def validate(text,aliases):
     if len(compact(text))<80:return dict(validation='needs_ocr',reason='Нет достаточного читаемого текста; скан не подтверждён')
-    header=text[:12000];chars=[];positions=[]
+    if 'положениеоприобретенииабонементов' in compact(text[:1000]):
+        return dict(validation='out_of_scope',reason='Регламент абонементов серии, не положение отдельного забега')
+    header=' '.join(text.split())[:12000];chars=[];positions=[]
     if not re.search(r'положен|регламент|правила|regulations?|\brules\b|условия\s+участия',header[:4000],re.I):
         return dict(validation='regulation_unconfirmed',reason='В начале документа не найден заголовок положения или правил')
     for i,c in enumerate(header.casefold().replace('ё','е')):
         if c.isalnum():chars.append(c);positions.append(i)
     joined=''.join(chars)
-    year_indices={i for match in re.finditer(r'20\d{2}',joined) for i in range(match.start(),match.end())}
+    real_year_positions={i for match in re.finditer(r'(?<!\d)20\d{2}(?!\d)',header) for i in range(match.start(),match.end())}
+    year_indices={i for i,p in enumerate(positions) if p in real_year_positions}
     identity=''.join(c for i,c in enumerate(chars) if i not in year_indices)
     identity_positions=[p for i,p in enumerate(positions) if i not in year_indices]
-    matches=[(identity.find(alias),alias) for alias in aliases if alias in identity
-             and identity_positions[identity.find(alias)]<4000]
+    matches=[(match.start(),alias) for alias in aliases for match in list(re.finditer(re.escape(alias),identity))[:10]
+             if identity_positions[match.start()]<4000]
     if not matches:return dict(validation='identity_unconfirmed',reason='Название события не найдено в заголовке или вводной части')
     years=set()
     for offset,alias in matches:
         start=identity_positions[offset];end=identity_positions[offset+len(alias)-1]+1
-        years.update(int(y) for y in re.findall(r'20\d{2}',header[start:end]))
+        years.update(int(y) for y in re.findall(r'(?<!\d)20\d{2}(?!\d)',header[start:end]))
         prefix=header[max(0,start-100):start]
-        if not re.search(r'редакц|утвержд|приказ|согласован',prefix,re.I):
+        if not re.search(r'редакц|утвержд|приказ|согласован|стоим|регистр|тариф|взнос|зако|федеральн',prefix,re.I):
             years.update(int(y) for y in re.findall(r'\d{1,2}\s+(?:января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)\s+(20\d{2})',prefix,re.I))
         tail=header[end:end+100]
-        if match:=re.search(r'20\d{2}',tail):
+        if match:=re.search(r'(?<!\d)20\d{2}(?!\d)',tail):
             before=tail[:match.start()].casefold()
-            if len(before)<=65 and not re.search(r'редакц|утвержд|приказ|стоим|регистр',before):years.add(int(match[0]))
-    for match in re.finditer(r'(?:дат[аы]проведения(?:мероприятия|соревнования)?|срокипроведения|(?:полумарафон|марафон|забег|соревнование|мероприятие)проводится)',joined):
-        tail=joined[match.end():match.end()+130]
-        if year:=re.search(r'20\d{2}',tail):
-            if not re.search(r'регистр|стоим|взнос|приказ|редакц',tail[:year.start()]):years.add(int(year[0]))
+            if len(before)<=65 and not re.search(r'редакц|утвержд|приказ|стоим|регистр|зако|федеральн|постановлен',before):years.add(int(match[0]))
+    for match in re.finditer(r'(?:дат[аы](?:ивремя|время)?(?:иместо|место)?проведения(?:мероприятия|соревнования)?|срокипроведения|(?:полумарафон|марафон|забег|соревнование|мероприятие)проводится)',joined):
+        tail=header[positions[match.end()-1]+1:positions[match.end()-1]+241]
+        if year:=re.search(r'(?<!\d)20\d{2}(?!\d)',tail):
+            before=tail[:year.start()]
+            if (re.search(r'\d{1,2}\s*(?:[./]\s*\d{1,2}\s*[./]|января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)\s*$',before,re.I)
+                    and not re.search(r'регистр|стоим|взнос|приказ|редакц|федеральн|зако|постановлен',before,re.I)):
+                years.add(int(year[0]))
     if years=={2027}:return dict(validation='valid',season=2027,reason='Название и сезон подтверждены по содержимому')
     if years and 2027 not in years:return dict(validation='wrong_season',seasons=sorted(years),reason='В документе указан другой сезон')
     return dict(validation='season_unconfirmed',seasons=sorted(years),reason='Сезон отсутствует или противоречив; даты тарифов и имя файла не являются подтверждением')
@@ -194,7 +201,10 @@ def snapshots(report,baselines):
         urls=[base.get('regulation_url'),reviewed.get(str(base['id']),{}).get('url')]
         urls.extend(u for u in base.get('links',[]) if u and re.search(r'\.(?:pdf|docx?)(?:[?#]|$)',u,re.I))
         for url in filter(None,urls):
-            try:row['urls'][document_key(url)]=dict(url=clean_url(url),linked=False)
+            try:
+                wrapper=SOURCE_REGISTRY.get('document_pages',{}).get(str(base['id']),{})
+                if wrapper.get('embedded') and document_key(url)==document_key(wrapper['url']):continue
+                row['urls'][document_key(url)]=dict(url=clean_url(url),linked=False)
             except ValueError:pass
         rows[str(base['id'])]=row
     for result in report['sources']:
@@ -225,6 +235,7 @@ def update(report,baselines,previous,decisions,*,loader=download):
     definitions=configured_sources(baselines)
     hosts={urlsplit(u).hostname for race in baselines.values() for u in race['links'] if u}
     hosts.update(urlsplit(s.url).hostname for s in definitions)
+    hosts.update(SOURCE_REGISTRY.get('document_hosts',{}))
     hosts.update({'reg.russiarunning.com','myrace.info','toplist.run'})
     batches=snapshots(report,baselines);jobs=[];outputs={}
     now=report.get('document_checked_at') or max((r['checked_at'] for r in report['sources']),default=datetime.now(timezone.utc).isoformat())
@@ -264,11 +275,11 @@ def update(report,baselines,previous,decisions,*,loader=download):
             kind=info['validation'];counts[kind]=counts.get(kind,0)+1
             if kind=='valid':good[key]=deepcopy(info)
             before=reference.get(key)
-            if kind!='valid':changes.setdefault('needs_review',[]).append({k:info[k] for k in ('url','validation','reason','error') if k in info})
+            if kind not in ('valid','out_of_scope'):changes.setdefault('needs_review',[]).append({k:info[k] for k in ('url','validation','reason','error') if k in info})
             if before and info.get('edition') and before.get('edition')!=info['edition']:
                 changes.setdefault('editions',[]).append(dict(url=info['url'],before=before.get('edition'),after=info['edition'],validation=kind))
             elif not before:
-                if key not in known:changes.setdefault('new_links',[]).append(dict(url=info['url'],validation=kind))
+                if key not in known and kind!='out_of_scope':changes.setdefault('new_links',[]).append(dict(url=info['url'],validation=kind))
                 if kind=='valid':reference[key]=deepcopy(info)
         origins=deepcopy(old.get('origins',{}))
         for key,links in batch['origins'].items():
@@ -281,17 +292,37 @@ def update(report,baselines,previous,decisions,*,loader=download):
                 url=next(r['url'] for r in report['sources'] if r['source']==origin)
                 changes.setdefault('needs_review',[]).append(dict(url=url,validation='current_link_unconfirmed',
                     reason='Страница, подтверждавшая текущую ссылку, недоступна'))
+        active={key:url for links in batch['origins'].values() for key,url in links.items()}
+        expected_urls=[batch['race'].get('regulation_url'),reviewed_regulations().get(rid,{}).get('url')]
+        expected_urls.extend(u for u in batch['race'].get('links',[]) if u and re.search(r'\.(?:pdf|docx?)(?:[?#]|$)',u,re.I))
+        wrapper=SOURCE_REGISTRY.get('document_pages',{}).get(rid,{})
+        expected={document_key(u):u for u in filter(None,expected_urls)
+                  if not (wrapper.get('embedded') and document_key(u)==document_key(wrapper['url']))}
+        if active and expected and not set(expected).intersection(active):
+            changes.setdefault('links_changed',[]).append(dict(source='catalogue',before=sorted(expected.values()),after=sorted(active.values())))
+        for result in report['sources']:
+            if result.get('race')!=batch['race']['name']:continue
+            for value in result.get('fields',[]):
+                if value['field']=='regulation_link' and value['decision']=='review':
+                    changes.setdefault('needs_review',[]).append(dict(url=result['url'],validation='current_link_unconfirmed',reason=value['evidence']))
         # Keep an unanswered finding until an exact editorial decision, rather
         # than forgetting a newly discovered URL on the second identical run.
         for property in ('new_links','links_changed'):
-            if property not in changes and old.get('changes',{}).get(property):changes[property]=deepcopy(old['changes'][property])
+            if property not in changes and old.get('changes',{}).get(property):
+                values=deepcopy(old['changes'][property])
+                if property=='new_links':
+                    values=[dict(v,validation=current.get(document_key(v['url']),{}).get('validation',v['validation'])) for v in values
+                            if current.get(document_key(v['url']),{}).get('validation')!='out_of_scope']
+                if values:changes[property]=values
         for values in changes.values():values.sort(key=lambda row:json.dumps(row,sort_keys=True))
         signature=fingerprint([{
             key:{k:info.get(k) for k in ('url','edition','validation','reason','error')} for key,info in current.items()},
             origins,reviewed_regulations().get(rid,{}).get('sha256'),batch['race'].get('regulation_url')])
-        field=make_field('regulation_changes',changes,{},'Контроль ссылок, редакций, названия и сезона положения','event')
+        informational=bool(changes) and set(changes)=={'new_links'} and all(v['validation']=='valid' for v in changes['new_links'])
+        queue_changes={} if informational else changes
+        field=make_field('regulation_changes',queue_changes,{},'Контроль ссылок, редакций, названия и сезона положения','event')
         decision=decisions.get(classify_field(field,int(rid))[0],{})
-        revision=fingerprint([{},[fingerprint(changes)]])
+        revision=fingerprint([{},[fingerprint(queue_changes)]])
         dismissed=old.get('dismissed')
         if decision.get('outcome')=='dismiss' and decision.get('revision')==revision:
             dismissed=signature
@@ -300,7 +331,8 @@ def update(report,baselines,previous,decisions,*,loader=download):
             changes={};field=make_field('regulation_changes',{}, {},'Учтённое редактором наблюдение не изменилось','event')
         entry=dict(race=batch['race']['name'],reference=reference,latest=current,last_good=good,origins=origins,changes=changes,
                    last_seen=max(info.get('checked_at',now) for info in current.values()),
-                   day=report.get('day'),snapshot=report.get('snapshot'),dismissed=dismissed)
+                   day=report.get('day'),snapshot=report.get('snapshot'),dismissed=dismissed,
+                   question=bool(field['observed']),informational=informational and bool(changes))
         state['races'][rid]=entry
         before_signature=old.get('observation_signature')
         entry['observation_signature']=signature
@@ -328,6 +360,8 @@ def update(report,baselines,previous,decisions,*,loader=download):
     cutoff=datetime.fromisoformat(now)-timedelta(days=90)
     state['history']=[r for r in state.get('history',[]) if datetime.fromisoformat(r['at'])>=cutoff][-2000:]
     state['summary']=dict(documents=sum(counts.values()),races=len(state['races']),validation=counts,attempted=min(len(jobs),MAX_DOCUMENTS),
+                          questions=sum(row.get('question',bool(row['changes'])) for row in state['races'].values()),
+                          informational=sum(row.get('informational',False) for row in state['races'].values()),
                           deferred=max(0,len(jobs)-MAX_DOCUMENTS))
     report['document_monitor']=state['summary']
     if counts.get('error') and report.get('status')=='complete':report['status']='partial'

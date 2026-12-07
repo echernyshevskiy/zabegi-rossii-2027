@@ -43,8 +43,9 @@ class DocumentControls(TestCase):
     def test_only_explicit_event_regulations_are_discovered_and_deduplicated(self):
         html='<a href="/rules.pdf">Положение 2027</a><a href="/rules.pdf#page=3">Положение</a>' \
              '<a href="/insurance.pdf">Положение о страховании</a><a href="http://bad.test/x">Положение</a>' \
-             '<footer><a href="/other.pdf">Положение</a></footer><a href="/schedule.pdf">Расписание</a>'
+             '<footer><a href="/other.pdf">Положение о персональных данных</a></footer><a href="/schedule.pdf">Расписание</a>'
         self.assertEqual(page_links(html,'https://example.org/event'),[dict(url=self.url,label='Положение')])
+        self.assertEqual(page_links('<footer><a href="/rules.pdf">Положение</a></footer>','https://example.org/event')[0]['url'],self.url)
         self.assertEqual(rr_link(dict(termsFileCode='bad',termsFilePath='rules.pdf')),[])
         with self.assertRaises(ValueError):clean_url('https://user:pass@example.org/rules')
         with self.assertRaises(ValueError):allowed_url('https://127.0.0.1/private',{'example.org'})
@@ -79,6 +80,33 @@ class DocumentControls(TestCase):
     def test_year_inside_the_title_and_editorial_date_before_it(self):
         text='Редакция от 28.07.2026. FTR Alol Ultra Trail 2027 Unreal. '+('Правила соревнования. '*20)
         self.assertEqual(validate(text,[compact('Alol Ultra Trail Unreal')])['validation'],'valid')
+
+    def test_calendar_digits_laws_and_layout_padding_are_not_spurious_seasons(self):
+        text=(' '*5000)+'Положение Snow Valley. Дата проведения: 20.05.2027. Федеральный закон от 04.12.2007. '+('Правила. '*20)
+        result=validate(text,[compact('Snow Valley')]);self.assertEqual(result['validation'],'valid')
+        self.assertEqual(result['season'],2027)
+        text='Положение 2027 — Snow Valley. Правила. Snow Valley 2027. '+('Правила. '*20)
+        self.assertEqual(validate(text,[compact('Snow Valley')])['validation'],'valid')
+
+    def test_new_valid_unreferenced_document_is_information_until_edition_changes(self):
+        self.sources=self.sources[:1];self.base['Snow Valley']['regulation_url']=None
+        report=self.report();first=self.run_monitor(report)
+        self.assertTrue(first['races']['900']['informational'])
+        field=next(f for f in report['sources'][0]['fields'] if f['field']=='regulation_changes')
+        self.assertEqual(field['observed'],{})
+        self.responses[self.url]=(VALID+'Новая редакция.').encode()
+        second=self.run_monitor(self.report(stamp='2026-12-07T10:00:00Z'),first)
+        self.assertTrue(second['races']['900']['question'])
+
+    def test_open_pdf_with_owner_restrictions_is_read_but_user_password_is_not_bypassed(self):
+        from pypdf import PdfWriter
+        for password in ['', 'private-test-password']:
+            writer=PdfWriter();writer.add_blank_page(width=100,height=100)
+            writer.encrypt(password,owner_password='owner-test-password')
+            stream=BytesIO();writer.write(stream)
+            if password:
+                with self.assertRaises(ValueError):extract(stream.getvalue(),'application/pdf')
+            else:self.assertEqual(extract(stream.getvalue(),'application/pdf')[1]['format'],'pdf')
 
     def test_error_or_old_season_never_replaces_reference_or_last_good(self):
         first=self.run_monitor(self.report())

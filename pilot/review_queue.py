@@ -53,13 +53,15 @@ def table_cell(value):
     if isinstance(value,dict):
         labels={'added':'Добавлено','removed':'Исчезло','changed':'Изменено',
                 'unlisted_courses':'Нет в календаре','not_found_in_source':'Не найдены на площадке',
-                'identity_or_length_changed':'Изменилась длина или привязка'}
+                'identity_or_length_changed':'Изменилась длина или привязка',
+                'new_links':'Новые ссылки','editions':'Изменилась редакция','needs_review':'Требует проверки',
+                'links_changed':'Сменились ссылки'}
         parts=[]
         for key,title in labels.items():
             rows=value.get(key,value.get('catalogue_gaps',{}).get(key,[]))
             if rows:
-                names=', '.join(str(r.get('name') or r.get('code') or r.get('km')) for r in rows[:5])
-                parts.append(f'{title}: {len(rows)} ({names})')
+                names=', '.join(str(r.get('reason') or r.get('validation') or r.get('name') or r.get('code') or r.get('km') or '') for r in rows[:5])
+                parts.append(f'{title}: {len(rows)}'+(f' ({names})' if names else ''))
         value='; '.join(parts) if parts else 'Без изменений' if not value else str(value)
     return escape(' '.join(str(value).split())).translate(str.maketrans(
         {'|': '&#124;', '[': '&#91;', ']': '&#93;', '\x60': '&#96;'}))

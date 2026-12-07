@@ -16,7 +16,7 @@ def clean_url(url,base=''):
 
 def page_links(data,url):
     page=BeautifulSoup(data,'html.parser');links={}
-    for node in page.select('script,style,template,noscript,nav,footer'):
+    for node in page.select('script,style,template,noscript'):
         node.decompose()
     for anchor in page.select('a[href]'):
         label=' '.join(anchor.get_text(' ',strip=True).split())
