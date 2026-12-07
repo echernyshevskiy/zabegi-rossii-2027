@@ -48,7 +48,8 @@ def inspect(race_id, directory):
                                           + quote(url, safe='')))['href']
                 location = urlsplit(url)
                 if (location.scheme != 'https' or location.username or location.password
-                        or not (location.hostname or '').endswith('.yandex.net')):
+                        or not ((location.hostname or '').endswith('.yandex.net')
+                                or location.hostname == 'downloader.disk.yandex.ru')):
                     raise ValueError('Unsupported Yandex download URL')
             elif parsed.hostname != 'myrace.info' or not parsed.path.startswith('/static/'):
                 raise ValueError('Unsupported MyRace regulation host')

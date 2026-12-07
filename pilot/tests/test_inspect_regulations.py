@@ -26,3 +26,11 @@ class InspectionChecks(unittest.TestCase):
             with tempfile.TemporaryDirectory() as temp, patch('pilot.inspect_regulations.download', return_value=page) as download:
                 self.assertEqual(inspect(142, Path(temp))['status'], 'error')
                 self.assertEqual(download.call_count, 1)
+
+    def test_yandex_official_downloader_and_external_redirect(self):
+        for host, expected in [('downloader.disk.yandex.ru', 'read'), ('download.example.org', 'error')]:
+            replies = [self.page(link='https://disk.yandex.ru/i/example'),
+                       ('{"href":"https://' + host + '/download/public.pdf"}').encode(), b'%PDF-example']
+            with tempfile.TemporaryDirectory() as temp, patch('pilot.inspect_regulations.download', side_effect=replies), patch(
+                    'pilot.inspect_regulations.PdfReader', return_value=Mock(pages=[Mock(extract_text=lambda: 'Программа')])):
+                self.assertEqual(inspect(142, Path(temp))['status'], expected)

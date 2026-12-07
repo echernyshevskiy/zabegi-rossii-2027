@@ -7818,10 +7818,56 @@
     "regulationUrl": "https://disk.yandex.ru/i/cWBQ3RxqpG259Q"
   },
   "Вядь трейл. Горячее сердце зимы": {
-    "state": "unknown",
+    "state": "open",
     "regUrl": "https://myrace.info/events/2216",
-    "slots": [],
-    "regulationUrl": "https://myrace.info/static/35326b61-dda2-4456-bc76-4047623a75d6.pdf"
+    "slots": [
+      {
+        "id": 1,
+        "km": 5,
+        "name": "Т5 · около 5 км",
+        "time": "12:00",
+        "legacyKeys": [
+          [
+            5,
+            "Т5 · около 5 км"
+          ]
+        ],
+        "price": 2250
+      },
+      {
+        "id": 2,
+        "km": 10,
+        "name": "Т10 · около 10 км",
+        "time": "11:45",
+        "legacyKeys": [
+          [
+            10,
+            "Т10 · около 10 км"
+          ]
+        ],
+        "price": 2750
+      },
+      {
+        "id": 3,
+        "km": 15,
+        "name": "Т15 · около 15 км",
+        "time": "11:30",
+        "legacyKeys": [
+          [
+            15,
+            "Т15 · около 15 км"
+          ]
+        ],
+        "price": 2750
+      }
+    ],
+    "regulationUrl": "https://myrace.info/static/35326b61-dda2-4456-bc76-4047623a75d6.pdf",
+    "deadline": "2027-02-13",
+    "registrationCheck": {
+      "on": "2026-12-07",
+      "state": "open",
+      "url": "https://myrace.info/static/35326b61-dda2-4456-bc76-4047623a75d6.pdf"
+    }
   },
   "Открытое первенство города Ставрополя по бэкъярду": {
     "state": "open",
@@ -7850,7 +7896,8 @@
             3.6,
             "2 вершины · Туризм"
           ]
-        ]
+        ],
+        "price": 900
       },
       {
         "km": 8.5,
@@ -7863,7 +7910,8 @@
             8.5,
             "3 вершины · Спорт"
           ]
-        ]
+        ],
+        "price": 1100
       },
       {
         "km": 19,
@@ -7876,7 +7924,8 @@
             19,
             "5 вершин · PRO"
           ]
-        ]
+        ],
+        "price": 1100
       }
     ],
     "regulationUrl": "https://myrace.info/static/29830c89-d3d6-4d94-b46c-05b0009c7ac8.pdf",
@@ -7948,7 +7997,8 @@
             "V6 · Венера"
           ]
         ],
-        "date": "2027-08-01"
+        "date": "2027-08-01",
+        "price": 2300
       },
       {
         "km": 11,
@@ -7961,7 +8011,8 @@
             "S11 · Сатурн"
           ]
         ],
-        "date": "2027-08-01"
+        "date": "2027-08-01",
+        "price": 2500
       },
       {
         "km": 20,
@@ -7974,7 +8025,8 @@
             "Y20 · Юпитер"
           ]
         ],
-        "date": "2027-08-01"
+        "date": "2027-08-01",
+        "price": 2500
       },
       {
         "km": 30,
@@ -7987,7 +8039,8 @@
             "N30 · Нептун"
           ]
         ],
-        "date": "2027-08-01"
+        "date": "2027-08-01",
+        "price": 2500
       }
     ],
     "regulationUrl": "https://myrace.info/static/3934a15b-9e70-4179-90cb-7fd00beb698d.pdf"
@@ -7995,8 +8048,25 @@
   "Вышний Волочёк Race 2027": {
     "state": "unknown",
     "regUrl": "https://myrace.info/events/2085",
-    "slots": [],
-    "regulationUrl": "https://disk.yandex.ru/i/j1FOEWzaAfnPEg"
+    "slots": [
+      {
+        "id": 1,
+        "km": 82,
+        "name": "SERDYUKOV · 50 miles",
+        "date": "2027-08-01",
+        "time": "05:55",
+        "limit": 840,
+        "price": 7500,
+        "legacyKeys": [
+          [
+            82,
+            "SERDYUKOV · 50 miles"
+          ]
+        ]
+      }
+    ],
+    "regulationUrl": "https://disk.yandex.ru/i/j1FOEWzaAfnPEg",
+    "organizer": "ИП Тульских Вадим Геннадьевич"
   },
   "Беговой фестиваль «Путь к Роднику»": {
     "state": "unknown",
@@ -8012,7 +8082,9 @@
             42.2,
             "Марафон"
           ]
-        ]
+        ],
+        "time": "10:30",
+        "price": 1500
       },
       {
         "km": 21.1,
@@ -8024,7 +8096,9 @@
             21.1,
             "Полумарафон"
           ]
-        ]
+        ],
+        "time": "12:00",
+        "price": 1100
       },
       {
         "km": 5.555,
@@ -8036,7 +8110,9 @@
             5.555,
             "Четыре пятёрки"
           ]
-        ]
+        ],
+        "time": "12:30",
+        "price": 700
       },
       {
         "km": 11.111,
@@ -8048,7 +8124,9 @@
             11.111,
             "Пять единиц"
           ]
-        ]
+        ],
+        "time": "11:00",
+        "price": 800
       },
       {
         "km": 3,
@@ -8060,7 +8138,9 @@
             3,
             "Слюдяной серпантин"
           ]
-        ]
+        ],
+        "time": "12:15",
+        "price": 700
       },
       {
         "km": 1,
@@ -8073,7 +8153,8 @@
             1,
             "Лесной километр"
           ]
-        ]
+        ],
+        "time": "11:05"
       },
       {
         "km": 1.6,
@@ -8086,10 +8167,12 @@
             1.6,
             "Лесная миля"
           ]
-        ]
+        ],
+        "time": "11:30"
       }
     ],
-    "regulationUrl": "https://myrace.info/static/d2516d24-16a6-4eed-962e-cfcfb2c17ae7.pdf"
+    "regulationUrl": "https://myrace.info/static/d2516d24-16a6-4eed-962e-cfcfb2c17ae7.pdf",
+    "organizer": "Акимов Андрей Васильевич"
   },
   "Каменск Урбан Трейл": {
     "state": "unknown",
@@ -8104,7 +8187,8 @@
             3,
             ""
           ]
-        ]
+        ],
+        "price": 2600
       },
       {
         "km": 10,
@@ -8115,7 +8199,8 @@
             10,
             ""
           ]
-        ]
+        ],
+        "price": 3000
       },
       {
         "km": 14,
@@ -8126,7 +8211,8 @@
             14,
             ""
           ]
-        ]
+        ],
+        "price": 3300
       },
       {
         "km": 20,
@@ -8137,7 +8223,8 @@
             20,
             ""
           ]
-        ]
+        ],
+        "price": 3800
       },
       {
         "km": 30,
@@ -8148,7 +8235,8 @@
             30,
             ""
           ]
-        ]
+        ],
+        "price": 4300
       }
     ],
     "regulationUrl": "https://myrace.info/static/2eabaaa2-730b-4cac-aad5-d505b6d73649.pdf",

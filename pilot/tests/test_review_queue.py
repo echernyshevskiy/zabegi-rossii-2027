@@ -58,6 +58,18 @@ class ReviewQueueChecks(unittest.TestCase):
         self.assertEqual(held, state)
         self.assertFalse(fresh)
 
+    def test_editor_can_approve_during_outage_without_creating_fresh_evidence(self):
+        field = dict(make_field('km', 34.3, 34.2, 'Положение', 'Летняя эстафета'))
+        original, _ = self.update(self.source('rules', field))
+        key = next(iter(original['entries']))
+        revision = original['entries'][key]['revision']
+        decisions = {key: {'revision': revision, 'outcome': 'approve', 'note': 'Проверено редактором'}}
+        state, fresh = self.update(dict(self.source('rules'), error='timeout'), previous=original, decisions=decisions)
+        self.assertFalse(fresh)
+        self.assertEqual(state['entries'][key]['status'], 'approved')
+        self.assertEqual(state['entries'][key]['last_seen'], original['entries'][key]['last_seen'])
+        self.assertFalse(propose_approved(state, fresh, self.baselines, '', {})[1])
+
     def test_previous_pdf_revision_preserves_placeholder_rule_during_outage(self):
         digest = reviewed_regulations()['123']['sha256']
         placeholder = dict(make_field('slot_start', '2027-10-10 07:00', '2027-10-10 09:00', 'raceDate', 'Марафон'),

@@ -202,6 +202,10 @@ def main():
     if not args.queue_only and report.get('status') not in ('failed', 'skipped'):
         proposed = propose_prices(report, details, queue=queue, baselines=baselines)
         races, approved, blocked = propose_approved(queue, fresh, baselines, races, details)
+        priced = {(item['race'], item['km']) for item in proposed}
+        blocked = [key for key in blocked if not (
+            queue['entries'][key]['field'] == 'price_rub'
+            and (queue['entries'][key]['race'], queue['entries'][key]['proposal_evidence'].get('slot_km')) in priced)]
         proposed.extend(approved)
     args.out_dir.mkdir(parents=True, exist_ok=True)
     previous_quality = json.loads(args.previous_quality_history.read_text(encoding='utf-8')) if args.previous_quality_history.exists() else {}

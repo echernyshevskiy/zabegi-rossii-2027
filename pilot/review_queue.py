@@ -265,6 +265,22 @@ def update_queue(report, baselines, previous, decisions):
         if current:
             entries[key] = current
             fresh.add(key)
+    # Editorial decisions remain possible during an outage. They do not make
+    # an old observation fresh, so the draft still needs a new source response.
+    for key, item in list(entries.items()):
+        decision = decisions.get(key, {})
+        if key in fresh or decision.get('revision') != item['revision']:
+            continue
+        outcome = decision.get('outcome')
+        selected = decision.get('value', item.get('proposed'))
+        highest = max(e['rank'] for e in item['observations'])
+        matching = [e for e in item['observations'] if e['rank'] == highest
+                    and fingerprint(e['value']) == fingerprint(selected)]
+        if outcome == 'dismiss' or (outcome == 'approve' and matching):
+            entries[key] = dict(item, status='dismissed' if outcome == 'dismiss' else 'approved',
+                                decision_note=decision.get('note', ''), decision_url=decision.get('url', ''))
+            if outcome == 'approve':
+                entries[key].update(proposed=selected, proposal_evidence=matching[0])
     discoveries = {result['source']: result['checked_at'] for result in report['sources']
                    if result['source'] in DISCOVERY_SOURCES and 'error' not in result}
     if discoveries:
