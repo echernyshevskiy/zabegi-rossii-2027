@@ -120,3 +120,22 @@ class FieldFreshnessChecks(unittest.TestCase):
                          '04.12.2026 · 1 из 2')
         full = self.update(self.result(source, 5, adult, child), previous=partial)
         self.assertEqual(race_cells(race, self.entries(full, source), date(2026, 12, 5))[1], '05.12.2026')
+
+    def test_document_read_and_reviewed_revision_have_separate_history(self):
+        source='regulation-116'
+        digest='a'*64
+        first=self.result(source,4,make_field('regulation_revision',digest,digest,'SHA-256'),sha256=digest)
+        original=self.update(first)
+        records={f['field']:f for f in self.entries(original,source)}
+        self.assertIn('12-04',records['document_read']['last_observed']['at'])
+        self.assertIsNone(records['document_read']['last_confirmed'])
+        self.assertEqual(records['regulation_revision']['last_confirmed']['value'],digest)
+        failed=self.update(self.result(source,5,error='timeout'),previous=original)
+        self.assertEqual(failed,original)
+        changed=self.update(self.result(source,6,make_field('regulation_revision','b'*64,digest,'SHA-256'),
+                                        sha256='b'*64),previous=failed)
+        records={f['field']:f for f in self.entries(changed,source)}
+        self.assertIn('12-06',records['document_read']['last_observed']['at'])
+        self.assertIn('12-04',records['regulation_revision']['last_confirmed']['at'])
+        invalid=self.update(self.result(source,7,sha256='b'*64,regulation_current=False),previous=changed)
+        self.assertEqual(invalid,changed)

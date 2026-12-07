@@ -10,12 +10,15 @@ from pilot.review_queue import classify_field, fingerprint, role_rank, safe_link
 from work.course_data import is_relay_course
 
 
-TRACKED = {'date_range', 'slot_start', 'distances_km', 'km', 'price_rub', 'registration'}
+TRACKED = {'date_range', 'slot_start', 'distances_km', 'km', 'price_rub', 'registration',
+           'regulation_revision', 'document_read'}
 REGISTRATION_STATES = {'open', 'closed', 'soldout', 'planned'}
 STALE_AFTER_DAYS = 7
 
 
 def comparable(field, value):
+    if field in ('regulation_revision', 'document_read'):
+        return value if isinstance(value, str) and len(value) == 64 and all(c in '0123456789abcdef' for c in value) else None
     if field == 'registration':
         return value if isinstance(value, str) and value in REGISTRATION_STATES else None
     if field == 'date_range':
@@ -65,7 +68,11 @@ def report_facts(report, baselines, documents):
         race = baselines.get(result.get('race'))
         if not source or not race or source.race != result['race'] or source.url != result['url'] or 'error' in result:
             continue
-        fields = result.get('fields', ())
+        fields = list(result.get('fields', ()))
+        if (source.media_type in ('application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document')
+                and result.get('regulation_current') is not False and comparable('document_read', result.get('sha256'))):
+            fields.append({'field': 'document_read', 'subject': 'event', 'observed': result['sha256'],
+                           'baseline': None, 'decision': 'observed_only', 'evidence': 'Файл положения прочитан'})
         event_dates = [comparable('date_range', field['observed']) for field in fields if field['field'] == 'date_range'
                        and field['decision'] in ('unchanged', 'candidate', 'observed_only')]
         same_dates = (not event_dates or event_dates == [race['dates']])
@@ -82,6 +89,8 @@ def report_facts(report, baselines, documents):
                 continue
             classified = classify_field(field, race['id'])
             value = comparable(name, field['observed'])
+            if name == 'document_read':
+                classified = (f"{race['id']}:document_read:event", name, value, 'event')
             if classified is None or value is None:
                 continue
             target, _, _, subject = classified

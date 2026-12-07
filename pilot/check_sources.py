@@ -1135,6 +1135,7 @@ def load_baselines():
                             'distances': catalog_distances(distances, slots),
                             'prices': {slot['km']: slot['price'] for slot in slots if 'price' in slot},
                             'state': detail.get('state'), 'place': place, 'registration_check': detail.get('registrationCheck'),
+                            'regulation_url': detail.get('regulationUrl'),
                             'links': [evidence, *site, detail.get('regUrl'), detail.get('dataUrl'), detail.get('profile')]}
     return result
 
