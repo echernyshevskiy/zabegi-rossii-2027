@@ -239,6 +239,18 @@ class DocumentControls(TestCase):
         self.assertEqual(first['races']['900']['last_good'][self.url]['sha256'],
                          second['races']['900']['last_good'][self.url]['sha256'])
 
+    def test_failed_discovery_page_keeps_unanswered_new_document(self):
+        new='https://example.org/new.pdf'
+        self.responses[new]=VALID.replace('Snow Valley','Another event').encode()
+        first=self.run_monitor(self.report([self.url,new]))
+        report=self.report(stamp='2026-12-07T10:00:00Z')
+        report['sources'][0].pop('fields')
+        report['sources'][0]['error']='HTTP 503'
+        second=self.run_monitor(report,first)
+        self.assertEqual(second['races']['900']['changes']['new_links'],
+                         first['races']['900']['changes']['new_links'])
+        self.assertTrue(second['races']['900']['question'])
+
     def test_evening_retries_only_failed_documents_without_refreshing_good_timestamps(self):
         new='https://example.org/second.pdf';self.responses[new]=TimeoutError('timeout')
         first=self.run_monitor(self.report([self.url,new]));self.calls=[]

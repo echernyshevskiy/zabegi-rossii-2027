@@ -343,8 +343,11 @@ def update(report,baselines,previous,decisions,*,loader=download):
             if property not in changes and old.get('changes',{}).get(property):
                 values=deepcopy(old['changes'][property])
                 if property=='new_links':
-                    values=[dict(v,validation=current[document_key(v['url'])].get('validation',v['validation'])) for v in values
-                            if document_key(v['url']) in current and current[document_key(v['url'])].get('validation')!='out_of_scope']
+                    values=[dict(v,validation=current.get(document_key(v['url']),{}).get('validation',v['validation'])) for v in values
+                            if current.get(document_key(v['url']),{}).get('validation')!='out_of_scope'
+                            and (document_key(v['url']) in current or any(
+                                document_key(v['url']) in links and origin not in batch['origins']
+                                for origin,links in old.get('origins',{}).items()))]
                 if values:changes[property]=values
         for values in changes.values():values.sort(key=lambda row:json.dumps(row,sort_keys=True))
         signature=fingerprint([{
