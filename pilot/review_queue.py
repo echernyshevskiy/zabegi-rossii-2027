@@ -253,8 +253,11 @@ def update_queue(report, baselines, previous, decisions):
             if not checked:
                 continue
             links = {event_url_key(evidence['url']) for evidence in item['observations'] if evidence['url']}
+            verified_ids = {race_id for url, race_id in SOURCE_REGISTRY['discovery_aliases'].items()
+                            if event_url_key(url) in links}
             matched = [race for race in baselines.values() if race['id'] == item['race_id'] or (
-                not item['race_id'] and links.intersection(event_url_key(link) for link in race['links'] if link))]
+                not item['race_id'] and (race['id'] in verified_ids or
+                links.intersection(event_url_key(link) for link in race['links'] if link)))]
             if len(matched) == 1 and all(matched[0]['dates'][0] <= evidence['value'] <= matched[0]['dates'][1]
                                          for evidence in item['observations']):
                 entries[key] = dict(item, status='resolved', last_seen=max(checked))

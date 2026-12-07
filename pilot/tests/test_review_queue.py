@@ -2,9 +2,10 @@ import json
 import unittest
 from copy import deepcopy
 from hashlib import sha256
+from unittest.mock import patch
 
 from pilot.catalog_patch import apply_field, propose_approved
-from pilot.check_sources import ROOT, configured_sources, load_baselines, make_field, parse_marathonec, parse_reviewed_regulation, reviewed_regulations
+from pilot.check_sources import ROOT, SOURCE_REGISTRY, configured_sources, load_baselines, make_field, parse_marathonec, parse_reviewed_regulation, reviewed_regulations
 from pilot.review_queue import update_queue
 
 
@@ -119,6 +120,26 @@ class ReviewQueueChecks(unittest.TestCase):
         fields = parse_marathonec(html, self.baselines)
         self.assertEqual([(field['observed']['category'], field['observed']['race_id']) for field in fields],
                          [('date_conflict', 96), ('new', None)])
+
+    def test_verified_aggregator_link_resolves_old_discovery_and_preserves_date_conflicts(self):
+        header = '<tr><th>Дата</th><th>Название забега</th><th>Дистанции</th><th>Город</th></tr>'
+        def sample(day):
+            return ('<table>' + header + '<tr><td>' + day + '/06/2027</td>'
+                    '<td><a href="/altai-ultra-trail/">Altai Ultra-Trail</a></td>'
+                    '<td>10 км</td><td>Акташ</td><td></td><td></td><td></td><td></td>'
+                    '<td>trejl</td></tr></table>')
+        aliases = dict(SOURCE_REGISTRY['discovery_aliases'])
+        aliases.pop('https://marathonec.ru/altai-ultra-trail/')
+        with patch.dict(SOURCE_REGISTRY, discovery_aliases=aliases):
+            fields = parse_marathonec(sample('25'), self.baselines)
+            previous, _ = self.update(self.source('marathonec', *fields))
+        self.assertEqual(len(previous['entries']), 1)
+        fields = parse_marathonec(sample('25'), self.baselines)
+        self.assertEqual(fields, [])
+        resolved, _ = self.update(self.source('marathonec', *fields), previous=previous)
+        self.assertEqual(next(iter(resolved['entries'].values()))['status'], 'resolved')
+        changed = parse_marathonec(sample('28'), self.baselines)[0]['observed']
+        self.assertEqual((changed['category'], changed['race_id']), ('date_conflict', 35))
 
     def test_draft_updates_only_fresh_approved_field(self):
         details = json.loads((ROOT / 'work/race_details.json').read_bytes())

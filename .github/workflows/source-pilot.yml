@@ -207,6 +207,8 @@ jobs:
       pull-requests: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
@@ -227,6 +229,9 @@ jobs:
           fi
           if [[ -n "$prior" ]]; then
             printf '[Уже есть черновик по этим правкам](%s)\n' "$prior" >> "$GITHUB_STEP_SUMMARY"
+            if [[ "$(gh pr view "$prior" --json state,isDraft --jq '.state == "OPEN" and .isDraft')" == true ]]; then
+              python -m pilot.superseded_drafts --repo "$GITHUB_REPOSITORY" --new-pr "${prior##*/}" --apply >> "$GITHUB_STEP_SUMMARY"
+            fi
             exit 0
           fi
           git fetch origin main
@@ -252,3 +257,4 @@ jobs:
           url="$(gh pr create --base main --head "$branch" --draft \
             --title 'Пилот: проверенные изменения календаря' --body-file .pilot/summary.md)"
           printf '[Черновик правок](%s)\n' "$url" >> "$GITHUB_STEP_SUMMARY"
+          python -m pilot.superseded_drafts --repo "$GITHUB_REPOSITORY" --new-pr "${url##*/}" --apply >> "$GITHUB_STEP_SUMMARY"
