@@ -21,9 +21,9 @@ class InventoryChecks(unittest.TestCase):
         self.rows=[course('short',5,'Short'),course('long',10,'Long')]
         self.source=Source('test','Example','https://example.org/race','application/json',None,('course_inventory',))
 
-    def run_update(self,rows,previous=None,decisions=None,day=7,error=None):
+    def run_update(self,rows,previous=None,decisions=None,day=7,error=None,schema=1):
         result=dict(source='test',race='Example',url=self.source.url,checked_at=f'2026-12-{day:02d}T09:00:00Z',
-                    fields=[dict(make_field('course_inventory',rows,None,'inventory'),scope='running_courses',tracked_ids=[1,2])])
+                    fields=[dict(make_field('course_inventory',rows,None,'inventory'),scope='running_courses',tracked_ids=[1,2],schema=schema)])
         if error:result['error']=error
         with patch('pilot.course_inventory.configured_sources',return_value=[self.source]):
             state=update_inventory({'sources':[result]},{'Example':self.race},previous or {},decisions or {})
@@ -102,3 +102,23 @@ class InventoryChecks(unittest.TestCase):
         self.assertEqual(len(field['observed']),1)
         self.assertEqual(len(field['observed'][0]['variants']),2)
         self.assertIsNone(field['observed'][0]['km'])
+
+    def test_case_only_edits_do_not_create_course_changes(self):
+        before=course('fixed',5,'Short')
+        after=course('fixed',5,'SHORT')
+        self.assertEqual(compare([before],[after]),{})
+
+    def test_reindex_after_parser_change_does_not_pretend_an_organizer_removed_a_course(self):
+        original,_=self.run_update(self.rows+[course('service',1)])
+        updated,fields=self.run_update(self.rows,original,day=8,schema=2)
+        self.assertEqual(updated['sources']['test']['changes'],{})
+        self.assertEqual(fields[0]['observed'],{})
+        self.assertIn('previous_schema_reference',updated['sources']['test'])
+
+    def test_clothing_variants_with_different_service_clocks_are_not_new_distances(self):
+        first=dict(code='plain',name='5 км - 9 октября',distance=5,disciplineCode='run')
+        second=dict(first,code='shirt',name=' 5 км с футболкой')
+        slots=[(first,datetime(2027,10,9,9),5),(second,datetime(2027,10,9,10),5)]
+        field=rr_inventory(slots,{'slots':[{'id':1,'km':5}]},{})
+        self.assertEqual(len(field['observed']),1)
+        self.assertEqual(len(field['observed'][0]['variants']),2)

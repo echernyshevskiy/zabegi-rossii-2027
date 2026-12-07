@@ -114,14 +114,14 @@ def displayed(node):
 
 
 def course_audience(label):
-    return 'kids' if re.search(r'\bдетск\w*|\bkids?\b',label,re.I) else 'unknown'
+    return 'kids' if re.search(r'\bдетск\w*|\bдети\b|\bkids?\b',label,re.I) else 'unknown'
 
 
 def inventory_field(records, *, scope='running_courses', tracked_ids=()):
     if not records or len({r['code'] for r in records})!=len(records):
         raise SourceError('Course inventory is empty or has duplicate identities')
     return dict(make_field('course_inventory',records,None,'Опубликованные дистанции и варианты'),
-                scope=scope,tracked_ids=sorted(set(tracked_ids)))
+                scope=scope,tracked_ids=sorted(set(tracked_ids)),schema=2)
 
 
 def inventory_fields(field,baseline):
@@ -147,6 +147,7 @@ def myrace_inventory(page,baseline,event):
         raise SourceError('MyRace activity inventory is missing')
     groups=defaultdict(list)
     expected=event.get('price_slots',{})
+    expected_labels={label.casefold():km for label,km in expected.items()}
     tracked=[s['id'] for s in baseline.get('slots',[]) if 'id' in s and s['km'] in expected.values() and s.get('audience')!='kids']
     for row in block.select('.event-details-amount'):
         cells=row.find_all('div',recursive=False)
@@ -170,7 +171,7 @@ def myrace_inventory(page,baseline,event):
         name=re.sub(r'\s*[-–—]\s*(?:мужчины|женщины|men|women)\b.*$','',name,flags=re.I).strip()
         length=re.match(r'^(\d+(?:[.,]\d+)?)\s*(км|km|м|m)\b',name,re.I)
         km=float(length[1].replace(',','.'))/(1000 if length[2].casefold() in ('м','m') else 1) if length else None
-        mapped={expected[v] for v in variants if v in expected}
+        mapped={expected_labels[v.casefold()] for v in variants if v.casefold() in expected_labels}
         candidates=[s for s in baseline['slots'] if (s['km'] in mapped and s.get('audience')!='kids')
                     or (s.get('name') and s['name'].casefold()==name.casefold())]
         mapped_id=candidates[0].get('id') if len(candidates)==1 else None
@@ -184,13 +185,27 @@ def myrace_inventory(page,baseline,event):
 
 
 def rr_inventory(slots,baseline,course_map):
+    groups=defaultdict(list)
+    def label(name,start):
+        name=KITS.sub('',name).strip()
+        name=re.sub(r'[.\s]*\bслот\s*$','',name,flags=re.I).strip()
+        suffix=re.search(r'\s*[-–—]\s*(\d{1,2})\s+('+ '|'.join(MONTHS)+r')$',name,re.I)
+        if suffix and int(suffix[1])==start.day and MONTHS.index(suffix[2].casefold())+1==start.month:
+            name=name[:suffix.start()].strip()
+        return normalize(name)
+    for row,start,km in slots:
+        groups[label(row['name'],start).casefold(),start.date(),km,is_relay_course(row)].append((row,start,km))
+    logical=[]
+    for variants in groups.values():
+        if len(variants)>1 and sum(not KITS.search(r['name']) for r,_,_ in variants)<=1 and any(KITS.search(r['name']) for r,_,_ in variants):
+            logical.append(variants)
+        else:
+            logical.extend([[item] for item in variants])
     records=[]
-    for row,start,km in russiarunning_course_starts(slots):
-        name=KITS.sub('',row['name']).strip()
-        siblings=[r for r,t,k in slots if k==km and t==start and is_relay_course(r)==is_relay_course(row)
-                  and KITS.sub('',r['name']).strip()==name]
-        if not (len(siblings)>1 and sum(not KITS.search(r['name']) for r in siblings)<=1 and any(KITS.search(r['name']) for r in siblings)):
-            siblings=[row]
+    for group in logical:
+        row,start,km=min(group,key=lambda item:(bool(KITS.search(item[0]['name'])),item[0]['code']))
+        name=label(row['name'],start)
+        siblings=[r for r,_,_ in group]
         rules=[(r,(course_map or {}).get(r['code'])) for r in siblings if r['code'] in (course_map or {})]
         mapped_id=None;observed=km;mapping_changed=False
         for variant,rule in rules:
@@ -508,6 +523,8 @@ def russiarunning_slots(payload, dates, course_map=None):
         if not isinstance(row, dict):
             raise SourceError('RussiaRunning slot is malformed')
         name = row.get('name')
+        if isinstance(name,str) and re.search(r'^\s*(?:трансфер|получение стартового пакета|выдача стартовых пакетов|заезд на колясках)\b',name,re.I):
+            continue
         discipline = row.get('disciplineCode')
         if (discipline not in ('run', 'trail', 'run-relay') or row.get('isVirtualRace') is True
                 or (isinstance(name, str) and VIRTUAL_RUN.search(name))):

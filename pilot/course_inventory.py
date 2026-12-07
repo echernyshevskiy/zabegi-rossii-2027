@@ -42,8 +42,16 @@ def update_inventory(report,baselines,previous,decisions):
             continue
         scope=rows[0].get('scope','running_courses')
         original=old if old and old['url']==result['url'] else None
+        schema=rows[0].get('schema',1)
+        migrated=original if original and original.get('schema',1)!=schema else None
+        if migrated:
+            old_version=migrated.get('schema',1)
+            old_subject=f"inventory:{key}:"+(f's{old_version}:' if old_version!=1 else '')+fingerprint(migrated['reference'])[:12]
+            if migrated.get('changes'):
+                result['fields'].append(make_field('course_changes',{}, {},'Снимок пересобран после уточнения правил вариантов',old_subject))
+            original=None
         reference=original['reference'] if original else records
-        subject=f"inventory:{key}:{fingerprint(reference)[:12]}"
+        subject=f"inventory:{key}:"+(f's{schema}:' if schema!=1 else '')+fingerprint(reference)[:12]
         gap=catalogue_gaps(records,race,scope,rows[0].get('tracked_ids',[]))
         signature=fingerprint([{k:s.get(k) for k in ('id','name','km','date','audience','disciplineCode')} for s in race['slots']])
         if original and original.get('dismissed_catalog')==signature and original.get('dismissed_source')==fingerprint(records):
@@ -55,9 +63,14 @@ def update_inventory(report,baselines,previous,decisions):
         revision=fingerprint([{},[fingerprint(changes)]])
         decision=decisions.get(target,{})
         entry=dict(race_id=race['id'],race=name,url=result['url'],scope=scope,
+                   schema=schema,
                    reference=reference,latest=records,changes=changes,
                    first_seen=original['first_seen'] if original else result['checked_at'],
                    last_seen=result['checked_at'],last_error=None)
+        if migrated:
+            entry['previous_schema_reference']=migrated['reference']
+        elif original and 'previous_schema_reference' in original:
+            entry['previous_schema_reference']=original['previous_schema_reference']
         if decision.get('revision')==revision and decision.get('outcome')=='dismiss':
             entry.update(reference=records,changes={},dismissed_catalog=signature,dismissed_source=fingerprint(records))
         elif original:

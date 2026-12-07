@@ -42,9 +42,10 @@ def compare(before,after):
     removed=[r for r in before if r['code'] not in {a['code'] for a,b in pairs}]
     changed=[]
     for a,b in pairs:
-        fields={k:{'before':a.get(k),'after':b.get(k)} for k in IDENTITY if a.get(k)!=b.get(k)}
+        fields={k:{'before':a.get(k),'after':b.get(k)} for k in IDENTITY if
+                (' '.join(a[k].split()).casefold()!= ' '.join(b[k].split()).casefold() if k=='name' else a.get(k)!=b.get(k))}
         av={v['code']:v['name'] for v in a['variants']};bv={v['code']:v['name'] for v in b['variants']}
-        if av!=bv:
+        if {k:' '.join(v.split()).casefold() for k,v in av.items()}!={k:' '.join(v.split()).casefold() for k,v in bv.items()}:
             fields['purchase_variants']={'before':av,'after':bv}
         if fields:
             changed.append({'code':b['code'],'name':b['name'],'fields':fields})

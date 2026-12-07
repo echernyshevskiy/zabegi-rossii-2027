@@ -3,7 +3,7 @@ import unittest
 from datetime import date,datetime,timezone
 
 from pilot.registration_status import rr_course,window,aggregate
-from pilot.check_sources import parse_myrace,parse_toplist
+from pilot.check_sources import parse_myrace,parse_toplist,parse_russiarunning_api
 from pilot.toplist_payload import read_event
 from bs4 import BeautifulSoup
 
@@ -34,6 +34,17 @@ class RegistrationChecks(unittest.TestCase):
         self.assertEqual(aggregate([{'state':'soldout'},{'state':'open'}]),'open')
         self.assertEqual(aggregate([{'state':'soldout'},{'state':'closed'}]),'closed')
         self.assertIsNone(aggregate([{'state':'soldout'},{'state':None}]))
+
+    def test_a_transfer_marked_as_a_run_cannot_keep_registration_open(self):
+        row=dict(code='run',name='5 км',distance=5,disciplineCode='run',raceDate='2027-05-01T09:00:00',
+                 registrationOpenDate='2026-12-01T09:00:00',registrationCloseDate='2027-04-30T09:00:00',
+                 disableRegistration=False,isParticipantLimitReached=True,availableRegistrationsCount=0)
+        transfer=dict(row,code='bus',name='Трансфер обратно',distance=1,isParticipantLimitReached=False,availableRegistrationsCount=20)
+        event=dict(code='Test2027',beginDate='2027-05-01T09:00:00',endDate='2027-05-01T18:00:00',races=[row,transfer])
+        baseline=dict(id=1,state='open',dates=['2027-05-01']*2,distances=[5],slots=[{'id':1,'km':5}])
+        fields=parse_russiarunning_api(json.dumps(event),baseline,code='Test2027',now=self.now)
+        self.assertEqual(next(f['observed'] for f in fields if f['field']=='registration'),'soldout')
+        self.assertEqual(len(next(f['observed'] for f in fields if f['field']=='course_inventory')),1)
 
     def page(self,badge,extra=''):
         return (f'<a class="push-right">{badge}</a><div class="event-header">'
