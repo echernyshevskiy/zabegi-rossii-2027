@@ -75,6 +75,35 @@ class DraftChecks(unittest.TestCase):
         self.assertIn('<br>5000 (', summary)
         self.assertIn('Требуют решения — **1**', summary)
 
+    def test_first_price_needs_editorial_approval_and_fresh_matching_value(self):
+        from pilot.check_sources import load_baselines
+        from pilot.review_queue import update_queue
+        baselines = load_baselines()
+        baselines[MYRACE.race]['prices'][5.8] = None
+        self.details[MYRACE.race]['slots'][0].pop('price')
+        report = report_for(old=None)
+        queue, _ = update_queue(report, baselines, {}, {})
+        key = f"{baselines[MYRACE.race]['id']}:price_rub:5.8"
+        item = queue['entries'][key]
+        self.assertEqual(item['status'], 'pending')
+        self.assertEqual(propose_prices(report, self.details, queue=queue, baselines=baselines), [])
+        decisions = {key: {'outcome': 'approve', 'revision': item['revision']}}
+        approved, _ = update_queue(report, baselines, queue, decisions)
+        self.assertEqual(approved['entries'][key]['status'], 'approved')
+        changed = copy.deepcopy(report)
+        changed['sources'][0]['fields'][1]['observed'] = 4600
+        self.assertEqual(propose_prices(changed, self.details, queue=approved, baselines=baselines), [])
+        reopened, _ = update_queue(changed, baselines, approved, decisions)
+        self.assertEqual(reopened['entries'][key]['status'], 'pending')
+        expired = copy.deepcopy(report)
+        expired['day'] = '2027-01-01'
+        expired['sources'][0]['fields'][1]['valid_through'] = '2026-12-31'
+        self.assertEqual(propose_prices(expired, self.details, queue=approved, baselines=baselines), [])
+        proposed = propose_prices(report, self.details, queue=approved, baselines=baselines)
+        self.assertEqual(len(proposed), 1)
+        self.assertEqual(proposed[0]['old'], None)
+        self.assertEqual(self.details[MYRACE.race]['slots'][0]['price'], 4500)
+
     def test_date_move_and_wrong_source_are_left_for_review(self):
         date_field = self.report['sources'][0]['fields'][0]
         date_field.update(decision='candidate', observed=['2027-04-26'] * 2)

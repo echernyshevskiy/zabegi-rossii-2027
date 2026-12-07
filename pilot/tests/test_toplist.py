@@ -37,6 +37,19 @@ class ToplistChecks(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_toplist(self.sample(), {}, url='https://toplist.run/race/other-2027')
 
+    def test_unpadded_tariff_dates_and_year_boundary(self):
+        html = self.sample(notice='С 1.01 — 4000 ₽').replace('2027-04-11', '2027-01-30')
+        baseline = {'dates': ['2027-01-30']*2, 'slots': [{'id': 1, 'km': 7.8, 'price': 2900}],
+                    'prices': {7.8: 2900}}
+        field = parse_toplist(html, baseline, url=self.url, today=date(2026, 12, 7))[1]
+        self.assertEqual(field['decision'], 'candidate')
+        self.assertEqual(field['valid_through'], '2026-12-31')
+        self.assertEqual(field['observed'], 3000)
+        self.assertEqual(parse_toplist(html, baseline, url=self.url, today=date(2027, 1, 1))[1]['decision'], 'review')
+        for notice in ('С 31.02 — 4000 ₽', 'С 1.01.2028 — 4000 ₽', 'С 1.01 — от 4000 ₽',
+                       'С 1.01 — 4000 EUR'):
+            self.assertEqual(self.parse('2026-12-07', notice=notice)[1]['decision'], 'review')
+
     def test_hard_calendar_requires_the_date_of_the_exact_card(self):
         baseline = {'dates': ['2027-05-01']*2}
         sample = ('<title>Серия HARD TRAIL 2027</title><div><span>HARD TRAIL | MUD</span>'

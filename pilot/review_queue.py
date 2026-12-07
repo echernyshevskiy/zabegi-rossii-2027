@@ -178,13 +178,15 @@ def field_observations(report, baselines, configured, verified_documents):
             continue
         race = baselines[name]
         for field in result.get('fields', ()):
+            if field['field'] == 'price_rub' and 'price_rub' not in source.checks:
+                continue
             classified = classify_field(field, race['id'])
             if not classified:
                 continue
             key, field_name, value, subject = classified
             reason = service_time_reason(field, source.key, race['id'], verified_documents)
             decision = 'ignored' if reason else field['decision']
-            if (decision == 'observed_only' and field_name not in ('slot_start', 'km', 'ascent_m')) or (
+            if (decision == 'observed_only' and field_name not in ('slot_start', 'km', 'ascent_m', 'price_rub')) or (
                     decision == 'review' and field_name == 'slot_start' and field['baseline'] is None
                     and value.endswith(' 00:00') and role_rank(field_name, source.key) < 2):
                 continue
@@ -216,7 +218,10 @@ def decide_entry(key, item, old, decisions):
     values = {fingerprint(evidence['value']): evidence['value'] for evidence in strongest}
     concrete = [evidence for evidence in strongest if evidence.get('decision') != 'review']
     relevant = item['category'] != 'change' or any(
-        evidence.get('decision') in ('candidate', 'review') and evidence['value'] != item['current'] for evidence in strongest)
+        (evidence.get('decision') in ('candidate', 'review') or (
+            item['field'] == 'price_rub' and item['current'] is None
+            and evidence.get('decision') == 'observed_only'))
+        and evidence['value'] != item['current'] for evidence in strongest)
     revision = fingerprint([item['current'], sorted(values)])
     stamp = max(evidence['checked_at'] for evidence in observations)
     state = 'pending' if relevant else 'resolved'

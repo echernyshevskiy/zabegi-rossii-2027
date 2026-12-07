@@ -1,6 +1,7 @@
 import json
 import tempfile
 import unittest
+from copy import deepcopy
 from http.client import IncompleteRead
 from pathlib import Path
 from unittest.mock import MagicMock, Mock, patch
@@ -114,7 +115,8 @@ class SourceChecks(unittest.TestCase):
                   'Т30 и Летняя трейл-эстафета - 34,3 км, набор 153 м; Т10 - 11.8 км, набор 74 м; '
                   'Фан Ран (FUN RUN) - 1 км. 4. Руководство')
         source = next(source for source in SOURCES if source.key == 'rules')
-        baseline = self.baselines[source.race]
+        baseline = deepcopy(self.baselines[source.race])
+        next(slot for slot in baseline['slots'] if slot.get('name', '').startswith('Летняя эстафета'))['km'] = 34.2
         pages = [Mock(extract_text=Mock(return_value=text)) for text in (first, second)]
         with patch('pilot.check_sources.PdfReader', return_value=Mock(pages=pages)):
             fields = parse_grut_rules(b'%PDF-example', baseline)
@@ -140,6 +142,17 @@ class SourceChecks(unittest.TestCase):
         self.assertEqual(fields[0]['decision'], 'unchanged')
         self.assertEqual((fields[1]['field'], fields[1]['decision']), ('price_rub', 'review'))
         self.assertIn('incomplete', fields[1]['evidence'])
+
+    def test_myrace_medium_title_requires_exact_identity_and_single_heading(self):
+        event = {'id': 2106, 'title': 'Метеоритный GRUT'}
+        sample = ('<div class="event-header"><a class="text-large">31 июля - 1 августа 2027</a>'
+                  '<div class="heading-medium">Метеоритный GRUT</div></div>')
+        baseline = {'dates': ['2027-07-31','2027-08-01']}
+        self.assertEqual(parse_myrace(sample, baseline, event=event)[0]['decision'], 'unchanged')
+        with self.assertRaises(SourceError):
+            parse_myrace(sample.replace('Метеоритный GRUT', 'Другой старт'), baseline, event=event)
+        with self.assertRaises(SourceError):
+            parse_myrace(sample.replace('</div></div>', '</div><div class="heading-huge">Метеоритный GRUT</div></div>'), baseline, event=event)
 
     def test_myrace_prices_use_reviewed_slot_mapping_instead_of_bib_distance(self):
         baseline = {'dates': ['2027-08-06', '2027-08-08'], 'slots': [{'km': 10.9}], 'prices': {10.9: 8500}}

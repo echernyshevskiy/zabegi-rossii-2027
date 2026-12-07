@@ -193,7 +193,10 @@ def parse_myrace(data, baseline, *, event=None):
     header = page.select_one('.event-header')
     if not header:
         raise SourceError('MyRace event header is missing')
-    title = visible_text(header.select_one('.heading-huge'))
+    titles = header.select('.heading-huge, .heading-medium')
+    if len(titles) != 1:
+        raise SourceError('MyRace event title is missing or ambiguous')
+    title = visible_text(titles[0])
     if race_name_key(title) != race_name_key(event['title']):
         raise SourceError('MyRace event identity does not match')
     date_text = visible_text(header.select_one('a.text-large'))
@@ -729,7 +732,7 @@ def parse_toplist(data, baseline, *, url, today=None):
             future_dates = []
             for notice in card.select('.distance-price-notice__item'):
                 notice_text = visible_text(notice)
-                next_price = re.fullmatch(r'С (\d{2})\.(\d{2})(?:\.(\d{4}))?\s*[—–-]\s*(\d[\d ]*) ₽', notice_text)
+                next_price = re.fullmatch(r'С (\d{1,2})\.(\d{1,2})(?:\.(\d{4}))?\s*[—–-]\s*(\d[\d ]*) ₽', notice_text)
                 if not next_price:
                     raise SourceError('Unsupported future tariff format')
                 day, month, year, price = next_price.groups()
@@ -1185,7 +1188,8 @@ def configured_sources(baselines):
             url = urls.pop()
             toplist.append(Source(f"toplist-{baseline['id']}", name, url, 'text/html',
                                   partial(parse_toplist, url=url),
-                                  ('date_range',) + (('price_rub',) if baseline['prices'] else ())))
+                                  ('date_range',) + (('price_rub',) if baseline['prices'] or
+                                   baseline['id'] in SOURCE_REGISTRY.get('toplist_price_events', []) else ())))
     hard_calendar = (
         Source(f'hardcalendar-{key}', names[int(key)], 'https://hardadventure.ru/hardtrail2027', 'text/html',
                partial(parse_hard_calendar, title=title), ('date_range',))

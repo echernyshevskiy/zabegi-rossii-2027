@@ -34,6 +34,10 @@ def price_observations(report, baselines):
             km = field.get('slot_km')
             if field['field'] != 'price_rub' or type(km) not in (int, float) or not isfinite(km) or km <= 0:
                 continue
+            day = report.get('day') or datetime.fromisoformat(result['checked_at']).astimezone(MOSCOW).date().isoformat()
+            if ('valid_through' in field and day > field['valid_through']) or (
+                    'valid_from' in field and day < field['valid_from']):
+                continue
             grouped[(source.race, km)].append((result, field))
     return grouped
 
@@ -59,6 +63,7 @@ def propose_prices(report, details, *, queue=None, baselines=None):
     proposed = []
     baselines = load_baselines() if baselines is None else baselines
     for (race, km), observations in sorted(price_observations(report, baselines).items()):
+        item = {}
         if queue is not None and baselines is not None:
             item = queue['entries'].get(f"{baselines[race]['id']}:price_rub:{km}", {})
             if item.get('status') == 'dismissed':
@@ -68,8 +73,10 @@ def propose_prices(report, details, *, queue=None, baselines=None):
             continue
         result, field = observations[0]
         old, new = field['baseline'], field['observed']
-        if (field['decision'] != 'candidate' or type(old) is not int or type(new) is not int
-                or old < 0 or new <= 0 or old == new or slots[0].get('price') != old
+        first_price = (old is None and field['decision'] == 'observed_only'
+                       and item.get('status') == 'approved' and item.get('proposed') == new)
+        if ((not first_price and (field['decision'] != 'candidate' or type(old) is not int or old < 0))
+                or type(new) is not int or new <= 0 or old == new or slots[0].get('price') != old
                 or price_change_needs_review(old, new)
                 or not tariff_allows_price(report, race, km, new, baselines)):
             continue

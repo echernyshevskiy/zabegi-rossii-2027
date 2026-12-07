@@ -7,14 +7,15 @@ from io import BytesIO
 import json
 from pathlib import Path
 import re
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 from zipfile import BadZipFile, ZipFile
 
 from pypdf import PdfReader
+from bs4 import BeautifulSoup
 
-from pilot.check_sources import MAX_BYTES, SOURCE_EXCEPTIONS, SOURCE_REGISTRY
+from pilot.check_sources import MAX_BYTES, SOURCE_EXCEPTIONS, SOURCE_REGISTRY, race_name_key, visible_text
 
 
 def download(url):
@@ -28,13 +29,38 @@ def download(url):
 def inspect(race_id, directory):
     result = {'race_id': race_id}
     try:
-        code = SOURCE_REGISTRY['platform_events'][str(race_id)]['code']
-        payload = json.loads(download('https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=' + quote(code)))
-        file_code, filename = payload['termsFileCode'], payload['termsFilePath']
-        if (not isinstance(file_code, str) or not re.fullmatch(r'[0-9a-fA-F-]{36}', file_code)
-                or not isinstance(filename, str) or not filename):
-            raise ValueError('Regulation file identifier is missing')
-        url = f'https://reg.russiarunning.com/file/{file_code}/{quote(filename, safe="")}/download'
+        if event := SOURCE_REGISTRY['myrace_events'].get(str(race_id)):
+            page = BeautifulSoup(download(f'https://myrace.info/events/{event["id"]}'), 'html.parser')
+            titles = page.select('.event-header .heading-huge, .event-header .heading-medium')
+            if len(titles) != 1 or race_name_key(visible_text(titles[0])) != race_name_key(event['title']):
+                raise ValueError('MyRace document event identity does not match')
+            links = {a['href'] for a in page.select('a[href]') if re.fullmatch(
+                r'Положение(?: .+)?|Регламент участия', visible_text(a))}
+            if len(links) != 1:
+                raise ValueError('MyRace regulation link is missing or ambiguous')
+            url = links.pop()
+            parsed = urlsplit(url)
+            if parsed.scheme != 'https' or parsed.username or parsed.password:
+                raise ValueError('Unsupported regulation URL')
+            if parsed.hostname == 'disk.yandex.ru' and parsed.path.startswith('/i/'):
+                result['public_url'] = url
+                url = json.loads(download('https://cloud-api.yandex.net/v1/disk/public/resources/download?public_key='
+                                          + quote(url, safe='')))['href']
+                location = urlsplit(url)
+                if (location.scheme != 'https' or location.username or location.password
+                        or not (location.hostname or '').endswith('.yandex.net')):
+                    raise ValueError('Unsupported Yandex download URL')
+            elif parsed.hostname != 'myrace.info' or not parsed.path.startswith('/static/'):
+                raise ValueError('Unsupported MyRace regulation host')
+            filename = parsed.path.rsplit('/', 1)[-1]
+        else:
+            code = SOURCE_REGISTRY['platform_events'][str(race_id)]['code']
+            payload = json.loads(download('https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=' + quote(code)))
+            file_code, filename = payload['termsFileCode'], payload['termsFilePath']
+            if (not isinstance(file_code, str) or not re.fullmatch(r'[0-9a-fA-F-]{36}', file_code)
+                    or not isinstance(filename, str) or not filename):
+                raise ValueError('Regulation file identifier is missing')
+            url = f'https://reg.russiarunning.com/file/{file_code}/{quote(filename, safe="")}/download'
         data = download(url)
         if data.startswith(b'%PDF-'):
             pdf = PdfReader(BytesIO(data))

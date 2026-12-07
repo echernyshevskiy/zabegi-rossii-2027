@@ -3583,7 +3583,7 @@
       },
       {
         "name": "Летняя эстафета · 34,2 км на команду",
-        "km": 34.2,
+        "km": 34.3,
         "date": "2027-07-25",
         "time": "08:00",
         "price": 100000,
@@ -3594,7 +3594,8 @@
             34.2,
             "Летняя эстафета · 34,2 км на команду"
           ]
-        ]
+        ],
+        "ascent": 153
       },
       {
         "name": "T20 · 20,7 км",
@@ -7015,8 +7016,7 @@
     "trailTerrain": {
       "kind": "mountain",
       "source": "https://toplist.run/race/varada-treil-2027"
-    },
-    "regulationUrl": "https://docs.google.com/document/d/1CgLxjI1OJFUwuRnNc5h9b-uxsif175X9DILQl9GA6mo/edit?usp=sharing"
+    }
   },
   "Кунтаг Ультра Трейл": {
     "slots": [
@@ -7800,5 +7800,358 @@
         ]
       }
     ]
+  },
+  "ЗАБЕГ ПЕРЕМЕН 2027": {
+    "state": "open",
+    "regUrl": "https://myrace.info/events/2267",
+    "slots": [],
+    "registrationCheck": {
+      "on": "2026-12-07",
+      "state": "open",
+      "url": "https://myrace.info/events/2267"
+    }
+  },
+  "SNOWY LYNX 2027": {
+    "state": "unknown",
+    "regUrl": "https://myrace.info/events/2284",
+    "slots": [],
+    "regulationUrl": "https://disk.yandex.ru/i/cWBQ3RxqpG259Q"
+  },
+  "Вядь трейл. Горячее сердце зимы": {
+    "state": "unknown",
+    "regUrl": "https://myrace.info/events/2216",
+    "slots": [],
+    "regulationUrl": "https://myrace.info/static/35326b61-dda2-4456-bc76-4047623a75d6.pdf"
+  },
+  "Открытое первенство города Ставрополя по бэкъярду": {
+    "state": "open",
+    "regUrl": "https://myrace.info/events/2186",
+    "slots": [],
+    "registrationCheck": {
+      "on": "2026-12-07",
+      "state": "open",
+      "url": "https://myrace.info/events/2186"
+    },
+    "regulationUrl": "https://myrace.info/static/2019c2e8-c0d8-434a-bcbe-9b3d00d22463.pdf",
+    "deadline": "2027-04-12"
+  },
+  "VII горный трейл «Ромашка»": {
+    "state": "unknown",
+    "regUrl": "https://myrace.info/events/2174",
+    "slots": [
+      {
+        "km": 3.6,
+        "name": "2 вершины · Туризм",
+        "ascent": 250,
+        "time": "11:16",
+        "id": 1,
+        "legacyKeys": [
+          [
+            3.6,
+            "2 вершины · Туризм"
+          ]
+        ]
+      },
+      {
+        "km": 8.5,
+        "name": "3 вершины · Спорт",
+        "ascent": 500,
+        "time": "11:13",
+        "id": 2,
+        "legacyKeys": [
+          [
+            8.5,
+            "3 вершины · Спорт"
+          ]
+        ]
+      },
+      {
+        "km": 19,
+        "name": "5 вершин · PRO",
+        "ascent": 1000,
+        "time": "11:10",
+        "id": 3,
+        "legacyKeys": [
+          [
+            19,
+            "5 вершин · PRO"
+          ]
+        ]
+      }
+    ],
+    "regulationUrl": "https://myrace.info/static/29830c89-d3d6-4d94-b46c-05b0009c7ac8.pdf",
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://myrace.info/static/29830c89-d3d6-4d94-b46c-05b0009c7ac8.pdf"
+    }
+  },
+  "МАРИЙ ФОРЕСТ RUN": {
+    "state": "unknown",
+    "regUrl": "https://myrace.info/events/2143",
+    "slots": [],
+    "regulationDraft": true
+  },
+  "VI Метеоритный GRUT «Путь к Олимпу»": {
+    "state": "unknown",
+    "regUrl": "https://myrace.info/events/2106",
+    "slots": [
+      {
+        "km": 0.15,
+        "name": "S0.150 · Спутник",
+        "audience": "kids",
+        "time": "10:45",
+        "id": 1,
+        "legacyKeys": [
+          [
+            0.15,
+            "S0.150 · Спутник"
+          ]
+        ],
+        "date": "2027-08-01"
+      },
+      {
+        "km": 0.5,
+        "name": "L0.5 · Луна",
+        "audience": "kids",
+        "time": "11:00",
+        "id": 2,
+        "legacyKeys": [
+          [
+            0.5,
+            "L0.5 · Луна"
+          ]
+        ],
+        "date": "2027-08-01"
+      },
+      {
+        "km": 1,
+        "name": "M1 · Меркурий",
+        "audience": "kids",
+        "time": "11:20",
+        "id": 3,
+        "legacyKeys": [
+          [
+            1,
+            "M1 · Меркурий"
+          ]
+        ],
+        "date": "2027-08-01"
+      },
+      {
+        "km": 6,
+        "name": "V6 · Венера",
+        "time": "11:40",
+        "id": 4,
+        "legacyKeys": [
+          [
+            6,
+            "V6 · Венера"
+          ]
+        ],
+        "date": "2027-08-01"
+      },
+      {
+        "km": 11,
+        "name": "S11 · Сатурн",
+        "time": "11:50",
+        "id": 5,
+        "legacyKeys": [
+          [
+            11,
+            "S11 · Сатурн"
+          ]
+        ],
+        "date": "2027-08-01"
+      },
+      {
+        "km": 20,
+        "name": "Y20 · Юпитер",
+        "time": "11:50",
+        "id": 6,
+        "legacyKeys": [
+          [
+            20,
+            "Y20 · Юпитер"
+          ]
+        ],
+        "date": "2027-08-01"
+      },
+      {
+        "km": 30,
+        "name": "N30 · Нептун",
+        "time": "11:50",
+        "id": 7,
+        "legacyKeys": [
+          [
+            30,
+            "N30 · Нептун"
+          ]
+        ],
+        "date": "2027-08-01"
+      }
+    ],
+    "regulationUrl": "https://myrace.info/static/3934a15b-9e70-4179-90cb-7fd00beb698d.pdf"
+  },
+  "Вышний Волочёк Race 2027": {
+    "state": "unknown",
+    "regUrl": "https://myrace.info/events/2085",
+    "slots": [],
+    "regulationUrl": "https://disk.yandex.ru/i/j1FOEWzaAfnPEg"
+  },
+  "Беговой фестиваль «Путь к Роднику»": {
+    "state": "unknown",
+    "regUrl": "https://myrace.info/events/2175",
+    "slots": [
+      {
+        "km": 42.2,
+        "name": "Марафон",
+        "date": "2027-10-02",
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.2,
+            "Марафон"
+          ]
+        ]
+      },
+      {
+        "km": 21.1,
+        "name": "Полумарафон",
+        "date": "2027-10-02",
+        "id": 2,
+        "legacyKeys": [
+          [
+            21.1,
+            "Полумарафон"
+          ]
+        ]
+      },
+      {
+        "km": 5.555,
+        "name": "Четыре пятёрки",
+        "date": "2027-10-02",
+        "id": 3,
+        "legacyKeys": [
+          [
+            5.555,
+            "Четыре пятёрки"
+          ]
+        ]
+      },
+      {
+        "km": 11.111,
+        "name": "Пять единиц",
+        "date": "2027-10-03",
+        "id": 4,
+        "legacyKeys": [
+          [
+            11.111,
+            "Пять единиц"
+          ]
+        ]
+      },
+      {
+        "km": 3,
+        "name": "Слюдяной серпантин",
+        "date": "2027-10-03",
+        "id": 5,
+        "legacyKeys": [
+          [
+            3,
+            "Слюдяной серпантин"
+          ]
+        ]
+      },
+      {
+        "km": 1,
+        "name": "Лесной километр",
+        "audience": "kids",
+        "date": "2027-10-03",
+        "id": 6,
+        "legacyKeys": [
+          [
+            1,
+            "Лесной километр"
+          ]
+        ]
+      },
+      {
+        "km": 1.6,
+        "name": "Лесная миля",
+        "audience": "kids",
+        "date": "2027-10-03",
+        "id": 7,
+        "legacyKeys": [
+          [
+            1.6,
+            "Лесная миля"
+          ]
+        ]
+      }
+    ],
+    "regulationUrl": "https://myrace.info/static/d2516d24-16a6-4eed-962e-cfcfb2c17ae7.pdf"
+  },
+  "Каменск Урбан Трейл": {
+    "state": "unknown",
+    "regUrl": "https://myrace.info/events/2256",
+    "slots": [
+      {
+        "km": 3,
+        "date": "2027-06-05",
+        "id": 1,
+        "legacyKeys": [
+          [
+            3,
+            ""
+          ]
+        ]
+      },
+      {
+        "km": 10,
+        "date": "2027-06-05",
+        "id": 2,
+        "legacyKeys": [
+          [
+            10,
+            ""
+          ]
+        ]
+      },
+      {
+        "km": 14,
+        "date": "2027-06-05",
+        "id": 3,
+        "legacyKeys": [
+          [
+            14,
+            ""
+          ]
+        ]
+      },
+      {
+        "km": 20,
+        "date": "2027-06-05",
+        "id": 4,
+        "legacyKeys": [
+          [
+            20,
+            ""
+          ]
+        ]
+      },
+      {
+        "km": 30,
+        "date": "2027-06-05",
+        "id": 5,
+        "legacyKeys": [
+          [
+            30,
+            ""
+          ]
+        ]
+      }
+    ],
+    "regulationUrl": "https://myrace.info/static/2eabaaa2-730b-4cac-aad5-d505b6d73649.pdf",
+    "regulationDraft": true
   }
 }
