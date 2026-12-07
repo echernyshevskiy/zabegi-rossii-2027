@@ -304,5 +304,47 @@
     "outcome": "approve",
     "note": "Открытие регистрации подтверждено явным статусом площадки на живой сверке 7 декабря. Публикация через черновик, с сохранением постоянных номеров дистанций.",
     "url": "https://myrace.info/events/2256"
+  },
+  "18:regulation_changes:event": {
+    "revision": "92bf0f20b24e29762519f6be6f6db6dcf125536d73787fcf515d36fae3e72a29",
+    "outcome": "dismiss",
+    "note": "Сверка 7 декабря: Yandex и RussiaRunning содержат побайтно одинаковый PDF; оба документа подтверждают название и сезон. Изменения фактов не установлены. Решение действует только на эту ревизию; новая редакция или ссылка требует повторной проверки.",
+    "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/47903197920"
+  },
+  "29:regulation_changes:event": {
+    "revision": "bfb8c7c677530c2500696650298b76757765e5a0e6cbc52e377c2700b8cc8e02",
+    "outcome": "dismiss",
+    "note": "Сверка 7 декабря: Yandex и RussiaRunning содержат побайтно одинаковый PDF; оба документа подтверждают название и сезон. Изменения фактов не установлены. Решение действует только на эту ревизию; новая редакция или ссылка требует повторной проверки.",
+    "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/47903197920"
+  },
+  "32:regulation_changes:event": {
+    "revision": "bac8306d2a688d09f81753b5b99bad85dc2f16fb40ce6108dde30c833719482e",
+    "outcome": "dismiss",
+    "note": "Сверка 7 декабря: Yandex и RussiaRunning содержат побайтно одинаковый PDF; оба документа подтверждают название и сезон. Изменения фактов не установлены. Решение действует только на эту ревизию; новая редакция или ссылка требует повторной проверки.",
+    "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/47903197920"
+  },
+  "39:regulation_changes:event": {
+    "revision": "28091a7930c78e91f90b11ea7d337cc9b83b64099faeadb8b978a58da9688459",
+    "outcome": "dismiss",
+    "note": "Сверка 7 декабря: Yandex и RussiaRunning содержат побайтно одинаковый PDF; оба документа подтверждают название и сезон. Изменения фактов не установлены. Решение действует только на эту ревизию; новая редакция или ссылка требует повторной проверки.",
+    "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/47903197920"
+  },
+  "52:regulation_changes:event": {
+    "revision": "9be0d2c281be83cdaf85e32eaf80ca762efbeced70ff9c4fe4ff95c20b508680",
+    "outcome": "dismiss",
+    "note": "Сверка 7 декабря: Yandex и RussiaRunning содержат побайтно одинаковый PDF; оба документа подтверждают название и сезон. Изменения фактов не установлены. Решение действует только на эту ревизию; новая редакция или ссылка требует повторной проверки.",
+    "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/47903197920"
+  },
+  "57:regulation_changes:event": {
+    "revision": "b408ff21ab8b8ee5a09eb453a09fcd1c7adb6e52401bd57b1dce5eead75978e6",
+    "outcome": "dismiss",
+    "note": "Сверка 7 декабря: Yandex и RussiaRunning содержат побайтно одинаковый PDF; оба документа подтверждают название и сезон. Изменения фактов не установлены. Решение действует только на эту ревизию; новая редакция или ссылка требует повторной проверки.",
+    "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/47903197920"
+  },
+  "35:regulation_changes:event": {
+    "revision": "685e6d50b72ac66f9dcbddc21516053066bdd9cbb0171f4d46a5aead91385c1f",
+    "outcome": "dismiss",
+    "note": "Проверено 7 декабря: исключены ссылки /bkt/ и /waut/ соседних стартов из общего меню AUT. Текущий документ /aut/rules/ подтверждён. Это исправление области сбора, факты забега не менялись.",
+    "url": "https://altai-trail.ru/aut/rules/"
   }
 }
