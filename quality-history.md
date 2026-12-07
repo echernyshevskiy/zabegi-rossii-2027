@@ -5,6 +5,7 @@
 
 | День | Режим | Результат | Охват стартов | Ошибки источников | Очередь | Новых | Закрыто | Отклонено | Возраст старейшего, дни |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| [2026-12-08](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/47935164438) | manual / workflow_dispatch | partial | 149 / 149 | 0 / 181 | 61 | 6 | 0 | 9 | 4 |
 | [2026-12-07](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/47908897055) | manual / workflow_dispatch | partial | 149 / 149 | 0 / 181 | 55 | 0 | 8 | 9 | 3 |
 | [2026-12-07](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/47904262683) | manual / workflow_dispatch | partial | 149 / 149 | 8 / 180 | 63 | 0 | 21 | 9 | 3 |
 | [2026-12-07](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/47899562267) | manual / workflow_dispatch | partial | 149 / 149 | 8 / 179 | 84 | 4 | 1 | 9 | 3 |
@@ -51,18 +52,18 @@
 | course_changes | 8 |
 | lineup | 3 |
 | regulation_changes | 31 |
-| slot_start | 13 |
+| slot_start | 19 |
 
 ## Повторяющиеся ошибки источников
 
 | Источник | Прогонов с ошибкой | Проверок |
 |---|---:|---:|
-| grut | 17 | 38 |
-| rules | 17 | 38 |
-| regulation-68 | 2 | 6 |
-| official-22 | 2 | 6 |
-| official-67 | 2 | 6 |
-| official-72 | 2 | 6 |
-| official-76 | 2 | 6 |
-| official-77 | 2 | 6 |
-| tariffs-35 | 1 | 22 |
+| grut | 17 | 39 |
+| rules | 17 | 39 |
+| regulation-68 | 2 | 7 |
+| official-22 | 2 | 7 |
+| official-67 | 2 | 7 |
+| official-72 | 2 | 7 |
+| official-76 | 2 | 7 |
+| official-77 | 2 | 7 |
+| tariffs-35 | 1 | 23 |
