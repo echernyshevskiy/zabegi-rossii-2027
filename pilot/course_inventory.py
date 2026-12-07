@@ -1,0 +1,88 @@
+"""Keep source course identities and review changes without deleting catalogue IDs."""
+
+from copy import deepcopy
+
+from pilot.check_sources import make_field, configured_sources
+from pilot.review_queue import classify_field, fingerprint, safe_link, table_cell
+from pilot.field_freshness import timestamp
+from pilot.course_matching import validated, compare, catalogue_gaps
+
+
+def update_inventory(report,baselines,previous,decisions):
+    if previous and (previous.get('version')!=1 or not isinstance(previous.get('sources'),dict)):
+        raise ValueError('Unsupported course inventory state')
+    state=deepcopy(previous) if previous else {'version':1,'sources':{}}
+    definitions={s.key:s for s in configured_sources(baselines)}
+    by_url={}
+    for result in report['sources']:
+        if result.get('race') in baselines and any(f['field']=='course_inventory' for f in result.get('fields',[])):
+            race=baselines[result['race']]
+            by_url[result['url']]=min(race['id'],by_url.get(result['url'],race['id']))
+    for result in report['sources']:
+        name=result.get('race');key=result['source'];old=state['sources'].get(key)
+        if name not in baselines:
+            continue
+        race=baselines[name]
+        source=definitions.get(key)
+        if not source or source.race!=name or source.url!=result['url']:
+            continue
+        if by_url.get(result['url'],race['id'])!=race['id']:
+            continue  # One organiser event shared by road/trail catalogue cards.
+        rows=[f for f in result.get('fields',[]) if f['field']=='course_inventory' and f['decision']=='observed_only']
+        if 'error' in result or len(rows)!=1:
+            if old:
+                old['last_error']=result.get('error','Состав дистанций не прочитан')
+            continue
+        try:
+            records=validated(rows[0]['observed'])
+        except ValueError as error:
+            if old:old['last_error']=str(error)
+            continue
+        if old and timestamp(result['checked_at'])<timestamp(old['last_seen']):
+            continue
+        scope=rows[0].get('scope','running_courses')
+        original=old if old and old['url']==result['url'] else None
+        reference=original['reference'] if original else records
+        subject=f"inventory:{key}:{fingerprint(reference)[:12]}"
+        gap=catalogue_gaps(records,race,scope,rows[0].get('tracked_ids',[]))
+        signature=fingerprint([{k:s.get(k) for k in ('id','name','km','date','audience','disciplineCode')} for s in race['slots']])
+        if original and original.get('dismissed_catalog')==signature and original.get('dismissed_source')==fingerprint(records):
+            gap={}
+        changes=compare(reference,records)
+        if gap:changes['catalogue_gaps']=gap
+        field=make_field('course_changes',changes,{},'Изменения состава и вариантов площадки',subject)
+        target=classify_field(field,race['id'])[0]
+        revision=fingerprint([{},[fingerprint(changes)]])
+        decision=decisions.get(target,{})
+        entry=dict(race_id=race['id'],race=name,url=result['url'],scope=scope,
+                   reference=reference,latest=records,changes=changes,
+                   first_seen=original['first_seen'] if original else result['checked_at'],
+                   last_seen=result['checked_at'],last_error=None)
+        if decision.get('revision')==revision and decision.get('outcome')=='dismiss':
+            entry.update(reference=records,changes={},dismissed_catalog=signature,dismissed_source=fingerprint(records))
+        elif original:
+            for property in ('dismissed_catalog','dismissed_source'):
+                if property in original:entry[property]=original[property]
+        state['sources'][key]=entry
+        # No empty entry for an untouched first observation. Once a discrepancy
+        # exists, an empty comparison resolves it only against fresh valid data.
+        if changes or (original and original.get('changes')):
+            result['fields'].append(field)
+    return state
+
+
+def render_inventory(state):
+    lines=['# Состав дистанций и варианты площадок','','Снимки хранят коды площадки отдельно от постоянных номеров календаря. '
+           'Изменения не удаляют дистанции, не переносят отметки и не публикуются без редакторской проверки. '
+           'Для MyRace без явных километров отслеживаются названия активностей; число в условном названии не считается фактической длиной.',
+           'Пустой ответ или ошибка не затирают последний снимок. Отклонение по точной ревизии принимает текущий состав как новую точку отсчёта.',
+           '', '[Полные снимки и изменения](course-inventory.json) · [Очередь](README.md) · [Покрытие](coverage.md)', '',
+           '| Забег | Источник | Снимок | Дистанций / активностей | Добавлено | Исчезло | Изменено | Пробелы каталога | Последняя ошибка |',
+           '|---|---|---|---:|---:|---:|---:|---:|---|']
+    for key,row in sorted(state['sources'].items(),key=lambda pair:(pair[1]['race'],pair[0])):
+        change=row['changes'];gaps=change.get('catalogue_gaps',{})
+        lines.append('| '+' | '.join([table_cell(row['race']),f'[{table_cell(key)}]({safe_link(row["url"])})',
+                     table_cell(row['last_seen']),str(len(row['latest'])),str(len(change.get('added',[]))),
+                     str(len(change.get('removed',[]))),str(len(change.get('changed',[]))),
+                     str(sum(len(v) for v in gaps.values())),table_cell(row.get('last_error'))])+' |')
+    return '\n'.join(lines)+'\n'

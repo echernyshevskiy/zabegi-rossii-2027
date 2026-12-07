@@ -31,6 +31,9 @@ from pypdf.errors import PdfReadError
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from work.course_data import catalog_distances, is_relay_course
+from pilot.registration_status import text_status, rr_course, aggregate as registration_aggregate
+from pilot.toplist_payload import read_event as read_toplist_event
+from pilot.course_matching import catalogue_gaps
 
 SOURCE_REGISTRY = json.loads((ROOT / 'pilot/source_registry.json').read_text(encoding='utf-8'))
 MAX_BYTES = 5_000_000
@@ -102,6 +105,105 @@ def visible_text(node):
     if node is None:
         return ''
     return normalize(node.get_text(' ', strip=True))
+
+
+def displayed(node):
+    return all(not (p.has_attr('hidden') or p.get('aria-hidden') == 'true'
+                    or re.search(r'display\s*:\s*none|visibility\s*:\s*hidden',p.get('style',''),re.I))
+               for p in [node,*node.parents] if getattr(p,'attrs',None) is not None)
+
+
+def course_audience(label):
+    return 'kids' if re.search(r'\bдетск\w*|\bkids?\b',label,re.I) else 'unknown'
+
+
+def inventory_field(records, *, scope='running_courses', tracked_ids=()):
+    if not records or len({r['code'] for r in records})!=len(records):
+        raise SourceError('Course inventory is empty or has duplicate identities')
+    return dict(make_field('course_inventory',records,None,'Опубликованные дистанции и варианты'),
+                scope=scope,tracked_ids=sorted(set(tracked_ids)))
+
+
+def inventory_fields(field,baseline):
+    fields=[field]
+    if field['scope']!='running_courses' or not baseline.get('distances'):
+        return fields
+    if any('id' not in slot for slot in baseline.get('slots',[])):
+        return fields
+    gaps=catalogue_gaps(field['observed'],baseline,field['scope'],field['tracked_ids'])
+    if (not gaps and all(r.get('km') is not None and not r.get('mapping_changed') for r in field['observed'])
+            and set(field['tracked_ids'])=={s.get('id') for s in baseline['slots']}):
+        fields.append(make_field('distances_km',baseline['distances'],baseline['distances'],
+                                 'Полный опубликованный состав сопоставлен с календарём, включая детские старты и варианты'))
+    else:
+        fields.append(unavailable_field('distances_km','Состав площадки требует сверки; сохранён снимок изменений'))
+    return fields
+
+
+def myrace_inventory(page,baseline,event):
+    heading=next((h for h in page.select('.event-details__title') if visible_text(h) in ('Активности','Activities')),None)
+    block=heading.find_next_sibling('div') if heading else None
+    if block is None or 'block-text' not in block.get('class',[]):
+        raise SourceError('MyRace activity inventory is missing')
+    groups=defaultdict(list)
+    expected=event.get('price_slots',{})
+    tracked=[s['id'] for s in baseline.get('slots',[]) if 'id' in s and s['km'] in expected.values() and s.get('audience')!='kids']
+    for row in block.select('.event-details-amount'):
+        cells=row.find_all('div',recursive=False)
+        if len(cells)!=2:
+            raise SourceError('MyRace activity inventory row is malformed')
+        label=visible_text(cells[0])
+        if not label:
+            raise SourceError('MyRace activity label is empty')
+        if VIRTUAL_RUN.search(label) or re.search(r'^(?:велогонка|велопробег|беговел|экскурсия|страховка|трансфер|мерч)\b',label,re.I):
+            continue
+        if event.get('inventory_exclude') and re.search(event['inventory_exclude'],label,re.I):
+            continue
+        name=KITS.sub('',label).strip()
+        name=re.sub(r'\s*[-–—]\s*(?:мужчины|женщины|men|women)\b.*$','',name,flags=re.I).strip()
+        groups[name.casefold()].append(label)
+    records=[]
+    for code,variants in groups.items():
+        if len(variants)!=len(set(variants)):
+            raise SourceError('Duplicate MyRace activity label')
+        name=KITS.sub('',variants[0]).strip()
+        name=re.sub(r'\s*[-–—]\s*(?:мужчины|женщины|men|women)\b.*$','',name,flags=re.I).strip()
+        length=re.match(r'^(\d+(?:[.,]\d+)?)\s*(км|km|м|m)\b',name,re.I)
+        km=float(length[1].replace(',','.'))/(1000 if length[2].casefold() in ('м','m') else 1) if length else None
+        mapped={expected[v] for v in variants if v in expected}
+        candidates=[s for s in baseline['slots'] if (s['km'] in mapped and s.get('audience')!='kids')
+                    or (s.get('name') and s['name'].casefold()==name.casefold())]
+        mapped_id=candidates[0].get('id') if len(candidates)==1 else None
+        raw_km=km
+        if len(mapped)==1 and mapped_id is not None:
+            km=next(iter(mapped))
+        records.append(dict(code=code,name=name,km=km,raw_km=raw_km,date=None,relay=bool(re.search(r'эстафет|relay',name,re.I)),
+                            audience=course_audience(name),catalog_id=mapped_id,
+                            variants=[dict(code=v.casefold(),name=v) for v in sorted(variants)]))
+    return inventory_field(records,scope='activities',tracked_ids=tracked)
+
+
+def rr_inventory(slots,baseline,course_map):
+    records=[]
+    for row,start,km in russiarunning_course_starts(slots):
+        name=KITS.sub('',row['name']).strip()
+        siblings=[r for r,t,k in slots if k==km and t==start and is_relay_course(r)==is_relay_course(row)
+                  and KITS.sub('',r['name']).strip()==name]
+        if not (len(siblings)>1 and sum(not KITS.search(r['name']) for r in siblings)<=1 and any(KITS.search(r['name']) for r in siblings)):
+            siblings=[row]
+        rules=[(r,(course_map or {}).get(r['code'])) for r in siblings if r['code'] in (course_map or {})]
+        mapped_id=None;observed=km;mapping_changed=False
+        for variant,rule in rules:
+            mapped_id=rule['id']
+            if variant['name'].strip()==rule['name'] and variant['distance']==rule['reported_km']:
+                observed=rule.get('km',km)
+            else:
+                mapping_changed=True
+        records.append(dict(code=row['code'],name=name,km=observed,raw_km=km,date=start.date().isoformat(),
+                            relay=is_relay_course(row),audience=course_audience(name),catalog_id=mapped_id,
+                            mapping_changed=mapping_changed,
+                            variants=[dict(code=r['code'],name=r['name']) for r in sorted(siblings,key=lambda r:r['code'])]))
+    return inventory_field(records,tracked_ids=[s['id'] for s in baseline['slots'] if 'id' in s])
 
 
 def extract_date(text, *, expected_year):
@@ -187,7 +289,7 @@ def myrace_dates(text):
     return extract_date(text, expected_year=2027)
 
 
-def parse_myrace(data, baseline, *, event=None):
+def parse_myrace(data, baseline, *, event=None, today=None):
     event = event or SOURCE_REGISTRY['myrace_events']['80']
     page = BeautifulSoup(data, 'html.parser')
     header = page.select_one('.event-header')
@@ -210,8 +312,25 @@ def parse_myrace(data, baseline, *, event=None):
         except SourceError as error:
             fields.append(unavailable_field('price_rub', error))
     checkout = f"/checkout/start/{event['id']}"
+    badges = [visible_text(node) for node in page.select('a.push-right, span.push-right, .event-header .badge, .event-status') if displayed(node)]
+    states = {text_status(text) for text in badges} - {None}
+    if len(states) == 1:
+        state=states.pop()
+        checked_day=(today or datetime.now(MOSCOW).date()).isoformat()
+        if checked_day>ranges[1]:
+            state='closed'
+        if state=='open' and baseline.get('deadline') and checked_day>baseline['deadline']:
+            fields.append(unavailable_field('registration','Площадка показывает открытую регистрацию после срока в календаре'))
+        else:
+            fields.append(make_field('registration', state, baseline.get('state'), ' / '.join(badges)))
+    elif len(states) > 1:
+        fields.append(unavailable_field('registration', 'Противоречивые статусы регистрации в карточке'))
     if header.select_one(f'a[href="{checkout}"]'):
         fields.append(make_field('registration_signal', 'checkout_link', None, checkout))
+    try:
+        fields.append(myrace_inventory(page,baseline,event))
+    except SourceError as error:
+        fields.append(unavailable_field('course_inventory',error))
     return fields
 
 
@@ -221,7 +340,7 @@ def myrace_prices(page, baseline, expected):
     if any(slots[km] != 1 for km in distances.values()) or len(set(distances.values())) != len(distances):
         raise SourceError('MyRace activity mapping no longer matches the catalog')
     cards = page.select('.event-details .event-details__title')
-    activity_heading = next((card for card in cards if visible_text(card) == 'Активности'), None)
+    activity_heading = next((card for card in cards if visible_text(card) in ('Активности','Activities')), None)
     block = activity_heading.find_next_sibling('div') if activity_heading else None
     if block is None or 'block-text' not in block.get('class', []):
         raise SourceError('MyRace activity prices are missing')
@@ -317,6 +436,21 @@ def parse_russiarunning(data, baseline):
         fields.extend(arctic_prices(rows, baseline))
     except SourceError as error:
         fields.append(unavailable_field('price_rub', error))
+    try:
+        records=[]
+        for row in rows:
+            name=visible_text(row.select_one('td .event-name'))
+            match=re.fullmatch(r'(\d+(?:[.,]\d+)?) (км|м)',name)
+            if not match:
+                raise SourceError('RussiaRunning course table is malformed')
+            km=float(match[1].replace(',','.'))/(1000 if match[2]=='м' else 1)
+            link=row.select_one('.action-button a[href]')
+            code=urlsplit(link['href']).path if link else name.casefold()
+            records.append(dict(code=code,name=name,km=ROAD_LENGTHS.get(km,km),date=baseline['dates'][0],
+                                relay=False,audience=course_audience(name),catalog_id=None,variants=[dict(code=code,name=name)]))
+        fields.extend(inventory_fields(inventory_field(records,tracked_ids=[s['id'] for s in baseline.get('slots',[]) if 'id' in s]),baseline))
+    except SourceError as error:
+        fields.append(unavailable_field('course_inventory',error))
     register_actions = offline_actions = 0
     for row in rows:
         action = row.select_one('.action-button a[href]')
@@ -486,7 +620,7 @@ def russiarunning_registration_window(slots, *, incomplete_lineup):
     return make_field('registration_window', [first, last], None, proof, review=bool(incomplete_lineup))
 
 
-def parse_russiarunning_api(data, baseline, *, code, course_map=None):
+def parse_russiarunning_api(data, baseline, *, code, course_map=None, now=None):
     payload = json.loads(data)
     if not isinstance(payload, dict) or payload.get('code') != code:
         raise SourceError('RussiaRunning event code does not match')
@@ -507,6 +641,7 @@ def parse_russiarunning_api(data, baseline, *, code, course_map=None):
                        else f'https://reg.russiarunning.com/file/{current_code}/{quote(filename, safe="")}/download')
             fields.append(make_field('regulation_link', current, expected, 'Ссылка на текущее положение на площадке'))
     try:
+        fields.extend(inventory_fields(rr_inventory(russiarunning_slots(payload,dates),baseline,course_map),baseline))
         slots = russiarunning_slots(payload, dates, course_map)
     except SourceError as error:
         return fields + [unavailable_field(name, error)
@@ -515,7 +650,8 @@ def parse_russiarunning_api(data, baseline, *, code, course_map=None):
     starts = russiarunning_course_starts(slots)
     fields.extend(russiarunning_start_times(starts, baseline))
     lineup_change = russiarunning_lineup_change(starts, baseline['slots'], baseline.get('distances', ()))
-    fields.append(russiarunning_registration_window(slots, incomplete_lineup=lineup_change))
+    registration_window=russiarunning_registration_window(slots, incomplete_lineup=lineup_change)
+    fields.append(registration_window)
     if lineup_change:
         fields.append(unavailable_field('slot_start', lineup_change))
         fields.append(unavailable_field('registration', lineup_change))
@@ -523,10 +659,20 @@ def parse_russiarunning_api(data, baseline, *, code, course_map=None):
     lineup = 'Слоты календаря найдены на площадке'
     fields.append(dict(make_field('lineup', lineup, lineup, lineup), matched_distances=baseline.get('distances', [])))
 
-    if all(row.get('isParticipantLimitReached') is True and row.get('availableRegistrationsCount') in (0, None)
-           for row, _, _ in slots):
-        fields.append(make_field('registration', 'soldout', baseline['state'],
-                                 f'isParticipantLimitReached=true: {len(slots)} из {len(slots)} дистанций'))
+    now = now or datetime.now(timezone.utc)
+    registrations = [dict(code=row['code'],name=row['name'],km=km,state=rr_course(row,now)[0],reason=rr_course(row,now)[1],
+                          opens=row.get('registrationOpenDate'),closes=row.get('registrationCloseDate'))
+                     for row, _, km in slots]
+    if registration_window['decision']=='review':
+        for row in registrations:
+            if row['state']=='open':
+                row.update(state=None,reason='Сроки регистрации противоречат программе площадки')
+    state = registration_aggregate(registrations)
+    if state:
+        count=sum(row['state']==state for row in registrations)
+        fields.append(dict(make_field('registration', state, baseline.get('state'),
+                                      f'Проверены сроки, разрешение регистрации и лимиты; {state}: {count}/{len(slots)} слотов'),
+                           course_states=registrations))
     else:
         available = sum(row.get('isParticipantLimitReached') is False and row.get('disableRegistration') is False
                         and row.get('hideAvailabilityParticipantsCount') is not True
@@ -537,8 +683,8 @@ def parse_russiarunning_api(data, baseline, *, code, course_map=None):
         proof = f'Места показаны на {available} из {len(slots)} дистанций'
         if hidden:
             proof += f'. Остаток мест скрыт у {hidden} из {len(slots)} слотов'
-        fields.append(make_field('registration_signal', signal, None, proof,
-                                 review=not available))
+        fields.append(dict(make_field('registration_signal', signal, None, proof,
+                                      review=not available),course_states=registrations))
     return fields
 
 
@@ -751,6 +897,41 @@ def parse_toplist(data, baseline, *, url, today=None):
         fields.append(unavailable_field('price_rub', 'TopList has duplicate distances with different purchase options'))
     else:
         fields.extend(amounts)
+    try:
+        embedded=read_toplist_event(page,url,event)
+        if embedded:
+            states=[]
+            for course in embedded['distances']:
+                limit,count=course['slotNumber'],course['registrationsCount']
+                flag=course['isRegistrationOpen'];global_flag=embedded['isRegistrationOpen']
+                valid_flags=type(flag) in (int,bool) and flag in (0,1) and type(global_flag) in (int,bool) and global_flag in (0,1)
+                valid_count=type(limit) is int and type(count) is int and limit>=0 and count>=0
+                state=('closed' if today.isoformat()>dates[1] else
+                       'soldout' if valid_count and limit>0 and count>=limit else
+                       'open' if valid_flags and flag==global_flag==1 else
+                       None)
+                states.append(dict(code=str(course['id']),km=course['length'],state=state))
+            state=registration_aggregate(states)
+            if state:
+                fields.append(dict(make_field('registration',state,baseline.get('state'),
+                                              'Статусы регистрации и лимиты слотов в данных TopList'),course_states=states))
+            else:
+                fields.append(unavailable_field('registration','Регистрация недоступна: причина и дата открытия не подтверждены'))
+            cards=page.select('.race-distance-card')
+            if len(cards)!=len(embedded['distances']):
+                raise SourceError('TopList course cards do not match embedded identities')
+            inventory=[]
+            for course,card in zip(embedded['distances'],cards):
+                label=visible_text(card.select_one('.race-distance-card__title'))
+                length=re.match(r'^(\d+(?:[.,]\d+)?)\s*км\b',label,re.I)
+                if not length or float(length[1].replace(',','.'))!=course['length']:
+                    raise SourceError('TopList displayed course length differs from embedded course')
+                inventory.append(dict(code=str(course['id']),name=label,km=course['length'],date=course['distanceDate'],
+                                      relay=bool(re.search(r'эстафет|relay',label,re.I)),audience=course_audience(label),
+                                      catalog_id=None,variants=[dict(code=str(course['id']),name=label)]))
+            fields.extend(inventory_fields(inventory_field(inventory,tracked_ids=[s['id'] for s in baseline['slots'] if 'id' in s]),baseline))
+    except (ValueError,KeyError,TypeError) as error:
+        fields.append(unavailable_field('registration',error))
     return fields
 
 
@@ -938,7 +1119,8 @@ def parse_myrace_index(data, baselines):
             continue
         season_cards += 1
         kind = visible_text(card.select_one('.type')).casefold()
-        category = {'бег': 'shosse', 'running': 'shosse', 'трейл': 'trejl', 'trail': 'trejl'}.get(kind)
+        category = {'бег': 'shosse', 'running': 'shosse', 'road running':'shosse',
+                    'трейл': 'trejl', 'trail': 'trejl', 'trail running':'trejl'}.get(kind)
         heading = card.select_one('h2')
         name = normalize(' '.join(heading.find_all(string=True, recursive=False))) if heading else ''
         place = visible_text(card.select_one('.flag'))
@@ -1067,7 +1249,7 @@ def russiarunning_api_source(key, race, code, html_identity=None, course_map=Non
     fallback = Source(key, race, f'https://events.run-rus.com/event/{code}', 'text/html',
                       partial(parse_registration_page, identity=html_identity), ('date_range',)) if html_identity else None
     return Source(key, race, url, 'application/json', partial(parse_russiarunning_api, code=code, course_map=course_map),
-                  ('date_range', 'lineup', 'slot_start', 'registration_window', 'registration'), fallback=fallback)
+                  ('date_range', 'lineup','distances_km', 'slot_start', 'registration_window', 'registration','course_inventory'), fallback=fallback)
 
 
 def reviewed_regulations():
@@ -1099,9 +1281,9 @@ def parse_reviewed_regulation(data, baseline, *, document):
 
 SOURCES = (
     Source('myrace', 'City Trail 1 Izmailovo', 'https://myrace.info/events/2234', 'text/html', parse_myrace,
-           ('date_range', 'price_rub', 'registration')),
+           ('date_range', 'price_rub', 'registration','course_inventory')),
     Source('russiarunning', 'Арктический марафон', 'https://events.run-rus.com/event/ArcticMarathon_2027',
-           'text/html', parse_russiarunning, ('date_range', 'price_rub', 'registration')),
+           'text/html', parse_russiarunning, ('date_range','distances_km', 'price_rub', 'registration','course_inventory')),
     Source('grut', 'Golden Ring Ultra Trail 100', 'https://goldenultra.ru/grut/ru', 'text/html', parse_grut_page,
            ('date_range', 'registration'), timeout=90, connect_timeout=15,
            fallback=Source('grut', 'Golden Ring Ultra Trail 100', 'https://video.goldenultra.ru/grut/',
@@ -1157,7 +1339,7 @@ def configured_sources(baselines):
         Source(f'myrace-{key}', names[int(key)], urljoin(MYRACE_URL, f"events/{event['id']}"), 'text/html',
                partial(parse_myrace, event=event),
                (() if event.get('date_scope') == 'programme' else ('date_range',))
-               + (('price_rub',) if 'price_slots' in event else ()) + ('registration',))
+               + (('price_rub',) if 'price_slots' in event else ()) + ('registration','course_inventory'))
         for key, event in SOURCE_REGISTRY['myrace_events'].items() if int(key) in names and key != '80'
     )
     community = (
@@ -1189,7 +1371,7 @@ def configured_sources(baselines):
             url = urls.pop()
             toplist.append(Source(f"toplist-{baseline['id']}", name, url, 'text/html',
                                   partial(parse_toplist, url=url),
-                                  ('date_range',) + (('price_rub',) if baseline['prices'] or
+                                  ('date_range','distances_km','registration','course_inventory') + (('price_rub',) if baseline['prices'] or
                                    baseline['id'] in SOURCE_REGISTRY.get('toplist_price_events', []) else ())))
     hard_calendar = (
         Source(f'hardcalendar-{key}', names[int(key)], 'https://hardadventure.ru/hardtrail2027', 'text/html',
@@ -1211,6 +1393,8 @@ def fetch_remote(source, opener):
         accepted_types.add('application/octet-stream')
     request = Request(source.url, headers={'User-Agent': 'ZabegiRossii2027SourceCheck/0.1',
                                            'Accept': ', '.join(sorted(accepted_types))})
+    if urlsplit(source.url).hostname == 'myrace.info':
+        request.add_header('Accept-Language', 'en-US,en;q=0.9')
     for attempt in range(2):
         try:
             with opener.open(request, timeout=source.connect_timeout or source.timeout) as reader:

@@ -13,6 +13,7 @@ FIELDS = {'dates': 'Даты', 'distances': 'Дистанции взрослых
           'registration': 'Регистрация', 'times': 'Время старта', 'regulations': 'Положение'}
 GROUP = {'date_range': 'dates', 'distances_km': 'distances', 'km': 'distances',
          'lineup': 'distances',
+         'course_inventory': 'distances', 'course_changes': 'distances',
          'price_rub': 'prices', 'registration': 'registration', 'slot_start': 'times',
          'regulation_revision': 'regulations', 'regulation_link': 'regulations', 'document_read': 'regulations'}
 LABELS = {'fresh': 'Подтверждено', 'partial': 'Частично', 'stale': 'Давно',
@@ -120,7 +121,7 @@ def summarize(units, sources, issues, errors):
                 issues=issues, errors=errors, units=units)
 
 
-def build_coverage(state, baselines, report, queue, today):
+def build_coverage(state, baselines, report, queue, today, inventory=None):
     definitions = configured_sources(baselines)
     documents = reviewed_regulations()
     sources = {s.key: s for s in definitions}
@@ -173,6 +174,9 @@ def build_coverage(state, baselines, report, queue, today):
             units = units_for(field, race, evidence, manual, today)
             cells[field] = summarize(units, source_rows, issues, errors)
             if field == 'distances':
+                snapshots=[entry for key,entry in (inventory or {}).get('sources',{}).items()
+                           if entry['race_id']==race['id'] and key in sources and sources[key].url==entry['url']]
+                cells[field]['inventory_last_seen']=max((s['last_seen'] for s in snapshots),default=None)
                 cells[field]['matched_units'] = sum(u.get('matched_fresh', False) for u in units)
                 if cells[field]['status'] in ('partial','unconfirmed') and cells[field]['matched_units'] == len(units):
                     cells[field]['status'] = 'matched'
@@ -226,6 +230,8 @@ def cell_text(cell):
     if cell.get('matched_units'):
         stamps=[u['matched_on'] for u in cell['units'] if u.get('matched_fresh')]
         parts.append(f"известные дистанции {cell['matched_units']}/{cell['total']} · {min(stamps)}")
+    if cell.get('inventory_last_seen'):
+        parts.append('состав отслеживается · '+cell['inventory_last_seen'][:10])
     if cell['sources']:
         parts.append(' '.join(f"[{table_cell(s['id'])}]({safe_link(s['url'])})" for s in cell['sources']))
     return ' · '.join(parts)

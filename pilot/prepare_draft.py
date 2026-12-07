@@ -14,6 +14,7 @@ from pilot.field_freshness import render_freshness, update_freshness
 from pilot.review_queue import FIELD_NAMES, render_queue, safe_link, table_cell, update_queue
 from pilot.quality_history import render_history, update_history
 from pilot.field_coverage import build_coverage, render_coverage
+from pilot.course_inventory import update_inventory, render_inventory
 
 
 def price_observations(report, baselines):
@@ -182,6 +183,7 @@ def main():
     parser.add_argument('--previous-queue', type=Path, default=Path('.pilot/previous-queue.json'))
     parser.add_argument('--previous-freshness', type=Path, default=Path('.pilot/previous-freshness.json'))
     parser.add_argument('--previous-quality-history', type=Path, default=Path('.pilot/previous-quality-history.json'))
+    parser.add_argument('--previous-inventory', type=Path, default=Path('.pilot/previous-inventory.json'))
     parser.add_argument('--decisions', type=Path, default=ROOT / 'pilot/review_decisions.json')
     parser.add_argument('--out-dir', type=Path, default=Path('.pilot'))
     parser.add_argument('--run-url', default='')
@@ -193,6 +195,8 @@ def main():
     previous = json.loads(args.previous_queue.read_text(encoding='utf-8')) if args.previous_queue.exists() else {}
     decisions = json.loads(args.decisions.read_text(encoding='utf-8'))
     baselines = load_baselines()
+    before_inventory=json.loads(args.previous_inventory.read_text(encoding='utf-8')) if args.previous_inventory.exists() else {}
+    inventory=update_inventory(report,baselines,before_inventory,decisions)
     queue, fresh = update_queue(report, baselines, previous, decisions)
     before = json.loads(args.previous_freshness.read_text(encoding='utf-8')) if args.previous_freshness.exists() else {}
     freshness = update_freshness(report, baselines, before, queue['document_revisions'])
@@ -211,7 +215,9 @@ def main():
     args.out_dir.mkdir(parents=True, exist_ok=True)
     previous_quality = json.loads(args.previous_quality_history.read_text(encoding='utf-8')) if args.previous_quality_history.exists() else {}
     quality = update_history(previous_quality, report, queue, previous, args.run_url)
-    coverage = build_coverage(freshness, baselines, report, queue, today)
+    coverage = build_coverage(freshness, baselines, report, queue, today,inventory)
+    (args.out_dir / 'course-inventory.json').write_text(json.dumps(inventory,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    (args.out_dir / 'course-inventory.md').write_text(render_inventory(inventory),encoding='utf-8')
     (args.out_dir / 'coverage.json').write_text(json.dumps(coverage, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (args.out_dir / 'coverage.md').write_text(render_coverage(coverage), encoding='utf-8')
     (args.out_dir / 'quality-history.json').write_text(json.dumps(quality, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
@@ -221,7 +227,7 @@ def main():
                                             encoding='utf-8')
     (args.out_dir / 'review-state.json').write_text(json.dumps(queue, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (args.out_dir / 'review-queue.md').write_text(
-        render_queue(queue) + '\n[Покрытие по полям](coverage.md) · [Свежесть полей календаря](freshness.md) · [Качество сборщика](quality-history.md)\n', encoding='utf-8')
+        render_queue(queue) + '\n[Состав дистанций](course-inventory.md) · [Покрытие по полям](coverage.md) · [Свежесть полей календаря](freshness.md) · [Качество сборщика](quality-history.md)\n', encoding='utf-8')
     (args.out_dir / 'freshness.json').write_text(json.dumps(freshness, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (args.out_dir / 'freshness.md').write_text(render_freshness(freshness, baselines, today), encoding='utf-8')
     outputs = tuple(args.out_dir / name for name in ('race_details.json', 'races.txt', 'draft-key.txt'))

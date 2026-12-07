@@ -24,6 +24,10 @@ class SourceChecks(unittest.TestCase):
     def setUpClass(cls):
         cls.baselines = load_baselines()
 
+    def parse_api(self, *args, **kwargs):
+        from datetime import datetime, timezone
+        return parse_russiarunning_api(*args, now=datetime(2026,12,7,tzinfo=timezone.utc), **kwargs)
+
     def grut(self, date, registration):
         sample = GRUT_PAGE.format(date=date, registration=registration)
         return parse_grut_page(sample, self.baselines['Golden Ring Ultra Trail 100'])
@@ -368,7 +372,7 @@ class SourceChecks(unittest.TestCase):
 
         def observations(rows, **changes):
             sample = dict(event, races=rows, **changes)
-            return parse_russiarunning_api(json.dumps(sample), baseline, code='NOVGORODICE2027')
+            return self.parse_api(json.dumps(sample), baseline, code='NOVGORODICE2027')
 
         fields = observations([race, night])
         self.assertEqual([field['decision'] for field in fields if field['field'] == 'slot_start'],
@@ -389,7 +393,7 @@ class SourceChecks(unittest.TestCase):
         conflict = observations([race, dict(night, availableRegistrationsCount=5)])[-1]
         self.assertEqual((conflict['field'], conflict['decision']), ('registration_signal', 'review'))
         with self.assertRaisesRegex(SourceError, 'event code'):
-            parse_russiarunning_api(json.dumps(dict(event, code='NOVGORODICE2026')), baseline, code='NOVGORODICE2027')
+            self.parse_api(json.dumps(dict(event, code='NOVGORODICE2026')), baseline, code='NOVGORODICE2027')
 
     def test_kazan_legacy_registration_page_checks_dates_and_running_distances(self):
         page = ('<div id="sub-header"><h1>СберПрайм Казанский марафон 2027</h1></div>'
@@ -414,19 +418,19 @@ class SourceChecks(unittest.TestCase):
                  dict(race, name='Онлайн', code='online', distance=0, isParticipantLimitReached=False,
                       availableRegistrationsCount=200)]
         data = {'code': 'Sample2027', 'beginDate': '2027-04-03T07:00:00', 'endDate': '2027-04-03T12:00:00'}
-        fields = parse_russiarunning_api(json.dumps(dict(data, races=cases)), baseline, code='Sample2027')
+        fields = self.parse_api(json.dumps(dict(data, races=cases)), baseline, code='Sample2027')
         self.assertEqual([field['decision'] for field in fields if field['field'] == 'slot_start'],
                          ['unchanged', 'observed_only'])
         self.assertEqual(fields[-1]['observed'], 'soldout')
         differing_kits = [cases[0], dict(cases[1], raceDate='2027-04-03T10:00:00'), *cases[2:]]
-        differing = parse_russiarunning_api(json.dumps(dict(data, races=differing_kits)), baseline, code='Sample2027')
+        differing = self.parse_api(json.dumps(dict(data, races=differing_kits)), baseline, code='Sample2027')
         self.assertEqual([field['decision'] for field in differing if field['field'] == 'slot_start'],
                          ['review', 'review', 'observed_only'])
         with_available_kit = [cases[0], dict(cases[1], isParticipantLimitReached=False,
                                            availableRegistrationsCount=1), *cases[2:]]
-        available = parse_russiarunning_api(json.dumps(dict(data, races=with_available_kit)), baseline, code='Sample2027')
-        self.assertEqual(available[-1]['observed'], 'available_slots')
-        with_missing = parse_russiarunning_api(json.dumps(dict(data, races=cases[:2])), baseline, code='Sample2027')
+        available = self.parse_api(json.dumps(dict(data, races=with_available_kit)), baseline, code='Sample2027')
+        self.assertEqual(available[-1]['observed'], 'open')
+        with_missing = self.parse_api(json.dumps(dict(data, races=cases[:2])), baseline, code='Sample2027')
         self.assertEqual(with_missing[-1]['decision'], 'review')
 
     def test_road_half_marathon_label_normalizes_known_precision_without_matching_a_trail(self):
@@ -437,12 +441,12 @@ class SourceChecks(unittest.TestCase):
                'availableRegistrationsCount': None, 'hideAvailabilityParticipantsCount': True,
                'registrationOpenDate': '2026-12-01T09:00:00', 'registrationCloseDate': '2027-04-02T20:00:00'}
         event = {'code': 'Sample2027', 'beginDate': '2027-04-03T07:00:00', 'endDate': '2027-04-03T12:00:00'}
-        fields = parse_russiarunning_api(json.dumps(dict(event, races=[row])), baseline, code='Sample2027')
+        fields = self.parse_api(json.dumps(dict(event, races=[row])), baseline, code='Sample2027')
         self.assertEqual([f['decision'] for f in fields if f['field'] == 'slot_start'], ['unchanged'])
         self.assertEqual(fields[-1]['observed'], 'no_verified_availability')
         self.assertIn('Остаток мест скрыт', fields[-1]['evidence'])
         trail = dict(row, name='Лесной трейл 21,097 км', disciplineCode='trail')
-        fields = parse_russiarunning_api(json.dumps(dict(event, races=[trail])), baseline, code='Sample2027')
+        fields = self.parse_api(json.dumps(dict(event, races=[trail])), baseline, code='Sample2027')
         self.assertTrue(any(f['field'] == 'slot_start' and f.get('slot_km') == 21.097 for f in fields))
         self.assertEqual(fields[-1]['decision'], 'review')
 
@@ -459,7 +463,7 @@ class SourceChecks(unittest.TestCase):
         event = {'code': 'TestDAGRUN', 'beginDate': '2027-01-07T09:00:00', 'endDate': '2027-01-07T17:00:00'}
 
         def observations(team):
-            return parse_russiarunning_api(json.dumps(dict(event, races=[individual, team, child])),
+            return self.parse_api(json.dumps(dict(event, races=[individual, team, child])),
                                           baseline, code=event['code'])
 
         fields = observations(relay)
@@ -467,7 +471,7 @@ class SourceChecks(unittest.TestCase):
         self.assertEqual((times['solo']['decision'], times['solo']['slot_relay']), ('unchanged', False))
         self.assertEqual((times['relay']['decision'], times['relay']['slot_relay']), ('candidate', True))
         self.assertEqual(times['relay']['baseline'], '2027-01-07 09:00')
-        self.assertEqual(fields[-1]['observed'], 'available_slots')
+        self.assertEqual(fields[-1]['observed'], 'open')
         self.assertTrue(any(field['field'] == 'lineup' for field in fields))
 
         unknown = observations(dict(relay, distance=0))
