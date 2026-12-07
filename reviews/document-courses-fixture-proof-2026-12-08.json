@@ -1,0 +1,597 @@
+[
+  {
+    "race_id": "26",
+    "url": "https://reg.russiarunning.com/file/297a0634-25b3-4775-8534-ace8c56b73ab/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%9C%D1%8B%D1%88%D0%BA%D0%B8%D0%BD%20%20%D0%91%D0%97%D0%9A%202027.pdf/download",
+    "sha256": "48a8142a200c5146d2247418a3259e170562c9717a6d133c5eff93a8872b913a",
+    "edition": "48a8142a200c5146d2247418a3259e170562c9717a6d133c5eff93a8872b913a",
+    "kind": "offline_cached_documents",
+    "fields": [
+      {
+        "field": "km",
+        "subject": "3 км",
+        "observed": 3.0,
+        "baseline": 3,
+        "decision": "unchanged",
+        "evidence": "с. 4: «Новички» 3 км",
+        "fragment": "«Новички» 3 км",
+        "page": 4,
+        "slot_id": 1,
+        "slot_km": 3,
+        "slot_audience": "adult"
+      },
+      {
+        "field": "time_limit_min",
+        "subject": "3 км",
+        "observed": 30,
+        "baseline": null,
+        "decision": "candidate",
+        "evidence": "с. 4: «Новички» 3 км 30 минут",
+        "fragment": "«Новички» 3 км 30 минут",
+        "page": 4,
+        "slot_id": 1,
+        "slot_km": 3,
+        "slot_audience": "adult"
+      },
+      {
+        "field": "km",
+        "subject": "5 км",
+        "observed": 5.0,
+        "baseline": 5,
+        "decision": "unchanged",
+        "evidence": "с. 4: «Энтузиасты» 5 км",
+        "fragment": "«Энтузиасты» 5 км",
+        "page": 4,
+        "slot_id": 2,
+        "slot_km": 5,
+        "slot_audience": "adult"
+      },
+      {
+        "field": "time_limit_min",
+        "subject": "5 км",
+        "observed": 45,
+        "baseline": null,
+        "decision": "candidate",
+        "evidence": "с. 4: «Энтузиасты» 5 км 45 минут",
+        "fragment": "«Энтузиасты» 5 км 45 минут",
+        "page": 4,
+        "slot_id": 2,
+        "slot_km": 5,
+        "slot_audience": "adult"
+      },
+      {
+        "field": "km",
+        "subject": "10 км",
+        "observed": 10.0,
+        "baseline": 10,
+        "decision": "unchanged",
+        "evidence": "с. 4: «Любители» 10 км",
+        "fragment": "«Любители» 10 км",
+        "page": 4,
+        "slot_id": 3,
+        "slot_km": 10,
+        "slot_audience": "adult"
+      },
+      {
+        "field": "time_limit_min",
+        "subject": "10 км",
+        "observed": 90,
+        "baseline": null,
+        "decision": "candidate",
+        "evidence": "с. 4: «Любители» 10 км 1,5 часа",
+        "fragment": "«Любители» 10 км 1,5 часа",
+        "page": 4,
+        "slot_id": 3,
+        "slot_km": 10,
+        "slot_audience": "adult"
+      },
+      {
+        "field": "km",
+        "subject": "21.1 км",
+        "observed": 21.1,
+        "baseline": 21.1,
+        "decision": "unchanged",
+        "evidence": "с. 4: «Профессионалы» 21,1 км",
+        "fragment": "«Профессионалы» 21,1 км",
+        "page": 4,
+        "slot_id": 4,
+        "slot_km": 21.1,
+        "slot_audience": "adult"
+      },
+      {
+        "field": "time_limit_min",
+        "subject": "21.1 км",
+        "observed": 180,
+        "baseline": null,
+        "decision": "candidate",
+        "evidence": "с. 4: «Профессионалы» 21,1 км 3 часа",
+        "fragment": "«Профессионалы» 21,1 км 3 часа",
+        "page": 4,
+        "slot_id": 4,
+        "slot_km": 21.1,
+        "slot_audience": "adult"
+      }
+    ]
+  },
+  {
+    "race_id": "49",
+    "url": "https://reg.russiarunning.com/file/d79219cc-ccc7-4f1f-8b4d-0dc4a8e62545/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%A0%D1%8B%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%20%D0%91%D0%97%D0%9A%202027.pdf/download",
+    "sha256": "1db7322559b585970bbad90be9a3d984e955e9cdd585f1be9f5cdcb126125016",
+    "edition": "1db7322559b585970bbad90be9a3d984e955e9cdd585f1be9f5cdcb126125016",
+    "kind": "offline_cached_documents",
+    "fields": [
+      {
+        "field": "km",
+        "subject": "3 км",
+        "observed": 3.0,
+        "baseline": 3,
+        "decision": "unchanged",
+        "evidence": "с. 4: «Новички» 3 км",
+        "fragment": "«Новички» 3 км",
+        "page": 4,
+        "slot_id": 1,
+        "slot_km": 3,
+        "slot_audience": "adult"
+      },
+      {
+        "field": "time_limit_min",
+        "subject": "3 км",
+        "observed": 30,
+        "baseline": null,
+        "decision": "candidate",
+        "evidence": "с. 4: «Новички» 3 км 30 минут",
+        "fragment": "«Новички» 3 км 30 минут",
+        "page": 4,
+        "slot_id": 1,
+        "slot_km": 3,
+        "slot_audience": "adult"
+      },
+      {
+        "field": "km",
+        "subject": "5 км",
+        "observed": 5.0,
+        "baseline": 5,
+        "decision": "unchanged",
+        "evidence": "с. 4: «Энтузиасты» 5 км",
+        "fragment": "«Энтузиасты» 5 км",
+        "page": 4,
+        "slot_id": 2,
+        "slot_km": 5,
+        "slot_audience": "adult"
+      },
+      {
+        "field": "time_limit_min",
+        "subject": "5 км",
+        "observed": 45,
+        "baseline": null,
+        "decision": "candidate",
+        "evidence": "с. 4: «Энтузиасты» 5 км 45 минут",
+        "fragment": "«Энтузиасты» 5 км 45 минут",
+        "page": 4,
+        "slot_id": 2,
+        "slot_km": 5,
+        "slot_audience": "adult"
+      },
+      {
+        "field": "km",
+        "subject": "10 км",
+        "observed": 10.0,
+        "baseline": 10,
+        "decision": "unchanged",
+        "evidence": "с. 4: «Любители» 10 км",
+        "fragment": "«Любители» 10 км",
+        "page": 4,
+        "slot_id": 3,
+        "slot_km": 10,
+        "slot_audience": "adult"
+      },
+      {
+        "field": "time_limit_min",
+        "subject": "10 км",
+        "observed": 90,
+        "baseline": null,
+        "decision": "candidate",
+        "evidence": "с. 4: «Любители» 10 км 1,5 часа",
+        "fragment": "«Любители» 10 км 1,5 часа",
+        "page": 4,
+        "slot_id": 3,
+        "slot_km": 10,
+        "slot_audience": "adult"
+      },
+      {
+        "field": "km",
+        "subject": "21.1 км",
+        "observed": 21.1,
+        "baseline": 21.1,
+        "decision": "unchanged",
+        "evidence": "с. 4: «Профессионалы» 21,1 км",
+        "fragment": "«Профессионалы» 21,1 км",
+        "page": 4,
+        "slot_id": 4,
+        "slot_km": 21.1,
+        "slot_audience": "adult"
+      },
+      {
+        "field": "time_limit_min",
+        "subject": "21.1 км",
+        "observed": 180,
+        "baseline": null,
+        "decision": "candidate",
+        "evidence": "с. 4: «Профессионалы» 21,1 км 3 часа",
+        "fragment": "«Профессионалы» 21,1 км 3 часа",
+        "page": 4,
+        "slot_id": 4,
+        "slot_km": 21.1,
+        "slot_audience": "adult"
+      }
+    ]
+  },
+  {
+    "race_id": "65",
+    "url": "https://taigatrail.run/upload/uf/3f3/Reglament_Belyy_2027.pdf",
+    "sha256": "4a671e02024033bd7ddeb50a3048ef96c8c5452f847f15412ef10f14c56a4a48",
+    "edition": "4a671e02024033bd7ddeb50a3048ef96c8c5452f847f15412ef10f14c56a4a48",
+    "kind": "offline_cached_documents",
+    "fields": [
+      {
+        "field": "distance_bound_km",
+        "subject": "XS · около 7 км",
+        "observed": {
+          "min": null,
+          "max": 8.0
+        },
+        "baseline": null,
+        "decision": "observed_only",
+        "evidence": "с. 2: трейл дистанция XS (не более 8 км",
+        "fragment": "трейл дистанция XS (не более 8 км",
+        "page": 2,
+        "slot_id": 1,
+        "slot_km": 7,
+        "slot_audience": "adult"
+      },
+      {
+        "field": "time_limit_min",
+        "subject": "XS · около 7 км",
+        "observed": 120,
+        "baseline": 120,
+        "decision": "unchanged",
+        "evidence": "с. 4: Лимит времени на прохождение дистанций: XS — 2 ч.",
+        "fragment": "Лимит времени на прохождение дистанций: XS — 2 ч.",
+        "page": 4,
+        "slot_id": 1,
+        "slot_km": 7,
+        "slot_audience": "adult"
+      },
+      {
+        "field": "distance_bound_km",
+        "subject": "S · около 14 км",
+        "observed": {
+          "min": null,
+          "max": 15.0
+        },
+        "baseline": null,
+        "decision": "observed_only",
+        "evidence": "с. 2: трейл дистанция S (не более 15 км",
+        "fragment": "трейл дистанция S (не более 15 км",
+        "page": 2,
+        "slot_id": 2,
+        "slot_km": 14,
+        "slot_audience": "adult"
+      },
+      {
+        "field": "time_limit_min",
+        "subject": "S · около 14 км",
+        "observed": 240,
+        "baseline": 240,
+        "decision": "unchanged",
+        "evidence": "с. 4: Лимит времени на прохождение дистанций: XS — 2 ч., S — 4 ч.",
+        "fragment": "Лимит времени на прохождение дистанций: XS — 2 ч., S — 4 ч.",
+        "page": 4,
+        "slot_id": 2,
+        "slot_km": 14,
+        "slot_audience": "adult"
+      },
+      {
+        "field": "distance_bound_km",
+        "subject": "M · около 23 км",
+        "observed": {
+          "min": null,
+          "max": 24.0
+        },
+        "baseline": null,
+        "decision": "observed_only",
+        "evidence": "с. 2: трейл дистанция M (не более 24 км",
+        "fragment": "трейл дистанция M (не более 24 км",
+        "page": 2,
+        "slot_id": 3,
+        "slot_km": 23,
+        "slot_audience": "adult"
+      },
+      {
+        "field": "time_limit_min",
+        "subject": "M · около 23 км",
+        "observed": 360,
+        "baseline": 360,
+        "decision": "unchanged",
+        "evidence": "с. 4: Лимит времени на прохождение дистанций: XS — 2 ч., S — 4 ч., M — 6 ч.",
+        "fragment": "Лимит времени на прохождение дистанций: XS — 2 ч., S — 4 ч., M — 6 ч.",
+        "page": 4,
+        "slot_id": 3,
+        "slot_km": 23,
+        "slot_audience": "adult"
+      },
+      {
+        "field": "distance_bound_km",
+        "subject": "L · около 42 км",
+        "observed": {
+          "min": null,
+          "max": 44.0
+        },
+        "baseline": null,
+        "decision": "observed_only",
+        "evidence": "с. 2: трейл дистанция L (не более 44 км",
+        "fragment": "трейл дистанция L (не более 44 км",
+        "page": 2,
+        "slot_id": 4,
+        "slot_km": 42,
+        "slot_audience": "adult"
+      },
+      {
+        "field": "time_limit_min",
+        "subject": "L · около 42 км",
+        "observed": 480,
+        "baseline": null,
+        "decision": "candidate",
+        "evidence": "с. 4: Лимит времени на прохождение дистанций: XS — 2 ч., S — 4 ч., M — 6 ч., L — 8 ч.",
+        "fragment": "Лимит времени на прохождение дистанций: XS — 2 ч., S — 4 ч., M — 6 ч., L — 8 ч.",
+        "page": 4,
+        "slot_id": 4,
+        "slot_km": 42,
+        "slot_audience": "adult"
+      }
+    ]
+  },
+  {
+    "race_id": "67",
+    "url": "https://goldenultra.ru/files/regulations/zv_regulation_2027.pdf",
+    "sha256": "559cd3b4a01dedb6bf9a722c1ba5465ffceb20e649b2a72f3040bd7abf12b30a",
+    "edition": "559cd3b4a01dedb6bf9a722c1ba5465ffceb20e649b2a72f3040bd7abf12b30a",
+    "kind": "offline_cached_documents",
+    "fields": [
+      {
+        "field": "distances_km",
+        "subject": "event",
+        "observed": [
+          10.0,
+          20.0,
+          30.0
+        ],
+        "baseline": [
+          10,
+          20,
+          30
+        ],
+        "decision": "unchanged",
+        "evidence": "с. 1: 3.4. Дистанции: 30 km, 20 km, 10 km. ",
+        "fragment": "3.4. Дистанции: 30 km, 20 km, 10 km. ",
+        "page": 1
+      }
+    ]
+  },
+  {
+    "race_id": "72",
+    "url": "https://goldenultra.ru/files/regulations/owl27_regulation.pdf",
+    "sha256": "0fe1ba5ee5a3bed43b8e2b86fe65749f03282b805b848516155f7fcf04c23953",
+    "edition": "0fe1ba5ee5a3bed43b8e2b86fe65749f03282b805b848516155f7fcf04c23953",
+    "kind": "offline_cached_documents",
+    "fields": [
+      {
+        "field": "km",
+        "subject": "3 км",
+        "observed": 3.0,
+        "baseline": 3,
+        "decision": "unchanged",
+        "evidence": "с. 1: Полет ласточки 3К - 3 км",
+        "fragment": "Полет ласточки 3К - 3 км",
+        "page": 1,
+        "slot_id": 1,
+        "slot_km": 3,
+        "slot_audience": "adult"
+      },
+      {
+        "field": "km",
+        "subject": "26.3 км",
+        "observed": 26.3,
+        "baseline": 26.3,
+        "decision": "unchanged",
+        "evidence": "с. 1: 20К - 26,3 км",
+        "fragment": "20К - 26,3 км",
+        "page": 1,
+        "slot_id": 2,
+        "slot_km": 26.3,
+        "slot_audience": "adult"
+      },
+      {
+        "field": "km",
+        "subject": "57.1 км",
+        "observed": 57.1,
+        "baseline": 57.1,
+        "decision": "unchanged",
+        "evidence": "с. 1: 50К - 57,1 км",
+        "fragment": "50К - 57,1 км",
+        "page": 1,
+        "slot_id": 3,
+        "slot_km": 57.1,
+        "slot_audience": "adult"
+      }
+    ]
+  },
+  {
+    "race_id": "76",
+    "url": "https://goldenultra.ru/files/regulations/vmr_regulation_27.pdf",
+    "sha256": "73af2ac7b7e18d5e46f05c8443d2b2b7643a8fd0a6eb6d5774178a163849f80f",
+    "edition": "73af2ac7b7e18d5e46f05c8443d2b2b7643a8fd0a6eb6d5774178a163849f80f",
+    "kind": "offline_cached_documents",
+    "fields": [
+      {
+        "field": "km",
+        "subject": "Karelia Fun Run · 1 км",
+        "observed": 1.0,
+        "baseline": 1,
+        "decision": "unchanged",
+        "evidence": "с. 2: Карелия Веселый забег (Karelia Fun Run) - 1 км",
+        "fragment": "Карелия Веселый забег (Karelia Fun Run) - 1 км",
+        "page": 2,
+        "slot_id": 1,
+        "slot_km": 1,
+        "slot_audience": "kids"
+      },
+      {
+        "field": "km",
+        "subject": "3 км",
+        "observed": 3.0,
+        "baseline": 3,
+        "decision": "unchanged",
+        "evidence": "с. 2: Карелия спринт (Karelia Sprint) - 3 км",
+        "fragment": "Карелия спринт (Karelia Sprint) - 3 км",
+        "page": 2,
+        "slot_id": 2,
+        "slot_km": 3,
+        "slot_audience": "kids"
+      },
+      {
+        "field": "km",
+        "subject": "13.2 км",
+        "observed": 13.2,
+        "baseline": 13.2,
+        "decision": "unchanged",
+        "evidence": "с. 2: 14 км - 13,2 км",
+        "fragment": "14 км - 13,2 км",
+        "page": 2,
+        "slot_id": 3,
+        "slot_km": 13.2,
+        "slot_audience": "adult"
+      },
+      {
+        "field": "km",
+        "subject": "44.5 км",
+        "observed": 44.5,
+        "baseline": 44.5,
+        "decision": "unchanged",
+        "evidence": "с. 2: Воттозеро Экстремальный Прорыв (Votto Lake Extreme Breakout) - 44,5 км",
+        "fragment": "Воттозеро Экстремальный Прорыв (Votto Lake Extreme Breakout) - 44,5 км",
+        "page": 2,
+        "slot_id": 4,
+        "slot_km": 44.5,
+        "slot_audience": "adult"
+      },
+      {
+        "field": "km",
+        "subject": "51.4 км",
+        "observed": 51.4,
+        "baseline": 51.4,
+        "decision": "unchanged",
+        "evidence": "с. 2: 55 км - 51,4 км",
+        "fragment": "55 км - 51,4 км",
+        "page": 2,
+        "slot_id": 5,
+        "slot_km": 51.4,
+        "slot_audience": "adult"
+      },
+      {
+        "field": "km",
+        "subject": "64.5 км",
+        "observed": 64.5,
+        "baseline": 64.5,
+        "decision": "unchanged",
+        "evidence": "с. 2: Тишина Воттоваары (Vottovaara Mountain Race Silence) - 64,5 км",
+        "fragment": "Тишина Воттоваары (Vottovaara Mountain Race Silence) - 64,5 км",
+        "page": 2,
+        "slot_id": 6,
+        "slot_km": 64.5,
+        "slot_audience": "adult"
+      },
+      {
+        "field": "km",
+        "subject": "78 км",
+        "observed": 78.0,
+        "baseline": 78,
+        "decision": "unchanged",
+        "evidence": "с. 2: 50 миль - 78 км",
+        "fragment": "50 миль - 78 км",
+        "page": 2,
+        "slot_id": 7,
+        "slot_km": 78,
+        "slot_audience": "adult"
+      },
+      {
+        "field": "km",
+        "subject": "158 км",
+        "observed": 158.0,
+        "baseline": 158,
+        "decision": "unchanged",
+        "evidence": "с. 2: Воттоваара Ультра 100 миль (Vottovaara Mountain Race 100 miles) - 158 км",
+        "fragment": "Воттоваара Ультра 100 миль (Vottovaara Mountain Race 100 miles) - 158 км",
+        "page": 2,
+        "slot_id": 8,
+        "slot_km": 158,
+        "slot_audience": "adult"
+      }
+    ]
+  },
+  {
+    "race_id": "86",
+    "url": "https://docs.google.com/document/d/14B1LuC9FMMmtubtg6TyJoKVE7TzYd6uv/edit?usp=sharing&ouid=116518675824500330081&rtpof=true&sd=true",
+    "sha256": "1ca468c7f99808c0a74dc6b97872055093d2324db879f5fd334ff6c66f84279b",
+    "edition": "1ca468c7f99808c0a74dc6b97872055093d2324db879f5fd334ff6c66f84279b",
+    "kind": "offline_cached_documents",
+    "fields": [
+      {
+        "field": "time_limit_min",
+        "subject": "3 км",
+        "observed": 40,
+        "baseline": null,
+        "decision": "candidate",
+        "evidence": "Общее контрольное время: 10 км – 2 часа, 22 км – 4,5 часа, 3 км – 40 мин.",
+        "fragment": "Общее контрольное время: 10 км – 2 часа, 22 км – 4,5 часа, 3 км – 40 мин.",
+        "page": null,
+        "slot_id": 1,
+        "slot_km": 3,
+        "slot_audience": "adult"
+      },
+      {
+        "field": "time_limit_min",
+        "subject": "10 км",
+        "observed": 120,
+        "baseline": null,
+        "decision": "candidate",
+        "evidence": "Общее контрольное время: 10 км – 2 часа",
+        "fragment": "Общее контрольное время: 10 км – 2 часа",
+        "page": null,
+        "slot_id": 2,
+        "slot_km": 10,
+        "slot_audience": "adult"
+      },
+      {
+        "field": "time_limit_min",
+        "subject": "22 км",
+        "observed": 270,
+        "baseline": null,
+        "decision": "candidate",
+        "evidence": "Общее контрольное время: 10 км – 2 часа, 22 км – 4,5 часа",
+        "fragment": "Общее контрольное время: 10 км – 2 часа, 22 км – 4,5 часа",
+        "page": null,
+        "slot_id": 3,
+        "slot_km": 22,
+        "slot_audience": "adult"
+      }
+    ]
+  },
+  {
+    "race_id": "116",
+    "url": "https://reg.russiarunning.com/file/3aec38fa-59da-4f10-a53c-7f097fa3d4ef/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20Novgorod%20ICE-2027.pdf/download",
+    "sha256": "3d4b2320c7b6af5e29db00d23cf4a0420ea93ab5c926bd6faf6af3ed2109563c",
+    "edition": "3d4b2320c7b6af5e29db00d23cf4a0420ea93ab5c926bd6faf6af3ed2109563c",
+    "kind": "offline_cached_documents",
+    "fields": []
+  }
+]
