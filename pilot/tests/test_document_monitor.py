@@ -1,0 +1,194 @@
+from copy import deepcopy
+from io import BytesIO
+import json
+from unittest import TestCase
+from unittest.mock import patch
+from zipfile import ZipFile
+
+from pilot.check_sources import Source,make_field
+from pilot.document_links import clean_url,page_links,rr_link,parse_document_page
+from pilot.document_monitor import update,validate,compact,extract,document_key,allowed_url
+from pilot.review_queue import classify_field,fingerprint,field_observations,update_queue
+
+
+VALID='Snow Valley 2027. Дата проведения мероприятия: 1 мая 2027 года. '+('Правила соревнования. '*20)
+
+
+class DocumentControls(TestCase):
+    def setUp(self):
+        self.url='https://example.org/rules.pdf'
+        self.base={'Snow Valley':dict(id=900,name='Snow Valley',links=['https://example.org/event'],
+                       regulation_url=self.url,slots=[],dates=['2027-05-01']*2)}
+        self.sources=[Source('official-900','Snow Valley','https://example.org/event','text/html',None,('date_range',)),
+                      Source('regulation-900','Snow Valley',self.url,'application/pdf',None,('regulation_revision',))]
+        self.responses={self.url:VALID.encode()};self.calls=[]
+
+    def loader(self,url,hosts):
+        self.calls.append(url);data=self.responses[url]
+        if isinstance(data,Exception):raise data
+        return data,'text/plain'
+
+    def report(self,links=None,stamp='2026-12-07T09:00:00Z',trigger='morning'):
+        rows=[]
+        for source in self.sources:
+            fields=([make_field('regulation_links',[dict(url=u,label='Положение') for u in (links if links is not None else [self.url])],None,'links')]
+                    if source.key.startswith('official') else [make_field('slot_start','2027-05-01 09:00','2027-05-01 09:00','old facts')])
+            rows.append(dict(source=source.key,race=source.race,url=source.url,fields=fields,checked_at=stamp))
+        return dict(sources=rows,day='2026-12-07',snapshot='test',status='complete',trigger=trigger)
+
+    def run_monitor(self,report,old=None,decisions=None):
+        with patch('pilot.document_monitor.configured_sources',return_value=self.sources),patch('pilot.document_monitor.reviewed_regulations',return_value={}):
+            return update(report,self.base,old or {},decisions or {},loader=self.loader)
+
+    def test_only_explicit_event_regulations_are_discovered_and_deduplicated(self):
+        html='<a href="/rules.pdf">Положение 2027</a><a href="/rules.pdf#page=3">Положение</a>' \
+             '<a href="/insurance.pdf">Положение о страховании</a><a href="http://bad.test/x">Положение</a>' \
+             '<footer><a href="/other.pdf">Положение</a></footer><a href="/schedule.pdf">Расписание</a>'
+        self.assertEqual(page_links(html,'https://example.org/event'),[dict(url=self.url,label='Положение')])
+        self.assertEqual(rr_link(dict(termsFileCode='bad',termsFilePath='rules.pdf')),[])
+        with self.assertRaises(ValueError):clean_url('https://user:pass@example.org/rules')
+        with self.assertRaises(ValueError):allowed_url('https://127.0.0.1/private',{'example.org'})
+        with self.assertRaises(ValueError):allowed_url('https://new-host.test/rules',{'example.org'})
+
+    def test_file_identity_ignores_rr_filename_and_google_download_aliases(self):
+        code='12345678-1234-1234-1234-123456789abc'
+        self.assertEqual(document_key(f'https://reg.russiarunning.com/file/{code}/old.pdf/download'),
+                         document_key(f'https://reg.russiarunning.com/file/{code}/new.docx/download'))
+        self.assertEqual(document_key('https://drive.google.com/file/d/test-id/preview'),
+                         document_key('https://drive.usercontent.google.com/download?id=test-id&export=download'))
+
+    def test_embedded_google_document_is_discovered_without_trusting_filename_year(self):
+        event=dict(url='https://example.org/rules',identity='Положение FTR2027',embedded=True)
+        html='<title>Положение FTR2027</title><iframe src="https://drive.google.com/file/d/abc/preview"></iframe>'
+        fields=parse_document_page(html,self.base,event=event)
+        self.assertEqual(fields[0]['observed'][0]['url'],'https://drive.google.com/file/d/abc/preview')
+        with self.assertRaises(ValueError):parse_document_page(html+'<iframe src="https://drive.google.com/file/d/other/preview"></iframe>',self.base,event=event)
+        self.assertIn('%20',clean_url('/Положение 2027.pdf','https://example.org'))
+
+    def test_season_is_not_taken_from_filename_legal_references_or_tariffs(self):
+        aliases=[compact('Snow Valley')]
+        self.assertEqual(validate(VALID,aliases)['validation'],'valid')
+        self.assertEqual(validate(VALID.replace('Snow Valley','Another race'),aliases)['validation'],'identity_unconfirmed')
+        text=VALID.replace('2027','2026')+'Приказ 2027. Стоимость с 01.01.2027.'
+        self.assertEqual(validate(text,aliases)['validation'],'wrong_season')
+        self.assertEqual(validate('scanned page',aliases)['validation'],'needs_ocr')
+        text='Snow Valley. '+('Правила соревнования. '*20)+'Стоимость до 2027.'
+        self.assertEqual(validate(text,aliases)['validation'],'season_unconfirmed')
+        self.assertEqual(validate(VALID.replace('Дата проведения мероприятия: 1 мая 2027','Дата проведения мероприятия: 1 мая 2026'),aliases)['validation'],'season_unconfirmed')
+
+    def test_year_inside_the_title_and_editorial_date_before_it(self):
+        text='Редакция от 28.07.2026. FTR Alol Ultra Trail 2027 Unreal. '+('Правила соревнования. '*20)
+        self.assertEqual(validate(text,[compact('Alol Ultra Trail Unreal')])['validation'],'valid')
+
+    def test_error_or_old_season_never_replaces_reference_or_last_good(self):
+        first=self.run_monitor(self.report())
+        self.responses[self.url]=TimeoutError('read timeout')
+        report=self.report(stamp='2026-12-07T10:00:00Z');failed=self.run_monitor(report,first)
+        self.assertEqual(first['races']['900']['last_good'],failed['races']['900']['last_good'])
+        self.assertEqual(first['races']['900']['reference'],failed['races']['900']['reference'])
+        self.assertFalse(report['sources'][1]['regulation_current'])
+        self.assertFalse(any(f['field']=='slot_start' for f in report['sources'][1]['fields']))
+        self.responses[self.url]=VALID.replace('2027','2026').encode()
+        wrong=self.run_monitor(self.report(stamp='2026-12-07T11:00:00Z'),failed)
+        self.assertEqual(wrong['races']['900']['latest'][self.url]['validation'],'wrong_season')
+        self.assertEqual(first['races']['900']['last_good'],wrong['races']['900']['last_good'])
+
+    def test_initial_failed_download_does_not_create_a_fake_reference(self):
+        self.responses[self.url]=TimeoutError('timeout')
+        first=self.run_monitor(self.report());self.assertFalse(first['races']['900']['reference'])
+        self.responses[self.url]=VALID.encode()
+        second=self.run_monitor(self.report(stamp='2026-12-07T10:00:00Z'),first)
+        self.assertFalse(second['races']['900']['changes'])
+
+    def test_new_link_stops_facts_from_old_available_pdf_even_on_first_run(self):
+        new='https://example.org/new.pdf';self.responses[new]=VALID.encode()
+        report=self.report([new]);state=self.run_monitor(report)
+        self.assertFalse(report['sources'][1]['regulation_current'])
+        fields=report['sources'][1]['fields']
+        self.assertEqual(sum(f['field']=='regulation_changes' for f in fields),1)
+        self.assertFalse(any(f['field']=='slot_start' for f in fields))
+        self.assertIn('new_links',state['races']['900']['changes'])
+        lost=self.report([],stamp='2026-12-07T11:00:00Z')
+        self.run_monitor(lost,state)
+        self.assertFalse(lost['sources'][1]['regulation_current'])
+
+    def test_same_url_changed_bytes_create_one_persistent_revision_question(self):
+        first=self.run_monitor(self.report());self.responses[self.url]=(VALID+'Новый маршрут.').encode()
+        report=self.report(stamp='2026-12-07T10:00:00Z');second=self.run_monitor(report,first)
+        self.assertIn('editions',second['races']['900']['changes'])
+        third=self.run_monitor(self.report(stamp='2026-12-07T11:00:00Z'),second)
+        self.assertEqual(second['races']['900']['changes'],third['races']['900']['changes'])
+        self.assertEqual(len(third['history']),len(second['history']))
+
+    def test_exact_dismissal_is_quiet_until_content_or_links_change(self):
+        first=self.run_monitor(self.report());self.responses[self.url]=VALID.replace('2027','2026').encode()
+        report=self.report(stamp='2026-12-07T10:00:00Z');second=self.run_monitor(report,first)
+        field=next(f for r in report['sources'] for f in r['fields'] if f['field']=='regulation_changes')
+        key=classify_field(field,900)[0];revision=fingerprint([{},[fingerprint(field['observed'])]])
+        decisions={key:dict(outcome='dismiss',revision=revision)}
+        accepted=self.run_monitor(self.report(stamp='2026-12-07T11:00:00Z'),second,decisions)
+        again=self.run_monitor(self.report(stamp='2026-12-07T12:00:00Z'),accepted,decisions)
+        self.assertFalse(again['races']['900']['changes'])
+        self.assertEqual(again['races']['900']['last_good'],first['races']['900']['last_good'])
+        self.responses[self.url]+=b' Changed.'
+        newer=self.run_monitor(self.report(stamp='2026-12-07T13:00:00Z'),again,decisions)
+        self.assertTrue(newer['races']['900']['changes'])
+
+    def test_evening_retries_only_failed_documents_without_refreshing_good_timestamps(self):
+        new='https://example.org/second.pdf';self.responses[new]=TimeoutError('timeout')
+        first=self.run_monitor(self.report([self.url,new]));self.calls=[]
+        self.responses[new]=VALID.encode()
+        second=self.run_monitor(self.report([self.url,new],stamp='2026-12-07T18:00:00Z',trigger='evening'),first)
+        self.assertEqual(self.calls,[new])
+        self.assertEqual(second['races']['900']['latest'][self.url]['checked_at'],first['races']['900']['latest'][self.url]['checked_at'])
+
+    def test_html_style_changes_do_not_change_semantic_edition(self):
+        a='<html><style>red</style><h1>Snow Valley 2027</h1><p>'+VALID+'</p></html>'
+        b=a.replace('red','blue')
+        from pilot.document_monitor import inspect
+        x=inspect(self.url,set(),[compact('Snow Valley')],lambda *args:(a.encode(),'text/html'))
+        y=inspect(self.url,set(),[compact('Snow Valley')],lambda *args:(b.encode(),'text/html'))
+        self.assertNotEqual(x['sha256'],y['sha256']);self.assertEqual(x['edition'],y['edition'])
+        a=a.replace('</html>','<a href="/old-track">Трек</a></html>')
+        b=a.replace('/old-track','/new-track')
+        x=inspect(self.url,set(),[compact('Snow Valley')],lambda *args:(a.encode(),'text/html'))
+        y=inspect(self.url,set(),[compact('Snow Valley')],lambda *args:(b.encode(),'text/html'))
+        self.assertNotEqual(x['edition'],y['edition'])
+
+    def test_word_is_read_without_macros_and_oversized_xml_is_rejected(self):
+        stream=BytesIO()
+        with ZipFile(stream,'w') as archive:archive.writestr('word/document.xml','<w:document xmlns:w="urn:word"><w:p><w:t>Snow Valley 2027</w:t></w:p></w:document>')
+        self.assertIn('Snow Valley',extract(stream.getvalue(),'application/octet-stream')[0])
+        with self.assertRaises(ValueError):extract(b'<error>502</error>','application/octet-stream')
+        stream=BytesIO()
+        with ZipFile(stream,'w') as archive:archive.writestr('word/document.xml','x'*2_000_001)
+        with self.assertRaises(ValueError):extract(stream.getvalue(),'application/octet-stream')
+
+    def test_html_200_server_error_is_retryable_and_does_not_replace_data(self):
+        from pilot.document_monitor import TemporaryDocumentError
+        with self.assertRaises(TemporaryDocumentError):extract(b'<html><h1>502 Bad Gateway</h1></html>','text/html')
+        first=self.run_monitor(self.report());self.responses[self.url]=TemporaryDocumentError('Bad Gateway')
+        second=self.run_monitor(self.report(stamp='2026-12-07T10:00:00Z'),first)
+        self.assertTrue(second['races']['900']['latest'][self.url]['retryable'])
+        self.assertEqual(first['races']['900']['last_good'],second['races']['900']['last_good'])
+
+    def test_grouped_legacy_questions_are_not_duplicated(self):
+        report=self.report();report['sources'][1]['document_monitor_grouped']=True
+        report['sources'][1]['fields']=[make_field('regulation_revision','b'*64,'a'*64,'changed'),
+                                         make_field('regulation_changes',{'editions':[{'url':self.url}]},{},'group')]
+        rows=list(field_observations(report,self.base,{s.key:s for s in self.sources},set()))
+        self.assertEqual([row[1]['field'] for row in rows],['regulation_changes'])
+        initial=deepcopy(report);initial['sources'][1].pop('document_monitor_grouped')
+        initial['sources'][1]['fields']=initial['sources'][1]['fields'][:1]
+        with patch('pilot.review_queue.configured_sources',return_value=self.sources),patch('pilot.review_queue.reviewed_regulations',return_value={}):
+            first,_=update_queue(initial,self.base,{},{});second,_=update_queue(report,self.base,first,{})
+        old_key='900:regulation_revision:event'
+        self.assertEqual(second['entries'][old_key]['status'],'resolved')
+        self.assertEqual(second['entries'][old_key]['resolved_by'],'900:regulation_changes:event')
+
+    def test_bounded_work_eventually_checks_deferred_documents(self):
+        new='https://example.org/second.pdf';self.responses[new]=VALID.encode()
+        with patch('pilot.document_monitor.MAX_DOCUMENTS',1):
+            first=self.run_monitor(self.report([self.url,new]));self.calls=[]
+            second=self.run_monitor(self.report([self.url,new],stamp='2026-12-07T10:00:00Z'),first)
+        self.assertEqual(self.calls,[new]);self.assertIn(self.url,second['races']['900']['last_good'])

@@ -22,6 +22,7 @@ FIELD_NAMES = {
     'season_announcement': 'Анонс сезона',
     'regulation_link': 'Ссылка на новую редакцию положения',
     'course_changes': 'Изменения дистанций и вариантов',
+    'regulation_changes': 'Изменения и проверка положений',
 }
 DISCOVERY_SECTIONS = {
     'new': 'Новые старты', 'date_conflict': 'Расхождения у известных стартов', 'ambiguous': 'Неоднозначные совпадения',
@@ -190,6 +191,9 @@ def field_observations(report, baselines, configured, verified_documents):
             continue
         race = baselines[name]
         for field in result.get('fields', ()):
+            if (result.get('document_monitor_grouped') and field['field'] in ('regulation_link','regulation_revision')
+                    and field['decision'] in ('candidate','review')):
+                continue  # One consolidated, revision-specific question per event.
             if field['field'] == 'price_rub' and 'price_rub' not in source.checks:
                 continue
             classified = classify_field(field, race['id'])
@@ -277,6 +281,11 @@ def update_queue(report, baselines, previous, decisions):
         if current:
             entries[key] = current
             fresh.add(key)
+    consolidated={item['race_id']:key for key,item in entries.items()
+                  if key in fresh and item['field']=='regulation_changes'}
+    for key,item in list(entries.items()):
+        if item['field'] in ('regulation_link','regulation_revision') and item['race_id'] in consolidated:
+            entries[key]=dict(item,status='resolved',resolved_by=consolidated[item['race_id']])
     # Editorial decisions remain possible during an outage. They do not make
     # an old observation fresh, so the draft still needs a new source response.
     for key, item in list(entries.items()):

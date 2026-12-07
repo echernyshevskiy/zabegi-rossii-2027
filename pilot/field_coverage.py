@@ -15,7 +15,8 @@ GROUP = {'date_range': 'dates', 'distances_km': 'distances', 'km': 'distances',
          'lineup': 'distances',
          'course_inventory': 'distances', 'course_changes': 'distances',
          'price_rub': 'prices', 'registration': 'registration', 'slot_start': 'times',
-         'regulation_revision': 'regulations', 'regulation_link': 'regulations', 'document_read': 'regulations'}
+          'regulation_revision': 'regulations', 'regulation_link': 'regulations', 'document_read': 'regulations',
+          'regulation_changes': 'regulations'}
 LABELS = {'fresh': 'Подтверждено', 'partial': 'Частично', 'stale': 'Давно',
           'unconfirmed': 'Нет подтверждений', 'unmonitored': 'Нет автоматики',
           'missing': 'Нет данных', 'review': 'Расхождение', 'read': 'Файл прочитан', 'matched': 'Сопоставлено'}

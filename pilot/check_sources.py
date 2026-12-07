@@ -651,6 +651,8 @@ def parse_russiarunning_api(data, baseline, *, code, course_map=None, now=None):
     if any(not day.startswith('2027-') for day in dates) or dates[0] > dates[1]:
         raise SourceError('RussiaRunning event dates are inconsistent with the season')
     fields = [make_field('date_range', dates, baseline['dates'], f'{code}: beginDate / endDate')]
+    from pilot.document_links import rr_link
+    fields.append(make_field('regulation_links',rr_link(payload),None,'Ссылки на положения в ответе площадки'))
     document = reviewed_regulations().get(str(baseline.get('id')), {})
     expected = document.get('url', '')
     expected_code = re.search(r'/file/([^/]+)/', expected)
@@ -1349,6 +1351,7 @@ def load_baselines():
 
 def configured_sources(baselines):
     from pilot.official_pages import parse_page, parse_hero_city
+    from pilot.document_links import parse_document_page
     names = {race['id']: name for name, race in baselines.items()}
     russiarunning = (
         russiarunning_api_source(event.get('key', f'russiarunning-{key}'), names[int(key)], event['code'],
@@ -1421,8 +1424,13 @@ def configured_sources(baselines):
                partial(parse_hero_city,event=event),('date_range',))
         for key,event in SOURCE_REGISTRY.get('hero_api_events',{}).items() if int(key) in names
     )
+    document_pages=(
+        Source(f'document-page-{key}',names[int(key)],event['url'],'text/html',
+               partial(parse_document_page,event=event),('regulation_links',),timeout=40,connect_timeout=15)
+        for key,event in SOURCE_REGISTRY.get('document_pages',{}).items() if int(key) in names
+    )
     return (*SOURCES, *russiarunning, *regulations, *myrace, *community, *hero_cities, *tariffs, *programmes,
-            *toplist, *hard_calendar, *watches, *official, *hero_api)
+            *toplist, *hard_calendar, *watches, *official, *hero_api, *document_pages)
 
 
 def fetch_remote(source, opener):
@@ -1515,7 +1523,7 @@ def source_checks(source, result):
 def snapshot_signature():
     paths = ('work/races.txt', 'work/race_details.json', 'work/course_data.py',
              'pilot/source_registry.json', 'pilot/check_sources.py', 'pilot/official_pages.py',
-             'pilot/course_matching.py', 'pilot/course_reviews.json')
+             'pilot/course_matching.py', 'pilot/course_reviews.json', 'pilot/document_links.py', 'pilot/document_monitor.py')
     return hashlib.sha256(b''.join(hashlib.sha256((ROOT / path).read_bytes()).digest() for path in paths)).hexdigest()
 
 
@@ -1552,6 +1560,11 @@ def check_source(source, baseline, fixture_dir, *, shared=None):
         result['sha256'] = hashlib.sha256(data).hexdigest()
         stage = 'parse'
         result['fields'] = source.parse(data, baseline)
+        if (source.race is not None and source.media_type=='text/html'
+                and not any(f['field']=='regulation_links' for f in result['fields'])):
+            from pilot.document_links import page_links
+            result['fields'].append(make_field('regulation_links',page_links(data,source.url),None,
+                                               'Явно подписанные ссылки на положения'))
     except SOURCE_EXCEPTIONS as error:
         result['error_phase'] = stage
         result['error'] = normalize(str(error))[:240]
@@ -1631,7 +1644,8 @@ def run(fixture_dir=None, *, previous=None, trigger='manual'):
         else:
             results.append(current)
     invalidate_superseded_documents(results, baselines, sources)
-    decisions = Counter(field['decision'] for result in results for field in result.get('fields', ()))
+    decisions = Counter(field['decision'] for result in results for field in result.get('fields', ())
+                        if field['field']!='regulation_links')
     coverage = {
         'catalog_races': len(baselines),
         'monitored_races': len({source.race for source in sources if source.race}),

@@ -1,0 +1,381 @@
+"""Persist regulation links, editions and conservative event/season validation.
+
+This monitor never publishes facts or replaces catalogue data. It adds one
+revision-specific editorial question per race and gates superseded documents.
+"""
+
+import argparse
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from copy import deepcopy
+from datetime import datetime, timezone, timedelta
+import gzip
+from hashlib import sha256
+from io import BytesIO
+import json
+from pathlib import Path
+import re
+import shutil
+import subprocess
+import tempfile
+from urllib.error import HTTPError
+from urllib.parse import quote, urlsplit, parse_qs, urlunsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
+from xml.etree import ElementTree
+from zipfile import ZipFile
+
+from bs4 import BeautifulSoup
+from pypdf import PdfReader
+
+from pilot.check_sources import (MAX_BYTES, ROOT, SOURCE_REGISTRY, configured_sources,
+                                 is_temporary, make_field, reviewed_regulations, unavailable_field)
+from pilot.document_links import clean_url
+from pilot.review_queue import classify_field, fingerprint, safe_link, table_cell
+
+MAX_PAGES=30
+MAX_DOCUMENTS=120
+CLOUD_HOSTS={'disk.yandex.ru','cloud-api.yandex.net','docs.google.com','drive.google.com','drive.usercontent.google.com'}
+
+
+class TemporaryDocumentError(ValueError):
+    pass
+
+
+def compact(text):
+    return ''.join(c for c in text.casefold().replace('ё','е') if c.isalnum())
+
+
+def document_key(url):
+    p=urlsplit(clean_url(url));host=p.hostname.removeprefix('www.')
+    if host in ('reg.russiarunning.com','events.run-rus.com'):
+        if match:=re.match(r'/file/([0-9a-f-]{36})/',p.path,re.I):return 'rr:'+match[1].casefold()
+    if host in ('docs.google.com','drive.google.com'):
+        if match:=re.search(r'/(?:document|file)/d/([\w-]+)',p.path):return 'google:'+match[1]
+    if host in ('drive.google.com','drive.usercontent.google.com'):
+        ids=parse_qs(p.query).get('id',[])
+        if len(ids)==1 and re.fullmatch(r'[\w-]+',ids[0]):return 'google:'+ids[0]
+    return urlunsplit(('https',host,p.path,p.query,''))
+
+
+def allowed_url(url,hosts):
+    p=urlsplit(clean_url(url));host=p.hostname
+    if (host not in hosts and not any(host.endswith('.'+h.removeprefix('www.')) for h in hosts if h)
+            and host not in CLOUD_HOSTS and not host.endswith('.yandex.net')
+            and not host.endswith('.googleusercontent.com')):
+        raise ValueError('New document host requires review')
+    return p.geturl()
+
+
+class SafeRedirect(HTTPRedirectHandler):
+    def __init__(self,hosts):self.hosts=hosts
+    def redirect_request(self,request,fp,code,msg,headers,newurl):
+        allowed_url(newurl,self.hosts)
+        return super().redirect_request(request,fp,code,msg,headers,newurl)
+
+
+def download(url,hosts):
+    opener=build_opener(SafeRedirect(hosts))
+    def read(target):
+        allowed_url(target,hosts)
+        with opener.open(Request(target,headers={'User-Agent':'PowerOfRunningCalendarRegulations/1.0'}),timeout=20) as response:
+            raw=response.read(MAX_BYTES+1)
+            if not raw or len(raw)>MAX_BYTES:raise ValueError('Empty or oversized document')
+            if response.headers.get('Content-Encoding')=='gzip':
+                with gzip.GzipFile(fileobj=BytesIO(raw)) as compressed:raw=compressed.read(MAX_BYTES+1)
+            if not raw or len(raw)>MAX_BYTES:raise ValueError('Empty or oversized decoded document')
+            return raw,response.headers.get_content_type()
+    parsed=urlsplit(url)
+    if parsed.hostname=='disk.yandex.ru' and re.match(r'/[id]/',parsed.path):
+        raw,_=read('https://cloud-api.yandex.net/v1/disk/public/resources/download?public_key='+quote(url,safe=''))
+        url=json.loads(raw)['href']
+    elif parsed.hostname=='docs.google.com' and (match:=re.search(r'/document/d/([\w-]+)',parsed.path)):
+        url=f'https://docs.google.com/document/d/{match[1]}/export?format=txt'
+    elif parsed.hostname=='drive.google.com' and (match:=re.search(r'/file/d/([\w-]+)',parsed.path)):
+        url=f'https://drive.usercontent.google.com/download?id={match[1]}&export=download'
+    return read(url)
+
+
+def extract(data,mime):
+    if data.startswith(b'%PDF-'):
+        pdf=PdfReader(BytesIO(data))
+        if pdf.is_encrypted:raise ValueError('Encrypted regulation requires manual reading')
+        text='\n'.join(page.extract_text(extraction_mode='layout') or '' for page in pdf.pages[:MAX_PAGES])
+        return text,dict(format='pdf',pages=len(pdf.pages),extracted_pages=min(MAX_PAGES,len(pdf.pages)))
+    if data.startswith(b'PK'):
+        with ZipFile(BytesIO(data)) as archive:
+            info=archive.getinfo('word/document.xml')
+            if info.file_size>2_000_000:raise ValueError('Oversized Word XML')
+            root=ElementTree.fromstring(archive.read(info))
+            text='\n'.join(''.join(node.itertext()) for node in root.iter() if node.tag.endswith('}p'))
+        return text,dict(format='docx')
+    if data.startswith(bytes.fromhex('d0cf11e0a1b11ae1')):
+        if not shutil.which('antiword'):raise ValueError('Legacy DOC reader is unavailable')
+        with tempfile.TemporaryDirectory() as folder:
+            path=Path(folder)/'rules.doc';path.write_bytes(data)
+            text=subprocess.run(['antiword','-m','UTF-8.txt',str(path)],capture_output=True,check=True,timeout=20).stdout.decode('utf-8')
+        return text,dict(format='doc')
+    if mime=='text/html' or data.lstrip().lower().startswith((b'<!doctype html',b'<html')):
+        page=BeautifulSoup(data,'html.parser')
+        for node in page.select('script,style,template,noscript,nav,footer'):node.decompose()
+        text=page.get_text(' ',strip=True)
+        if len(text)<1500 and re.search(r'bad gateway|service unavailable|temporarily unavailable|\b50[234]\b',text,re.I):
+            raise TemporaryDocumentError('Server returned a temporary HTML error instead of a regulation')
+        links=sorted((a['href'],' '.join(a.get_text(' ',strip=True).split())) for a in page.select('a[href]')
+                     if not a['href'].startswith(('#','mailto:','tel:')))
+        return text,dict(format='html',links_sha256=fingerprint(links))
+    if mime=='text/plain':return data.decode('utf-8-sig'),dict(format='text')
+    raise ValueError('Unsupported document format; response is not a regulation')
+
+
+def aliases_for(race,baselines):
+    aliases=[race['name']]
+    event=SOURCE_REGISTRY.get('myrace_events',{}).get(str(race['id']),{})
+    if event.get('title'):aliases.append(event['title'])
+    quoted=re.findall(r'[«"]([^»"]+)[»"]',race['name'])
+    for label in quoted:
+        # A quoted series name shared by several events is not event identity.
+        if len(compact(label))>=8 and len(label.split())>=2 and sum(label.casefold() in n.casefold() for n in baselines)==1:
+            aliases.append(label)
+    result=[compact(re.sub(r'20\d{2}','',a)) for a in aliases if len(compact(re.sub(r'20\d{2}','',a)))>=8]
+    result.extend(compact(re.sub(r'20\d{2}','',a)) for a in SOURCE_REGISTRY.get('document_identity',{}).get(str(race['id']),{}).get('aliases',[])
+                  if len(compact(re.sub(r'20\d{2}','',a)))>=6)
+    return result
+
+
+def validate(text,aliases):
+    if len(compact(text))<80:return dict(validation='needs_ocr',reason='Нет достаточного читаемого текста; скан не подтверждён')
+    header=text[:12000];chars=[];positions=[]
+    if not re.search(r'положен|регламент|правила|regulations?|\brules\b|условия\s+участия',header[:4000],re.I):
+        return dict(validation='regulation_unconfirmed',reason='В начале документа не найден заголовок положения или правил')
+    for i,c in enumerate(header.casefold().replace('ё','е')):
+        if c.isalnum():chars.append(c);positions.append(i)
+    joined=''.join(chars)
+    year_indices={i for match in re.finditer(r'20\d{2}',joined) for i in range(match.start(),match.end())}
+    identity=''.join(c for i,c in enumerate(chars) if i not in year_indices)
+    identity_positions=[p for i,p in enumerate(positions) if i not in year_indices]
+    matches=[(identity.find(alias),alias) for alias in aliases if alias in identity
+             and identity_positions[identity.find(alias)]<4000]
+    if not matches:return dict(validation='identity_unconfirmed',reason='Название события не найдено в заголовке или вводной части')
+    years=set()
+    for offset,alias in matches:
+        start=identity_positions[offset];end=identity_positions[offset+len(alias)-1]+1
+        years.update(int(y) for y in re.findall(r'20\d{2}',header[start:end]))
+        prefix=header[max(0,start-100):start]
+        if not re.search(r'редакц|утвержд|приказ|согласован',prefix,re.I):
+            years.update(int(y) for y in re.findall(r'\d{1,2}\s+(?:января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)\s+(20\d{2})',prefix,re.I))
+        tail=header[end:end+100]
+        if match:=re.search(r'20\d{2}',tail):
+            before=tail[:match.start()].casefold()
+            if len(before)<=65 and not re.search(r'редакц|утвержд|приказ|стоим|регистр',before):years.add(int(match[0]))
+    for match in re.finditer(r'(?:дат[аы]проведения(?:мероприятия|соревнования)?|срокипроведения|(?:полумарафон|марафон|забег|соревнование|мероприятие)проводится)',joined):
+        tail=joined[match.end():match.end()+130]
+        if year:=re.search(r'20\d{2}',tail):
+            if not re.search(r'регистр|стоим|взнос|приказ|редакц',tail[:year.start()]):years.add(int(year[0]))
+    if years=={2027}:return dict(validation='valid',season=2027,reason='Название и сезон подтверждены по содержимому')
+    if years and 2027 not in years:return dict(validation='wrong_season',seasons=sorted(years),reason='В документе указан другой сезон')
+    return dict(validation='season_unconfirmed',seasons=sorted(years),reason='Сезон отсутствует или противоречив; даты тарифов и имя файла не являются подтверждением')
+
+
+def inspect(url,hosts,aliases,loader=download):
+    data,mime=loader(url,hosts)
+    text,extra=extract(data,mime)
+    info=dict(url=url,sha256=sha256(data).hexdigest(),text_sha256=sha256(' '.join(text.split()).encode()).hexdigest(),
+              title=' '.join(text[:600].split())[:240],**extra,**validate(text,aliases))
+    if extra['format']=='html':info['edition']=fingerprint([info['text_sha256'],extra['links_sha256']])
+    else:info['edition']=info['sha256']
+    return info
+
+
+def snapshots(report,baselines):
+    definitions={s.key:s for s in configured_sources(baselines)};rows={}
+    reviewed=reviewed_regulations()
+    for name,base in baselines.items():
+        race=dict(base,name=name);row=dict(race=race,origins={},urls={},result=None)
+        urls=[base.get('regulation_url'),reviewed.get(str(base['id']),{}).get('url')]
+        urls.extend(u for u in base.get('links',[]) if u and re.search(r'\.(?:pdf|docx?)(?:[?#]|$)',u,re.I))
+        for url in filter(None,urls):
+            try:row['urls'][document_key(url)]=dict(url=clean_url(url),linked=False)
+            except ValueError:pass
+        rows[str(base['id'])]=row
+    for result in report['sources']:
+        source=definitions.get(result['source']);name=result.get('race')
+        if not source or name not in baselines or source.race!=name or source.url!=result['url']:continue
+        row=rows[str(baselines[name]['id'])]
+        if row['result'] is None or ('error' not in result and (
+                'error' in row['result'] or result['source'].startswith('regulation-'))):row['result']=result
+        if 'error' in result:continue
+        fields=[f for f in result.get('fields',[]) if f['field']=='regulation_links' and f['decision']=='observed_only']
+        if len(fields)!=1:continue
+        links={}
+        for link in fields[0]['observed']:
+            try:key=document_key(link['url']);url=clean_url(link['url'])
+            except (ValueError,KeyError):continue
+            links[key]=url;row['urls'][key]=dict(url=url,linked=True)
+        row['origins'][source.key]=links
+    return rows
+
+
+def update(report,baselines,previous,decisions,*,loader=download):
+    if previous and (previous.get('version')!=1 or not isinstance(previous.get('races'),dict)):
+        raise ValueError('Unsupported regulation monitor state')
+    state=deepcopy(previous) if previous else dict(version=1,races={},history=[])
+    if report.get('status')=='skipped':
+        report['document_monitor']=dict(state.get('summary',{}),skipped=True)
+        return state
+    definitions=configured_sources(baselines)
+    hosts={urlsplit(u).hostname for race in baselines.values() for u in race['links'] if u}
+    hosts.update(urlsplit(s.url).hostname for s in definitions)
+    hosts.update({'reg.russiarunning.com','myrace.info','toplist.run'})
+    batches=snapshots(report,baselines);jobs=[];outputs={}
+    now=report.get('document_checked_at') or max((r['checked_at'] for r in report['sources']),default=datetime.now(timezone.utc).isoformat())
+    for rid,batch in batches.items():
+        if not batch['urls'] or batch['result'] is None:continue
+        old=state['races'].get(rid,{})
+        for key,link in batch['urls'].items():
+            saved=old.get('latest',{}).get(key)
+            if (report.get('trigger')=='evening' and old.get('day')==report.get('day')
+                    and old.get('snapshot')==report.get('snapshot') and saved and not saved.get('retryable')):
+                outputs[rid,key]=deepcopy(saved);continue
+            jobs.append((rid,key,link['url'],aliases_for(batch['race'],baselines)))
+    def work(job):
+        rid,key,url,aliases=job
+        try:return rid,key,dict(inspect(url,hosts,aliases,loader),checked_at=now)
+        except Exception as error:
+            if isinstance(error,(KeyboardInterrupt,SystemExit)):raise
+            return rid,key,dict(url=url,validation='error',error=str(error)[:180],retryable=is_temporary(error) or isinstance(error,TemporaryDocumentError),checked_at=now)
+    # Bound work per run; deferred records retain the previous good snapshot.
+    jobs.sort(key=lambda j:state['races'].get(j[0],{}).get('latest',{}).get(j[1],{}).get('checked_at',''))
+    with ThreadPoolExecutor(max_workers=6) as executor:
+        for rid,key,value in executor.map(work,jobs[:MAX_DOCUMENTS]):outputs[rid,key]=value
+    for rid,key,_,_ in jobs[MAX_DOCUMENTS:]:
+        if saved:=state['races'].get(rid,{}).get('latest',{}).get(key):outputs[rid,key]=deepcopy(saved)
+    counts={}
+    for rid,batch in batches.items():
+        current={key:outputs[rid,key] for key in batch['urls'] if (rid,key) in outputs}
+        if not current or batch['result'] is None:continue
+        old=state['races'].get(rid,{})
+        reference=deepcopy(old.get('reference',{}));good=deepcopy(old.get('last_good',{}));changes={}
+        known=set()
+        for url in [batch['race'].get('regulation_url'),reviewed_regulations().get(rid,{}).get('url'),*batch['race'].get('links',[])]:
+            try:
+                if url:known.add(document_key(url))
+            except ValueError:pass
+        for key,info in current.items():
+            kind=info['validation'];counts[kind]=counts.get(kind,0)+1
+            if kind=='valid':good[key]=deepcopy(info)
+            before=reference.get(key)
+            if kind!='valid':changes.setdefault('needs_review',[]).append({k:info[k] for k in ('url','validation','reason','error') if k in info})
+            if before and info.get('edition') and before.get('edition')!=info['edition']:
+                changes.setdefault('editions',[]).append(dict(url=info['url'],before=before.get('edition'),after=info['edition'],validation=kind))
+            elif not before:
+                if key not in known:changes.setdefault('new_links',[]).append(dict(url=info['url'],validation=kind))
+                if kind=='valid':reference[key]=deepcopy(info)
+        origins=deepcopy(old.get('origins',{}))
+        for key,links in batch['origins'].items():
+            before=origins.get(key)
+            if before is not None and set(before)!=set(links):
+                changes.setdefault('links_changed',[]).append(dict(source=key,before=sorted(before.values()),after=sorted(links.values())))
+            origins[key]=links
+        for origin,before in old.get('origins',{}).items():
+            if before and any(r['source']==origin and 'error' in r for r in report['sources']):
+                url=next(r['url'] for r in report['sources'] if r['source']==origin)
+                changes.setdefault('needs_review',[]).append(dict(url=url,validation='current_link_unconfirmed',
+                    reason='Страница, подтверждавшая текущую ссылку, недоступна'))
+        # Keep an unanswered finding until an exact editorial decision, rather
+        # than forgetting a newly discovered URL on the second identical run.
+        for property in ('new_links','links_changed'):
+            if property not in changes and old.get('changes',{}).get(property):changes[property]=deepcopy(old['changes'][property])
+        for values in changes.values():values.sort(key=lambda row:json.dumps(row,sort_keys=True))
+        signature=fingerprint([{
+            key:{k:info.get(k) for k in ('url','edition','validation','reason','error')} for key,info in current.items()},
+            origins,reviewed_regulations().get(rid,{}).get('sha256'),batch['race'].get('regulation_url')])
+        field=make_field('regulation_changes',changes,{},'Контроль ссылок, редакций, названия и сезона положения','event')
+        decision=decisions.get(classify_field(field,int(rid))[0],{})
+        revision=fingerprint([{},[fingerprint(changes)]])
+        dismissed=old.get('dismissed')
+        if decision.get('outcome')=='dismiss' and decision.get('revision')==revision:
+            dismissed=signature
+            reference=deepcopy(current);changes={};field=make_field('regulation_changes',{}, {},'Проверенная редактором редакция','event')
+        elif dismissed==signature:
+            changes={};field=make_field('regulation_changes',{}, {},'Учтённое редактором наблюдение не изменилось','event')
+        entry=dict(race=batch['race']['name'],reference=reference,latest=current,last_good=good,origins=origins,changes=changes,
+                   last_seen=max(info.get('checked_at',now) for info in current.values()),
+                   day=report.get('day'),snapshot=report.get('snapshot'),dismissed=dismissed)
+        state['races'][rid]=entry
+        before_signature=old.get('observation_signature')
+        entry['observation_signature']=signature
+        if before_signature!=signature:
+            state.setdefault('history',[]).append(dict(race_id=int(rid),at=now,
+                before={key:{k:info.get(k) for k in ('url','edition','validation','error')} for key,info in old.get('latest',{}).items()},
+                after={key:{k:info.get(k) for k in ('url','edition','validation','error')} for key,info in current.items()}))
+        for result in report['sources']:
+            if result.get('race')!=batch['race']['name']:continue
+            result['document_monitor_grouped']=True
+            if any(v.get('retryable') for v in current.values()):result['retryable']=True
+            if not result['source'].startswith('regulation-'):continue
+            expected=document_key(result['url']);info=current.get(expected)
+            active={key for links in batch['origins'].values() for key in links}
+            lost_link=any(expected in before and expected not in batch['origins'].get(origin,before)
+                          for origin,before in old.get('origins',{}).items())
+            lost_link |= any(before and origin in batch['origins'] and not batch['origins'][origin]
+                             for origin,before in old.get('origins',{}).items())
+            uncertain_link=any(before and any(r['source']==origin and 'error' in r for r in report['sources'])
+                               for origin,before in old.get('origins',{}).items())
+            if lost_link or uncertain_link or (active and expected not in active) or (info and info['validation']!='valid'):
+                result['regulation_current']=False
+                result['fields']=[unavailable_field('regulation_revision','Положение требует сверки названия, сезона или текущей ссылки')]
+        if changes or old.get('changes'):batch['result']['fields'].append(field)
+    cutoff=datetime.fromisoformat(now)-timedelta(days=90)
+    state['history']=[r for r in state.get('history',[]) if datetime.fromisoformat(r['at'])>=cutoff][-2000:]
+    state['summary']=dict(documents=sum(counts.values()),races=len(state['races']),validation=counts,attempted=min(len(jobs),MAX_DOCUMENTS),
+                          deferred=max(0,len(jobs)-MAX_DOCUMENTS))
+    report['document_monitor']=state['summary']
+    if counts.get('error') and report.get('status')=='complete':report['status']='partial'
+    return state
+
+
+def render(state):
+    lines=['# Контроль положений','','Ссылка, прочитанный файл, название и сезон проверяются отдельно. '
+           'Этот контроль не публикует даты, дистанции или цены. Ошибка сохраняет последний удачный снимок. '
+           'Скан без читаемого текста требует ручной проверки. Решения — по точной ревизии в очереди.',
+           '',f'Сводка последнего прогона: `{json.dumps(state.get("summary",{}),ensure_ascii=False)}`','',
+           '| Забег | Документ | Проверка | Последняя попытка | Последний удачный SHA-256 |', '|---|---|---|---|---|']
+    for rid,row in sorted(state['races'].items(),key=lambda item:int(item[0])):
+        for key,info in row['latest'].items():
+            good=row['last_good'].get(key,{})
+            lines.append('| '+' | '.join([table_cell(row['race']),f'[Документ]({safe_link(info["url"])})',
+                         table_cell(info.get('reason') or info.get('error') or info['validation']),
+                         table_cell(info.get('checked_at',row['last_seen'])),table_cell(good.get('sha256'))])+' |')
+    return '\n'.join(lines)+'\n'
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--report',type=Path,default=Path('.pilot/report.json'))
+    parser.add_argument('--previous',type=Path,default=Path('.pilot/previous-documents.json'))
+    parser.add_argument('--output',type=Path,default=Path('.pilot/documents.json'))
+    args=parser.parse_args()
+    from pilot.check_sources import load_baselines
+    report=json.loads(args.report.read_text(encoding='utf-8'))
+    previous=json.loads(args.previous.read_text(encoding='utf-8')) if args.previous.exists() else {}
+    decisions=json.loads((ROOT/'pilot/review_decisions.json').read_text(encoding='utf-8'))
+    if report.get('input')!='live':raise ValueError('Document network monitor requires a live report')
+    report['document_checked_at']=datetime.now(timezone.utc).isoformat()
+    state=update(report,load_baselines(),previous,decisions)
+    from pilot.check_sources import source_checks
+    definitions={s.key:s for s in configured_sources(load_baselines())}
+    for row in report['sources']:
+        if row.get('regulation_current') is False and row['source'] in definitions:
+            row['checks']=source_checks(definitions[row['source']],row)
+            if 'error' not in row:row['status']='partial'
+    report['decisions']=dict(Counter(f['decision'] for r in report['sources'] for f in r.get('fields',[]) if f['field']!='regulation_links'))
+    report['coverage']['source_status']=dict(Counter(r['status'] for r in report['sources']))
+    report['coverage']['check_status']=dict(Counter(v for r in report['sources'] for v in r.get('checks',{}).values()))
+    args.output.parent.mkdir(parents=True,exist_ok=True)
+    args.output.write_text(json.dumps(state,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    args.output.with_suffix('.md').write_text(render(state),encoding='utf-8')
+    args.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    print(json.dumps(state['summary'],ensure_ascii=False))
+
+
+if __name__=='__main__':main()

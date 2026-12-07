@@ -95,6 +95,9 @@ jobs:
             if git cat-file -e FETCH_HEAD:course-inventory.json; then
               git show FETCH_HEAD:course-inventory.json > .pilot/previous-inventory.json
             fi
+            if git cat-file -e FETCH_HEAD:documents.json; then
+              git show FETCH_HEAD:documents.json > .pilot/previous-documents.json
+            fi
             if git cat-file -e FETCH_HEAD:quality-history.json; then
               git show FETCH_HEAD:quality-history.json > .pilot/previous-quality-history.json
             fi
@@ -102,9 +105,24 @@ jobs:
           else
             printf 'initial\n' > .pilot/review-base.txt
           fi
+      - name: Install legacy Word reader
+        if: steps.saved_queue.outcome == 'success' && !cancelled()
+        continue-on-error: true
+        run: |
+          if ! command -v antiword >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install --no-install-recommends -y antiword
+          fi
+      - name: Check regulation links, editions and event identity
+        id: documents
+        if: steps.saved_queue.outcome == 'success' && !cancelled()
+        timeout-minutes: 10
+        run: |
+          python -m pilot.document_monitor
+          cat .pilot/documents.md >> "$GITHUB_STEP_SUMMARY"
       - name: Prepare the review and a catalog patch
         id: prepare
-        if: steps.saved_queue.outcome == 'success' && !cancelled()
+        if: steps.saved_queue.outcome == 'success' && steps.documents.outcome == 'success' && !cancelled()
         env:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
@@ -125,6 +143,7 @@ jobs:
             !.pilot/previous-freshness.json
             !.pilot/previous-quality-history.json
             !.pilot/previous-inventory.json
+            !.pilot/previous-documents.json
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 30
@@ -167,7 +186,8 @@ jobs:
           cp .pilot/coverage.json .pilot/coverage.md .
           cp .pilot/course-inventory.json .pilot/course-inventory.md .
           cp .pilot/quality-history.json .pilot/quality-history.md .
-          git add -- queue.json README.md freshness.json freshness.md coverage.json coverage.md course-inventory.json course-inventory.md quality-history.json quality-history.md
+          cp .pilot/documents.json .pilot/documents.md .
+          git add -- queue.json README.md freshness.json freshness.md coverage.json coverage.md course-inventory.json course-inventory.md quality-history.json quality-history.md documents.json documents.md
           if jq -e '.input == "live" and .status == "complete"' .pilot/report.json >/dev/null; then
             checked_on="$(jq -er '.day | select(test("^[0-9]{4}-[0-9]{2}-[0-9]{2}$"))' .pilot/report.json)"
             previous_on=''
