@@ -9,7 +9,7 @@ from math import isfinite
 from pathlib import Path
 
 from pilot.catalog_patch import propose_approved
-from pilot.check_sources import MOSCOW, ROOT, configured_sources, load_baselines, price_change_needs_review
+from pilot.check_sources import MOSCOW, ROOT, SOURCE_REGISTRY, configured_sources, load_baselines, price_change_needs_review
 from pilot.field_freshness import render_freshness, update_freshness
 from pilot.review_queue import FIELD_NAMES, render_queue, safe_link, table_cell, update_queue
 
@@ -37,6 +37,23 @@ def price_observations(report, baselines):
     return grouped
 
 
+def tariff_allows_price(report, race, km, price, baselines):
+    race_id = str(baselines[race]['id'])
+    url = SOURCE_REGISTRY.get('tariff_sources', {}).get(race_id)
+    if not url:
+        return True
+    sources = [result for result in report['sources'] if result['source'] == f'tariffs-{race_id}'
+               and result['race'] == race and result['url'] == url and 'error' not in result]
+    if len(sources) != 1:
+        return False
+    day = report.get('day') or datetime.fromisoformat(sources[0]['checked_at']).astimezone(MOSCOW).date().isoformat()
+    prices = [field for field in sources[0].get('fields', ()) if field['field'] == 'tariff_rub'
+              and field.get('slot_km') == km and field['decision'] == 'observed_only']
+    return (len(prices) == 1 and prices[0]['observed'] == price
+            and (prices[0].get('valid_from') is None or prices[0]['valid_from'] <= day)
+            and day <= prices[0].get('valid_through', ''))
+
+
 def propose_prices(report, details, *, queue=None, baselines=None):
     proposed = []
     baselines = load_baselines() if baselines is None else baselines
@@ -52,7 +69,8 @@ def propose_prices(report, details, *, queue=None, baselines=None):
         old, new = field['baseline'], field['observed']
         if (field['decision'] != 'candidate' or type(old) is not int or type(new) is not int
                 or old < 0 or new <= 0 or old == new or slots[0].get('price') != old
-                or price_change_needs_review(old, new)):
+                or price_change_needs_review(old, new)
+                or not tariff_allows_price(report, race, km, new, baselines)):
             continue
         slots[0]['price'] = new
         proposed.append({'race': race, 'km': km, 'old': old, 'new': new,
@@ -106,6 +124,13 @@ def render_summary(report, proposed, run_url='', *, queue=None, blocked=()):
                            f"| {table_cell(item['new'])} | [Источник]({safe_link(item['url'])}) |")
     else:
         summary.append('Подтверждённых изменений для черновика нет.')
+    baselines = load_baselines()
+    tariff_blocked = [f"{race} · {km:g} км" for (race, km), observations in price_observations(report, baselines).items()
+                      for _, field in observations if field['decision'] == 'candidate'
+                      and not tariff_allows_price(report, race, km, field['observed'], baselines)]
+    if tariff_blocked:
+        summary.extend(['', 'Цены ожидают подтверждения действующим тарифом организатора.', '',
+                        *[f"- {table_cell(label)}" for label in tariff_blocked]])
     if blocked:
         summary.extend(['', 'Одобренные записи, где требуется ручная правка или повторная сверка:', '',
                         *[f"- {table_cell(key)}" for key in blocked]])
@@ -127,6 +152,8 @@ def render_summary(report, proposed, run_url='', *, queue=None, blocked=()):
         summary.extend(['', '### Ошибки источников', ''])
         for result in errors:
             message = table_cell(result['error'])
+            if 'elapsed_seconds' in result:
+                message += f". Этап {table_cell(result.get('error_phase', 'download'))}, затрачено {result['elapsed_seconds']} с"
             if result.get('fallback_error'):
                 message += f". Резервная страница также не прочитана ({table_cell(result['fallback_error'])})"
             summary.append(f"- {table_cell(result['source'])}. {message}.")

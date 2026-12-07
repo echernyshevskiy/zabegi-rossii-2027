@@ -1,6 +1,7 @@
 """Compare first-party race sources and discover leads for editorial review."""
 
 import argparse
+import calendar
 import csv
 import hashlib
 import json
@@ -214,6 +215,69 @@ def myrace_prices(page, baseline, expected):
     if prices.keys() != distances.keys():
         raise SourceError('MyRace activity block is incomplete')
     return list(prices.values())
+
+
+def tariff_period(label, previous_end, season):
+    text = normalize(label).casefold()
+    first = re.fullmatch(r'льготная стартовая стоимость: до (\d{2})/(\d{2}) включительно', text)
+    if first and previous_end is None:
+        return None, date(season - 1, int(first[2]), int(first[1]))
+    year_end = re.fullmatch(r'до конца (\d{4}) г\.', text)
+    if year_end and previous_end is not None:
+        return previous_end + timedelta(days=1), date(int(year_end[1]), 12, 31)
+    months = 'январь февраль март апрель май июнь июль август сентябрь октябрь ноябрь декабрь'.split()
+    pattern = '|'.join(months)
+    period = re.fullmatch(rf'({pattern})(?:[-–]({pattern}))? (\d{{4}}) г\.(?: \(до (\d{{2}})\.(\d{{2}})\))?', text)
+    if not period:
+        raise SourceError('Unsupported tariff period')
+    first_month, last_month, year, cutoff_day, cutoff_month = period.groups()
+    year = int(year)
+    first_month = months.index(first_month) + 1
+    last_month = months.index(last_month) + 1 if last_month else first_month
+    start = date(year, first_month, 1)
+    end = date(year, last_month, calendar.monthrange(year, last_month)[1])
+    if cutoff_day:
+        cutoff = date(year, int(cutoff_month), int(cutoff_day))
+        if not start <= cutoff <= end:
+            raise SourceError('Tariff cutoff is outside its period')
+        end = cutoff
+    return start, end
+
+
+def parse_tariff_schedule(data, baseline, *, event, today=None):
+    today = today or datetime.now(MOSCOW).date()
+    page = BeautifulSoup(data, 'html.parser')
+    require_title(visible_text(page), event['title'])
+    labels = list(event['price_slots'])
+    tables = [table for table in page.select('table') if table.select_one('tr')
+              and [visible_text(cell) for cell in table.select_one('tr').find_all(['td', 'th'], recursive=False)][1:]
+              == labels + ['kids']]
+    if len(tables) != 1:
+        raise SourceError('Tariff table cannot be identified uniquely')
+    periods = []
+    previous_end = None
+    for row in tables[0].select('tr')[1:]:
+        cells = [visible_text(cell) for cell in row.find_all(['td', 'th'], recursive=False)]
+        if len(cells) != len(labels) + 2:
+            raise SourceError('Tariff row is incomplete')
+        start, end = tariff_period(cells[0], previous_end, SOURCE_REGISTRY['season'])
+        if (end.year not in (SOURCE_REGISTRY['season'] - 1, SOURCE_REGISTRY['season'])
+                or (start and start > end)
+                or (previous_end and start != previous_end + timedelta(days=1))):
+            raise SourceError('Tariff periods overlap or have a gap')
+        prices = [int(text.replace(' ', '')) if re.fullmatch(r'\d[\d ]*', text) else None
+                  for text in cells[1:]]
+        if any(value is None or value <= 0 for value in prices):
+            raise SourceError('Tariff price is missing or invalid')
+        periods.append((start, end, prices, cells[0]))
+        previous_end = end
+    active = [period for period in periods if (period[0] is None or period[0] <= today) and today <= period[1]]
+    if len(active) != 1:
+        raise SourceError('No unique tariff applies on the check date')
+    start, end, prices, proof = active[0]
+    return [dict(make_field('tariff_rub', price, None, proof, label), slot_km=event['price_slots'][label],
+                 valid_from=start.isoformat() if start else None, valid_through=end.isoformat())
+            for label, price in zip(labels, prices)]
 
 
 def parse_russiarunning(data, baseline):
@@ -863,11 +927,11 @@ SOURCES = (
     Source('russiarunning', 'Арктический марафон', 'https://events.run-rus.com/event/ArcticMarathon_2027',
            'text/html', parse_russiarunning, ('date_range', 'price_rub', 'registration')),
     Source('grut', 'Golden Ring Ultra Trail 100', 'https://goldenultra.ru/grut/ru', 'text/html', parse_grut_page,
-           ('date_range', 'registration'), timeout=45,
+           ('date_range', 'registration'), timeout=90,
            fallback=Source('grut', 'Golden Ring Ultra Trail 100', 'https://video.goldenultra.ru/grut/',
-                           'text/html', parse_grut_mirror, ('date_range',))),
+                           'text/html', parse_grut_mirror, ('date_range',), timeout=60)),
     Source('rules', 'Golden Ring Ultra Trail 100', 'https://goldenultra.ru/files/regulations/grut_regulation.pdf',
-           'application/pdf', parse_grut_rules, ('date_range', 'km', 'ascent_m', 'slot_start'), timeout=45),
+           'application/pdf', parse_grut_rules, ('date_range', 'km', 'ascent_m', 'slot_start'), timeout=90),
     Source('wildtrail', 'Dagestan Wild Trail', 'https://wildtrail.ru/dwt/', 'text/html', parse_wildtrail,
            ('date_range', 'distances_km', 'registration')),
     Source('runningcommunity', 'СберПрайм Московский марафон', COMMUNITY_URL, 'text/html', parse_runningcommunity,
@@ -929,7 +993,12 @@ def configured_sources(baselines):
                partial(parse_heroleague, **event), ('date_range', 'registration_window'))
         for key, event in SOURCE_REGISTRY['heroleague_events'].items() if int(key) in names
     )
-    return (*SOURCES, *russiarunning, *regulations, *myrace, *community, *hero_cities)
+    tariffs = (
+        Source(f'tariffs-{key}', names[int(key)], url, 'text/html',
+               partial(parse_tariff_schedule, event=SOURCE_REGISTRY['myrace_events'][key]), ('tariff_rub',))
+        for key, url in SOURCE_REGISTRY.get('tariff_sources', {}).items() if int(key) in names
+    )
+    return (*SOURCES, *russiarunning, *regulations, *myrace, *community, *hero_cities, *tariffs)
 
 
 def fetch_remote(source, opener):
@@ -1040,23 +1109,31 @@ def check_source(source, baseline, fixture_dir, *, shared=None):
     result = {'source': source.key, 'race': source.race, 'url': source.url,
               'checked_at': datetime.now(timezone.utc).isoformat()}
     opener = build_opener(NoRedirect())
+    started = time.monotonic()
+    stage = 'download'
     try:
         data = shared.result() if shared is not None else fetch(source, opener, fixture_dir)
+        result['download_seconds'] = round(time.monotonic() - started, 3)
         result['sha256'] = hashlib.sha256(data).hexdigest()
+        stage = 'parse'
         result['fields'] = source.parse(data, baseline)
     except SOURCE_EXCEPTIONS as error:
+        result['error_phase'] = stage
         result['error'] = normalize(str(error))[:240]
         result['retryable'] = is_temporary(error)
         if source.fallback and fixture_dir is None:
             try:
                 fallback = source.fallback
+                fallback_started = time.monotonic()
                 data = fetch(fallback, opener, fixture_dir)
+                result['fallback_download_seconds'] = round(time.monotonic() - fallback_started, 3)
                 fields = fallback.parse(data, baseline)
                 result.update(fields=fields, evidence_url=fallback.url, sha256=hashlib.sha256(data).hexdigest(),
                               primary_error=result.pop('error'))
             except SOURCE_EXCEPTIONS as fallback_error:
                 result['fallback_error'] = normalize(str(fallback_error))[:240]
                 result['retryable'] |= is_temporary(fallback_error)
+    result['elapsed_seconds'] = round(time.monotonic() - started, 3)
     result['checks'] = source_checks(source, result)
     result['status'] = ('error' if 'error' in result else
                         'partial' if result.get('primary_error')

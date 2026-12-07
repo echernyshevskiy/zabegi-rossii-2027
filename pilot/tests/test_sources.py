@@ -302,7 +302,7 @@ class SourceChecks(unittest.TestCase):
         self.assertEqual(rejected['status'], 'error')
         self.assertIn('different season', rejected['fallback_error'])
 
-    def test_http_429_is_deferred_and_grut_allows_45_seconds(self):
+    def test_http_429_is_deferred_and_grut_allows_90_seconds(self):
         source = next(source for source in SOURCES if source.key == 'grut')
         opener = Mock()
         opener.open.side_effect = HTTPError(source.url, 429, 'Busy', None, None)
@@ -310,9 +310,10 @@ class SourceChecks(unittest.TestCase):
             with self.assertRaises(HTTPError):
                 fetch_remote(source, opener)
         self.assertEqual(opener.open.call_count, 1)
-        self.assertEqual(opener.open.call_args.kwargs['timeout'], 45)
+        self.assertEqual(opener.open.call_args.kwargs['timeout'], 90)
         delay.assert_not_called()
-        self.assertEqual(next(item for item in SOURCES if item.key == 'rules').timeout, 45)
+        self.assertEqual(next(item for item in SOURCES if item.key == 'rules').timeout, 90)
+        self.assertEqual(source.fallback.timeout, 60)
 
     def test_retry_when_content_length_exposes_truncated_response(self):
         source = SOURCES[0]
