@@ -205,7 +205,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:28:55.581266+00:00",
-      "last_seen": "2026-12-07T13:53:29.549900+00:00",
+      "last_seen": "2026-12-07T17:24:22.570758+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -468,7 +468,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:28:55.581495+00:00",
-      "last_seen": "2026-12-07T13:53:29.550113+00:00",
+      "last_seen": "2026-12-07T17:24:22.570904+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -662,7 +662,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:04.529934+00:00",
-      "last_seen": "2026-12-07T13:53:34.566797+00:00",
+      "last_seen": "2026-12-07T17:24:29.000311+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -798,7 +798,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:05.265547+00:00",
-      "last_seen": "2026-12-07T13:53:35.461196+00:00",
+      "last_seen": "2026-12-07T17:24:29.822690+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -985,7 +985,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:05.349531+00:00",
-      "last_seen": "2026-12-07T13:53:35.848539+00:00",
+      "last_seen": "2026-12-07T17:24:29.969890+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -1308,7 +1308,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:06.099242+00:00",
-      "last_seen": "2026-12-07T13:53:36.313673+00:00",
+      "last_seen": "2026-12-07T17:24:30.396773+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -1437,7 +1437,7 @@
       "race": "Сириус Автодром",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SiriusAutodrom2027",
       "scope": "running_courses",
-      "schema": 2,
+      "schema": 3,
       "reference": [
         {
           "code": "10_km_f",
@@ -1564,12 +1564,12 @@
         {
           "code": "elite_f",
           "name": "Детская элита",
-          "km": 1.6,
+          "km": 1.2,
           "raw_km": 1.6,
           "date": "2027-04-03",
           "relay": false,
           "audience": "kids",
-          "catalog_id": null,
+          "catalog_id": 5,
           "mapping_changed": false,
           "variants": [
             {
@@ -1580,7 +1580,26 @@
               "code": "kids_elite",
               "name": " Детская элита. Слот с футболкой"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Детская элита",
+            "km": 1.6,
+            "raw_km": 1.6,
+            "date": "2027-04-03",
+            "relay": false,
+            "audience": "kids",
+            "variants": [
+              {
+                "code": "elite_f",
+                "name": "Детская элита"
+              },
+              {
+                "code": "kids_elite",
+                "name": " Детская элита. Слот с футболкой"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download"
         },
         {
           "code": "mile_f",
@@ -1590,7 +1609,7 @@
           "date": "2027-04-03",
           "relay": false,
           "audience": "kids",
-          "catalog_id": null,
+          "catalog_id": 6,
           "mapping_changed": false,
           "variants": [
             {
@@ -1601,7 +1620,26 @@
               "code": "mile_f",
               "name": "Детская миля"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Детская миля",
+            "km": 1.2,
+            "raw_km": 1.2,
+            "date": "2027-04-03",
+            "relay": false,
+            "audience": "kids",
+            "variants": [
+              {
+                "code": "kids_mile",
+                "name": " Детская миля с футболкой"
+              },
+              {
+                "code": "mile_f",
+                "name": "Детская миля"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download"
         }
       ],
       "latest": [
@@ -1730,12 +1768,12 @@
         {
           "code": "elite_f",
           "name": "Детская элита",
-          "km": 1.6,
+          "km": 1.2,
           "raw_km": 1.6,
           "date": "2027-04-03",
           "relay": false,
           "audience": "kids",
-          "catalog_id": null,
+          "catalog_id": 5,
           "mapping_changed": false,
           "variants": [
             {
@@ -1746,7 +1784,26 @@
               "code": "kids_elite",
               "name": " Детская элита. Слот с футболкой"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Детская элита",
+            "km": 1.6,
+            "raw_km": 1.6,
+            "date": "2027-04-03",
+            "relay": false,
+            "audience": "kids",
+            "variants": [
+              {
+                "code": "elite_f",
+                "name": "Детская элита"
+              },
+              {
+                "code": "kids_elite",
+                "name": " Детская элита. Слот с футболкой"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download"
         },
         {
           "code": "mile_f",
@@ -1756,7 +1813,7 @@
           "date": "2027-04-03",
           "relay": false,
           "audience": "kids",
-          "catalog_id": null,
+          "catalog_id": 6,
           "mapping_changed": false,
           "variants": [
             {
@@ -1767,54 +1824,31 @@
               "code": "mile_f",
               "name": "Детская миля"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Детская миля",
+            "km": 1.2,
+            "raw_km": 1.2,
+            "date": "2027-04-03",
+            "relay": false,
+            "audience": "kids",
+            "variants": [
+              {
+                "code": "kids_mile",
+                "name": " Детская миля с футболкой"
+              },
+              {
+                "code": "mile_f",
+                "name": "Детская миля"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download"
         }
       ],
       "changes": {
         "catalogue_gaps": {
           "unlisted_courses": [
-            {
-              "code": "elite_f",
-              "name": "Детская элита",
-              "km": 1.6,
-              "raw_km": 1.6,
-              "date": "2027-04-03",
-              "relay": false,
-              "audience": "kids",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "elite_f",
-                  "name": "Детская элита"
-                },
-                {
-                  "code": "kids_elite",
-                  "name": " Детская элита. Слот с футболкой"
-                }
-              ]
-            },
-            {
-              "code": "mile_f",
-              "name": "Детская миля",
-              "km": 1.2,
-              "raw_km": 1.2,
-              "date": "2027-04-03",
-              "relay": false,
-              "audience": "kids",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "kids_mile",
-                  "name": " Детская миля с футболкой"
-                },
-                {
-                  "code": "mile_f",
-                  "name": "Детская миля"
-                }
-              ]
-            },
             {
               "code": "10km_elite",
               "name": "10 км Элита",
@@ -1853,11 +1887,25 @@
                 }
               ]
             }
+          ],
+          "not_found_in_source": [
+            {
+              "id": 7,
+              "km": 0.8,
+              "name": "Детская миля · 7–10 лет",
+              "audience": "kids"
+            },
+            {
+              "id": 8,
+              "km": 0.4,
+              "name": "Детская миля · 0–6 лет",
+              "audience": "kids"
+            }
           ]
         }
       },
-      "first_seen": "2026-12-07T13:29:06.195258+00:00",
-      "last_seen": "2026-12-07T13:53:36.340694+00:00",
+      "first_seen": "2026-12-07T17:24:30.726744+00:00",
+      "last_seen": "2026-12-07T17:24:30.726744+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -1920,7 +1968,7 @@
           ]
         },
         {
-          "code": "2300m",
+          "code": "2_km_f",
           "name": "2.3 км",
           "km": 2.3,
           "raw_km": 2.3,
@@ -1933,20 +1981,7 @@
             {
               "code": "2300m",
               "name": " 2.3 км с футболкой"
-            }
-          ]
-        },
-        {
-          "code": "2_km_f",
-          "name": "2.3 км",
-          "km": 2.3,
-          "raw_km": 2.3,
-          "date": "2027-04-03",
-          "relay": false,
-          "audience": "unknown",
-          "catalog_id": null,
-          "mapping_changed": false,
-          "variants": [
+            },
             {
               "code": "2_km_f",
               "name": "2.3 км"
@@ -1967,40 +2002,10 @@
             {
               "code": "42_km",
               "name": "42.2 км"
-            }
-          ]
-        },
-        {
-          "code": "42_kmf",
-          "name": "42.2 км",
-          "km": 42.2,
-          "raw_km": 42.2,
-          "date": "2027-04-04",
-          "relay": false,
-          "audience": "unknown",
-          "catalog_id": null,
-          "mapping_changed": false,
-          "variants": [
+            },
             {
               "code": "42_kmf",
               "name": "42.2 км с футболкой"
-            }
-          ]
-        },
-        {
-          "code": "5_km",
-          "name": "5 км",
-          "km": 5,
-          "raw_km": 5,
-          "date": "2027-04-03",
-          "relay": false,
-          "audience": "unknown",
-          "catalog_id": null,
-          "mapping_changed": false,
-          "variants": [
-            {
-              "code": "5_km",
-              "name": " 5 км с футболкой"
             }
           ]
         },
@@ -2015,6 +2020,10 @@
           "catalog_id": null,
           "mapping_changed": false,
           "variants": [
+            {
+              "code": "5_km",
+              "name": " 5 км с футболкой"
+            },
             {
               "code": "5_km1",
               "name": "5 км"
@@ -2035,40 +2044,10 @@
             {
               "code": "elite_f",
               "name": "Детская элита"
-            }
-          ]
-        },
-        {
-          "code": "kids_elite",
-          "name": "Детская элита. Слот",
-          "km": 1.6,
-          "raw_km": 1.6,
-          "date": "2027-04-03",
-          "relay": false,
-          "audience": "kids",
-          "catalog_id": null,
-          "mapping_changed": false,
-          "variants": [
+            },
             {
               "code": "kids_elite",
               "name": " Детская элита. Слот с футболкой"
-            }
-          ]
-        },
-        {
-          "code": "kids_mile",
-          "name": "Детская миля",
-          "km": 1.2,
-          "raw_km": 1.2,
-          "date": "2027-04-03",
-          "relay": false,
-          "audience": "kids",
-          "catalog_id": null,
-          "mapping_changed": false,
-          "variants": [
-            {
-              "code": "kids_mile",
-              "name": " Детская миля с футболкой"
             }
           ]
         },
@@ -2084,6 +2063,10 @@
           "mapping_changed": false,
           "variants": [
             {
+              "code": "kids_mile",
+              "name": " Детская миля с футболкой"
+            },
+            {
               "code": "mile_f",
               "name": "Детская миля"
             }
@@ -2096,7 +2079,7 @@
       "race": "Бештаугорский Крест",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BeshtaugorskiyKrest2027",
       "scope": "running_courses",
-      "schema": 2,
+      "schema": 3,
       "reference": [
         {
           "code": "1",
@@ -2157,14 +2140,29 @@
           "date": "2027-04-03",
           "relay": false,
           "audience": "kids",
-          "catalog_id": null,
+          "catalog_id": 5,
           "mapping_changed": false,
           "variants": [
             {
               "code": "95fd97d2-4e10-4088-82c1-365eabb745e6",
               "name": "Детский"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Детский",
+            "km": 1,
+            "raw_km": 1,
+            "date": "2027-04-03",
+            "relay": false,
+            "audience": "kids",
+            "variants": [
+              {
+                "code": "95fd97d2-4e10-4088-82c1-365eabb745e6",
+                "name": "Детский"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/2748e982-2a32-40d3-aed3-b0106ae7e346/10.04.2026%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%91%D0%B5%D1%88%D1%82%D0%B0%D1%83%20%D0%9A%D1%80%D0%B5%D1%81%D1%82%2027%20.pdf/download"
         },
         {
           "code": "chistybeshtau26",
@@ -2181,7 +2179,23 @@
               "code": "chistybeshtau26",
               "name": "Чистый Бештау"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Чистый Бештау",
+            "km": 0.1,
+            "raw_km": 0.1,
+            "date": "2027-04-04",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "chistybeshtau26",
+                "name": "Чистый Бештау"
+              }
+            ]
+          },
+          "exclude_from_catalogue": true,
+          "review_url": "https://reg.russiarunning.com/file/2748e982-2a32-40d3-aed3-b0106ae7e346/10.04.2026%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%91%D0%B5%D1%88%D1%82%D0%B0%D1%83%20%D0%9A%D1%80%D0%B5%D1%81%D1%82%2027%20.pdf/download"
         },
         {
           "code": "e1253841-bea1-4688-8cda-af673d91728b",
@@ -2261,14 +2275,29 @@
           "date": "2027-04-03",
           "relay": false,
           "audience": "kids",
-          "catalog_id": null,
+          "catalog_id": 5,
           "mapping_changed": false,
           "variants": [
             {
               "code": "95fd97d2-4e10-4088-82c1-365eabb745e6",
               "name": "Детский"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Детский",
+            "km": 1,
+            "raw_km": 1,
+            "date": "2027-04-03",
+            "relay": false,
+            "audience": "kids",
+            "variants": [
+              {
+                "code": "95fd97d2-4e10-4088-82c1-365eabb745e6",
+                "name": "Детский"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/2748e982-2a32-40d3-aed3-b0106ae7e346/10.04.2026%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%91%D0%B5%D1%88%D1%82%D0%B0%D1%83%20%D0%9A%D1%80%D0%B5%D1%81%D1%82%2027%20.pdf/download"
         },
         {
           "code": "chistybeshtau26",
@@ -2285,7 +2314,23 @@
               "code": "chistybeshtau26",
               "name": "Чистый Бештау"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Чистый Бештау",
+            "km": 0.1,
+            "raw_km": 0.1,
+            "date": "2027-04-04",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "chistybeshtau26",
+                "name": "Чистый Бештау"
+              }
+            ]
+          },
+          "exclude_from_catalogue": true,
+          "review_url": "https://reg.russiarunning.com/file/2748e982-2a32-40d3-aed3-b0106ae7e346/10.04.2026%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%91%D0%B5%D1%88%D1%82%D0%B0%D1%83%20%D0%9A%D1%80%D0%B5%D1%81%D1%82%2027%20.pdf/download"
         },
         {
           "code": "e1253841-bea1-4688-8cda-af673d91728b",
@@ -2305,48 +2350,9 @@
           ]
         }
       ],
-      "changes": {
-        "catalogue_gaps": {
-          "unlisted_courses": [
-            {
-              "code": "95fd97d2-4e10-4088-82c1-365eabb745e6",
-              "name": "Детский",
-              "km": 1,
-              "raw_km": 1,
-              "date": "2027-04-03",
-              "relay": false,
-              "audience": "kids",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "95fd97d2-4e10-4088-82c1-365eabb745e6",
-                  "name": "Детский"
-                }
-              ]
-            },
-            {
-              "code": "chistybeshtau26",
-              "name": "Чистый Бештау",
-              "km": 0.1,
-              "raw_km": 0.1,
-              "date": "2027-04-04",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "chistybeshtau26",
-                  "name": "Чистый Бештау"
-                }
-              ]
-            }
-          ]
-        }
-      },
-      "first_seen": "2026-12-07T13:29:06.945812+00:00",
-      "last_seen": "2026-12-07T13:53:36.860680+00:00",
+      "changes": {},
+      "first_seen": "2026-12-07T17:24:31.116488+00:00",
+      "last_seen": "2026-12-07T17:24:31.116488+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -2567,7 +2573,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:06.976910+00:00",
-      "last_seen": "2026-12-07T13:53:37.528096+00:00",
+      "last_seen": "2026-12-07T17:24:31.154567+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -2628,7 +2634,7 @@
       "race": "Майская гроза",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZABEGMAYSKAYaGROZA202725042027",
       "scope": "running_courses",
-      "schema": 2,
+      "schema": 3,
       "reference": [
         {
           "code": "maystorm10km",
@@ -2672,14 +2678,29 @@
           "date": "2027-04-25",
           "relay": false,
           "audience": "kids",
-          "catalog_id": null,
+          "catalog_id": 3,
           "mapping_changed": false,
           "variants": [
             {
               "code": "maystormkids800m",
               "name": "Kids (0-12 лет) "
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Kids (0-12 лет)",
+            "km": 0.8,
+            "raw_km": 0.8,
+            "date": "2027-04-25",
+            "relay": false,
+            "audience": "kids",
+            "variants": [
+              {
+                "code": "maystormkids800m",
+                "name": "Kids (0-12 лет) "
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/e0b1da04-0be3-4e41-b7c9-8f72b0603324/1_Polozhenie_Maiskaya_groza_2027.pdf/download"
         }
       ],
       "latest": [
@@ -2725,41 +2746,34 @@
           "date": "2027-04-25",
           "relay": false,
           "audience": "kids",
-          "catalog_id": null,
+          "catalog_id": 3,
           "mapping_changed": false,
           "variants": [
             {
               "code": "maystormkids800m",
               "name": "Kids (0-12 лет) "
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Kids (0-12 лет)",
+            "km": 0.8,
+            "raw_km": 0.8,
+            "date": "2027-04-25",
+            "relay": false,
+            "audience": "kids",
+            "variants": [
+              {
+                "code": "maystormkids800m",
+                "name": "Kids (0-12 лет) "
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/e0b1da04-0be3-4e41-b7c9-8f72b0603324/1_Polozhenie_Maiskaya_groza_2027.pdf/download"
         }
       ],
-      "changes": {
-        "catalogue_gaps": {
-          "unlisted_courses": [
-            {
-              "code": "maystormkids800m",
-              "name": "Kids (0-12 лет)",
-              "km": 0.8,
-              "raw_km": 0.8,
-              "date": "2027-04-25",
-              "relay": false,
-              "audience": "kids",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "maystormkids800m",
-                  "name": "Kids (0-12 лет) "
-                }
-              ]
-            }
-          ]
-        }
-      },
-      "first_seen": "2026-12-07T13:29:07.889620+00:00",
-      "last_seen": "2026-12-07T13:53:37.540515+00:00",
+      "changes": {},
+      "first_seen": "2026-12-07T17:24:31.495060+00:00",
+      "last_seen": "2026-12-07T17:24:31.495060+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -2963,7 +2977,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:07.914851+00:00",
-      "last_seen": "2026-12-07T13:53:37.934151+00:00",
+      "last_seen": "2026-12-07T17:24:31.918955+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -3184,7 +3198,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:08.362270+00:00",
-      "last_seen": "2026-12-07T13:53:37.987148+00:00",
+      "last_seen": "2026-12-07T17:24:31.957737+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -3422,7 +3436,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:08.694054+00:00",
-      "last_seen": "2026-12-07T13:53:38.424539+00:00",
+      "last_seen": "2026-12-07T17:24:32.071281+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -3500,7 +3514,7 @@
       "race": "ЗаБег.РФ · Ижевск",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=POLUMARAFONZABEGRF",
       "scope": "running_courses",
-      "schema": 2,
+      "schema": 3,
       "reference": [
         {
           "code": "1993dd86-81b9-436f-b23f-24d2b2e72b63",
@@ -3510,14 +3524,29 @@
           "date": "2027-05-22",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 5,
           "mapping_changed": false,
           "variants": [
             {
               "code": "1993dd86-81b9-436f-b23f-24d2b2e72b63",
               "name": "Дистанция 10 км"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Дистанция 10 км",
+            "km": 10,
+            "raw_km": 10,
+            "date": "2027-05-22",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "1993dd86-81b9-436f-b23f-24d2b2e72b63",
+                "name": "Дистанция 10 км"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/9186af9f-eaab-4afc-bee1-a61a81b745b7/23_05_2026_g_Polozhenia_Zabeg_rf_1.docx/download"
         },
         {
           "code": "351a6117-3fbe-4e3a-8999-c4336b3b1488",
@@ -3527,14 +3556,29 @@
           "date": "2027-05-22",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 4,
           "mapping_changed": false,
           "variants": [
             {
               "code": "351a6117-3fbe-4e3a-8999-c4336b3b1488",
               "name": "Дистанция 5 км"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Дистанция 5 км",
+            "km": 5,
+            "raw_km": 5,
+            "date": "2027-05-22",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "351a6117-3fbe-4e3a-8999-c4336b3b1488",
+                "name": "Дистанция 5 км"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/9186af9f-eaab-4afc-bee1-a61a81b745b7/23_05_2026_g_Polozhenia_Zabeg_rf_1.docx/download"
         },
         {
           "code": "3c5fa0c6-2a0c-43b2-9f68-ff68c34c1c37",
@@ -3544,14 +3588,29 @@
           "date": "2027-05-22",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 3,
           "mapping_changed": false,
           "variants": [
             {
               "code": "3c5fa0c6-2a0c-43b2-9f68-ff68c34c1c37",
               "name": "Дистанция 1 км (18+)"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Дистанция 1 км (18+)",
+            "km": 1,
+            "raw_km": 1,
+            "date": "2027-05-22",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "3c5fa0c6-2a0c-43b2-9f68-ff68c34c1c37",
+                "name": "Дистанция 1 км (18+)"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/9186af9f-eaab-4afc-bee1-a61a81b745b7/23_05_2026_g_Polozhenia_Zabeg_rf_1.docx/download"
         },
         {
           "code": "3d41d91d-94e6-4d6b-8ed4-08bead940eb6",
@@ -3561,31 +3620,61 @@
           "date": "2027-05-22",
           "relay": false,
           "audience": "kids",
-          "catalog_id": null,
+          "catalog_id": 2,
           "mapping_changed": false,
           "variants": [
             {
               "code": "3d41d91d-94e6-4d6b-8ed4-08bead940eb6",
               "name": "Детский забег 1км (10-13, 14-17 лет)"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Детский забег 1км (10-13, 14-17 лет)",
+            "km": 1,
+            "raw_km": 1,
+            "date": "2027-05-22",
+            "relay": false,
+            "audience": "kids",
+            "variants": [
+              {
+                "code": "3d41d91d-94e6-4d6b-8ed4-08bead940eb6",
+                "name": "Детский забег 1км (10-13, 14-17 лет)"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/9186af9f-eaab-4afc-bee1-a61a81b745b7/23_05_2026_g_Polozhenia_Zabeg_rf_1.docx/download"
         },
         {
           "code": "f4565a8c-0d9d-49d0-8115-78fd825be243",
           "name": "Командный зачет (3 по 5 км)",
-          "km": null,
+          "km": 5,
           "raw_km": null,
           "date": "2027-05-22",
-          "relay": true,
+          "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 4,
           "mapping_changed": false,
           "variants": [
             {
               "code": "f4565a8c-0d9d-49d0-8115-78fd825be243",
               "name": "Командный зачет (3 по 5 км)"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Командный зачет (3 по 5 км)",
+            "km": null,
+            "raw_km": null,
+            "date": "2027-05-22",
+            "relay": true,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "f4565a8c-0d9d-49d0-8115-78fd825be243",
+                "name": "Командный зачет (3 по 5 км)"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/9186af9f-eaab-4afc-bee1-a61a81b745b7/23_05_2026_g_Polozhenia_Zabeg_rf_1.docx/download"
         },
         {
           "code": "f4648a6c-691d-409b-8d46-6d1b531cabac",
@@ -3595,14 +3684,29 @@
           "date": "2027-05-22",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 6,
           "mapping_changed": false,
           "variants": [
             {
               "code": "f4648a6c-691d-409b-8d46-6d1b531cabac",
               "name": "Дистанция 21,1 км"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Дистанция 21,1 км",
+            "km": 21.1,
+            "raw_km": 21.1,
+            "date": "2027-05-22",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "f4648a6c-691d-409b-8d46-6d1b531cabac",
+                "name": "Дистанция 21,1 км"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/9186af9f-eaab-4afc-bee1-a61a81b745b7/23_05_2026_g_Polozhenia_Zabeg_rf_1.docx/download"
         },
         {
           "code": "fd4c29cf-f80c-4f4b-9353-0d8126fda369",
@@ -3612,14 +3716,29 @@
           "date": "2027-05-22",
           "relay": false,
           "audience": "kids",
-          "catalog_id": null,
+          "catalog_id": 1,
           "mapping_changed": false,
           "variants": [
             {
               "code": "fd4c29cf-f80c-4f4b-9353-0d8126fda369",
               "name": "Детский забег 500м (0-9 лет)"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Детский забег 500м (0-9 лет)",
+            "km": 0.5,
+            "raw_km": 0.5,
+            "date": "2027-05-22",
+            "relay": false,
+            "audience": "kids",
+            "variants": [
+              {
+                "code": "fd4c29cf-f80c-4f4b-9353-0d8126fda369",
+                "name": "Детский забег 500м (0-9 лет)"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/9186af9f-eaab-4afc-bee1-a61a81b745b7/23_05_2026_g_Polozhenia_Zabeg_rf_1.docx/download"
         }
       ],
       "latest": [
@@ -3631,14 +3750,29 @@
           "date": "2027-05-22",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 5,
           "mapping_changed": false,
           "variants": [
             {
               "code": "1993dd86-81b9-436f-b23f-24d2b2e72b63",
               "name": "Дистанция 10 км"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Дистанция 10 км",
+            "km": 10,
+            "raw_km": 10,
+            "date": "2027-05-22",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "1993dd86-81b9-436f-b23f-24d2b2e72b63",
+                "name": "Дистанция 10 км"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/9186af9f-eaab-4afc-bee1-a61a81b745b7/23_05_2026_g_Polozhenia_Zabeg_rf_1.docx/download"
         },
         {
           "code": "351a6117-3fbe-4e3a-8999-c4336b3b1488",
@@ -3648,14 +3782,29 @@
           "date": "2027-05-22",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 4,
           "mapping_changed": false,
           "variants": [
             {
               "code": "351a6117-3fbe-4e3a-8999-c4336b3b1488",
               "name": "Дистанция 5 км"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Дистанция 5 км",
+            "km": 5,
+            "raw_km": 5,
+            "date": "2027-05-22",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "351a6117-3fbe-4e3a-8999-c4336b3b1488",
+                "name": "Дистанция 5 км"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/9186af9f-eaab-4afc-bee1-a61a81b745b7/23_05_2026_g_Polozhenia_Zabeg_rf_1.docx/download"
         },
         {
           "code": "3c5fa0c6-2a0c-43b2-9f68-ff68c34c1c37",
@@ -3665,14 +3814,29 @@
           "date": "2027-05-22",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 3,
           "mapping_changed": false,
           "variants": [
             {
               "code": "3c5fa0c6-2a0c-43b2-9f68-ff68c34c1c37",
               "name": "Дистанция 1 км (18+)"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Дистанция 1 км (18+)",
+            "km": 1,
+            "raw_km": 1,
+            "date": "2027-05-22",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "3c5fa0c6-2a0c-43b2-9f68-ff68c34c1c37",
+                "name": "Дистанция 1 км (18+)"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/9186af9f-eaab-4afc-bee1-a61a81b745b7/23_05_2026_g_Polozhenia_Zabeg_rf_1.docx/download"
         },
         {
           "code": "3d41d91d-94e6-4d6b-8ed4-08bead940eb6",
@@ -3682,31 +3846,61 @@
           "date": "2027-05-22",
           "relay": false,
           "audience": "kids",
-          "catalog_id": null,
+          "catalog_id": 2,
           "mapping_changed": false,
           "variants": [
             {
               "code": "3d41d91d-94e6-4d6b-8ed4-08bead940eb6",
               "name": "Детский забег 1км (10-13, 14-17 лет)"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Детский забег 1км (10-13, 14-17 лет)",
+            "km": 1,
+            "raw_km": 1,
+            "date": "2027-05-22",
+            "relay": false,
+            "audience": "kids",
+            "variants": [
+              {
+                "code": "3d41d91d-94e6-4d6b-8ed4-08bead940eb6",
+                "name": "Детский забег 1км (10-13, 14-17 лет)"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/9186af9f-eaab-4afc-bee1-a61a81b745b7/23_05_2026_g_Polozhenia_Zabeg_rf_1.docx/download"
         },
         {
           "code": "f4565a8c-0d9d-49d0-8115-78fd825be243",
           "name": "Командный зачет (3 по 5 км)",
-          "km": null,
+          "km": 5,
           "raw_km": null,
           "date": "2027-05-22",
-          "relay": true,
+          "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 4,
           "mapping_changed": false,
           "variants": [
             {
               "code": "f4565a8c-0d9d-49d0-8115-78fd825be243",
               "name": "Командный зачет (3 по 5 км)"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Командный зачет (3 по 5 км)",
+            "km": null,
+            "raw_km": null,
+            "date": "2027-05-22",
+            "relay": true,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "f4565a8c-0d9d-49d0-8115-78fd825be243",
+                "name": "Командный зачет (3 по 5 км)"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/9186af9f-eaab-4afc-bee1-a61a81b745b7/23_05_2026_g_Polozhenia_Zabeg_rf_1.docx/download"
         },
         {
           "code": "f4648a6c-691d-409b-8d46-6d1b531cabac",
@@ -3716,14 +3910,29 @@
           "date": "2027-05-22",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 6,
           "mapping_changed": false,
           "variants": [
             {
               "code": "f4648a6c-691d-409b-8d46-6d1b531cabac",
               "name": "Дистанция 21,1 км"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Дистанция 21,1 км",
+            "km": 21.1,
+            "raw_km": 21.1,
+            "date": "2027-05-22",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "f4648a6c-691d-409b-8d46-6d1b531cabac",
+                "name": "Дистанция 21,1 км"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/9186af9f-eaab-4afc-bee1-a61a81b745b7/23_05_2026_g_Polozhenia_Zabeg_rf_1.docx/download"
         },
         {
           "code": "fd4c29cf-f80c-4f4b-9353-0d8126fda369",
@@ -3733,143 +3942,34 @@
           "date": "2027-05-22",
           "relay": false,
           "audience": "kids",
-          "catalog_id": null,
+          "catalog_id": 1,
           "mapping_changed": false,
           "variants": [
             {
               "code": "fd4c29cf-f80c-4f4b-9353-0d8126fda369",
               "name": "Детский забег 500м (0-9 лет)"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Детский забег 500м (0-9 лет)",
+            "km": 0.5,
+            "raw_km": 0.5,
+            "date": "2027-05-22",
+            "relay": false,
+            "audience": "kids",
+            "variants": [
+              {
+                "code": "fd4c29cf-f80c-4f4b-9353-0d8126fda369",
+                "name": "Детский забег 500м (0-9 лет)"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/9186af9f-eaab-4afc-bee1-a61a81b745b7/23_05_2026_g_Polozhenia_Zabeg_rf_1.docx/download"
         }
       ],
-      "changes": {
-        "catalogue_gaps": {
-          "unlisted_courses": [
-            {
-              "code": "3d41d91d-94e6-4d6b-8ed4-08bead940eb6",
-              "name": "Детский забег 1км (10-13, 14-17 лет)",
-              "km": 1,
-              "raw_km": 1,
-              "date": "2027-05-22",
-              "relay": false,
-              "audience": "kids",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "3d41d91d-94e6-4d6b-8ed4-08bead940eb6",
-                  "name": "Детский забег 1км (10-13, 14-17 лет)"
-                }
-              ]
-            },
-            {
-              "code": "fd4c29cf-f80c-4f4b-9353-0d8126fda369",
-              "name": "Детский забег 500м (0-9 лет)",
-              "km": 0.5,
-              "raw_km": 0.5,
-              "date": "2027-05-22",
-              "relay": false,
-              "audience": "kids",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "fd4c29cf-f80c-4f4b-9353-0d8126fda369",
-                  "name": "Детский забег 500м (0-9 лет)"
-                }
-              ]
-            },
-            {
-              "code": "1993dd86-81b9-436f-b23f-24d2b2e72b63",
-              "name": "Дистанция 10 км",
-              "km": 10,
-              "raw_km": 10,
-              "date": "2027-05-22",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "1993dd86-81b9-436f-b23f-24d2b2e72b63",
-                  "name": "Дистанция 10 км"
-                }
-              ]
-            },
-            {
-              "code": "351a6117-3fbe-4e3a-8999-c4336b3b1488",
-              "name": "Дистанция 5 км",
-              "km": 5,
-              "raw_km": 5,
-              "date": "2027-05-22",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "351a6117-3fbe-4e3a-8999-c4336b3b1488",
-                  "name": "Дистанция 5 км"
-                }
-              ]
-            },
-            {
-              "code": "3c5fa0c6-2a0c-43b2-9f68-ff68c34c1c37",
-              "name": "Дистанция 1 км (18+)",
-              "km": 1,
-              "raw_km": 1,
-              "date": "2027-05-22",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "3c5fa0c6-2a0c-43b2-9f68-ff68c34c1c37",
-                  "name": "Дистанция 1 км (18+)"
-                }
-              ]
-            },
-            {
-              "code": "f4565a8c-0d9d-49d0-8115-78fd825be243",
-              "name": "Командный зачет (3 по 5 км)",
-              "km": null,
-              "raw_km": null,
-              "date": "2027-05-22",
-              "relay": true,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "f4565a8c-0d9d-49d0-8115-78fd825be243",
-                  "name": "Командный зачет (3 по 5 км)"
-                }
-              ]
-            },
-            {
-              "code": "f4648a6c-691d-409b-8d46-6d1b531cabac",
-              "name": "Дистанция 21,1 км",
-              "km": 21.1,
-              "raw_km": 21.1,
-              "date": "2027-05-22",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "f4648a6c-691d-409b-8d46-6d1b531cabac",
-                  "name": "Дистанция 21,1 км"
-                }
-              ]
-            }
-          ]
-        }
-      },
-      "first_seen": "2026-12-07T13:29:10.508484+00:00",
-      "last_seen": "2026-12-07T13:53:38.600962+00:00",
+      "changes": {},
+      "first_seen": "2026-12-07T17:24:32.679040+00:00",
+      "last_seen": "2026-12-07T17:24:32.679040+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -4175,7 +4275,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:11.043935+00:00",
-      "last_seen": "2026-12-07T13:53:38.672905+00:00",
+      "last_seen": "2026-12-07T17:24:32.726577+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -4413,7 +4513,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:11.183529+00:00",
-      "last_seen": "2026-12-07T13:53:38.723209+00:00",
+      "last_seen": "2026-12-07T17:24:32.827455+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -4491,7 +4591,7 @@
       "race": "Балтийский трейл «Белые ночи»",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BaltiyskiytreylBelyenochi2027",
       "scope": "running_courses",
-      "schema": 2,
+      "schema": 3,
       "reference": [
         {
           "code": "10km",
@@ -4542,7 +4642,23 @@
               "code": "5km10km",
               "name": "5 км + 10 км"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "5 км + 10 км",
+            "km": 15,
+            "raw_km": 15,
+            "date": "2027-06-26",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "5km10km",
+                "name": "5 км + 10 км"
+              }
+            ]
+          },
+          "exclude_from_catalogue": true,
+          "review_url": "https://reg.russiarunning.com/file/15dc6f07-e55c-4236-b915-7b3a17203836/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%91%D0%B0%D0%BB%D1%82%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9%20%D1%82%D1%80%D0%B5%D0%B9%D0%BB%202027.pdf/download"
         },
         {
           "code": "d501290f-1298-4d20-b71f-544a2e892806",
@@ -4552,14 +4668,29 @@
           "date": "2027-06-26",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 3,
           "mapping_changed": false,
           "variants": [
             {
               "code": "d501290f-1298-4d20-b71f-544a2e892806",
               "name": "Пижамный забег"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Пижамный забег",
+            "km": 1,
+            "raw_km": 1,
+            "date": "2027-06-26",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "d501290f-1298-4d20-b71f-544a2e892806",
+                "name": "Пижамный забег"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/15dc6f07-e55c-4236-b915-7b3a17203836/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%91%D0%B0%D0%BB%D1%82%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9%20%D1%82%D1%80%D0%B5%D0%B9%D0%BB%202027.pdf/download"
         }
       ],
       "latest": [
@@ -4612,7 +4743,23 @@
               "code": "5km10km",
               "name": "5 км + 10 км"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "5 км + 10 км",
+            "km": 15,
+            "raw_km": 15,
+            "date": "2027-06-26",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "5km10km",
+                "name": "5 км + 10 км"
+              }
+            ]
+          },
+          "exclude_from_catalogue": true,
+          "review_url": "https://reg.russiarunning.com/file/15dc6f07-e55c-4236-b915-7b3a17203836/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%91%D0%B0%D0%BB%D1%82%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9%20%D1%82%D1%80%D0%B5%D0%B9%D0%BB%202027.pdf/download"
         },
         {
           "code": "d501290f-1298-4d20-b71f-544a2e892806",
@@ -4622,58 +4769,34 @@
           "date": "2027-06-26",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 3,
           "mapping_changed": false,
           "variants": [
             {
               "code": "d501290f-1298-4d20-b71f-544a2e892806",
               "name": "Пижамный забег"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Пижамный забег",
+            "km": 1,
+            "raw_km": 1,
+            "date": "2027-06-26",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "d501290f-1298-4d20-b71f-544a2e892806",
+                "name": "Пижамный забег"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/15dc6f07-e55c-4236-b915-7b3a17203836/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%91%D0%B0%D0%BB%D1%82%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9%20%D1%82%D1%80%D0%B5%D0%B9%D0%BB%202027.pdf/download"
         }
       ],
-      "changes": {
-        "catalogue_gaps": {
-          "unlisted_courses": [
-            {
-              "code": "5km10km",
-              "name": "5 км + 10 км",
-              "km": 15,
-              "raw_km": 15,
-              "date": "2027-06-26",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "5km10km",
-                  "name": "5 км + 10 км"
-                }
-              ]
-            },
-            {
-              "code": "d501290f-1298-4d20-b71f-544a2e892806",
-              "name": "Пижамный забег",
-              "km": 1,
-              "raw_km": 1,
-              "date": "2027-06-26",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "d501290f-1298-4d20-b71f-544a2e892806",
-                  "name": "Пижамный забег"
-                }
-              ]
-            }
-          ]
-        }
-      },
-      "first_seen": "2026-12-07T13:29:11.820047+00:00",
-      "last_seen": "2026-12-07T13:53:39.156239+00:00",
+      "changes": {},
+      "first_seen": "2026-12-07T17:24:33.287310+00:00",
+      "last_seen": "2026-12-07T17:24:33.287310+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -4724,23 +4847,6 @@
             {
               "code": "5km10km",
               "name": "5 км + 10 км"
-            }
-          ]
-        },
-        {
-          "code": "8c9cb31c-a2b6-479a-b81c-ebd9e287bbeb",
-          "name": "Трансфер обратно до ст.м. \"Черная речка\"",
-          "km": 1,
-          "raw_km": 1,
-          "date": "2027-06-26",
-          "relay": false,
-          "audience": "unknown",
-          "catalog_id": null,
-          "mapping_changed": false,
-          "variants": [
-            {
-              "code": "8c9cb31c-a2b6-479a-b81c-ebd9e287bbeb",
-              "name": "Трансфер обратно до ст.м. \"Черная речка\""
             }
           ]
         },
@@ -4911,7 +5017,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:11.840315+00:00",
-      "last_seen": "2026-12-07T13:53:39.505908+00:00",
+      "last_seen": "2026-12-07T17:24:33.498152+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -5098,7 +5204,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:12.460809+00:00",
-      "last_seen": "2026-12-07T13:53:39.625438+00:00",
+      "last_seen": "2026-12-07T17:24:33.601517+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -5159,7 +5265,7 @@
       "race": "Трейл «Шигирский идол»",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TreylShigirskiyidol2027",
       "scope": "running_courses",
-      "schema": 2,
+      "schema": 3,
       "reference": [
         {
           "code": "trail10",
@@ -5203,14 +5309,29 @@
           "date": "2027-07-11",
           "relay": false,
           "audience": "kids",
-          "catalog_id": null,
+          "catalog_id": 3,
           "mapping_changed": false,
           "variants": [
             {
               "code": "trailkids",
               "name": "Детский забег"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Детский забег",
+            "km": 0.8,
+            "raw_km": 0.8,
+            "date": "2027-07-11",
+            "relay": false,
+            "audience": "kids",
+            "variants": [
+              {
+                "code": "trailkids",
+                "name": "Детский забег"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/775720f0-9301-4a58-b3aa-42b9ee9e8446/6_Polozhenie_Shigirskiy_idol_2027.pdf/download"
         }
       ],
       "latest": [
@@ -5256,41 +5377,34 @@
           "date": "2027-07-11",
           "relay": false,
           "audience": "kids",
-          "catalog_id": null,
+          "catalog_id": 3,
           "mapping_changed": false,
           "variants": [
             {
               "code": "trailkids",
               "name": "Детский забег"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Детский забег",
+            "km": 0.8,
+            "raw_km": 0.8,
+            "date": "2027-07-11",
+            "relay": false,
+            "audience": "kids",
+            "variants": [
+              {
+                "code": "trailkids",
+                "name": "Детский забег"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/775720f0-9301-4a58-b3aa-42b9ee9e8446/6_Polozhenie_Shigirskiy_idol_2027.pdf/download"
         }
       ],
-      "changes": {
-        "catalogue_gaps": {
-          "unlisted_courses": [
-            {
-              "code": "trailkids",
-              "name": "Детский забег",
-              "km": 0.8,
-              "raw_km": 0.8,
-              "date": "2027-07-11",
-              "relay": false,
-              "audience": "kids",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "trailkids",
-                  "name": "Детский забег"
-                }
-              ]
-            }
-          ]
-        }
-      },
-      "first_seen": "2026-12-07T13:29:12.885522+00:00",
-      "last_seen": "2026-12-07T13:53:39.629789+00:00",
+      "changes": {},
+      "first_seen": "2026-12-07T17:24:34.052903+00:00",
+      "last_seen": "2026-12-07T17:24:34.052903+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -5494,7 +5608,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:13.096648+00:00",
-      "last_seen": "2026-12-07T13:53:40.235097+00:00",
+      "last_seen": "2026-12-07T17:24:34.260635+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -5715,7 +5829,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:13.553574+00:00",
-      "last_seen": "2026-12-07T13:53:40.397021+00:00",
+      "last_seen": "2026-12-07T17:24:34.347254+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -5793,7 +5907,7 @@
       "race": "Петербургский марафон «Пушкин — Петербург»",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=100yPeterburgskiyMarafonPushkinPeterburg",
       "scope": "running_courses",
-      "schema": 2,
+      "schema": 3,
       "reference": [
         {
           "code": "10km",
@@ -5837,14 +5951,29 @@
           "date": "2027-09-05",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 5,
           "mapping_changed": false,
           "variants": [
             {
               "code": "42_elite",
               "name": "ЭЛИТА 42,195"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "ЭЛИТА 42,195",
+            "km": 42.2,
+            "raw_km": 42.2,
+            "date": "2027-09-05",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "42_elite",
+                "name": "ЭЛИТА 42,195"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/c51183f8-4c9c-4781-a930-d5bba137a5d4/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%202027.pdf/download"
         },
         {
           "code": "42km",
@@ -5854,14 +5983,29 @@
           "date": "2027-09-05",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 4,
           "mapping_changed": false,
           "variants": [
             {
               "code": "42km",
               "name": "42,2 км"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "42,2 км",
+            "km": 42.2,
+            "raw_km": 42.2,
+            "date": "2027-09-05",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "42km",
+                "name": "42,2 км"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/c51183f8-4c9c-4781-a930-d5bba137a5d4/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%202027.pdf/download"
         },
         {
           "code": "5km",
@@ -5941,14 +6085,29 @@
           "date": "2027-09-05",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 5,
           "mapping_changed": false,
           "variants": [
             {
               "code": "42_elite",
               "name": "ЭЛИТА 42,195"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "ЭЛИТА 42,195",
+            "km": 42.2,
+            "raw_km": 42.2,
+            "date": "2027-09-05",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "42_elite",
+                "name": "ЭЛИТА 42,195"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/c51183f8-4c9c-4781-a930-d5bba137a5d4/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%202027.pdf/download"
         },
         {
           "code": "42km",
@@ -5958,14 +6117,29 @@
           "date": "2027-09-05",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 4,
           "mapping_changed": false,
           "variants": [
             {
               "code": "42km",
               "name": "42,2 км"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "42,2 км",
+            "km": 42.2,
+            "raw_km": 42.2,
+            "date": "2027-09-05",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "42km",
+                "name": "42,2 км"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/c51183f8-4c9c-4781-a930-d5bba137a5d4/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%202027.pdf/download"
         },
         {
           "code": "5km",
@@ -6006,23 +6180,6 @@
         "catalogue_gaps": {
           "unlisted_courses": [
             {
-              "code": "42km",
-              "name": "42,2 км",
-              "km": 42.2,
-              "raw_km": 42.2,
-              "date": "2027-09-05",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "42km",
-                  "name": "42,2 км"
-                }
-              ]
-            },
-            {
               "code": "champ42",
               "name": "Чемпионат Санкт-Петербурга по марафону",
               "km": 42.2,
@@ -6042,8 +6199,8 @@
           ]
         }
       },
-      "first_seen": "2026-12-07T13:29:13.720005+00:00",
-      "last_seen": "2026-12-07T13:53:40.519039+00:00",
+      "first_seen": "2026-12-07T17:24:34.640984+00:00",
+      "last_seen": "2026-12-07T17:24:34.640984+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -6322,7 +6479,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:14.140114+00:00",
-      "last_seen": "2026-12-07T13:53:40.530573+00:00",
+      "last_seen": "2026-12-07T17:24:35.020217+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -6521,7 +6678,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:14.557186+00:00",
-      "last_seen": "2026-12-07T13:53:41.239462+00:00",
+      "last_seen": "2026-12-07T17:24:35.096197+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -6715,7 +6872,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:14.770131+00:00",
-      "last_seen": "2026-12-07T13:53:41.246509+00:00",
+      "last_seen": "2026-12-07T17:24:35.456295+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -6827,7 +6984,7 @@
       "race": "Арена Марафон",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ArenaMarafon2027",
       "scope": "running_courses",
-      "schema": 2,
+      "schema": 3,
       "reference": [
         {
           "code": "10km",
@@ -6854,14 +7011,29 @@
           "date": "2027-10-31",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 3,
           "mapping_changed": false,
           "variants": [
             {
               "code": "21cup",
               "name": "Кубок России по полумарафону"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Кубок России по полумарафону",
+            "km": 21.1,
+            "raw_km": 21.1,
+            "date": "2027-10-31",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "21cup",
+                "name": "Кубок России по полумарафону"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/c0e15dc5-d47d-4bf5-98e3-fcc8720efb73/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%90%D1%80%D0%B5%D0%BD%D0%B0%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027.pdf/download"
         },
         {
           "code": "21km",
@@ -6871,14 +7043,29 @@
           "date": "2027-10-31",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 3,
           "mapping_changed": false,
           "variants": [
             {
               "code": "21km",
               "name": "Полумарафон"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Полумарафон",
+            "km": 21.1,
+            "raw_km": 21.1,
+            "date": "2027-10-31",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "21km",
+                "name": "Полумарафон"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/c0e15dc5-d47d-4bf5-98e3-fcc8720efb73/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%90%D1%80%D0%B5%D0%BD%D0%B0%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027.pdf/download"
         },
         {
           "code": "42km",
@@ -6941,14 +7128,29 @@
           "date": "2027-10-31",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 3,
           "mapping_changed": false,
           "variants": [
             {
               "code": "21cup",
               "name": "Кубок России по полумарафону"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Кубок России по полумарафону",
+            "km": 21.1,
+            "raw_km": 21.1,
+            "date": "2027-10-31",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "21cup",
+                "name": "Кубок России по полумарафону"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/c0e15dc5-d47d-4bf5-98e3-fcc8720efb73/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%90%D1%80%D0%B5%D0%BD%D0%B0%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027.pdf/download"
         },
         {
           "code": "21km",
@@ -6958,14 +7160,29 @@
           "date": "2027-10-31",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 3,
           "mapping_changed": false,
           "variants": [
             {
               "code": "21km",
               "name": "Полумарафон"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Полумарафон",
+            "km": 21.1,
+            "raw_km": 21.1,
+            "date": "2027-10-31",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "21km",
+                "name": "Полумарафон"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/c0e15dc5-d47d-4bf5-98e3-fcc8720efb73/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%90%D1%80%D0%B5%D0%BD%D0%B0%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027.pdf/download"
         },
         {
           "code": "42km",
@@ -7002,31 +7219,9 @@
           ]
         }
       ],
-      "changes": {
-        "catalogue_gaps": {
-          "unlisted_courses": [
-            {
-              "code": "21km",
-              "name": "Полумарафон",
-              "km": 21.1,
-              "raw_km": 21.1,
-              "date": "2027-10-31",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "21km",
-                  "name": "Полумарафон"
-                }
-              ]
-            }
-          ]
-        }
-      },
-      "first_seen": "2026-12-07T13:29:15.030766+00:00",
-      "last_seen": "2026-12-07T13:53:41.290084+00:00",
+      "changes": {},
+      "first_seen": "2026-12-07T17:24:35.663758+00:00",
+      "last_seen": "2026-12-07T17:24:35.663758+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -7298,7 +7493,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:15.430238+00:00",
-      "last_seen": "2026-12-07T13:53:41.586292+00:00",
+      "last_seen": "2026-12-07T17:24:35.844421+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -7468,7 +7663,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:15.671088+00:00",
-      "last_seen": "2026-12-07T13:53:42.134800+00:00",
+      "last_seen": "2026-12-07T17:24:36.224945+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -7621,7 +7816,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:16.233560+00:00",
-      "last_seen": "2026-12-07T13:53:42.284253+00:00",
+      "last_seen": "2026-12-07T17:24:36.432821+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -7682,7 +7877,7 @@
       "race": "Vladivostok Ice Run",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ICERUN27",
       "scope": "running_courses",
-      "schema": 2,
+      "schema": 3,
       "reference": [
         {
           "code": "10km",
@@ -7726,14 +7921,29 @@
           "date": "2027-02-13",
           "relay": false,
           "audience": "kids",
-          "catalog_id": null,
+          "catalog_id": 5,
           "mapping_changed": false,
           "variants": [
             {
               "code": "1km",
               "name": "1 км (Детский забег)"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "1 км (Детский забег)",
+            "km": 1,
+            "raw_km": 1,
+            "date": "2027-02-13",
+            "relay": false,
+            "audience": "kids",
+            "variants": [
+              {
+                "code": "1km",
+                "name": "1 км (Детский забег)"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/b5b9a839-8131-4c07-a4e7-408f3b447a2e/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%9B%D0%B5%D0%B4%D0%BE%D0%B2%D1%8B%D0%B8%CC%86_%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD_2027_%D1%81%D0%BA_%D0%B4%D0%BB%D1%8F_%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2_2610-2.pdf/download"
         },
         {
           "code": "21km",
@@ -7755,19 +7965,34 @@
         {
           "code": "21km_pair",
           "name": "21,1 км Love Marathon (парный забег)",
-          "km": null,
+          "km": 21.1,
           "raw_km": null,
           "date": "2027-02-13",
-          "relay": true,
+          "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 6,
           "mapping_changed": false,
           "variants": [
             {
               "code": "21km_pair",
               "name": "21,1 км Love Marathon (парный забег)"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "21,1 км Love Marathon (парный забег)",
+            "km": null,
+            "raw_km": null,
+            "date": "2027-02-13",
+            "relay": true,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "21km_pair",
+                "name": "21,1 км Love Marathon (парный забег)"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/b5b9a839-8131-4c07-a4e7-408f3b447a2e/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%9B%D0%B5%D0%B4%D0%BE%D0%B2%D1%8B%D0%B8%CC%86_%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD_2027_%D1%81%D0%BA_%D0%B4%D0%BB%D1%8F_%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2_2610-2.pdf/download"
         },
         {
           "code": "5km",
@@ -7830,14 +8055,29 @@
           "date": "2027-02-13",
           "relay": false,
           "audience": "kids",
-          "catalog_id": null,
+          "catalog_id": 5,
           "mapping_changed": false,
           "variants": [
             {
               "code": "1km",
               "name": "1 км (Детский забег)"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "1 км (Детский забег)",
+            "km": 1,
+            "raw_km": 1,
+            "date": "2027-02-13",
+            "relay": false,
+            "audience": "kids",
+            "variants": [
+              {
+                "code": "1km",
+                "name": "1 км (Детский забег)"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/b5b9a839-8131-4c07-a4e7-408f3b447a2e/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%9B%D0%B5%D0%B4%D0%BE%D0%B2%D1%8B%D0%B8%CC%86_%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD_2027_%D1%81%D0%BA_%D0%B4%D0%BB%D1%8F_%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2_2610-2.pdf/download"
         },
         {
           "code": "21km",
@@ -7859,19 +8099,34 @@
         {
           "code": "21km_pair",
           "name": "21,1 км Love Marathon (парный забег)",
-          "km": null,
+          "km": 21.1,
           "raw_km": null,
           "date": "2027-02-13",
-          "relay": true,
+          "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 6,
           "mapping_changed": false,
           "variants": [
             {
               "code": "21km_pair",
               "name": "21,1 км Love Marathon (парный забег)"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "21,1 км Love Marathon (парный забег)",
+            "km": null,
+            "raw_km": null,
+            "date": "2027-02-13",
+            "relay": true,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "21km_pair",
+                "name": "21,1 км Love Marathon (парный забег)"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/b5b9a839-8131-4c07-a4e7-408f3b447a2e/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%9B%D0%B5%D0%B4%D0%BE%D0%B2%D1%8B%D0%B8%CC%86_%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD_2027_%D1%81%D0%BA_%D0%B4%D0%BB%D1%8F_%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2_2610-2.pdf/download"
         },
         {
           "code": "5km",
@@ -7891,48 +8146,9 @@
           ]
         }
       ],
-      "changes": {
-        "catalogue_gaps": {
-          "unlisted_courses": [
-            {
-              "code": "1km",
-              "name": "1 км (Детский забег)",
-              "km": 1,
-              "raw_km": 1,
-              "date": "2027-02-13",
-              "relay": false,
-              "audience": "kids",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "1km",
-                  "name": "1 км (Детский забег)"
-                }
-              ]
-            },
-            {
-              "code": "21km_pair",
-              "name": "21,1 км Love Marathon (парный забег)",
-              "km": null,
-              "raw_km": null,
-              "date": "2027-02-13",
-              "relay": true,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "21km_pair",
-                  "name": "21,1 км Love Marathon (парный забег)"
-                }
-              ]
-            }
-          ]
-        }
-      },
-      "first_seen": "2026-12-07T13:29:16.479877+00:00",
-      "last_seen": "2026-12-07T13:53:42.312518+00:00",
+      "changes": {},
+      "first_seen": "2026-12-07T17:24:36.648524+00:00",
+      "last_seen": "2026-12-07T17:24:36.648524+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -8153,7 +8369,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:17.003220+00:00",
-      "last_seen": "2026-12-07T13:53:42.628260+00:00",
+      "last_seen": "2026-12-07T17:24:36.982910+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -8255,7 +8471,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:17.236007+00:00",
-      "last_seen": "2026-12-07T13:53:42.852515+00:00",
+      "last_seen": "2026-12-07T17:24:37.199442+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -8493,7 +8709,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:17.499317+00:00",
-      "last_seen": "2026-12-07T13:53:43.034970+00:00",
+      "last_seen": "2026-12-07T17:24:37.397355+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -8646,7 +8862,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:17.710134+00:00",
-      "last_seen": "2026-12-07T13:53:43.044555+00:00",
+      "last_seen": "2026-12-07T17:24:37.593688+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -8884,7 +9100,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:18.116431+00:00",
-      "last_seen": "2026-12-07T13:53:43.463823+00:00",
+      "last_seen": "2026-12-07T17:24:37.808557+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -8996,7 +9212,7 @@
       "race": "Тульский зимний трейл",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TWT2027",
       "scope": "running_courses",
-      "schema": 2,
+      "schema": 3,
       "reference": [
         {
           "code": "21eb0c65-643e-4d51-a770-372726235818",
@@ -9006,14 +9222,29 @@
           "date": "2027-01-05",
           "relay": false,
           "audience": "kids",
-          "catalog_id": null,
+          "catalog_id": 3,
           "mapping_changed": false,
           "variants": [
             {
               "code": "21eb0c65-643e-4d51-a770-372726235818",
               "name": "Детский забег 300 метров (до 5 лет)"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Детский забег 300 метров (до 5 лет)",
+            "km": 0.3,
+            "raw_km": 0.3,
+            "date": "2027-01-05",
+            "relay": false,
+            "audience": "kids",
+            "variants": [
+              {
+                "code": "21eb0c65-643e-4d51-a770-372726235818",
+                "name": "Детский забег 300 метров (до 5 лет)"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TWT2027"
         },
         {
           "code": "65bc4908-40f9-4fa3-ae75-6c1893d0d96c",
@@ -9023,14 +9254,29 @@
           "date": "2027-01-05",
           "relay": false,
           "audience": "kids",
-          "catalog_id": null,
+          "catalog_id": 4,
           "mapping_changed": false,
           "variants": [
             {
               "code": "65bc4908-40f9-4fa3-ae75-6c1893d0d96c",
               "name": "Детский забег 600 метров (от 6 до 10 лет)"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Детский забег 600 метров (от 6 до 10 лет)",
+            "km": 0.6,
+            "raw_km": 0.6,
+            "date": "2027-01-05",
+            "relay": false,
+            "audience": "kids",
+            "variants": [
+              {
+                "code": "65bc4908-40f9-4fa3-ae75-6c1893d0d96c",
+                "name": "Детский забег 600 метров (от 6 до 10 лет)"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TWT2027"
         },
         {
           "code": "ad6dde56-3bbf-4439-8934-f35afb534fab",
@@ -9051,18 +9297,18 @@
         },
         {
           "code": "de8b80c3-d941-471a-83b4-aeaae3b63e87",
-          "name": "Детский забег 1000 метров (от 11 до 14 лет)",
+          "name": "Детский забег 1000 метров (от 11 до 16 лет)",
           "km": 1,
           "raw_km": 1,
           "date": "2027-01-05",
           "relay": false,
           "audience": "kids",
           "catalog_id": null,
-          "mapping_changed": false,
+          "mapping_changed": true,
           "variants": [
             {
               "code": "de8b80c3-d941-471a-83b4-aeaae3b63e87",
-              "name": "Детский забег 1000 метров (от 11 до 14 лет)"
+              "name": "Детский забег 1000 метров (от 11 до 16 лет)"
             }
           ]
         },
@@ -9093,14 +9339,29 @@
           "date": "2027-01-05",
           "relay": false,
           "audience": "kids",
-          "catalog_id": null,
+          "catalog_id": 3,
           "mapping_changed": false,
           "variants": [
             {
               "code": "21eb0c65-643e-4d51-a770-372726235818",
               "name": "Детский забег 300 метров (до 5 лет)"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Детский забег 300 метров (до 5 лет)",
+            "km": 0.3,
+            "raw_km": 0.3,
+            "date": "2027-01-05",
+            "relay": false,
+            "audience": "kids",
+            "variants": [
+              {
+                "code": "21eb0c65-643e-4d51-a770-372726235818",
+                "name": "Детский забег 300 метров (до 5 лет)"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TWT2027"
         },
         {
           "code": "65bc4908-40f9-4fa3-ae75-6c1893d0d96c",
@@ -9110,14 +9371,29 @@
           "date": "2027-01-05",
           "relay": false,
           "audience": "kids",
-          "catalog_id": null,
+          "catalog_id": 4,
           "mapping_changed": false,
           "variants": [
             {
               "code": "65bc4908-40f9-4fa3-ae75-6c1893d0d96c",
               "name": "Детский забег 600 метров (от 6 до 10 лет)"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Детский забег 600 метров (от 6 до 10 лет)",
+            "km": 0.6,
+            "raw_km": 0.6,
+            "date": "2027-01-05",
+            "relay": false,
+            "audience": "kids",
+            "variants": [
+              {
+                "code": "65bc4908-40f9-4fa3-ae75-6c1893d0d96c",
+                "name": "Детский забег 600 метров (от 6 до 10 лет)"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TWT2027"
         },
         {
           "code": "ad6dde56-3bbf-4439-8934-f35afb534fab",
@@ -9138,18 +9414,18 @@
         },
         {
           "code": "de8b80c3-d941-471a-83b4-aeaae3b63e87",
-          "name": "Детский забег 1000 метров (от 11 до 14 лет)",
+          "name": "Детский забег 1000 метров (от 11 до 16 лет)",
           "km": 1,
           "raw_km": 1,
           "date": "2027-01-05",
           "relay": false,
           "audience": "kids",
           "catalog_id": null,
-          "mapping_changed": false,
+          "mapping_changed": true,
           "variants": [
             {
               "code": "de8b80c3-d941-471a-83b4-aeaae3b63e87",
-              "name": "Детский забег 1000 метров (от 11 до 14 лет)"
+              "name": "Детский забег 1000 метров (от 11 до 16 лет)"
             }
           ]
         },
@@ -9173,63 +9449,19 @@
       ],
       "changes": {
         "catalogue_gaps": {
-          "unlisted_courses": [
-            {
-              "code": "21eb0c65-643e-4d51-a770-372726235818",
-              "name": "Детский забег 300 метров (до 5 лет)",
-              "km": 0.3,
-              "raw_km": 0.3,
-              "date": "2027-01-05",
-              "relay": false,
-              "audience": "kids",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "21eb0c65-643e-4d51-a770-372726235818",
-                  "name": "Детский забег 300 метров (до 5 лет)"
-                }
-              ]
-            },
-            {
-              "code": "65bc4908-40f9-4fa3-ae75-6c1893d0d96c",
-              "name": "Детский забег 600 метров (от 6 до 10 лет)",
-              "km": 0.6,
-              "raw_km": 0.6,
-              "date": "2027-01-05",
-              "relay": false,
-              "audience": "kids",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "65bc4908-40f9-4fa3-ae75-6c1893d0d96c",
-                  "name": "Детский забег 600 метров (от 6 до 10 лет)"
-                }
-              ]
-            },
+          "identity_or_length_changed": [
             {
               "code": "de8b80c3-d941-471a-83b4-aeaae3b63e87",
-              "name": "Детский забег 1000 метров (от 11 до 14 лет)",
-              "km": 1,
-              "raw_km": 1,
-              "date": "2027-01-05",
-              "relay": false,
-              "audience": "kids",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "de8b80c3-d941-471a-83b4-aeaae3b63e87",
-                  "name": "Детский забег 1000 метров (от 11 до 14 лет)"
-                }
-              ]
+              "catalog_id": 5,
+              "catalog_km": 1,
+              "source_km": 1,
+              "name": "Детский забег 1000 метров (от 11 до 16 лет)"
             }
           ]
         }
       },
-      "first_seen": "2026-12-07T13:29:18.351075+00:00",
-      "last_seen": "2026-12-07T13:53:43.489517+00:00",
+      "first_seen": "2026-12-07T17:24:38.146513+00:00",
+      "last_seen": "2026-12-07T17:24:38.146513+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -9433,7 +9665,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:18.725024+00:00",
-      "last_seen": "2026-12-07T13:53:43.897892+00:00",
+      "last_seen": "2026-12-07T17:24:38.213255+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -9671,7 +9903,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:18.828113+00:00",
-      "last_seen": "2026-12-07T13:53:44.043119+00:00",
+      "last_seen": "2026-12-07T17:24:38.571039+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -9933,7 +10165,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:19.189015+00:00",
-      "last_seen": "2026-12-07T13:53:44.060817+00:00",
+      "last_seen": "2026-12-07T17:24:38.725425+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -10023,7 +10255,7 @@
       "race": "Марафон «Алые паруса»",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SCARLETSAILS2027",
       "scope": "running_courses",
-      "schema": 2,
+      "schema": 3,
       "reference": [
         {
           "code": "21cc7252-6787-4870-b237-ca4ee99363a2",
@@ -10050,14 +10282,29 @@
           "date": "2027-06-27",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 1,
           "mapping_changed": false,
           "variants": [
             {
               "code": "3316e53a-ed26-429d-89c0-957a2097074c",
               "name": "1 км для взрослых \"Бегом за мечтой\""
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "1 км для взрослых \"Бегом за мечтой\"",
+            "km": 1,
+            "raw_km": 1,
+            "date": "2027-06-27",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "3316e53a-ed26-429d-89c0-957a2097074c",
+                "name": "1 км для взрослых \"Бегом за мечтой\""
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/ad82a9dc-09af-47d7-9b8b-ce331a53e506/%D0%9C%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%90%D0%BB%D1%8B%D0%B5%20%D0%9F%D0%B0%D1%80%D1%83%D1%81%D0%B0%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%202027.pdf/download"
         },
         {
           "code": "37bc2d1c-f5a4-4d42-a582-ac1b8954aa59",
@@ -10101,14 +10348,29 @@
           "date": "2027-06-27",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 8,
           "mapping_changed": false,
           "variants": [
             {
               "code": "89c5eb83-794b-481a-93b0-01fd8de28faa",
               "name": "FUN старты 1 км КОТОкросс, КАНИкросс, ТАКСОход, БЭБИстарт"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "FUN старты 1 км КОТОкросс, КАНИкросс, ТАКСОход, БЭБИстарт",
+            "km": 1,
+            "raw_km": 1,
+            "date": "2027-06-27",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "89c5eb83-794b-481a-93b0-01fd8de28faa",
+                "name": "FUN старты 1 км КОТОкросс, КАНИкросс, ТАКСОход, БЭБИстарт"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/ad82a9dc-09af-47d7-9b8b-ce331a53e506/%D0%9C%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%90%D0%BB%D1%8B%D0%B5%20%D0%9F%D0%B0%D1%80%D1%83%D1%81%D0%B0%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%202027.pdf/download"
         },
         {
           "code": "a98f79d5-00ec-453b-bcdf-7aab8ece4356",
@@ -10152,14 +10414,29 @@
           "date": "2027-06-27",
           "relay": false,
           "audience": "kids",
-          "catalog_id": null,
+          "catalog_id": 7,
           "mapping_changed": false,
           "variants": [
             {
               "code": "f3a6070f-27c4-4fbf-b599-6d488771f27b",
               "name": "Детский старт 1 км бег"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Детский старт 1 км бег",
+            "km": 1,
+            "raw_km": 1,
+            "date": "2027-06-27",
+            "relay": false,
+            "audience": "kids",
+            "variants": [
+              {
+                "code": "f3a6070f-27c4-4fbf-b599-6d488771f27b",
+                "name": "Детский старт 1 км бег"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/ad82a9dc-09af-47d7-9b8b-ce331a53e506/%D0%9C%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%90%D0%BB%D1%8B%D0%B5%20%D0%9F%D0%B0%D1%80%D1%83%D1%81%D0%B0%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%202027.pdf/download"
         }
       ],
       "latest": [
@@ -10188,14 +10465,29 @@
           "date": "2027-06-27",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 1,
           "mapping_changed": false,
           "variants": [
             {
               "code": "3316e53a-ed26-429d-89c0-957a2097074c",
               "name": "1 км для взрослых \"Бегом за мечтой\""
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "1 км для взрослых \"Бегом за мечтой\"",
+            "km": 1,
+            "raw_km": 1,
+            "date": "2027-06-27",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "3316e53a-ed26-429d-89c0-957a2097074c",
+                "name": "1 км для взрослых \"Бегом за мечтой\""
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/ad82a9dc-09af-47d7-9b8b-ce331a53e506/%D0%9C%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%90%D0%BB%D1%8B%D0%B5%20%D0%9F%D0%B0%D1%80%D1%83%D1%81%D0%B0%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%202027.pdf/download"
         },
         {
           "code": "37bc2d1c-f5a4-4d42-a582-ac1b8954aa59",
@@ -10239,14 +10531,29 @@
           "date": "2027-06-27",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 8,
           "mapping_changed": false,
           "variants": [
             {
               "code": "89c5eb83-794b-481a-93b0-01fd8de28faa",
               "name": "FUN старты 1 км КОТОкросс, КАНИкросс, ТАКСОход, БЭБИстарт"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "FUN старты 1 км КОТОкросс, КАНИкросс, ТАКСОход, БЭБИстарт",
+            "km": 1,
+            "raw_km": 1,
+            "date": "2027-06-27",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "89c5eb83-794b-481a-93b0-01fd8de28faa",
+                "name": "FUN старты 1 км КОТОкросс, КАНИкросс, ТАКСОход, БЭБИстарт"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/ad82a9dc-09af-47d7-9b8b-ce331a53e506/%D0%9C%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%90%D0%BB%D1%8B%D0%B5%20%D0%9F%D0%B0%D1%80%D1%83%D1%81%D0%B0%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%202027.pdf/download"
         },
         {
           "code": "a98f79d5-00ec-453b-bcdf-7aab8ece4356",
@@ -10290,58 +10597,34 @@
           "date": "2027-06-27",
           "relay": false,
           "audience": "kids",
-          "catalog_id": null,
+          "catalog_id": 7,
           "mapping_changed": false,
           "variants": [
             {
               "code": "f3a6070f-27c4-4fbf-b599-6d488771f27b",
               "name": "Детский старт 1 км бег"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Детский старт 1 км бег",
+            "km": 1,
+            "raw_km": 1,
+            "date": "2027-06-27",
+            "relay": false,
+            "audience": "kids",
+            "variants": [
+              {
+                "code": "f3a6070f-27c4-4fbf-b599-6d488771f27b",
+                "name": "Детский старт 1 км бег"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/ad82a9dc-09af-47d7-9b8b-ce331a53e506/%D0%9C%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%90%D0%BB%D1%8B%D0%B5%20%D0%9F%D0%B0%D1%80%D1%83%D1%81%D0%B0%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%202027.pdf/download"
         }
       ],
-      "changes": {
-        "catalogue_gaps": {
-          "unlisted_courses": [
-            {
-              "code": "f3a6070f-27c4-4fbf-b599-6d488771f27b",
-              "name": "Детский старт 1 км бег",
-              "km": 1,
-              "raw_km": 1,
-              "date": "2027-06-27",
-              "relay": false,
-              "audience": "kids",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "f3a6070f-27c4-4fbf-b599-6d488771f27b",
-                  "name": "Детский старт 1 км бег"
-                }
-              ]
-            },
-            {
-              "code": "89c5eb83-794b-481a-93b0-01fd8de28faa",
-              "name": "FUN старты 1 км КОТОкросс, КАНИкросс, ТАКСОход, БЭБИстарт",
-              "km": 1,
-              "raw_km": 1,
-              "date": "2027-06-27",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "89c5eb83-794b-481a-93b0-01fd8de28faa",
-                  "name": "FUN старты 1 км КОТОкросс, КАНИкросс, ТАКСОход, БЭБИстарт"
-                }
-              ]
-            }
-          ]
-        }
-      },
-      "first_seen": "2026-12-07T13:29:19.465123+00:00",
-      "last_seen": "2026-12-07T13:53:44.187189+00:00",
+      "changes": {},
+      "first_seen": "2026-12-07T17:24:38.814487+00:00",
+      "last_seen": "2026-12-07T17:24:38.814487+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -10630,7 +10913,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:20.252828+00:00",
-      "last_seen": "2026-12-07T13:53:44.484307+00:00",
+      "last_seen": "2026-12-07T17:24:39.323304+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -10817,7 +11100,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:20.394406+00:00",
-      "last_seen": "2026-12-07T13:53:44.778869+00:00",
+      "last_seen": "2026-12-07T17:24:39.859544+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -10878,7 +11161,7 @@
       "race": "Кисловодский марафон KAVKAZ.RUN",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KislovodskiymarafonKAVKAZRUN2027",
       "scope": "running_courses",
-      "schema": 2,
+      "schema": 3,
       "reference": [
         {
           "code": "10km",
@@ -10973,14 +11256,29 @@
           "date": "2027-10-09",
           "relay": false,
           "audience": "kids",
-          "catalog_id": null,
+          "catalog_id": 7,
           "mapping_changed": false,
           "variants": [
             {
               "code": "deti_3-6",
               "name": "Детский забег (3-6 лет) "
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Детский забег (3-6 лет)",
+            "km": 0.5,
+            "raw_km": 0.5,
+            "date": "2027-10-09",
+            "relay": false,
+            "audience": "kids",
+            "variants": [
+              {
+                "code": "deti_3-6",
+                "name": "Детский забег (3-6 лет) "
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/0b852a33-61c2-43c3-bd36-caa9fa061e48/%D0%9A%D0%B8%D1%81%D0%BB%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D0%BA%20%D0%BF%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%202027.pdf/download"
         },
         {
           "code": "deti_7-10",
@@ -10990,31 +11288,61 @@
           "date": "2027-10-09",
           "relay": false,
           "audience": "kids",
-          "catalog_id": null,
+          "catalog_id": 7,
           "mapping_changed": false,
           "variants": [
             {
               "code": "deti_7-10",
               "name": "Детский забег (7-10 лет) "
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Детский забег (7-10 лет)",
+            "km": 0.5,
+            "raw_km": 0.5,
+            "date": "2027-10-09",
+            "relay": false,
+            "audience": "kids",
+            "variants": [
+              {
+                "code": "deti_7-10",
+                "name": "Детский забег (7-10 лет) "
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/0b852a33-61c2-43c3-bd36-caa9fa061e48/%D0%9A%D0%B8%D1%81%D0%BB%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D0%BA%20%D0%BF%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%202027.pdf/download"
         },
         {
           "code": "karnaval",
           "name": "Карнавальный забег",
-          "km": 1,
+          "km": 0.8,
           "raw_km": 1,
           "date": "2027-10-09",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 8,
           "mapping_changed": false,
           "variants": [
             {
               "code": "karnaval",
               "name": "Карнавальный забег"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Карнавальный забег",
+            "km": 1,
+            "raw_km": 1,
+            "date": "2027-10-09",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "karnaval",
+                "name": "Карнавальный забег"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/0b852a33-61c2-43c3-bd36-caa9fa061e48/%D0%9A%D0%B8%D1%81%D0%BB%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D0%BA%20%D0%BF%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%202027.pdf/download"
         },
         {
           "code": "teamsrun",
@@ -11024,14 +11352,29 @@
           "date": "2027-10-10",
           "relay": true,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 9,
           "mapping_changed": false,
           "variants": [
             {
               "code": "teamsrun",
               "name": "Эстафета 4*10"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Эстафета 4*10",
+            "km": 42.2,
+            "raw_km": 42.2,
+            "date": "2027-10-10",
+            "relay": true,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "teamsrun",
+                "name": "Эстафета 4*10"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/0b852a33-61c2-43c3-bd36-caa9fa061e48/%D0%9A%D0%B8%D1%81%D0%BB%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D0%BA%20%D0%BF%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%202027.pdf/download"
         },
         {
           "code": "tri_desytki",
@@ -11145,14 +11488,29 @@
           "date": "2027-10-09",
           "relay": false,
           "audience": "kids",
-          "catalog_id": null,
+          "catalog_id": 7,
           "mapping_changed": false,
           "variants": [
             {
               "code": "deti_3-6",
               "name": "Детский забег (3-6 лет) "
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Детский забег (3-6 лет)",
+            "km": 0.5,
+            "raw_km": 0.5,
+            "date": "2027-10-09",
+            "relay": false,
+            "audience": "kids",
+            "variants": [
+              {
+                "code": "deti_3-6",
+                "name": "Детский забег (3-6 лет) "
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/0b852a33-61c2-43c3-bd36-caa9fa061e48/%D0%9A%D0%B8%D1%81%D0%BB%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D0%BA%20%D0%BF%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%202027.pdf/download"
         },
         {
           "code": "deti_7-10",
@@ -11162,31 +11520,61 @@
           "date": "2027-10-09",
           "relay": false,
           "audience": "kids",
-          "catalog_id": null,
+          "catalog_id": 7,
           "mapping_changed": false,
           "variants": [
             {
               "code": "deti_7-10",
               "name": "Детский забег (7-10 лет) "
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Детский забег (7-10 лет)",
+            "km": 0.5,
+            "raw_km": 0.5,
+            "date": "2027-10-09",
+            "relay": false,
+            "audience": "kids",
+            "variants": [
+              {
+                "code": "deti_7-10",
+                "name": "Детский забег (7-10 лет) "
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/0b852a33-61c2-43c3-bd36-caa9fa061e48/%D0%9A%D0%B8%D1%81%D0%BB%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D0%BA%20%D0%BF%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%202027.pdf/download"
         },
         {
           "code": "karnaval",
           "name": "Карнавальный забег",
-          "km": 1,
+          "km": 0.8,
           "raw_km": 1,
           "date": "2027-10-09",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 8,
           "mapping_changed": false,
           "variants": [
             {
               "code": "karnaval",
               "name": "Карнавальный забег"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Карнавальный забег",
+            "km": 1,
+            "raw_km": 1,
+            "date": "2027-10-09",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "karnaval",
+                "name": "Карнавальный забег"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/0b852a33-61c2-43c3-bd36-caa9fa061e48/%D0%9A%D0%B8%D1%81%D0%BB%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D0%BA%20%D0%BF%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%202027.pdf/download"
         },
         {
           "code": "teamsrun",
@@ -11196,14 +11584,29 @@
           "date": "2027-10-10",
           "relay": true,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 9,
           "mapping_changed": false,
           "variants": [
             {
               "code": "teamsrun",
               "name": "Эстафета 4*10"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Эстафета 4*10",
+            "km": 42.2,
+            "raw_km": 42.2,
+            "date": "2027-10-10",
+            "relay": true,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "teamsrun",
+                "name": "Эстафета 4*10"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/0b852a33-61c2-43c3-bd36-caa9fa061e48/%D0%9A%D0%B8%D1%81%D0%BB%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D0%BA%20%D0%BF%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%202027.pdf/download"
         },
         {
           "code": "tri_desytki",
@@ -11223,65 +11626,9 @@
           ]
         }
       ],
-      "changes": {
-        "catalogue_gaps": {
-          "unlisted_courses": [
-            {
-              "code": "deti_7-10",
-              "name": "Детский забег (7-10 лет)",
-              "km": 0.5,
-              "raw_km": 0.5,
-              "date": "2027-10-09",
-              "relay": false,
-              "audience": "kids",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "deti_7-10",
-                  "name": "Детский забег (7-10 лет) "
-                }
-              ]
-            },
-            {
-              "code": "karnaval",
-              "name": "Карнавальный забег",
-              "km": 1,
-              "raw_km": 1,
-              "date": "2027-10-09",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "karnaval",
-                  "name": "Карнавальный забег"
-                }
-              ]
-            },
-            {
-              "code": "teamsrun",
-              "name": "Эстафета 4*10",
-              "km": 42.2,
-              "raw_km": 42.2,
-              "date": "2027-10-10",
-              "relay": true,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "teamsrun",
-                  "name": "Эстафета 4*10"
-                }
-              ]
-            }
-          ]
-        }
-      },
-      "first_seen": "2026-12-07T13:29:20.745940+00:00",
-      "last_seen": "2026-12-07T13:53:45.363739+00:00",
+      "changes": {},
+      "first_seen": "2026-12-07T17:24:39.945940+00:00",
+      "last_seen": "2026-12-07T17:24:39.945940+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -11461,7 +11808,7 @@
       "race": "Пермский марафон",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Permskiymarafon2027",
       "scope": "running_courses",
-      "schema": 2,
+      "schema": 3,
       "reference": [
         {
           "code": "10km",
@@ -11487,15 +11834,30 @@
           "raw_km": 1,
           "date": "2027-09-04",
           "relay": false,
-          "audience": "unknown",
-          "catalog_id": null,
+          "audience": "kids",
+          "catalog_id": 1,
           "mapping_changed": false,
           "variants": [
             {
               "code": "1km",
               "name": "Бег 1000 м (6-10 лет)"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Бег 1000 м (6-10 лет)",
+            "km": 1,
+            "raw_km": 1,
+            "date": "2027-09-04",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "1km",
+                "name": "Бег 1000 м (6-10 лет)"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/5a423611-ce7f-4d96-aab2-52596194d239/%D0%A0%D0%95%D0%93%D0%9B%D0%90%D0%9C%D0%95%D0%9D%D0%A2%20%D0%9F%D0%95%D0%A0%D0%9C%D0%A1%D0%9A%D0%98%D0%99%20%D0%9C%D0%90%D0%A0%D0%90%D0%A4%D0%9E%D0%9D%202027.docx/download"
         },
         {
           "code": "1km_little",
@@ -11505,14 +11867,29 @@
           "date": "2027-09-04",
           "relay": false,
           "audience": "kids",
-          "catalog_id": null,
+          "catalog_id": 1,
           "mapping_changed": false,
           "variants": [
             {
               "code": "1km_little",
               "name": "Бег 1000 м (Дети от 3-х до 5 лет с сопровождением)"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Бег 1000 м (Дети от 3-х до 5 лет с сопровождением)",
+            "km": 1,
+            "raw_km": 1,
+            "date": "2027-09-04",
+            "relay": false,
+            "audience": "kids",
+            "variants": [
+              {
+                "code": "1km_little",
+                "name": "Бег 1000 м (Дети от 3-х до 5 лет с сопровождением)"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/5a423611-ce7f-4d96-aab2-52596194d239/%D0%A0%D0%95%D0%93%D0%9B%D0%90%D0%9C%D0%95%D0%9D%D0%A2%20%D0%9F%D0%95%D0%A0%D0%9C%D0%A1%D0%9A%D0%98%D0%99%20%D0%9C%D0%90%D0%A0%D0%90%D0%A4%D0%9E%D0%9D%202027.docx/download"
         },
         {
           "code": "21km",
@@ -11590,14 +11967,29 @@
           "date": "2027-09-05",
           "relay": true,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 7,
           "mapping_changed": false,
           "variants": [
             {
               "code": "relay",
               "name": "Экиден (Эстафета Бег по шоссе 42,195 км)"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Экиден (Эстафета Бег по шоссе 42,195 км)",
+            "km": 42.2,
+            "raw_km": 42.2,
+            "date": "2027-09-05",
+            "relay": true,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "relay",
+                "name": "Экиден (Эстафета Бег по шоссе 42,195 км)"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/5a423611-ce7f-4d96-aab2-52596194d239/%D0%A0%D0%95%D0%93%D0%9B%D0%90%D0%9C%D0%95%D0%9D%D0%A2%20%D0%9F%D0%95%D0%A0%D0%9C%D0%A1%D0%9A%D0%98%D0%99%20%D0%9C%D0%90%D0%A0%D0%90%D0%A4%D0%9E%D0%9D%202027.docx/download"
         }
       ],
       "latest": [
@@ -11625,15 +12017,30 @@
           "raw_km": 1,
           "date": "2027-09-04",
           "relay": false,
-          "audience": "unknown",
-          "catalog_id": null,
+          "audience": "kids",
+          "catalog_id": 1,
           "mapping_changed": false,
           "variants": [
             {
               "code": "1km",
               "name": "Бег 1000 м (6-10 лет)"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Бег 1000 м (6-10 лет)",
+            "km": 1,
+            "raw_km": 1,
+            "date": "2027-09-04",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "1km",
+                "name": "Бег 1000 м (6-10 лет)"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/5a423611-ce7f-4d96-aab2-52596194d239/%D0%A0%D0%95%D0%93%D0%9B%D0%90%D0%9C%D0%95%D0%9D%D0%A2%20%D0%9F%D0%95%D0%A0%D0%9C%D0%A1%D0%9A%D0%98%D0%99%20%D0%9C%D0%90%D0%A0%D0%90%D0%A4%D0%9E%D0%9D%202027.docx/download"
         },
         {
           "code": "1km_little",
@@ -11643,14 +12050,29 @@
           "date": "2027-09-04",
           "relay": false,
           "audience": "kids",
-          "catalog_id": null,
+          "catalog_id": 1,
           "mapping_changed": false,
           "variants": [
             {
               "code": "1km_little",
               "name": "Бег 1000 м (Дети от 3-х до 5 лет с сопровождением)"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Бег 1000 м (Дети от 3-х до 5 лет с сопровождением)",
+            "km": 1,
+            "raw_km": 1,
+            "date": "2027-09-04",
+            "relay": false,
+            "audience": "kids",
+            "variants": [
+              {
+                "code": "1km_little",
+                "name": "Бег 1000 м (Дети от 3-х до 5 лет с сопровождением)"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/5a423611-ce7f-4d96-aab2-52596194d239/%D0%A0%D0%95%D0%93%D0%9B%D0%90%D0%9C%D0%95%D0%9D%D0%A2%20%D0%9F%D0%95%D0%A0%D0%9C%D0%A1%D0%9A%D0%98%D0%99%20%D0%9C%D0%90%D0%A0%D0%90%D0%A4%D0%9E%D0%9D%202027.docx/download"
         },
         {
           "code": "21km",
@@ -11728,58 +12150,34 @@
           "date": "2027-09-05",
           "relay": true,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 7,
           "mapping_changed": false,
           "variants": [
             {
               "code": "relay",
               "name": "Экиден (Эстафета Бег по шоссе 42,195 км)"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Экиден (Эстафета Бег по шоссе 42,195 км)",
+            "km": 42.2,
+            "raw_km": 42.2,
+            "date": "2027-09-05",
+            "relay": true,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "relay",
+                "name": "Экиден (Эстафета Бег по шоссе 42,195 км)"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/5a423611-ce7f-4d96-aab2-52596194d239/%D0%A0%D0%95%D0%93%D0%9B%D0%90%D0%9C%D0%95%D0%9D%D0%A2%20%D0%9F%D0%95%D0%A0%D0%9C%D0%A1%D0%9A%D0%98%D0%99%20%D0%9C%D0%90%D0%A0%D0%90%D0%A4%D0%9E%D0%9D%202027.docx/download"
         }
       ],
-      "changes": {
-        "catalogue_gaps": {
-          "unlisted_courses": [
-            {
-              "code": "1km",
-              "name": "Бег 1000 м (6-10 лет)",
-              "km": 1,
-              "raw_km": 1,
-              "date": "2027-09-04",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "1km",
-                  "name": "Бег 1000 м (6-10 лет)"
-                }
-              ]
-            },
-            {
-              "code": "relay",
-              "name": "Экиден (Эстафета Бег по шоссе 42,195 км)",
-              "km": 42.2,
-              "raw_km": 42.2,
-              "date": "2027-09-05",
-              "relay": true,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "relay",
-                  "name": "Экиден (Эстафета Бег по шоссе 42,195 км)"
-                }
-              ]
-            }
-          ]
-        }
-      },
-      "first_seen": "2026-12-07T13:29:20.859554+00:00",
-      "last_seen": "2026-12-07T13:53:45.465471+00:00",
+      "changes": {},
+      "first_seen": "2026-12-07T17:24:40.211772+00:00",
+      "last_seen": "2026-12-07T17:24:40.211772+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -11823,7 +12221,7 @@
           "raw_km": 1,
           "date": "2027-09-04",
           "relay": false,
-          "audience": "unknown",
+          "audience": "kids",
           "catalog_id": null,
           "mapping_changed": false,
           "variants": [
@@ -11864,23 +12262,6 @@
             {
               "code": "2500mm",
               "name": "Бег 2 500 м"
-            }
-          ]
-        },
-        {
-          "code": "300m",
-          "name": "Заезд на колясках  на 500 м (для лиц с ПОДА)",
-          "km": 0.5,
-          "raw_km": 0.5,
-          "date": "2027-09-04",
-          "relay": false,
-          "audience": "unknown",
-          "catalog_id": null,
-          "mapping_changed": false,
-          "variants": [
-            {
-              "code": "300m",
-              "name": "Заезд на колясках  на 500 м (для лиц с ПОДА)"
             }
           ]
         },
@@ -12237,7 +12618,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:30.322553+00:00",
-      "last_seen": "2026-12-07T13:53:50.961521+00:00",
+      "last_seen": "2026-12-07T17:24:48.299111+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -12686,7 +13067,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:30.355939+00:00",
-      "last_seen": "2026-12-07T13:53:51.400431+00:00",
+      "last_seen": "2026-12-07T17:24:48.364159+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -13103,7 +13484,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:31.009595+00:00",
-      "last_seen": "2026-12-07T13:53:51.644217+00:00",
+      "last_seen": "2026-12-07T17:24:48.854854+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -13536,7 +13917,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:31.168424+00:00",
-      "last_seen": "2026-12-07T13:53:52.298742+00:00",
+      "last_seen": "2026-12-07T17:24:49.055401+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -13889,7 +14270,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:31.204160+00:00",
-      "last_seen": "2026-12-07T13:53:52.423262+00:00",
+      "last_seen": "2026-12-07T17:24:49.125659+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -14322,7 +14703,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:31.842895+00:00",
-      "last_seen": "2026-12-07T13:53:52.849928+00:00",
+      "last_seen": "2026-12-07T17:24:49.671919+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -14787,7 +15168,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:31.894244+00:00",
-      "last_seen": "2026-12-07T13:53:52.937635+00:00",
+      "last_seen": "2026-12-07T17:24:49.873510+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -15300,7 +15681,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:31.966237+00:00",
-      "last_seen": "2026-12-07T13:53:53.573055+00:00",
+      "last_seen": "2026-12-07T17:24:49.923670+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -15909,7 +16290,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:32.765709+00:00",
-      "last_seen": "2026-12-07T13:53:53.686465+00:00",
+      "last_seen": "2026-12-07T17:24:50.704059+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -16550,7 +16931,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:32.772908+00:00",
-      "last_seen": "2026-12-07T13:53:53.888314+00:00",
+      "last_seen": "2026-12-07T17:24:50.756292+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -17095,7 +17476,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:32.836710+00:00",
-      "last_seen": "2026-12-07T13:53:54.007158+00:00",
+      "last_seen": "2026-12-07T17:24:51.283223+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -18168,7 +18549,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:33.668070+00:00",
-      "last_seen": "2026-12-07T13:53:54.634432+00:00",
+      "last_seen": "2026-12-07T17:24:51.552160+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -18857,7 +19238,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:33.686087+00:00",
-      "last_seen": "2026-12-07T13:53:55.009902+00:00",
+      "last_seen": "2026-12-07T17:24:51.577821+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -19498,7 +19879,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:33.704920+00:00",
-      "last_seen": "2026-12-07T13:53:55.033370+00:00",
+      "last_seen": "2026-12-07T17:24:51.612834+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -19963,7 +20344,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:34.540776+00:00",
-      "last_seen": "2026-12-07T13:53:55.339286+00:00",
+      "last_seen": "2026-12-07T17:24:52.117820+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -20204,7 +20585,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:34.596554+00:00",
-      "last_seen": "2026-12-07T13:53:55.948738+00:00",
+      "last_seen": "2026-12-07T17:24:52.424173+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -20477,7 +20858,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:34.612979+00:00",
-      "last_seen": "2026-12-07T13:53:56.060307+00:00",
+      "last_seen": "2026-12-07T17:24:52.442674+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -20782,7 +21163,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:35.206807+00:00",
-      "last_seen": "2026-12-07T13:53:56.075876+00:00",
+      "last_seen": "2026-12-07T17:24:52.919878+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -21087,7 +21468,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:35.212453+00:00",
-      "last_seen": "2026-12-07T13:53:56.587549+00:00",
+      "last_seen": "2026-12-07T17:24:53.195511+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -21392,7 +21773,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:35.277459+00:00",
-      "last_seen": "2026-12-07T13:53:57.201563+00:00",
+      "last_seen": "2026-12-07T17:24:53.267277+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -21697,7 +22078,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:35.850094+00:00",
-      "last_seen": "2026-12-07T13:53:57.225131+00:00",
+      "last_seen": "2026-12-07T17:24:53.768228+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -21970,7 +22351,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:35.880013+00:00",
-      "last_seen": "2026-12-07T13:53:57.835873+00:00",
+      "last_seen": "2026-12-07T17:24:53.799073+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -22291,7 +22672,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:36.120598+00:00",
-      "last_seen": "2026-12-07T13:53:58.325533+00:00",
+      "last_seen": "2026-12-07T17:24:54.002836+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -22612,7 +22993,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:36.818096+00:00",
-      "last_seen": "2026-12-07T13:53:58.631981+00:00",
+      "last_seen": "2026-12-07T17:24:54.114678+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -22757,7 +23138,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:36.866939+00:00",
-      "last_seen": "2026-12-07T13:53:58.680428+00:00",
+      "last_seen": "2026-12-07T17:24:54.596364+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -23142,7 +23523,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:36.905203+00:00",
-      "last_seen": "2026-12-07T13:53:58.884077+00:00",
+      "last_seen": "2026-12-07T17:24:54.612096+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -23623,7 +24004,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:38.762784+00:00",
-      "last_seen": "2026-12-07T13:54:00.697582+00:00",
+      "last_seen": "2026-12-07T17:24:55.606648+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -23816,7 +24197,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:37.861140+00:00",
-      "last_seen": "2026-12-07T13:53:59.952594+00:00",
+      "last_seen": "2026-12-07T17:24:54.949964+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -23927,9 +24308,28 @@
           ]
         }
       ],
-      "changes": {},
+      "changes": {
+        "catalogue_gaps": {
+          "identity_or_length_changed": [
+            {
+              "code": "к15",
+              "catalog_id": 2,
+              "catalog_km": 15,
+              "source_km": null,
+              "name": "К15"
+            },
+            {
+              "code": "к5",
+              "catalog_id": 1,
+              "catalog_km": 5,
+              "source_km": null,
+              "name": "К5"
+            }
+          ]
+        }
+      },
       "first_seen": "2026-12-07T13:29:37.873669+00:00",
-      "last_seen": "2026-12-07T13:53:59.984286+00:00",
+      "last_seen": "2026-12-07T17:24:55.363306+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -24082,7 +24482,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:38.690609+00:00",
-      "last_seen": "2026-12-07T13:53:59.997824+00:00",
+      "last_seen": "2026-12-07T17:24:55.449038+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -24275,7 +24675,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:38.762529+00:00",
-      "last_seen": "2026-12-07T13:54:00.730358+00:00",
+      "last_seen": "2026-12-07T17:24:55.628814+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -24452,7 +24852,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:38.783581+00:00",
-      "last_seen": "2026-12-07T13:54:00.978053+00:00",
+      "last_seen": "2026-12-07T17:24:55.718345+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -24549,7 +24949,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:39.509356+00:00",
-      "last_seen": "2026-12-07T13:54:01.001829+00:00",
+      "last_seen": "2026-12-07T17:24:56.128801+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -24806,7 +25206,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:39.525898+00:00",
-      "last_seen": "2026-12-07T13:54:01.013399+00:00",
+      "last_seen": "2026-12-07T17:24:56.213282+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -24967,7 +25367,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:39.567066+00:00",
-      "last_seen": "2026-12-07T13:54:01.776886+00:00",
+      "last_seen": "2026-12-07T17:24:56.410303+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -25222,9 +25622,21 @@
           ]
         }
       ],
-      "changes": {},
+      "changes": {
+        "catalogue_gaps": {
+          "identity_or_length_changed": [
+            {
+              "code": "лесной километр",
+              "catalog_id": 6,
+              "catalog_km": 1,
+              "source_km": null,
+              "name": "Лесной километр"
+            }
+          ]
+        }
+      },
       "first_seen": "2026-12-07T13:29:40.338461+00:00",
-      "last_seen": "2026-12-07T13:54:02.040094+00:00",
+      "last_seen": "2026-12-07T17:24:56.506532+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -25673,7 +26085,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:40.355412+00:00",
-      "last_seen": "2026-12-07T13:54:02.064987+00:00",
+      "last_seen": "2026-12-07T17:24:56.931172+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -26030,7 +26442,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:42.152502+00:00",
-      "last_seen": "2026-12-07T13:54:03.543219+00:00",
+      "last_seen": "2026-12-07T17:24:58.281544+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -26130,7 +26542,7 @@
       "race": "Трейл «Химкинский лес»",
       "url": "https://toplist.run/race/khimkinskii-les-2027-yubilei-2027",
       "scope": "running_courses",
-      "schema": 2,
+      "schema": 3,
       "reference": [
         {
           "code": "44176",
@@ -26138,14 +26550,29 @@
           "km": 1.1,
           "date": "2027-04-11",
           "relay": false,
-          "audience": "unknown",
-          "catalog_id": null,
+          "audience": "kids",
+          "catalog_id": 4,
           "variants": [
             {
               "code": "44176",
               "name": "1.1 км / +10 м"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "1.1 км / +10 м",
+            "km": 1.1,
+            "raw_km": null,
+            "date": "2027-04-11",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "44176",
+                "name": "1.1 км / +10 м"
+              }
+            ]
+          },
+          "review_url": "https://toplist.run/race/khimkinskii-les-2027-yubilei-2027"
         },
         {
           "code": "44177",
@@ -26200,14 +26627,29 @@
           "km": 1.1,
           "date": "2027-04-11",
           "relay": false,
-          "audience": "unknown",
-          "catalog_id": null,
+          "audience": "kids",
+          "catalog_id": 4,
           "variants": [
             {
               "code": "44176",
               "name": "1.1 км / +10 м"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "1.1 км / +10 м",
+            "km": 1.1,
+            "raw_km": null,
+            "date": "2027-04-11",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "44176",
+                "name": "1.1 км / +10 м"
+              }
+            ]
+          },
+          "review_url": "https://toplist.run/race/khimkinskii-les-2027-yubilei-2027"
         },
         {
           "code": "44177",
@@ -26255,29 +26697,9 @@
           ]
         }
       ],
-      "changes": {
-        "catalogue_gaps": {
-          "unlisted_courses": [
-            {
-              "code": "44176",
-              "name": "1.1 км / +10 м",
-              "km": 1.1,
-              "date": "2027-04-11",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "variants": [
-                {
-                  "code": "44176",
-                  "name": "1.1 км / +10 м"
-                }
-              ]
-            }
-          ]
-        }
-      },
-      "first_seen": "2026-12-07T13:29:43.507622+00:00",
-      "last_seen": "2026-12-07T13:54:04.311319+00:00",
+      "changes": {},
+      "first_seen": "2026-12-07T17:24:58.539878+00:00",
+      "last_seen": "2026-12-07T17:24:58.539878+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -26444,7 +26866,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:43.588201+00:00",
-      "last_seen": "2026-12-07T13:54:05.507094+00:00",
+      "last_seen": "2026-12-07T17:24:59.886617+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -26626,7 +27048,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:44.814649+00:00",
-      "last_seen": "2026-12-07T13:54:05.843355+00:00",
+      "last_seen": "2026-12-07T17:24:59.912255+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -26696,22 +27118,37 @@
       "race": "DEBUT Backyard Ultra",
       "url": "https://toplist.run/race/debut-2027-2026",
       "scope": "running_courses",
-      "schema": 2,
+      "schema": 3,
       "reference": [
         {
           "code": "45529",
           "name": "6.7 км / +20 м",
-          "km": 6.7,
+          "km": 6.706,
           "date": "2027-06-12",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 1,
           "variants": [
             {
               "code": "45529",
               "name": "6.7 км / +20 м"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "6.7 км / +20 м",
+            "km": 6.7,
+            "raw_km": null,
+            "date": "2027-06-12",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "45529",
+                "name": "6.7 км / +20 м"
+              }
+            ]
+          },
+          "review_url": "https://toplist.run/race/debut-2027-2026"
         },
         {
           "code": "45530",
@@ -26763,17 +27200,32 @@
         {
           "code": "45529",
           "name": "6.7 км / +20 м",
-          "km": 6.7,
+          "km": 6.706,
           "date": "2027-06-12",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 1,
           "variants": [
             {
               "code": "45529",
               "name": "6.7 км / +20 м"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "6.7 км / +20 м",
+            "km": 6.7,
+            "raw_km": null,
+            "date": "2027-06-12",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "45529",
+                "name": "6.7 км / +20 м"
+              }
+            ]
+          },
+          "review_url": "https://toplist.run/race/debut-2027-2026"
         },
         {
           "code": "45530",
@@ -26825,21 +27277,6 @@
         "catalogue_gaps": {
           "unlisted_courses": [
             {
-              "code": "45529",
-              "name": "6.7 км / +20 м",
-              "km": 6.7,
-              "date": "2027-06-12",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "variants": [
-                {
-                  "code": "45529",
-                  "name": "6.7 км / +20 м"
-                }
-              ]
-            },
-            {
               "code": "45530",
               "name": "0.5 км / +10 м",
               "km": 0.5,
@@ -26884,19 +27321,11 @@
                 }
               ]
             }
-          ],
-          "not_found_in_source": [
-            {
-              "id": 1,
-              "km": 6.706,
-              "name": "Backyard Ultra · круг 6,706 км",
-              "audience": "adult"
-            }
           ]
         }
       },
-      "first_seen": "2026-12-07T13:29:45.356803+00:00",
-      "last_seen": "2026-12-07T13:54:06.740746+00:00",
+      "first_seen": "2026-12-07T17:25:01.029520+00:00",
+      "last_seen": "2026-12-07T17:25:01.029520+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -27153,7 +27582,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:47.430504+00:00",
-      "last_seen": "2026-12-07T13:54:07.391594+00:00",
+      "last_seen": "2026-12-07T17:25:01.246968+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -27350,7 +27779,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:47.961044+00:00",
-      "last_seen": "2026-12-07T13:54:07.471344+00:00",
+      "last_seen": "2026-12-07T17:25:02.499051+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -27592,7 +28021,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:48.095306+00:00",
-      "last_seen": "2026-12-07T13:54:08.158654+00:00",
+      "last_seen": "2026-12-07T17:25:02.520845+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -27839,7 +28268,7 @@
         }
       },
       "first_seen": "2026-12-07T13:29:48.835450+00:00",
-      "last_seen": "2026-12-07T13:54:08.234718+00:00",
+      "last_seen": "2026-12-07T17:25:02.594131+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -27909,7 +28338,7 @@
       "race": "Закатная миля",
       "url": "https://toplist.run/race/zakatnaya-milya-2027",
       "scope": "running_courses",
-      "schema": 2,
+      "schema": 3,
       "reference": [
         {
           "code": "46929",
@@ -27929,17 +28358,32 @@
         {
           "code": "46930",
           "name": "1.6 км",
-          "km": 1.6,
+          "km": 1.609,
           "date": "2027-06-05",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 1,
           "variants": [
             {
               "code": "46930",
               "name": "1.6 км"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "1.6 км",
+            "km": 1.6,
+            "raw_km": null,
+            "date": "2027-06-05",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "46930",
+                "name": "1.6 км"
+              }
+            ]
+          },
+          "review_url": "https://toplist.run/race/zakatnaya-milya-2027"
         }
       ],
       "latest": [
@@ -27961,17 +28405,32 @@
         {
           "code": "46930",
           "name": "1.6 км",
-          "km": 1.6,
+          "km": 1.609,
           "date": "2027-06-05",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 1,
           "variants": [
             {
               "code": "46930",
               "name": "1.6 км"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "1.6 км",
+            "km": 1.6,
+            "raw_km": null,
+            "date": "2027-06-05",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "46930",
+                "name": "1.6 км"
+              }
+            ]
+          },
+          "review_url": "https://toplist.run/race/zakatnaya-milya-2027"
         }
       ],
       "changes": {
@@ -27991,35 +28450,12 @@
                   "name": "1 км"
                 }
               ]
-            },
-            {
-              "code": "46930",
-              "name": "1.6 км",
-              "km": 1.6,
-              "date": "2027-06-05",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "variants": [
-                {
-                  "code": "46930",
-                  "name": "1.6 км"
-                }
-              ]
-            }
-          ],
-          "not_found_in_source": [
-            {
-              "id": 1,
-              "km": 1.609,
-              "name": "Закатная миля",
-              "audience": "adult"
             }
           ]
         }
       },
-      "first_seen": "2026-12-07T13:29:49.226829+00:00",
-      "last_seen": "2026-12-07T13:54:08.755412+00:00",
+      "first_seen": "2026-12-07T17:25:02.811858+00:00",
+      "last_seen": "2026-12-07T17:25:02.811858+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -28251,7 +28687,7 @@
         }
       },
       "first_seen": "2026-12-07T13:29:49.888938+00:00",
-      "last_seen": "2026-12-07T13:54:09.619118+00:00",
+      "last_seen": "2026-12-07T17:25:03.969047+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -28373,7 +28809,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:50.617877+00:00",
-      "last_seen": "2026-12-07T13:54:09.939832+00:00",
+      "last_seen": "2026-12-07T17:25:04.015340+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -28465,7 +28901,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:51.784261+00:00",
-      "last_seen": "2026-12-07T13:54:11.157353+00:00",
+      "last_seen": "2026-12-07T17:25:05.223093+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -28652,7 +29088,7 @@
         }
       },
       "first_seen": "2026-12-07T13:29:51.931576+00:00",
-      "last_seen": "2026-12-07T13:54:11.189856+00:00",
+      "last_seen": "2026-12-07T17:25:05.242895+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
