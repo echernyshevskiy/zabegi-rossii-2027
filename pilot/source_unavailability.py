@@ -88,7 +88,7 @@ def main():
     if current.get('trigger') != 'scheduled' or current.get('input') != 'live':
         return
     current['run_id'] = int(os.environ['GITHUB_RUN_ID'])
-    create_issues(args.repo, current, list(recent_reports(args.repo, current['run_id'])),
+    create_issues(args.repo, current, recent_reports(args.repo, current['run_id']),
                   existing_markers(args.repo))
 
 
