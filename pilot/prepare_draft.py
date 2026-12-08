@@ -3,6 +3,8 @@
 import argparse
 import hashlib
 import json
+import os
+from copy import deepcopy
 from collections import defaultdict
 from datetime import date, datetime
 from math import isfinite
@@ -71,7 +73,7 @@ def tariff_allows_price(report, race, km, price, baselines):
             and day <= prices[0].get('valid_through', ''))
 
 
-def propose_prices(report, details, *, queue=None, baselines=None):
+def propose_prices(report, details, *, queue=None, baselines=None, approved_only=False, exclude=()):
     proposed = []
     baselines = load_baselines() if baselines is None else baselines
     for (race, km), observations in sorted(price_observations(report, baselines).items()):
@@ -82,6 +84,9 @@ def propose_prices(report, details, *, queue=None, baselines=None):
                 continue
         slots = [slot for slot in details.get(race, {}).get('slots', []) if slot['km'] == km]
         if len(slots) != 1 or len(observations) != 1:
+            continue
+        if ((approved_only and item.get('status') != 'approved')
+                or (race, 'price_rub', slots[0].get('id')) in exclude):
             continue
         result, field = observations[0]
         if field.get('tariff_verified') and (item.get('status') != 'approved'
@@ -237,6 +242,8 @@ def main():
     parser.add_argument('--out-dir', type=Path, default=Path('.pilot'))
     parser.add_argument('--run-url', default='')
     parser.add_argument('--queue-only', action='store_true', help='Prepare a queue preview without a patch')
+    parser.add_argument('--auto-apply', default=os.environ.get('AUTO_APPLY', 'off'))
+    parser.add_argument('--auto-state', type=Path, default=Path('.pilot/previous-auto-state.json'))
     args = parser.parse_args()
     report = json.loads(args.report.read_text(encoding='utf-8'))
     if report.get('input') != 'live' and not args.queue_only:
@@ -252,10 +259,49 @@ def main():
     today = date.fromisoformat(report['day']) if report.get('day') else datetime.now(MOSCOW).date()
     details = json.loads((ROOT / 'work/race_details.json').read_text(encoding='utf-8-sig'))
     races = (ROOT / 'work/races.txt').read_text(encoding='utf-8-sig')
+    args.out_dir.mkdir(parents=True, exist_ok=True)
+    auto_targets = set()
+    auto_summary = ''
+    (args.out_dir / 'auto-key.txt').unlink(missing_ok=True)
+    if not args.queue_only:
+        from pilot.auto_apply_live import load_state, reconcile, prepare, plan_id, render_body, git
+        state = load_state(json.loads(args.auto_state.read_text(encoding='utf-8')) if args.auto_state.exists() else None)
+        base_sha = git('rev-parse', 'HEAD') if args.auto_apply == 'on' or state['proposals'] else '0' * 40
+        if state['proposals']:
+            state = reconcile(state, os.environ['GITHUB_REPOSITORY'], base_sha)
+        docs_path = args.out_dir / 'documents.json'
+        documents = json.loads(docs_path.read_text(encoding='utf-8')) if docs_path.exists() else {}
+        race_context = {name: dict(id=b['id'], dates=b['dates'], **details.get(name, {})) for name, b in baselines.items()}
+        state, preview, plan, auto_files = prepare(report, documents, race_context, SOURCE_REGISTRY, details, races,
+            state, base_sha, today.isoformat(), args.auto_apply, args.run_url)
+        (args.out_dir / 'auto-state.json').write_text(json.dumps(state, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+        (args.out_dir / 'auto-preview.json').write_text(json.dumps(preview, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+        auto_key = args.out_dir / 'auto-key.txt'
+        auto_key.unlink(missing_ok=True)
+        if plan:
+            folder = args.out_dir / 'auto'
+            folder.mkdir(exist_ok=True)
+            for path, text in auto_files.items():
+                (folder / Path(path).name).write_text(text, encoding='utf-8')
+            (folder / 'body.md').write_text(render_body(plan, args.run_url), encoding='utf-8')
+            auto_key.write_text(plan_id(plan)+'\n', encoding='ascii')
+        auto_targets = {(c['race'], c['field'], c.get('slot_id')) for c in preview['automatic']}
+        auto_summary = ('## Автопринятие\n\n'
+            + ('AUTO_APPLY=on. ' if args.auto_apply == 'on' else 'AUTO_APPLY выключен. ')
+            + f"Подготовлено автоматических изменений: {len(plan['changes']) if plan else 0}. "
+            + 'Применение — только отдельным PR бота после обязательных проверок.\n\n'
+            + '\n\n'.join(table_cell(a) for a in preview['alerts']) + '\n\n')
     proposed, blocked = [], []
     if not args.queue_only and report.get('status') not in ('failed', 'skipped'):
-        proposed = propose_prices(report, details, queue=queue, baselines=baselines)
-        races, approved, blocked = propose_approved(queue, fresh, baselines, races, details)
+        proposed = propose_prices(report, details, queue=queue, baselines=baselines,
+                                  approved_only=args.auto_apply == 'on', exclude=auto_targets)
+        manual_queue = deepcopy(queue)
+        for item in manual_queue['entries'].values():
+            proof = item.get('proposal_evidence') or {}
+            target = (item['race'], item['field'], None if item['field'] == 'registration' else proof.get('slot_id'))
+            if target in auto_targets:
+                item['status'] = 'pending'
+        races, approved, blocked = propose_approved(manual_queue, fresh, baselines, races, details)
         priced = {(item['race'], item['km']) for item in proposed}
         blocked = [key for key in blocked if not (
             queue['entries'][key]['field'] == 'price_rub'
@@ -271,7 +317,7 @@ def main():
     (args.out_dir / 'coverage.md').write_text(render_coverage(coverage), encoding='utf-8')
     (args.out_dir / 'quality-history.json').write_text(json.dumps(quality, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (args.out_dir / 'quality-history.md').write_text(render_history(quality), encoding='utf-8')
-    (args.out_dir / 'summary.md').write_text(render_summary(report, proposed, args.run_url, queue=queue, blocked=blocked)
+    (args.out_dir / 'summary.md').write_text(auto_summary + render_summary(report, proposed, args.run_url, queue=queue, blocked=blocked)
                                             + '\n' + render_coverage(coverage, include_races=False),
                                             encoding='utf-8')
     (args.out_dir / 'draft-body.md').write_text(render_draft_body(proposed,args.run_url,queue),encoding='utf-8')

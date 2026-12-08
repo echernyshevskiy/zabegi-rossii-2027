@@ -1,4 +1,4 @@
-"""Protect the app identity, least privileges, and the no-merge agreement."""
+"""Protect app identity and keep mutations behind trusted, narrow entry points."""
 
 import json
 from pathlib import Path
@@ -49,7 +49,7 @@ class BotWorkflowContractTests(TestCase):
     def setUp(self):
         self.sources = {p.name: p.read_text(encoding='utf-8') for p in (ROOT / '.github/workflows').glob('*.yml')}
 
-    def test_no_workflow_merges_prs_or_enables_auto_merge(self):
+    def test_no_inline_workflow_bypasses_the_guarded_auto_apply_module(self):
         pattern = r'\bgh\s+pr\s+merge\b|mergePullRequest|github\.rest\.pulls\.merge|/pulls/[^\s]+/merge|--auto\b|enablePullRequestAutoMerge'
         for name, source in self.sources.items():
             self.assertIsNone(re.search(pattern, source), name)
