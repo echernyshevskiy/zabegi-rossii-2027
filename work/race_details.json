@@ -202,7 +202,9 @@
           ]
         ],
         "date": "2027-09-18",
-        "time": "20:45"
+        "time": "20:45",
+        "priceUntil": "2026-12-31",
+        "priceSource": "https://reg.russiarunning.com/file/10ce2b0c-d817-46a5-b3ce-c1c45d5a9d90/3_Polozhenie_Nochnoi_zabeg_Evropa-Aziya_2027.pdf/download"
       },
       {
         "km": 10,
@@ -216,7 +218,9 @@
           ]
         ],
         "date": "2027-09-18",
-        "time": "20:30"
+        "time": "20:30",
+        "priceUntil": "2026-12-31",
+        "priceSource": "https://reg.russiarunning.com/file/10ce2b0c-d817-46a5-b3ce-c1c45d5a9d90/3_Polozhenie_Nochnoi_zabeg_Evropa-Aziya_2027.pdf/download"
       },
       {
         "id": 3,
@@ -233,7 +237,6 @@
         ]
       }
     ],
-    "registrationNote": "Взнос повышается с 1 января 2027 года.",
     "regulationUrl": "https://reg.russiarunning.com/file/10ce2b0c-d817-46a5-b3ce-c1c45d5a9d90/3_Polozhenie_Nochnoi_zabeg_Evropa-Aziya_2027.pdf/download"
   },
   "Майская гроза": {
@@ -327,7 +330,9 @@
             10,
             ""
           ]
-        ]
+        ],
+        "priceUntil": "2026-12-31",
+        "priceSource": "https://reg.russiarunning.com/file/775720f0-9301-4a58-b3aa-42b9ee9e8446/6_Polozhenie_Shigirskiy_idol_2027.pdf/download"
       },
       {
         "km": 21.1,
@@ -341,7 +346,9 @@
             21.1,
             ""
           ]
-        ]
+        ],
+        "priceUntil": "2026-12-31",
+        "priceSource": "https://reg.russiarunning.com/file/775720f0-9301-4a58-b3aa-42b9ee9e8446/6_Polozhenie_Shigirskiy_idol_2027.pdf/download"
       },
       {
         "km": 0.8,
@@ -358,7 +365,6 @@
         "time": "12:00"
       }
     ],
-    "registrationNote": "Взнос повышается с 1 января 2027 года.",
     "trailTerrain": {
       "kind": "mountain",
       "source": "https://ea-m.org/events/shigirskiy-idol-2027"
@@ -2988,7 +2994,9 @@
             5,
             ""
           ]
-        ]
+        ],
+        "priceUntil": "2027-01-31",
+        "priceSource": "https://pushkin-run.ru/pushkin-spb-2027"
       },
       {
         "km": 10,
@@ -2999,7 +3007,9 @@
             10,
             ""
           ]
-        ]
+        ],
+        "priceUntil": "2027-01-31",
+        "priceSource": "https://pushkin-run.ru/pushkin-spb-2027"
       },
       {
         "km": 30,
@@ -3010,7 +3020,9 @@
             30,
             ""
           ]
-        ]
+        ],
+        "priceUntil": "2027-01-31",
+        "priceSource": "https://pushkin-run.ru/pushkin-spb-2027"
       },
       {
         "km": 42.2,
@@ -3022,7 +3034,9 @@
             ""
           ]
         ],
-        "time": "09:00"
+        "time": "09:00",
+        "priceUntil": "2027-01-31",
+        "priceSource": "https://pushkin-run.ru/pushkin-spb-2027"
       },
       {
         "km": 42.2,
@@ -3038,7 +3052,6 @@
         "time": "08:40"
       }
     ],
-    "registrationNote": "Взносы действуют до 31 января 2027. Дальше цены повышаются.",
     "startPoint": "30 км и марафон — Пушкин, 10 км — Парк Победы, 5 км — Дворцовая площадь.",
     "regulationUrl": "https://reg.russiarunning.com/file/c51183f8-4c9c-4781-a930-d5bba137a5d4/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%202027.pdf/download"
   },
@@ -3055,7 +3068,9 @@
             5,
             ""
           ]
-        ]
+        ],
+        "priceUntil": "2027-04-26",
+        "priceSource": "https://pushkin-run.ru/arena2027"
       },
       {
         "km": 10,
@@ -3066,7 +3081,9 @@
             10,
             ""
           ]
-        ]
+        ],
+        "priceUntil": "2027-04-26",
+        "priceSource": "https://pushkin-run.ru/arena2027"
       },
       {
         "km": 21.1,
@@ -3077,7 +3094,9 @@
             21.1,
             ""
           ]
-        ]
+        ],
+        "priceUntil": "2027-04-26",
+        "priceSource": "https://pushkin-run.ru/arena2027"
       },
       {
         "km": 42.2,
@@ -3088,17 +3107,18 @@
             42.2,
             ""
           ]
-        ]
+        ],
+        "priceUntil": "2027-04-26",
+        "priceSource": "https://pushkin-run.ru/arena2027"
       }
     ],
-    "registrationNote": "Взносы действуют до 26 апреля 2027.",
     "startPoint": "Крестовский остров, у стадиона «Газпром Арена».",
     "regulationUrl": "https://reg.russiarunning.com/file/c0e15dc5-d47d-4bf5-98e3-fcc8720efb73/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%90%D1%80%D0%B5%D0%BD%D0%B0%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027.pdf/download"
   },
   "Царскосельский марафон": {
     "state": "open",
     "regUrl": "https://reg.russiarunning.com/event/TsarskoselskiyMarafon2027",
-    "registrationNote": "Взносы действуют до 10 января 2027. Время старта указано по предварительной программе.",
+    "registrationNote": "Время старта указано по предварительной программе.",
     "slots": [
       {
         "km": 3,
@@ -3112,7 +3132,9 @@
             3,
             ""
           ]
-        ]
+        ],
+        "priceUntil": "2027-01-10",
+        "priceSource": "https://reg.russiarunning.com/file/3585e9bf-d630-49dd-8db6-76178cbef866/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%A6%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D1%81%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027.pdf/download"
       },
       {
         "km": 11,
@@ -3126,7 +3148,9 @@
             11,
             ""
           ]
-        ]
+        ],
+        "priceUntil": "2027-01-10",
+        "priceSource": "https://reg.russiarunning.com/file/3585e9bf-d630-49dd-8db6-76178cbef866/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%A6%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D1%81%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027.pdf/download"
       },
       {
         "km": 21.1,
@@ -3140,7 +3164,9 @@
             21.1,
             ""
           ]
-        ]
+        ],
+        "priceUntil": "2027-01-10",
+        "priceSource": "https://reg.russiarunning.com/file/3585e9bf-d630-49dd-8db6-76178cbef866/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%A6%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D1%81%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027.pdf/download"
       },
       {
         "km": 42.2,
@@ -3154,7 +3180,9 @@
             42.2,
             ""
           ]
-        ]
+        ],
+        "priceUntil": "2027-01-10",
+        "priceSource": "https://reg.russiarunning.com/file/3585e9bf-d630-49dd-8db6-76178cbef866/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%A6%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D1%81%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027.pdf/download"
       }
     ],
     "startPoint": "Петербургское шоссе, перекрёсток с Детскосельским бульваром.",
@@ -3309,7 +3337,6 @@
     "regUrl": "https://myrace.info/events/2246",
     "regulationUrl": "https://altai-trail.ru/aut/rules/",
     "deadline": "2027-06-20",
-    "registrationNote": "Льготные взносы действуют до 6 декабря 2026 включительно.",
     "slots": [
       {
         "name": "AUT-XS · 10 км",
@@ -3325,7 +3352,9 @@
             10,
             "AUT-XS · 10 км"
           ]
-        ]
+        ],
+        "priceUntil": "2026-12-31",
+        "priceSource": "https://altai-trail.ru/aut/rules/"
       },
       {
         "name": "AUT-S · 25 км",
@@ -3341,7 +3370,9 @@
             25,
             "AUT-S · 25 км"
           ]
-        ]
+        ],
+        "priceUntil": "2026-12-31",
+        "priceSource": "https://altai-trail.ru/aut/rules/"
       },
       {
         "name": "AUT-M · 43 км",
@@ -3357,7 +3388,9 @@
             43,
             "AUT-M · 43 км"
           ]
-        ]
+        ],
+        "priceUntil": "2026-12-31",
+        "priceSource": "https://altai-trail.ru/aut/rules/"
       },
       {
         "name": "AUT-L · 70 км",
@@ -3373,7 +3406,9 @@
             70,
             "AUT-L · 70 км"
           ]
-        ]
+        ],
+        "priceUntil": "2026-12-31",
+        "priceSource": "https://altai-trail.ru/aut/rules/"
       },
       {
         "name": "AUT-XL · 107 км",
@@ -3389,7 +3424,9 @@
             107,
             "AUT-XL · 107 км"
           ]
-        ]
+        ],
+        "priceUntil": "2026-12-31",
+        "priceSource": "https://altai-trail.ru/aut/rules/"
       },
       {
         "name": "AUT-XXL · 165 км",
@@ -3405,7 +3442,9 @@
             165,
             "AUT-XXL · 165 км"
           ]
-        ]
+        ],
+        "priceUntil": "2026-12-31",
+        "priceSource": "https://altai-trail.ru/aut/rules/"
       },
       {
         "name": "Детский · 500 м",
@@ -3419,7 +3458,9 @@
             0.5,
             "Детский · 500 м"
           ]
-        ]
+        ],
+        "priceUntil": "2026-12-06",
+        "priceSource": "https://altai-trail.ru/aut/rules/"
       },
       {
         "name": "Детский · 1 км",
@@ -3433,7 +3474,9 @@
             1,
             "Детский · 1 км"
           ]
-        ]
+        ],
+        "priceUntil": "2026-12-06",
+        "priceSource": "https://altai-trail.ru/aut/rules/"
       },
       {
         "name": "Детский · 2 км",
@@ -3447,7 +3490,9 @@
             2,
             "Детский · 2 км"
           ]
-        ]
+        ],
+        "priceUntil": "2026-12-06",
+        "priceSource": "https://altai-trail.ru/aut/rules/"
       }
     ],
     "startPoint": "Окрестности села Тюнгур, Республика Алтай.",
@@ -4019,7 +4064,6 @@
     "regUrl": "https://reg.russiarunning.com/event/snow2027",
     "regulationUrl": "https://hardadventure.ru/info2027snow",
     "deadline": "2027-01-14",
-    "registrationNote": "Взносы действуют до 3 января 2027 включительно.",
     "slots": [
       {
         "name": "Детский · 500 м",
@@ -4034,7 +4078,9 @@
             0.5,
             "Детский · 500 м"
           ]
-        ]
+        ],
+        "priceUntil": "2027-01-03",
+        "priceSource": "https://reg.russiarunning.com/file/d6fcd46e-4aea-48d0-bf2b-24b04a7cf140/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20SNOW%202027.pdf/download"
       },
       {
         "name": "Догтрейл · около 7 км",
@@ -4049,7 +4095,9 @@
             7,
             "Догтрейл · около 7 км"
           ]
-        ]
+        ],
+        "priceUntil": "2027-01-03",
+        "priceSource": "https://reg.russiarunning.com/file/d6fcd46e-4aea-48d0-bf2b-24b04a7cf140/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20SNOW%202027.pdf/download"
       },
       {
         "name": "Детский · 1 км",
@@ -4063,7 +4111,9 @@
             1,
             "Детский · 1 км"
           ]
-        ]
+        ],
+        "priceUntil": "2027-01-03",
+        "priceSource": "https://reg.russiarunning.com/file/d6fcd46e-4aea-48d0-bf2b-24b04a7cf140/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20SNOW%202027.pdf/download"
       },
       {
         "name": "Трейл · около 7 км",
@@ -4078,7 +4128,9 @@
             7,
             "Трейл · около 7 км"
           ]
-        ]
+        ],
+        "priceUntil": "2027-01-03",
+        "priceSource": "https://reg.russiarunning.com/file/d6fcd46e-4aea-48d0-bf2b-24b04a7cf140/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20SNOW%202027.pdf/download"
       }
     ],
     "startPoint": "Зубровник, Токсово.",
@@ -4093,7 +4145,6 @@
     "regUrl": "https://reg.russiarunning.com/event/storm2027",
     "regulationUrl": "https://hardadventure.ru/info2027storm",
     "deadline": "2027-03-03",
-    "registrationNote": "Взносы действуют до 6 января 2027 включительно.",
     "slots": [
       {
         "name": "Забег моржей · 1 км",
@@ -4107,7 +4158,9 @@
             1,
             "Забег моржей · 1 км"
           ]
-        ]
+        ],
+        "priceUntil": "2027-01-06",
+        "priceSource": "https://reg.russiarunning.com/file/e1d98cc7-8296-4826-be9b-4acf3f4930d2/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20STORM%202027.docx/download"
       },
       {
         "name": "Детский · 500 м",
@@ -4122,7 +4175,9 @@
             0.5,
             "Детский · 500 м"
           ]
-        ]
+        ],
+        "priceUntil": "2027-01-06",
+        "priceSource": "https://reg.russiarunning.com/file/e1d98cc7-8296-4826-be9b-4acf3f4930d2/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20STORM%202027.docx/download"
       },
       {
         "name": "Детский · 1 км",
@@ -4136,7 +4191,9 @@
             1,
             "Детский · 1 км"
           ]
-        ]
+        ],
+        "priceUntil": "2027-01-06",
+        "priceSource": "https://reg.russiarunning.com/file/e1d98cc7-8296-4826-be9b-4acf3f4930d2/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20STORM%202027.docx/download"
       },
       {
         "name": "Догтрейл · 7 км",
@@ -4150,7 +4207,9 @@
             7,
             "Догтрейл · 7 км"
           ]
-        ]
+        ],
+        "priceUntil": "2027-01-06",
+        "priceSource": "https://reg.russiarunning.com/file/e1d98cc7-8296-4826-be9b-4acf3f4930d2/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20STORM%202027.docx/download"
       },
       {
         "name": "Трейл · 20 км",
@@ -4164,7 +4223,9 @@
             20,
             "Трейл · 20 км"
           ]
-        ]
+        ],
+        "priceUntil": "2027-01-06",
+        "priceSource": "https://reg.russiarunning.com/file/e1d98cc7-8296-4826-be9b-4acf3f4930d2/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20STORM%202027.docx/download"
       },
       {
         "name": "Трейл · 12 км",
@@ -4178,7 +4239,9 @@
             12,
             "Трейл · 12 км"
           ]
-        ]
+        ],
+        "priceUntil": "2027-01-06",
+        "priceSource": "https://reg.russiarunning.com/file/e1d98cc7-8296-4826-be9b-4acf3f4930d2/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20STORM%202027.docx/download"
       },
       {
         "name": "Трейл · 7 км",
@@ -4192,7 +4255,9 @@
             7,
             "Трейл · 7 км"
           ]
-        ]
+        ],
+        "priceUntil": "2027-01-06",
+        "priceSource": "https://reg.russiarunning.com/file/e1d98cc7-8296-4826-be9b-4acf3f4930d2/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20STORM%202027.docx/download"
       }
     ],
     "state": "open",
@@ -4275,7 +4340,7 @@
     }
   },
   "Осенний Павловский забег": {
-    "registrationNote": "Взносы действуют до 31 мая 2027. Время старта указано по предварительной программе.",
+    "registrationNote": "Время старта указано по предварительной программе.",
     "slots": [
       {
         "km": 3,
@@ -4289,7 +4354,9 @@
             3,
             ""
           ]
-        ]
+        ],
+        "priceUntil": "2027-05-31",
+        "priceSource": "https://pushkin-run.ru/pavlovskautumn2027"
       },
       {
         "km": 10,
@@ -4303,7 +4370,9 @@
             10,
             ""
           ]
-        ]
+        ],
+        "priceUntil": "2027-05-31",
+        "priceSource": "https://pushkin-run.ru/pavlovskautumn2027"
       },
       {
         "km": 21.1,
@@ -4317,7 +4386,9 @@
             21.1,
             ""
           ]
-        ]
+        ],
+        "priceUntil": "2027-05-31",
+        "priceSource": "https://pushkin-run.ru/pavlovskautumn2027"
       }
     ],
     "startPoint": "Площадь Гуляний в Павловском парке. Ближайший вход — Николаевские ворота.",
@@ -4332,7 +4403,7 @@
     "deadline": "2027-04-08",
     "regUrl": "https://runc.run/race/247/",
     "regulationUrl": "https://runc.run/uploads/page_section_card_files/30112026_GardenRing_2027_Regulations.pdf",
-    "registrationNote": "Взнос за индивидуальный старт действует до 18 января 2027. У некоторых зачётов эстафеты отдельные условия регистрации.",
+    "registrationNote": "У некоторых зачётов эстафеты отдельные условия регистрации.",
     "slots": [
       {
         "name": "15 км · индивидуальный зачёт",
@@ -4346,7 +4417,9 @@
             15,
             "15 км · индивидуальный зачёт"
           ]
-        ]
+        ],
+        "priceUntil": "2027-01-18",
+        "priceSource": "https://gardenring.runc.run/"
       },
       {
         "name": "15 км · эстафета",

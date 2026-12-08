@@ -13,6 +13,7 @@ from urllib.parse import unquote, urlsplit
 from course_data import catalog_distances
 from distance_data import validate_distances, previous_registry, race_catalog
 from team_config import load_team_config
+from price_data import validate_price_dates
 
 WORK = Path(__file__).resolve().parent
 OUTPUT = WORK.parent / 'outputs' / 'zabegi-rossii-2027.html'
@@ -198,6 +199,7 @@ with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
             record['mapPrecision'] = location['precision']
             record['mapSource'] = location['source']
         if detail:
+            validate_price_dates(detail, name, through)
             assert type(detail.get('supportPoint', False)) is bool, (name, 'supportPoint')
             if 'trailTerrain' in detail:
                 terrain = detail['trailTerrain']

@@ -37,6 +37,16 @@ class ToplistChecks(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_toplist(self.sample(), {}, url='https://toplist.run/race/other-2027')
 
+    def test_deadline_is_attached_only_to_the_same_current_price(self):
+        fields = self.parse('2027-03-14', current='2900 ₽')
+        end = next(f for f in fields if f['field'] == 'price_until')
+        self.assertEqual((end['slot_id'], end['price_rub'], end['observed']),
+                         (1, 2900, '2027-03-14'))
+        self.assertTrue(end['tariff_verified'])
+        self.assertFalse(any(f['field'] == 'price_until' for f in self.parse('2027-03-14')))
+        self.assertFalse(any(f['field'] == 'price_until' for f in
+                             self.parse('2027-03-15', current='2900 ₽')))
+
     def test_unpadded_tariff_dates_and_year_boundary(self):
         html = self.sample(notice='С 1.01 — 4000 ₽').replace('2027-04-11', '2027-01-30')
         baseline = {'dates': ['2027-01-30']*2, 'slots': [{'id': 1, 'km': 7.8, 'price': 2900}],
