@@ -5,6 +5,7 @@
 
 | День | Режим | Результат | Охват стартов | Ошибки источников | Очередь | Новых | Закрыто | Отклонено | Возраст старейшего, дни |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| [2026-12-08](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/48059249813) | manual / workflow_dispatch | partial | 149 / 149 | 0 / 182 | 58 | 7 | 4 | 10 | 1 |
 | [2026-12-08](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/48013874046) | manual / workflow_dispatch | partial | 149 / 149 | 8 / 181 | 55 | 0 | 3 | 10 | 1 |
 | [2026-12-08](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/48011847035) | manual / workflow_dispatch | partial | 149 / 149 | 8 / 181 | 58 | 1 | 15 | 10 | 1 |
 | [2026-12-08](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/47939154887) | manual / workflow_dispatch | partial | 149 / 149 | 8 / 181 | 73 | 12 | 0 | 9 | 4 |
@@ -44,27 +45,29 @@
 | [2026-12-05](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/47545819117) | manual / workflow_dispatch | complete | 87 / 139 | 0 / 96 | 45 | 1 | 0 | 4 | 1 |
 | [2026-12-05](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/47518873396) | morning / schedule | partial | 87 / 139 | 2 / 96 | 44 | 1 | 0 | 4 | 1 |
 | [2026-12-05](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/47446199744) | evening / schedule | partial | 87 / 139 | 2 / 96 | 43 | 0 | 0 | 4 | 1 |
-| [2026-12-04](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/47416950071) | manual / workflow_dispatch | partial | 87 / 139 | 2 / 96 | 43 | 11 | 0 | 4 | 0 |
 
 ## Текущая очередь по полям
 
 | Поле | Вопросов |
 |---|---:|
-| course_changes | 8 |
+| course_binding | 1 |
+| course_changes | 9 |
+| date_range | 1 |
 | lineup | 3 |
-| regulation_changes | 32 |
-| slot_start | 12 |
+| price_rub | 3 |
+| regulation_changes | 33 |
+| slot_start | 8 |
 
 ## Повторяющиеся ошибки источников
 
 | Источник | Прогонов с ошибкой | Проверок |
 |---|---:|---:|
-| grut | 20 | 42 |
-| rules | 20 | 42 |
-| regulation-68 | 5 | 10 |
-| official-22 | 5 | 10 |
-| official-67 | 5 | 10 |
-| official-72 | 5 | 10 |
-| official-76 | 5 | 10 |
-| official-77 | 5 | 10 |
-| tariffs-35 | 1 | 26 |
+| grut | 20 | 43 |
+| rules | 20 | 43 |
+| regulation-68 | 5 | 11 |
+| official-22 | 5 | 11 |
+| official-67 | 5 | 11 |
+| official-72 | 5 | 11 |
+| official-76 | 5 | 11 |
+| official-77 | 5 | 11 |
+| tariffs-35 | 1 | 27 |
