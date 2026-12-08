@@ -1,9 +1,10 @@
 from copy import deepcopy
 import json
+import gzip
 from pathlib import Path
 import unittest
 
-from pilot.check_sources import COURSE_REVIEWS, inventory_field, inventory_fields, load_baselines
+from pilot.check_sources import COURSE_REVIEWS, SOURCE_REGISTRY, inventory_field, inventory_fields, load_baselines, parse_russiarunning_api
 from pilot.course_matching import apply_reviews, catalogue_gaps, compare
 from work.course_data import catalog_distances
 
@@ -63,11 +64,16 @@ class ReviewedCourses(unittest.TestCase):
 
     def test_real_reviewed_batches_and_pending_unknowns(self):
         fixture=json.loads((Path(__file__).parent/'fixtures/course-review-inventory.json').read_text(encoding='utf-8'))
+        raw=json.loads(gzip.decompress((Path(__file__).parent/'fixtures/duplicate-course-events.json.gz').read_bytes()))
         baselines={v['id']:v for v in load_baselines().values()}
         closed={10,16,27,38,42,64,89,112,119,123,128,95}
         for key,records in fixture.items():
             race=baselines[int(key)]
             field=inventory_fields(inventory_field(records,tracked_ids=[s['id'] for s in race['slots']]),race)[0]
+            if key in raw:
+                event=SOURCE_REGISTRY['platform_events'][key]
+                fields=parse_russiarunning_api(json.dumps(raw[key]),race,code=event['code'],course_map=event.get('course_map'))
+                field=next(f for f in fields if f['field']=='course_inventory')
             gap=catalogue_gaps(field['observed'],race,'running_courses',field['tracked_ids'])
             self.assertEqual(not gap,int(key) in closed,key)
         # Kids remain in cards, without contaminating adult distance filters.

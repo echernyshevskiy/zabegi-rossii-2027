@@ -355,8 +355,8 @@ class SourceChecks(unittest.TestCase):
             return self.parse_api(json.dumps(sample), baseline, code='NOVGORODICE2027')
 
         fields = observations([race, night])
-        self.assertEqual([field['decision'] for field in fields if field['field'] == 'slot_start'],
-                         ['candidate', 'unchanged'])
+        self.assertFalse(any(field['field'] == 'slot_start' for field in fields))
+        self.assertEqual(sum(field['field'] == 'course_binding' for field in fields), 2)
         self.assertEqual((fields[-1]['observed'], fields[-1]['decision']), ('soldout', 'candidate'))
         for rows in ([race], [race, dict(night, code=race['code'])]):
             fields = observations(rows)
@@ -443,8 +443,11 @@ class SourceChecks(unittest.TestCase):
         event = {'code': 'TestDAGRUN', 'beginDate': '2027-01-07T09:00:00', 'endDate': '2027-01-07T17:00:00'}
 
         def observations(team):
+            mapping = {'solo': {'id': 1, 'name': individual['name'], 'reported_km': 12}}
+            if team['distance'] == 12:
+                mapping['relay'] = {'id': 2, 'name': team['name'], 'reported_km': 12}
             return self.parse_api(json.dumps(dict(event, races=[individual, team, child])),
-                                          baseline, code=event['code'])
+                                          baseline, code=event['code'], course_map=mapping)
 
         fields = observations(relay)
         times = {field.get('slot_code'): field for field in fields if field['field'] == 'slot_start'}

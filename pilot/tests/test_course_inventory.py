@@ -82,6 +82,9 @@ class InventoryChecks(unittest.TestCase):
     def test_child_and_adult_same_length_are_not_interchangeable(self):
         race=deepcopy(self.race);race['slots']=[{'id':1,'km':1},{'id':2,'km':1,'audience':'kids'}]
         adult=course('adult',1);child=course('child',1);child['audience']='kids'
+        ambiguous=catalogue_gaps([adult,child],race,'running_courses',[1,2])
+        self.assertEqual(len(ambiguous['unlisted_courses']),2)
+        adult['catalog_id']=1;child['catalog_id']=2
         self.assertEqual(catalogue_gaps([adult,child],race,'running_courses',[1,2]),{})
         gaps=catalogue_gaps([adult],race,'running_courses',[1,2])
         self.assertEqual(gaps['not_found_in_source'][0]['id'],2)

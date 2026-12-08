@@ -180,7 +180,8 @@ def myrace_inventory(page,baseline,event):
         mapped={expected_labels[v.casefold()] for v in variants if v.casefold() in expected_labels}
         candidates=[s for s in baseline['slots'] if (s['km'] in mapped and s.get('audience')!='kids')
                     or (s.get('name') and s['name'].casefold()==name.casefold())]
-        mapped_id=candidates[0].get('id') if len(candidates)==1 else None
+        mapped_id=(candidates[0].get('id') if len(candidates)==1
+                   and sum(s['km']==candidates[0]['km'] for s in baseline['slots'])==1 else None)
         raw_km=km
         if len(mapped)==1 and mapped_id is not None:
             km=next(iter(mapped))
@@ -600,27 +601,46 @@ def russiarunning_start_times(slots, baseline):
     known_slots = baseline['slots']
     matching_days = Counter((km, is_relay_course(row), start.date().isoformat()) for row, start, km in slots)
     slots_by_length = Counter((km, is_relay_course(row)) for row, _, km in slots)
+    repeated = Counter(slot['km'] for slot in known_slots)
+    published_groups = defaultdict(set)
+    for row, at, km in slots:
+        if row.get('hideRaceDate') is not True and row.get('catalog_slot_id') is not None:
+            published_groups[km, at].add(row['catalog_slot_id'])
+    shared = {key: sorted(ids) for key, ids in published_groups.items() if len(ids) > 1}
     fields = []
     for row, start, km in slots:
         if km is None or row.get('hideRaceDate') is True:
             continue
         relay = is_relay_course(row)
         day = start.date().isoformat()
+        bound_id = row.get('catalog_slot_id')
         possible = [slot for slot in known_slots if slot['km'] == km and is_relay_course(slot) == relay]
-        if row.get('catalog_slot_id') is not None:
-            possible = [slot for slot in possible if slot.get('id') == row['catalog_slot_id']]
+        if bound_id is not None:
+            possible = [slot for slot in possible if slot.get('id') == bound_id
+                        and slot.get('date') in (None, day)]
+        if (repeated[km] > 1 and bound_id is None) or (bound_id is not None and len(possible) != 1):
+            candidates = [slot['id'] for slot in known_slots if slot['km'] == km and 'id' in slot]
+            fields.append(dict(make_field('course_binding',
+                dict(platform_code=row['code'], name=row['name'], date=day, km=km,
+                     relay=relay, candidate_ids=candidates), None,
+                f"Код {row['code']}; кандидаты: {', '.join(map(str, candidates))}", row['name'], review=True),
+                slot_code=row['code'], slot_km=km, binding_candidates=candidates))
+            continue
         same_day = [slot for slot in possible if slot.get('date') == day]
         match = same_day or possible
         old = match[0] if len(match) == 1 else {}
         ambiguous = bool(old.get('time')) and (matching_days[km, relay, day] if same_day
                                                else slots_by_length[km, relay]) != 1
+        if bound_id is not None:
+            ambiguous = len({at for other, at, _ in slots if other.get('catalog_slot_id') == bound_id}) != 1
         known = f"{old.get('date', baseline['dates'][0])} {old['time']}" if old.get('time') else None
         proof = f"{row['code']}: {row['distance']} км, raceDate={row['raceDate']}"
         timestamp = start.isoformat(' ', timespec='minutes')
         fields.append(dict(make_field(field_name, timestamp, known, proof, row['name'],
                                       review=ambiguous or (len(match) > 1 and any(slot.get('time') for slot in match))
                                       or start.time() == datetime.min.time()),
-                           slot_code=row['code'], slot_km=km, slot_relay=relay))
+                           slot_code=row['code'], slot_km=km, slot_relay=relay,
+                           slot_id=old.get('id'), shared_start_ids=shared.get((km, start), [])))
     return fields or [unavailable_field(field_name, 'Платформа не показывает время стартов')]
 
 
@@ -1305,11 +1325,12 @@ def parse_reviewed_regulation(data, baseline, *, document):
         value = fact['value']
         slots = [slot for slot in baseline['slots']
                  if slot['km'] == fact['km'] and slot.get('date', baseline['dates'][0]) == value[:10]
+                 and ('slot_id' not in fact or slot.get('id') == fact['slot_id'])
                  and ('audience' not in fact or slot.get('audience', 'adult') == fact['audience'])]
         known = f"{value[:10]} {slots[0]['time']}" if len(slots) == 1 and slots[0].get('time') else None
         fields.append(dict(make_field(fact['field'], value, known, 'Сверено по программе положения 2027 года',
                                       f"{fact['km']:g} км"), slot_code=fact['slot'], slot_km=fact['km'],
-                           slot_audience=fact.get('audience')))
+                           slot_audience=fact.get('audience'), slot_id=fact.get('slot_id')))
     return fields
 
 
@@ -1515,6 +1536,8 @@ def source_checks(source, result):
         fields[item['field']].append(item['decision'])
     for field in source.checks:
         matches = fields[field]
+        if field == 'slot_start' and fields['course_binding']:
+            matches = matches + fields['course_binding']
         signal = fields['registration_signal'] if field == 'registration' and not matches else ()
         if 'error' in result:
             decisions[field] = 'error'
