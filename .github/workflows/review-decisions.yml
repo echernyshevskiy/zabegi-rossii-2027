@@ -14,6 +14,11 @@ jobs:
     if: ${{ !github.event.issue.pull_request && github.event.comment.user.login == github.repository_owner && github.event.comment.author_association == 'OWNER' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: write
+      issues: read
+      pull-requests: write
+      actions: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -72,6 +77,7 @@ jobs:
             sed 's/^/- `/; s/$/`/' .pilot/selected-review-ids.txt
             printf '\nРевизии подставлены из последней очереди. Слияние выполняет владелец.\n'
           } > .pilot/decision-pr-body.md
-          gh pr create --base main --head "$branch" --draft \
+          url="$(gh pr create --base main --head "$branch" --draft \
             --title "Решения по очереди из задачи #$ISSUE_NUMBER" \
-            --body-file .pilot/decision-pr-body.md
+            --body-file .pilot/decision-pr-body.md)"
+          gh workflow run validate-catalog-pr.yml --ref main -f "pr_number=${url##*/}"
