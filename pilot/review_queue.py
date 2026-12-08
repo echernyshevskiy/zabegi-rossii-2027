@@ -317,6 +317,28 @@ def update_queue(report, baselines, previous, decisions):
                                 decision_note=decision.get('note', ''), decision_url=decision.get('url', ''))
             if outcome == 'approve':
                 entries[key].update(proposed=selected, proposal_evidence=matching[0])
+    # An already merged addition is no longer a question even if its source
+    # is unavailable. This changes queue state, never source freshness.
+    races_by_id = {race['id']: race for race in baselines.values()}
+    for key, item in list(entries.items()):
+        if (key in fresh or item['category'] != 'change' or item['current'] is not None
+                or review_bucket(item) != 'ready'):
+            continue
+        race = races_by_id.get(item['race_id'])
+        bindings = {(e.get('slot_id'), e.get('slot_km')) for e in item['observations']}
+        if not race or len(bindings) != 1:
+            continue
+        slot_id, km = next(iter(bindings))
+        if slot_id is None or km is None:
+            continue
+        matches = [s for s in race['slots'] if s.get('id') == slot_id and s['km'] == km]
+        if len(matches) != 1:
+            continue
+        slot = matches[0]
+        current = slot.get('limit') if item['field'] == 'time_limit_min' else (
+            f"{slot.get('date', race['dates'][0])} {slot['time']}" if slot.get('time') else None)
+        if current == item['proposed']:
+            entries[key] = dict(item, status='resolved', current=current, resolved_by='catalogue')
     discoveries = {result['source']: result['checked_at'] for result in report['sources']
                    if result['source'] in DISCOVERY_SOURCES and 'error' not in result}
     if discoveries:

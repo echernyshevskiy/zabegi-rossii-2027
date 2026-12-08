@@ -64,6 +64,20 @@ class ReviewCycleTests(TestCase):
         # After the data merge, the same observations no longer propose a patch.
         merged = deepcopy(baseline)
         merged[name]['slots'] = deepcopy(after[86]['slots'])
+        failed = deepcopy(report)
+        failed['document_schedules'][0].update(error='timeout', fields=[])
+        held, current = update_queue(failed, merged, queue, {})
+        self.assertFalse(current)
+        for key in selected:
+            self.assertEqual(held['entries'][key]['status'], 'resolved')
+            self.assertEqual(held['entries'][key]['last_seen'], queue['entries'][key]['last_seen'])
+        self.assertEqual(propose_approved(held, current, merged, rows, details)[1], [])
+        for mismatch in ('km', 'id', 'time'):
+            different = deepcopy(merged)
+            different[name]['slots'][0][mismatch] = dict(km=999, id=999, time='19:00')[mismatch]
+            unchanged, current = update_queue(failed, different, queue, {})
+            self.assertEqual(unchanged['entries']['86:slot_start:course-1']['status'], 'pending')
+            self.assertFalse(current)
         same = deepcopy(report)
         same['document_schedules'][0]['fields'] = extract_schedule(
             document, dict(merged[name], name=name), profile)['fields']
