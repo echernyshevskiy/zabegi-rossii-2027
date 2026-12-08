@@ -14,9 +14,15 @@ from pilot.validate_draft_prices import changed_price_dates, validate_price_date
 
 class PricePeriods(TestCase):
     def setUp(self):
-        self.baselines = load_baselines()
+        self.baselines = deepcopy(load_baselines())
         self.name = 'Altai Ultra-Trail'
         self.race = self.baselines[self.name]
+        # These scenarios use the tariff fixture's historical snapshot. A valid
+        # catalogue update must not turn the old-price test into a new-price test.
+        prices = {1: 5000, 2: 7000, 3: 9500, 4: 12000, 5: 14000, 6: 16500,
+                  7: 1650, 8: 1650, 9: 1650}
+        for slot in self.race['slots']:
+            slot.update(price=prices[slot['id']], priceUntil='2026-12-06')
         self.event = SOURCE_REGISTRY['myrace_events']['35']
         self.html = (Path(__file__).parent/'fixtures/aut-tariff-table.html').read_text(encoding='utf-8')
         self.source = next(s for s in configured_sources(self.baselines) if s.key == 'tariffs-35')
