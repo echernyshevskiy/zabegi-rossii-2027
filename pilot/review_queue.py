@@ -25,6 +25,7 @@ FIELD_NAMES = {
     'regulation_changes': 'Изменения и проверка положений',
     'schedule_review': 'Данные положения: требуют проверки',
     'time_limit_min': 'Лимит времени, мин',
+    'course_binding': 'Неоднозначная привязка дистанции',
 }
 DISCOVERY_SECTIONS = {
     'new': 'Новые старты', 'date_conflict': 'Расхождения у известных стартов', 'ambiguous': 'Неоднозначные совпадения',
@@ -52,6 +53,9 @@ def table_cell(value):
         return '—'
     if isinstance(value, list):
         value = ' / '.join(map(str, value))
+    if isinstance(value, dict) and 'candidate_ids' in value and 'platform_code' in value:
+        candidates = ', '.join(f'№{sid}' for sid in value['candidate_ids']) or 'нет'
+        value = f"Требуется привязка: {value['name']}, {value['date']}; варианты календаря: {candidates}"
     if isinstance(value,dict):
         labels={'added':'Добавлено','removed':'Исчезло','changed':'Изменено',
                 'unlisted_courses':'Нет в календаре','not_found_in_source':'Не найдены на площадке',
@@ -90,6 +94,17 @@ def slot_code(field):
 
 
 def service_time_reason(field, source, race_id, verified_documents):
+    ids = set(field.get('shared_start_ids', []))
+    if (field['field'] == 'slot_start' and source.startswith('russiarunning-')
+            and race_id in verified_documents and len(ids) > 1 and field.get('slot_id') in ids):
+        facts = defaultdict(set)
+        for fact in reviewed_regulations().get(str(race_id), {}).get('facts', []):
+            if fact['field'] == 'slot_start' and fact.get('slot_id') in ids:
+                facts[fact['slot_id']].add(fact['value'])
+        if (all(len(facts[sid]) == 1 for sid in ids)
+                and len(set.union(*(facts[sid] for sid in ids))) > 1
+                and all(value[:10] == field['observed'][:10] for sid in ids for value in facts[sid])):
+            return 'Общее время вариантов одной длины; проверенное положение задаёт разные старты'
     rule = SOURCE_REGISTRY['service_times'].get(str(race_id), {})
     if (field['field'] == 'slot_start' and source.startswith('russiarunning-') and field['observed'] in rule.get('values', ())
             and ('slots' not in rule or slot_code(field) in rule['slots'])
@@ -102,7 +117,7 @@ def classify_field(field, race_id):
     key = field['field']
     value = field['observed']
     subject = ' '.join(field['subject'].split())
-    code = slot_code(field) if key == 'slot_start' else None
+    code = slot_code(field) if key in ('slot_start', 'course_binding') else None
     if key in ('km','time_limit_min') and field.get('slot_id') is not None:code=f"course-{field['slot_id']}"
     if key == 'registration_signal' and isinstance(value, str) and value in TECHNICAL_SIGNALS:
         return None
@@ -248,6 +263,11 @@ def decide_entry(key, item, old, decisions):
             and evidence.get('decision') == 'observed_only'))
         and evidence['value'] != item['current'] for evidence in strongest)
     revision_data=[item['current'],sorted(values)]
+    if item['field'] == 'slot_start':
+        bindings = sorted({(e['source'], e['slot_id'], e.get('slot_km'))
+                           for e in strongest if e.get('slot_id') is not None})
+        if bindings:
+            revision_data.append(bindings)
     provenance=sorted({(e['source'],e['document_edition'],e.get('extractor_signature')) for e in strongest if e.get('document_edition')})
     if provenance:revision_data.append(provenance)
     revision=fingerprint(revision_data)
@@ -298,6 +318,11 @@ def update_queue(report, baselines, previous, decisions):
             fresh.add(key)
     consolidated={item['race_id']:key for key,item in entries.items()
                   if key in fresh and item['field']=='regulation_changes'}
+    for key in fresh:
+        if entries[key]['field'] == 'course_binding':
+            previous_time = key.replace(':course_binding:', ':slot_start:', 1)
+            if previous_time in entries:
+                entries[previous_time] = dict(entries[previous_time], status='resolved', resolved_by=key)
     for key,item in list(entries.items()):
         if item['field'] in ('regulation_link','regulation_revision') and item['race_id'] in consolidated:
             entries[key]=dict(item,status='resolved',resolved_by=consolidated[item['race_id']])

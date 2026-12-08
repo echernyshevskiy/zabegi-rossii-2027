@@ -486,7 +486,21 @@
     },
     "9": {
       "code": "SiriusAutodrom2027",
-      "html_identity": "Сириус Автодром"
+      "html_identity": "Сириус Автодром",
+      "course_map": {
+        "kids_mile": {
+          "id": 6,
+          "name": "Детская миля с футболкой",
+          "reported_km": 1.2,
+          "source": "https://reg.russiarunning.com/event/SiriusAutodrom2027"
+        },
+        "mile_f": {
+          "id": 6,
+          "name": "Детская миля",
+          "reported_km": 1.2,
+          "source": "https://reg.russiarunning.com/event/SiriusAutodrom2027"
+        }
+      }
     },
     "10": {
       "code": "BeshtaugorskiyKrest2027"
@@ -508,7 +522,21 @@
     },
     "27": {
       "code": "POLUMARAFONZABEGRF",
-      "html_identity": "ЗаБег.РФ город Ижевск"
+      "html_identity": "ЗаБег.РФ город Ижевск",
+      "course_map": {
+        "3d41d91d-94e6-4d6b-8ed4-08bead940eb6": {
+          "id": 2,
+          "name": "Детский забег 1км (10-13, 14-17 лет)",
+          "reported_km": 1,
+          "source": "https://reg.russiarunning.com/event/POLUMARAFONZABEGRF"
+        },
+        "3c5fa0c6-2a0c-43b2-9f68-ff68c34c1c37": {
+          "id": 3,
+          "name": "Дистанция 1 км (18+)",
+          "reported_km": 1,
+          "source": "https://reg.russiarunning.com/event/POLUMARAFONZABEGRF"
+        }
+      }
     },
     "29": {
       "code": "BZK_Pereslavl_27"
@@ -535,7 +563,21 @@
       "code": "BZK_Rostov_27"
     },
     "56": {
-      "code": "100yPeterburgskiyMarafonPushkinPeterburg"
+      "code": "100yPeterburgskiyMarafonPushkinPeterburg",
+      "course_map": {
+        "42km": {
+          "id": 4,
+          "name": "42,2 км",
+          "reported_km": 42.2,
+          "source": "https://reg.russiarunning.com/event/100yPeterburgskiyMarafonPushkinPeterburg"
+        },
+        "42_elite": {
+          "id": 5,
+          "name": "ЭЛИТА 42,195",
+          "reported_km": 42.2,
+          "source": "https://reg.russiarunning.com/event/100yPeterburgskiyMarafonPushkinPeterburg"
+        }
+      }
     },
     "57": {
       "code": "BZK_Yaroslavl_27"
@@ -568,7 +610,15 @@
       "code": "OsenniyPavlovskiyzabeg2027"
     },
     "89": {
-      "code": "ICERUN27"
+      "code": "ICERUN27",
+      "course_map": {
+        "21km": {
+          "id": 4,
+          "name": "21,1 км",
+          "reported_km": 21.1,
+          "source": "https://reg.russiarunning.com/event/ICERUN27"
+        }
+      }
     },
     "96": {
       "code": "FernFlower"
@@ -577,7 +627,21 @@
       "code": "ultratrailvosmerka2027"
     },
     "107": {
-      "code": "Chelyabinskiymarafon2027"
+      "code": "Chelyabinskiymarafon2027",
+      "course_map": {
+        "1km": {
+          "id": 1,
+          "name": "1 км.",
+          "reported_km": 1,
+          "source": "https://reg.russiarunning.com/event/Chelyabinskiymarafon2027"
+        },
+        "kids": {
+          "id": 6,
+          "name": "Детский забег",
+          "reported_km": 1,
+          "source": "https://reg.russiarunning.com/event/Chelyabinskiymarafon2027"
+        }
+      }
     },
     "109": {
       "code": "ULTRATREYLTRIDTsATKA2027",
@@ -591,11 +655,39 @@
       "key": "russiarunning-tula"
     },
     "113": {
-      "code": "ZimniyzabegDAGRUN2027"
+      "code": "ZimniyzabegDAGRUN2027",
+      "course_map": {
+        "zima2025": {
+          "id": 1,
+          "name": "12km",
+          "reported_km": 12,
+          "source": "https://reg.russiarunning.com/event/ZimniyzabegDAGRUN2027"
+        },
+        "c71fb255-7cf7-42e2-96c1-e3a675c56db0": {
+          "id": 2,
+          "name": "ЭСТАФЕТА",
+          "reported_km": 12,
+          "source": "https://reg.russiarunning.com/event/ZimniyzabegDAGRUN2027"
+        }
+      }
     },
     "116": {
       "code": "NOVGORODICE2027",
-      "key": "russiarunning-novgorod"
+      "key": "russiarunning-novgorod",
+      "course_map": {
+        "15km": {
+          "id": 2,
+          "name": "15К",
+          "reported_km": 15,
+          "source": "https://reg.russiarunning.com/event/NOVGORODICE2027"
+        },
+        "b50e26c4-2d56-42db-918b-b86a001bd2ff": {
+          "id": 3,
+          "name": "Ночные 15К",
+          "reported_km": 15,
+          "source": "https://reg.russiarunning.com/event/NOVGORODICE2027"
+        }
+      }
     },
     "118": {
       "code": "argamak2027"
@@ -637,21 +729,95 @@
           "reported_km": 63,
           "km": 63.3,
           "source": "https://reg.russiarunning.com/event/SCARLETSAILS2027"
+        },
+        "3316e53a-ed26-429d-89c0-957a2097074c": {
+          "id": 1,
+          "name": "1 км для взрослых \"Бегом за мечтой\"",
+          "reported_km": 1,
+          "source": "https://reg.russiarunning.com/event/SCARLETSAILS2027"
+        },
+        "f3a6070f-27c4-4fbf-b599-6d488771f27b": {
+          "id": 7,
+          "name": "Детский старт 1 км бег",
+          "reported_km": 1,
+          "source": "https://reg.russiarunning.com/event/SCARLETSAILS2027"
+        },
+        "89c5eb83-794b-481a-93b0-01fd8de28faa": {
+          "id": 8,
+          "name": "FUN старты 1 км КОТОкросс, КАНИкросс, ТАКСОход, БЭБИстарт",
+          "reported_km": 1,
+          "source": "https://reg.russiarunning.com/event/SCARLETSAILS2027"
         }
       }
     },
     "120": {
       "code": "POMARUNCUP2027",
-      "key": "russiarunning-poma"
+      "key": "russiarunning-poma",
+      "course_map": {
+        "40db8341-d978-4f6d-88f4-2a48915e176c": {
+          "id": 2,
+          "name": "Вечерняя \"Звёздочка\"",
+          "reported_km": 10,
+          "source": "https://reg.russiarunning.com/event/POMARUNCUP2027"
+        },
+        "2571f733-549b-4ab2-b90b-0c6db6722f47": {
+          "id": 3,
+          "name": "Пепин Шафранный HARD",
+          "reported_km": 10,
+          "source": "https://reg.russiarunning.com/event/POMARUNCUP2027"
+        }
+      }
     },
     "121": {
-      "code": "WOLFTRAIL2027"
+      "code": "WOLFTRAIL2027",
+      "course_map": {
+        "WTBU2027": {
+          "id": 1,
+          "name": "Основной забег Wolf Trail Backyard Ultra «Волчьими Тропами»",
+          "reported_km": 6.706,
+          "source": "https://reg.russiarunning.com/event/WOLFTRAIL2027"
+        },
+        "SPUTNIK": {
+          "id": 2,
+          "name": "Wolf Trail дневной забег СПУТНИК «Волчьими тропами» 6.706м",
+          "reported_km": 6.706,
+          "source": "https://reg.russiarunning.com/event/WOLFTRAIL2027"
+        }
+      }
     },
     "123": {
-      "code": "KislovodskiymarafonKAVKAZRUN2027"
+      "code": "KislovodskiymarafonKAVKAZRUN2027",
+      "course_map": {
+        "teamsrun": {
+          "id": 9,
+          "name": "Эстафета 4*10",
+          "reported_km": 42.2,
+          "source": "https://reg.russiarunning.com/event/KislovodskiymarafonKAVKAZRUN2027"
+        },
+        "42km": {
+          "id": 6,
+          "name": "Марафон",
+          "reported_km": 42.2,
+          "source": "https://reg.russiarunning.com/event/KislovodskiymarafonKAVKAZRUN2027"
+        }
+      }
     },
     "128": {
-      "code": "Permskiymarafon2027"
+      "code": "Permskiymarafon2027",
+      "course_map": {
+        "relay": {
+          "id": 7,
+          "name": "Экиден (Эстафета Бег по шоссе 42,195 км)",
+          "reported_km": 42.2,
+          "source": "https://reg.russiarunning.com/event/Permskiymarafon2027"
+        },
+        "42km": {
+          "id": 6,
+          "name": "Бег по шоссе 42,195 км",
+          "reported_km": 42.195,
+          "source": "https://reg.russiarunning.com/event/Permskiymarafon2027"
+        }
+      }
     },
     "37": {
       "code": "NochnoypolumarafonSERYENOChI2027"
@@ -987,6 +1153,28 @@
       "media_type": "text/html",
       "reviewed_on": "2026-12-07",
       "note": "Контроль редакции страницы положения. Даты фестиваля 22–29 августа не подтверждают дату отдельного забега в базе."
+    },
+    "56": {
+      "url": "https://reg.russiarunning.com/file/c51183f8-4c9c-4781-a930-d5bba137a5d4/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%202027.pdf/download",
+      "sha256": "246d68420f52c8223e419a41abd3b78d3fc1c8aeeda51b7626db5d9f308fb012",
+      "reviewed_on": "2026-12-08",
+      "notes": "Программа 05.09.2027, стр. 6–7: элита 08:40, массовый марафон и 30 км 09:00. Чемпионат не сопоставлен без отдельного подтверждения.",
+      "facts": [
+        {
+          "field": "slot_start",
+          "slot": "42km",
+          "slot_id": 4,
+          "km": 42.2,
+          "value": "2027-09-05 09:00"
+        },
+        {
+          "field": "slot_start",
+          "slot": "42_elite",
+          "slot_id": 5,
+          "km": 42.2,
+          "value": "2027-09-05 08:40"
+        }
+      ]
     }
   },
   "service_times": {

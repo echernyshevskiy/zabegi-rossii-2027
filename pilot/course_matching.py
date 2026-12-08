@@ -87,6 +87,10 @@ def catalogue_gaps(records,race,scope,tracked):
     for row in sorted(records,key=lambda r:(r.get('catalog_id') is None,r['audience']=='unknown',r['code'])):
         if row.get('exclude_from_catalogue') and not row.get('mapping_changed'):
             continue
+        if (row.get('catalog_id') is None
+                and sum(s['km'] == row.get('km') for s in slots) > 1):
+            unmapped.append(row)
+            continue
         candidates=[s for s in slots if (s['id'] not in used or row.get('catalog_id')==s['id']) and (
             s['id']==row.get('catalog_id') if row.get('catalog_id') is not None else
             s['km']==row.get('km') and is_relay_course(s)==row['relay']
