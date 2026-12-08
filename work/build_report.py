@@ -251,7 +251,7 @@ account = '''<div id="team-account" class="team-account" aria-label="Участ�
   <button id="team-retry" class="plain-button" type="button" hidden>Повторить чтение</button>
   <div id="team-write-status" class="team-write-status" role="status"></div>
   <section id="team-transfer" class="team-transfer" aria-label="Перенос отметок с устройства" hidden></section>
-  <div id="team-privacy" class="team-privacy" hidden><p>Ваш ник и отметки видят участники команды со своими ссылками. Посетители без ссылки видят только количество. Ссылка — ваш ключ: не пересылайте её. Если потеряли или переслали — попросите новую у владельца.</p><button id="team-privacy-ok" class="plain-button" type="button">Понятно</button></div>
+  <div id="team-privacy" class="team-privacy" hidden><p>Ваш ник и отметки видят участники команды со своими ссылками. Посетители без ссылки видят только количество. На устройстве сохраняется последняя копия не старше суток; «Выйти» удаляет ники и личные отметки из этой копии. Ссылка — ваш ключ: не пересылайте её. Если потеряли или переслали — попросите новую у владельца.</p><button id="team-privacy-ok" class="plain-button" type="button">Понятно</button></div>
 </div>'''
 assert text.count('__TEAM_ACCOUNT_HTML__') == 1
 text = text.replace('__TEAM_ACCOUNT_HTML__', account if team_config else '')

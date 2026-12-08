@@ -1,6 +1,8 @@
 // Общие отметки. Секрет ключа остаётся внутри переходника, запросы не ставятся в офлайн-очередь.
 const TeamRead=(()=>{
   const keyName='russia-races-2027-team-key-v1',introName='russia-races-2027-team-privacy-v1';
+  const publicCacheName='russia-races-2027-team-public-v1',privateCacheName='russia-races-2027-team-private-v1';
+  const maxCacheAge=24*60*60*1000;
   const validKey=value=>typeof value==='string'&&/^[a-f0-9]{64}$/.test(value);
   const positive=value=>Number.isSafeInteger(value)&&value>0;
   function takeLink(location,history) {
@@ -79,12 +81,32 @@ const TeamRead=(()=>{
     const {endpoint,storage,location,history,fetch:fetcher,onChange=()=>{},now=Date.now,
       setTimer=setTimeout,clearTimer=clearTimeout,Controller=AbortController,uuid=()=>crypto.randomUUID()}=options;
     let key=null,intro=false,persistent=true,phase='idle',snapshot=null,accessError='',generation=0,pending=null,controller=null;
-    let own=[],memberId=null,writing=false;
+    let own=[],memberId=null,writing=false,cached=false;
     let proposal={status:'idle',message:'',retryable:false},proposalOperation=null;
     const operations=new Map();
     const token=mark=>mark.raceId+':'+mark.kind+':'+(mark.distanceId??null);
     function save(name,value) {try {if (value===null) storage.removeItem(name);else storage.setItem(name,value);return true;} catch {persistent=false;return false;}}
     function stored(name) {try {return storage.getItem(name);} catch {persistent=false;return null;}}
+    function loadCache(name,owner) {
+      try {
+        const entry=JSON.parse(stored(name));
+        if (!entry) return null;
+        if (entry.endpoint!==endpoint||entry.key!==owner||!Number.isFinite(entry.at)||
+            now()<entry.at||now()-entry.at>=maxCacheAge) throw Error('expired');
+        return normalize(entry.data,Boolean(owner));
+      } catch {save(name,null);return null;}
+    }
+    function storeCache(next) {
+      const data={protocol:'team-marks-v1',ok:true,races:next.races,supportPoints:next.supportPoints};
+      if (key&&next.me) save(privateCacheName,JSON.stringify({endpoint,key,at:now(),
+        data:{...data,me:next.me,own:next.own}}));
+      const races=Object.fromEntries(Object.entries(next.races).map(([id,race])=>[id,{
+        want:{count:race.want.count},run:{count:race.run.count},
+        distances:Object.fromEntries(Object.entries(race.distances).map(([id,group])=>[id,{count:group.count}]))
+      }]));
+      const supportPoints=next.supportPoints.map(({raceId,distanceId})=>({raceId,distanceId}));
+      save(publicCacheName,JSON.stringify({endpoint,key:null,at:now(),data:{...data,races,supportPoints}}));
+    }
     if (endpoint) {
       let link;
       try {link=takeLink(location,history);} catch {link={found:true,key:null};accessError='Не удалось обработать личную ссылку. Откройте её заново в обычном браузере.';}
@@ -98,19 +120,24 @@ const TeamRead=(()=>{
         if (saved&&!key) save(keyName,null);
       }
       intro=Boolean(key)&&stored(introName)!=='yes';
+      const privateSnapshot=key?loadCache(privateCacheName,key):null;
+      if (!key) save(privateCacheName,null);
+      snapshot=privateSnapshot||loadCache(publicCacheName,null);
+      if (snapshot) {snapshot.writable=false;own=snapshot.own;cached=true;}
     }
     function state() {return {enabled:Boolean(endpoint),phase,me:snapshot?.me||null,snapshot,own,memberId,writing,proposal,
       operations:[...operations.values()].map(({mark,status,message})=>({mark,status,message})),
-      hasKey:Boolean(key),intro,persistent,accessError};}
+      hasKey:Boolean(key),intro,persistent,accessError,cached};}
     function accept(data,privateRead) {
       const next=normalize(data,privateRead);
       if (privateRead&&memberId!==null&&next.me.id!==memberId) throw Error('identity_changed');
-      snapshot=next;own=next.own;memberId=next.me?.id??null;phase='ready';
+      snapshot=next;own=next.own;memberId=next.me?.id??null;phase='ready';cached=false;
+      storeCache(next);
     }
     function revoke(error) {
-      key=null;snapshot=null;own=[];memberId=null;intro=false;operations.clear();
+      key=null;snapshot=null;own=[];memberId=null;intro=false;cached=false;operations.clear();
       proposal={status:'idle',message:'',retryable:false};proposalOperation=null;
-      save(keyName,null);save(introName,null);
+      save(keyName,null);save(introName,null);save(privateCacheName,null);
       accessError=error==='inactive'?'Ваш доступ отключён. Обратитесь к владельцу.':'Личная ссылка недействительна. Попросите новую у владельца.';
       phase='unavailable';
     }
@@ -140,7 +167,7 @@ const TeamRead=(()=>{
           }
         } catch {
           if (id!==generation) return;
-          snapshot=null;phase='unavailable';
+          snapshot=null;own=[];cached=false;phase='unavailable';save(privateCacheName,null);
         } finally {
           clearTimer(timer);
           if (id===generation) {
@@ -151,12 +178,13 @@ const TeamRead=(()=>{
       })();
       return pending;
     }
-    function logout() {
+    function logout({keepStoredKey=false}={}) {
       ++generation;controller?.abort();pending=null;controller=null;
-      key=null;snapshot=null;own=[];memberId=null;writing=false;operations.clear();intro=false;accessError='';
+      key=null;snapshot=null;own=[];memberId=null;writing=false;operations.clear();intro=false;accessError='';cached=false;
       proposal={status:'idle',message:'',retryable:false};proposalOperation=null;
-      if (!save(keyName,null)) accessError='Не удалось удалить сохранённый ключ из браузера. Не используйте личную ссылку на общем устройстве до удаления ключа.';
+      if (!keepStoredKey&&!save(keyName,null)) accessError='Не удалось удалить сохранённый ключ из браузера. Не используйте личную ссылку на общем устройстве до удаления ключа.';
       save(introName,null);
+      if (!save(privateCacheName,null)) accessError+=' Не удалось удалить локальную копию данных участника. Очистите данные сайта в браузере.';
       phase='idle';notify();return refresh();
     }
     async function write(mark,{retry=false}={}) {
@@ -253,7 +281,10 @@ const TeamRead=(()=>{
       }
       return success;
     }
-    return {state,refresh,logout,acknowledge,write,submitProposal};
+    function syncStorage() {
+      if (key&&stored(keyName)!==key) return logout({keepStoredKey:true});
+    }
+    return {state,refresh,logout,acknowledge,write,submitProposal,syncStorage};
   }
-  return {keyName,introName,takeLink,normalize,create};
+  return {keyName,introName,publicCacheName,privateCacheName,maxCacheAge,takeLink,normalize,create};
 })();
