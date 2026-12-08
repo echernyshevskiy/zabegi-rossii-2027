@@ -1,4 +1,4 @@
-name: Diagnose GRUT network
+name: Diagnose sources and app access
 on:
   workflow_dispatch:
     inputs:
@@ -6,15 +6,22 @@ on:
         description: 'Номера стартов для чтения положений вместо сетевой диагностики'
         type: string
         default: ''
+      app_test:
+        description: 'Проверка приложения; тестовые PR закрываются без слияния'
+        type: choice
+        options: [none, access, code-pr, wrong-price-pr]
+        default: none
 permissions:
   contents: read
 jobs:
   diagnose:
+    if: inputs.app_test == 'none' || inputs.app_test == ''
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: main
           persist-credentials: false
       - uses: actions/setup-python@v7
         with:
@@ -50,3 +57,85 @@ jobs:
           path: .pilot/document-inspection/
           include-hidden-files: true
           retention-days: 30
+
+  check-app:
+    if: inputs.app_test != 'none' && inputs.app_test != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      # No checkout: this diagnostic never executes code from a proposed branch.
+      - name: Create a repository-scoped app token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ secrets.ZABEGI_APP_ID }}
+          private-key: ${{ secrets.ZABEGI_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-issues: read
+      - name: Verify access or create a disposable test PR
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+          TEST: ${{ inputs.app_test }}
+        run: |
+          python3 - <<'PY'
+          import base64
+          import json
+          import os
+          import subprocess
+
+          def api(path, payload=None, method='POST'):
+              command = ['gh', 'api', path]
+              if payload is not None:
+                  command += ['--method', method, '--input', '-']
+              return json.loads(subprocess.check_output(
+                  command, input=json.dumps(payload).encode() if payload is not None else None))
+
+          repo = os.environ['GITHUB_REPOSITORY']
+          mode = os.environ['TEST']
+          if mode not in ('access', 'code-pr', 'wrong-price-pr'):
+              raise ValueError('Неизвестный вариант проверки')
+          login = os.environ['APP_SLUG'] + '[bot]'
+          identity = api(f'users/{login}')
+          if identity['login'] != login or identity['type'] != 'Bot':
+              raise ValueError('GitHub не подтвердил учётную запись приложения')
+          repositories = api('installation/repositories')
+          if [row['full_name'] for row in repositories['repositories']] != [repo]:
+              raise ValueError('Токен должен быть ограничен текущим репозиторием')
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+              summary.write(f'Приложение {login}: токен ограничен репозиторием {repo}.\n')
+              if mode == 'access':
+                  summary.write('Ключ принят GitHub. Токен будет отозван после задания.\n')
+              else:
+                  base = api(f'repos/{repo}/git/ref/heads/main')['object']['sha']
+                  branch = f"test/catalog-app-{mode}-{os.environ['GITHUB_RUN_ID']}-{os.environ['GITHUB_RUN_ATTEMPT']}"
+                  api(f'repos/{repo}/git/refs', {'ref': 'refs/heads/' + branch, 'sha': base})
+                  if mode == 'code-pr':
+                      path = f"reviews/app-access-smoke-{os.environ['GITHUB_RUN_ID']}.md"
+                      text = 'Временная проверка приложения GitHub. Этот PR закрывается без слияния.\n'
+                      payload = {}
+                  else:
+                      path = 'work/race_details.json'
+                      original = api(f'repos/{repo}/contents/{path}?ref={base}')
+                      text = base64.b64decode(original['content']).decode('utf-8')
+                      data = json.loads(text)
+                      price = data['SNOWY LYNX 2027']['slots'][0]['price']
+                      start = text.index('"SNOWY LYNX 2027"')
+                      position = text.index(f'"price": {price}', start)
+                      text = text[:position] + text[position:].replace(f'"price": {price}', '"price": 1', 1)
+                      if price == 1:
+                          raise ValueError('Тестовая цена уже в базе; выберите другой отрицательный тест')
+                      payload = {'sha': original['sha']}
+                  payload.update(message='Тест приложения: закрыть PR без слияния', branch=branch,
+                                 content=base64.b64encode(text.encode()).decode())
+                  api(f'repos/{repo}/contents/{path}', payload, method='PUT')
+                  pr = api(f'repos/{repo}/pulls', {
+                      'base': 'main', 'head': branch, 'draft': False,
+                      'title': 'ТЕСТ приложения: ' + ('без данных' if mode == 'code-pr' else 'неверная цена') + ' — не сливать',
+                      'body': 'Проверка приложения GitHub. Проверки должны запуститься автоматически. '
+                              'Владельцу: этот тестовый PR сливать нельзя; после проверки он будет закрыт. '
+                              'Основная ветка этим тестом не изменяется.',
+                  })
+                  summary.write(f"[Тестовый PR]({pr['html_url']}), создан {pr['created_at']}. Закрыть без слияния.\n")
+          PY
