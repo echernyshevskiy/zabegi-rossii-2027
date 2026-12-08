@@ -73,7 +73,57 @@ def subject(row):
     return row['race'] + ((' · '+label) if label != 'event' else '')
 
 
-def prepare(queue, before, day, *, applied=(), attention=(), failures=(), last_scheduled=None):
+def matches_change(row, change):
+    proof = row.get('proposal_evidence') or {}
+    return (row['race_id'] == change.get('race_id') and row['field'] == change.get('field')
+            and row['proposed'] == change.get('new') and proof.get('slot_id') == change.get('slot_id'))
+
+
+def question_blocker(row, day, failures, files, baselines, selected):
+    """Only ask the owner about a verified, concrete and executable data patch."""
+    from pilot.owner_decisions import build_patch
+    if row.get('category') != 'change' or row.get('proposed') is None or row['current'] == row['proposed']:
+        return 'Исполнителю нужно сформулировать конкретную правку'
+    if not recommendation(row, day=day, failures=failures).startswith('принять —'):
+        return 'Исполнителю нужно подтвердить источники и сопоставить сведения'
+    if row.get('suspicious') or any(e.get('suspicious') or e.get('unavailable') for e in row['observations']):
+        return 'Исполнителю нужно проверить подозрительный или недоступный источник'
+    from pilot.review_queue import safe_link
+    proof = row.get('proposal_evidence') or {}
+    if not safe_link(proof.get('url', '')):
+        return 'Исполнителю нужно приложить проверяемый источник правки'
+    if files is None or baselines is None:
+        return 'Не проверена применимость к текущему календарю'
+    try:
+        _, changes = build_patch(selected + [row], 'принять', files, baselines, '')
+    except (ValueError, KeyError, TypeError, IndexError):
+        return 'Исполнителю нужно подготовить применимую правку календаря'
+    if not any(c['id'] == row['id'] and c['old'] != c['new'] for c in changes):
+        return 'Нет конкретного изменения данных календаря'
+    return ''
+
+
+def render_executor_queue(queue, reasons):
+    from pilot.review_queue import FIELD_NAMES, safe_link
+    lines = ['# Рабочая очередь исполнителя', '',
+             'Здесь ещё нет готовых запросов владельцу. Исполнитель проверяет источники, '
+             'сопоставляет дистанции и готовит конкретные правки. '
+             'Этот список не запускает фоновую работу агентом.', '',
+             '| Забег / дистанция | Поле | Что разобрать | Сейчас | Наблюдения | ID |',
+             '| --- | --- | --- | --- | --- | --- |']
+    for key, reason in reasons.items():
+        row = queue['entries'].get(key)
+        if not row:
+            continue
+        proof = '; '.join(f"{value(e['value'])} ([источник]({safe_link(e.get('url', ''))}))"
+                          for e in row['observations'])
+        lines.append(f"| {value(subject(row))} | {value(FIELD_NAMES.get(row['field'], row['field']))} | "
+                     f"{value(reason)} | {value(row['current'])} | {proof} | {value(key)} |")
+    return '\n'.join(lines) + '\n'
+
+
+def prepare(queue, before, day, *, applied=(), attention=(), failures=(), last_scheduled=None,
+            files=None, baselines=None, automatic=(), owner_changes=(), in_progress=()):
     from pilot.review_queue import FIELD_NAMES, safe_link, table_cell as raw_cell, review_bucket
     def table_cell(text):
         return raw_cell(text).replace('@', '@\u200b')
@@ -84,12 +134,27 @@ def prepare(queue, before, day, *, applied=(), attention=(), failures=(), last_s
                      key=lambda r: (r.get('start') or '9999', r['race'], r['id']))
     documents = [r for r in pending if review_bucket(r) == 'document'
                  or r['field'] in {'regulation_link', 'regulation_revision', 'schedule_review'}]
-    questions = [r for r in pending if r not in documents]
-    # Health changes alone are news once; pending questions remain actionable daily.
-    previous_faults = next((s.get('failures', []) for _, s in sorted(state['days'].items(), reverse=True)
-                            if s.get('body')), [])
-    news = bool(questions or applied or attention or sorted(failures) != sorted(previous_faults))
-    snapshot = dict(day=day, items={}, applied=list(applied), failures=sorted(failures), body='')
+    questions, executor_items = [], {}
+    for row in pending:
+        if row in documents:
+            executor_items[row['id']] = 'Проверка документа исполнителем'
+        elif any(matches_change(row, change) for change in automatic):
+            # The automatic data pipeline owns these; no duplicate owner request.
+            continue
+        elif any(row['id'] == r['id'] and row['revision'] == r['revision'] for r in in_progress):
+            # The owner already answered this exact revision; its PR is pending.
+            continue
+        else:
+            why = question_blocker(row, day, failures, files, baselines, questions)
+            if why:
+                executor_items[row['id']] = why
+            else:
+                questions.append(row)
+    # Source failures and unfinished bot checks belong to the executor, not the
+    # owner's decision inbox. No message if there is no decision or applied news.
+    news = bool(questions or applied)
+    snapshot = dict(day=day, items={}, applied=list(applied), failures=sorted(failures),
+                    executor_items=executor_items, body='')
     if news:
         lines = [f'Календарь: сводка за {day}', '', '**Применено автоматически за сутки**', '']
         if not applied:
@@ -99,6 +164,15 @@ def prepare(queue, before, day, *, applied=(), attention=(), failures=(), last_s
             lines += [f"- {table_cell(change['race'])} · {table_cell(FIELD_NAMES.get(change['field'], change['field']))}: "
                       f"{value(change['old'])} → {value(change['new'])}. [PR]({url})"]
         lines += ['', '**Ждёт вашего решения**', '']
+        if questions:
+            lines += ['Каждая строка — готовая правка календаря. **Принять** — разрешить именно эту правку: '
+                      'бот ещё раз проверит источник и создаст PR; при зелёных проверках и включённом '
+                      'автопринятии он сольёт PR. **Отклонить** — оставить данные календаря прежними '
+                      'и записать отклонение этой версии предложения через PR. '
+                      'Рекомендация — подсказка, а не предмет принятия. '
+                      'Без ответа предложение остаётся открытым.', '',
+                      '| № | Забег / дистанция | Предлагаемое действие | Было | Стало после принятия | Источники | Почему спрашиваем / рекомендация |',
+                      '| --- | --- | --- | --- | --- | --- | --- |']
         for row in questions:
             identity = digest([row['id'], row['revision']])
             if identity not in state['numbers']:
@@ -108,31 +182,45 @@ def prepare(queue, before, day, *, applied=(), attention=(), failures=(), last_s
             proof = []
             for evidence in row['observations']:
                 url = safe_link(evidence.get('url', ''))
-                text = f"{value(evidence['value'])} ([источник]({url}))" if url else value(evidence['value'])
+                if url and evidence['value'] == row.get('proposed'):
+                    text = f'[источник]({url})'
+                else:
+                    text = f"{value(evidence['value'])} ([источник]({url}))" if url else value(evidence['value'])
                 if text not in proof:
                     proof.append(text)
             label = subject(row)
-            # Literal bold numbers avoid Markdown silently renumbering gaps or
-            # a list sorted differently from the persistent number allocation.
-            block = [f"**{number}. {table_cell(label)} — {table_cell(FIELD_NAMES.get(row['field'], row['field']))}**", '',
-                     f"В календаре: {value(row['current'])}. Источники: {'; '.join(proof)}.",
-                     f"Рекомендация: **{recommendation(row, day=day, failures=failures)}**.", '']
+            action_names = {'price_rub': 'Изменить взнос, ₽', 'price_until': 'Изменить срок действия цены',
+                            'registration': 'Изменить статус регистрации', 'date_range': 'Изменить даты забега',
+                            'slot_start': 'Изменить время старта', 'time_limit_min': 'Изменить лимит времени, мин',
+                            'km': 'Изменить длину дистанции, км', 'distances_km': 'Изменить список дистанций, км'}
+            why_owner = next((c['reason'] for c in owner_changes if matches_change(row, c) and c.get('reason')),
+                             'Требуется ваше согласие на эту правку календаря')
+            if why_owner == 'Нет цены площадки регистрации':
+                why_owner = ('Цена подтверждена положением, но не площадкой регистрации; '
+                             'поэтому автоматическое принятие без вашего согласия не разрешено')
+            # Table cells keep literal permanent numbers, including gaps.
+            proposed = value(row['proposed']) if row.get('proposed') is not None else 'Нет однозначного значения'
+            block = [f"| **{number}** | {value(label)} | "
+                     f"{table_cell(action_names[row['field']])} | "
+                     f"{value(row['current'])} | {proposed} | {'; '.join(proof) or '—'} | "
+                     f"{table_cell(why_owner)}. Рекомендуется {recommendation(row, day=day, failures=failures)} |"]
             if sum(map(len, lines + block)) > 48000:
-                lines += ['Остальные вопросы остаются в полной очереди; они не получили номеров этой сводки.', '']
+                lines += ['', 'Остальные вопросы остаются в полной очереди; они не получили номеров этой сводки.', '']
                 break
             lines += block
             snapshot['items'][str(number)] = dict(id=row['id'], revision=row['revision'])
+        lines += ['']
         if not questions:
             lines += ['Новых вопросов к вам нет.', '']
-        for pr in attention:
-            lines += [f"Требует внимания: [PR календаря]({safe_link(pr['url'])}) — обязательные проверки не завершились успешно.", '']
         last = 'нет подтверждённых сведений' if not last_scheduled else (
             timestamp(last_scheduled).astimezone(timezone(timedelta(hours=3))).strftime('%d.%m.%Y %H:%M МСК'))
         lines += ['**Не требует решения:** '
-                  f'документов для еженедельной проверки исполнителем — {len(documents)}; '
-                  f'сбоев источников — {len(failures)}; последний плановый запуск — {last}.', '',
-                  'Ответьте отдельным комментарием: `принять 1, 3` или `отклонить 2`, '
-                  'подставив номера из этой сводки. Номера закреплены за вопросом и его редакцией и не выдаются другим вопросам.', '']
+                  f'на разборе исполнителя — {len(executor_items)} (в том числе документов — {len(documents)}); '
+                  f'сбоев источников — {len(failures)}; последний плановый запуск — {last}.', '']
+        if questions:
+            lines += ['Ответьте отдельным комментарием: `принять НОМЕРА` или `отклонить НОМЕРА`, '
+                      'перечислив номера из таблицы через запятую. Номера закреплены за вопросом '
+                      'и его редакцией и не выдаются другим вопросам.', '']
         snapshot['snapshot_id'] = digest({k: snapshot[k] for k in ('day', 'items', 'applied', 'failures')})
         snapshot['body'] = f"<!-- catalog-digest:{snapshot['snapshot_id']} -->\n\n" + '\n'.join(lines)
     state['days'][day] = snapshot
@@ -195,6 +283,8 @@ def recent_changes(repo, auto_state, owner_state, now):
                     plan.update(outcome='merged', merged_at=pr['mergedAt'], url=pr['url'], merged_automatically=automatic)
                 elif pr['state'] == 'CLOSED':
                     plan['outcome'] = 'closed'
+                elif pr['state'] == 'OPEN':
+                    plan.update(outcome='open', url=pr['url'])
                 if pr.get('mergedAt') and timestamp(pr['mergedAt']) >= since and automatic:
                     for change in plan.get('changes', []):
                         applied.append(dict(change, url=pr['url']))
@@ -224,10 +314,21 @@ def main():
         health = read('schedule-health.json', {})
         runs = [health.get('current_run'), health.get('previous_scheduled_run')]
         times = [r.get('run_started_at') or r['created_at'] for r in runs if r]
+        from pilot.owner_decisions import base_data
+        files, baselines = base_data('HEAD')
+        preview = read('auto-preview.json', {})
         state, snapshot = prepare(read('review-state.json', {}), read('previous-digests.json', None),
             report['day'], applied=applied, attention=attention,
             failures=sorted(r['url'] for r in report['sources'] if 'error' in r),
-            last_scheduled=max(times, key=timestamp) if times else None)
+            last_scheduled=max(times, key=timestamp) if times else None,
+            files=files, baselines=baselines, automatic=preview.get('automatic', []),
+            owner_changes=preview.get('owner', []),
+            in_progress=[row for plan in owner_state.get('proposals', {}).values()
+                         if plan.get('outcome') == 'open' for row in plan['selected']])
+        queue = read('review-state.json', {})
+        (folder / 'executor-review.md').write_text(
+            render_executor_queue(queue, snapshot.get('executor_items', {})),
+            encoding='utf-8')
         (folder / 'daily-digests.json').write_text(json.dumps(state, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
         (folder / 'daily-digest.md').write_text(snapshot['body'], encoding='utf-8')
     elif args.mode == 'publish':
