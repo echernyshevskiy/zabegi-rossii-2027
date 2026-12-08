@@ -46,15 +46,26 @@ def apply_field(item, columns, detail, race):
     if old == new:
         return False
     if field == 'date_range':
+        shift = (evidence.get('move_single_day_courses') is True and isinstance(old,list) and isinstance(new,list)
+                 and len(old) == len(new) == 2 and old[0] == old[1] and new[0] == new[1])
+        if shift and any(slot.get('date',start) != old[0] or 'end' in slot
+                         or (evidence.get('shift_times') or {}).get(str(slot.get('id'))) != slot.get('time')
+                         for slot in slots):
+            return False
         if (old != race['dates'] or not isinstance(new, list) or len(new) != 2
                 or not all(valid_day(day) for day in new) or new[0] > new[1]
-                or not all(new[0] <= slot.get('date', start) <= slot.get('end', slot.get('date', start)) <= new[1]
+                or not all(new[0] <= (new[0] if shift else slot.get('date', start))
+                           <= (new[1] if shift else slot.get('end', slot.get('date', start))) <= new[1]
                            for slot in slots if 'date' in slot or 'end' in slot)
                 or detail.get('deadline', new[1]) > new[1]
                 or detail.get('opensOn', new[0]) > new[0]
                 or detail.get('opensMonth', new[0][:7]) > new[0][:7]):
             return False
         columns[1], columns[2] = new[0][5:], new[1][5:] if new[1] != new[0] else ''
+        if shift:
+            for slot in slots:
+                if 'date' in slot:
+                    slot['date'] = new[0]
         return True
     if field == 'registration':
         if (new not in ('open', 'closed', 'soldout', 'planned') or detail.get('state') != old

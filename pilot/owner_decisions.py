@@ -13,9 +13,9 @@ import re
 from pilot.auto_apply import digest, moscow_day
 from pilot.review_transport import ISSUE, api, command, comments, owner_comment, read_git_json, save_owner_plan, write
 
-FILES = ('pilot/review_decisions.json', 'work/race_details.json', 'work/races.txt')
+FILES = ('pilot/review_decisions.json', 'work/race_details.json', 'work/races.txt', 'work/distance_ids.json')
 POLICY = ('pilot/source_registry.json', 'pilot/document_schedules.json', 'pilot/check_sources.py',
-          'pilot/catalog_patch.py', 'pilot/review_commands.py', 'pilot/owner_decisions.py')
+          'pilot/catalog_patch.py', 'pilot/review_commands.py', 'pilot/owner_decisions.py', 'pilot/course_additions.py')
 
 
 def git(*args):
@@ -84,6 +84,9 @@ def confirm_revision(selected, queue, report, baselines):
                 or new['revision'] != row['revision'] or new['proposed'] != row['proposed']):
             raise ValueError('Вопрос обновился либо источник не удалось перепроверить. '
                              'PR не создан; свежий вопрос появится в следующей сводке.')
+        if row['field'] == 'course_addition':
+            from pilot.course_additions import confirm
+            confirm(report, dict(baselines[row['race']], name=row['race']), row['proposed'])
         confirmed.append(new)
     return confirmed
 
@@ -94,6 +97,8 @@ def build_patch(selected, action, files, baselines, url):
     decisions = json.loads(files[FILES[0]].lstrip('\ufeff'))
     details = json.loads(files[FILES[1]].lstrip('\ufeff'))
     rows = files[FILES[2]].splitlines()
+    registry = json.loads(files[FILES[3]].lstrip('\ufeff'))
+    registered = False
     indices = {int(line.split('|', 1)[0]): i for i, line in enumerate(rows) if line and not line.startswith('#')}
     changes = []
     for row in selected:
@@ -105,7 +110,17 @@ def build_patch(selected, action, files, baselines, url):
             raise ValueError('Это изменение пока требует ручного сопоставления; решение без изменения данных не записано.')
         detail = details.get(name, {})
         proof = row['proposal_evidence']
-        if field == 'price_rub':
+        if field == 'course_addition':
+            from pilot.course_additions import verify_slot, register
+            document = verify_slot(row['race_id'], row['proposed'], dict(baselines[name], slots=detail.get('slots', [])))
+            if (row['current'] is not None or proof.get('source') != 'regulation-'+str(row['race_id'])
+                    or proof.get('rank') != 3 or proof.get('url') != document['url']
+                    or proof.get('document_edition') != document['sha256']):
+                raise ValueError('Нет точного подтверждения добавления дистанции положением')
+            register(registry,row['race_id'],row['proposed']['id'])
+            registered = True
+            detail.setdefault('slots', []).append(deepcopy(row['proposed']))
+        elif field == 'price_rub':
             slots = [s for s in detail.get('slots', []) if s.get('price') == row['current']
                      and (s.get('id') == proof['slot_id'] if proof.get('slot_id') is not None
                           else s.get('km') == proof.get('slot_km'))]
@@ -128,9 +143,18 @@ def build_patch(selected, action, files, baselines, url):
             raise ValueError('Это поле требует ручной правки; решение без изменения данных не записано')
         details[name] = detail
         changes.append(dict(id=row['id'], race=name, field=field, old=row['current'], new=row['proposed'], subject=row['subject']))
+    for change in changes:
+        if change['field'] != 'course_addition':
+            continue
+        rid = next(r['race_id'] for r in selected if r['id'] == change['id'])
+        columns = rows[indices[rid]].split('|')
+        first, last = '2027-'+columns[1], '2027-'+(columns[2] or columns[1])
+        if not first <= change['new']['date'] <= last:
+            raise ValueError('Добавленная дистанция оказалась вне предложенных дат мероприятия')
     return ({FILES[0]: json.dumps(decisions, ensure_ascii=False, indent=2)+'\n',
              FILES[1]: json.dumps(details, ensure_ascii=False, indent=2)+'\n',
-             FILES[2]: '\n'.join(rows)+'\n'}, changes)
+             FILES[2]: '\n'.join(rows)+'\n',
+             FILES[3]: json.dumps(registry,ensure_ascii=False,indent=2)+'\n' if registered else files[FILES[3]]}, changes)
 
 
 def make_plan(selected, action, files, baselines, comment, base_sha, policy):
@@ -288,6 +312,8 @@ def render_body(plan):
         proof = row.get('proposal_evidence') or row['observations'][0]
         label = table_cell(subject(row)).replace('@', '@\u200b')
         result = value(row['proposed']) if plan['action'] == 'принять' else 'оставить как есть'
+        if plan['action'] == 'принять' and proof.get('move_single_day_courses'):
+            result += '; даты дистанций переносятся, часы и постоянные ID сохраняются'
         lines += [f"| {label} | {FIELD_NAMES[row['field']]} | {value(row['current'])} → {result} | [Источник]({safe_link(proof['url'])}) |"]
     lines += ['', 'Источники перепроверены после ответа. При четырёх зелёных проверках и AUTO_APPLY=on '
               'приложение примет этот PR. Постоянная задача решений остаётся открытой.', '']

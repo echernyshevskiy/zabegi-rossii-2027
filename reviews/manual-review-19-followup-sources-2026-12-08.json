@@ -1,0 +1,294 @@
+{
+  "day": "2026-12-08",
+  "original_cases": 19,
+  "resolved_cases": [
+    3,
+    6,
+    7,
+    8,
+    11,
+    18,
+    19
+  ],
+  "ready_proposals": [
+    {
+      "original_case": 9,
+      "action": "move event and existing course date",
+      "old": "2027-04-24 12:15",
+      "new": "2027-04-18 12:15",
+      "preserve": [
+        "slot id 1",
+        "time",
+        "distance",
+        "price",
+        "legacyKeys"
+      ]
+    },
+    {
+      "original_case": 17,
+      "action": "add reviewed kids course",
+      "slot": {
+        "id": 3,
+        "km": 0.8,
+        "name": "Детский забег · 0–12 лет",
+        "audience": "kids",
+        "date": "2027-06-26",
+        "time": "21:30",
+        "legacyKeys": [
+          [
+            0.8,
+            "Детский забег · 0–12 лет"
+          ]
+        ],
+        "price": 1000,
+        "priceUntil": "2026-12-31",
+        "priceSource": "https://reg.russiarunning.com/file/5663f5dd-a302-4764-98ff-43bd30f27e30/5_Polozhenie_Seryye_nochi_2027.pdf/download"
+      }
+    }
+  ],
+  "remaining_cases": [
+    1,
+    4,
+    5,
+    12,
+    13,
+    14,
+    20,
+    22,
+    23,
+    25
+  ],
+  "sources": [
+    {
+      "source": "russiarunning-37",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoypolumarafonSERYENOChI2027",
+      "checked_at": "2026-12-08T18:51:35.125315+00:00",
+      "sha256": "5f1795d8ac4a03efbb1f12d62edb4b147073c6ee7702eda07c903be34547b909"
+    },
+    {
+      "source": "regulation-37",
+      "url": "https://reg.russiarunning.com/file/5663f5dd-a302-4764-98ff-43bd30f27e30/5_Polozhenie_Seryye_nochi_2027.pdf/download",
+      "checked_at": "2026-12-08T18:51:35.125654+00:00",
+      "sha256": "9626ff1631ab74dd7711e4ad0c0b13d643ea4ac14a941b3ff1ebbb46c7f41451"
+    },
+    {
+      "source": "programme-70",
+      "url": "https://orgeo.ru/event/info/shock",
+      "checked_at": "2026-12-08T18:55:59.610924+00:00",
+      "sha256": "649efdbf7007ec0f807189832fbee796f3b09e5ac60572240077ee2ca6ff8d13"
+    },
+    {
+      "url": "https://events.run-rus.com/event/ICERUN27",
+      "bytes": 36859,
+      "sha256": "78a8cab4c5169ccfd6469eb64daf9a9f1a981b8672870a86db7419c0c1de486b",
+      "used": "explicit kids 10:00 programme"
+    },
+    {
+      "url": "https://events.run-rus.com/event/SiriusAutodrom2027",
+      "bytes": 53260,
+      "sha256": "c6aa529da9bf786798887a6c937c9fd057ffcd17fb783bc37b79e728c7692a67",
+      "used": "explicit April 3 kids 14:10 programme"
+    },
+    {
+      "url": "https://k-run.ru/beshtaugorskyi-krest",
+      "bytes": 348977,
+      "sha256": "229e28ed856163dd739606d3a59100fb907cd63c87ce1961d23ee81308f8d24e",
+      "used": "explicit April 3 kids 10:20 programme"
+    },
+    {
+      "url": "https://events.run-rus.com/event/kazanmarathon2027",
+      "bytes": 62009,
+      "sha256": "50af1c2645acad991b189ffcb67a8e669af26d1ed7f7476287b4e869340b1f96",
+      "used": "adult May 1–3; April 30 kids/EXPO"
+    },
+    {
+      "url": "https://pushkin-run.ru/pushkin-spb-2027",
+      "bytes": 1286731,
+      "sha256": "fbfbd64bfebe41127598067faf10ebf776b2f9c2bb66623208d5cb7b8b37bdd1",
+      "used": "no unambiguous champ42 mapping"
+    },
+    {
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SCARLETSAILS2027",
+      "bytes": 93482,
+      "sha256": "60d3002d4cd3b3c2346d7cd9c80d95aa806de3d77197d6cf8d467e7cf99530cb",
+      "used": "programHtml: June 27, 11:35 adult, 11:30 FUN"
+    }
+  ],
+  "queue_replay": {
+    "3": {
+      "id": "89:slot_start:1km",
+      "status": "resolved",
+      "fresh": true
+    },
+    "6": {
+      "id": "9:slot_start:mile_f",
+      "status": "resolved",
+      "fresh": true
+    },
+    "7": {
+      "id": "9:slot_start:детская миля",
+      "status": "resolved",
+      "fresh": true
+    },
+    "8": {
+      "id": "10:slot_start:95fd97d2-4e10-4088-82c1-365eabb745e6",
+      "status": "resolved",
+      "fresh": true
+    },
+    "18": {
+      "id": "119:slot_start:3316e53a-ed26-429d-89c0-957a2097074c",
+      "status": "resolved",
+      "fresh": true
+    },
+    "19": {
+      "id": "119:slot_start:89c5eb83-794b-481a-93b0-01fd8de28faa",
+      "status": "resolved",
+      "fresh": true
+    }
+  },
+  "local_validation": {
+    "checked_at": "2026-12-08T18:56:25.085929+00:00",
+    "changes": [
+      {
+        "race_id": 37,
+        "slot_id": 3,
+        "field": "course_addition",
+        "old": null,
+        "new": {
+          "id": 3,
+          "km": 0.8,
+          "name": "Детский забег · 0–12 лет",
+          "audience": "kids",
+          "date": "2027-06-26",
+          "time": "21:30",
+          "legacyKeys": [
+            [
+              0.8,
+              "Детский забег · 0–12 лет"
+            ]
+          ],
+          "price": 1000,
+          "priceUntil": "2026-12-31",
+          "priceSource": "https://reg.russiarunning.com/file/5663f5dd-a302-4764-98ff-43bd30f27e30/5_Polozhenie_Seryye_nochi_2027.pdf/download"
+        }
+      },
+      {
+        "race_id": 70,
+        "slot_id": null,
+        "field": "date_range",
+        "old": [
+          "2027-04-24",
+          "2027-04-24"
+        ],
+        "new": [
+          "2027-04-18",
+          "2027-04-18"
+        ]
+      },
+      {
+        "race_id": 70,
+        "slot_id": 1,
+        "field": "slot_start",
+        "old": "2027-04-24 12:15",
+        "new": "2027-04-18 12:15"
+      }
+    ],
+    "evidence": [
+      {
+        "race_id": 37,
+        "slot_id": 3,
+        "field": "course_addition",
+        "old": null,
+        "new": {
+          "id": 3,
+          "km": 0.8,
+          "name": "Детский забег · 0–12 лет",
+          "audience": "kids",
+          "date": "2027-06-26",
+          "time": "21:30",
+          "legacyKeys": [
+            [
+              0.8,
+              "Детский забег · 0–12 лет"
+            ]
+          ],
+          "price": 1000,
+          "priceUntil": "2026-12-31",
+          "priceSource": "https://reg.russiarunning.com/file/5663f5dd-a302-4764-98ff-43bd30f27e30/5_Polozhenie_Seryye_nochi_2027.pdf/download"
+        },
+        "observations": [
+          {
+            "url": "https://reg.russiarunning.com/file/5663f5dd-a302-4764-98ff-43bd30f27e30/5_Polozhenie_Seryye_nochi_2027.pdf/download",
+            "checked_at": "2026-12-08T18:51:35.125654+00:00",
+            "document_edition": "9626ff1631ab74dd7711e4ad0c0b13d643ea4ac14a941b3ff1ebbb46c7f41451",
+            "fragment": "Положение 2027, с.1–2: детские 800 м, 0–12 лет, 26 июня 21:30; тарифы по периодам"
+          }
+        ]
+      },
+      {
+        "race_id": 70,
+        "slot_id": null,
+        "field": "date_range",
+        "old": [
+          "2027-04-24",
+          "2027-04-24"
+        ],
+        "new": [
+          "2027-04-18",
+          "2027-04-18"
+        ],
+        "observations": [
+          {
+            "value": [
+              "2027-04-18",
+              "2027-04-18"
+            ],
+            "source": "programme-70",
+            "url": "https://orgeo.ru/event/info/shock",
+            "checked_at": "2026-12-08T18:55:59.610924+00:00",
+            "fragment": "Даты события: 18 апреля 2027 (вс) Программа события:",
+            "page": null,
+            "document_edition": null
+          }
+        ]
+      },
+      {
+        "race_id": 70,
+        "slot_id": 1,
+        "field": "slot_start",
+        "old": "2027-04-24 12:15",
+        "new": "2027-04-18 12:15",
+        "observations": [
+          {
+            "value": "2027-04-18 12:15",
+            "source": "programme-70",
+            "url": "https://orgeo.ru/event/info/shock",
+            "checked_at": "2026-12-08T18:55:59.610924+00:00",
+            "fragment": "12:15 - Старт бег взрослые",
+            "page": null,
+            "document_edition": null
+          }
+        ]
+      }
+    ],
+    "site_build": "passed",
+    "site_tests": 23,
+    "pilot_tests": 422,
+    "isolated_copy": true
+  },
+  "incomplete_documents": [
+    {
+      "race_id": 113,
+      "bytes": 850065,
+      "expected_bytes": 1014641,
+      "complete": false,
+      "error": "curl 56: connection reset; curl 33: byte ranges unsupported",
+      "used_as_evidence": false
+    }
+  ],
+  "changes_written_to_calendar": false,
+  "owner_consent": false,
+  "new_digest_published": false,
+  "data_pr_created": false,
+  "merged": false
+}

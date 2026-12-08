@@ -880,6 +880,38 @@ def compare_distance_list(labels, baseline, *, provider):
 def parse_html_programme(data, baseline, *, event):
     page = BeautifulSoup(data, 'html.parser')
     require_title(visible_text(page.title), event['title'])
+    if event.get('profile'):
+        from pilot.document_schedule import extract_schedule
+        days = page.select(event['date_selector'])
+        if event.get('schedule_heading'):
+            headings = [h for h in page.select('h2') if visible_text(h) == event['schedule_heading']]
+            schedules = [h.parent for h in headings]
+        else:
+            schedules = page.select(event['schedule_selector'])
+        if len(days) != 1 or len(schedules) != 1:
+            raise SourceError('Programme date/section is missing or ambiguous')
+        for marker in event.get('identity_markers', []):
+            require_title(visible_text(page), marker)
+        text = 'Даты события: '+visible_text(days[0])+' Программа события: '+visible_text(schedules[0])
+        if event.get('single_day_rows'):
+            from pilot.document_schedule import dates as programme_dates
+            declared = re.findall(r'\b\d{2}\.\d{2}\.20\d{2}\b',visible_text(schedules[0]))
+            header_days = programme_dates(visible_text(days[0]))
+            if not declared or header_days[0] != header_days[1] or any(programme_dates(d) != header_days for d in declared):
+                raise SourceError('Programme rows conflict with the event day')
+        profile = dict(event['profile'], url=event['url'],
+                       dates=[r'Даты события:\s*(?P<date>.*?)\s+Программа события:'])
+        parsed = extract_schedule(text, baseline, profile)
+        fields = parsed['fields']
+        if event.get('move_single_day_courses') and not parsed['issues']:
+            times = {str(f['slot_id']):f['observed'][11:] for f in fields
+                     if f['field'] == 'slot_start' and isinstance(f['observed'],str)}
+            for field in fields:
+                if field['field'] == 'date_range':
+                    field.update(move_single_day_courses=True,shift_times=times)
+        for issue in parsed['issues']:
+            fields.append(dict(unavailable_field(issue['field'], issue['reason']), slot_id=issue.get('slot_id')))
+        return fields
     marker = event.get('marker', 'Предварительное Расписание')
     sections = [node for node in page.select('.t-rec') if marker in visible_text(node)]
     if len(sections) != 1:
@@ -911,6 +943,27 @@ def parse_html_programme(data, baseline, *, event):
                                       review=len(times) > 1 and old is not None),
                            slot_code=code, slot_km=slot['km'], slot_relay=is_relay_course(slot),
                            slot_audience=slot.get('audience', 'adult')))
+    return fields
+
+
+def parse_api_programme(data, baseline, *, event):
+    from pilot.document_schedule import extract_schedule
+    payload = json.loads(data)
+    if payload.get('code') != event['code']:
+        raise SourceError('Programme event code does not match')
+    require_title(payload.get('title', ''), event['title'])
+    dates = [published_datetime(payload[key]).date().isoformat() for key in ('beginDate','endDate')]
+    if dates[0] != dates[1] or not dates[0].startswith('2027-'):
+        raise SourceError('Programme requires a single confirmed day in 2027')
+    text = visible_text(BeautifulSoup(payload.get('programHtml') or '', 'html.parser'))
+    found = list(re.finditer(event['date_pattern'], text, re.I))
+    if len(found) != 1 or extract_date(found[0]['date'], expected_year=2027) != dates:
+        raise SourceError('Programme date conflicts with event date or is missing')
+    profile = dict(event['profile'], dates=[event['date_pattern']])
+    parsed = extract_schedule(text, baseline, profile)
+    fields = parsed['fields']
+    for issue in parsed['issues']:
+        fields.append(dict(unavailable_field(issue['field'],issue['reason']),slot_id=issue.get('slot_id')))
     return fields
 
 
@@ -1358,6 +1411,20 @@ def parse_reviewed_regulation(data, baseline, *, document):
         fields.append(dict(make_field(fact['field'], value, known, 'Сверено по программе положения 2027 года',
                                       f"{fact['km']:g} км"), slot_code=fact['slot'], slot_km=fact['km'],
                            slot_audience=fact.get('audience'), slot_id=fact.get('slot_id')))
+    if document.get('additions'):
+        from pilot.course_additions import proposals, verify_slot, same
+        for slot, _, proof in proposals(baseline['id']):
+            old = next((s for s in baseline['slots'] if s['id'] == slot['id']), None)
+            if old is None:
+                try:
+                    verify_slot(baseline['id'], slot, baseline)
+                except ValueError:
+                    continue
+            elif not same(old, slot):
+                continue
+            fields.append(dict(make_field('course_addition', slot, old, proof, slot['name']),
+                               decision='candidate' if old is None else 'unchanged',
+                               slot_id=slot['id'], slot_code=f"course-{slot['id']}", slot_km=slot['km']))
     return fields
 
 
@@ -1417,7 +1484,8 @@ def configured_sources(baselines):
         Source(f'regulation-{key}', names[int(key)], document['url'], document.get('media_type', 'application/pdf'),
                partial(parse_reviewed_regulation, document=document),
                ('regulation_revision',) + (('distances_km',) if 'distances_km' in document else ())
-               + (('date_range',) if 'dates' in document else ()))
+               + (('date_range',) if 'dates' in document else ())
+               + (('course_addition',) if document.get('additions') else ()))
         for key, document in reviewed_regulations().items() if int(key) in names
     )
     myrace = (
@@ -1447,6 +1515,12 @@ def configured_sources(baselines):
         Source(f'programme-{key}', names[int(key)], event['url'], 'text/html',
                partial(parse_html_programme, event=event), ('date_range', 'slot_start'))
         for key, event in SOURCE_REGISTRY.get('html_programmes', {}).items() if int(key) in names
+    )
+    api_programmes = (
+        Source(f'programme-api-{key}',names[int(key)],
+               f"https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode={event['code']}",
+               'application/json',partial(parse_api_programme,event=event),('date_range','slot_start'))
+        for key,event in SOURCE_REGISTRY.get('api_programmes',{}).items() if int(key) in names
     )
     toplist = []
     for name, baseline in baselines.items():
@@ -1485,7 +1559,7 @@ def configured_sources(baselines):
         for key,event in SOURCE_REGISTRY.get('document_pages',{}).items() if int(key) in names
     )
     return (*SOURCES, *russiarunning, *regulations, *myrace, *community, *hero_cities, *tariffs, *programmes,
-            *toplist, *hard_calendar, *watches, *official, *hero_api, *document_pages)
+            *api_programmes, *toplist, *hard_calendar, *watches, *official, *hero_api, *document_pages)
 
 
 def fetch_remote(source, opener):
@@ -1618,6 +1692,8 @@ def check_source(source, baseline, fixture_dir, *, shared=None):
         result['sha256'] = hashlib.sha256(data).hexdigest()
         stage = 'parse'
         result['fields'] = source.parse(data, baseline)
+        if any(f['field'] == 'course_addition' for f in result['fields']):
+            result['document_edition'] = result['sha256']
         if (source.race is not None and source.media_type=='text/html'
                 and not any(f['field']=='regulation_links' for f in result['fields'])):
             from pilot.document_links import page_links

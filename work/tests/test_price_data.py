@@ -28,11 +28,14 @@ class PriceDateChecks(TestCase):
 
     def test_migrated_dates_do_not_remain_in_registration_notes(self):
         details = json.loads((Path(__file__).parents[1]/'race_details.json').read_text(encoding='utf-8'))
-        dated = []
+        dated = set()
         for name, detail in details.items():
             self.assertFalse(re.search(r'(?:взнос|цен).*?(?:действу|повыша)', detail.get('registrationNote', ''), re.I), name)
-            dated.extend(s for s in detail.get('slots', []) if 'priceUntil' in s)
-        self.assertEqual(len(dated), 40)
+            dated.update((name,s['id']) for s in [*detail.get('slots', []),*detail.get('retiredSlots',[])] if 'priceUntil' in s)
+        migrated=json.loads((Path(__file__).parent/'fixtures/migrated-price-course-ids.json').read_text(encoding='utf-8'))
+        expected={(r['race'],r['id']) for r in migrated}
+        self.assertEqual(len(expected),40)
+        self.assertTrue(expected <= dated, f'Migrated price dates missing: {expected-dated}')
         petersburg = details['Петербургский марафон «Пушкин — Петербург»']
         self.assertTrue(all(s['priceUntil'] == '2027-01-31' for s in petersburg['slots'] if 'price' in s))
         self.assertTrue(all(s['priceSource'] == 'https://pushkin-run.ru/pushkin-spb-2027' for s in petersburg['slots'] if 'price' in s))
