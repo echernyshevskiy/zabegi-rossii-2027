@@ -1074,6 +1074,14 @@
           "slot": "trail21",
           "km": 21.1,
           "value": "2027-07-11 10:00"
+        },
+        {
+          "field": "slot_start",
+          "slot": "trailkids",
+          "slot_id": 3,
+          "km": 0.8,
+          "audience": "kids",
+          "value": "2027-07-11 12:00"
         }
       ]
     },
@@ -1272,6 +1280,61 @@
             "slot": "21km",
             "km": 21,
             "value": "2027-02-14 10:30"
+          }
+        ]
+      }
+    },
+    "42": {
+      "values": [
+        "2027-07-11 09:30"
+      ],
+      "reason": "Общие часы карточки регистрации; программа положения задаёт 10:00, 10:15 и 12:00",
+      "document": {
+        "url": "https://reg.russiarunning.com/file/775720f0-9301-4a58-b3aa-42b9ee9e8446/6_Polozhenie_Shigirskiy_idol_2027.pdf/download",
+        "sha256": "d463148f2da5efc0c44fbb013fd81012d0e2bf5efdf870b5a00a319eaa40e521",
+        "facts": [
+          {
+            "field": "slot_start",
+            "slot": "trail10",
+            "km": 10,
+            "value": "2027-07-11 10:15"
+          },
+          {
+            "field": "slot_start",
+            "slot": "trail21",
+            "km": 21.1,
+            "value": "2027-07-11 10:00"
+          },
+          {
+            "field": "slot_start",
+            "slot": "trailkids",
+            "slot_id": 3,
+            "km": 0.8,
+            "audience": "kids",
+            "value": "2027-07-11 12:00"
+          }
+        ]
+      }
+    },
+    "16": {
+      "values": [
+        "2027-04-25 09:00"
+      ],
+      "slots": [
+        "maystormkids800m"
+      ],
+      "reason": "Общие часы карточки регистрации; детский старт по положению в 11:30",
+      "document": {
+        "url": "https://reg.russiarunning.com/file/e0b1da04-0be3-4e41-b7c9-8f72b0603324/1_Polozhenie_Maiskaya_groza_2027.pdf/download",
+        "sha256": "f0b3fe299a33340c38c5ca17d48d93fb3d45953df1981da4b3808f396d335ef9",
+        "facts": [
+          {
+            "field": "slot_start",
+            "slot": "maystormkids800m",
+            "slot_id": 3,
+            "km": 0.8,
+            "audience": "kids",
+            "value": "2027-04-25 11:30"
           }
         ]
       }
