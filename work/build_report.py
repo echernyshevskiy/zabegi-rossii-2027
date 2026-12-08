@@ -14,6 +14,7 @@ from course_data import catalog_distances
 from distance_data import validate_distances, previous_registry, race_catalog
 from team_config import load_team_config
 from price_data import validate_price_dates
+from font_coverage import validate_font
 
 WORK = Path(__file__).resolve().parent
 OUTPUT = WORK.parent / 'outputs' / 'zabegi-rossii-2027.html'
@@ -289,6 +290,7 @@ for marker,filename in [('__TERRITORY_CSS__','territory.css'),('__PLANNING_CSS__
                         ('__INTER_LICENSE__','territory-inter-license.txt')]:
     assert text.count(marker)==1, marker
     text=text.replace(marker,(WORK/filename).read_text(encoding='utf-8-sig'))
+validate_font(text, WORK/'territory-inter.woff2', WORK/'territory-inter-coverage.json')
 for marker,filename in [('__POR_FLAME__','por-flame.png'),('__INTER_FONT__','territory-inter.woff2')]:
     assert text.count(marker)==1, marker
     text=text.replace(marker,base64.b64encode((WORK/filename).read_bytes()).decode('ascii'))
