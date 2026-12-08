@@ -1,322 +1,138 @@
-name: Check pilot sources
-
+name: Test protected branch with app token
 on:
-  schedule:
-    - cron: '17 1 * * *'  # 04:17 Moscow
-    - cron: '41 9 * * *'  # 12:41 Moscow
-    - cron: '13 17 * * *' # 20:13 Moscow
   workflow_dispatch:
     inputs:
-      review_only:
-        description: 'Сверка и обновление очереди, без создания черновика'
-        type: boolean
-        default: false
-
+      test_pr:
+        description: 'Existing test PR targeting test/main-rules only'
+        type: string
+        required: true
 permissions:
   contents: read
-
-concurrency:
-  group: source-pilot
-  cancel-in-progress: false
-
 jobs:
-  compare:
+  verify-rejection:
     runs-on: ubuntu-latest
-    timeout-minutes: 18
-    permissions:
-      contents: read
-      actions: read
-    outputs:
-      draft_id: ${{ steps.prepare.outputs.draft_id }}
-      queue_ready: ${{ steps.prepare.outputs.queue_ready }}
+    timeout-minutes: 3
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/create-github-app-token@v3
+        id: app-token
         with:
-          ref: main
-          persist-credentials: false
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.12'
-          cache: pip
-          cache-dependency-path: requirements-pilot.txt
-      - run: python -m pip install -r requirements-pilot.txt
-      - run: python -m unittest discover -s pilot/tests
-      - name: Compare against the published snapshot
+          app-id: ${{ secrets.ZABEGI_APP_ID }}
+          private-key: ${{ secrets.ZABEGI_APP_PRIVATE_KEY }}
+          permission-contents: write
+      - name: Confirm app cannot directly update the protected test branch
         env:
-          SCAN_TRIGGER: ${{ github.event_name == 'schedule' && 'scheduled' || 'manual' }}
-        run: python pilot/check_sources.py --trigger "$SCAN_TRIGGER"
-      - name: Record the scan outcome
-        id: scan_outcome
-        if: hashFiles('.pilot/report.json') != '' && !cancelled()
-        run: jq -r '"status=" + .status' .pilot/report.json >> "$GITHUB_OUTPUT"
-      - name: Record partial source coverage
-        if: steps.scan_outcome.outputs.status == 'partial' && !cancelled()
-        run: echo '::warning::Some sources are unavailable. Successful observations are retained.'
-      - name: Read the saved review queue
-        id: saved_queue
-        if: steps.scan_outcome.outputs.status != '' && !cancelled()
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
-          ref=refs/heads/pilot/review-state
-          state="$(git ls-remote --heads origin "$ref")"
-          if [[ -n "$state" ]]; then
-            git fetch --no-tags origin "$ref"
-            git show FETCH_HEAD:queue.json > .pilot/previous-queue.json
-            if git cat-file -e FETCH_HEAD:freshness.json; then
-              git show FETCH_HEAD:freshness.json > .pilot/previous-freshness.json
-            fi
-            if git cat-file -e FETCH_HEAD:course-inventory.json; then
-              git show FETCH_HEAD:course-inventory.json > .pilot/previous-inventory.json
-            fi
-            if git cat-file -e FETCH_HEAD:documents.json; then
-              git show FETCH_HEAD:documents.json > .pilot/previous-documents.json
-            fi
-            if git cat-file -e FETCH_HEAD:quality-history.json; then
-              git show FETCH_HEAD:quality-history.json > .pilot/previous-quality-history.json
-            fi
-            git rev-parse FETCH_HEAD > .pilot/review-base.txt
-          else
-            printf 'initial\n' > .pilot/review-base.txt
-          fi
-      - name: Install legacy Word reader
-        if: steps.saved_queue.outcome == 'success' && !cancelled()
-        continue-on-error: true
-        run: |
-          if ! command -v antiword >/dev/null; then
-            sudo apt-get update -qq
-            sudo apt-get install --no-install-recommends -y antiword
-          fi
-      - name: Check regulation links, editions and event identity
-        id: documents
-        if: steps.saved_queue.outcome == 'success' && !cancelled()
-        timeout-minutes: 10
-        run: |
-          python -m pilot.document_monitor
-          cat .pilot/documents.md >> "$GITHUB_STEP_SUMMARY"
-      - name: Prepare the review and a catalog patch
-        id: prepare
-        if: steps.saved_queue.outcome == 'success' && steps.documents.outcome == 'success' && !cancelled()
-        env:
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          python -m pilot.prepare_draft --run-url "$RUN_URL"
-          cat .pilot/summary.md >> "$GITHUB_STEP_SUMMARY"
-          echo 'queue_ready=true' >> "$GITHUB_OUTPUT"
-          if [[ -s .pilot/draft-key.txt ]]; then
-            printf 'draft_id=%s\n' "$(cat .pilot/draft-key.txt)" >> "$GITHUB_OUTPUT"
-          fi
-      - name: Upload observations
-        if: hashFiles('.pilot/report.json') != '' && !cancelled()
-        uses: actions/upload-artifact@v6
-        with:
-          name: source-pilot-report
-          path: |
-            .pilot/
-            !.pilot/previous-freshness.json
-            !.pilot/previous-quality-history.json
-            !.pilot/previous-inventory.json
-            !.pilot/previous-documents.json
-          include-hidden-files: true
-          if-no-files-found: error
-          retention-days: 30
-  unavailable:
-    needs: compare
-    if: ${{ !cancelled() && github.event_name == 'schedule' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: read
-      actions: read
-      issues: write
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: main
-          persist-credentials: false
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.12'
-      - uses: actions/download-artifact@v6
-        with:
-          name: source-pilot-report
-          path: .pilot
-      - name: Create issue after repeated source failures
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: python -m pilot.source_unavailability --repo "$GITHUB_REPOSITORY" --report .pilot/report.json
+          python3 - <<'PY'
+          import json
+          import os
+          import subprocess
 
-  review_state:
-    needs: compare
-    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.compare.outputs.queue_ready == 'true' }}
+          def api(path, payload=None):
+              command = ['gh', 'api', path]
+              if payload is not None:
+                  command += ['--method', 'POST', '--input', '-']
+              return json.loads(subprocess.check_output(command, input=json.dumps(payload).encode() if payload is not None else None))
+
+          repo = os.environ['GITHUB_REPOSITORY']
+          branch = 'test/main-rules'
+          rules = api(f'repos/{repo}/rules/branches/{branch}')
+          applicable = [r for r in rules if r.get('ruleset_id') == 28980206]
+          required = {'pull_request', 'required_status_checks', 'deletion', 'non_fast_forward'}
+          if not required <= {r['type'] for r in applicable}:
+              raise ValueError('Test branch must be covered by the main ruleset before attempting an update')
+          checks = next(r['parameters']['required_status_checks'] for r in applicable if r['type'] == 'required_status_checks')
+          if {r['context'] for r in checks} != {'build-and-test', 'Current catalogue prices', 'Current registration status', 'Current schedule and course facts'}:
+              raise ValueError('Test branch checks differ from main')
+          before = api(f'repos/{repo}/git/ref/heads/{branch}')['object']['sha']
+          tree = api(f'repos/{repo}/git/commits/{before}')['tree']['sha']
+          commit = api(f'repos/{repo}/git/commits', {'message': 'Test: protected branch must reject a direct update', 'tree': tree, 'parents': [before]})
+          result = subprocess.run(['gh', 'api', '--method', 'PATCH', f'repos/{repo}/git/refs/heads/{branch}', '--input', '-'],
+                                  input=json.dumps({'sha': commit['sha'], 'force': False}), text=True, capture_output=True)
+          if result.returncode == 0:
+              raise ValueError('Unexpectedly updated test branch; protection did not reject the app')
+          if 'rule' not in result.stdout.lower() or 'pull request' not in result.stdout.lower():
+              raise ValueError('Update failed for another reason, not the required PR rule: ' + result.stdout + result.stderr)
+          after = api(f'repos/{repo}/git/ref/heads/{branch}')['object']['sha']
+          if before != after:
+              raise ValueError('Test branch changed during verification')
+          print('Expected app rejection; test branch unchanged:')
+          print(result.stdout)
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+              summary.write('App direct update rejected by repository rules. Test branch unchanged.\n\n```text\n' + result.stdout + '\n```\n')
+          PY
+
+  verify-status-gate:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 3
     permissions:
       contents: read
+      pull-requests: read
+      statuses: write
     steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: main
-          persist-credentials: false
-      - name: Create a queue-only app token
-        id: app-token
-        uses: actions/create-github-app-token@v3
-        with:
-          app-id: ${{ secrets.ZABEGI_APP_ID }}
-          private-key: ${{ secrets.ZABEGI_APP_PRIVATE_KEY }}
-          permission-contents: write
-      - name: Configure app commit identity
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
-        run: python -m pilot.bot_identity
-      - uses: actions/download-artifact@v6
-        with:
-          name: source-pilot-report
-          path: .pilot
-      - name: Save the queue independently of the catalog
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-        run: |
-          ref=refs/heads/pilot/review-state
-          main="$(git ls-remote --heads origin refs/heads/main | cut -f1)"
-          if [[ "$main" != "$GITHUB_SHA" ]]; then
-            echo 'Основная ветка обновилась. Следующий прогон применит новые редакторские решения.' >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          expected="$(cat .pilot/review-base.txt)"
-          actual="$(git ls-remote --heads origin "$ref" | cut -f1)"
-          if [[ "$expected" == initial && -z "$actual" ]]; then
-            git switch --orphan pilot-review-state
-          elif [[ -n "$actual" && "$actual" == "$expected" ]]; then
-            git fetch --no-tags origin "$ref"
-            [[ "$(git rev-parse FETCH_HEAD)" == "$expected" ]]
-            git switch -c pilot-review-state FETCH_HEAD
-          else
-            echo 'Очередь обновилась после начала сверки. Следующий прогон прочитает новую версию.' >> "$GITHUB_STEP_SUMMARY"
-            exit 1
-          fi
-          cp .pilot/review-state.json queue.json
-          cp .pilot/review-queue.md README.md
-          cp .pilot/weekly-review.md .
-          cp .pilot/freshness.json .pilot/freshness.md .
-          cp .pilot/coverage.json .pilot/coverage.md .
-          cp .pilot/course-inventory.json .pilot/course-inventory.md .
-          cp .pilot/quality-history.json .pilot/quality-history.md .
-          cp .pilot/documents.json .pilot/documents.md .
-          git add -- queue.json README.md weekly-review.md freshness.json freshness.md coverage.json coverage.md course-inventory.json course-inventory.md quality-history.json quality-history.md documents.json documents.md
-          if jq -e '.input == "live" and .status == "complete"' .pilot/report.json >/dev/null; then
-            checked_on="$(jq -er '.day | select(test("^[0-9]{4}-[0-9]{2}-[0-9]{2}$"))' .pilot/report.json)"
-            previous_on=''
-            if [[ -f last-verification.json ]]; then
-              previous_on="$(jq -er .date last-verification.json)"
-            fi
-            if [[ "$checked_on" > "$previous_on" ]]; then
-              jq -n --arg date "$checked_on" --arg run_id "$GITHUB_RUN_ID" \
-                '{date: $date, run_id: $run_id}' > last-verification.json
-              git add -- last-verification.json
-            fi
-          fi
-          if ! git diff --cached --quiet; then
-            git commit -m 'Обновить очередь вопросов календаря'
-            git push origin "HEAD:$ref"
-          fi
-          printf '[Последняя очередь решений](%s/%s/tree/pilot/review-state)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" >> "$GITHUB_STEP_SUMMARY"
-          printf '\n[Свежесть полей](%s/%s/blob/pilot/review-state/freshness.md)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" >> "$GITHUB_STEP_SUMMARY"
-          printf '\n[Покрытие по полям](%s/%s/blob/pilot/review-state/coverage.md)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" >> "$GITHUB_STEP_SUMMARY"
-          printf '\n[Состав дистанций](%s/%s/blob/pilot/review-state/course-inventory.md)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" >> "$GITHUB_STEP_SUMMARY"
-  reliability:
-    needs: compare
-    if: ${{ !cancelled() }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 6
-    continue-on-error: true
-    permissions:
-      contents: read
-      actions: read
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: main
-          persist-credentials: false
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.12'
-      - name: Report reliability by Moscow calendar day
+      - name: Verify red blocks and green needs no approval on test branch only
         env:
           GH_TOKEN: ${{ github.token }}
+          TEST_PR: ${{ inputs.test_pr }}
         run: |
-          python -m pilot.reliability_history --repo "$GITHUB_REPOSITORY" --branch "$GITHUB_REF_NAME" >> "$GITHUB_STEP_SUMMARY"
-  draft:
-    needs: compare
-    if: ${{ !cancelled() && github.ref == 'refs/heads/main' && needs.compare.outputs.draft_id != '' && !inputs.review_only }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 8
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: main
-          fetch-depth: 0
-          persist-credentials: false
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.12'
-      - uses: actions/download-artifact@v6
-        with:
-          name: source-pilot-report
-          path: .pilot
-      - name: Create a catalog PR app token
-        id: app-token
-        uses: actions/create-github-app-token@v3
-        with:
-          app-id: ${{ secrets.ZABEGI_APP_ID }}
-          private-key: ${{ secrets.ZABEGI_APP_PRIVATE_KEY }}
-          permission-contents: write
-          permission-pull-requests: write
-      - name: Open or locate a ready pull request
-        env:
-          GH_TOKEN: ${{ steps.app-token.outputs.token }}
-          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
-          DRAFT_ID: ${{ needs.compare.outputs.draft_id }}
-        run: |
-          [[ "$DRAFT_ID" =~ ^[0-9a-f]{64}$ ]]
-          python -m pilot.bot_identity
-          branch="pilot/catalog-$DRAFT_ID"
-          prior="$(gh pr list --base main --head "$branch" --state all --json url --jq '.[0].url // empty')"
-          if [[ -z "$prior" ]]; then
-            prior="$(gh pr list --base main --head "pilot/prices-$DRAFT_ID" --state all --json url --jq '.[0].url // empty')"
-          fi
-          if [[ -n "$prior" ]]; then
-            printf '[Уже есть PR по этим правкам](%s)\n' "$prior" >> "$GITHUB_STEP_SUMMARY"
-            if [[ "$(gh pr view "$prior" --json state --jq .state)" == OPEN ]]; then
-              if [[ "$(gh pr view "$prior" --json isDraft --jq .isDraft)" == true ]]; then
-                gh pr ready "$prior"
-              fi
-              python -m pilot.superseded_drafts --repo "$GITHUB_REPOSITORY" --new-pr "${prior##*/}" --bot-login "${APP_SLUG}[bot]" --apply >> "$GITHUB_STEP_SUMMARY"
-            fi
-            exit 0
-          fi
-          git fetch origin main
-          if [[ "$(git rev-parse FETCH_HEAD)" != "$GITHUB_SHA" ]]; then
-            printf 'Основная ветка обновилась. Следующий прогон сравнит источники с новой базой.\n' >> "$GITHUB_STEP_SUMMARY"
-            exit 0
-          fi
-          remote_branch="$(git ls-remote --heads origin "refs/heads/$branch")"
-          if [[ -n "$remote_branch" ]]; then
-            git fetch origin "refs/heads/$branch"
-            for file in race_details.json races.txt; do
-              git show "FETCH_HEAD:work/$file" | cmp - ".pilot/$file"
-            done
-          else
-            cp .pilot/race_details.json .pilot/races.txt work/
-            git diff --check -- work/race_details.json work/races.txt
-            python work/build_report.py --output .pilot/validated-catalog.html
-            git add -- work/race_details.json work/races.txt
-            git commit -m 'Предложить проверенные изменения календаря'
-            git push origin "HEAD:refs/heads/$branch"
-          fi
-          url="$(gh pr create --base main --head "$branch" \
-            --title 'Пилот: проверенные изменения календаря' --body-file .pilot/draft-body.md)"
-          created="$(gh pr view "$url" --json createdAt --jq .createdAt)"
-          printf '[PR правок, готовый к проверке](%s)\nСоздан: %s\n' "$url" "$created" >> "$GITHUB_STEP_SUMMARY"
-          python -m pilot.superseded_drafts --repo "$GITHUB_REPOSITORY" --new-pr "${url##*/}" --bot-login "${APP_SLUG}[bot]" --apply >> "$GITHUB_STEP_SUMMARY"
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+          import time
+
+          def api(path, payload=None):
+              command = ['gh', 'api', path]
+              if payload is not None:
+                  command += ['--method', 'POST', '--input', '-']
+              return json.loads(subprocess.check_output(command, input=json.dumps(payload).encode() if payload is not None else None))
+
+          repo = os.environ['GITHUB_REPOSITORY']
+          number = os.environ['TEST_PR']
+          if not re.fullmatch(r'[1-9][0-9]*', number):
+              raise ValueError('Invalid test PR number')
+          pr = api(f'repos/{repo}/pulls/{number}')
+          sha = pr['head']['sha']
+          if (pr['state'] != 'open' or pr['base']['ref'] != 'test/main-rules'
+                  or pr['head']['ref'] != 'test/branch-rules-probe' or sha != os.environ['GITHUB_SHA']
+                  or pr['head']['repo']['full_name'] != repo or pr['base']['repo']['full_name'] != repo):
+              raise ValueError('Only the fixed disposable test PR is allowed')
+          main_sha = api(f'repos/{repo}/git/ref/heads/main')['object']['sha']
+          if sha == main_sha:
+              raise ValueError('Never publish test statuses on main')
+          reviews = api(f'repos/{repo}/pulls/{number}/reviews')
+          if reviews:
+              raise ValueError('The test PR must have zero reviews')
+          rules = api(f'repos/{repo}/rules/branches/test/main-rules')
+          if not any(r['type'] == 'pull_request' and r['parameters']['required_approving_review_count'] == 0
+                     and r.get('ruleset_id') == 28980206 for r in rules):
+              raise ValueError('Expected main ruleset with zero approvals on test branch')
+          contexts = ['build-and-test', 'Current catalogue prices', 'Current registration status', 'Current schedule and course facts']
+          run_url = os.environ['GITHUB_SERVER_URL'] + '/' + repo + '/actions/runs/' + os.environ['GITHUB_RUN_ID']
+          for context in contexts:
+              api(f'repos/{repo}/statuses/{sha}', {
+                  'state': 'failure' if context == 'build-and-test' else 'success',
+                  'context': context, 'description': 'Isolated test of branch rules, not a real build', 'target_url': run_url})
+
+          def expect(expected):
+              for _ in range(10):
+                  current = json.loads(subprocess.check_output(['gh', 'pr', 'view', number, '--repo', repo,
+                      '--json', 'mergeStateStatus,reviews']))
+                  if current['mergeStateStatus'] == expected:
+                      if current['reviews']:
+                          raise ValueError('Unexpected review during zero-approval test')
+                      print('Observed test PR state: ' + expected + ', reviews=0', flush=True)
+                      return
+                  time.sleep(3)
+              raise ValueError('Did not reach expected merge state: ' + expected)
+
+          expect('BLOCKED')
+          api(f'repos/{repo}/statuses/{sha}', {'state': 'success', 'context': 'build-and-test',
+              'description': 'Isolated test of branch rules, not a real build', 'target_url': run_url})
+          expect('CLEAN')
+          if api(f'repos/{repo}/git/ref/heads/main')['object']['sha'] != main_sha:
+              raise ValueError('Main changed during test; inspect independently')
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+              summary.write('Test PR targeting test/main-rules: red=BLOCKED, all green=CLEAN, reviews=0. No merge performed.\n')
+          PY
