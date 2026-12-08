@@ -83,3 +83,15 @@ class RevisionTests(TestCase):
             with self.assertRaises(ValueError):
                 revision()
             run.assert_not_called()
+
+    def test_failed_fetch_keeps_exact_head_for_failure_reporting(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            payload = {'base': {'sha': 'a' * 40, 'ref': 'main', 'repo': {'full_name': 'owner/repo'}}, 'head': {'sha': 'b' * 40}}
+            (root / 'event.json').write_text(json.dumps({'pull_request': payload}))
+            env = dict(PR_NUMBER='123', GITHUB_EVENT_NAME='pull_request_target', GITHUB_EVENT_PATH=str(root / 'event.json'),
+                       GITHUB_REPOSITORY='owner/repo', GITHUB_OUTPUT=str(root / 'output'))
+            with patch.dict(os.environ, env), patch('subprocess.run', side_effect=subprocess.CalledProcessError(1, 'git')):
+                with self.assertRaises(subprocess.CalledProcessError):
+                    revision()
+            self.assertEqual((root / 'output').read_text(), 'sha=' + 'b' * 40 + '\n')

@@ -35,13 +35,16 @@ def revision():
     head, base = pr['head']['sha'], pr['base']['sha']
     if not all(re.fullmatch(r'[0-9a-f]{40}', sha) for sha in (head, base)):
         raise ValueError('Некорректная ревизия PR')
+    # Keep the exact head available to the failure reporter even if Git fails.
+    with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+        output.write(f'sha={head}\n')
     # Download objects only. Never check out files or execute code from the PR.
     subprocess.run(['git', 'fetch', '--no-tags', 'origin', base, head], check=True)
     common = git('merge-base', base, head).decode().strip()
     paths = set(git('diff', '--name-only', '--no-renames', '-z', common, head).decode().split('\0')) - {''}
     changed = bool(paths & DATA_PATHS)
     with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
-        output.write(f"sha={head}\ndata_changed={'true' if changed else 'false'}\n")
+        output.write(f"data_changed={'true' if changed else 'false'}\n")
     print(f'Сравнение {common}…{head}: файлов данных — {len(paths & DATA_PATHS)}.')
 
 

@@ -36,6 +36,7 @@ jobs:
         run: python3 -m pilot.pr_validation
       - name: Mark the proposed commit as awaiting fresh confirmation
         id: checks
+        if: always() && steps.revision.outputs.sha != ''
         env:
           GH_TOKEN: ${{ github.token }}
           PR_SHA: ${{ steps.revision.outputs.sha }}
@@ -107,7 +108,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
       - name: Attach verification to the exact proposed commit
-        if: always() && steps.checks.outcome == 'success' && steps.revision.outputs.data_changed == 'true'
+        if: always() && steps.checks.outcome == 'success' && steps.revision.outputs.data_changed != 'false'
         env:
           GH_TOKEN: ${{ github.token }}
           PR_SHA: ${{ steps.revision.outputs.sha }}
