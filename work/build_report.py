@@ -15,6 +15,7 @@ from distance_data import validate_distances, previous_registry, race_catalog
 from team_config import load_team_config
 from price_data import validate_price_dates
 from font_coverage import validate_font
+from freshness_data import load_freshness,project_freshness
 
 WORK = Path(__file__).resolve().parent
 OUTPUT = WORK.parent / 'outputs' / 'zabegi-rossii-2027.html'
@@ -23,6 +24,7 @@ parser.add_argument('--output', type=Path, default=OUTPUT)
 parser.add_argument('--previous-ref', help='Коммит предыдущей публикации; локально по умолчанию origin/main или HEAD.')
 parser.add_argument('--verified-on', type=date.fromisoformat, help='Дата последней завершённой сверки источников по Москве.')
 parser.add_argument('--team-config', type=Path, default=WORK/'team_config.json', help='Необязательный файл публичного адреса хранилища.')
+parser.add_argument('--freshness', type=Path, help='Необязательный журнал подтверждений полей из служебной ветки.')
 args = parser.parse_args()
 REGION_NAMES = {
     'AL': 'Республика Алтай', 'ALT': 'Алтайский край',
@@ -238,6 +240,7 @@ assert details.keys() <= {r['name'] for r in records}, details.keys() - {r['name
 assert len({r['id'] for r in records}) == len(records), 'Duplicate race IDs'
 assert len({(r['start'],r['name'],r['region']) for r in records}) == len(records)
 records.sort(key=lambda r:(r['start'],r['name']))
+project_freshness(records,load_freshness(args.freshness))
 registry = json.loads((WORK/'distance_ids.json').read_text(encoding='utf-8'))
 validate_distances(records, registry, previous_registry(WORK, args.previous_ref))
 catalog = race_catalog(records)

@@ -1,0 +1,96 @@
+{
+  "checked_at": "2026-12-08T20:47:30.957116+00:00",
+  "queue_sha": "944002f83f525601ad8eb07e7578917ddf729055",
+  "ledger_sha256": "73cef83c5322df43b17bfa4a14c695bbdbe5a3f2e771715b55e3bd817d6cb7a7",
+  "browser": [
+    {
+      "version": "before",
+      "device": "desktop",
+      "result": {
+        "result": {
+          "type": "object",
+          "value": {
+            "button": true,
+            "scroll": 6316,
+            "width": 1440,
+            "body": 1425,
+            "cardY": -0.203125,
+            "cardHeight": 731.25
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "version": "before",
+      "device": "mobile",
+      "result": {
+        "result": {
+          "type": "object",
+          "value": {
+            "button": true,
+            "scroll": 0,
+            "width": 390,
+            "body": 390,
+            "cardY": -0.21875,
+            "cardHeight": 1325.65625
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "version": "after",
+      "device": "desktop",
+      "result": {
+        "result": {
+          "type": "object",
+          "value": {
+            "button": true,
+            "checks": "Цены проверены сегодня\n\nВремя старта — уточните у организатора",
+            "scroll": 6316,
+            "width": 1440,
+            "body": 1425,
+            "cardY": -0.203125,
+            "cardHeight": 794.15625
+          }
+        }
+      },
+      "errors": []
+    },
+    {
+      "version": "after",
+      "device": "mobile",
+      "result": {
+        "result": {
+          "type": "object",
+          "value": {
+            "button": true,
+            "checks": "Цены проверены сегодня\n\nВремя старта — уточните у организатора",
+            "scroll": 0,
+            "width": 390,
+            "body": 390,
+            "cardY": -0.21875,
+            "cardHeight": 1388.5625
+          }
+        }
+      },
+      "errors": []
+    }
+  ],
+  "screenshots": {
+    "desktop-after.png": "1d5f0d4eb6b0de2412941329511a90aab141299aa213022184905d14d5717893",
+    "desktop-before.png": "de2a9f9240f8dabf50f9e3b0a9fdcc9ecb69fc8756ed1923c4f58e0222152658",
+    "mobile-after.png": "f937b178beab4f7b1ea1f796cb121ff2b48696dc66a8fb02e22d9d0c93a10eec",
+    "mobile-before.png": "6a45621616b0c4c5f96b8d2c53e0c057300d3802bf7a89de9770eba5f26219b0"
+  },
+  "tests": {
+    "calendar": 29,
+    "javascript": 202,
+    "pilot": 444
+  },
+  "missing_file_fallback": "exact HTML equality",
+  "external_network": "blocked in headless Chrome",
+  "site_published": false,
+  "merged": false
+}
