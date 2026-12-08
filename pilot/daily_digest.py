@@ -129,14 +129,9 @@ def render_executor_queue(queue, reasons):
     return '\n'.join(lines) + '\n'
 
 
-def prepare(queue, before, day, *, applied=(), attention=(), failures=(), last_scheduled=None,
-            files=None, baselines=None, automatic=(), owner_changes=(), in_progress=()):
-    from pilot.review_queue import FIELD_NAMES, safe_link, table_cell as raw_cell, review_bucket
-    def table_cell(text):
-        return raw_cell(text).replace('@', '@\u200b')
-    state = fresh_state(before)
-    if day in state['days']:
-        return state, state['days'][day]
+def decision_inbox(queue, day, *, failures=(), files=None, baselines=None, automatic=(), in_progress=()):
+    """All currently executable owner questions, before the daily portion limit."""
+    from pilot.review_queue import review_bucket
     pending = sorted((r for r in queue['entries'].values() if r['status'] == 'pending'),
                      key=lambda r: (r.get('start') or '9999', r['race'], r['id']))
     documents = [r for r in pending if review_bucket(r) == 'document'
@@ -157,11 +152,26 @@ def prepare(queue, before, day, *, applied=(), attention=(), failures=(), last_s
                 executor_items[row['id']] = why
             else:
                 questions.append(row)
+    return questions, executor_items, documents
+
+
+def prepare(queue, before, day, *, applied=(), attention=(), failures=(), last_scheduled=None,
+            files=None, baselines=None, automatic=(), owner_changes=(), in_progress=()):
+    from pilot.review_queue import FIELD_NAMES, safe_link, table_cell as raw_cell
+    def table_cell(text):
+        return raw_cell(text).replace('@', '@\u200b')
+    state = fresh_state(before)
+    if day in state['days']:
+        return state, state['days'][day]
+    all_questions, executor_items, documents = decision_inbox(queue,day,failures=failures,
+        files=files,baselines=baselines,automatic=automatic,in_progress=in_progress)
+    questions = all_questions[:10]
+    deferred = {r['id']:dict(revision=r['revision']) for r in all_questions[10:]}
     # Source failures and unfinished bot checks belong to the executor, not the
     # owner's decision inbox. No message if there is no decision or applied news.
     news = bool(questions or applied)
     snapshot = dict(day=day, items={}, applied=list(applied), failures=sorted(failures),
-                    executor_items=executor_items, body='')
+                    executor_items=executor_items, ready_count=len(all_questions), deferred_items=deferred, body='')
     if news:
         lines = [f'Календарь: сводка за {day}', '', '**Применено автоматически за сутки**', '']
         if not applied:
@@ -180,12 +190,9 @@ def prepare(queue, before, day, *, applied=(), attention=(), failures=(), last_s
                       'Без ответа предложение остаётся открытым.', '',
                       '| № | Забег / дистанция | Предлагаемое действие | Было | Стало после принятия | Источники | Почему спрашиваем / рекомендация |',
                       '| --- | --- | --- | --- | --- | --- | --- |']
-        for row in questions:
+        for index,row in enumerate(questions):
             identity = digest([row['id'], row['revision']])
-            if identity not in state['numbers']:
-                state['numbers'][identity] = state['next_number']
-                state['next_number'] += 1
-            number = state['numbers'][identity]
+            number = state['numbers'].get(identity,state['next_number'])
             proof = []
             for evidence in row['observations']:
                 url = safe_link(evidence.get('url', ''))
@@ -218,11 +225,18 @@ def prepare(queue, before, day, *, applied=(), attention=(), failures=(), last_s
                      f"{previous} | {proposed} | {'; '.join(proof) or '—'} | "
                      f"{table_cell(why_owner)}. Рекомендуется {recommendation(row, day=day, failures=failures)} |"]
             if sum(map(len, lines + block)) > 48000:
+                deferred.update({r['id']:dict(revision=r['revision']) for r in questions[index:]})
                 lines += ['', 'Остальные вопросы остаются в полной очереди; они не получили номеров этой сводки.', '']
                 break
+            if identity not in state['numbers']:
+                state['numbers'][identity] = number
+                state['next_number'] += 1
             lines += block
             snapshot['items'][str(number)] = dict(id=row['id'], revision=row['revision'])
         lines += ['']
+        if deferred:
+            lines += [f'Ещё готовых правок в очереди — {len(deferred)}. В одной сводке не больше 10 вопросов; '
+                      'остальные появятся в следующих сводках после свежей проверки.','']
         if not questions:
             lines += ['Новых вопросов к вам нет.', '']
         last = 'нет подтверждённых сведений' if not last_scheduled else (
