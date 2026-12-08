@@ -17,9 +17,10 @@ BASE, HEAD = 'a'*40, 'b'*40
 ROOT = Path(__file__).parents[2]
 
 
-def row(key='1:price_rub:10', **update):
+def row(key='1:price_rub:10', *, checked_day=DAY, **update):
     proof = dict(source='myrace-1', url='https://example.org/registration', value=1200, rank=3,
-                 decision='candidate', checked_at='2026-12-08T09:00:00+03:00', slot_id=3, slot_km=10)
+                 decision='candidate', checked_at=checked_day+'T09:00:00+03:00',
+                 slot_id=4 if key == 'second' else 3, slot_km=20 if key == 'second' else 10)
     item = dict(id=key, race_id=1, race='Проверочный забег', start='2027-05-01', subject='10 км',
                 category='change', status='pending', field='price_rub', current=1000, proposed=1200,
                 revision=key+'-revision', observations=[proof], proposal_evidence=proof)
@@ -40,12 +41,17 @@ def posted(snapshot, **update):
 
 def inputs():
     details = {'Проверочный забег': dict(state='planned', regUrl='https://example.org/register',
-               slots=[dict(id=3, km=10, price=1000)])}
+               slots=[dict(id=3, km=10, price=1000), dict(id=4, km=20, price=1000)])}
     races = '1|05-01||MOS|||||Проверочный забег|Москва||10||https://example.org\n'
     files = {owner.FILES[0]: '{}\n', owner.FILES[1]: json.dumps(details, ensure_ascii=False, indent=2)+'\n',
              owner.FILES[2]: races}
     baselines = {'Проверочный забег': dict(id=1, dates=['2027-05-01']*2, slots=details['Проверочный забег']['slots'])}
     return files, baselines
+
+
+def prepare_digest(q, before, day, **options):
+    files, baselines = inputs()
+    return daily.prepare(q, before, day, files=files, baselines=baselines, **options)
 
 
 def comment(**update):
@@ -65,24 +71,26 @@ def plan_for(selected=None, action='принять'):
 class DigestTests(unittest.TestCase):
     def test_no_news_means_no_comment_even_with_documents_and_a_schedule_stamp(self):
         document = row('doc', field='regulation_changes', proposed={'needs_review': []})
-        state, snapshot = daily.prepare(queue(document), None, DAY, last_scheduled='2026-12-08T01:17:00Z')
+        state, snapshot = prepare_digest(queue(document), None, DAY, last_scheduled='2026-12-08T01:17:00Z')
         self.assertEqual(snapshot['body'], '')
         self.assertEqual(snapshot['items'], {})
 
     def test_actionable_comment_is_human_readable_and_has_recommendation_sources_and_health(self):
         q = queue(row())
-        _, s = daily.prepare(q, None, DAY, failures=['https://unavailable.example'], last_scheduled='2026-12-08T01:17:00Z')
+        _, s = prepare_digest(q, None, DAY, failures=['https://unavailable.example'], last_scheduled='2026-12-08T01:17:00Z')
         for text in ['| **1** |', 'Проверочный забег', '| 1000 | 1200 |', 'https://example.org/registration',
-                     '| Рекомендация |', 'принять', '04:17 МСК', 'сбоев источников — 1']:
+                     'рекомендация |', 'принять', '04:17 МСК', 'сбоев источников — 1',
+                     'Принять', 'Отклонить', 'Рекомендация — подсказка']:
             self.assertIn(text, s['body'])
         self.assertNotIn('1:price_rub:10', s['body'])
         self.assertNotIn('myrace-1', s['body'])
         self.assertEqual(s['items']['1']['revision'], q['entries'][row()['id']]['revision'])
 
     def test_numbers_never_move_to_a_different_question_or_revision_tomorrow(self):
-        state, first = daily.prepare(queue(row()), None, DAY)
+        state, first = prepare_digest(queue(row()), None, DAY)
         for changed in [row('2:price_rub:10'), row(revision='new-revision')]:
-            next_state, second = daily.prepare(queue(changed), state, '2026-12-09')
+            changed['observations'][0]['checked_at'] = '2026-12-09T09:00:00+03:00'
+            next_state, second = prepare_digest(queue(changed), state, '2026-12-09')
             self.assertNotIn('1', second['items'])
             self.assertEqual(list(second['items']), ['2'])
             bot = posted(second, created_at='2026-12-09T05:00:00Z')
@@ -90,38 +98,138 @@ class DigestTests(unittest.TestCase):
                 daily.resolve_numbers(queue(changed), 'принять 1', next_state, [bot], '2026-12-09T06:00:00Z')
 
     def test_unchanged_question_keeps_its_number_across_days(self):
-        state, _ = daily.prepare(queue(row()), None, DAY)
-        _, tomorrow = daily.prepare(queue(row()), state, '2026-12-09')
+        state, _ = prepare_digest(queue(row()), None, DAY)
+        _, tomorrow = prepare_digest(queue(row(checked_day='2026-12-09')), state, '2026-12-09')
         self.assertEqual(list(tomorrow['items']), ['1'])
 
     def test_same_day_snapshot_is_immutable_and_rerun_cannot_renumber_it(self):
-        state, first = daily.prepare(queue(row()), None, DAY)
-        _, again = daily.prepare(queue(row('different')), state, DAY)
+        state, first = prepare_digest(queue(row()), None, DAY)
+        _, again = prepare_digest(queue(row('different')), state, DAY)
         self.assertEqual(first, again)
 
     def test_visible_numbers_are_literal_so_markdown_cannot_renumber_a_gap(self):
         q=queue(row(),row('second'))
-        state,_=daily.prepare(q,None,DAY)
-        _,next_day=daily.prepare(queue(row('second')),state,'2026-12-09')
+        state,_=prepare_digest(q,None,DAY)
+        _,next_day=prepare_digest(queue(row('second',checked_day='2026-12-09')),state,'2026-12-09')
         self.assertIn('| **2** |',next_day['body'])
         self.assertNotRegex(next_day['body'],r'(?m)^2\. ')
 
-    def test_table_keeps_conflicting_evidence_separate_from_proposed_value_and_escapes_cells(self):
-        r = row(race='Забег | <img>\n@owner', proposed=None)
-        r['observations'].append(dict(r['observations'][0], value=1300, url='https://example.org/other'))
-        _, s = daily.prepare(queue(r), None, DAY)
+    def test_table_escapes_cells_and_describes_a_concrete_action(self):
+        r = row(subject='Забег | <img>\n@owner')
+        _, s = prepare_digest(queue(r), None, DAY)
         line = next(line for line in s['body'].splitlines() if line.startswith('| **1** |'))
         self.assertEqual(line.count('|'), 8)
-        self.assertIn('| 1000 | Нет однозначного значения |', line)
-        self.assertIn('1200 ([источник](https://example.org/registration))', line)
-        self.assertIn('1300 ([источник](https://example.org/other))', line)
+        self.assertIn('| 1000 | 1200 |', line)
+        self.assertIn('Изменить взнос', line)
         self.assertIn('&#124;', line)
         self.assertNotIn('<img>', line)
         self.assertNotIn('@owner', line)
 
+    def test_inventory_findings_and_unverified_times_remain_with_executor_without_numbers(self):
+        inventory = row('inventory', field='lineup', current=None, proposed='Не найдено 0.8 км')
+        time = row('time', field='slot_start', current='2027-05-01 10:00', proposed='2027-05-01 11:00')
+        time['observations'][0].update(value=time['proposed'], rank=1)
+        q = queue(row(), inventory, time)
+        before = deepcopy(q)
+        state, s = prepare_digest(q, None, DAY)
+        self.assertEqual(q, before)
+        self.assertEqual(list(s['items']), ['1'])
+        self.assertEqual(set(s['executor_items']), {'inventory', 'time'})
+        self.assertEqual(state['next_number'], 2)
+        self.assertNotIn('Не найдено 0.8 км', s['body'])
+
+    def test_only_unfinished_cases_do_not_send_a_request_or_allocate_numbers(self):
+        r = row(field='course_changes', current={}, proposed={'added': [{'name': '0.8 км'}]})
+        state, s = prepare_digest(queue(r), None, DAY)
+        self.assertFalse(s['body'])
+        self.assertEqual(state['numbers'], {})
+        self.assertIn(r['id'], s['executor_items'])
+
+    def test_conflicting_review_or_suspicious_evidence_cannot_be_asked_as_a_ready_patch(self):
+        for kind in ('conflict', 'review', 'suspicious', 'no-url'):
+            r = row()
+            if kind == 'conflict':
+                r['observations'].append(dict(r['observations'][0], value=1300))
+            elif kind == 'review':
+                r['observations'][0]['decision'] = 'review'
+            elif kind == 'suspicious':
+                r['observations'][0]['suspicious'] = True
+            else:
+                r['observations'][0]['url'] = 'javascript:bad'
+            _, s = prepare_digest(queue(r), None, DAY)
+            self.assertFalse(s['body'], kind)
+            self.assertIn(r['id'], s['executor_items'])
+
+    def test_exact_patch_is_preflighted_against_current_data_and_other_selected_changes(self):
+        missing_slot = row('missing')
+        missing_slot['observations'][0]['slot_id'] = 999
+        _, s = prepare_digest(queue(missing_slot), None, DAY)
+        self.assertFalse(s['body'])
+        duplicate = row('duplicate')
+        _, s = prepare_digest(queue(row(), duplicate), None, DAY)
+        self.assertEqual(len(s['items']), 1)
+        self.assertEqual(len(s['executor_items']), 1)
+        _, s = daily.prepare(queue(row()), None, DAY)
+        self.assertFalse(s['body'])
+
+    def test_no_owner_request_for_a_change_already_assigned_to_automatic_pipeline(self):
+        automatic = dict(race_id=1, field='price_rub', slot_id=3, new=1200)
+        _, s = prepare_digest(queue(row(), row('second')), None, DAY, automatic=[automatic])
+        self.assertEqual([i['id'] for i in s['items'].values()], ['second'])
+        self.assertEqual(s['executor_items'], {})
+
+    def test_owner_is_not_asked_again_while_the_exact_decision_pr_is_open(self):
+        _, s = prepare_digest(queue(row()), None, DAY, in_progress=[row()])
+        self.assertFalse(s['body'])
+        _, s = prepare_digest(queue(row()), None, DAY, in_progress=[row(revision='older')])
+        self.assertTrue(s['body'])
+
+    def test_date_change_is_shown_only_when_the_actual_patch_can_preserve_course_dates(self):
+        r = row(field='date_range', current=['2027-05-01']*2, proposed=['2027-05-02']*2)
+        r['observations'][0]['value'] = r['proposed']
+        _, s = prepare_digest(queue(r), None, DAY)
+        self.assertIn('Изменить даты забега', s['body'])
+        files, baselines = inputs()
+        details = json.loads(files[owner.FILES[1]])
+        details[r['race']]['slots'][0]['date'] = '2027-05-01'
+        files[owner.FILES[1]] = json.dumps(details)
+        _, s = daily.prepare(queue(r), None, DAY, files=files, baselines=baselines)
+        self.assertFalse(s['body'])
+
+    def test_accepting_a_shown_row_changes_exactly_the_displayed_value(self):
+        r = row()
+        _, s = prepare_digest(queue(r), None, DAY,
+                              owner_changes=[dict(race_id=1, field='price_rub', slot_id=3, new=1200,
+                                                  reason='Рост цены требует согласия владельца')])
+        self.assertIn('Рост цены требует согласия владельца', s['body'])
+        output, changes = owner.build_patch([r], 'принять', *inputs(), comment()['html_url'])
+        self.assertEqual(changes[0]['old'], 1000)
+        self.assertEqual(changes[0]['new'], 1200)
+        self.assertEqual(json.loads(output[owner.FILES[1]])[r['race']]['slots'][0]['price'], 1200)
+
+    def test_prepare_command_saves_executor_queue_without_changing_the_input_queue(self):
+        r = row('inventory', field='lineup', current=None, proposed='Не найдено 0.8 км')
+        r['observations'][0]['value'] = r['proposed']
+        q = queue(row(), r)
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder/'report.json').write_text(json.dumps(dict(day=DAY, sources=[])), encoding='utf-8')
+            source = json.dumps(q, ensure_ascii=False)
+            (folder/'review-state.json').write_text(source, encoding='utf-8')
+            with patch.object(owner, 'base_data', return_value=inputs()), \
+                    patch.object(daily, 'recent_changes', return_value=([], [])), \
+                    patch('sys.argv', ['daily_digest', 'prepare', '--repo', 'owner/repo', '--out-dir', tmp]):
+                daily.main()
+            saved = json.loads((folder/'daily-digests.json').read_text(encoding='utf-8'))['days'][DAY]
+            self.assertEqual([i['id'] for i in saved['items'].values()], [row()['id']])
+            self.assertIn(r['id'], saved['executor_items'])
+            self.assertIn('0.8 км', (folder/'executor-review.md').read_text(encoding='utf-8'))
+            self.assertNotIn('0.8 км', (folder/'daily-digest.md').read_text(encoding='utf-8'))
+            self.assertEqual((folder/'review-state.json').read_text(encoding='utf-8'), source)
+
     def test_numbers_require_the_actual_unchanged_bot_post_before_owner_reply(self):
         q = queue(row())
-        state, s = daily.prepare(q, None, DAY)
+        state, s = prepare_digest(q, None, DAY)
         for post in [posted(s, user={'login': 'owner', 'type': 'User'}), posted(s, body=s['body']+'edited'),
                      posted(s, created_at='2026-12-08T12:00:00Z')]:
             with self.assertRaises(ValueError):
@@ -131,7 +239,7 @@ class DigestTests(unittest.TestCase):
 
     def test_multi_select_deduplicates_and_never_applies_an_unknown_number_partly(self):
         q = queue(row(), row('second', subject='20 км'))
-        state, s = daily.prepare(q, None, DAY)
+        state, s = prepare_digest(q, None, DAY)
         action, rows = daily.resolve_numbers(q, 'принять 1, 2, 1', state, [posted(s)], '2026-12-08T09:00:00Z')
         self.assertEqual(action, 'принять')
         self.assertEqual(len(rows), 2)
@@ -139,7 +247,7 @@ class DigestTests(unittest.TestCase):
             daily.resolve_numbers(q, 'принять 1, 99', state, [posted(s)], '2026-12-08T09:00:00Z')
 
     def test_changed_or_closed_question_cannot_use_an_old_posted_number(self):
-        state, s = daily.prepare(queue(row()), None, DAY)
+        state, s = prepare_digest(queue(row()), None, DAY)
         for changed in [row(revision='changed'), row(status='resolved')]:
             with self.assertRaisesRegex(ValueError, 'обновился'):
                 daily.resolve_numbers(queue(changed), 'отклонить 1', state, [posted(s)], '2026-12-08T09:00:00Z')
@@ -153,29 +261,32 @@ class DigestTests(unittest.TestCase):
             owner.select(queue(row(last_seen='2026-12-08T10:00:00Z')), 'принять 1:price_rub:10', {}, [],
                          '2026-12-08T09:00:00Z')
 
-    def test_faults_are_news_once_then_recovery_is_news(self):
-        state, s = daily.prepare(queue(), None, DAY, failures=['https://error.example'])
-        self.assertTrue(s['body'])
-        state, s = daily.prepare(queue(), state, '2026-12-09', failures=['https://error.example'])
+    def test_source_faults_and_recovery_alone_do_not_ask_the_owner_to_respond(self):
+        state, s = prepare_digest(queue(), None, DAY, failures=['https://error.example'])
         self.assertFalse(s['body'])
-        _, s = daily.prepare(queue(), state, '2026-12-10')
-        self.assertTrue(s['body'])
+        state, s = prepare_digest(queue(), state, '2026-12-09', failures=['https://error.example'])
+        self.assertFalse(s['body'])
+        _, s = prepare_digest(queue(), state, '2026-12-10')
+        self.assertFalse(s['body'])
 
     def test_stale_or_currently_failed_source_is_not_recommended_for_acceptance(self):
         for day,failures in [('2026-12-09',[]),(DAY,['https://example.org/registration'])]:
-            _,s=daily.prepare(queue(row()),None,day,failures=failures)
-            self.assertIn('источник не удалось подтвердить свежими данными',s['body'])
+            _,s=prepare_digest(queue(row()),None,day,failures=failures)
+            self.assertFalse(s['body'])
+            self.assertIn(row()['id'], s['executor_items'])
+            self.assertEqual(s['items'], {})
 
     def test_applied_changes_and_failed_pr_are_visible_without_questions(self):
-        _, s = daily.prepare(queue(), None, DAY, applied=[dict(race='Старт', field='price_rub', old=1000,
+        _, s = prepare_digest(queue(), None, DAY, applied=[dict(race='Старт', field='price_rub', old=1000,
                             new=1200, url='https://github.com/owner/repo/pull/1')],
                              attention=[{'url':'https://github.com/owner/repo/pull/2'}])
         self.assertIn('1000 → 1200', s['body'])
-        self.assertIn('Требует внимания', s['body'])
+        self.assertNotIn('Требует внимания', s['body'])
+        self.assertNotIn('Ответьте', s['body'])
 
     def test_untrusted_source_text_is_escaped_and_body_is_bounded(self):
-        r = row(race='<script>alert(1)</script>', proposed='<img src=x onerror=bad>'+('x'*100000))
-        _, s = daily.prepare(queue(r), None, DAY)
+        r = row(subject='<script>alert(1)</script>'+('x'*100000))
+        _, s = prepare_digest(queue(r), None, DAY)
         self.assertNotIn('<script>', s['body'])
         self.assertNotIn('<img', s['body'])
         self.assertLess(len(s['body']), 60000)
@@ -184,7 +295,7 @@ class DigestTests(unittest.TestCase):
         for before in [{},dict(version=1, next_number=1, numbers={'a':1}, days={}),
                        dict(version=1, next_number=3, numbers={'a':1, 'b':1}, days={})]:
             with self.assertRaises(ValueError):
-                daily.prepare(queue(row()), before, DAY)
+                prepare_digest(queue(row()), before, DAY)
 
     def test_actual_merger_distinguishes_automatic_application_from_manual_merge(self):
         key,plan,_=plan_for()
