@@ -1,0 +1,38 @@
+{
+  "registration": {
+    "race": "Проверочный забег", "race_id": 1, "start": "2027-05-01", "end": "2027-05-01",
+    "field": "registration", "old": "planned", "new": "open", "subject": "event",
+    "evidence": [{"source": "platform", "role": "registration", "rank": 3,
+      "url": "https://myrace.info/events/1", "value": "open", "explicit": true,
+      "checked_at": "2026-12-08T01:00:00+03:00", "fragment": "Registration is open"}]
+  },
+  "price": {
+    "race": "Проверочный забег", "race_id": 1, "start": "2027-05-01", "end": "2027-05-01",
+    "field": "price_rub", "old": 1000, "new": 1500, "subject": "10 км", "slot_id": 3,
+    "binding_verified": true,
+    "evidence": [
+      {"source": "platform", "role": "registration", "rank": 3, "binding_verified": true,
+        "url": "https://myrace.info/events/1", "value": 1500, "fragment": "1500 руб",
+        "checked_at": "2026-12-08T01:00:00+03:00"},
+      {"source": "tariffs-1", "role": "regulation", "rank": 3, "url": "https://example.org/rules",
+        "value": 1500, "tariff_verified": true, "valid_from": "2026-12-08", "valid_through": "2026-12-31",
+        "fragment": "с 8 по 31 декабря 2026: 1500 руб", "checked_at": "2026-12-08T01:00:00+03:00"}
+    ]
+  },
+  "start": {
+    "race": "Проверочный забег", "race_id": 1, "start": "2027-05-01", "end": "2027-05-01",
+    "field": "slot_start", "old": null, "new": "2027-05-01 10:00", "subject": "10 км",
+    "slot_id": 3, "binding_verified": true,
+    "evidence": [{"source": "regulation-schedule-1", "role": "regulation", "rank": 3,
+      "document_verified": true, "url": "https://example.org/rules", "value": "2027-05-01 10:00",
+      "fragment": "10:00 — старт 10 км", "checked_at": "2026-12-08T01:00:00+03:00"}]
+  },
+  "limit": {
+    "race": "Проверочный забег", "race_id": 1, "start": "2027-05-01", "end": "2027-05-01",
+    "field": "time_limit_min", "old": null, "new": 120, "subject": "10 км",
+    "slot_id": 3, "binding_verified": true,
+    "evidence": [{"source": "regulation-schedule-1", "role": "regulation", "rank": 3,
+      "document_verified": true, "url": "https://example.org/rules", "value": 120,
+      "fragment": "Контрольное время: 10 км — 2 часа", "checked_at": "2026-12-08T01:00:00+03:00"}]
+  }
+}
