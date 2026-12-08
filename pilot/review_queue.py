@@ -339,23 +339,84 @@ def update_queue(report, baselines, previous, decisions):
     return {'version': 1, 'entries': entries, 'document_revisions': revisions}, fresh
 
 
-def render_queue(state, title='Очередь проверки календаря'):
-    grouped = defaultdict(list)
-    for row in sorted(state['entries'].values(), key=lambda item: (item['start'], item['race'], item['id'])):
-        grouped[row['category'] if row['status'] == 'pending' else row['status']].append(row)
-    counts = Counter(row['status'] for row in state['entries'].values())
-    lines = [f'# {title}', '',
-             f"Требуют решения — **{counts['pending']}**. Одобрены — **{counts['approved']}**.", '',
-             'Для решения нужны ID и полная ревизия записи из queue.json. Поле last_seen показывает последнюю сверку.', '']
-    sections = {'change': 'Изменения для проверки', **DISCOVERY_SECTIONS, 'approved': 'Одобрено',
-                'dismissed': 'Отклонено', 'resolved': 'Сверено с календарём'}
-    for key, label in sections.items():
-        rows = grouped[key]
-        if not rows:
+def review_bucket(row):
+    """Put a pending question in a review lane without changing its decision."""
+    if row['field'] == 'regulation_changes':
+        return 'document'
+    observations = row['observations']
+    if (row['current'] is None and row['field'] in ('slot_start', 'time_limit_min')
+            and observations and all(observation['rank'] == 3
+                                     and observation.get('decision') == 'candidate'
+                                     and observation['value'] == row['proposed']
+                                     for observation in observations)):
+        return 'ready'
+    return 'conflict'
+
+
+def weekly_document(row):
+    """Delay uncertain identity/season documents, preserving them in the queue."""
+    if row['status'] != 'pending' or review_bucket(row) != 'document':
+        return False
+    proposal = row.get('proposed')
+    if not isinstance(proposal, dict) or not proposal.get('needs_review'):
+        return False
+    if set(proposal) - {'needs_review', 'new_links', '_document_signature'}:
+        return False
+    return all(finding.get('validation') in
+               {'season_unconfirmed', 'wrong_season', 'identity_unconfirmed'}
+               for finding in proposal['needs_review'])
+
+
+def child_start(row):
+    return row['field'] == 'slot_start' and bool(re.search(
+        r'детск|kids|trailkids|mile_f', row['subject'] + ' ' + row['id'], re.I))
+
+
+def review_counts(state):
+    pending = [row for row in state['entries'].values() if row['status'] == 'pending']
+    groups = Counter(review_bucket(row) for row in pending)
+    weekly = sum(weekly_document(row) for row in pending)
+    return dict(total=len(pending), ready=groups['ready'], document=groups['document'],
+                conflict=groups['conflict'], weekly=weekly,
+                daily=groups['document'] - weekly + groups['conflict'],
+                children=sum(child_start(row) for row in pending))
+
+
+def render_queue(state, title='Очередь проверки календаря', *, weekly=False):
+    rows = sorted(state['entries'].values(), key=lambda item: (item['start'], item['race'], item['id']))
+    pending = [row for row in rows if row['status'] == 'pending']
+    counts = review_counts(state)
+    if weekly:
+        sections = [('Проверить документ · еженедельная сводка',
+                     [row for row in pending if weekly_document(row)])]
+        lines = [f'# {title}', '',
+                 f"Документов в еженедельной сводке — **{counts['weekly']}**.", '',
+                 'Эти вопросы не удалены. Они вернутся в ежедневную очередь, если изменятся ссылка, содержание или извлечённые сведения.', '']
+    else:
+        sections = [
+            ('Готово принять', [row for row in pending if review_bucket(row) == 'ready']),
+            ('Проверить документ', [row for row in pending
+                                   if review_bucket(row) == 'document' and not weekly_document(row)]),
+            ('Расхождение источников', [row for row in pending
+                                       if review_bucket(row) == 'conflict' and not child_start(row)]),
+            ('Детские старты · низкий приоритет', [row for row in pending
+                                                   if review_bucket(row) == 'conflict' and child_start(row)]),
+            ('Одобрено', [row for row in rows if row['status'] == 'approved']),
+            ('Отклонено', [row for row in rows if row['status'] == 'dismissed']),
+            ('Сверено с календарём', [row for row in rows if row['status'] == 'resolved']),
+        ]
+        lines = [f'# {title}', '',
+                 f"Требуют решения — **{counts['total']}**. Готово принять — **{counts['ready']}**. "
+                 f"Проверить документ — **{counts['document']}**. Расхождение источников — **{counts['conflict']}**.", '',
+                 f"В ежедневной очереди — **{counts['daily']}**. "
+                 f"Ещё **{counts['weekly']}** документов находятся в [еженедельной сводке](weekly-review.md).", '',
+                 'Внутри групп старты отсортированы по дате. Детские старты показаны отдельно с низким приоритетом.', '']
+    for label, group in sections:
+        if not group:
             continue
-        lines.extend([f'## {label}', '', '| Старт | Поле | Сейчас | Источники | Сверка | ID |',
+        lines.extend([f'## {label} · {len(group)}', '', '| Старт | Поле | Сейчас | Источники | Сверка | ID |',
                       '|---|---|---|---|---|---|'])
-        for row in rows:
+        for row in group:
             evidence = []
             for finding in row['observations']:
                 value = table_cell(finding['value'])

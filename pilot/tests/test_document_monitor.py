@@ -215,6 +215,21 @@ class DocumentControls(TestCase):
         self.assertEqual(second['races']['900']['changes'],third['races']['900']['changes'])
         self.assertEqual(len(third['history']),len(second['history']))
 
+    def test_same_warning_with_new_document_bytes_has_new_revision(self):
+        self.responses[self.url] = VALID.replace('2027', '2026').encode()
+        first_report = self.report()
+        first = self.run_monitor(first_report)
+        first_field = next(field for result in first_report['sources']
+                           for field in result['fields'] if field['field'] == 'regulation_changes')
+        self.responses[self.url] += b' Additional note.'
+        second_report = self.report(stamp='2026-12-07T11:00:00Z')
+        second = self.run_monitor(second_report, first)
+        second_field = next(field for result in second_report['sources']
+                            for field in result['fields'] if field['field'] == 'regulation_changes')
+        self.assertEqual(first['races']['900']['changes'], second['races']['900']['changes'])
+        self.assertNotEqual(first_field['observed']['_document_signature'],
+                            second_field['observed']['_document_signature'])
+
     def test_exact_dismissal_is_quiet_until_content_or_links_change(self):
         first=self.run_monitor(self.report());self.responses[self.url]=VALID.replace('2027','2026').encode()
         report=self.report(stamp='2026-12-07T10:00:00Z');second=self.run_monitor(report,first)

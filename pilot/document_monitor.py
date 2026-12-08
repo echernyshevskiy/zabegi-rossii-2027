@@ -416,7 +416,9 @@ def update(report,baselines,previous,decisions,*,loader=download):
         if rules:=SOURCE_REGISTRY.get('document_replacements',{}).get(rid):signature_data.append(rules)
         signature=fingerprint(signature_data)
         informational=bool(changes) and set(changes)=={'new_links'} and all(v['validation']=='valid' for v in changes['new_links'])
-        queue_changes={} if informational else changes
+        queue_changes={} if informational else deepcopy(changes)
+        if queue_changes:
+            queue_changes['_document_signature']=signature
         field=make_field('regulation_changes',queue_changes,{},'Контроль ссылок, редакций, названия и сезона положения','event')
         decision=decisions.get(classify_field(field,int(rid))[0],{})
         revision=fingerprint([{},[fingerprint(queue_changes)]])

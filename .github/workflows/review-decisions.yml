@@ -1,0 +1,68 @@
+name: Propose review decisions
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: read
+  pull-requests: write
+
+jobs:
+  propose:
+    if: ${{ !github.event.issue.pull_request && github.event.comment.user.login == github.repository_owner && github.event.comment.author_association == 'OWNER' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Check the dedicated review issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          body="$(gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE_NUMBER" --jq .body)"
+          grep -Fq '<!-- catalog-review -->' <<< "$body"
+      - name: Read the latest review queue
+        run: |
+          mkdir -p .pilot
+          git fetch --no-tags origin refs/heads/pilot/review-state
+          git show FETCH_HEAD:queue.json > .pilot/queue.json
+      - name: Create revision-bound decisions
+        env:
+          REVIEW_COMMENT: ${{ github.event.comment.body }}
+          ISSUE_URL: ${{ github.event.comment.html_url }}
+        run: |
+          python -m pilot.review_commands --queue .pilot/queue.json \
+            --decisions pilot/review_decisions.json --comment "$REVIEW_COMMENT" \
+            --issue-url "$ISSUE_URL" --selected .pilot/selected-review-ids.txt
+          git diff --check -- pilot/review_decisions.json
+          git diff --exit-code --quiet -- pilot/review_decisions.json && exit 1 || test "$?" -eq 1
+      - name: Open a decision PR for the owner
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          branch="pilot/review-decision-$GITHUB_RUN_ID"
+          git switch -c "$branch"
+          git add -- pilot/review_decisions.json
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Propose owner review decisions'
+          gh auth setup-git
+          git push origin "HEAD:refs/heads/$branch"
+          {
+            printf 'Решение владельца из #%s.\n\nID находок:\n' "$ISSUE_NUMBER"
+            sed 's/^/- `/; s/$/`/' .pilot/selected-review-ids.txt
+            printf '\nРевизии подставлены из последней очереди. Слияние выполняет владелец.\n'
+          } > .pilot/decision-pr-body.md
+          gh pr create --base main --head "$branch" --draft \
+            --title "Решения по очереди из задачи #$ISSUE_NUMBER" \
+            --body-file .pilot/decision-pr-body.md

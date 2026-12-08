@@ -182,12 +182,13 @@ jobs:
           fi
           cp .pilot/review-state.json queue.json
           cp .pilot/review-queue.md README.md
+          cp .pilot/weekly-review.md .
           cp .pilot/freshness.json .pilot/freshness.md .
           cp .pilot/coverage.json .pilot/coverage.md .
           cp .pilot/course-inventory.json .pilot/course-inventory.md .
           cp .pilot/quality-history.json .pilot/quality-history.md .
           cp .pilot/documents.json .pilot/documents.md .
-          git add -- queue.json README.md freshness.json freshness.md coverage.json coverage.md course-inventory.json course-inventory.md quality-history.json quality-history.md documents.json documents.md
+          git add -- queue.json README.md weekly-review.md freshness.json freshness.md coverage.json coverage.md course-inventory.json course-inventory.md quality-history.json quality-history.md documents.json documents.md
           if jq -e '.input == "live" and .status == "complete"' .pilot/report.json >/dev/null; then
             checked_on="$(jq -er '.day | select(test("^[0-9]{4}-[0-9]{2}-[0-9]{2}$"))' .pilot/report.json)"
             previous_on=''
