@@ -32,6 +32,38 @@
    Код этапа 2 можно подготовить заранее; после настройки я проверю создание обычных PR бота,
    автоматические проверки и отсутствие ключей в журналах. Самостоятельно секреты не создаю.
 
+### Разрешить автоматический запуск доверенной проверки данных
+
+С 2 декабря 2026 года GitHub блокирует `pull_request_target` по умолчанию в публичных
+репозиториях без применимой политики событий. В нашем репозитории список таких политик
+пуст; автоматические запуски заканчиваются `startup_failure` до первого задания.
+Это не ошибка ключа приложения и не несовпадение данных.
+
+Владелец открывает **Settings → Actions → Policies**, создаёт политику и задаёт:
+
+- название: `Разрешить доверенную проверку данных PR`;
+- **Enforcement: Active**;
+- область workflow: только `.github/workflows/validate-catalog-pr.yml`, без исключений;
+- **Restrict events / Allowed events**: `pull_request_target` и `workflow_dispatch`;
+- ограничение исполнителей (**Restrict actors**) не добавлять, чтобы политика не
+  заблокировала приложение, владельца или обычные PR.
+
+Если удобнее терминал, из корня этой ветки репозитория выполните под аккаунтом владельца:
+
+```powershell
+gh api --method POST repos/echernyshevskiy/zabegi-rossii-2027/actions/policies --input reviews/allow-trusted-data-checks-policy.json
+```
+
+Это альтернативные способы создать одну и ту же политику; используйте один.
+[Готовый JSON](allow-trusted-data-checks-policy.json) ограничен единственным файлом.
+Он не меняет защиту main, права приложения или требования проверок.
+После сохранения сообщите о готовности: я прочитаю политику через API и проверю
+автоматический повтор на тестовых PR. Сам настройки не меняю.
+
+Основание: [уведомление GitHub от 2 декабря](https://blog.github.com/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/),
+[управление политиками](https://docs.github.com/en/actions/how-tos/administer/control-workflow-execution),
+[схема API](https://docs.github.com/en/rest/actions/policies).
+
 Проверить настроенный или перевыпущенный ключ после принятия PR этапа 2 можно через
 **Actions → Diagnose sources and app access → Run workflow → app_test: access**.
 Этот вариант только проверяет доступ. Варианты `code-pr` и `wrong-price-pr` создают
