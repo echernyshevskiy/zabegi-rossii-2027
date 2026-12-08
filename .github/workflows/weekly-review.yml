@@ -1,0 +1,77 @@
+name: Weekly calendar review
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/weekly-review.yml'
+      - 'pilot/weekly_digest.py'
+  schedule:
+    - cron: '47 1 * * 1' # Monday 04:47 Moscow; previous complete week
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-calendar-review
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-pilot.txt
+      - run: python -m pip install -r requirements-pilot.txt
+      - name: Read the queue as data, without executing its contents
+        run: git fetch --no-tags origin refs/heads/pilot/review-state:refs/remotes/origin/pilot/review-state
+      - name: Prepare actual changes and executor documents
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m pilot.weekly_digest prepare >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: weekly-calendar-review
+          path: .pilot/weekly/
+          if-no-files-found: error
+          retention-days: 90
+  publish:
+    needs: prepare
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-pilot.txt
+      - uses: actions/download-artifact@v6
+        with:
+          name: weekly-calendar-review
+          path: .pilot/weekly
+      - name: Publish once per complete week in the permanent issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m pilot.weekly_digest publish >> "$GITHUB_STEP_SUMMARY"
