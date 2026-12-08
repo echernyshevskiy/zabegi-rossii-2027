@@ -149,11 +149,11 @@ if (teamConfig) {
   try {storage=localStorage;} catch {storage={getItem(){throw Error('storage');},setItem(){throw Error('storage');},removeItem(){throw Error('storage');}};}
   teamStorage=storage;
   teamReader=TeamRead.create({endpoint:teamConfig.endpoint,storage,location,history,
-    fetch:(...args)=>fetch(...args),onChange:renderTeamState});
+    fetch:(...args)=>fetch(...args),onChange:renderTeamState,diagnostics:teamDiagnostics});
   get('team-logout').onclick=()=>teamReader.logout();
   get('team-privacy-ok').onclick=()=>teamReader.acknowledge();
   get('team-retry').onclick=()=>teamReader.refresh();
   document.addEventListener('visibilitychange',()=>{if (!document.hidden) teamReader.refresh();});
   window.addEventListener('storage',event=>{if (event.key===TeamRead.keyName||event.key===null) teamReader.syncStorage();});
-  teamReader.refresh();
+  teamReader.refresh({source:'navigation'});
 }
