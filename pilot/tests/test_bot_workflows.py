@@ -101,7 +101,11 @@ class BotWorkflowContractTests(TestCase):
 
     def test_decision_workflow_cannot_close_the_permanent_review_issue(self):
         source = self.sources['review-decisions.yml']
-        self.assertNotIn('issues: write', source)
+        self.assertNotIn('issues: write', source.split('  reply:', 1)[0])
+        reply = source.split('  reply:', 1)[1]
+        self.assertIn('issues: write', reply)
+        self.assertIn('GH_TOKEN: ${{ github.token }}', reply)
+        self.assertNotIn('actions/create-github-app-token', reply)
         self.assertNotRegex(source, r'(?i)\bgh\s+issue\s+close\b|closeIssue')
         self.assertNotRegex(source, r'(?i)\b(?:close[sd]?|fix(?:es|ed)?|resolve[sd]?)\s*:?\s+(?:#|https://github\.com/|[\w.-]+/[\w.-]+#)')
 
@@ -121,13 +125,17 @@ class BotWorkflowContractTests(TestCase):
                 with self.assertRaises(subprocess.CalledProcessError):
                     exec(compile(script, 'permanent-issue-guard', 'exec'), {})
 
-    def test_issue_write_is_isolated_to_source_unavailability_job(self):
+    def test_issue_write_is_isolated_to_source_notifications_and_daily_digest(self):
         source = self.sources['source-pilot.yml']
         self.assertNotIn('issues: write', source.split('jobs:', 1)[0])
-        self.assertEqual(source.count('issues: write'), 1)
+        self.assertEqual(source.count('issues: write'), 2)
         notifier = source.split('  unavailable:', 1)[1].split('  review_state:', 1)[0]
         self.assertIn('issues: write', notifier)
         self.assertIn('GH_TOKEN: ${{ github.token }}', notifier)
+        daily = source.split('  daily_digest:', 1)[1].split('  reliability:', 1)[0]
+        self.assertIn('issues: write', daily)
+        self.assertIn('GH_TOKEN: ${{ github.token }}', daily)
+        self.assertNotIn('actions/create-github-app-token', daily)
         for source in self.sources.values():
             self.assertNotIn('permission-issues: write', source)
 
