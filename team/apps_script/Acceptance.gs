@@ -1,6 +1,7 @@
 // Ручная приёмка владельцем: настоящая опубликованная версия и настоящая тестовая таблица.
 // Только отдельный тестовый участник без отметок; test или опубликованный каталог live.
 function runTeamAcceptance() {
+  if(teamStoreMode_()==='fast')throw Error('Эта приёмка проверяет немедленную запись листов и применяется только в режиме sheet. Для fast используйте приёмку SPEED-STAGE3.md.');
   const props = teamProps_();
   const key = props.getProperty('TEAM_CHECK_KEY_ONCE');
   props.deleteProperty('TEAM_CHECK_KEY_ONCE');

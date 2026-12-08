@@ -5,8 +5,8 @@ const crypto = require('node:crypto');
 
 function harness(options = {}) {
   const state = { now: 1800000000000, busy: false, locked: false, fetches: [], fail: null, logs: [], ui: false, calls: [] };
-  const props = { TEAM_SALT: crypto.randomUUID() };
-  const cache = new Map();
+  const props = { TEAM_SALT: crypto.randomUUID(), TEAM_WEB_APP_URL:'https://script.google.com/macros/s/test/exec' };
+  const cache = new Map(),triggers=[];
   class Range {
     constructor(sheet, row, col, rows = 1, cols = 1) { Object.assign(this, { sheet, row, col, rows, cols }); }
     getValues() { state.calls.push({ method: 'getValues', sheet: this.sheet.name }); return Array.from({ length: this.rows }, (_, i) => Array.from({ length: this.cols }, (_, j) => this.sheet.cells[this.row - 1 + i]?.[this.col - 1 + j] ?? '')); }
@@ -50,8 +50,9 @@ function harness(options = {}) {
   const sheets = new Map();
   const book = { getId: () => 'test-book', getSheetByName: name => { state.calls.push({ method: 'getSheetByName' }); return sheets.get(name) || null; },
     insertSheet(name) { const s = new Sheet(name); sheets.set(name, s); return s; },
+    toast(message,title){state.toasts ||= [];state.toasts.push({message,title});},
     getSpreadsheetLocale: () => 'ru_RU', getActiveRange: () => state.selection };
-  const properties = { getProperty: k => { state.calls.push({ method: 'getProperty' }); return props[k] ?? null; }, setProperty(k, v) {
+  const properties = { getProperties() {state.calls.push({method:'getProperties'});return {...props};}, getProperty: k => { state.calls.push({ method: 'getProperty' }); return props[k] ?? null; }, setProperty(k, v) {
       state.calls.push({ method: 'setProperty' });
       if (state.failProperty && state.failProperty(k, v)) { state.failProperty = null; throw Error('property-secret'); }
       props[k] = String(v); return this; },
@@ -72,11 +73,13 @@ function harness(options = {}) {
     LockService: { getScriptLock: () => ({ tryLock() { if (state.busy || state.locked) return false; state.locked = true; return true; }, releaseLock() { state.locked = false; } }) },
     CacheService: { getScriptCache: () => ({ get(k) { const e = cache.get(k); return e && e.until > state.now ? e.value : null; },
       put(k, v, ttl) { cache.set(k, { value: v, until: state.now + ttl * 1000 }); } }) },
+    ScriptApp: {getProjectTriggers:()=>triggers.slice(),deleteTrigger(t){triggers.splice(triggers.indexOf(t),1);},
+      newTrigger(name){return {timeBased(){return this;},everyMinutes(n){this.interval=n;return this;},create(){const t={getHandlerFunction:()=>name,interval:this.interval};triggers.push(t);return t;}};}},
     ContentService: { MimeType: { JSON: 'json' }, createTextOutput(text) { return { getContent: () => text, setMimeType() { return this; } }; } },
     HtmlService: { createHtmlOutput(value) { return { value, setWidth() { return this; }, setHeight() { return this; } }; } },
     UrlFetchApp: { fetch(url, options) { state.fetches.push({ url, options }); return state.fetch(url, options); } }
   });
-  for (const file of ['Logic.gs', 'Web.gs', 'Owner.gs', 'Acceptance.gs', 'Pilot.gs']) {
+  for (const file of ['Logic.gs', 'FastCodec.gs', 'FastStore.gs', 'Web.gs', 'Owner.gs', 'Acceptance.gs', 'Pilot.gs']) {
     vm.runInContext(file === 'Web.gs' && options.webSource || fs.readFileSync(path.join(__dirname, '../apps_script', file), 'utf8'), ctx, { filename: file });
   }
   ctx.setupTeam();

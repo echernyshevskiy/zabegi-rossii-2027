@@ -1,4 +1,4 @@
-// Добавлять в рабочий проект вместе с Logic.gs и Owner.gs. Probe.gs сюда НЕ копировать.
+// Обновлять вместе с Logic.gs, Owner.gs, FastCodec.gs и FastStore.gs. Probe.gs сюда НЕ копировать.
 var TEAM_SHEETS = {
   people: ['Участники', ['Номер участника', 'Ник', 'Хеш ключа', 'Активен', 'Добавлен', 'Ключ выдан']],
   marks: ['Отметки', ['Номер старта', 'Номер участника', 'Тип', 'Номер дистанции', 'Изменено']],
@@ -176,7 +176,7 @@ function teamReply_(data) {
 }
 function teamError_(error) {
   const code = error && Object.prototype.hasOwnProperty.call(TeamCore.messages, error.code) ? error.code : 'storage_unavailable';
-  return { protocol: TeamCore.protocol, ok: false, error: code, message: TeamCore.messages[code] };
+  return { protocol: TeamCore.protocol, ok: false, error: code, message: TeamCore.messages[code], storageProtocol: 'fast-properties-v1' };
 }
 function teamTiming_() {
   const enabled = teamProps_().getProperty('TEAM_TIMING') === 'да';
@@ -194,7 +194,7 @@ function teamTiming_() {
   }
   return { measure, finish, timing };
 }
-function teamRead_(key) {
+function teamReadSheet_(key) {
   const t = teamTiming_();
   return teamLocked_(function () {
     const config = t.measure('config', teamConfig_);
@@ -210,7 +210,7 @@ function doGet(e) {
   try { return teamReply_(teamRead_(e && e.parameter && e.parameter.key)); }
   catch (error) { return teamReply_(teamError_(error)); }
 }
-function teamWrite_(value) {
+function teamWriteSheet_(value) {
   const request = TeamCore.request(value);
   const t = teamTiming_();
   return teamLocked_(function () {
@@ -304,4 +304,13 @@ function teamSubmitProposal_(value) {
 }
 function onEdit(e) {
   if (e && e.range && ['Участники', 'Точки поддержки'].includes(e.range.getSheet().getName())) teamInvalidate_();
+}
+
+function teamRead_(key) {
+  if(teamStoreMode_()==='fast')return {...teamFastRead_(key),store:'fast',storageProtocol:'fast-properties-v1'};
+  teamGuardSheet_();return {...teamReadSheet_(key),store:'sheet',storageProtocol:'fast-properties-v1'};
+}
+function teamWrite_(value) {
+  if(teamStoreMode_()==='fast')return {...teamFastWrite_(value),store:'fast',storageProtocol:'fast-properties-v1'};
+  teamGuardSheet_();return {...teamWriteSheet_(value),store:'sheet',storageProtocol:'fast-properties-v1'};
 }

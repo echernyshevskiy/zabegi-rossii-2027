@@ -158,3 +158,12 @@ test('старый повтор постановки после нового с�
   assert.equal(t.state().decision,'');assert.equal(records.get('900001').want,true);assert.equal(h.server.read(h.key).own.length,0);
   await t.run();assert.equal(t.state().decision,'done');assert.equal(records.size,0);assert.equal(h.server.read(h.key).own.length,1);
 });
+
+test('понятный предел 150 на странице: откат, удаление другой отметки и явный повтор',async()=>{
+  const h=fixture();h.server.ctx.enableTeamFastStore();h.server.props.TEAM_MODE='live';
+  h.server.props.TEAM_FAST_P_1=h.server.ctx.TeamFastCodec.encode({rev:1,archive:1,marks:Array.from({length:150},(_,i)=>({raceId:i+1,participantId:1,kind:'хочу',distanceId:null,updatedAt:h.server.state.now})),logs:[]});
+  await h.client.refresh();assert.equal(await h.client.write(mark),false);
+  assert.equal(h.client.state().own.length,150);assert.match(h.client.state().operations[0].message,/150/);
+  assert.equal(await h.client.write({...mark,raceId:1,state:'снять'}),true);
+  assert.equal(await h.client.write(mark,{retry:true}),true);assert.equal(h.client.state().own.length,150);
+});
