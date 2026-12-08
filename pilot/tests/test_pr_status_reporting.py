@@ -46,6 +46,17 @@ class PullRequestStatusReporting(TestCase):
         self.assertEqual([r['context'] for r in result], CONTEXTS)
         self.assertEqual([r['state'] for r in result], ['success', 'failure', 'success'])
 
+    def test_no_data_changes_publish_three_successes_with_an_explanation(self):
+        result = self.report(PR_STATUS_PHASE='unchanged', DATA_CHANGED='false')
+        self.assertEqual([r['context'] for r in result], CONTEXTS)
+        self.assertTrue(all(r['state'] == 'success' for r in result))
+        self.assertTrue(all(r['description'] == 'Данные календаря не менялись' for r in result))
+
+    def test_missing_or_positive_data_comparison_cannot_skip_verification(self):
+        for changed in ('', 'true'):
+            with self.assertRaises(ValueError):
+                self.report(PR_STATUS_PHASE='unchanged', DATA_CHANGED=changed)
+
     def test_missing_cancelled_or_skipped_verification_cannot_publish_success(self):
         for outcome in ('', 'cancelled', 'skipped', 'unknown'):
             result = self.report(OUTCOME=outcome, REGISTRATION_OUTCOME=outcome, COURSES_OUTCOME=outcome)
@@ -90,6 +101,11 @@ class PullRequestStatusReporting(TestCase):
         self.assertTrue(all(statuses[(f'repos/owner/repo/statuses/{new_sha}', name)] == 'pending' for name in CONTEXTS))
 
     def test_head_code_has_read_only_permissions_and_no_manual_check_runs_remain(self):
+        self.assertIn('  pull_request_target:', self.source)
+        self.assertNotIn('  pull_request:', self.source)
+        trusted = self.source.split('  dispatched-build:\n', 1)[0]
+        self.assertIn('ref: ${{ github.workflow_sha }}', trusted)
+        self.assertNotIn('ref: ${{ steps.revision.outputs.sha }}', trusted)
         build = self.source.split('  dispatched-build:\n', 1)[1].split('  report-dispatched-build:\n', 1)[0]
         self.assertIn('contents: read', build)
         self.assertNotIn('write', build)

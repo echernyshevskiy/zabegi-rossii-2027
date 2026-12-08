@@ -1,6 +1,6 @@
 name: Validate draft prices
 on:
-  pull_request:
+  pull_request_target:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review]
   workflow_dispatch:
@@ -17,35 +17,31 @@ jobs:
       contents: read
       statuses: write
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     outputs:
       sha: ${{ steps.revision.outputs.sha }}
     steps:
       - uses: actions/checkout@v7
         with:
-          ref: main
+          # Automatic PR checks execute the main-branch workflow revision only.
+          # Dispatch may select a reviewed branch to test a CI change before merging.
+          ref: ${{ github.workflow_sha }}
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.12'
-      - run: python -m pip install -r requirements-pilot.txt
-      - name: Read the proposed revision
+      - name: Compare PR base and head without executing proposed code
         id: revision
         env:
+          GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.pull_request.number || inputs.pr_number }}
-        run: |
-          [[ "$PR_NUMBER" =~ ^[1-9][0-9]*$ ]]
-          git fetch --no-tags origin "refs/pull/$PR_NUMBER/head"
-          printf 'sha=%s\n' "$(git rev-parse FETCH_HEAD)" >> "$GITHUB_OUTPUT"
+        run: python3 -m pilot.pr_validation
       - name: Mark the proposed commit as awaiting fresh confirmation
         id: checks
-        if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
         env:
           GH_TOKEN: ${{ github.token }}
           PR_SHA: ${{ steps.revision.outputs.sha }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           CHECK_BUILD: ${{ github.event_name == 'workflow_dispatch' && 'yes' || 'no' }}
+          DATA_CHANGED: ${{ steps.revision.outputs.data_changed }}
         run: |
           mkdir -p .pilot
           cat > .pilot/report-pr-status.py <<'PY'
@@ -59,30 +55,47 @@ jobs:
           phase = os.environ['PR_STATUS_PHASE']
           if not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', repo) or not re.fullmatch(r'[0-9a-f]{40}', sha):
               raise ValueError('Invalid repository or proposed commit')
-          if phase not in ('pending', 'complete'):
+          if phase not in ('pending', 'complete', 'unchanged'):
               raise ValueError('Invalid reporting phase')
+          if phase == 'unchanged' and os.environ.get('DATA_CHANGED') != 'false':
+              raise ValueError('Calendar data comparison must explicitly confirm no changes')
           checks = [('Current catalogue prices', 'OUTCOME'),
                     ('Current registration status', 'REGISTRATION_OUTCOME'),
                     ('Current schedule and course facts', 'COURSES_OUTCOME')]
           if phase == 'pending' and os.environ.get('CHECK_BUILD') == 'yes':
               checks.append(('build-and-test', 'BUILD_RESULT'))
           for context, variable in checks:
-              state = 'pending' if phase == 'pending' else 'success' if os.environ.get(variable) == 'success' else 'failure'
+              state = 'success' if phase == 'unchanged' else 'pending' if phase == 'pending' else 'success' if os.environ.get(variable) == 'success' else 'failure'
               payload = {'state': state, 'context': context, 'target_url': os.environ['RUN_URL']}
+              if phase == 'unchanged':
+                  payload['description'] = 'Данные календаря не менялись'
               subprocess.run(['gh', 'api', '--method', 'POST', f'repos/{repo}/statuses/{sha}', '--input', '-'],
                              input=json.dumps(payload), text=True, check=True, stdout=subprocess.DEVNULL)
           PY
-          PR_STATUS_PHASE=pending python .pilot/report-pr-status.py
+          PR_STATUS_PHASE=pending python3 .pilot/report-pr-status.py
+          if [[ "$DATA_CHANGED" == 'false' ]]; then
+            PR_STATUS_PHASE=unchanged python3 .pilot/report-pr-status.py
+          fi
+      - uses: actions/setup-python@v7
+        if: steps.revision.outputs.data_changed == 'true'
+        with:
+          python-version: '3.12'
+      - name: Install trusted source readers only for data changes
+        if: steps.revision.outputs.data_changed == 'true'
+        run: python -m pip install -r requirements-pilot.txt
       - name: Check current prices using trusted collector code
         id: prices
+        if: steps.revision.outputs.data_changed == 'true'
         continue-on-error: true
-        run: python -m pilot.validate_draft_prices
+        run: python -m pilot.validate_draft_prices --head '${{ steps.revision.outputs.sha }}'
       - name: Check registration using trusted collector code
         id: registration
+        if: steps.revision.outputs.data_changed == 'true'
         continue-on-error: true
-        run: python -m pilot.validate_draft_registration
+        run: python -m pilot.validate_draft_registration --head '${{ steps.revision.outputs.sha }}'
       - name: Check dates starts lengths and durations using trusted collector code
         id: courses
+        if: steps.revision.outputs.data_changed == 'true'
         continue-on-error: true
         run: python -m pilot.validate_draft_courses --head '${{ steps.revision.outputs.sha }}'
       - name: Save schedule and course evidence
@@ -94,7 +107,7 @@ jobs:
           if-no-files-found: ignore
           retention-days: 30
       - name: Attach verification to the exact proposed commit
-        if: always() && steps.checks.outcome == 'success'
+        if: always() && steps.checks.outcome == 'success' && steps.revision.outputs.data_changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           PR_SHA: ${{ steps.revision.outputs.sha }}
@@ -105,7 +118,7 @@ jobs:
         run: |
           PR_STATUS_PHASE=complete python .pilot/report-pr-status.py
       - name: Require current confirmation
-        if: always() && (steps.prices.outcome != 'success' || steps.registration.outcome != 'success' || steps.courses.outcome != 'success')
+        if: always() && steps.revision.outputs.data_changed != 'false' && (steps.prices.outcome != 'success' || steps.registration.outcome != 'success' || steps.courses.outcome != 'success')
         run: exit 1
 
   dispatched-build:

@@ -10,6 +10,7 @@ from pilot.document_monitor import update as monitor_documents
 from pilot.document_schedule import profiles,definitions as document_definitions,observations
 from pilot.review_queue import role_rank,service_time_reason
 from work.course_data import is_relay_course
+from pilot.pr_validation import collect_with_retry, RECHECK
 
 FIELDS={'slot_start','km','time_limit_min','date_range'}
 
@@ -148,7 +149,8 @@ def collect(changes,baselines):
     report=dict(sources=results,input='live',day=datetime.now(MOSCOW).date().isoformat(),
                 status='partial' if any('error' in r or r.get('status')=='partial' for r in results) else 'complete',
                 snapshot='pr-live-verification',trigger='manual',document_checked_at=datetime.now(timezone.utc).isoformat())
-    monitor_documents(report,selected_bases,{}, {})
+    documents=monitor_documents(report,selected_bases,{}, {})
+    report['pr_documents']=list(documents.get('races',{}).values())
     return report
 
 
@@ -165,11 +167,11 @@ def main():
     changes=changed_fields(read_catalogue(base),read_catalogue(head))
     if not changes:
         print('No dates, start times, course lengths or durations changed.');return
-    baselines=load_baselines();report=collect(changes,baselines);failures,evidence=validate(report,changes,baselines)
+    baselines=load_baselines();report=collect_with_retry(lambda:collect(changes,baselines));failures,evidence=validate(report,changes,baselines)
     args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(json.dumps(dict(head=head,base=base,changes=changes,failures=failures,evidence=evidence,
                                          document_schedules=report.get('document_schedules',[])),ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-    if failures:raise ValueError('Schedule/course validation failed: '+'; '.join(f"{c['race_id']}/{c['slot_id']} {c['field']}: {c['reason']}" for c in failures))
+    if failures:raise ValueError('Даты и дистанции не подтверждены: '+'; '.join(f"{c['race_id']}/{c['slot_id']} {c['field']}: {c['reason']}" for c in failures)+'. '+RECHECK)
     print(f'Confirmed {len(evidence)} schedule/course changes against fresh trusted sources.')
 
 
