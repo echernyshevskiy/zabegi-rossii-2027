@@ -27,6 +27,7 @@ FIELD_NAMES = {
     'time_limit_min': 'Лимит времени, мин',
     'course_binding': 'Неоднозначная привязка дистанции',
     'price_until': 'Цена действует по дату включительно',
+    'course_addition': 'Добавление проверенной дистанции',
 }
 DISCOVERY_SECTIONS = {
     'new': 'Новые старты', 'date_conflict': 'Расхождения у известных стартов', 'ambiguous': 'Неоднозначные совпадения',
@@ -121,7 +122,7 @@ def classify_field(field, race_id):
     value = field['observed']
     subject = ' '.join(field['subject'].split())
     code = slot_code(field) if key in ('slot_start', 'course_binding') else None
-    if key in ('km','time_limit_min','price_until') and field.get('slot_id') is not None:code=f"course-{field['slot_id']}"
+    if key in ('km','time_limit_min','price_until','course_addition') and field.get('slot_id') is not None:code=f"course-{field['slot_id']}"
     if key == 'registration_signal' and isinstance(value, str) and value in TECHNICAL_SIGNALS:
         return None
     if value == 'Данные не подтверждены':
@@ -242,6 +243,8 @@ def field_observations(report, baselines, configured, verified_documents):
                                               tariff_verified=field.get('tariff_verified', False),
                                               valid_from=field.get('valid_from'), valid_through=field.get('valid_through'),
                                               price_rub=field.get('price_rub'),
+                                              move_single_day_courses=field.get('move_single_day_courses',False),
+                                              shift_times=field.get('shift_times'),
                                               checked_at=result['checked_at'])]}
 
 
@@ -269,6 +272,9 @@ def decide_entry(key, item, old, decisions):
             and evidence.get('decision') == 'observed_only'))
         and evidence['value'] != item['current'] for evidence in strongest)
     revision_data=[item['current'],sorted(values)]
+    if item['field'] == 'date_range' and any(e.get('move_single_day_courses') for e in strongest):
+        revision_data.append(sorted((e['source'],fingerprint(e.get('shift_times'))) for e in strongest
+                                    if e.get('move_single_day_courses')))
     if item['field'] in ('price_rub', 'price_until'):
         periods = sorted({(e['source'], e.get('slot_id'), e.get('valid_from') or '', e.get('valid_through') or '',
                            e.get('price_rub')) for e in strongest if e.get('tariff_verified')})
@@ -319,6 +325,16 @@ def update_queue(report, baselines, previous, decisions):
     blocked={r['source']:set(r.get('blocked_fields',[])) for r in report.get('document_schedules',[])}
     for key, item in groups.items():
         old = entries.get(key)
+        if old is None and item['field'] == 'slot_start' and isinstance(item['current'],str):
+            ids = {e.get('slot_id') for e in item['observations'] if e['rank'] >= 2}
+            if len(ids) == 1 and None not in ids and any(
+                    r['field'] == 'slot_start' and r['status'] == 'pending' and r['race_id'] == item['race_id']
+                    and r['current'] == item['current']
+                    and {o.get('slot_id') for o in r['observations'] if o.get('decision') != 'ignored'} == ids
+                    for r in entries.values()):
+                # Retain a confirmed fact even if only its old purchase alias
+                # was previously a question; the evidence is useful to close it.
+                old = dict(first_seen=max(e['checked_at'] for e in item['observations']),observations=[])
         newest_rank = max(evidence['rank'] for evidence in item['observations'])
         if old and any((evidence['source'] in unavailable or item['field'] in blocked.get(evidence['source'],set())) and evidence['rank'] >= newest_rank
                        for evidence in old['observations']):
@@ -326,6 +342,29 @@ def update_queue(report, baselines, previous, decisions):
         current = decide_entry(key, item, old, decisions)
         if current:
             entries[key] = current
+            fresh.add(key)
+    # Older purchase-option keys sometimes used a normalized shirt label. A
+    # fresh authoritative programme can settle that legacy question only when
+    # the same permanent ID and current calendar timestamp are explicit.
+    from pilot.field_freshness import timestamp
+    confirmed = {}
+    for key in sorted(fresh):
+        item = entries[key]
+        if (item['field'] != 'slot_start' or item['status'] != 'resolved'
+                or not isinstance(item['current'],str) or item['proposed'] != item['current']):
+            continue
+        proof = item.get('proposal_evidence') or {}
+        if proof.get('rank', 0) >= 2 and proof.get('slot_id') is not None:
+            confirmed[item['race_id'],proof['slot_id'],item['current']] = key
+    for key, item in list(entries.items()):
+        if key in fresh or item['field'] != 'slot_start' or item['status'] != 'pending':
+            continue
+        ids = {o.get('slot_id') for o in item['observations'] if o.get('decision') != 'ignored'}
+        if len(ids) != 1 or None in ids:
+            continue
+        target = confirmed.get((item['race_id'],next(iter(ids)),item['current']))
+        if target and timestamp(entries[target]['last_seen']) >= timestamp(item['last_seen']):
+            entries[key] = dict(item,status='resolved',resolved_by=target,last_seen=entries[target]['last_seen'])
             fresh.add(key)
     consolidated={item['race_id']:key for key,item in entries.items()
                   if key in fresh and item['field']=='regulation_changes'}
@@ -378,12 +417,19 @@ def update_queue(report, baselines, previous, decisions):
     discoveries = {result['source']: result['checked_at'] for result in report['sources']
                    if result['source'] in DISCOVERY_SOURCES and 'error' not in result}
     if discoveries:
+        reviewed_leads = {(rule['date'],event_url_key(rule['link'])) for rule in SOURCE_REGISTRY['discovery_dismissed']}
         for key, item in entries.items():
             if key in fresh or item['category'] not in DISCOVERY_SECTIONS or item['status'] == 'resolved':
                 continue
             checked = [discoveries[evidence['source']] for evidence in item['observations']
                        if evidence['source'] in discoveries]
             if not checked:
+                continue
+            if (item['status'] == 'pending' and all((o['value'],event_url_key(o['url'])) in reviewed_leads
+                                                   for o in item['observations'])
+                    and max(timestamp(stamp) for stamp in checked) >= timestamp(item['last_seen'])):
+                item.update(status='resolved',resolved_by='source-review-rule',last_seen=max(checked))
+                fresh.add(key)
                 continue
             links = {event_url_key(evidence['url']) for evidence in item['observations'] if evidence['url']}
             verified_ids = {race_id for url, race_id in SOURCE_REGISTRY['discovery_aliases'].items()
@@ -402,6 +448,11 @@ def review_bucket(row):
     if row['field'] == 'regulation_changes':
         return 'document'
     observations = row['observations']
+    if (row['field'] == 'course_addition' and row['current'] is None and row.get('proposed') is not None
+            and observations and all(o['rank'] == 3 and o.get('decision') == 'candidate'
+                                     and o.get('document_edition') and o['value'] == row['proposed']
+                                     for o in observations)):
+        return 'ready'
     if (row['field'] in ('price_rub', 'price_until') and row.get('proposed') is not None
             and any(o.get('tariff_verified') and o.get('valid_through') for o in observations)
             and all(o['value'] == row['proposed'] and o.get('decision') in

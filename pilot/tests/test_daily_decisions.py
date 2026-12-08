@@ -44,7 +44,7 @@ def inputs():
                slots=[dict(id=3, km=10, price=1000), dict(id=4, km=20, price=1000)])}
     races = '1|05-01||MOS|||||Проверочный забег|Москва||10||https://example.org\n'
     files = {owner.FILES[0]: '{}\n', owner.FILES[1]: json.dumps(details, ensure_ascii=False, indent=2)+'\n',
-             owner.FILES[2]: races}
+             owner.FILES[2]: races,owner.FILES[3]: json.dumps(dict(version=1,races={'1':[3,4]}))+'\n'}
     baselines = {'Проверочный забег': dict(id=1, dates=['2027-05-01']*2, slots=details['Проверочный забег']['slots'])}
     return files, baselines
 

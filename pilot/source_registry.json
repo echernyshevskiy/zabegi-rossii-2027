@@ -1188,6 +1188,47 @@
           "value": "2027-09-05 08:40"
         }
       ]
+    },
+    "37": {
+      "url": "https://reg.russiarunning.com/file/5663f5dd-a302-4764-98ff-43bd30f27e30/5_Polozhenie_Seryye_nochi_2027.pdf/download",
+      "sha256": "9626ff1631ab74dd7711e4ad0c0b13d643ea4ac14a941b3ff1ebbb46c7f41451",
+      "facts": [],
+      "additions": [
+        {
+          "slot": {
+            "id": 3,
+            "km": 0.8,
+            "name": "Детский забег · 0–12 лет",
+            "audience": "kids",
+            "date": "2027-06-26",
+            "time": "21:30",
+            "legacyKeys": [
+              [
+                0.8,
+                "Детский забег · 0–12 лет"
+              ]
+            ]
+          },
+          "tariffs": [
+            {
+              "from": "2026-11-13",
+              "through": "2026-12-31",
+              "price": 1000
+            },
+            {
+              "from": "2027-01-01",
+              "through": "2027-04-25",
+              "price": 1200
+            },
+            {
+              "from": "2027-04-26",
+              "through": "2027-06-20",
+              "price": 1400
+            }
+          ],
+          "evidence": "Положение 2027, с.1–2: детские 800 м, 0–12 лет, 26 июня 21:30; тарифы по периодам"
+        }
+      ]
     }
   },
   "service_times": {
@@ -1355,6 +1396,13 @@
       "link": "https://myrace.info/events/2124»",
       "date": "2027-10-23",
       "reason": "Карточка организатора относится к 2026 году"
+    },
+    {
+      "link": "https://marathonec.ru/kazan-marathon-gid/",
+      "date": "2027-04-30",
+      "reason": "30 апреля относится к детской программе и ЭКСПО; первичная карточка и программа взрослых дистанций подтверждают 1–3 мая",
+      "evidence_url": "https://events.run-rus.com/event/kazanmarathon2027",
+      "checked_at": "2026-12-08"
     }
   ],
   "html_programmes": {
@@ -1428,6 +1476,104 @@
           "id": 3,
           "pattern": "Старт забега на дистанции 21,1 км и 3 км\\b"
         }
+      }
+    },
+    "89": {
+      "url": "https://events.run-rus.com/event/ICERUN27",
+      "title": "VLADIVOSTOK ICE RUN 2027",
+      "date_selector": ".event-date",
+      "schedule_selector": ".schedule",
+      "identity_markers": [
+        "1 км (Детский забег)"
+      ],
+      "profile": {
+        "times": [
+          {
+            "slot_id": 5,
+            "code": "1km",
+            "identity": {
+              "name": "Детский забег · 6–13 лет",
+              "audience": "kids",
+              "km": 1
+            },
+            "pattern": "(?P<time>\\d{1,2}:\\d{2})\\s*[-–—]\\s*старт дистанции 1 км\\b"
+          }
+        ]
+      }
+    },
+    "9": {
+      "url": "https://events.run-rus.com/event/SiriusAutodrom2027",
+      "title": "Сириус Автодром",
+      "date_selector": ".event-date",
+      "schedule_selector": ".schedule",
+      "identity_markers": [],
+      "profile": {
+        "times": [
+          {
+            "slot_id": 6,
+            "identity": {
+              "name": "Детская миля · 11–14 лет",
+              "audience": "kids",
+              "km": 1.2
+            },
+            "block": "(?P<date>03\\.04\\.2027)\\b(?P<body>.*?)04\\.04\\.2027",
+            "pattern": "(?P<time>\\d{1,2}:\\d{2})\\s*[-–—]\\s*Старт забега Детская Миля для участников 11[-–]14 лет\\b",
+            "code": "mile_f"
+          },
+          {
+            "slot_id": 6,
+            "identity": {
+              "name": "Детская миля · 11–14 лет",
+              "audience": "kids",
+              "km": 1.2
+            },
+            "block": "(?P<date>03\\.04\\.2027)\\b(?P<body>.*?)04\\.04\\.2027",
+            "pattern": "(?P<time>\\d{1,2}:\\d{2})\\s*[-–—]\\s*Старт забега Детская Миля для участников 11[-–]14 лет\\b",
+            "code": "kids_mile"
+          }
+        ]
+      }
+    },
+    "10": {
+      "url": "https://k-run.ru/beshtaugorskyi-krest",
+      "title": "Бештаугорский Крест",
+      "date_selector": "[data-elem-id=\"1790863190012000005\"] .tn-atom",
+      "schedule_selector": "#rec843220110",
+      "profile": {
+        "times": [
+          {
+            "slot_id": 5,
+            "code": "95fd97d2-4e10-4088-82c1-365eabb745e6",
+            "identity": {
+              "name": "Детский · 3–14 лет",
+              "audience": "kids",
+              "km": 1
+            },
+            "block": "(?P<date>3\\s+апреля)\\s+(?P<body>.*)$",
+            "pattern": "(?P<time>\\d{1,2}:\\d{2})\\s*Старт забега [«\"]?Детский[»\"]?"
+          }
+        ]
+      }
+    },
+    "70": {
+      "url": "https://orgeo.ru/event/info/shock",
+      "title": "Шоколадный трейл",
+      "date_selector": ".event_top_info > div:nth-of-type(2) > b",
+      "schedule_heading": "Программа мероприятий",
+      "single_day_rows": true,
+      "move_single_day_courses": true,
+      "profile": {
+        "times": [
+          {
+            "slot_id": 1,
+            "code": "course-1",
+            "identity": {
+              "km": 12,
+              "name": ""
+            },
+            "pattern": "(?P<time>\\d{1,2}:\\d{2})\\s*[-–—]\\s*Старт бег взрослые\\b"
+          }
+        ]
       }
     }
   },
@@ -1825,5 +1971,34 @@
         "note": "Проверено 7 декабря 2026: ссылка #rules на странице конкретного старта ведёт на /3f3/, прежний /15f/ даёт 404."
       }
     ]
+  },
+  "api_programmes": {
+    "119": {
+      "code": "SCARLETSAILS2027",
+      "title": "Алые паруса",
+      "date_pattern": "Тайминг мероприятия\\s+(?P<date>\\d{1,2}\\s+[а-я]+\\s+20\\d{2})",
+      "profile": {
+        "times": [
+          {
+            "slot_id": 1,
+            "code": "3316e53a-ed26-429d-89c0-957a2097074c",
+            "identity": {
+              "name": "Бегом за мечтой · 18+",
+              "km": 1
+            },
+            "pattern": "(?P<time>\\d{1,2}:\\d{2})\\s+Старт забега 1 км для взрослых участников\\s*[«\"]Бегом за мечтой[»\"]"
+          },
+          {
+            "slot_id": 8,
+            "code": "89c5eb83-794b-481a-93b0-01fd8de28faa",
+            "identity": {
+              "name": "FUN старты · КОТОкросс, КАНИкросс, ТАКСОход, БЭБИстарт",
+              "km": 1
+            },
+            "pattern": "(?P<time>\\d{1,2}:\\d{2})\\s+FUN старты 1 км:\\s+Старт Каникросс"
+          }
+        ]
+      }
+    }
   }
 }

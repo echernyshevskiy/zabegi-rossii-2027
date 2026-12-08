@@ -1,0 +1,101 @@
+{
+  "89": {
+    "html": "<html><title>Событие - VLADIVOSTOK ICE RUN 2027 - Национальное Беговое Движение</title><td class=\"event-date\">\r\n\t\t\t\t\t\t\t\tсуббота, 13 февраля 2027\r\n\t\t\t\t\t\t\t</td><div class=\"schedule\">10:00– старт дистанции 1 км;</div><p>1 км (Детский забег)</p></html>"
+  },
+  "9": {
+    "html": "<html><title>Событие - Сириус Автодром - Национальное Беговое Движение</title><td class=\"event-date\">\r\n\t\t\t\t\t\t\t\t02 - 04 апреля 2027\r\n\t\t\t\t\t\t\t</td><div class=\"schedule\">03.04.2027 14:10 – Старт забега Детская Миля для участников 11-14 лет; 04.04.2027</div></html>"
+  },
+  "10": {
+    "html": "<html><title>Бештаугорский Крест</title><div data-elem-id=\"1790863190012000005\"><div class=\"tn-atom\" field=\"tn_text_1790863190012000005\">3 - 4 апреля 2027</div></div><div id=\"rec843220110\">3 апреля 10:20 Старт забега Детский</div></html>"
+  },
+  "119": {
+    "payload": {
+      "code": "SCARLETSAILS2027",
+      "title": "Фестиваль спорта «Алые Паруса» ⛵  Международный Марафон ",
+      "beginDate": "2027-06-27T09:30:00",
+      "endDate": "2027-06-27T23:59:00",
+      "programHtml": "<p>Тайминг мероприятия 27 июня 2027 г.:</p><p>11:30 FUN старты 1 км: Старт Каникросс</p><p>11:35 Старт забега 1 км для взрослых участников \"Бегом за мечтой\"</p>"
+    }
+  },
+  "legacy7": {
+    "category": "change",
+    "race_id": 9,
+    "race": "Сириус Автодром",
+    "field": "slot_start",
+    "start": "2027-04-02",
+    "subject": "Детская миля",
+    "current": "2027-04-03 14:10",
+    "observations": [
+      {
+        "source": "russiarunning-9",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SiriusAutodrom2027",
+        "value": "2027-04-03 10:20",
+        "evidence": "kids_mile: 1.2 км, raceDate=2027-04-03T10:20:00",
+        "rank": 1,
+        "decision": "review",
+        "slot_km": 1.2,
+        "slot_relay": false,
+        "document_edition": null,
+        "extractor_signature": null,
+        "page": null,
+        "fragment": null,
+        "slot_id": 6,
+        "tariff_verified": false,
+        "valid_from": null,
+        "valid_through": null,
+        "price_rub": null,
+        "checked_at": "2026-12-08T16:42:44.476695+00:00"
+      }
+    ],
+    "id": "9:slot_start:детская миля",
+    "status": "pending",
+    "revision": "3fca47bae5dab34bbee20f2bc38e56806194ce0be400906fd93e25b8350b5379",
+    "first_seen": "2026-12-07T17:24:30.726744+00:00",
+    "last_seen": "2026-12-08T16:42:44.476695+00:00",
+    "proposed": "2027-04-03 10:20",
+    "proposal_evidence": null,
+    "decision_note": "",
+    "decision_url": ""
+  },
+  "legacy11": {
+    "category": "date_conflict",
+    "race_id": 17,
+    "race": "Казанский марафон 2027",
+    "start": "2027-04-30",
+    "field": "date_range",
+    "subject": "event",
+    "current": [
+      "2027-05-01",
+      "2027-05-03"
+    ],
+    "observations": [
+      {
+        "source": "marathonec",
+        "url": "https://marathonec.ru/kazan-marathon-gid/",
+        "value": "2027-04-30",
+        "rank": 0,
+        "evidence": "Казань · 10 км , 21 км , 3 км , 42 км · СберПрайм Казанский марафон",
+        "checked_at": "2026-12-08T16:42:41.649007+00:00"
+      }
+    ],
+    "id": "discovery:4523540f1504cd17100c",
+    "status": "pending",
+    "revision": "19732d1b5633e8ca97debe1a3953f2e043e395b49706be1b6f4acfabd038a803",
+    "first_seen": "2026-12-08T15:27:23.189666+00:00",
+    "last_seen": "2026-12-08T16:42:41.649007+00:00",
+    "proposed": "2027-04-30",
+    "proposal_evidence": {
+      "source": "marathonec",
+      "url": "https://marathonec.ru/kazan-marathon-gid/",
+      "value": "2027-04-30",
+      "rank": 0,
+      "evidence": "Казань · 10 км , 21 км , 3 км , 42 км · СберПрайм Казанский марафон",
+      "checked_at": "2026-12-08T16:42:41.649007+00:00"
+    },
+    "decision_note": "",
+    "decision_url": ""
+  },
+  "70": {
+    "html": "<html><title>Шоколадный трейл - Orgeo</title><div class=\"event_top_info\"><div>Контакты</div><div><b>18 апреля 2027 (вс)</b></div></div><div class=\"panel-body\"><h2>Программа мероприятий</h2><p>18.04.2027 (Вс) 12:15 - Старт бег взрослые.</p></div></html>"
+  }
+}

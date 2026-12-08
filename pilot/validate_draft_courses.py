@@ -1,5 +1,6 @@
 """Fresh schedule/course verification of PR data using only trusted main code."""
 import argparse,csv,json,subprocess
+from copy import deepcopy
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime,timezone
 from io import StringIO
@@ -39,7 +40,14 @@ def changed_fields(before,after):
     for rid,old in before.items():
         new=after[rid]
         old_slots={s['id']:s for s in old['slots']};new_slots={s['id']:s for s in new['slots']}
-        if set(old_slots)!=set(new_slots):raise ValueError(f'{rid}: изменился состав постоянных номеров дистанций')
+        if set(old_slots)-set(new_slots):raise ValueError(f'{rid}: удалены постоянные номера дистанций')
+        if set(new_slots)-set(old_slots):
+            from pilot.course_additions import verify_slot
+            existing=dict(deepcopy(old),dates=new['dates'])
+            for sid in sorted(set(new_slots)-set(old_slots)):
+                verify_slot(rid,new_slots[sid],existing)
+                changes.append(dict(race_id=rid,slot_id=sid,field='course_addition',old=None,new=new_slots[sid]))
+                existing['slots'].append(new_slots[sid])
         pairs=[]
         if old['dates']!=new['dates']:pairs.append(('date_range',None,old['dates'],new['dates']))
         for sid,slot in old_slots.items():
@@ -107,6 +115,15 @@ def validate(report,changes,baselines):
         race=byid.get(change['race_id']);field=change['field'];sid=change['slot_id']
         if not race:
             failures.append(dict(change,reason='Старт отсутствует в доверенной базе main'));continue
+        if field=='course_addition':
+            from pilot.course_additions import confirm
+            try:
+                if change['old'] is not None or change['new']['id']!=sid:raise ValueError('Неверная идентичность добавления')
+                proof=confirm(report,race,change['new'])
+            except (ValueError,KeyError,TypeError) as error:
+                failures.append(dict(change,reason=str(error)))
+            else:evidence.append(dict(change,observations=proof))
+            continue
         if field=='date_range':current=race['dates']
         else:
             slot=next((s for s in race['slots'] if s['id']==sid),None)
@@ -165,6 +182,10 @@ def main():
     head=subprocess.check_output(['git','rev-parse','--verify','--end-of-options',f'{args.head}^{{commit}}'],text=True).strip()
     base=subprocess.check_output(['git','merge-base','origin/main',head],text=True).strip()
     changes=changed_fields(read_catalogue(base),read_catalogue(head))
+    from pilot.course_additions import verify_registry
+    def registry(ref):
+        return json.loads(subprocess.check_output(['git','show',f'{ref}:work/distance_ids.json']).decode('utf-8-sig'))
+    verify_registry(registry(base),registry(head),changes)
     if not changes:
         print('No dates, start times, course lengths or durations changed.');return
     baselines=load_baselines();report=collect_with_retry(lambda:collect(changes,baselines));failures,evidence=validate(report,changes,baselines)

@@ -37,15 +37,22 @@ def value(value):
     from pilot.review_queue import table_cell
     labels = {'open': 'открыта', 'closed': 'закрыта', 'planned': 'ожидается',
               'soldout': 'лимит исчерпан', 'unknown': 'не подтверждено'}
+    if (isinstance(value,list) and len(value) == 2 and value[0] == value[1]
+            and isinstance(value[0],str) and re.fullmatch(r'\d{4}-\d{2}-\d{2}',value[0])):
+        value = value[0]
     if isinstance(value, dict) and 'name' in value and 'date' in value:
-        value = f"{value['name']} · {value['date']}"
+        if 'id' in value and 'time' in value and 'km' in value:
+            price = f" · {value['price']} ₽ до {value['priceUntil']}" if 'price' in value and 'priceUntil' in value else ''
+            value = f"{value['name']} · {value['km']:g} км · {value['date']} {value['time']}" + price
+        else:
+            value = f"{value['name']} · {value['date']}"
     text = table_cell(labels.get(value, value) if isinstance(value, str) else value).replace('@', '@\u200b')
     return text if len(text) <= 600 else text[:600] + '…'
 
 
 def recommendation(row, *, day=None, failures=()):
     if row['field'] not in {'price_rub', 'price_until', 'registration', 'date_range', 'slot_start',
-                            'time_limit_min', 'km', 'distances_km'} or row.get('category') != 'change':
+                            'time_limit_min', 'km', 'distances_km', 'course_addition'} or row.get('category') != 'change':
         return 'оставить как есть — требуется ручное сопоставление сведений'
     obs = [e for e in row['observations'] if e.get('decision') != 'ignored']
     if day:
@@ -55,7 +62,7 @@ def recommendation(row, *, day=None, failures=()):
             stale = True
         if stale:
             return 'оставить как есть — источник не удалось подтвердить свежими данными'
-    if row['field'] in {'slot_start', 'time_limit_min', 'km'} and max((e['rank'] for e in obs), default=0) < 3:
+    if row['field'] in {'slot_start', 'time_limit_min', 'km', 'course_addition'} and max((e['rank'] for e in obs), default=0) < 3:
         return 'оставить как есть — нужно подтверждение положения'
     if row['field'] == 'date_range' and max((e['rank'] for e in obs), default=0) < 2:
         return 'оставить как есть — нужно подтверждение организатора или положения'
@@ -192,17 +199,23 @@ def prepare(queue, before, day, *, applied=(), attention=(), failures=(), last_s
             action_names = {'price_rub': 'Изменить взнос, ₽', 'price_until': 'Изменить срок действия цены',
                             'registration': 'Изменить статус регистрации', 'date_range': 'Изменить даты забега',
                             'slot_start': 'Изменить время старта', 'time_limit_min': 'Изменить лимит времени, мин',
-                            'km': 'Изменить длину дистанции, км', 'distances_km': 'Изменить список дистанций, км'}
+                            'km': 'Изменить длину дистанции, км', 'distances_km': 'Изменить список дистанций, км',
+                            'course_addition': 'Добавить подтверждённую дистанцию'}
+            if row['field'] == 'date_range' and (row.get('proposal_evidence') or {}).get('move_single_day_courses'):
+                action_names['date_range'] = 'Перенести день забега и его дистанций; часы и ID сохранить'
             why_owner = next((c['reason'] for c in owner_changes if matches_change(row, c) and c.get('reason')),
                              'Требуется ваше согласие на эту правку календаря')
             if why_owner == 'Нет цены площадки регистрации':
                 why_owner = ('Цена подтверждена положением, но не площадкой регистрации; '
                              'поэтому автоматическое принятие без вашего согласия не разрешено')
+            if row['field'] == 'course_addition':
+                why_owner = 'Добавление дистанции требует вашего явного согласия'
             # Table cells keep literal permanent numbers, including gaps.
             proposed = value(row['proposed']) if row.get('proposed') is not None else 'Нет однозначного значения'
+            previous = 'Дистанции нет в календаре' if row['field'] == 'course_addition' else value(row['current'])
             block = [f"| **{number}** | {value(label)} | "
                      f"{table_cell(action_names[row['field']])} | "
-                     f"{value(row['current'])} | {proposed} | {'; '.join(proof) or '—'} | "
+                     f"{previous} | {proposed} | {'; '.join(proof) or '—'} | "
                      f"{table_cell(why_owner)}. Рекомендуется {recommendation(row, day=day, failures=failures)} |"]
             if sum(map(len, lines + block)) > 48000:
                 lines += ['', 'Остальные вопросы остаются в полной очереди; они не получили номеров этой сводки.', '']
