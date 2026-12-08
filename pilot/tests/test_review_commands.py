@@ -36,6 +36,18 @@ class ReviewCommandTests(unittest.TestCase):
         self.assertEqual(updated[selected[1]]['outcome'], 'approve')
         self.assertNotIn('67:slot_start:course-1', updated)
 
+    def test_existing_approval_for_the_same_revision_is_a_no_op(self):
+        existing = {
+            key: {'revision': row['revision'], 'outcome': 'approve',
+                  'note': 'Уже подтверждено', 'url': row['observations'][0]['url']}
+            for key, row in self.queue['entries'].items() if row['race_id'] == 86
+        }
+        updated, selected = apply_comment(self.queue, existing,
+                                          'принять 86:regulation-schedule-86',
+                                          'https://github.com/owner/repo/issues/1#comment')
+        self.assertEqual(updated, existing)
+        self.assertEqual(selected, [])
+
     def test_reject_one_question(self):
         updated, selected = apply_comment(self.queue, {}, 'отклонить 86:slot_start:course-1',
                                           'https://github.com/owner/repo/issues/1#comment')
