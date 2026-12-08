@@ -107,6 +107,9 @@ App ID и установка остаются прежними.
    **Require approval of the most recent reviewable push** выключены.
    Требования обязательного одобрения другими настройками тоже не включайте.
    CODEOWNERS для текущего варианта не нужен: автор не может одобрить собственный PR.
+   Флажок **Require extra approval for unattributed changes** при нуле обязательных
+   одобрений не действует; его можно оставить включённым. Это подтверждено тестом
+   и [документацией GitHub](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/available-rules-for-rulesets).
 5. Включите **Require status checks to pass**. Добавьте и подтвердите все четыре:
    `build-and-test`, `Current catalogue prices`, `Current registration status`,
    `Current schedule and course facts`. Источник каждого — **GitHub Actions**,
