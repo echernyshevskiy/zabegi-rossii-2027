@@ -110,57 +110,50 @@ class BotWorkflowContractTests(TestCase):
 
 
 class AppDiagnosticTests(TestCase):
-    def execute(self, mode):
+    def execute(self, mode='access', repositories=None):
         source = (ROOT / '.github/workflows/source-diagnostics.yml').read_text(encoding='utf-8')
         script = textwrap.dedent(source.split("python3 - <<'PY'\n", 1)[1].split('\n          PY', 1)[0])
         calls = []
-        def api(command, *, input):
-            path = command[2]
-            payload = json.loads(input) if input else None
-            calls.append((path, payload))
+        self.calls = calls
+        def api(command):
+            self.assertEqual(command[:4], ['gh', 'api', '--method', 'GET'])
+            path = command[4]
+            calls.append(path)
             if path == 'users/catalog-bot[bot]':
                 result = {'login': 'catalog-bot[bot]', 'type': 'Bot'}
             elif path == 'installation/repositories':
-                result = {'repositories': [{'full_name': 'owner/repo'}]}
-            elif path.endswith('/git/ref/heads/main'):
-                result = {'object': {'sha': 'a' * 40}}
-            elif path.endswith('/contents/work/race_details.json?ref=' + 'a' * 40):
-                import base64
-                text = '{"SNOWY LYNX 2027": {"slots": [{"price": 800}]}}'
-                result = {'sha': 'b' * 40, 'content': base64.b64encode(text.encode()).decode()}
-            elif path.endswith('/pulls'):
-                result = {'html_url': 'https://github.com/owner/repo/pull/1', 'created_at': '2026-12-08T12:00:00Z'}
+                result = {'repositories': [{'full_name': name} for name in (
+                    repositories if repositories is not None else ['owner/repo'])]}
             else:
-                result = {}
+                self.fail('Unexpected API endpoint: ' + path)
             return json.dumps(result).encode()
         with tempfile.TemporaryDirectory() as directory:
             env = dict(GITHUB_REPOSITORY='owner/repo', TEST=mode, APP_SLUG='catalog-bot',
-                       GITHUB_RUN_ID='123', GITHUB_RUN_ATTEMPT='1', GITHUB_STEP_SUMMARY=str(Path(directory) / 'summary'))
+                       GITHUB_STEP_SUMMARY=str(Path(directory) / 'summary'))
             with patch.dict(os.environ, env), patch('subprocess.check_output', side_effect=api):
                 exec(compile(script, 'app-diagnostic', 'exec'), {})
         return calls
 
-    def test_rotation_check_has_no_repository_writes(self):
-        self.assertTrue(all(payload is None for _, payload in self.execute('access')))
+    def test_access_check_only_reads_identity_and_repository_scope(self):
+        self.assertEqual(self.execute(), ['users/catalog-bot[bot]', 'installation/repositories'])
 
-    def test_test_pr_is_ready_targets_main_and_only_writes_a_test_branch(self):
-        calls = self.execute('code-pr')
-        ref = next(payload['ref'] for path, payload in calls if path.endswith('/git/refs'))
-        self.assertEqual(ref, 'refs/heads/test/catalog-app-code-pr-123-1')
-        pr = next(payload for path, payload in calls if path.endswith('/pulls'))
-        self.assertFalse(pr['draft'])
-        self.assertEqual(pr['base'], 'main')
-        self.assertEqual(pr['head'], 'test/catalog-app-code-pr-123-1')
-        writes = [payload for path, payload in calls if '/contents/' in path and payload]
-        self.assertEqual([p['branch'] for p in writes], [pr['head']])
+    def test_removed_or_unknown_modes_are_rejected_before_api_calls(self):
+        for mode in ('code-pr', 'wrong-price-pr', 'unknown'):
+            with self.subTest(mode=mode), self.assertRaises(ValueError):
+                self.execute(mode)
+            self.assertEqual(self.calls, [])
 
-    def test_negative_test_changes_only_price_on_the_test_branch(self):
-        import base64
-        calls = self.execute('wrong-price-pr')
-        writes = [(path, payload) for path, payload in calls if '/contents/' in path and payload]
-        self.assertEqual(len(writes), 1)
-        path, payload = writes[0]
-        self.assertTrue(path.endswith('/contents/work/race_details.json'))
-        self.assertEqual(payload['branch'], 'test/catalog-app-wrong-price-pr-123-1')
-        data = json.loads(base64.b64decode(payload['content']))
-        self.assertEqual(data['SNOWY LYNX 2027']['slots'][0]['price'], 1)
+    def test_unexpected_repository_scope_is_rejected(self):
+        for repositories in ([], ['other/repo'], ['owner/repo', 'other/repo']):
+            with self.subTest(repositories=repositories), self.assertRaises(ValueError):
+                self.execute(repositories=repositories)
+
+    def test_diagnostic_token_has_no_write_permissions_and_cannot_load_pr_code(self):
+        source = (ROOT / '.github/workflows/source-diagnostics.yml').read_text(encoding='utf-8')
+        app = source.split('  check-app:', 1)[1]
+        self.assertIn('permission-contents: read', app)
+        self.assertNotRegex(app, r'(?m)^\s+[\w-]+:\s*write\s*$')
+        self.assertNotIn('actions/checkout', app)
+        self.assertNotIn('/pulls', app)
+        self.assertNotIn('git/refs', app)
+        self.assertIn('options: [none, access]', source)
