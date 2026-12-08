@@ -100,7 +100,7 @@ def document_verified(result, race, registry, documents):
             and result.get('regulation_current') is not False and result['url'] == reviewed.get('url'))
 
 
-def normalize(report, races, registry, documents):
+def normalize(report, races, registry, documents, *, include_confirmed=False):
     groups = {}
     ignored = Counter()
     for result in [*report['sources'], *report.get('document_schedules', [])]:
@@ -178,7 +178,7 @@ def normalize(report, races, registry, documents):
         group['evidence'].extend(other)
     changes = []
     for group in groups.values():
-        if not group.pop('relevant'):
+        if not group.pop('relevant') and not include_confirmed:
             continue
         usable = [e for e in group['evidence'] if not e.get('service') and not e.get('unavailable')]
         if not usable:

@@ -1,0 +1,51 @@
+name: Finish safe automatic catalog updates
+
+on:
+  workflow_run:
+    workflows: [Build and test pull request, Validate draft prices]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: automatic-catalog-finish
+  cancel-in-progress: false
+
+jobs:
+  finish:
+    if: ${{ vars.AUTO_APPLY == 'on' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+    steps:
+      # workflow_run always executes trusted main. No artifacts or PR code are run.
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Read the recorded automatic proposals
+        run: |
+          mkdir -p .pilot
+          git fetch --no-tags origin refs/heads/pilot/review-state
+          git show FETCH_HEAD:auto-state.json > .pilot/auto-state.json
+      - name: Create a narrowly scoped catalog app token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ secrets.ZABEGI_APP_ID }}
+          private-key: ${{ secrets.ZABEGI_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - name: Finish only an unchanged bot PR with all four green checks
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+          AUTO_APPLY: ${{ vars.AUTO_APPLY }}
+        run: python -m pilot.auto_apply_live finish >> "$GITHUB_STEP_SUMMARY"

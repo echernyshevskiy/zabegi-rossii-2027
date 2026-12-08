@@ -87,6 +87,12 @@ class DraftChecks(unittest.TestCase):
         self.assertIn('<br>5000 (', summary)
         self.assertIn('Требуют решения — **1**', summary)
 
+    def test_auto_mode_does_not_mix_unapproved_prices_or_automatic_targets_into_manual_pr(self):
+        self.assertEqual(propose_prices(self.report, self.details, approved_only=True), [])
+        sid = self.details[MYRACE.race]['slots'][0]['id']
+        self.assertEqual(propose_prices(self.report, self.details,
+                         exclude={(MYRACE.race, 'price_rub', sid)}), [])
+
     def test_first_price_needs_editorial_approval_and_fresh_matching_value(self):
         from pilot.check_sources import load_baselines
         from pilot.review_queue import update_queue

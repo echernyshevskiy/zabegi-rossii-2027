@@ -1,0 +1,392 @@
+"""Prepare, publish and finish immutable data-only PRs from the approved policy.
+
+Only trusted main code runs here. PR files are read as data, never checked out.
+The policy stays pure; GitHub writes happen only in publish/finish.
+"""
+import argparse
+from copy import deepcopy
+from datetime import datetime, timezone
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+
+from pilot.auto_apply import classify, digest, identity, moscow_day, reason, rollback_blocks, value_key
+
+FILES = ('work/race_details.json', 'work/races.txt')
+REQUIRED = {'build-and-test', 'Current catalogue prices', 'Current registration status',
+            'Current schedule and course facts'}
+PR_FIELDS = ('number,url,state,isDraft,author,headRefName,headRefOid,baseRefName,baseRefOid,'
+             'isCrossRepository,mergeStateStatus,autoMergeRequest,statusCheckRollup')
+
+
+def command(*args):
+    return subprocess.check_output(args, text=True, encoding='utf-8', timeout=60).strip()
+
+
+def api(path):
+    return json.loads(command('gh', 'api', '--method', 'GET', path))
+
+
+def git(*args):
+    return command('git', *args)
+
+
+def field_value(details, change):
+    race = details.get(change['race'], {})
+    if change['field'] == 'registration':
+        return race.get('state')
+    slots = [s for s in race.get('slots', []) if s.get('id') == change.get('slot_id')]
+    if len(slots) != 1:
+        return {'missing_or_ambiguous_course': True}
+    slot = slots[0]
+    if change['field'] == 'slot_start':
+        return f"{slot.get('date', change['start'])} {slot['time']}" if slot.get('time') else None
+    return slot.get({'price_rub': 'price', 'time_limit_min': 'limit'}[change['field']])
+
+
+def load_state(value=None):
+    state = deepcopy(value) if value is not None else dict(version=1, proposals={}, history=[], tracked={})
+    if state.get('version') != 1 or not all(isinstance(state.get(k), t) for k, t in
+                                           [('proposals', dict), ('history', list), ('tracked', dict)]):
+        raise ValueError('Неизвестный формат журнала автопринятия')
+    return state
+
+
+def bot_pr(pr, slug, branch=None):
+    return (bool(re.fullmatch(r'[a-z0-9][a-z0-9-]*', slug))
+            and pr['state'] == 'OPEN' and not pr['isDraft'] and not pr['isCrossRepository']
+            and pr['baseRefName'] == 'main' and pr['author'].get('is_bot') is True
+            and pr['author']['login'] in {slug + '[bot]', 'app/' + slug}
+            and re.fullmatch(r'pilot/auto-[0-9a-f]{64}', pr['headRefName']) is not None
+            and (branch is None or pr['headRefName'] == branch))
+
+
+def inspect_history(state, head):
+    for target, tracked in list(state['tracked'].items()):
+        change, since = tracked['change'], tracked['since']
+        subprocess.run(['git', 'merge-base', '--is-ancestor', since, head], check=True,
+                       capture_output=True)
+        commits = git('rev-list', '--first-parent', '--reverse', f'{since}..{head}', '--', FILES[0]).splitlines()
+        for sha in commits:
+            details = json.loads(git('show', f'{sha}:{FILES[0]}'))
+            if field_value(details, change) != change['new']:
+                state['history'].append(dict(change, kind='rollback', commit=sha))
+                del state['tracked'][target]
+                break
+        else:
+            tracked['since'] = head
+
+
+def reconcile(state, repo, head):
+    """Record merges, then inspect every main commit since each applied value.
+
+    Reading every intermediate value also catches a revert followed by a reapply
+    between collector runs. A squash merge is located using GitHub's merge SHA.
+    """
+    state = load_state(state)
+    inspect_history(state, head)
+    owner = repo.split('/')[0]
+    for key, plan in state['proposals'].items():
+        if plan.get('outcome'):
+            continue
+        prs = api(f'repos/{repo}/pulls?state=all&head={owner}:pilot/auto-{key}&per_page=100')
+        if len(prs) > 1:
+            raise ValueError('Несколько PR для одного автоматического предложения')
+        if not prs:
+            continue
+        pr = prs[0]
+        if not pr.get('merged_at'):
+            if pr['state'] == 'closed':
+                plan['outcome'] = 'closed'
+            continue
+        merged = pr['merge_commit_sha']
+        merged_details = json.loads(git('show', f'{merged}:work/race_details.json'))
+        if not all(field_value(merged_details, c) == c['new'] for c in plan['changes']):
+            raise ValueError('Слитый PR не совпадает с записанным предложением')
+        plan.update(outcome='merged', merge_sha=merged, url=pr['html_url'], merged_at=pr['merged_at'])
+        for change in plan['changes']:
+            target = json.dumps(identity(change))
+            # Chronology is checked below, even when another PR changed it later.
+            state['tracked'][target] = dict(change=change, since=merged)
+        inspect_history(state, head)
+    return state
+
+
+def source_history(state, observations, day):
+    """Release a veto only after a fresh, concrete observation of another value."""
+    state = load_state(state)
+    blocked = rollback_blocks(state['history'])
+    if not blocked:
+        return state
+    for change in observations:
+        evidence = [e for e in change['evidence'] if not e.get('service')]
+        if (not evidence or any(e.get('unavailable') or e.get('suspicious')
+                                or e.get('decision') == 'review' or e['value'] != change['new']
+                                or moscow_day(e['checked_at']).isoformat() != day for e in evidence)):
+            continue
+        if change['field'] in ('slot_start', 'time_limit_min'):
+            verified = change.get('binding_verified') and any(e.get('document_verified') for e in evidence)
+        else:
+            verified = reason(change, day=moscow_day(evidence[0]['checked_at']), blocked=set()) is None
+        if verified and any(json.loads(key)[0] == identity(change) for key in blocked) and value_key(change) not in blocked:
+            state['history'].append(dict(change, kind='source_observed'))
+    return state
+
+
+def patch_data(changes, details, races):
+    """Apply all or none to detached copies. Never mutate published inputs."""
+    details = deepcopy(details)
+    for change in changes:
+        if field_value(details, change) != change['old']:
+            raise ValueError('Календарь изменился после классификации')
+        race = details[change['race']]
+        evidence = change['evidence']
+        if change['field'] == 'registration':
+            proof = next(e for e in evidence if e.get('role') == 'registration' and e.get('explicit'))
+            if change['new'] == 'open' and not race.get('regUrl'):
+                raise ValueError('У открытой регистрации нет ссылки на площадку')
+            race.update(state=change['new'], registrationCheck=dict(
+                on=moscow_day(proof['checked_at']).isoformat(), state=change['new'], url=proof['url']))
+            continue
+        matches = [s for s in race['slots'] if s.get('id') == change['slot_id']]
+        if len(matches) != 1:
+            raise ValueError('Постоянный номер дистанции неоднозначен')
+        slot = matches[0]
+        if change['field'] == 'price_rub':
+            slot['price'] = change['new']
+            if change.get('price_until'):
+                proof = next(e for e in evidence if e.get('tariff_verified') and e.get('valid_through') == change['price_until'])
+                slot.update(priceUntil=change['price_until'], priceSource=proof['url'])
+            else:
+                slot.pop('priceUntil', None)
+                slot.pop('priceSource', None)
+        elif change['field'] == 'slot_start':
+            day, time = change['new'].split(' ')
+            if slot.get('date', change['start']) != day:
+                raise ValueError('Заполнение времени не может менять день дистанции')
+            slot['time'] = time
+        elif change['field'] == 'time_limit_min':
+            slot['limit'] = change['new']
+        else:
+            raise ValueError('Запрещённое поле в автоматическом наборе')
+    return {'work/race_details.json': json.dumps(details, ensure_ascii=False, indent=2) + '\n',
+            'work/races.txt': races}
+
+
+def plan_id(plan):
+    return digest(dict(base_sha=plan['base_sha'], files=plan['files'], changes=[
+        [identity(c), c['old'], c['new'], c.get('price_until')] for c in plan['changes']]))
+
+
+def render_body(plan, run_url):
+    from pilot.review_queue import FIELD_NAMES, safe_link, table_cell
+    labels = {'open': 'открыта', 'planned': 'ожидается', 'soldout': 'лимит исчерпан',
+              'closed': 'закрыта', 'unknown': 'нет подтверждения'}
+    def display(v):
+        return table_cell(labels.get(v, v) if isinstance(v, str) else v)
+    lines = ['# Автообновление календаря', '',
+             'Только подтверждённые категории владельца. Слияние выполняет приложение после четырёх зелёных проверок.', '',
+             '| Старт · дистанция | Поле | Было → стало | Источник |', '|---|---|---|---|']
+    for c in plan['changes']:
+        subject = c['race'] + ((' · ' + c['subject']) if c['subject'] != 'event' else '')
+        links = ' · '.join(f'[источник {i+1}]({safe_link(url)})' for i, url in
+                           enumerate(sorted({e['url'] for e in c['evidence']})))
+        value = display(c['new']) + (f"; цена действует до {c['price_until']}" if c.get('price_until') else '')
+        lines.append(f"| {table_cell(subject)} | {FIELD_NAMES[c['field']]} | {display(c['old'])} → {value} | {links} |")
+    lines.extend(['', f'[Доказательства и ручные находки этого прогона]({safe_link(run_url)})', '',
+                  'Красная, пропущенная или неизвестная обязательная проверка блокирует слияние. '
+                  'Чтобы выключить автопринятие, установите AUTO_APPLY=off.', ''])
+    return '\n'.join(lines)
+
+
+def prepare(report, documents, races_context, registry, details, races, state, base_sha, day, enabled, run_url=''):
+    from pilot.auto_apply_replay import normalize
+    changes, _ = normalize(report, races_context, registry, documents)
+    # Include unchanged source facts solely for releasing a previous rollback veto.
+    all_observations, _ = normalize(report, races_context, registry, documents, include_confirmed=True)
+    state = source_history(state, all_observations, day)
+    preview = classify(changes, day=day, auto_apply=enabled, history=state['history'])
+    if report.get('input') != 'live' or report.get('status') in ('failed', 'skipped'):
+        preview['automatic'] = []
+    patchable = []
+    for change in preview['automatic']:
+        try:
+            patch_data([change], details, races)
+        except ValueError as error:
+            preview['owner'].append(dict(change, reason=str(error)))
+        else:
+            patchable.append(change)
+    preview['automatic'] = patchable
+    plan, files = None, {}
+    state['current'] = ''
+    if preview['automatic']:
+        files = patch_data(preview['automatic'], details, races)
+        plan = dict(base_sha=base_sha, changes=preview['automatic'], files={p: digest(t) for p, t in files.items()})
+        key = plan_id(plan)
+        # A rejected/closed proposal is never silently reopened.
+        if state['proposals'].get(key, {}).get('outcome') in ('closed', 'merged'):
+            plan, files = None, {}
+        else:
+            state['proposals'][key] = plan
+            state['current'] = key
+    return state, preview, plan, files
+
+
+def verify_patch(plan, base_details, base_races, head_files, day):
+    if not re.fullmatch(r'[0-9a-f]{40}', plan['base_sha']):
+        raise ValueError('Некорректная база предложения')
+    result = classify(plan['changes'], day=day, auto_apply='on')
+    if result['owner'] or not result['automatic'] or len(result['automatic']) != len(plan['changes']):
+        raise ValueError('Предложение больше не отвечает правилам автопринятия')
+    expected = patch_data(result['automatic'], base_details, base_races)
+    if expected != head_files or plan['files'] != {p: digest(t) for p, t in expected.items()}:
+        raise ValueError('В PR есть правки вне проверенного автоматического набора')
+
+
+def view(repo, number):
+    return json.loads(command('gh', 'pr', 'view', str(number), '--repo', repo, '--json', PR_FIELDS))
+
+
+def green(pr):
+    states = {}
+    for row in pr['statusCheckRollup']:
+        if row['__typename'] == 'CheckRun':
+            name = row['name']
+            state = row.get('conclusion') if row.get('status') == 'COMPLETED' else 'PENDING'
+        else:
+            name, state = row['context'], row['state']
+        states.setdefault(name, []).append(state)
+    return (pr['mergeStateStatus'] == 'CLEAN'
+            and all(states.get(name) and all(s == 'SUCCESS' for s in states[name]) for name in REQUIRED))
+
+
+def read_plan_patch(plan, head):
+    base = plan['base_sha']
+    if git('merge-base', base, head) != base:
+        raise ValueError('Ветка предложения не основана на записанной main')
+    paths = set(git('diff', '--name-only', base, head).splitlines())
+    if not paths or not paths <= set(FILES):
+        raise ValueError('Автоматический PR может менять только файлы календаря')
+    head_files = {p: git('show', f'{head}:{p}') + '\n' for p in FILES}
+    # git helper strips trailing newlines; semantic files use one final newline.
+    verify_patch(plan, json.loads(git('show', f'{base}:{FILES[0]}')),
+                 git('show', f'{base}:{FILES[1]}') + '\n', head_files,
+                 moscow_day(datetime.now(timezone.utc).isoformat()).isoformat())
+
+
+def finish(repo, slug, state, enabled):
+    """Called on workflow completion, with a fresh Variables context.
+
+    No pending auto-merge is armed: wait for all four results here first. This
+    avoids leaving a queued merge alive after the owner switches AUTO_APPLY off.
+    """
+    if enabled != 'on':
+        print('AUTO_APPLY выключен; автоматических слияний нет.')
+        return
+    state = load_state(state)
+    prs = json.loads(command('gh', 'pr', 'list', '--repo', repo, '--state', 'open', '--base', 'main',
+                             '--limit', '100', '--json', PR_FIELDS))
+    for initial in prs:
+        if not bot_pr(initial, slug):
+            continue
+        key = initial['headRefName'].removeprefix('pilot/auto-')
+        plan = state['proposals'].get(key)
+        if not plan or state.get('current') != key or plan_id(plan) != key or plan.get('outcome'):
+            continue
+        pr = view(repo, initial['number'])
+        if not bot_pr(pr, slug, initial['headRefName']) or not green(pr):
+            print(f"Ждёт внимания или обязательных проверок: {initial['url']}")
+            continue
+        main = git('ls-remote', '--heads', 'origin', 'refs/heads/main').split()[0]
+        if main != plan['base_sha'] or pr['baseRefOid'] != main:
+            print(f"База обновилась, нужен следующий прогон: {pr['url']}")
+            continue
+        git('fetch', '--no-tags', 'origin', main, pr['headRefOid'])
+        read_plan_patch(plan, pr['headRefOid'])
+        latest = view(repo, pr['number'])
+        if (not bot_pr(latest, slug, pr['headRefName']) or not green(latest)
+                or latest['headRefOid'] != pr['headRefOid'] or latest['baseRefOid'] != main):
+            raise ValueError('PR изменился перед автопринятием')
+        if not api(f'repos/{repo}').get('allow_auto_merge'):
+            print('Владелец ещё не включил Allow auto-merge. PR остаётся открытым.')
+            continue
+        command('gh', 'pr', 'merge', str(pr['number']), '--repo', repo, '--auto', '--squash',
+                '--match-head-commit', pr['headRefOid'])
+        # A concurrent update to main may have made the PR blocked during the
+        # request. Do not leave a queued merge waiting for a future/off run.
+        try:
+            completed = view(repo, pr['number'])
+        except Exception:
+            command('gh', 'pr', 'merge', str(pr['number']), '--repo', repo, '--disable-auto')
+            raise
+        if completed['state'] == 'OPEN':
+            if completed.get('autoMergeRequest'):
+                command('gh', 'pr', 'merge', str(pr['number']), '--repo', repo, '--disable-auto')
+            print(f"Условия изменились; PR остался открытым: {pr['url']}")
+        else:
+            print(f"Результат автопринятия: {completed['state']} — {pr['url']}")
+
+
+def publish(repo, slug, directory, state, key, enabled):
+    if enabled != 'on':
+        print('AUTO_APPLY выключен; автоматический PR не создаётся.')
+        return
+    plan = load_state(state)['proposals'][key]
+    if state.get('current') != key or plan_id(plan) != key or plan.get('outcome'):
+        raise ValueError('Предложение не совпадает с журналом')
+    main = git('ls-remote', '--heads', 'origin', 'refs/heads/main').split()[0]
+    if main != plan['base_sha']:
+        print('Main обновилась; автоматический PR подготовит следующий прогон.')
+        return
+    files = {p: (directory / Path(p).name).read_text(encoding='utf-8') for p in FILES}
+    verify_patch(plan, json.loads(git('show', f'{main}:{FILES[0]}')),
+                 git('show', f'{main}:{FILES[1]}') + '\n', files,
+                 moscow_day(datetime.now(timezone.utc).isoformat()).isoformat())
+    branch = 'pilot/auto-' + key
+    prior = json.loads(command('gh', 'pr', 'list', '--repo', repo, '--head', branch,
+                               '--base', 'main', '--state', 'all', '--json', PR_FIELDS))
+    if prior:
+        if len(prior) != 1 or not bot_pr(prior[0], slug, branch):
+            print('Этот набор уже рассмотрен или закрыт; повторный PR не создаётся.')
+            return
+        git('fetch', '--no-tags', 'origin', prior[0]['headRefOid'])
+        read_plan_patch(plan, prior[0]['headRefOid'])
+        print(f"Уже есть автоматический PR: {prior[0]['url']}")
+        return
+    if git('ls-remote', '--heads', 'origin', 'refs/heads/' + branch):
+        git('fetch', '--no-tags', 'origin', 'refs/heads/' + branch)
+        read_plan_patch(plan, git('rev-parse', 'FETCH_HEAD'))
+    else:
+        if git('rev-parse', 'HEAD') != main:
+            raise ValueError('Рабочая копия не совпадает с проверенной main')
+        for path, text in files.items():
+            Path(path).write_text(text, encoding='utf-8')
+        subprocess.run(['git', 'diff', '--check', '--', *FILES], check=True)
+        subprocess.run(['python', 'work/build_report.py', '--output', '.pilot/auto-validated.html'], check=True)
+        subprocess.run(['git', 'add', '--', *FILES], check=True)
+        subprocess.run(['git', 'commit', '-m', 'Автообновление календаря'], check=True)
+        subprocess.run(['git', 'push', 'origin', 'HEAD:refs/heads/' + branch], check=True)
+    url = command('gh', 'pr', 'create', '--repo', repo, '--base', 'main', '--head', branch,
+                  '--title', 'Автообновление календаря', '--body-file', str(directory / 'body.md'))
+    print(f'Создан автоматический PR: {url}. После проверок его обработает отдельное задание.')
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('mode', choices=['publish', 'finish'])
+    parser.add_argument('--state', type=Path, default=Path('.pilot/auto-state.json'))
+    parser.add_argument('--key', default='')
+    args = parser.parse_args()
+    state = json.loads(args.state.read_text(encoding='utf-8'))
+    params = dict(repo=os.environ['GITHUB_REPOSITORY'], slug=os.environ['APP_SLUG'], state=state,
+                  enabled=os.environ.get('AUTO_APPLY', 'off'))
+    if args.mode == 'finish':
+        finish(**params)
+    else:
+        publish(**params, directory=Path('.pilot/auto'), key=args.key)
+
+
+if __name__ == '__main__':
+    main()
