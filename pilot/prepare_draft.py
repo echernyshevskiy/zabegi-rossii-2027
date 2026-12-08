@@ -291,6 +291,10 @@ def main():
             + f"Подготовлено автоматических изменений: {len(plan['changes']) if plan else 0}. "
             + 'Применение — только отдельным PR бота после обязательных проверок.\n\n'
             + '\n\n'.join(table_cell(a) for a in preview['alerts']) + '\n\n')
+    from pilot.queue_health import record
+    preview_path=args.out_dir/'auto-preview.json'
+    health_preview=json.loads(preview_path.read_text(encoding='utf-8')) if preview_path.exists() else {}
+    record(args.out_dir,report,queue,health_preview)
     proposed, blocked = [], []
     if not args.queue_only and report.get('status') not in ('failed', 'skipped'):
         proposed = propose_prices(report, details, queue=queue, baselines=baselines,

@@ -130,6 +130,23 @@ def document_task(row):
     return dict(race=row['race'],subject='; '.join(dict.fromkeys(reasons)),urls=sorted(urls))
 
 
+def count_owner_decisions(state,posted,repo,start,end):
+    """Count handled choices, including rejections, not changed catalogue fields."""
+    actual={r['id']:r for r in posted if r.get('user',{}).get('login')==repo.split('/')[0]
+            and r.get('author_association')=='OWNER'}
+    choices=set();replies=set()
+    for plan in state.get('proposals',{}).values():
+        comment=actual.get(plan.get('comment_id'))
+        if (not comment or comment['body']!=plan.get('comment_body')
+                or not re.match(r'^(принять|отклонить)\s+',comment['body'].strip(),re.I)
+                or not start<=timestamp(comment['created_at'])<end):
+            continue
+        for row in plan.get('selected',[]):
+            choices.add((comment['id'],row['id'],row['revision']))
+            replies.add(comment['id'])
+    return dict(choices=len(choices),replies=len(replies))
+
+
 def provenance(pr, auto, owner, read_file):
     """A bot label alone never proves a policy-approved or owner-approved update."""
     if not pr:
@@ -182,6 +199,9 @@ def render(snapshot):
         f'**Доля без ручной работы исполнителя: {share}.**',
         'В числителе только правки, созданные и слитые приложением по проверенному журналу; '
         'ответ владельца считается согласованием, ручное слияние — ручной работой.','',
+        f"Подтверждённых обработчиком решений владельца за неделю: {snapshot.get('owner_decisions',{}).get('choices',0)} "
+        f"по {snapshot.get('owner_decisions',{}).get('replies',0)} ответам. Принятия и отклонения учитываются; "
+        'один ответ по нескольким вопросам содержит несколько решений. Это отдельный счётчик от применённых правок.','',
         'Считаются фактические изменения полей в main, а не PR или рекомендации. '
         'Цена и срок тарифа считаются вместе; добавление старта или дистанции — одной правкой. '
         'Служебные ID, старые ключи отметок и даты проверки в подсчёт не входят. '
@@ -192,6 +212,7 @@ def render(snapshot):
         f"Очередь на {timestamp(snapshot['queue_as_of']).astimezone(MOSCOW):%d.%m.%Y %H:%M} МСК: "
         f"открыто {snapshot['pending']}, ждут дольше 7 дней — **{snapshot['older_than_7']}**. "
         f"Без подтверждённой даты появления — {snapshot['unknown_age']}.",'',
+        *snapshot.get('queue_health_lines',['Наблюдения за устойчивостью очереди ещё не записаны.']), '',
         '**Документы — для исполнителя, ответа владельца не требуют**','',
         'Это список на следующий разбор исполнителем, а не обещание автоматического разбора агентом. '
         'Владельцу выносятся только конкретные подтверждённые правки календаря.','']
@@ -212,7 +233,7 @@ def render(snapshot):
     return '\n'.join(lines)
 
 
-def prepare(repo, now, main_sha, queue_sha, queue, commits, initial_imports=()):
+def prepare(repo, now, main_sha, queue_sha, queue, commits, initial_imports=(),queue_health=None,owner_decisions=None):
     start,end = period(now)
     pending = [r for r in queue['entries'].values() if r['status']=='pending']
     old,unknown = 0,0
@@ -229,6 +250,15 @@ def prepare(repo, now, main_sha, queue_sha, queue, commits, initial_imports=()):
         main_sha=main_sha,queue_sha=queue_sha,pending=len(pending),older_than_7=old,
         unknown_age=unknown,documents=sorted(docs,key=lambda r:(r['race'],r['subject'])),
         commits=commits,initial_imports=list(initial_imports))
+    snapshot['owner_decisions']=owner_decisions or dict(choices=0,replies=0)
+    if queue_health and queue_health.get('days'):
+        from pilot.queue_health import describe
+        latest=queue_health['days'][max(queue_health['days'])]
+        lines=describe(latest,queue_health)
+        lines.insert(0,f"Последнее наблюдение размера очереди: {latest['day']}.")
+        if (now-timestamp(latest['checked_at'])).total_seconds()>86400:
+            lines.append('Наблюдение старше суток: текущий размер и соблюдение порогов не подтверждены.')
+        snapshot['queue_health_lines']=lines
     snapshot['body'] = render(snapshot)
     snapshot['signature'] = digest(snapshot)
     return snapshot
@@ -278,7 +308,9 @@ def collect(repo, now):
             kind='unknown'
         commits.append(dict(sha=sha,merged_at=merged_at,pr=pr['url'] if pr else None,
                             kind=kind,hands_off=hands_off,changes=changes))
-    return prepare(repo,now,main,queue_sha,queue,commits,initial_imports)
+    health=read_git_json(queue_sha,'queue-health.json',{})
+    decisions=count_owner_decisions(owner,comments(repo),repo,start,end)
+    return prepare(repo,now,main,queue_sha,queue,commits,initial_imports,health,decisions)
 
 
 def publish(repo,snapshot,now):

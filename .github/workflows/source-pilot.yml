@@ -77,6 +77,9 @@ jobs:
           if [[ -n "$state" ]]; then
             git fetch --no-tags origin "$ref"
             git show FETCH_HEAD:queue.json > .pilot/previous-queue.json
+            if git cat-file -e FETCH_HEAD:queue-health.json; then
+              git show FETCH_HEAD:queue-health.json > .pilot/previous-queue-health.json
+            fi
             if git cat-file -e FETCH_HEAD:freshness.json; then
               git show FETCH_HEAD:freshness.json > .pilot/previous-freshness.json
             fi
@@ -158,6 +161,7 @@ jobs:
             !.pilot/previous-auto-state.json
             !.pilot/previous-digests.json
             !.pilot/previous-owner-state.json
+            !.pilot/previous-queue-health.json
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 30
@@ -247,10 +251,12 @@ jobs:
           cp .pilot/coverage.json .pilot/coverage.md .
           cp .pilot/course-inventory.json .pilot/course-inventory.md .
           cp .pilot/quality-history.json .pilot/quality-history.md .
+          cp .pilot/queue-health.json .pilot/queue-health.md .
           cp .pilot/documents.json .pilot/documents.md .
           cp .pilot/auto-state.json .
           git add -- queue.json README.md weekly-review.md freshness.json freshness.md coverage.json coverage.md course-inventory.json course-inventory.md quality-history.json quality-history.md documents.json documents.md
           git add -- auto-state.json
+          git add -- queue-health.json queue-health.md
           if [[ -f .pilot/daily-digests.json ]]; then
             cp .pilot/daily-digests.json .
             git add -- daily-digests.json
