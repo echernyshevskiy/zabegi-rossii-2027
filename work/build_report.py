@@ -301,3 +301,5 @@ print({ 'records': len(records), 'road': sum(r['kind']=='A' for r in records), '
         'known_distances':sum(bool(r['km']) for r in records),
         'distance_ids':sum(len(r['distances']) for r in catalog['races']), 'size':output.stat().st_size })
 
+
+raise RuntimeError('Intentional failure for dispatched build verification')
