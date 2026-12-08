@@ -1,0 +1,4 @@
+# Only needed for work/prepare_font.py, never for the normal calendar build.
+fonttools[woff]==4.69.1
+brotli==1.2.1
+zopfli==0.4.3
