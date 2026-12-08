@@ -82,9 +82,21 @@ jobs:
             printf 'Решение владельца из #%s.\n\nID находок:\n' "$ISSUE_NUMBER"
             sed 's/^/- `/; s/$/`/' .pilot/selected-review-ids.txt
             printf '\nРевизии подставлены из последней очереди.\n\nЧто проверить владельцу: выбранные ID и решения соответствуют вашему комментарию; календарь этим PR не меняется. Дождитесь четырёх зелёных проверок. Слияние выполняет владелец.\n'
+            printf '\nПостоянная задача очереди остаётся открытой после слияния этого PR.\n'
           } > .pilot/decision-pr-body.md
           url="$(gh pr create --base main --head "$branch" \
             --title "Решения по очереди из задачи #$ISSUE_NUMBER" \
             --body-file .pilot/decision-pr-body.md)"
+          PR_URL="$url" python - <<'PY'
+          import json
+          import os
+          import subprocess
+
+          references = json.loads(subprocess.check_output([
+              'gh', 'pr', 'view', os.environ['PR_URL'], '--json', 'closingIssuesReferences'
+          ]))['closingIssuesReferences']
+          if references:
+              raise ValueError('PR связан с автозакрытием задачи. Не сливайте его: задача очереди должна оставаться открытой.')
+          PY
           created="$(gh pr view "$url" --json createdAt --jq .createdAt)"
           printf '[PR решений, готовый к проверке](%s)\nСоздан: %s\n' "$url" "$created" >> "$GITHUB_STEP_SUMMARY"

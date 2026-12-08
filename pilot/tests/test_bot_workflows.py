@@ -4,6 +4,7 @@ import json
 from pathlib import Path
 import re
 import os
+import subprocess
 import tempfile
 import textwrap
 from unittest import TestCase
@@ -97,6 +98,28 @@ class BotWorkflowContractTests(TestCase):
         self.assertIn('gh pr ready "$prior"', self.sources['source-pilot.yml'])
         for name in ('build-test-pr.yml', 'validate-catalog-pr.yml'):
             self.assertIn('ready_for_review', self.sources[name])
+
+    def test_decision_workflow_cannot_close_the_permanent_review_issue(self):
+        source = self.sources['review-decisions.yml']
+        self.assertNotIn('issues: write', source)
+        self.assertNotRegex(source, r'(?i)\bgh\s+issue\s+close\b|closeIssue')
+        self.assertNotRegex(source, r'(?i)\b(?:close[sd]?|fix(?:es|ed)?|resolve[sd]?)\s*:?\s+(?:#|https://github\.com/|[\w.-]+/[\w.-]+#)')
+
+    def test_actual_pr_guard_rejects_closing_links_and_api_failures(self):
+        source = self.sources['review-decisions.yml']
+        script = textwrap.dedent(source.split('PR_URL="$url" python - <<\'PY\'\n', 1)[1].split('\n          PY', 1)[0])
+        url = 'https://github.com/owner/repo/pull/42'
+        with patch.dict(os.environ, {'PR_URL': url}):
+            with patch('subprocess.check_output', return_value=b'{"closingIssuesReferences":[]}') as api:
+                exec(compile(script, 'permanent-issue-guard', 'exec'), {})
+            api.assert_called_once_with(['gh', 'pr', 'view', url, '--json', 'closingIssuesReferences'])
+            for response in ({'closingIssuesReferences': [{'number': 41}]}, {}):
+                with patch('subprocess.check_output', return_value=json.dumps(response).encode()):
+                    with self.assertRaises((ValueError, KeyError)):
+                        exec(compile(script, 'permanent-issue-guard', 'exec'), {})
+            with patch('subprocess.check_output', side_effect=subprocess.CalledProcessError(1, 'gh')):
+                with self.assertRaises(subprocess.CalledProcessError):
+                    exec(compile(script, 'permanent-issue-guard', 'exec'), {})
 
     def test_issue_write_is_isolated_to_source_unavailability_job(self):
         source = self.sources['source-pilot.yml']
