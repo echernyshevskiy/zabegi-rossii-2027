@@ -38,6 +38,7 @@ jobs:
           git fetch --no-tags origin refs/heads/pilot/review-state
           git show FETCH_HEAD:queue.json > .pilot/queue.json
       - name: Create revision-bound decisions
+        id: decisions
         env:
           REVIEW_COMMENT: ${{ github.event.comment.body }}
           ISSUE_URL: ${{ github.event.comment.html_url }}
@@ -46,8 +47,14 @@ jobs:
             --decisions pilot/review_decisions.json --comment "$REVIEW_COMMENT" \
             --issue-url "$ISSUE_URL" --selected .pilot/selected-review-ids.txt
           git diff --check -- pilot/review_decisions.json
-          git diff --exit-code --quiet -- pilot/review_decisions.json && exit 1 || test "$?" -eq 1
+          if git diff --quiet -- pilot/review_decisions.json; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+            echo 'Решение уже записано в main для текущих ревизий. Новый PR не требуется.' >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
       - name: Open a decision PR for the owner
+        if: steps.decisions.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
