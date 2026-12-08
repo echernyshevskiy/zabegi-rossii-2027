@@ -70,6 +70,25 @@ class PullRequestStatusReporting(TestCase):
             with self.assertRaises(subprocess.CalledProcessError):
                 exec(compile(self.data_script, str(WORKFLOW), 'exec'), {})
 
+    def test_rerun_replaces_previous_success_with_pending_then_the_real_failure(self):
+        statuses = {}
+        def api(command, **kwargs):
+            payload = json.loads(kwargs['input'])
+            statuses[(command[4], payload['context'])] = payload['state']
+        def execute(**env):
+            with patch.dict('os.environ', dict(self.env, **env), clear=True), patch('subprocess.run', side_effect=api):
+                exec(compile(self.data_script, str(WORKFLOW), 'exec'), {})
+        execute(OUTCOME='success', REGISTRATION_OUTCOME='success', COURSES_OUTCOME='success')
+        self.assertEqual(set(statuses.values()), {'success'})
+        execute(PR_STATUS_PHASE='pending')
+        self.assertEqual(set(statuses.values()), {'pending'})
+        execute(OUTCOME='success', REGISTRATION_OUTCOME='failure', COURSES_OUTCOME='success')
+        self.assertEqual(statuses[(f'repos/owner/repo/statuses/{SHA}', CONTEXTS[1])], 'failure')
+        new_sha = 'b' * 40
+        execute(PR_SHA=new_sha, PR_STATUS_PHASE='pending')
+        self.assertEqual(statuses[(f'repos/owner/repo/statuses/{SHA}', CONTEXTS[1])], 'failure')
+        self.assertTrue(all(statuses[(f'repos/owner/repo/statuses/{new_sha}', name)] == 'pending' for name in CONTEXTS))
+
     def test_head_code_has_read_only_permissions_and_no_manual_check_runs_remain(self):
         build = self.source.split('  dispatched-build:\n', 1)[1].split('  report-dispatched-build:\n', 1)[0]
         self.assertIn('contents: read', build)
