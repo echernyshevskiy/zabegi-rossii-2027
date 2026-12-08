@@ -41,7 +41,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR_SHA: ${{ steps.revision.outputs.sha }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          CHECK_BUILD: ${{ github.event_name == 'workflow_dispatch' && 'yes' || 'no' }}
           DATA_CHANGED: ${{ steps.revision.outputs.data_changed }}
         run: |
           mkdir -p .pilot
@@ -63,8 +62,6 @@ jobs:
           checks = [('Current catalogue prices', 'OUTCOME'),
                     ('Current registration status', 'REGISTRATION_OUTCOME'),
                     ('Current schedule and course facts', 'COURSES_OUTCOME')]
-          if phase == 'pending' and os.environ.get('CHECK_BUILD') == 'yes':
-              checks.append(('build-and-test', 'BUILD_RESULT'))
           for context, variable in checks:
               state = 'success' if phase == 'unchanged' else 'pending' if phase == 'pending' else 'success' if os.environ.get(variable) == 'success' else 'failure'
               payload = {'state': state, 'context': context, 'target_url': os.environ['RUN_URL']}
@@ -121,56 +118,3 @@ jobs:
       - name: Require current confirmation
         if: always() && steps.revision.outputs.data_changed != 'false' && (steps.prices.outcome != 'success' || steps.registration.outcome != 'success' || steps.courses.outcome != 'success')
         run: exit 1
-
-  dispatched-build:
-    if: github.event_name == 'workflow_dispatch'
-    needs: prices
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          ref: ${{ needs.prices.outputs.sha }}
-          persist-credentials: false
-      - uses: actions/setup-python@v7
-        with:
-          python-version: '3.12'
-      - run: python -m pip install -r requirements-pilot.txt
-      - run: python work/build_report.py --output dist/index.html
-      - run: python -m unittest discover -s work/tests
-      - run: python -m unittest discover -s pilot/tests
-      - run: node --test team/tests/*.test.cjs
-
-  report-dispatched-build:
-    if: always() && github.event_name == 'workflow_dispatch' && needs.prices.outputs.sha != ''
-    needs: [prices, dispatched-build]
-    runs-on: ubuntu-latest
-    timeout-minutes: 2
-    permissions:
-      statuses: write
-    steps:
-      # This job never checks out or executes code from the proposed branch.
-      - name: Report build result on the exact proposed commit
-        env:
-          GH_TOKEN: ${{ github.token }}
-          PR_SHA: ${{ needs.prices.outputs.sha }}
-          BUILD_RESULT: ${{ needs.dispatched-build.result }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          python - <<'PY'
-          import json
-          import os
-          import re
-          import subprocess
-
-          repo = os.environ['GITHUB_REPOSITORY']
-          sha = os.environ['PR_SHA']
-          if not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', repo) or not re.fullmatch(r'[0-9a-f]{40}', sha):
-              raise ValueError('Invalid repository or proposed commit')
-          state = 'success' if os.environ.get('BUILD_RESULT') == 'success' else 'failure'
-          payload = {'state': state, 'context': 'build-and-test', 'target_url': os.environ['RUN_URL']}
-          subprocess.run(['gh', 'api', '--method', 'POST', f'repos/{repo}/statuses/{sha}', '--input', '-'],
-                         input=json.dumps(payload), text=True, check=True, stdout=subprocess.DEVNULL)
-          PY

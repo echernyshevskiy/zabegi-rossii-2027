@@ -1,4 +1,4 @@
-"""Close bot drafts whose complete patch is included in a newer bot draft."""
+"""Close bot catalog PRs whose complete patch is included in a newer bot PR."""
 
 import argparse
 import json
@@ -14,10 +14,15 @@ def command(*args):
     return subprocess.check_output(args, text=True, encoding='utf-8', timeout=60)
 
 
-def bot_draft(pr):
-    return (pr['state'] == 'OPEN' and pr['isDraft'] and not pr['isCrossRepository']
+def bot_draft(pr, bot_login=None):
+    authors = {'app/github-actions', 'github-actions[bot]'}
+    if bot_login:
+        if not re.fullmatch(r'[a-z0-9][a-z0-9-]*\[bot\]', bot_login):
+            raise ValueError('Invalid catalog app identity')
+        authors.update({bot_login, 'app/' + bot_login.removesuffix('[bot]')})
+    return (pr['state'] == 'OPEN' and not pr['isCrossRepository']
             and pr['baseRefName'] == 'main' and pr['author']['is_bot']
-            and pr['author']['login'] in ('app/github-actions', 'github-actions[bot]')
+            and pr['author']['login'] in authors
             and re.fullmatch(r'pilot/(?:catalog|prices)-[0-9a-f]{64}', pr['headRefName']) is not None)
 
 
@@ -70,24 +75,25 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repo', required=True)
     parser.add_argument('--new-pr', required=True, type=int)
-    parser.add_argument('--apply', action='store_true', help='Close fully superseded bot drafts')
+    parser.add_argument('--bot-login', help='The configured catalog app login, ending in [bot]')
+    parser.add_argument('--apply', action='store_true', help='Close fully superseded bot PRs')
     args = parser.parse_args()
     view = lambda number: json.loads(command('gh', 'pr', 'view', str(number), '--repo', args.repo,
                                              '--json', PR_FIELDS))
     newer = view(args.new_pr)
-    if not bot_draft(newer):
-        raise ValueError('The replacement must be an open bot draft in this repository')
+    if not bot_draft(newer, args.bot_login):
+        raise ValueError('The replacement must be an open catalog bot PR in this repository')
     command('git', 'fetch', '--no-tags', 'origin', 'main')
     replacement = patch(newer)
     candidates = json.loads(command('gh', 'pr', 'list', '--repo', args.repo, '--base', 'main',
                                     '--state', 'open', '--limit', '100', '--json', PR_FIELDS))
     for older in candidates:
-        if older['number'] >= newer['number'] or not bot_draft(older):
+        if older['number'] >= newer['number'] or not bot_draft(older, args.bot_login):
             continue
         if not included_patch(patch(older), replacement):
             continue
         current, latest = view(older['number']), view(newer['number'])
-        if (not bot_draft(current) or not bot_draft(latest)
+        if (not bot_draft(current, args.bot_login) or not bot_draft(latest, args.bot_login)
                 or current['headRefOid'] != older['headRefOid'] or latest['headRefOid'] != newer['headRefOid']):
             raise ValueError('A pull request changed before supersession')
         if args.apply:

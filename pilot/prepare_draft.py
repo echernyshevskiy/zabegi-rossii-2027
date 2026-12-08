@@ -133,7 +133,9 @@ def render_draft_body(proposed,run_url,queue):
         lines.extend(['',f'В таблице показано {shown} из {len(proposed)} изменений; полный список — в отчёте прогона.'])
     pending=sum(e['status']=='pending' for e in queue['entries'].values())
     base=run_url.partition('/actions/runs/')[0] if '/actions/runs/' in run_url else ''
-    lines.extend(['',f'В очереди остаётся вопросов: {pending}. Они не включены в этот PR автоматически.'])
+    lines.extend(['',f'В очереди остаётся вопросов: {pending}. Они не включены в этот PR автоматически.',
+                  '', 'Что проверить владельцу: изменения в таблице и ссылки на источники; '
+                  'перед слиянием дождитесь четырёх зелёных проверок. Слияние выполняет владелец.'])
     if safe_link(run_url):lines.extend(['',f'[Прогон и полные доказательства]({safe_link(run_url)})'])
     if safe_link(base):
         lines.extend(['',f'[Очередь]({base}/blob/pilot/review-state/README.md) · '

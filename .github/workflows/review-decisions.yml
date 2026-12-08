@@ -5,9 +5,8 @@ on:
     types: [created]
 
 permissions:
-  contents: write
+  contents: read
   issues: read
-  pull-requests: write
 
 jobs:
   propose:
@@ -15,10 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      contents: write
+      contents: read
       issues: read
-      pull-requests: write
-      actions: write
     steps:
       - uses: actions/checkout@v7
         with:
@@ -58,26 +55,36 @@ jobs:
           else
             echo 'changed=true' >> "$GITHUB_OUTPUT"
           fi
+      - name: Create a repository-scoped app token
+        id: app-token
+        if: steps.decisions.outputs.changed == 'true'
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ secrets.ZABEGI_APP_ID }}
+          private-key: ${{ secrets.ZABEGI_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+          permission-issues: read
       - name: Open a decision PR for the owner
         if: steps.decisions.outputs.changed == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
         run: |
           branch="pilot/review-decision-$GITHUB_RUN_ID"
           git switch -c "$branch"
           git add -- pilot/review_decisions.json
-          git -c user.name='github-actions[bot]' \
-              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-              commit -m 'Propose owner review decisions'
-          gh auth setup-git
+          python -m pilot.bot_identity
+          git commit -m 'Предложить решения владельца по очереди'
           git push origin "HEAD:refs/heads/$branch"
           {
             printf 'Решение владельца из #%s.\n\nID находок:\n' "$ISSUE_NUMBER"
             sed 's/^/- `/; s/$/`/' .pilot/selected-review-ids.txt
-            printf '\nРевизии подставлены из последней очереди. Слияние выполняет владелец.\n'
+            printf '\nРевизии подставлены из последней очереди.\n\nЧто проверить владельцу: выбранные ID и решения соответствуют вашему комментарию; календарь этим PR не меняется. Дождитесь четырёх зелёных проверок. Слияние выполняет владелец.\n'
           } > .pilot/decision-pr-body.md
-          url="$(gh pr create --base main --head "$branch" --draft \
+          url="$(gh pr create --base main --head "$branch" \
             --title "Решения по очереди из задачи #$ISSUE_NUMBER" \
             --body-file .pilot/decision-pr-body.md)"
-          gh workflow run validate-catalog-pr.yml --ref main -f "pr_number=${url##*/}"
+          created="$(gh pr view "$url" --json createdAt --jq .createdAt)"
+          printf '[PR решений, готовый к проверке](%s)\nСоздан: %s\n' "$url" "$created" >> "$GITHUB_STEP_SUMMARY"

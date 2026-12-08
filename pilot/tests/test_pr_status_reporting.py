@@ -21,7 +21,6 @@ class PullRequestStatusReporting(TestCase):
     def setUp(self):
         self.source = WORKFLOW.read_text(encoding='utf-8')
         self.data_script = script(self.source, "cat > .pilot/report-pr-status.py <<'PY'\n")
-        self.build_script = script(self.source, "python - <<'PY'\n")
         self.env = {'GITHUB_REPOSITORY': 'owner/repo', 'PR_SHA': SHA,
                     'PR_STATUS_PHASE': 'complete', 'RUN_URL': 'https://github.com/owner/repo/actions/runs/1'}
 
@@ -34,10 +33,10 @@ class PullRequestStatusReporting(TestCase):
             self.assertTrue(call.kwargs['check'])
         return [json.loads(call.kwargs['input']) for call in calls]
 
-    def test_begin_marks_exact_head_pending_and_manual_build_also_pending(self):
+    def test_begin_marks_only_owned_data_contexts_pending(self):
         for build in ('no', 'yes'):
             result = self.report(PR_STATUS_PHASE='pending', CHECK_BUILD=build)
-            self.assertEqual([r['context'] for r in result], CONTEXTS + (['build-and-test'] if build == 'yes' else []))
+            self.assertEqual([r['context'] for r in result], CONTEXTS)
             self.assertTrue(all(r['state'] == 'pending' for r in result))
             self.assertTrue(all(r['target_url'] == self.env['RUN_URL'] for r in result))
 
@@ -62,11 +61,12 @@ class PullRequestStatusReporting(TestCase):
             result = self.report(OUTCOME=outcome, REGISTRATION_OUTCOME=outcome, COURSES_OUTCOME=outcome)
             self.assertTrue(all(r['state'] == 'failure' for r in result))
 
-    def test_only_successful_build_publishes_success(self):
-        for outcome in ('success', 'failure', 'cancelled', 'skipped', ''):
-            result = self.report(self.build_script, BUILD_RESULT=outcome)
-            self.assertEqual(result[0]['context'], 'build-and-test')
-            self.assertEqual(result[0]['state'], 'success' if outcome == 'success' else 'failure')
+    def test_data_workflow_never_posts_a_build_result(self):
+        self.assertNotIn('build-and-test', self.source)
+        self.assertNotIn('dispatched-build', self.source)
+        for phase in ('pending', 'complete', 'unchanged'):
+            result = self.report(PR_STATUS_PHASE=phase, DATA_CHANGED='false', CHECK_BUILD='yes', BUILD_RESULT='success')
+            self.assertEqual([r['context'] for r in result], CONTEXTS)
 
     def test_bad_head_repository_or_phase_is_rejected_before_api_call(self):
         for env in ({'PR_SHA': 'main'}, {'PR_SHA': SHA + ';anything'},
@@ -103,14 +103,11 @@ class PullRequestStatusReporting(TestCase):
     def test_head_code_has_read_only_permissions_and_no_manual_check_runs_remain(self):
         self.assertIn('  pull_request_target:', self.source)
         self.assertNotIn('  pull_request:', self.source)
-        trusted = self.source.split('  dispatched-build:\n', 1)[0]
-        self.assertIn('ref: ${{ github.workflow_sha }}', trusted)
-        self.assertNotIn('ref: ${{ steps.revision.outputs.sha }}', trusted)
-        build = self.source.split('  dispatched-build:\n', 1)[1].split('  report-dispatched-build:\n', 1)[0]
+        self.assertIn('ref: ${{ github.workflow_sha }}', self.source)
+        self.assertNotIn('ref: ${{ steps.revision.outputs.sha }}', self.source)
+        build = (WORKFLOW.parent / 'build-test-pr.yml').read_text(encoding='utf-8')
         self.assertIn('contents: read', build)
         self.assertNotIn('write', build)
-        reporter = self.source.split('  report-dispatched-build:\n', 1)[1]
-        self.assertIn('statuses: write', reporter)
-        self.assertNotIn('uses: actions/checkout', reporter)
+        self.assertIn('statuses: write', self.source)
         self.assertNotIn('/check-runs', self.source)
         self.assertNotIn('checks: write', self.source)

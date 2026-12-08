@@ -32,6 +32,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: main
           persist-credentials: false
       - uses: actions/setup-python@v7
         with:
@@ -129,6 +130,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: main
           persist-credentials: false
       - uses: actions/setup-python@v7
         with:
@@ -148,14 +150,31 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
-      contents: write
+      contents: read
     steps:
       - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - name: Create a queue-only app token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ secrets.ZABEGI_APP_ID }}
+          private-key: ${{ secrets.ZABEGI_APP_PRIVATE_KEY }}
+          permission-contents: write
+      - name: Configure app commit identity
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+        run: python -m pilot.bot_identity
       - uses: actions/download-artifact@v6
         with:
           name: source-pilot-report
           path: .pilot
       - name: Save the queue independently of the catalog
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
         run: |
           ref=refs/heads/pilot/review-state
           main="$(git ls-remote --heads origin refs/heads/main | cut -f1)"
@@ -197,8 +216,7 @@ jobs:
             fi
           fi
           if ! git diff --cached --quiet; then
-            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-              commit -m 'Update catalog review queue'
+            git commit -m 'Обновить очередь вопросов календаря'
             git push origin "HEAD:$ref"
           fi
           printf '[Последняя очередь решений](%s/%s/tree/pilot/review-state)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" >> "$GITHUB_STEP_SUMMARY"
@@ -217,6 +235,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: main
           persist-credentials: false
       - uses: actions/setup-python@v7
         with:
@@ -232,13 +251,13 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 8
     permissions:
-      contents: write
-      pull-requests: write
-      actions: write
+      contents: read
     steps:
       - uses: actions/checkout@v7
         with:
+          ref: main
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
@@ -246,22 +265,34 @@ jobs:
         with:
           name: source-pilot-report
           path: .pilot
-      - name: Open or locate a draft pull request
+      - name: Create a catalog PR app token
+        id: app-token
+        uses: actions/create-github-app-token@v3
+        with:
+          app-id: ${{ secrets.ZABEGI_APP_ID }}
+          private-key: ${{ secrets.ZABEGI_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - name: Open or locate a ready pull request
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
           DRAFT_ID: ${{ needs.compare.outputs.draft_id }}
         run: |
           [[ "$DRAFT_ID" =~ ^[0-9a-f]{64}$ ]]
+          python -m pilot.bot_identity
           branch="pilot/catalog-$DRAFT_ID"
           prior="$(gh pr list --base main --head "$branch" --state all --json url --jq '.[0].url // empty')"
           if [[ -z "$prior" ]]; then
             prior="$(gh pr list --base main --head "pilot/prices-$DRAFT_ID" --state all --json url --jq '.[0].url // empty')"
           fi
           if [[ -n "$prior" ]]; then
-            printf '[Уже есть черновик по этим правкам](%s)\n' "$prior" >> "$GITHUB_STEP_SUMMARY"
-            if [[ "$(gh pr view "$prior" --json state,isDraft --jq '.state == "OPEN" and .isDraft')" == true ]]; then
-              gh workflow run validate-catalog-pr.yml --ref main -f "pr_number=${prior##*/}"
-              python -m pilot.superseded_drafts --repo "$GITHUB_REPOSITORY" --new-pr "${prior##*/}" --apply >> "$GITHUB_STEP_SUMMARY"
+            printf '[Уже есть PR по этим правкам](%s)\n' "$prior" >> "$GITHUB_STEP_SUMMARY"
+            if [[ "$(gh pr view "$prior" --json state --jq .state)" == OPEN ]]; then
+              if [[ "$(gh pr view "$prior" --json isDraft --jq .isDraft)" == true ]]; then
+                gh pr ready "$prior"
+              fi
+              python -m pilot.superseded_drafts --repo "$GITHUB_REPOSITORY" --new-pr "${prior##*/}" --bot-login "${APP_SLUG}[bot]" --apply >> "$GITHUB_STEP_SUMMARY"
             fi
             exit 0
           fi
@@ -281,12 +312,11 @@ jobs:
             git diff --check -- work/race_details.json work/races.txt
             python work/build_report.py --output .pilot/validated-catalog.html
             git add -- work/race_details.json work/races.txt
-            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-              commit -m 'Предложить проверенные изменения календаря'
+            git commit -m 'Предложить проверенные изменения календаря'
             git push origin "HEAD:refs/heads/$branch"
           fi
-          url="$(gh pr create --base main --head "$branch" --draft \
+          url="$(gh pr create --base main --head "$branch" \
             --title 'Пилот: проверенные изменения календаря' --body-file .pilot/draft-body.md)"
-          printf '[Черновик правок](%s)\n' "$url" >> "$GITHUB_STEP_SUMMARY"
-          gh workflow run validate-catalog-pr.yml --ref main -f "pr_number=${url##*/}"
-          python -m pilot.superseded_drafts --repo "$GITHUB_REPOSITORY" --new-pr "${url##*/}" --apply >> "$GITHUB_STEP_SUMMARY"
+          created="$(gh pr view "$url" --json createdAt --jq .createdAt)"
+          printf '[PR правок, готовый к проверке](%s)\nСоздан: %s\n' "$url" "$created" >> "$GITHUB_STEP_SUMMARY"
+          python -m pilot.superseded_drafts --repo "$GITHUB_REPOSITORY" --new-pr "${url##*/}" --bot-login "${APP_SLUG}[bot]" --apply >> "$GITHUB_STEP_SUMMARY"
