@@ -258,6 +258,14 @@ const TeamRead=(()=>{
       // Один микротакт объединяет быстрые нажатия; долговечной/офлайн-очереди нет.
       Promise.resolve().then(()=>{operation.scheduled=false;sendOperation(operation);});
     }
+    function waitForBusy(signal,ms) {
+      return new Promise((resolve,reject)=>{
+        if (signal.aborted) {reject(Error('abort'));return;}
+        const abort=()=>{clearTimer(timer);reject(Error('abort'));};
+        const timer=setTimer(()=>{signal.removeEventListener('abort',abort);resolve();},ms);
+        signal.addEventListener('abort',abort,{once:true});
+      });
+    }
     function write(mark,{retry=false}={}) {
       if (!endpoint||!key||writing) return Promise.resolve(false);
       if (!positive(mark.raceId)||!['хочу','купил'].includes(mark.kind)||!['поставить','снять'].includes(mark.state)||
@@ -298,15 +306,28 @@ const TeamRead=(()=>{
       let success=false,again=false,fallback=false,timing;
       notify();
       try {
-        const response=await fetcher(endpoint,{method:'POST',mode:'cors',credentials:'omit',redirect:'follow',cache:'no-store',
-          headers:{'Content-Type':'text/plain;charset=UTF-8'},body:operation.body,signal:activeController.signal});
-        if (!response.ok) throw Error('http');
-        const data=await response.json();
-        if (epoch!==generation||operations.get(name)!==operation) return;
+        let data;
+        for (let attempt=0;;attempt++) {
+          if (activeController.signal.aborted) throw Error('abort');
+          const response=await fetcher(endpoint,{method:'POST',mode:'cors',credentials:'omit',redirect:'follow',cache:'no-store',
+            headers:{'Content-Type':'text/plain;charset=UTF-8'},body:operation.body,signal:activeController.signal});
+          if (!response.ok) throw Error('http');
+          data=await response.json();
+          if (epoch!==generation||operations.get(name)!==operation) return;
+          // Только явный отказ busy: не более двух повторов с тем же телом/UUID.
+          // Задержки входят в общий дедлайн 20 секунд; сетевой сбой сам не повторяется.
+          if (data?.protocol==='team-marks-v1'&&data.ok===false&&data.error==='busy'&&attempt<2) {
+            operation.message='Хранилище занято. Ждём сохранения…';notify();
+            await waitForBusy(activeController.signal,500*(attempt+1));
+            operation.message='Сохраняется…';
+            continue;
+          }
+          break;
+        }
         if (data?.ok===false&&['invalid_key','inactive'].includes(data.error)) {revoke(data.error);fallback=true;}
         else {
           if (!data?.ok) {
-            const storageMessages={mark_limit:'Достигнут предел 150 отметок. Снимите ненужную отметку и нажмите «Повторить».',
+            const storageMessages={busy:'Хранилище занято. Не удалось сохранить; нажмите «Повторить».',mark_limit:'Достигнут предел 150 отметок. Снимите ненужную отметку и нажмите «Повторить».',
               fast_backlog:'Журнал ожидает переноса в таблицу. Подождите минуту и нажмите «Повторить».',
               fast_full:'Быстрое хранилище заполнено. Сообщите владельцу: доступен возврат в режим таблицы.'};
             operation.message=storageMessages[data?.error]||(data?.error==='rate_limit'?'Не удалось сохранить. Подождите минуту и повторите.':
