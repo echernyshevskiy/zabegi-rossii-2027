@@ -1,0 +1,398 @@
+{
+  "reviewed_on": "2026-12-08",
+  "base_sha": "39e125d",
+  "sources": [
+    {
+      "source": "myrace-70",
+      "race": "Шоколадный трейл",
+      "url": "https://myrace.info/events/2262",
+      "checked_at": "2026-12-08T18:07:12.292715+00:00",
+      "sha256": "00e1d35f3423db98edc0f39b869b36b8a65884c71cc5611f71c0b917b37e1ea1"
+    },
+    {
+      "source": "regulation-123",
+      "race": "Кисловодский марафон KAVKAZ.RUN",
+      "url": "https://reg.russiarunning.com/file/0b852a33-61c2-43c3-bd36-caa9fa061e48/%D0%9A%D0%B8%D1%81%D0%BB%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D0%BA%20%D0%BF%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%202027.pdf/download",
+      "checked_at": "2026-12-08T18:07:12.404418+00:00",
+      "sha256": "6a91a83be0d9222feacde7bb701c309da3ea223e07075a733972c86281204f68"
+    },
+    {
+      "source": "regulation-16",
+      "race": "Майская гроза",
+      "url": "https://reg.russiarunning.com/file/e0b1da04-0be3-4e41-b7c9-8f72b0603324/1_Polozhenie_Maiskaya_groza_2027.pdf/download",
+      "checked_at": "2026-12-08T18:07:13.304124+00:00",
+      "sha256": "f0b3fe299a33340c38c5ca17d48d93fb3d45953df1981da4b3808f396d335ef9"
+    },
+    {
+      "source": "regulation-42",
+      "race": "Трейл «Шигирский идол»",
+      "url": "https://reg.russiarunning.com/file/775720f0-9301-4a58-b3aa-42b9ee9e8446/6_Polozhenie_Shigirskiy_idol_2027.pdf/download",
+      "checked_at": "2026-12-08T18:07:13.494869+00:00",
+      "sha256": "d463148f2da5efc0c44fbb013fd81012d0e2bf5efdf870b5a00a319eaa40e521"
+    },
+    {
+      "source": "regulation-56",
+      "race": "Петербургский марафон «Пушкин — Петербург»",
+      "url": "https://reg.russiarunning.com/file/c51183f8-4c9c-4781-a930-d5bba137a5d4/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%202027.pdf/download",
+      "checked_at": "2026-12-08T18:07:13.677222+00:00",
+      "sha256": "246d68420f52c8223e419a41abd3b78d3fc1c8aeeda51b7626db5d9f308fb012"
+    },
+    {
+      "source": "russiarunning-10",
+      "race": "Бештаугорский Крест",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BeshtaugorskiyKrest2027",
+      "checked_at": "2026-12-08T18:07:14.302032+00:00",
+      "sha256": "e9a664a9f16d6aa8acbadf22a9f9b9506c7d1ce6ead5a72f8aaf76e41389c88e"
+    },
+    {
+      "source": "russiarunning-113",
+      "race": "Зимний забег DAGRUN",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZimniyzabegDAGRUN2027",
+      "checked_at": "2026-12-08T18:07:14.309867+00:00",
+      "sha256": "fec8a6fb2dd7037ef32bf1a778bcc083e8f9a3b1f2c757533ea005ec8af49f21"
+    },
+    {
+      "source": "russiarunning-119",
+      "race": "Марафон «Алые паруса»",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SCARLETSAILS2027",
+      "checked_at": "2026-12-08T18:07:14.316804+00:00",
+      "sha256": "60d3002d4cd3b3c2346d7cd9c80d95aa806de3d77197d6cf8d467e7cf99530cb"
+    },
+    {
+      "source": "russiarunning-123",
+      "race": "Кисловодский марафон KAVKAZ.RUN",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KislovodskiymarafonKAVKAZRUN2027",
+      "checked_at": "2026-12-08T18:07:14.325289+00:00",
+      "sha256": "6608ee09b7c913ead1689d31c1c6386d007ce4a809a825d3fd43a0b6c423a3aa"
+    },
+    {
+      "source": "russiarunning-16",
+      "race": "Майская гроза",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZABEGMAYSKAYaGROZA202725042027",
+      "checked_at": "2026-12-08T18:07:14.332901+00:00",
+      "sha256": "cc29d382e033c4a57529206f86a4cadfcb9a0170f5a10dfa47c12b8419ac12fb"
+    },
+    {
+      "source": "russiarunning-37",
+      "race": "Ночной полумарафон «Серые ночи»",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoypolumarafonSERYENOChI2027",
+      "checked_at": "2026-12-08T18:07:14.339445+00:00",
+      "sha256": "4b295c4a6f1d5aeca265cfba363d5b0cd390979d8bd507d8f02b8dd00449c46c"
+    },
+    {
+      "source": "russiarunning-42",
+      "race": "Трейл «Шигирский идол»",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TreylShigirskiyidol2027",
+      "checked_at": "2026-12-08T18:07:14.345609+00:00",
+      "sha256": "2191307e114a4d61e4921d5fe2352457476fd73c37cfeeb932c104d90f538c88"
+    },
+    {
+      "source": "russiarunning-56",
+      "race": "Петербургский марафон «Пушкин — Петербург»",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=100yPeterburgskiyMarafonPushkinPeterburg",
+      "checked_at": "2026-12-08T18:07:14.352801+00:00",
+      "sha256": "591c69632394938b71e5bbe8f73311a628ea48dfe0afd92c9d101a1394cdd9fd"
+    },
+    {
+      "source": "russiarunning-89",
+      "race": "Vladivostok Ice Run",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ICERUN27",
+      "checked_at": "2026-12-08T18:07:14.359858+00:00",
+      "sha256": "43c4bba658dd2148676ab1050dc0e55319443666a111449fdcc00c7d4ae6d2e2"
+    },
+    {
+      "source": "russiarunning-9",
+      "race": "Сириус Автодром",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SiriusAutodrom2027",
+      "checked_at": "2026-12-08T18:07:14.366751+00:00",
+      "sha256": "959d71085f48570e89ba662a4ae4b8228dd7d90278cc9fa28918e25e18907dfb"
+    },
+    {
+      "source": "toplist-125",
+      "race": "DEBUT Backyard Ultra",
+      "url": "https://toplist.run/race/debut-2027-2026",
+      "checked_at": "2026-12-08T18:07:14.374581+00:00",
+      "sha256": "698299cba3e9911c481f88ca3afdf4bd17fc588ed388636ded83ba5cf0dc4848"
+    },
+    {
+      "source": "toplist-131",
+      "race": "Кунтаг Ультра Трейл",
+      "url": "https://toplist.run/race/kuntag-ultra-treil-2027",
+      "checked_at": "2026-12-08T18:07:14.428784+00:00",
+      "sha256": "45ecae1d6a89c6b880a7dd34d1df1d07d24335b755ce1e3693577d1b8ab25055"
+    },
+    {
+      "source": "toplist-132",
+      "race": "Закатная миля",
+      "url": "https://toplist.run/race/zakatnaya-milya-2027",
+      "checked_at": "2026-12-08T18:07:14.480360+00:00",
+      "sha256": "e470983092003501240d9de00866c5ae0769bfb136fd473af766ca30f081117e"
+    },
+    {
+      "source": "toplist-134",
+      "race": "Золотая верста",
+      "url": "https://toplist.run/race/treil-zolotaya-versta-2027",
+      "checked_at": "2026-12-08T18:07:14.520976+00:00",
+      "sha256": "1dc388c64fe73861cce56ab38050ee02fb3ecfc103be11e7f28523715b4892cf"
+    },
+    {
+      "source": "toplist-139",
+      "race": "Сосновый рай",
+      "url": "https://toplist.run/race/sosnovyi-rai-2027-2026",
+      "checked_at": "2026-12-08T18:07:14.569576+00:00",
+      "sha256": "aa83383f0feeaf966d2bda146ffb2fd7bb07b361dd5bb94ac56c1962ce8511f2"
+    }
+  ],
+  "complete_documents": [
+    {
+      "source": "russiarunning-123",
+      "url": "https://reg.russiarunning.com/file/0b852a33-61c2-43c3-bd36-caa9fa061e48/%D0%9A%D0%B8%D1%81%D0%BB%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D0%BA%20%D0%BF%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%202027.pdf/download",
+      "sha256": "6a91a83be0d9222feacde7bb701c309da3ea223e07075a733972c86281204f68",
+      "complete": true,
+      "extracted_text_chars": 30442
+    },
+    {
+      "source": "russiarunning-16",
+      "url": "https://reg.russiarunning.com/file/e0b1da04-0be3-4e41-b7c9-8f72b0603324/1_Polozhenie_Maiskaya_groza_2027.pdf/download",
+      "sha256": "f0b3fe299a33340c38c5ca17d48d93fb3d45953df1981da4b3808f396d335ef9",
+      "complete": true,
+      "extracted_text_chars": 9679
+    },
+    {
+      "source": "russiarunning-37",
+      "url": "https://reg.russiarunning.com/file/5663f5dd-a302-4764-98ff-43bd30f27e30/5_Polozhenie_Seryye_nochi_2027.pdf/download",
+      "sha256": "9626ff1631ab74dd7711e4ad0c0b13d643ea4ac14a941b3ff1ebbb46c7f41451",
+      "complete": true,
+      "extracted_text_chars": 10566
+    },
+    {
+      "source": "russiarunning-42",
+      "url": "https://reg.russiarunning.com/file/775720f0-9301-4a58-b3aa-42b9ee9e8446/6_Polozhenie_Shigirskiy_idol_2027.pdf/download",
+      "sha256": "d463148f2da5efc0c44fbb013fd81012d0e2bf5efdf870b5a00a319eaa40e521",
+      "complete": true,
+      "extracted_text_chars": 10935
+    },
+    {
+      "source": "russiarunning-56",
+      "url": "https://reg.russiarunning.com/file/c51183f8-4c9c-4781-a930-d5bba137a5d4/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%202027.pdf/download",
+      "sha256": "246d68420f52c8223e419a41abd3b78d3fc1c8aeeda51b7626db5d9f308fb012",
+      "complete": true,
+      "extracted_text_chars": 34322
+    }
+  ],
+  "additional_sources": [
+    {
+      "key": "debut-document",
+      "url": "https://docs.google.com/document/d/1zj49t7cdlPnnPcWeke_iv8UfpstpEaTgTVErMD8twLw/export?format=txt",
+      "bytes": 38415,
+      "sha256": "997c2c0eaa41e86f7cf7e67fc8f854cb0acab93191c9474646888c17d57b7a87"
+    },
+    {
+      "key": "kuntag-document",
+      "url": "https://cloud-api.yandex.net/v1/disk/public/resources/download?public_key=https%3A%2F%2Fdisk.yandex.ru%2Fi%2FF09FSXaU-_0KGw",
+      "error": "HTTP Error 404: NOT FOUND"
+    },
+    {
+      "key": "mile-document",
+      "url": "https://cloud-api.yandex.net/v1/disk/public/resources?public_key=https%3A%2F%2Fdisk.yandex.ru%2Fd%2FDUy42CMU4POTag",
+      "bytes": 8308,
+      "sha256": "feb121f3377ea9036c4ba3b210a9595ae8a93689bfc9d3870f8ba5526b3b9079"
+    },
+    {
+      "key": "versta-rules",
+      "url": "https://souz-svobod.ru/rules",
+      "bytes": 8534,
+      "sha256": "02f819825bfbd7fe7ee8762bd54976ff55a288ab4b6cddf1ecda1fa6d81c28eb"
+    },
+    {
+      "key": "kazan-primary",
+      "url": "https://events.run-rus.com/event/kazanmarathon2027",
+      "error": "The read operation timed out"
+    }
+  ],
+  "failed_attempts": [
+    {
+      "key": "russiarunning-10-rules-0",
+      "url": "https://reg.russiarunning.com/file/2748e982-2a32-40d3-aed3-b0106ae7e346/10.04.2026%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%91%D0%B5%D1%88%D1%82%D0%B0%D1%83%20%D0%9A%D1%80%D0%B5%D1%81%D1%82%2027%20.pdf/download",
+      "error": "The read operation timed out"
+    },
+    {
+      "key": "russiarunning-113-rules-0",
+      "url": "https://reg.russiarunning.com/file/04521a54-f906-4a6a-90e3-bfaba2cda388/%D0%97%D0%B8%D0%BC%D0%BD%D0%B8%D0%B9%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3%202027%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B5%20%D1%81%20%D0%BF%D1%80%D0%B0%D0%B2%D0%BA%D0%B0%D0%BC%D0%B8%20%D0%BE%D1%82%20%D0%90%D0%BD%D0%BD%D1%8B.docx/download",
+      "error": "The read operation timed out"
+    },
+    {
+      "key": "russiarunning-89-rules-0",
+      "url": "https://reg.russiarunning.com/file/b5b9a839-8131-4c07-a4e7-408f3b447a2e/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%9B%D0%B5%D0%B4%D0%BE%D0%B2%D1%8B%D0%B8%CC%86_%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD_2027_%D1%81%D0%BA_%D0%B4%D0%BB%D1%8F_%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2_2610-2.pdf/download",
+      "error": "The read operation timed out"
+    },
+    {
+      "key": "russiarunning-9-rules-0",
+      "url": "https://reg.russiarunning.com/file/093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download",
+      "error": "The read operation timed out"
+    },
+    {
+      "key": "russiarunning-113-rules-0",
+      "url": "https://reg.russiarunning.com/file/04521a54-f906-4a6a-90e3-bfaba2cda388/%D0%97%D0%B8%D0%BC%D0%BD%D0%B8%D0%B9%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3%202027%20%D0%BD%D0%BE%D0%B2%D0%BE%D0%B5%20%D1%81%20%D0%BF%D1%80%D0%B0%D0%B2%D0%BA%D0%B0%D0%BC%D0%B8%20%D0%BE%D1%82%20%D0%90%D0%BD%D0%BD%D1%8B.docx/download",
+      "error": "curl: (56) Recv failure: Connection was reset\r\n",
+      "returncode": 56
+    },
+    {
+      "key": "russiarunning-89-rules-0",
+      "url": "https://reg.russiarunning.com/file/b5b9a839-8131-4c07-a4e7-408f3b447a2e/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%9B%D0%B5%D0%B4%D0%BE%D0%B2%D1%8B%D0%B8%CC%86_%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD_2027_%D1%81%D0%BA_%D0%B4%D0%BB%D1%8F_%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2_2610-2.pdf/download",
+      "error": "curl: (56) Recv failure: Connection was reset\r\n",
+      "returncode": 56
+    },
+    {
+      "key": "kuntag-document",
+      "url": "https://cloud-api.yandex.net/v1/disk/public/resources/download?public_key=https%3A%2F%2Fdisk.yandex.ru%2Fi%2FF09FSXaU-_0KGw",
+      "error": "HTTP Error 404: NOT FOUND"
+    },
+    {
+      "key": "kazan-primary",
+      "url": "https://events.run-rus.com/event/kazanmarathon2027",
+      "error": "The read operation timed out"
+    }
+  ],
+  "queue_replay": {
+    "1": {
+      "id": "113:course_changes:inventory russiarunning 113 s2 04f84e482e57",
+      "before": "pending",
+      "after": "pending",
+      "fresh": false
+    },
+    "2": {
+      "id": "89:lineup:event",
+      "before": "pending",
+      "after": "resolved",
+      "fresh": true
+    },
+    "3": {
+      "id": "89:slot_start:1km",
+      "before": "pending",
+      "after": "pending",
+      "fresh": true
+    },
+    "4": {
+      "id": "9:course_changes:inventory russiarunning 9 s3 f927971828ec",
+      "before": "pending",
+      "after": "pending",
+      "fresh": false
+    },
+    "5": {
+      "id": "9:lineup:event",
+      "before": "pending",
+      "after": "pending",
+      "fresh": true
+    },
+    "6": {
+      "id": "9:slot_start:mile_f",
+      "before": "pending",
+      "after": "pending",
+      "fresh": true
+    },
+    "7": {
+      "id": "9:slot_start:детская миля",
+      "before": "pending",
+      "after": "pending",
+      "fresh": true
+    },
+    "8": {
+      "id": "10:slot_start:95fd97d2-4e10-4088-82c1-365eabb745e6",
+      "before": "pending",
+      "after": "pending",
+      "fresh": true
+    },
+    "9": {
+      "id": "70:date_range:event",
+      "before": "pending",
+      "after": "pending",
+      "fresh": false
+    },
+    "10": {
+      "id": "16:slot_start:maystormkids800m",
+      "before": "pending",
+      "after": "resolved",
+      "fresh": true
+    },
+    "11": {
+      "id": "discovery:4523540f1504cd17100c",
+      "before": "pending",
+      "after": "pending",
+      "fresh": false
+    },
+    "12": {
+      "id": "131:course_changes:inventory toplist 131 s2 47df623fe397",
+      "before": "pending",
+      "after": "pending",
+      "fresh": false
+    },
+    "13": {
+      "id": "132:course_changes:inventory toplist 132 s3 7085389d1ecc",
+      "before": "pending",
+      "after": "pending",
+      "fresh": false
+    },
+    "14": {
+      "id": "125:course_changes:inventory toplist 125 s3 0208af6e21c1",
+      "before": "pending",
+      "after": "pending",
+      "fresh": false
+    },
+    "17": {
+      "id": "37:course_changes:inventory russiarunning 37 s2 43e96897e910",
+      "before": "pending",
+      "after": "pending",
+      "fresh": false
+    },
+    "18": {
+      "id": "119:slot_start:3316e53a-ed26-429d-89c0-957a2097074c",
+      "before": "pending",
+      "after": "pending",
+      "fresh": true
+    },
+    "19": {
+      "id": "119:slot_start:89c5eb83-794b-481a-93b0-01fd8de28faa",
+      "before": "pending",
+      "after": "pending",
+      "fresh": true
+    },
+    "20": {
+      "id": "134:course_changes:inventory toplist 134 s2 c99fb065d914",
+      "before": "pending",
+      "after": "pending",
+      "fresh": false
+    },
+    "21": {
+      "id": "42:slot_start:trailkids",
+      "before": "pending",
+      "after": "resolved",
+      "fresh": true
+    },
+    "22": {
+      "id": "56:course_binding:champ42",
+      "before": "pending",
+      "after": "pending",
+      "fresh": true
+    },
+    "23": {
+      "id": "56:course_changes:inventory russiarunning 56 s3 f615c752546d",
+      "before": "pending",
+      "after": "pending",
+      "fresh": false
+    },
+    "24": {
+      "id": "123:lineup:event",
+      "before": "pending",
+      "after": "resolved",
+      "fresh": true
+    },
+    "25": {
+      "id": "139:course_changes:inventory toplist 139 s2 36cdbfbd0fa0",
+      "before": "pending",
+      "after": "pending",
+      "fresh": false
+    }
+  },
+  "note": "Only complete responses are evidence. Partial downloads were not parsed. No owner decisions or calendar data were written."
+}

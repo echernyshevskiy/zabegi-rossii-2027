@@ -327,7 +327,21 @@ def parse_myrace(data, baseline, *, event=None, today=None):
     ranges = myrace_dates(date_text)
     fields = []
     if event.get('date_scope') != 'programme':
-        fields.append(make_field('date_range', ranges, baseline['dates'], date_text))
+        about = visible_text(page.select_one('.event-about'))
+        announcements = re.findall(
+            r'(?:встреча|забег|соревнования|мероприятие)\s+состо(?:ится|ятся)\s+'
+            r'(\d{1,2}\s+[а-яё]+\s+20\d{2})', about, re.I)
+        try:
+            declared = [extract_date(text, expected_year=2027) for text in announcements]
+            conflicting = any(days != ranges for days in declared)
+        except SourceError:
+            declared, conflicting = [], True
+        if conflicting:
+            fields.append(dict(unavailable_field('date_range',
+                'Дата в шапке MyRace расходится с явной датой мероприятия в описании'),
+                header_dates=ranges, description_dates=declared))
+        else:
+            fields.append(make_field('date_range', ranges, baseline['dates'], date_text))
     if 'price_slots' in event:
         try:
             fields.extend(myrace_prices(page, baseline, event['price_slots']))
@@ -701,7 +715,12 @@ def parse_russiarunning_api(data, baseline, *, code, course_map=None, now=None):
 
     starts = russiarunning_course_starts(slots)
     fields.extend(russiarunning_start_times(starts, baseline))
-    lineup_change = russiarunning_lineup_change(starts, baseline['slots'], baseline.get('distances', ()))
+    # The inventory already checks every permanent catalogue ID, with exact
+    # reviewed identities (e.g. a paired race or a nominal carnival distance).
+    # Raw numeric counters must not contradict that complete reconciliation.
+    inventory_complete = any(f['field'] == 'distances_km' and f['decision'] == 'unchanged' for f in fields)
+    lineup_change = (None if inventory_complete else
+                     russiarunning_lineup_change(starts, baseline['slots'], baseline.get('distances', ())))
     registration_window=russiarunning_registration_window(slots, incomplete_lineup=lineup_change)
     fields.append(registration_window)
     if lineup_change:
