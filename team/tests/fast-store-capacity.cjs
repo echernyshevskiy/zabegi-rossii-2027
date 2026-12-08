@@ -14,7 +14,7 @@ for(const markCount of [50,allMarks.length]) for(const history of [0,60,180]) {
   for(let participant=1;participant<=90;participant++) {
     const own=allMarks.slice(0,markCount).map(([race,kind,distance])=>{
       const digest=crypto.createHash('sha256').update(`${participant}:${race}:${kind}:${distance}`).digest();
-      return [race,kind,distance,now-digest.readUInt32BE(0)%(365*86400000)];
+      return [race,kind,distance,now-digest.readUIntBE(0,6)%(365*86400000)];
     });
     const receipts=Array.from({length:history},(_,i)=>[
       crypto.createHash('sha256').update(`${participant}:${i}`).digest('hex').slice(0,32),i%allMarks.length,i%2,now-i*1000]);
