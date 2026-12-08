@@ -44,7 +44,14 @@ def apply_comment(queue, decisions, comment, issue_url):
     action, selected = select_entries(queue, comment)
     outcome = 'approve' if action == 'принять' else 'dismiss'
     updated = dict(decisions)
+    changed = []
     for row in selected:
+        existing = decisions.get(row['id'], {})
+        if (existing.get('revision') == row['revision']
+                and existing.get('outcome') == outcome
+                and (outcome != 'approve'
+                     or existing.get('value', row['proposed']) == row['proposed'])):
+            continue
         evidence = row.get('proposal_evidence') or row['observations'][0]
         decision = {
             'revision': row['revision'], 'outcome': outcome,
@@ -54,7 +61,8 @@ def apply_comment(queue, decisions, comment, issue_url):
         if outcome == 'approve':
             decision['value'] = row['proposed']
         updated[row['id']] = decision
-    return updated, [row['id'] for row in selected]
+        changed.append(row['id'])
+    return updated, changed
 
 
 def main():
