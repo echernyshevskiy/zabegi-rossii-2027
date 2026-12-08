@@ -72,8 +72,8 @@ class DigestTests(unittest.TestCase):
     def test_actionable_comment_is_human_readable_and_has_recommendation_sources_and_health(self):
         q = queue(row())
         _, s = daily.prepare(q, None, DAY, failures=['https://unavailable.example'], last_scheduled='2026-12-08T01:17:00Z')
-        for text in ['1.', 'Проверочный забег', '1000', '1200', 'https://example.org/registration',
-                     'Рекомендация:', 'принять', '04:17 МСК', 'сбоев источников — 1']:
+        for text in ['| **1** |', 'Проверочный забег', '| 1000 | 1200 |', 'https://example.org/registration',
+                     '| Рекомендация |', 'принять', '04:17 МСК', 'сбоев источников — 1']:
             self.assertIn(text, s['body'])
         self.assertNotIn('1:price_rub:10', s['body'])
         self.assertNotIn('myrace-1', s['body'])
@@ -103,8 +103,21 @@ class DigestTests(unittest.TestCase):
         q=queue(row(),row('second'))
         state,_=daily.prepare(q,None,DAY)
         _,next_day=daily.prepare(queue(row('second')),state,'2026-12-09')
-        self.assertIn('**2.',next_day['body'])
+        self.assertIn('| **2** |',next_day['body'])
         self.assertNotRegex(next_day['body'],r'(?m)^2\. ')
+
+    def test_table_keeps_conflicting_evidence_separate_from_proposed_value_and_escapes_cells(self):
+        r = row(race='Забег | <img>\n@owner', proposed=None)
+        r['observations'].append(dict(r['observations'][0], value=1300, url='https://example.org/other'))
+        _, s = daily.prepare(queue(r), None, DAY)
+        line = next(line for line in s['body'].splitlines() if line.startswith('| **1** |'))
+        self.assertEqual(line.count('|'), 8)
+        self.assertIn('| 1000 | Нет однозначного значения |', line)
+        self.assertIn('1200 ([источник](https://example.org/registration))', line)
+        self.assertIn('1300 ([источник](https://example.org/other))', line)
+        self.assertIn('&#124;', line)
+        self.assertNotIn('<img>', line)
+        self.assertNotIn('@owner', line)
 
     def test_numbers_require_the_actual_unchanged_bot_post_before_owner_reply(self):
         q = queue(row())

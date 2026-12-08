@@ -99,6 +99,11 @@ def prepare(queue, before, day, *, applied=(), attention=(), failures=(), last_s
             lines += [f"- {table_cell(change['race'])} · {table_cell(FIELD_NAMES.get(change['field'], change['field']))}: "
                       f"{value(change['old'])} → {value(change['new'])}. [PR]({url})"]
         lines += ['', '**Ждёт вашего решения**', '']
+        if questions:
+            lines += ['«Стало» — предлагаемое значение, пока ещё не применённое к календарю. '
+                      'Если источники расходятся, их значения показаны отдельно.', '',
+                      '| № | Забег / дистанция | Что меняется | Было | Стало (предлагается) | Источники | Рекомендация |',
+                      '| --- | --- | --- | --- | --- | --- | --- |']
         for row in questions:
             identity = digest([row['id'], row['revision']])
             if identity not in state['numbers']:
@@ -108,20 +113,25 @@ def prepare(queue, before, day, *, applied=(), attention=(), failures=(), last_s
             proof = []
             for evidence in row['observations']:
                 url = safe_link(evidence.get('url', ''))
-                text = f"{value(evidence['value'])} ([источник]({url}))" if url else value(evidence['value'])
+                if url and evidence['value'] == row.get('proposed'):
+                    text = f'[источник]({url})'
+                else:
+                    text = f"{value(evidence['value'])} ([источник]({url}))" if url else value(evidence['value'])
                 if text not in proof:
                     proof.append(text)
             label = subject(row)
-            # Literal bold numbers avoid Markdown silently renumbering gaps or
-            # a list sorted differently from the persistent number allocation.
-            block = [f"**{number}. {table_cell(label)} — {table_cell(FIELD_NAMES.get(row['field'], row['field']))}**", '',
-                     f"В календаре: {value(row['current'])}. Источники: {'; '.join(proof)}.",
-                     f"Рекомендация: **{recommendation(row, day=day, failures=failures)}**.", '']
+            # Table cells keep literal permanent numbers, including gaps.
+            proposed = value(row['proposed']) if row.get('proposed') is not None else 'Нет однозначного значения'
+            block = [f"| **{number}** | {table_cell(label)} | "
+                     f"{table_cell(FIELD_NAMES.get(row['field'], row['field']))} | "
+                     f"{value(row['current'])} | {proposed} | {'; '.join(proof) or '—'} | "
+                     f"{recommendation(row, day=day, failures=failures)} |"]
             if sum(map(len, lines + block)) > 48000:
-                lines += ['Остальные вопросы остаются в полной очереди; они не получили номеров этой сводки.', '']
+                lines += ['', 'Остальные вопросы остаются в полной очереди; они не получили номеров этой сводки.', '']
                 break
             lines += block
             snapshot['items'][str(number)] = dict(id=row['id'], revision=row['revision'])
+        lines += ['']
         if not questions:
             lines += ['Новых вопросов к вам нет.', '']
         for pr in attention:
