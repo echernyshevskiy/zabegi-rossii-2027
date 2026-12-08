@@ -1,27 +1,28 @@
 # Очередь проверки календаря
 
-Требуют решения — **58**. Готово принять — **3**. Проверить документ — **33**. Расхождение источников — **22**.
+Требуют решения — **59**. Готово принять — **2**. Проверить документ — **35**. Расхождение источников — **22**.
 
-В ежедневной очереди — **30**. Ещё **25** документов находятся в [еженедельной сводке](weekly-review.md).
+В ежедневной очереди — **32**. Ещё **25** документов находятся в [еженедельной сводке](weekly-review.md).
 
 Внутри групп старты отсортированы по дате. Детские старты показаны отдельно с низким приоритетом.
 
-## Готово принять · 3
+## Готово принять · 2
 
 | Старт | Поле | Сейчас | Источники | Сверка | ID |
 |---|---|---|---|---|---|
-| 2027-06-25 · Altai Ultra-Trail | Взнос, ₽ · Детский · 500 м | 1650 | 1750 ([tariffs-35](https://altai-trail.ru/aut/rules/)) · до конца 2026 г. | 2026-12-08 | 35:price_rub:0.5 |
 | 2027-06-25 · Altai Ultra-Trail | Взнос, ₽ · Детский · 1 км | 1650 | 1750 ([tariffs-35](https://altai-trail.ru/aut/rules/)) · до конца 2026 г. | 2026-12-08 | 35:price_rub:1 |
 | 2027-06-25 · Altai Ultra-Trail | Взнос, ₽ · Детский · 2 км | 1650 | 1750 ([tariffs-35](https://altai-trail.ru/aut/rules/)) · до конца 2026 г. | 2026-12-08 | 35:price_rub:2 |
 
-## Проверить документ · 8
+## Проверить документ · 10
 
 | Старт | Поле | Сейчас | Источники | Сверка | ID |
 |---|---|---|---|---|---|
 | 2027-01-01 · Новогодний забег «Первый старт» | Изменения и проверка положений | Без изменений | Требует проверки: 1 (Нет достаточного читаемого текста; скан не подтверждён) ([official-1](https://newyear.sport.mos.ru/)) · Контроль ссылок, редакций, названия и сезона положения | 2026-12-08 | 1:regulation_changes:event |
 | 2027-01-23 · Lake Ice Race · Гонка по льду | Изменения и проверка положений | Без изменений | Новые ссылки: 1 (valid); Изменилась редакция: 1 (valid) ([myrace-86](https://myrace.info/events/1698)) · Контроль ссылок, редакций, названия и сезона положения | 2026-12-08 | 86:regulation_changes:event |
+| 2027-03-06 · HARD TRAIL STORM | Изменения и проверка положений | Без изменений | Новые ссылки: 1 (valid); Требует проверки: 1 (error) ([russiarunning-8](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=storm2027)) · Контроль ссылок, редакций, названия и сезона положения | 2026-12-08 | 8:regulation_changes:event |
 | 2027-04-02 · Сириус Автодром | Изменения и проверка положений | Без изменений | Требует проверки: 1 (Нет достаточного читаемого текста; скан не подтверждён) ([russiarunning-9](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SiriusAutodrom2027)) · Контроль ссылок, редакций, названия и сезона положения | 2026-12-08 | 9:regulation_changes:event |
 | 2027-05-15 · Кунтаг Ультра Трейл | Изменения и проверка положений | Без изменений | Требует проверки: 1 (error) ([toplist-131](https://toplist.run/race/kuntag-ultra-treil-2027)) · Контроль ссылок, редакций, названия и сезона положения | 2026-12-08 | 131:regulation_changes:event |
+| 2027-06-25 · Arkhyz Wild Trail | Изменения и проверка положений | Без изменений | Новые ссылки: 1 (error); Требует проверки: 1 (error) ([myrace-36](https://myrace.info/events/2018)) · Контроль ссылок, редакций, названия и сезона положения | 2026-12-08 | 36:regulation_changes:event |
 | 2027-07-03 · Золотая верста | Изменения и проверка положений | Без изменений | Новые ссылки: 1 (unreadable_html); Требует проверки: 1 (HTML не содержит читаемого положения; требуется проверка загрузки страницы) ([toplist-134](https://toplist.run/race/treil-zolotaya-versta-2027)) · Контроль ссылок, редакций, названия и сезона положения | 2026-12-08 | 134:regulation_changes:event |
 | 2027-08-13 · Malidak | Изменения и проверка положений | Без изменений | Новые ссылки: 1 (valid); Изменилась редакция: 1 (valid) ([myrace-48](https://myrace.info/events/2187)) · Контроль ссылок, редакций, названия и сезона положения | 2026-12-08 | 48:regulation_changes:event |
 | 2027-08-21 · Камчатка Кальдера Трейл | Изменения и проверка положений | Без изменений | Сменились ссылки: 1 ([regulation-50](https://calderatrail.com/statement)) · Контроль ссылок, редакций, названия и сезона положения | 2026-12-08 | 50:regulation_changes:event |
@@ -59,6 +60,12 @@
 | 2027-04-25 · Майская гроза | Время старта · Kids (0-12 лет) | 2027-04-25 11:30 | 2027-04-25 09:00 ([russiarunning-16](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZABEGMAYSKAYaGROZA202725042027)) · maystormkids800m: 0.8 км, raceDate=2027-04-25T09:00:00 | 2026-12-08 | 16:slot_start:maystormkids800m |
 | 2027-07-11 · Трейл «Шигирский идол» | Время старта · Детский забег | 2027-07-11 12:00 | 2027-07-11 09:30 ([russiarunning-42](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TreylShigirskiyidol2027)) · trailkids: 0.8 км, raceDate=2027-07-11T09:30:00 | 2026-12-08 | 42:slot_start:trailkids |
 
+## Одобрено · 1
+
+| Старт | Поле | Сейчас | Источники | Сверка | ID |
+|---|---|---|---|---|---|
+| 2027-06-25 · Altai Ultra-Trail | Взнос, ₽ · Детский · 500 м | 1650 | 1750 ([tariffs-35](https://altai-trail.ru/aut/rules/)) · до конца 2026 г.<br>Решение владельца в https://github.com/echernyshevskiy/zabegi-rossii-2027/issues/41#issuecomment-7516963837 · [Сверка](https://altai-trail.ru/aut/rules/) | 2026-12-08 | 35:price_rub:0.5 |
+
 ## Отклонено · 10
 
 | Старт | Поле | Сейчас | Источники | Сверка | ID |
@@ -74,7 +81,7 @@
 | 2027-08-16 · Большой Енисейский трейл | Даты забега | 2027-08-14 / 2027-08-15 | 2027-08-16 ([marathonec](https://marathonec.ru/bolshoj-enisejskij-trejl-2/)) · Красноярск · 101 км , 167 км , 22 км , 39 км , 4.8 км , 73 км · Большой Енисейский трейл<br>Положение редакции 30.11.2026: беговая программа 14–15 августа 2027, начало фестиваля/экспо 12 августа. 16 августа у агрегатора не подтверждается. · [Сверка](https://docs.google.com/document/d/1D2DBsU-jDdD7HR6DGEScQcIEq0qV97DBnkTa7XQK02k/edit) | 2026-12-08 | discovery:922c7954216ccfe7a61d |
 | 2027-10-10 · Dilijan Trail Run 2027 | Даты забега | — | 2027-10-10 ([myrace-index](https://myrace.info/events/2264)) · Dilijan<br>Дилижан, Армения: событие вне географии календаря «Забеги России». · [Сверка](https://myrace.info/events/2264) | 2026-12-08 | discovery:c0ae39b1fdbda82b5c5b |
 
-## Сверено с календарём · 203
+## Сверено с календарём · 201
 
 | Старт | Поле | Сейчас | Источники | Сверка | ID |
 |---|---|---|---|---|---|
@@ -124,7 +131,6 @@
 | 2027-02-27 · Зимний вальс. Чаепитие в Коломне | Время старта · 10 км | 2027-02-27 12:00 | 2027-02-27 12:00 ([regulation-schedule-67](https://goldenultra.ru/files/regulations/zv_regulation_2027.pdf)) · с. 1: 12:00 - Старт для участников дистанции 10 km | 2026-12-08 | 67:slot_start:course-1 |
 | 2027-02-27 · Зимний вальс. Чаепитие в Коломне | Время старта · 20 км | 2027-02-27 11:45 | 2027-02-27 11:45 ([regulation-schedule-67](https://goldenultra.ru/files/regulations/zv_regulation_2027.pdf)) · с. 1: 11:45 - Старт для участников дистанции 20 km | 2026-12-08 | 67:slot_start:course-2 |
 | 2027-02-27 · Зимний вальс. Чаепитие в Коломне | Время старта · 30 км | 2027-02-27 11:15 | 2027-02-27 11:15 ([regulation-schedule-67](https://goldenultra.ru/files/regulations/zv_regulation_2027.pdf)) · с. 1: 11:15 - Старт для участников дистанции 30 km | 2026-12-08 | 67:slot_start:course-3 |
-| 2027-03-06 · HARD TRAIL STORM | Изменения и проверка положений | Без изменений | Без изменений ([russiarunning-8](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=storm2027)) · Контроль ссылок, редакций, названия и сезона положения | 2026-12-08 | 8:regulation_changes:event |
 | 2027-03-06 · HARD TRAIL STORM | Время старта · 1км | — | 2027-03-06 11:00 ([russiarunning-8](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=storm2027)) · storm20271km: 1 км, raceDate=2027-03-06T11:00:00<br>— ([programme-8](https://hardadventure.ru/storm2027)) · Детский забег на 1км (группы 8 и 11) . Участники преодолевают свои дистанции самостоятельно! Родителям и иным лицам запрещено им помогать. Нахождение на трассе взрослых возможно то | 2026-12-08 | 8:slot_start:storm20271km |
 | 2027-03-06 · HARD TRAIL STORM | Время старта · 500м | 2027-03-06 10:55 | 2027-03-06 10:50 ([russiarunning-8](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=storm2027)) · storm2027500m: 0.5 км, raceDate=2027-03-06T10:50:00<br>2027-03-06 10:55 ([programme-8](https://hardadventure.ru/storm2027)) · Детский забег на 500м. Сопровождение родителей не запрещено. Помощь разрешена, но без приложения сил для ускорения темпа самого участника. | 2026-12-08 | 8:slot_start:storm2027500m |
 | 2027-03-06 · HARD TRAIL STORM | Время старта · Забег Моржей | 2027-03-06 10:40 | 2027-03-06 10:30 ([russiarunning-8](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=storm2027)) · storm2027morj: 1 км, raceDate=2027-03-06T10:30:00<br>2027-03-06 10:40 ([programme-8](https://hardadventure.ru/storm2027)) · Забег Моржей на 1км. Обязательный дресс-код: купальный костюм. Дресс-код по желанию: кроссовки, шорты, головные уборы и перчатки. | 2026-12-08 | 8:slot_start:storm2027morj |
@@ -191,7 +197,6 @@
 | 2027-06-25 · Altai Ultra-Trail | Взнос, ₽ · AUT-L | 12000 | 12000 ([myrace-35](https://myrace.info/events/2246)) · 12 000 руб<br>12000 ([tariffs-35](https://altai-trail.ru/aut/rules/)) · до конца 2026 г. | 2026-12-08 | 35:price_rub:70 |
 | 2027-06-25 · Altai Ultra-Trail | Изменения и проверка положений | Без изменений | Без изменений ([myrace-35](https://myrace.info/events/2246)) · Проверенная редактором редакция | 2026-12-07 | 35:regulation_changes:event |
 | 2027-06-25 · Altai Ultra-Trail | Даты забега | — | 2027-06-25 ([marathonec](https://marathonec.ru/altai-ultra-trail/)) · Акташ · 10 км , 107 км , 165 км , 25 км , 43 км , 70 км · Altai Ultra-Trail | 2026-12-07 | discovery:50a891eb7c1e404ba2e1 |
-| 2027-06-25 · Arkhyz Wild Trail | Изменения и проверка положений | Без изменений | Без изменений ([myrace-36](https://myrace.info/events/2018)) · Контроль ссылок, редакций, названия и сезона положения | 2026-12-08 | 36:regulation_changes:event |
 | 2027-06-26 · Балтийский трейл «Белые ночи» | Изменения дистанций и вариантов · inventory:russiarunning-38:fcbaaf8699b5 | Без изменений | Без изменений ([russiarunning-38](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BaltiyskiytreylBelyenochi2027)) · Снимок пересобран после уточнения правил вариантов | 2026-12-07 | 38:course_changes:inventory russiarunning 38 fcbaaf8699b5 |
 | 2027-06-26 · Балтийский трейл «Белые ночи» | Изменения дистанций и вариантов · inventory:russiarunning-38:s2:46b7169d5660 | Без изменений | Без изменений ([russiarunning-38](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BaltiyskiytreylBelyenochi2027)) · Снимок пересобран после уточнения правил вариантов | 2026-12-07 | 38:course_changes:inventory russiarunning 38 s2 46b7169d5660 |
 | 2027-06-26 · Балтийский трейл «Белые ночи» | Время старта · 10 км | 2027-06-26 20:30 | 2027-06-26 20:00 ([russiarunning-38](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BaltiyskiytreylBelyenochi2027)) · 10km: 10 км, raceDate=2027-06-26T20:00:00<br>2027-06-26 20:30 ([regulation-38](https://reg.russiarunning.com/file/15dc6f07-e55c-4236-b915-7b3a17203836/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%91%D0%B0%D0%BB%D1%82%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9%20%D1%82%D1%80%D0%B5%D0%B9%D0%BB%202027.pdf/download)) · Сверено по программе положения 2027 года | 2026-12-08 | 38:slot_start:10km |
