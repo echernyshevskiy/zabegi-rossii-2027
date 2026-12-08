@@ -1,0 +1,106 @@
+from copy import deepcopy
+from datetime import date
+from pathlib import Path
+import json
+from unittest import TestCase
+
+from pilot.check_sources import SOURCE_REGISTRY, configured_sources, load_baselines, parse_tariff_schedule
+from pilot.catalog_patch import apply_field, propose_approved
+from pilot.prepare_draft import draft_id, price_observations, propose_prices
+from pilot.review_commands import apply_comment
+from pilot.review_queue import review_bucket, update_queue
+from pilot.validate_draft_prices import changed_price_dates, validate_price_dates, validate
+
+
+class PricePeriods(TestCase):
+    def setUp(self):
+        self.baselines = load_baselines()
+        self.name = 'Altai Ultra-Trail'
+        self.race = self.baselines[self.name]
+        self.event = SOURCE_REGISTRY['myrace_events']['35']
+        self.html = (Path(__file__).parent/'fixtures/aut-tariff-table.html').read_text(encoding='utf-8')
+        self.source = next(s for s in configured_sources(self.baselines) if s.key == 'tariffs-35')
+
+    def report(self, day, baselines=None):
+        fields = parse_tariff_schedule(self.html, (baselines or self.baselines)[self.name],
+            event=self.event, today=date.fromisoformat(day))
+        return dict(day=day, sources=[dict(source=self.source.key, race=self.name, url=self.source.url,
+            checked_at=day+'T10:00:00Z', fields=fields)])
+
+    def test_current_tariff_does_not_extend_the_different_expired_child_price(self):
+        report = self.report('2026-12-08')
+        ends = [f for f in report['sources'][0]['fields'] if f['field'] == 'price_until']
+        self.assertEqual({f['slot_id'] for f in ends}, {1,2,3,4,5,6})
+        self.assertTrue(all(f['observed'] == '2026-12-31' for f in ends))
+        kids = [f for f in report['sources'][0]['fields'] if f['field'] == 'price_rub' and f['slot_id'] in (7,8,9)]
+        self.assertEqual([f['observed'] for f in kids], [1750]*3)
+        self.assertTrue(all(s['priceUntil'] == '2026-12-06' for s in self.race['slots'] if s.get('audience') == 'kids'))
+
+    def test_tariff_transition_requires_owner_and_updates_price_and_end_together(self):
+        baseline = deepcopy(self.baselines)
+        for slot in baseline[self.name]['slots']:
+            if slot['id'] == 1:
+                slot.update(price=4500, priceUntil='2026-12-06')
+        report = self.report('2026-12-07', baseline)
+        queue, _ = update_queue(report, baseline, {}, {})
+        key = '35:price_rub:10'
+        self.assertEqual(review_bucket(queue['entries'][key]), 'ready')
+        detail = {self.name:dict(slots=deepcopy(baseline[self.name]['slots']))}
+        self.assertEqual(propose_prices(report, deepcopy(detail), queue=queue, baselines=baseline), [])
+        decisions, _ = apply_comment(queue, {}, 'принять '+key, 'https://github.com/owner/repo/issues/1')
+        approved, _ = update_queue(report, baseline, queue, decisions)
+        changes = propose_prices(report, detail, queue=approved, baselines=baseline)
+        self.assertEqual(len(changes), 1)
+        slot = next(s for s in detail[self.name]['slots'] if s['id'] == 1)
+        self.assertEqual((slot['price'], slot['priceUntil']), (5000, '2026-12-31'))
+        self.assertEqual(validate(report, [(self.name, 10, 5000)], baseline), [])
+        self.assertEqual(validate_price_dates(report, [(self.name,1,10,5000,'2026-12-31')], baseline), [])
+        changed = deepcopy(changes);changed[0]['price_until'] = '2027-01-31'
+        self.assertNotEqual(draft_id(changes), draft_id(changed))
+        later = deepcopy(report)
+        for f in later['sources'][0]['fields']:
+            if f.get('slot_id') == 1:
+                f['valid_through'] = '2027-01-31'
+        again, _ = update_queue(later, baseline, approved, decisions)
+        self.assertEqual(again['entries'][key]['status'], 'pending')
+
+    def test_end_date_patch_requires_the_same_permanent_id_and_price(self):
+        slot = deepcopy(self.race['slots'][0]);slot['priceUntil'] = '2026-12-06'
+        item = dict(field='price_until',current='2026-12-06',proposed='2026-12-31',
+            proposal_evidence=dict(slot_id=1,slot_km=10,price_rub=5000,tariff_verified=True,
+                                   valid_through='2026-12-31',url=self.source.url))
+        for change in (dict(price=4500), dict(id=99), dict(km=11)):
+            altered = dict(slot, **change)
+            self.assertFalse(apply_field(item, [], dict(slots=[altered]), self.race))
+        self.assertTrue(apply_field(item, [], dict(slots=[slot]), self.race))
+        self.assertEqual(slot['priceUntil'], '2026-12-31')
+
+    def test_an_approved_end_only_updates_its_course_and_keeps_the_amount(self):
+        baseline = deepcopy(self.baselines)
+        baseline[self.name]['slots'][0]['priceUntil'] = '2026-12-06'
+        report = self.report('2026-12-08', baseline)
+        queue, _ = update_queue(report, baseline, {}, {})
+        key = '35:price_until:course-1'
+        self.assertEqual(review_bucket(queue['entries'][key]), 'ready')
+        decisions, _ = apply_comment(queue, {}, 'принять '+key, 'https://github.com/owner/repo/issues/1')
+        queue, fresh = update_queue(report, baseline, queue, decisions)
+        details = {self.name:dict(slots=deepcopy(baseline[self.name]['slots']))}
+        rows = Path('work/races.txt').read_text(encoding='utf-8-sig')
+        _, changes, blocked = propose_approved(queue, fresh, baseline, rows, details)
+        self.assertEqual(len(changes), 1);self.assertEqual(blocked, [])
+        self.assertEqual(details[self.name]['slots'][0]['price'], 5000)
+        self.assertEqual(details[self.name]['slots'][0]['priceUntil'], '2026-12-31')
+
+    def test_future_or_missing_tariff_cannot_confirm_an_end_date(self):
+        report = self.report('2026-12-08')
+        change = [(self.name,1,10,5000,'2027-01-31')]
+        self.assertTrue(validate_price_dates(report, change, self.baselines))
+        self.assertTrue(validate_price_dates(dict(day='2026-12-08',sources=[]), change, self.baselines))
+        report['sources'][0]['error'] = 'timeout'
+        self.assertEqual(price_observations(report, self.baselines), {})
+        self.assertTrue(validate_price_dates(report, change, self.baselines))
+
+    def test_price_end_changes_are_detected_by_id(self):
+        before = {'Race':dict(slots=[dict(id=1,km=10,price=1000,priceUntil='2027-01-01')])}
+        after = deepcopy(before);after['Race']['slots'][0]['priceUntil'] = '2027-01-31'
+        self.assertEqual(changed_price_dates(before, after), [('Race',1,10,1000,'2027-01-31')])

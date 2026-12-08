@@ -26,7 +26,8 @@ def price_observations(report, baselines):
             continue
         fields = result.get('fields', [])
         dates = [field for field in fields if field['field'] == 'date_range']
-        if len(dates) != 1 or dates[0]['decision'] != 'unchanged':
+        verified_tariff = source.key.startswith('tariffs-') and 'tariff_rub' in source.checks
+        if not verified_tariff and (len(dates) != 1 or dates[0]['decision'] != 'unchanged'):
             continue
         if source.key.startswith('myrace-') and not any(
             field['field'] == 'registration_signal' and field['observed'] == 'checkout_link' for field in fields
@@ -37,10 +38,19 @@ def price_observations(report, baselines):
             if field['field'] != 'price_rub' or type(km) not in (int, float) or not isfinite(km) or km <= 0:
                 continue
             day = report.get('day') or datetime.fromisoformat(result['checked_at']).astimezone(MOSCOW).date().isoformat()
-            if ('valid_through' in field and day > field['valid_through']) or (
-                    'valid_from' in field and day < field['valid_from']):
+            if verified_tariff and not field.get('tariff_verified'):
+                continue
+            if (field.get('valid_through') and day > field['valid_through']) or (
+                    field.get('valid_from') and day < field['valid_from']):
                 continue
             grouped[(source.race, km)].append((result, field))
+    for key, observations in grouped.items():
+        periods = [(result, field) for result, field in observations if field.get('tariff_verified')]
+        if periods and len({field['observed'] for _, field in observations}) == 1:
+            # Matching platform and tariff are two proofs of one current price.
+            bounds = {(field.get('valid_from'), field['valid_through']) for _, field in periods}
+            if len(bounds) == 1:
+                grouped[key] = [periods[0]]
     return grouped
 
 
@@ -74,6 +84,9 @@ def propose_prices(report, details, *, queue=None, baselines=None):
         if len(slots) != 1 or len(observations) != 1:
             continue
         result, field = observations[0]
+        if field.get('tariff_verified') and (item.get('status') != 'approved'
+                or slots[0].get('id') != field.get('slot_id')):
+            continue
         old, new = field['baseline'], field['observed']
         first_price = (old is None and field['decision'] == 'observed_only'
                        and item.get('status') == 'approved' and item.get('proposed') == new)
@@ -83,13 +96,23 @@ def propose_prices(report, details, *, queue=None, baselines=None):
                 or not tariff_allows_price(report, race, km, new, baselines)):
             continue
         slots[0]['price'] = new
+        if field.get('tariff_verified'):
+            slots[0].update(priceUntil=field['valid_through'], priceSource=result['url'])
+        else:
+            # An unbounded new price cannot inherit a previous tariff's end date.
+            slots[0].pop('priceUntil', None)
+            slots[0].pop('priceSource', None)
         proposed.append({'race': race, 'km': km, 'old': old, 'new': new,
-                         'source': result['source'], 'url': result['url'], 'checked_at': result['checked_at']})
+                         'source': result['source'], 'url': result['url'], 'checked_at': result['checked_at'],
+                         **({'price_until': field['valid_through']} if field.get('tariff_verified') else {})})
     return proposed
 
 
 def draft_id(proposed):
     changes = [[item['race'], item.get('id', item.get('km')), item['old'], item['new']] for item in proposed]
+    for change, item in zip(changes, proposed):
+        if item.get('price_until'):
+            change.append(item['price_until'])
     ordered = sorted(changes) if all('km' in item for item in proposed) else sorted(changes, key=lambda item: (item[0], str(item[1])))
     content = json.dumps(ordered, ensure_ascii=False, separators=(',', ':'))
     return hashlib.sha256(content.encode('utf-8')).hexdigest()
@@ -101,7 +124,8 @@ def render_draft_body(proposed,run_url,queue):
     shown=0
     for item in proposed:
         label=f"{item['km']} км · цена" if 'km' in item else ' · '.join(filter(None,(FIELD_NAMES[item['field']],item.get('subject'))))
-        row=f"| {table_cell(item['race'])} | {table_cell(label)} | {table_cell(item['old'])} | {table_cell(item['new'])} | [Источник]({safe_link(item['url'])}) |"
+        value=f"{item['new']} (по {item['price_until']})" if item.get('price_until') else item['new']
+        row=f"| {table_cell(item['race'])} | {table_cell(label)} | {table_cell(item['old'])} | {table_cell(value)} | [Источник]({safe_link(item['url'])}) |"
         if sum(len(s)+1 for s in lines)+len(row)>45000:
             break
         lines.append(row);shown+=1

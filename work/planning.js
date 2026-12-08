@@ -133,7 +133,8 @@ function updateRegistrationClock() {
   const next=new Date();
   const changed=races.some(race=>{
     const before=registrationPresentation(race), after=registrationPresentation(race,next);
-    return before.state!==after.state||before.label!==after.label;
+    return before.state!==after.state||before.label!==after.label||raceOptions(race).some(option=>
+      priceValidity(option).expired!==priceValidity(option,next).expired);
   });
   registrationNow=next;
   if (changed) {
@@ -391,7 +392,7 @@ function drawShortlistGroup(group,list) {
       'Ранее сохранённые дистанции · '+previous.map(optionLabel).join(', ')));
     const facts=make('div',{class:'saved-facts'});
     const status=registrationPresentation(race);
-    if (option?.price!==undefined) facts.append(make('span',{},showPrice(option.price)));
+    if (option?.price!==undefined) facts.append(priceElement(option));
     if (option?.ascent!==undefined) facts.append(make('span',{},'Набор '+ascentLabel(option)));
     facts.append(make('span',{class:('source-state '+status.className).trim()},status.label));
     text.append(facts);
@@ -499,6 +500,25 @@ function raceOptions(race) {
   return race.detail?.slots||[];
 }
 function showPrice(price) {return price===0?'Бесплатно':nf.format(price)+' ₽';}
+function priceValidity(option,now=registrationNow) {
+  const until=option?.priceUntil;
+  const today=new Date(now.valueOf()+3*60*60000).toISOString().slice(0,10);
+  const expired=option?.price!==undefined&&Boolean(until)&&today>until;
+  return {until,expired,warning:expired?'Цена могла измениться, проверьте у организатора':''};
+}
+function priceElement(option) {
+  const wrapper=make('span',{class:'price-value'},showPrice(option.price));
+  const status=priceValidity(option);
+  if (status.until) {
+    const label='По '+dateLabel(status.until,true)+' включительно';
+    const until=option.priceSource?link(option.priceSource,label):make('span',{},label);
+    until.className='price-validity';
+    if (option.priceSource) until.setAttribute('aria-label',label+' — источник срока цены');
+    wrapper.append(until);
+  }
+  if (status.warning) wrapper.append(make('span',{class:'price-validity price-warning'},status.warning));
+  return wrapper;
+}
 function ascentLabel(option) {
   return option?.ascent===undefined?'':(option.ascentLowerBound?'≥ ':'+')+nf.format(option.ascent)+' м';
 }
@@ -542,7 +562,7 @@ function courseDetails(race,slots) {
       const value=format(option);
       const cell=make('td',{role:'cell',class:'course-metric'+(value?'':' is-empty')});
       if (value) cell.append(make('span',{class:'course-metric-label','aria-hidden':'true'},title));
-      cell.append(value||'—');
+      cell.append(title==='Взнос'&&option.price!==undefined?priceElement(option):(value||'—'));
       row.append(cell);
     }
     const calendar=make('td',{role:'cell',class:'course-calendar'});

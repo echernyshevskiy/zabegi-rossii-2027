@@ -107,6 +107,8 @@
 .source-state.source-soldout,.reg-summary .source-soldout{width:max-content;max-width:100%;padding:2px 5px;border-radius:4px;background:#f8e5d9;color:#853719;font-weight:700}
 .reg-summary .as-of{font-size:.77rem;color:var(--muted)}
 .race-planning .subtle{color:var(--muted);font-size:.8rem}
+.price-validity{display:block;max-width:28ch;margin-top:4px;font-size:.75rem;line-height:1.4;white-space:normal;color:var(--muted)}
+.price-warning{color:var(--ink);font-weight:500}
 .course-details{overflow:auto;background:var(--white);border:1px solid var(--line);border-radius:5px}
 .course-details table{border-collapse:collapse;width:100%;font-size:.8rem}
 .course-details caption{padding:5px 8px 2px}

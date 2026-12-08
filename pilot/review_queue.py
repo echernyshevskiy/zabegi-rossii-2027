@@ -26,6 +26,7 @@ FIELD_NAMES = {
     'schedule_review': 'Данные положения: требуют проверки',
     'time_limit_min': 'Лимит времени, мин',
     'course_binding': 'Неоднозначная привязка дистанции',
+    'price_until': 'Цена действует по дату включительно',
 }
 DISCOVERY_SECTIONS = {
     'new': 'Новые старты', 'date_conflict': 'Расхождения у известных стартов', 'ambiguous': 'Неоднозначные совпадения',
@@ -74,6 +75,8 @@ def table_cell(value):
 
 
 def role_rank(field, source):
+    if field in ('price_rub', 'price_until') and source.startswith('tariffs-'):
+        return 3
     role = SOURCE_REGISTRY['source_roles'].get(source)
     if source.startswith('regulation-'):
         role = 'regulation'
@@ -83,7 +86,7 @@ def role_rank(field, source):
         role = 'registration'
     elif source.startswith(('runningcommunity-', 'heroleague-', 'programme-')):
         role = 'organizer'
-    if field in ('price_rub', 'registration', 'registration_signal'):
+    if field in ('price_rub', 'price_until', 'registration', 'registration_signal'):
         return {'registration': 3, 'organizer': 2, 'regulation': 1}.get(role, 0)
     return {'regulation': 3, 'organizer': 2, 'registration': 1}.get(role, 0)
 
@@ -118,7 +121,7 @@ def classify_field(field, race_id):
     value = field['observed']
     subject = ' '.join(field['subject'].split())
     code = slot_code(field) if key in ('slot_start', 'course_binding') else None
-    if key in ('km','time_limit_min') and field.get('slot_id') is not None:code=f"course-{field['slot_id']}"
+    if key in ('km','time_limit_min','price_until') and field.get('slot_id') is not None:code=f"course-{field['slot_id']}"
     if key == 'registration_signal' and isinstance(value, str) and value in TECHNICAL_SIGNALS:
         return None
     if value == 'Данные не подтверждены':
@@ -236,6 +239,9 @@ def field_observations(report, baselines, configured, verified_documents):
                                               document_edition=result.get('document_edition'),
                                               extractor_signature=result.get('extractor_signature'),
                                               page=field.get('page'),fragment=field.get('fragment'),slot_id=field.get('slot_id'),
+                                              tariff_verified=field.get('tariff_verified', False),
+                                              valid_from=field.get('valid_from'), valid_through=field.get('valid_through'),
+                                              price_rub=field.get('price_rub'),
                                               checked_at=result['checked_at'])]}
 
 
@@ -259,10 +265,15 @@ def decide_entry(key, item, old, decisions):
     concrete = [evidence for evidence in strongest if evidence.get('decision') != 'review']
     relevant = item['category'] != 'change' or any(
         (evidence.get('decision') in ('candidate', 'review') or (
-            item['field'] == 'price_rub' and item['current'] is None
+            item['field'] in ('price_rub', 'price_until') and item['current'] is None
             and evidence.get('decision') == 'observed_only'))
         and evidence['value'] != item['current'] for evidence in strongest)
     revision_data=[item['current'],sorted(values)]
+    if item['field'] in ('price_rub', 'price_until'):
+        periods = sorted({(e['source'], e.get('slot_id'), e.get('valid_from') or '', e.get('valid_through') or '',
+                           e.get('price_rub')) for e in strongest if e.get('tariff_verified')})
+        if periods:
+            revision_data.append(periods)
     if item['field'] == 'slot_start':
         bindings = sorted({(e['source'], e['slot_id'], e.get('slot_km'))
                            for e in strongest if e.get('slot_id') is not None})
@@ -391,6 +402,11 @@ def review_bucket(row):
     if row['field'] == 'regulation_changes':
         return 'document'
     observations = row['observations']
+    if (row['field'] in ('price_rub', 'price_until') and row.get('proposed') is not None
+            and any(o.get('tariff_verified') and o.get('valid_through') for o in observations)
+            and all(o['value'] == row['proposed'] and o.get('decision') in
+                    ('candidate', 'unchanged', 'observed_only') for o in observations)):
+        return 'ready'
     if (row['current'] is None and row['field'] in ('slot_start', 'time_limit_min')
             and observations and all(observation['rank'] == 3
                                      and observation.get('decision') == 'candidate'

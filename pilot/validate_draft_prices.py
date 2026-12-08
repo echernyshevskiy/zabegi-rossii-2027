@@ -8,6 +8,38 @@ from datetime import datetime
 
 from pilot.check_sources import MOSCOW, check_source, configured_sources, load_baselines
 from pilot.prepare_draft import price_observations, tariff_allows_price
+from pilot.check_sources import SOURCE_REGISTRY
+from work.price_data import price_day
+
+
+def changed_price_dates(before, after):
+    changes = []
+    for race, detail in after.items():
+        old_slots = {s['id']:s for s in before.get(race, {}).get('slots', [])}
+        for slot in detail.get('slots', []):
+            old = old_slots.get(slot['id'])
+            if old and old.get('priceUntil') != slot.get('priceUntil') and slot.get('priceUntil'):
+                changes.append((race, slot['id'], slot['km'], slot.get('price'), slot['priceUntil']))
+    return changes
+
+
+def supports_price_dates(race, baselines):
+    rid = baselines[race]['id']
+    return str(rid) in SOURCE_REGISTRY.get('tariff_sources', {}) or rid in SOURCE_REGISTRY['toplist_price_events']
+
+
+def validate_price_dates(report, changes, baselines):
+    observed = price_observations(report, baselines)
+    failures = []
+    for race, sid, km, price, until in changes:
+        price_day(until)
+        if not supports_price_dates(race, baselines) or until < report['day']:
+            continue  # Manual source review / an already expired historical price.
+        fields = [f for _,f in observed.get((race, km), []) if f.get('slot_id') == sid
+                  and f.get('tariff_verified') and f.get('valid_through') == until and f['observed'] == price]
+        if len(fields) != 1 or validate(report, [(race, km, price)], baselines):
+            failures.append(f'{race} · #{sid} · priceUntil={until}')
+    return failures
 
 
 def changed_prices(before, after):
@@ -43,21 +75,28 @@ def main():
     base = subprocess.check_output(['git', 'merge-base', 'origin/main', head], text=True).strip()
     def details(ref):
         return json.loads(subprocess.check_output(['git', 'show', f'{ref}:work/race_details.json']))
-    changes = changed_prices(details(base), details(head))
-    if not changes:
-        print('No existing course prices were changed.')
+    before, after = details(base), details(head)
+    changes = changed_prices(before, after)
+    dates = changed_price_dates(before, after)
+    if not changes and not dates:
+        print('No existing course prices or price dates were changed.')
         return
     baselines = load_baselines()
     names = {race for race, _, _ in changes}
+    names.update(race for race, _, _, _, until in dates if supports_price_dates(race, baselines)
+                 and until >= datetime.now(MOSCOW).date().isoformat())
     selected = [source for source in configured_sources(baselines)
                 if source.race in names and ('price_rub' in source.checks or 'tariff_rub' in source.checks)]
     with ThreadPoolExecutor(max_workers=4) as executor:
         results = list(executor.map(lambda source: check_source(source, baselines[source.race], None), selected))
     report = {'day': datetime.now(MOSCOW).date().isoformat(), 'sources': results}
-    failures = validate(report, changes, baselines)
+    failures = validate(report, changes, baselines) + validate_price_dates(report, dates, baselines)
     if failures:
         raise ValueError('Prices need fresh confirmation: ' + '; '.join(failures))
     print(f'Confirmed current prices for {len(changes)} courses.')
+    manual = sum(not supports_price_dates(race, baselines) for race, *_ in dates)
+    if manual:
+        print(f'{manual} price dates require the owner\'s source review; no automatic tariff reader is configured.')
 
 
 if __name__ == '__main__':

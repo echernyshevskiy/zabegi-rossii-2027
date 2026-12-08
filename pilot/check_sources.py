@@ -444,9 +444,16 @@ def parse_tariff_schedule(data, baseline, *, event, today=None):
     if len(active) != 1:
         raise SourceError('No unique tariff applies on the check date')
     start, end, prices, proof = active[0]
-    return [dict(make_field('tariff_rub', price, None, proof, label), slot_km=event['price_slots'][label],
+    fields = [dict(make_field('tariff_rub', price, None, proof, label), slot_km=event['price_slots'][label],
                  valid_from=start.isoformat() if start else None, valid_through=end.isoformat())
             for label, price in zip(labels, prices)]
+    for sid in event.get('tariff_kids', []):
+        slot = next(s for s in baseline['slots'] if s['id'] == sid and s.get('audience') == 'kids')
+        fields.append(dict(make_field('tariff_rub', prices[-1], None, proof, slot.get('name', 'Детский старт')),
+            slot_km=slot['km'], slot_id=sid, valid_from=start.isoformat() if start else None,
+            valid_through=end.isoformat()))
+    from pilot.price_periods import tariff_price_fields
+    return tariff_price_fields(fields, baseline, today)
 
 
 def parse_russiarunning(data, baseline):
@@ -977,7 +984,8 @@ def parse_toplist(data, baseline, *, url, today=None):
             fields.extend(inventory_fields(inventory_field(inventory,tracked_ids=[s['id'] for s in baseline['slots'] if 'id' in s]),baseline))
     except (ValueError,KeyError,TypeError) as error:
         fields.append(unavailable_field('registration',error))
-    return fields
+    from pilot.price_periods import price_deadline_fields
+    return price_deadline_fields(fields, baseline, today)
 
 
 def parse_hard_calendar(data, baseline, *, title):
@@ -1413,7 +1421,7 @@ def configured_sources(baselines):
     )
     tariffs = (
         Source(f'tariffs-{key}', names[int(key)], url, 'text/html',
-               partial(parse_tariff_schedule, event=SOURCE_REGISTRY['myrace_events'][key]), ('tariff_rub',))
+               partial(parse_tariff_schedule, event=SOURCE_REGISTRY['myrace_events'][key]), ('tariff_rub','price_rub','price_until'))
         for key, url in SOURCE_REGISTRY.get('tariff_sources', {}).items() if int(key) in names
     )
     programmes = (

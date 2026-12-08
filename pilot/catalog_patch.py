@@ -6,7 +6,7 @@ from math import isfinite
 from work.course_data import catalog_distances, is_relay_course
 
 
-PATCHABLE = {'date_range', 'slot_start', 'distances_km', 'km', 'time_limit_min','registration'}
+PATCHABLE = {'date_range', 'slot_start', 'distances_km', 'km', 'time_limit_min','registration','price_until'}
 
 
 def valid_day(value):
@@ -29,6 +29,20 @@ def apply_field(item, columns, detail, race):
     evidence = item['proposal_evidence']
     slots = detail.get('slots', [])
     start, end = race['dates']
+    if field == 'price_until':
+        from work.price_data import price_day
+        if not evidence.get('tariff_verified') or new != evidence.get('valid_through'):
+            return False
+        matches = [s for s in slots if s.get('id') == evidence.get('slot_id')
+                   and s['km'] == evidence.get('slot_km') and s.get('priceUntil') == old
+                   and 'price' in s and s['price'] == evidence.get('price_rub')]
+        try:
+            if len(matches) != 1 or price_day(new) > price_day(end):
+                return False
+        except (ValueError, TypeError):
+            return False
+        matches[0].update(priceUntil=new, priceSource=evidence['url'])
+        return True
     if old == new:
         return False
     if field == 'date_range':
@@ -121,7 +135,7 @@ def propose_approved(state, fresh, baselines, races_text, details):
         field = item['field']
         field_group = 'course' if field in ('km', 'distances_km') else 'schedule' if field in ('date_range', 'slot_start') else field
         current_groups = occupied.setdefault(race_id, set())
-        per_slot=field in ('slot_start','time_limit_min') or (field=='km' and item['proposal_evidence'].get('slot_id') is not None)
+        per_slot=field in ('slot_start','time_limit_min','price_until') or (field=='km' and item['proposal_evidence'].get('slot_id') is not None)
         if ((field_group in current_groups and not per_slot)
                 or (field=='km' and 'distances_km' in current_groups)
                 or (field == 'slot_start' and 'date_range' in current_groups)):
