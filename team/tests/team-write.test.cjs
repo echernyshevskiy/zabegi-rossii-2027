@@ -28,7 +28,7 @@ function fixture(options={}) {
 }
 test('POST simple request: желаемое состояние, UUID и ключ только в теле, подтверждённый own',async()=>{
   const h=fixture();await h.client.refresh();assert.equal(await h.client.write(mark),true);
-  const call=h.calls.at(-1),body=JSON.parse(call.init.body);
+  const call=h.calls.filter(c=>c.init.method==='POST').at(-1),body=JSON.parse(call.init.body);
   assert.equal(call.init.method,'POST');assert.equal(call.init.headers['Content-Type'],'text/plain;charset=UTF-8');
   assert.equal(call.init.credentials,'omit');assert.equal(call.url.includes(h.key),false);
   assert.equal(body.key,h.key);assert.equal(body.state,'поставить');assert.equal(body.participantId,undefined);
@@ -51,19 +51,20 @@ test('личная и гостевая копии обновляются тол�
   h.reject=true;await h.client.write({...mark,state:'снять'});
   assert.equal(JSON.parse(h.storage.get(api.privateCacheName)).data.own.length,1);
 });
-test('нет оптимистичной отметки: быстрые нажатия и возврат во вкладку не отправляют второй запрос',async()=>{
+test('оптимистичная отметка: одинаковые быстрые команды объединяются; фоновое чтение не мешает записи',async()=>{
   const h=fixture();await h.client.refresh();let resolve;h.delay=new Promise(r=>resolve=r);
-  const pending=h.client.write(mark);assert.equal(h.client.state().writing,true);assert.equal(h.client.state().own.length,0);
-  assert.equal(await h.client.write(mark),false);await h.client.refresh();assert.equal(h.calls.length,2);
-  resolve();assert.equal(await pending,true);assert.equal(h.client.state().writing,false);
+  const pending=h.client.write(mark);assert.equal(h.client.state().writing,true);assert.equal(h.client.state().own.length,1);
+  const duplicate=h.client.write(mark);await Promise.resolve();await h.client.refresh();assert.equal(h.calls.filter(c=>c.init.method==='POST').length,1);
+  resolve();assert.equal(await pending,true);assert.equal(await duplicate,true);assert.equal(h.client.state().writing,false);
 });
+
 test('потерянный ответ после записи: rollback, ручной повтор того же тела, без второй строки',async()=>{
   const h=fixture();await h.client.refresh();h.reject=true;
   assert.equal(await h.client.write(mark),false);assert.equal(h.client.state().own.length,0);
   assert.equal(h.server.read(h.key).own.length,1);assert.equal(h.client.state().operations[0].status,'error');
   const body=h.calls.at(-1).init.body;assert.equal(await h.client.write({...mark,state:'снять'}),false);
   h.reject=false;assert.equal(await h.client.write(mark,{retry:true}),true);
-  assert.equal(h.calls.at(-1).init.body,body);assert.equal(h.server.sheets.get('Журнал').getLastRow(),2);
+  assert.equal(h.calls.filter(c=>c.init.method==='POST').at(-1).init.body,body);assert.equal(h.server.sheets.get('Журнал').getLastRow(),2);
   assert.equal(h.client.state().own.length,1);assert.equal(h.client.state().operations.length,0);
 });
 test('тайм-аут отменяет запрос; нет автоматического повтора',async()=>{
@@ -74,7 +75,7 @@ test('тайм-аут отменяет запрос; нет автоматиче
     location:{hash:'#key='+key,pathname:'/',search:''},history:{replaceState(){}},setTimer:fn=>{timeout=fn;return 1;},clearTimer(){},
     fetch:async(url,init)=>init.method==='GET'?{ok:true,json:async()=>h.server.read(key)}:
       new Promise((resolve,reject)=>init.signal.addEventListener('abort',()=>reject(Error('aborted'))))});
-  await client.refresh();const pending=client.write(mark);timeout();assert.equal(await pending,false);
+  await client.refresh();const pending=client.write(mark);await Promise.resolve();timeout();assert.equal(await pending,false);
   assert.equal(client.state().operations[0].status,'error');assert.equal(client.state().own.length,0);
 });
 test('отключение участника при POST очищает личность и не записывает отметку',async()=>{
@@ -132,7 +133,7 @@ test('перенос останавливается после ошибки; п�
 test('выход во время переноса прекращает пакет и сохраняет локальную отметку',async()=>{
   const h=fixture();await h.client.refresh();let resolve;h.delay=new Promise(r=>resolve=r);const records=local();
   const t=transfer.create({storage:h.store,memberId:1,records,races,client:h.client});const pending=t.run();
-  t.cancel();await h.client.logout();resolve();await pending;
+  await Promise.resolve();t.cancel();await h.client.logout();resolve();await pending;
   assert.equal(t.state().index,0);assert.equal(records.get('900001').want,true);assert.equal(h.calls.filter(c=>c.init.method==='POST').length,1);
 });
 test('плохие собственные отметки отклоняются до показа/записи',()=>{
@@ -145,8 +146,9 @@ test('перенос не принимает повтор неудавшегос
   const records=new Map([['900001',{want:true,bought:new Set(),previous:[]}]]);
   const t=transfer.create({storage:h.store,memberId:1,records,races,client:h.client});h.reject=false;await t.run();
   assert.equal(t.state().decision,'done');assert.equal(records.size,0);assert.equal(h.server.read(h.key).own.length,1);
-  assert.equal(h.calls.at(-2).init.body,removal);assert.equal(JSON.parse(h.calls.at(-1).init.body).state,'поставить');
-  assert.notEqual(JSON.parse(removal).requestId,JSON.parse(h.calls.at(-1).init.body).requestId);
+  const posts=h.calls.filter(c=>c.init.method==='POST');
+  assert.equal(posts.at(-2).init.body,removal);assert.equal(JSON.parse(posts.at(-1).init.body).state,'поставить');
+  assert.notEqual(JSON.parse(removal).requestId,JSON.parse(posts.at(-1).init.body).requestId);
 });
 test('старый повтор постановки после нового снятия не удаляет локальную копию при переносе',async()=>{
   const h=fixture();await h.client.refresh();h.reject=true;await h.client.write(mark);

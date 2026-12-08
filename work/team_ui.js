@@ -5,17 +5,16 @@ function teamOperation(raceId,distanceId=null) {
 function renderTeamSaveButton(button,race) {
   const distanceId=button.dataset.option?Number(button.dataset.option.slice(9)):null;
   const operation=teamOperation(race.id,distanceId);
-  const blocked=teamReadState.writing||teamReadState.phase!=='ready'||!teamReadState.snapshot?.writable||operation?.status==='error';
+  const blocked=!teamReadState.hasKey||teamReadState.proposalBusy||teamReadState.phase==='unavailable'||operation?.status==='error';
   button.setAttribute('aria-disabled',String(Boolean(blocked)));
-  button.classList.toggle('is-saving',operation?.status==='saving');
+  button.classList.toggle('is-saving',Boolean(operation&&operation.status!=='error'));
   button.classList.toggle('save-error',operation?.status==='error');
   if (operation) button.title=operation.message;
-  if (operation?.status==='saving') button.setAttribute('aria-label',button.getAttribute('aria-label')+' · Сохраняется');
+  if (Boolean(operation&&operation.status!=='error')) button.setAttribute('aria-label',button.getAttribute('aria-label')+' · Сохраняется');
 }
 function toggleTeamSaved(race,option) {
-  if (teamReadState.writing) return;
   if (teamOperation(race.id,option?.id??null)?.status==='error') return;
-  if (teamReadState.phase!=='ready'||!teamReadState.snapshot?.writable) {
+  if (teamReadState.phase==='unavailable'||teamReadState.proposalBusy) {
     get('save-notice').textContent='Не удалось сохранить. Общие отметки временно недоступны; повторите чтение.';
     return;
   }
@@ -33,7 +32,7 @@ function teamWriteFeedback(raceId=null) {
     if (operation.status==='error') {
       const retry=make('button',{type:'button',class:'plain-button',
         id:'team-write-retry-'+(raceId===null?'header':'race')+'-'+operation.mark.raceId+'-'+(operation.mark.distanceId??'want')},'Повторить');
-      retry.disabled=teamReadState.writing||Boolean(teamTransfer?.state().busy);
+      retry.disabled=teamReadState.proposalBusy||teamReadState.phase!=='ready'||Boolean(teamTransfer?.state().busy);
       retry.onclick=()=>teamReader.write(operation.mark,{retry:true});
       line.append(' ',retry);
     }
@@ -114,18 +113,17 @@ function renderTeamState(state) {
   teamActivity=Object.fromEntries(Object.entries(state.snapshot?.races||{}).map(([id,race])=>
     [id,{want:race.want.count,run:race.run.count}]));
   const identity=get('team-identity'),status=get('team-status');
-  identity.textContent=state.me?'Вы: '+state.me.nick:state.hasKey?
-    (state.phase==='loading'?'Проверяем личную ссылку…':'Вход по личной ссылке'):'';
+  identity.textContent=state.hasKey&&state.memberId===null&&state.phase==='loading'?'Вход…':state.me?'Вы: '+state.me.nick:state.hasKey?'Вход по личной ссылке':'';
   get('team-account-line').hidden=!state.hasKey;
   get('team-shortlist-note').hidden=state.hasKey;
   get('team-logout').hidden=!state.hasKey;
   get('team-privacy').hidden=!state.intro;
   const message=state.cached?'Общие отметки обновляются…':state.phase==='unavailable'?'Общие отметки временно недоступны':'';
-  status.textContent=[state.accessError,message,!state.persistent&&state.hasKey?
+  status.textContent=[state.accessError,state.syncError,message,!state.persistent&&state.hasKey?
     'Браузер не разрешил сохранить ключ: личную ссылку нужно будет открыть заново после закрытия вкладки.':''].filter(Boolean).join(' ');
   status.hidden=!status.textContent;
   get('team-account').hidden=!state.hasKey&&!status.textContent&&!state.intro;
-  get('team-retry').hidden=state.phase!=='unavailable';
+  get('team-retry').hidden=state.phase!=='unavailable'&&!state.syncError;
   get('team-write-status').replaceChildren(teamWriteFeedback());
   if (state.hasKey&&state.phase==='unavailable') get('team-write-status').append(make('p',{},'Не удалось сохранить: сначала восстановите чтение общих отметок.'));
   const previous=document.activeElement;
@@ -155,5 +153,8 @@ if (teamConfig) {
   get('team-retry').onclick=()=>teamReader.refresh();
   document.addEventListener('visibilitychange',()=>{if (!document.hidden) teamReader.refresh();});
   window.addEventListener('storage',event=>{if (event.key===TeamRead.keyName||event.key===null) teamReader.syncStorage();});
+  window.addEventListener('beforeunload',event=>{
+    if (teamReader.state().writing) {event.preventDefault();event.returnValue='';}
+  });
   teamReader.refresh({source:'navigation'});
 }

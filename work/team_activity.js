@@ -81,9 +81,10 @@ const TeamRead=(()=>{
     const {endpoint,storage,location,history,fetch:fetcher,onChange=()=>{},now=Date.now,
       setTimer=setTimeout,clearTimer=clearTimeout,Controller=AbortController,uuid=()=>crypto.randomUUID(),diagnostics=null}=options;
     let key=null,intro=false,persistent=true,phase='idle',snapshot=null,accessError='',generation=0,pending=null,controller=null;
-    let own=[],memberId=null,writing=false,cached=false;
+    let own=[],memberId=null,writing=false,cached=false,syncError='';
     let proposal={status:'idle',message:'',retryable:false},proposalOperation=null;
-    const operations=new Map();
+    const operations=new Map(),confirmedPins=new Map();
+    let reconcileScheduled=false;
     const token=mark=>mark.raceId+':'+mark.kind+':'+(mark.distanceId??null);
     function save(name,value) {try {if (value===null) storage.removeItem(name);else storage.setItem(name,value);return true;} catch {persistent=false;return false;}}
     function stored(name) {try {return storage.getItem(name);} catch {persistent=false;return null;}}
@@ -125,17 +126,72 @@ const TeamRead=(()=>{
       snapshot=privateSnapshot||loadCache(publicCacheName,null);
       if (snapshot) {snapshot.writable=false;own=snapshot.own;cached=true;}
     }
-    function state() {return {enabled:Boolean(endpoint),phase,me:snapshot?.me||null,snapshot,own,memberId,writing,proposal,
-      operations:[...operations.values()].map(({mark,status,message})=>({mark,status,message})),
-      hasKey:Boolean(key),intro,persistent,accessError,cached};}
+    function hasPending() {return [...operations.values()].some(op=>op.status!=='error');}
+    function projected() {
+      const marks=new Map(own.map(mark=>[token(mark),mark])),changed=new Set();
+      for (const mark of [...confirmedPins.values(),...[...operations.values()].filter(op=>op.status!=='error').map(op=>op.mark)]) {
+        const name=token(mark);changed.add(String(mark.raceId));
+        if (mark.state==='поставить') marks.set(name,{raceId:mark.raceId,kind:mark.kind,distanceId:mark.distanceId});
+        else marks.delete(name);
+      }
+      const visibleOwn=[...marks.values()];
+      if (!snapshot?.me||!changed.size) return {snapshot,own:visibleOwn};
+      const races={...snapshot.races},me=snapshot.me;
+      function group(base,present) {
+        const members=(base?.members||[]).filter(member=>member.id!==me.id);
+        if (present) members.push({...me});
+        return {count:members.length,members};
+      }
+      for (const id of changed) {
+        const base=races[id]||{distances:{}},mine=visibleOwn.filter(mark=>String(mark.raceId)===id);
+        const bought=mine.filter(mark=>mark.kind==='купил'),distances={...base.distances};
+        for (const distance of new Set([...Object.keys(distances),...bought.map(mark=>String(mark.distanceId))])) {
+          distances[distance]=group(distances[distance],bought.some(mark=>String(mark.distanceId)===distance));
+        }
+        races[id]={want:group(base.want,!bought.length&&mine.some(mark=>mark.kind==='хочу')),
+          run:group(base.run,Boolean(bought.length)),distances};
+      }
+      return {snapshot:{...snapshot,races,own:visibleOwn},own:visibleOwn};
+    }
+    function state() {
+      const visible=projected();
+      return {enabled:Boolean(endpoint),phase,me:snapshot?.me||null,...visible,memberId,
+        writing:writing||hasPending(),proposalBusy:writing,proposal,
+        operations:[...operations.values()].map(({mark,status,message})=>({mark:{...mark},status,message})),
+        hasKey:Boolean(key),intro,persistent,accessError,cached,syncError};
+    }
+    function settle(op,success) {for (const resolve of op.waiters.splice(0)) resolve(success);}
+    function finishMeasurement(op,result,timing) {
+      if (op.measurement) diagnostics.finish(op.measurement,{result,timing});
+      op.measurement=null;
+    }
+    function cancelOperations() {
+      for (const op of operations.values()) {op.controller?.abort();finishMeasurement(op,2);settle(op,false);}
+      operations.clear();confirmedPins.clear();
+    }
+    function failWaiting() {
+      for (const op of operations.values()) if (!op.running&&op.status!=='error') {
+        op.status='error';op.message='Не удалось сохранить: вход не подтверждён. Повторите чтение, затем сохранение.';
+        finishMeasurement(op,0);settle(op,false);
+      }
+    }
+    function flushWaiting() {
+      for (const op of operations.values()) if (!op.running&&op.status!=='error') schedule(op);
+    }
+    function reconcile() {
+      if (reconcileScheduled||hasPending()||!confirmedPins.size||[...operations.values()].some(op=>op.status==='error')) return;
+      reconcileScheduled=true;
+      Promise.resolve().then(()=>{reconcileScheduled=false;if (!hasPending()&&key) refresh({source:'reconcile'});});
+    }
     function accept(data,privateRead) {
       const next=normalize(data,privateRead);
       if (privateRead&&memberId!==null&&next.me.id!==memberId) throw Error('identity_changed');
-      snapshot=next;own=next.own;memberId=next.me?.id??null;phase='ready';cached=false;
+      snapshot=next;own=next.own;memberId=next.me?.id??null;phase='ready';cached=false;syncError='';
       storeCache(next);
     }
     function revoke(error) {
-      key=null;snapshot=null;own=[];memberId=null;intro=false;cached=false;operations.clear();
+      cancelOperations();
+      key=null;snapshot=null;own=[];memberId=null;intro=false;cached=false;syncError='';
       proposal={status:'idle',message:'',retryable:false};proposalOperation=null;
       save(keyName,null);save(introName,null);save(privateCacheName,null);
       accessError=error==='inactive'?'Ваш доступ отключён. Обратитесь к владельцу.':'Личная ссылка недействительна. Попросите новую у владельца.';
@@ -144,7 +200,7 @@ const TeamRead=(()=>{
     function notify() {onChange(state());}
     async function refresh({source='background'}={}) {
       if (!endpoint) return;
-      if (writing) return;
+      if (writing||hasPending()&&phase!=='idle'&&phase!=='unavailable') return;
       if (pending) return pending;
       const id=++generation,readKey=key;
       const measurement=readKey&&source==='navigation'?diagnostics?.begin({action:1,navigation:true}):null;
@@ -165,16 +221,20 @@ const TeamRead=(()=>{
           if (data?.ok===false&&['invalid_key','inactive'].includes(data.error)&&readKey) {
             revoke(data.error);publicFallback=true;
           } else {
-            accept(data,Boolean(readKey));
+            accept(data,Boolean(readKey));confirmedPins.clear();
             diagnosticResult=1;diagnosticTiming=data.timing;
           }
         } catch {
           if (id!==generation) return;
-          snapshot=null;own=[];cached=false;phase='unavailable';save(privateCacheName,null);
+          if (source==='reconcile'&&snapshot?.me) {
+            phase='ready';syncError='Отметки подтверждены, но сверить общие данные не удалось. Повторите чтение.';
+          } else {
+            snapshot=null;own=[];cached=false;phase='unavailable';save(privateCacheName,null);failWaiting();
+          }
         } finally {
           clearTimer(timer);
           if (id===generation) {
-            pending=null;controller=null;notify();
+            pending=null;controller=null;notify();flushWaiting();
             if (measurement) diagnostics.finish(measurement,{result:diagnosticResult,timing:diagnosticTiming});
             if (publicFallback) return refresh();
           } else if (measurement) diagnostics.finish(measurement,{result:2});
@@ -184,69 +244,101 @@ const TeamRead=(()=>{
     }
     function logout({keepStoredKey=false}={}) {
       ++generation;controller?.abort();pending=null;controller=null;
-      key=null;snapshot=null;own=[];memberId=null;writing=false;operations.clear();intro=false;accessError='';cached=false;
+      cancelOperations();
+      key=null;snapshot=null;own=[];memberId=null;writing=false;intro=false;accessError='';cached=false;syncError='';
       proposal={status:'idle',message:'',retryable:false};proposalOperation=null;
       if (!keepStoredKey&&!save(keyName,null)) accessError='Не удалось удалить сохранённый ключ из браузера. Не используйте личную ссылку на общем устройстве до удаления ключа.';
       save(introName,null);
       if (!save(privateCacheName,null)) accessError+=' Не удалось удалить локальную копию данных участника. Очистите данные сайта в браузере.';
       phase='idle';notify();return refresh();
     }
-    async function write(mark,{retry=false}={}) {
-      if (!endpoint||!key||memberId===null||writing) return false;
+    function schedule(operation) {
+      if (operation.scheduled||operation.running) return;
+      operation.scheduled=true;
+      // Один микротакт объединяет быстрые нажатия; долговечной/офлайн-очереди нет.
+      Promise.resolve().then(()=>{operation.scheduled=false;sendOperation(operation);});
+    }
+    function write(mark,{retry=false}={}) {
+      if (!endpoint||!key||writing) return Promise.resolve(false);
       if (!positive(mark.raceId)||!['хочу','купил'].includes(mark.kind)||!['поставить','снять'].includes(mark.state)||
-        (mark.kind==='купил'?!positive(mark.distanceId):mark.distanceId!=null)) return false;
-      const name=token(mark),previous=operations.get(name);
-      // После неопределённого ответа повторяем прежнее тело и UUID, не переворачиваем состояние.
-      let operation=previous;
-      if (previous?.status==='error'&&!retry) return false;
-      if (!retry) {
-        if (!snapshot?.writable||phase!=='ready') return false;
-        const clean={raceId:mark.raceId,kind:mark.kind,distanceId:mark.distanceId??null,state:mark.state};
-        operation={mark:clean,body:JSON.stringify({protocol:'team-marks-v1',key,requestId:uuid(),...clean}),status:'saving',message:''};
-        operations.set(name,operation);
-      } else if (!operation||operation.status!=='error') return false;
-      const measurement=diagnostics?.begin({action:operation.mark.state==='поставить'?2:3,kind:operation.mark.kind==='хочу'?1:2});
-      let diagnosticTiming;
-      const id=++generation;
-      controller?.abort();pending=null;
-      writing=true;operation.status='saving';operation.message='Сохраняется…';notify();
-      const activeController=new Controller();controller=activeController;
+        (mark.kind==='купил'?!positive(mark.distanceId):mark.distanceId!=null)) return Promise.resolve(false);
+      const name=token(mark);let operation=operations.get(name);
+      if (retry) {
+        if (!operation||operation.status!=='error'||phase!=='ready'||memberId===null) return Promise.resolve(false);
+      } else {
+        if (phase==='unavailable'||operation?.status==='error') return Promise.resolve(false);
+        if (!operation) {
+          operation={mark:{raceId:mark.raceId,kind:mark.kind,distanceId:mark.distanceId??null,state:mark.state},
+            status:'waiting',message:'Сохраняется…',body:null,waiters:[],running:false,revision:0};
+          operations.set(name,operation);
+        } else {operation.mark.state=mark.state;operation.revision++;}
+      }
+      finishMeasurement(operation,2);
+      operation.measurement=diagnostics?.begin({action:operation.mark.state==='поставить'?2:3,kind:operation.mark.kind==='хочу'?1:2});
+      operation.status=operation.running?'saving':'waiting';
+      operation.message=memberId===null?'Сохраняется: ждём подтверждения входа…':'Сохраняется…';
+      const promise=new Promise(resolve=>operation.waiters.push(resolve));
+      notify();
+      if (phase==='idle') refresh();
+      else schedule(operation);
+      return promise;
+    }
+    async function sendOperation(operation) {
+      const name=token(operation.mark);
+      if (operations.get(name)!==operation||operation.running||operation.status==='error'||!key||writing||pending||phase!=='ready') return;
+      if (!snapshot?.writable||memberId===null) {
+        operation.status='error';operation.message='Не удалось сохранить. Обновите страницу: сервер не разрешил запись.';
+        finishMeasurement(operation,0);settle(operation,false);notify();return;
+      }
+      operation.running=true;operation.status='saving';operation.message='Сохраняется…';
+      const epoch=generation,sentRevision=operation.revision;
+      if (!operation.body) operation.body=JSON.stringify({protocol:'team-marks-v1',key,requestId:uuid(),...operation.mark});
+      const request=JSON.parse(operation.body),activeController=new Controller();operation.controller=activeController;
       const timer=setTimer(()=>activeController.abort(),20000);
-      let fallback=false,success=false;
+      let success=false,again=false,fallback=false,timing;
+      notify();
       try {
         const response=await fetcher(endpoint,{method:'POST',mode:'cors',credentials:'omit',redirect:'follow',cache:'no-store',
           headers:{'Content-Type':'text/plain;charset=UTF-8'},body:operation.body,signal:activeController.signal});
         if (!response.ok) throw Error('http');
         const data=await response.json();
-        if (id!==generation) return false;
+        if (epoch!==generation||operations.get(name)!==operation) return;
         if (data?.ok===false&&['invalid_key','inactive'].includes(data.error)) {revoke(data.error);fallback=true;}
         else {
-          const receipt=data?.receipt,request=JSON.parse(operation.body);
           if (!data?.ok) {
             operation.message=data?.error==='rate_limit'?'Не удалось сохранить. Подождите минуту и повторите.':
               ['invalid_race','invalid_distance'].includes(data?.error)?'Не удалось сохранить. Обновите страницу и проверьте дистанцию.':'Не удалось сохранить. Повторите запрос.';
             throw Error('rejected');
           }
+          const receipt=data.receipt;
           if (!receipt||['requestId','raceId','kind','distanceId','state'].some(field=>receipt[field]!==request[field])) throw Error('receipt');
-          accept(data,true);operations.delete(name);success=true;diagnosticTiming=data.timing;
+          accept(data,true);timing=data.timing;
+          const present=own.some(mark=>token(mark)===name);
+          confirmedPins.set(name,{...operation.mark,state:present?'поставить':'снять'});
+          // Если во время запроса желание изменилось, отправляется только последнее состояние.
+          again=(operation.revision!==sentRevision||operation.mark.state!==request.state)&&
+            (operation.mark.state==='поставить')!==present;
+          operation.body=null;success=true;
+          if (!again) operations.delete(name);
         }
       } catch {
-        if (id!==generation) return false;
+        if (epoch!==generation||operations.get(name)!==operation) return;
         operation.status='error';
-        if (!operation.message||operation.message==='Сохраняется…') operation.message='Не удалось сохранить. Ответ не получен; повторите тот же запрос.';
+        if (!operation.message||operation.message==='Сохраняется…') operation.message='Не удалось сохранить. Ответ не подтверждён; нажмите «Повторить».';
       } finally {
-        clearTimer(timer);
-        if (id===generation) {
-          writing=false;controller=null;notify();
-          if (measurement) diagnostics.finish(measurement,{result:success?1:0,timing:diagnosticTiming});
+        clearTimer(timer);operation.running=false;operation.controller=null;
+        if (epoch===generation) {
+          notify();
+          if (!again) {finishMeasurement(operation,success?1:0,timing);settle(operation,success);}
+          if (again) schedule(operation);
           if (fallback) await refresh();
-        } else if (measurement) diagnostics.finish(measurement,{result:2});
+          else if (success&&!again) reconcile();
+        }
       }
-      return success;
     }
     function acknowledge() {intro=false;save(introName,'yes');notify();}
     async function submitProposal(data,{retry=false}={}) {
-      if (!endpoint||!key||memberId===null||writing) return false;
+      if (!endpoint||!key||memberId===null||writing||hasPending()) return false;
       if (retry) {if (!proposalOperation||!proposal.retryable) return false;}
       else {
         if (phase!=='ready'||proposal.retryable) return false;
