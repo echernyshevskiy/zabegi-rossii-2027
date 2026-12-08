@@ -282,6 +282,8 @@ text = text.replace('__DATA_DATE__', updated.isoformat()).replace(
 )
 for marker,filename in [('__TERRITORY_CSS__','territory.css'),('__PLANNING_CSS__','planning.css'),
                         ('__SHORTLIST_STORAGE_JS__','shortlist_storage.js'),
+                        ('__TEAM_DIAGNOSTICS_JS__','team_diagnostics.js'),
+                        ('__TEAM_DIAGNOSTICS_UI_JS__','team_diagnostics_ui.js'),
                         ('__TEAM_ACTIVITY_JS__','team_activity.js'),('__TEAM_UI_JS__','team_ui.js'),
                         ('__TEAM_TRANSFER_JS__','team_transfer.js'),
                         ('__TEAM_SUPPORT_JS__','team_support.js'),

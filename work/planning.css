@@ -208,3 +208,20 @@
 .catalog-actions { display: grid; justify-items: end; gap: 4px; margin-inline-start: auto; max-width: 100%; text-align: end; font-size: .83rem; }
 .catalog-proposal { color: var(--ink); text-underline-offset: .2em; }
 .calendar-controls strong { align-self: center; font-size: .8rem; }
+
+.team-diag{margin-block:20px 28px;padding-block:16px;border-block:1px solid var(--line)}
+.team-diag h2{font-size:1.15rem;margin:0 0 8px}
+.team-diag p{max-width:74ch;font-size:.85rem;line-height:1.55;margin-block:8px}
+.team-diag-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-block:14px}
+.team-diag-actions label{display:flex;align-items:center;gap:8px;font-size:.85rem}
+.team-diag button,.team-diag select{min-height:44px}
+.team-diag select{font:inherit;color:var(--ink);background:var(--white);border:1px solid var(--line);border-radius:6px;padding:6px 10px}
+.team-diag-scroll{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+.team-diag table{width:100%;border-collapse:collapse;font-size:.8rem;font-variant-numeric:tabular-nums}
+.team-diag caption{text-align:left;padding-bottom:10px;line-height:1.5}
+.team-diag th,.team-diag td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle;white-space:nowrap}
+.team-diag th{font-weight:650}
+.team-diag input[type=checkbox]{width:24px;height:24px;accent-color:var(--trail);margin:10px}
+.team-diag textarea{width:100%;box-sizing:border-box;font-size:.85rem;margin-top:12px;color:var(--ink);background:var(--white);border:1px solid var(--line)}
+.team-diag :is(button,select,input,textarea,.team-diag-scroll):focus-visible{outline:2px solid var(--trail);outline-offset:3px}
+.team-diag td:nth-child(2){white-space:normal;min-width:100px;max-width:150px}

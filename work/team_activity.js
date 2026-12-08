@@ -79,7 +79,7 @@ const TeamRead=(()=>{
   }
   function create(options) {
     const {endpoint,storage,location,history,fetch:fetcher,onChange=()=>{},now=Date.now,
-      setTimer=setTimeout,clearTimer=clearTimeout,Controller=AbortController,uuid=()=>crypto.randomUUID()}=options;
+      setTimer=setTimeout,clearTimer=clearTimeout,Controller=AbortController,uuid=()=>crypto.randomUUID(),diagnostics=null}=options;
     let key=null,intro=false,persistent=true,phase='idle',snapshot=null,accessError='',generation=0,pending=null,controller=null;
     let own=[],memberId=null,writing=false,cached=false;
     let proposal={status:'idle',message:'',retryable:false},proposalOperation=null;
@@ -142,11 +142,13 @@ const TeamRead=(()=>{
       phase='unavailable';
     }
     function notify() {onChange(state());}
-    async function refresh() {
+    async function refresh({source='background'}={}) {
       if (!endpoint) return;
       if (writing) return;
       if (pending) return pending;
       const id=++generation,readKey=key;
+      const measurement=readKey&&source==='navigation'?diagnostics?.begin({action:1,navigation:true}):null;
+      let diagnosticResult=0,diagnosticTiming;
       phase='loading';notify();
       const activeController=new Controller();controller=activeController;
       const timer=setTimer(()=>activeController.abort(),20000);
@@ -164,6 +166,7 @@ const TeamRead=(()=>{
             revoke(data.error);publicFallback=true;
           } else {
             accept(data,Boolean(readKey));
+            diagnosticResult=1;diagnosticTiming=data.timing;
           }
         } catch {
           if (id!==generation) return;
@@ -172,8 +175,9 @@ const TeamRead=(()=>{
           clearTimer(timer);
           if (id===generation) {
             pending=null;controller=null;notify();
+            if (measurement) diagnostics.finish(measurement,{result:diagnosticResult,timing:diagnosticTiming});
             if (publicFallback) return refresh();
-          }
+          } else if (measurement) diagnostics.finish(measurement,{result:2});
         }
       })();
       return pending;
@@ -201,6 +205,8 @@ const TeamRead=(()=>{
         operation={mark:clean,body:JSON.stringify({protocol:'team-marks-v1',key,requestId:uuid(),...clean}),status:'saving',message:''};
         operations.set(name,operation);
       } else if (!operation||operation.status!=='error') return false;
+      const measurement=diagnostics?.begin({action:operation.mark.state==='поставить'?2:3,kind:operation.mark.kind==='хочу'?1:2});
+      let diagnosticTiming;
       const id=++generation;
       controller?.abort();pending=null;
       writing=true;operation.status='saving';operation.message='Сохраняется…';notify();
@@ -222,7 +228,7 @@ const TeamRead=(()=>{
             throw Error('rejected');
           }
           if (!receipt||['requestId','raceId','kind','distanceId','state'].some(field=>receipt[field]!==request[field])) throw Error('receipt');
-          accept(data,true);operations.delete(name);success=true;
+          accept(data,true);operations.delete(name);success=true;diagnosticTiming=data.timing;
         }
       } catch {
         if (id!==generation) return false;
@@ -230,7 +236,11 @@ const TeamRead=(()=>{
         if (!operation.message||operation.message==='Сохраняется…') operation.message='Не удалось сохранить. Ответ не получен; повторите тот же запрос.';
       } finally {
         clearTimer(timer);
-        if (id===generation) {writing=false;controller=null;notify();if (fallback) await refresh();}
+        if (id===generation) {
+          writing=false;controller=null;notify();
+          if (measurement) diagnostics.finish(measurement,{result:success?1:0,timing:diagnosticTiming});
+          if (fallback) await refresh();
+        } else if (measurement) diagnostics.finish(measurement,{result:2});
       }
       return success;
     }
