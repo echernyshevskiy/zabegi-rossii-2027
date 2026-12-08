@@ -306,8 +306,11 @@ const TeamRead=(()=>{
         if (data?.ok===false&&['invalid_key','inactive'].includes(data.error)) {revoke(data.error);fallback=true;}
         else {
           if (!data?.ok) {
-            operation.message=data?.error==='rate_limit'?'Не удалось сохранить. Подождите минуту и повторите.':
-              ['invalid_race','invalid_distance'].includes(data?.error)?'Не удалось сохранить. Обновите страницу и проверьте дистанцию.':'Не удалось сохранить. Повторите запрос.';
+            const storageMessages={mark_limit:'Достигнут предел 150 отметок. Снимите ненужную отметку и нажмите «Повторить».',
+              fast_backlog:'Журнал ожидает переноса в таблицу. Подождите минуту и нажмите «Повторить».',
+              fast_full:'Быстрое хранилище заполнено. Сообщите владельцу: доступен возврат в режим таблицы.'};
+            operation.message=storageMessages[data?.error]||(data?.error==='rate_limit'?'Не удалось сохранить. Подождите минуту и повторите.':
+              ['invalid_race','invalid_distance'].includes(data?.error)?'Не удалось сохранить. Обновите страницу и проверьте дистанцию.':'Не удалось сохранить. Повторите запрос.');
             throw Error('rejected');
           }
           const receipt=data.receipt;

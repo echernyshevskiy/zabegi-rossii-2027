@@ -225,3 +225,7 @@ Issues: Read. Расписание самого сборщика эта пров
 5. Чтобы отозвать доступ: **Settings → Collaborators → Remove** напротив аккаунта.
 
 Права личного репозитория: [GitHub Docs](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/repository-access-and-collaboration/permission-levels-for-a-personal-account-repository).
+
+## Быстрое хранилище отметок: этап 3 скорости
+
+Режим Properties включается владельцем только после обновления существующего Apps Script. Полные шаги, расчёт 90×40/150, предел 150, предупреждение 70% и возврат — в [team/SPEED-STAGE3.md](team/SPEED-STAGE3.md). Drive не используется. Предупреждение остаётся на «Сводке» и показывается при открытии таблицы до подтверждения владельцем; email не отправляется. Возврат выполняется через «Забеги → Вернуться в режим таблицы», с переносом и сверкой журнала перед TEAM_STORE=sheet. Простую ручную правку свойства и откат старого кода при активном fast не использовать. Личные ключи и служебные TEAM_FAST_P_* вручную не редактировать.

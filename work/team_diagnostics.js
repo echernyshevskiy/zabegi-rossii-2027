@@ -1,7 +1,7 @@
 // Диагностика хранит только разрешённые числа. Ответы API и личные данные сюда не передаются.
 const TeamDiagnostics=(()=>{
   const storageKey='russia-races-2027-team-diag-v1',limit=200;
-  const stepNames=['config','open','recovery','people','catalog','marks','journal','persist','snapshot'];
+  const stepNames=['config','open','recovery','people','catalog','marks','journal','persist','snapshot','points','fastRead','fastWrite','commit','history','summary'];
   const number=value=>typeof value==='number'&&Number.isFinite(value)&&value>=0&&value<=1e12?Math.round(value):-1;
   const device=value=>['Android','iPhone','iPad','Desktop'].includes(value)?value:'Desktop';
   function enabled(hash) {return String(hash).replace(/^#/,'').split(/[&?]/).includes('diag');}

@@ -68,11 +68,19 @@ function setupTeam() {
 }
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('Забеги').addItem('Выдать ссылку', 'issueTeamLink')
+    .addItem('Включить доступ участнику', 'enableTeamParticipant')
+    .addItem('Отключить доступ участнику', 'disableTeamParticipant')
+    .addItem('Включить быстрое хранилище', 'enableTeamFastStore')
+    .addItem('Перенести журнал и отметки сейчас', 'syncTeamFastStore')
+    .addItem('Проверить заполнение хранилища', 'showTeamFastStorageStatus')
+    .addItem('Подтвердить предупреждение хранилища', 'acknowledgeTeamFastWarning')
+    .addItem('Вернуться в режим таблицы', 'disableTeamFastStore')
     .addItem('Подготовить предложения забегов', 'setupTeamProposals')
     .addItem('Обновить списки точек поддержки', 'setupTeamSupportPoints')
     .addItem('Подготовить пилот команды', 'setupTeamPilot')
     .addItem('Обновить отчёт пилота', 'refreshTeamPilotReport')
     .addItem('Обновить сводку для сайта', 'refreshTeamSummary').addToUi();
+  if(teamProps_().getProperty('TEAM_STORE')==='fast')showTeamFastStorageStatus();
 }
 function teamSetupProposals_(book) {
   const [name, headers] = TEAM_SHEETS.proposals;

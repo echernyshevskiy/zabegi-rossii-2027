@@ -1,0 +1,72 @@
+{
+  "participants": 90,
+  "marksLimit": 150,
+  "valueLimitBytes": 8800,
+  "storeLimitBytes": 500000,
+  "hardLimitBytes": 480000,
+  "warningBytes": 350000,
+  "note": "Sizes include Base64, CRC, counters, property names; reserve 20000 bytes for settings/cache versions and owner status. Pending logs are separate scenarios, not retained receipt history.",
+  "profiles": [
+    {
+      "marksPerParticipant": 40,
+      "pendingLogsPerParticipant": 0,
+      "maxValueBytes": 500,
+      "stateBytes": 46251,
+      "totalWithReserveBytes": 66251,
+      "percent": 13.25,
+      "below70": true,
+      "fitsHardLimit": true
+    },
+    {
+      "marksPerParticipant": 40,
+      "pendingLogsPerParticipant": 60,
+      "maxValueBytes": 2660,
+      "stateBytes": 240651,
+      "totalWithReserveBytes": 260651,
+      "percent": 52.13,
+      "below70": true,
+      "fitsHardLimit": true
+    },
+    {
+      "marksPerParticipant": 40,
+      "pendingLogsPerParticipant": 180,
+      "maxValueBytes": 6980,
+      "stateBytes": 629451,
+      "totalWithReserveBytes": 649451,
+      "percent": 129.89,
+      "below70": false,
+      "fitsHardLimit": false
+    },
+    {
+      "marksPerParticipant": 150,
+      "pendingLogsPerParticipant": 0,
+      "maxValueBytes": 1744,
+      "stateBytes": 158211,
+      "totalWithReserveBytes": 178211,
+      "percent": 35.64,
+      "below70": true,
+      "fitsHardLimit": true
+    },
+    {
+      "marksPerParticipant": 150,
+      "pendingLogsPerParticipant": 60,
+      "maxValueBytes": 3904,
+      "stateBytes": 352611,
+      "totalWithReserveBytes": 372611,
+      "percent": 74.52,
+      "below70": false,
+      "fitsHardLimit": true
+    },
+    {
+      "marksPerParticipant": 150,
+      "pendingLogsPerParticipant": 180,
+      "maxValueBytes": 8148,
+      "stateBytes": 734571,
+      "totalWithReserveBytes": 754571,
+      "percent": 150.91,
+      "below70": false,
+      "fitsHardLimit": false
+    }
+  ],
+  "worst150SafeIntegerIdsBytes": 4836
+}

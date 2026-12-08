@@ -1,0 +1,72 @@
+{
+  "candidate": "JSON tuples per participant, gzip, base64",
+  "races": 149,
+  "registeredDistances": 573,
+  "possibleMarksPerParticipant": 722,
+  "testedParticipants": 90,
+  "propertyLimitBytes": 9216,
+  "storeLimitBytes": 512000,
+  "note": "Synthetic upper-load model, not the current team marks. Limits exclude all unrelated script settings, summary and pending-journal overhead. This does not prove every possible binary encoding impossible.",
+  "cases": [
+    {
+      "marksPerParticipant": 50,
+      "receiptsPerParticipant": 0,
+      "maxRawBytesPerParticipant": 1137,
+      "maxEncodedBytesPerParticipant": 668,
+      "encodedTotal30": 19772,
+      "encodedTotal90": 59252,
+      "fitsSingleProperty": true,
+      "fits90Participants": true
+    },
+    {
+      "marksPerParticipant": 50,
+      "receiptsPerParticipant": 60,
+      "maxRawBytesPerParticipant": 4486,
+      "maxEncodedBytesPerParticipant": 2628,
+      "encodedTotal30": 78396,
+      "encodedTotal90": 235104,
+      "fitsSingleProperty": true,
+      "fits90Participants": true
+    },
+    {
+      "marksPerParticipant": 50,
+      "receiptsPerParticipant": 180,
+      "maxRawBytesPerParticipant": 11286,
+      "maxEncodedBytesPerParticipant": 6520,
+      "encodedTotal30": 194796,
+      "encodedTotal90": 584160,
+      "fitsSingleProperty": true,
+      "fits90Participants": false
+    },
+    {
+      "marksPerParticipant": 722,
+      "receiptsPerParticipant": 0,
+      "maxRawBytesPerParticipant": 16827,
+      "maxEncodedBytesPerParticipant": 8388,
+      "encodedTotal30": 250652,
+      "encodedTotal90": 751704,
+      "fitsSingleProperty": true,
+      "fits90Participants": false
+    },
+    {
+      "marksPerParticipant": 722,
+      "receiptsPerParticipant": 60,
+      "maxRawBytesPerParticipant": 20176,
+      "maxEncodedBytesPerParticipant": 10692,
+      "encodedTotal30": 319496,
+      "encodedTotal90": 958340,
+      "fitsSingleProperty": false,
+      "fits90Participants": false
+    },
+    {
+      "marksPerParticipant": 722,
+      "receiptsPerParticipant": 180,
+      "maxRawBytesPerParticipant": 26976,
+      "maxEncodedBytesPerParticipant": 14808,
+      "encodedTotal30": 442956,
+      "encodedTotal90": 1328776,
+      "fitsSingleProperty": false,
+      "fits90Participants": false
+    }
+  ]
+}
