@@ -35,6 +35,22 @@ test('POST simple request: желаемое состояние, UUID и ключ
   assert.match(body.requestId,/^[\da-f-]{36}$/);assert.equal(h.client.state().own.length,1);
   assert.equal(JSON.stringify(h.client.state()).includes(h.key),false);
 });
+
+test('личная и гостевая копии обновляются только после подтверждённой записи',async()=>{
+  const h=fixture();await h.client.refresh();
+  let finish;h.delay=new Promise(r=>finish=r);
+  const pending=h.client.write(mark);
+  assert.equal(JSON.parse(h.storage.get(api.privateCacheName)).data.own.length,0);
+  finish();await pending;
+  const privateCopy=JSON.parse(h.storage.get(api.privateCacheName));
+  assert.equal(privateCopy.data.own.length,1);
+  assert.equal(privateCopy.data.races[900001].want.count,1);
+  const publicCopy=JSON.parse(h.storage.get(api.publicCacheName));
+  assert.equal(publicCopy.data.races[900001].want.count,1);
+  assert.equal(JSON.stringify(publicCopy).includes('nick'),false);
+  h.reject=true;await h.client.write({...mark,state:'снять'});
+  assert.equal(JSON.parse(h.storage.get(api.privateCacheName)).data.own.length,1);
+});
 test('нет оптимистичной отметки: быстрые нажатия и возврат во вкладку не отправляют второй запрос',async()=>{
   const h=fixture();await h.client.refresh();let resolve;h.delay=new Promise(r=>resolve=r);
   const pending=h.client.write(mark);assert.equal(h.client.state().writing,true);assert.equal(h.client.state().own.length,0);

@@ -98,6 +98,7 @@ function teamRaceSummary(race) {
     return section;
   }
   const activity=teamReadState.snapshot.races[String(race.id)];
+  if (teamReadState.cached) section.append(make('p',{class:'subtle'},'Обновляется…'));
   section.append(teamGroupLine('Хотят',activity?.want),teamGroupLine('Купили слот',activity?.run));
   return section;
 }
@@ -119,7 +120,7 @@ function renderTeamState(state) {
   get('team-shortlist-note').hidden=state.hasKey;
   get('team-logout').hidden=!state.hasKey;
   get('team-privacy').hidden=!state.intro;
-  const message=state.phase==='unavailable'?'Общие отметки временно недоступны':'';
+  const message=state.cached?'Общие отметки обновляются…':state.phase==='unavailable'?'Общие отметки временно недоступны':'';
   status.textContent=[state.accessError,message,!state.persistent&&state.hasKey?
     'Браузер не разрешил сохранить ключ: личную ссылку нужно будет открыть заново после закрытия вкладки.':''].filter(Boolean).join(' ');
   status.hidden=!status.textContent;
@@ -153,5 +154,6 @@ if (teamConfig) {
   get('team-privacy-ok').onclick=()=>teamReader.acknowledge();
   get('team-retry').onclick=()=>teamReader.refresh();
   document.addEventListener('visibilitychange',()=>{if (!document.hidden) teamReader.refresh();});
+  window.addEventListener('storage',event=>{if (event.key===TeamRead.keyName||event.key===null) teamReader.syncStorage();});
   teamReader.refresh();
 }

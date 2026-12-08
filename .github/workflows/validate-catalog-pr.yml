@@ -11,9 +11,11 @@ on:
         type: string
 permissions:
   contents: read
-  checks: write
 jobs:
   prices:
+    permissions:
+      contents: read
+      statuses: write
     runs-on: ubuntu-latest
     timeout-minutes: 15
     outputs:
@@ -42,23 +44,35 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PR_SHA: ${{ steps.revision.outputs.sha }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          CHECK_BUILD: ${{ github.event_name == 'workflow_dispatch' && 'yes' || 'no' }}
         run: |
           mkdir -p .pilot
-          printf '{}\n' > .pilot/pr-check-runs.json
-          for key in prices registration courses; do
-            case "$key" in
-              prices) name='Current catalogue prices' ;;
-              registration) name='Current registration status' ;;
-              courses) name='Current schedule and course facts' ;;
-            esac
-            jq -n --arg sha "$PR_SHA" --arg name "$name" \
-              --arg url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
-              '{name:$name,head_sha:$sha,status:"in_progress",details_url:$url}' > /tmp/catalogue-check.json
-            id="$(gh api --method POST "repos/$GITHUB_REPOSITORY/check-runs" --input /tmp/catalogue-check.json --jq .id)"
-            [[ "$id" =~ ^[1-9][0-9]*$ ]]
-            jq --arg key "$key" --arg id "$id" '. + {($key):$id}' .pilot/pr-check-runs.json > /tmp/catalogue-check-ids.json
-            cp /tmp/catalogue-check-ids.json .pilot/pr-check-runs.json
-          done
+          cat > .pilot/report-pr-status.py <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+
+          repo = os.environ['GITHUB_REPOSITORY']
+          sha = os.environ['PR_SHA']
+          phase = os.environ['PR_STATUS_PHASE']
+          if not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', repo) or not re.fullmatch(r'[0-9a-f]{40}', sha):
+              raise ValueError('Invalid repository or proposed commit')
+          if phase not in ('pending', 'complete'):
+              raise ValueError('Invalid reporting phase')
+          checks = [('Current catalogue prices', 'OUTCOME'),
+                    ('Current registration status', 'REGISTRATION_OUTCOME'),
+                    ('Current schedule and course facts', 'COURSES_OUTCOME')]
+          if phase == 'pending' and os.environ.get('CHECK_BUILD') == 'yes':
+              checks.append(('build-and-test', 'BUILD_RESULT'))
+          for context, variable in checks:
+              state = 'pending' if phase == 'pending' else 'success' if os.environ.get(variable) == 'success' else 'failure'
+              payload = {'state': state, 'context': context, 'target_url': os.environ['RUN_URL']}
+              subprocess.run(['gh', 'api', '--method', 'POST', f'repos/{repo}/statuses/{sha}', '--input', '-'],
+                             input=json.dumps(payload), text=True, check=True, stdout=subprocess.DEVNULL)
+          PY
+          PR_STATUS_PHASE=pending python .pilot/report-pr-status.py
       - name: Check current prices using trusted collector code
         id: prices
         continue-on-error: true
@@ -87,20 +101,9 @@ jobs:
           OUTCOME: ${{ steps.prices.outcome }}
           REGISTRATION_OUTCOME: ${{ steps.registration.outcome }}
           COURSES_OUTCOME: ${{ steps.courses.outcome }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          for key in prices registration courses; do
-            case "$key" in
-              prices) outcome="$OUTCOME" ;;
-              registration) outcome="$REGISTRATION_OUTCOME" ;;
-              courses) outcome="$COURSES_OUTCOME" ;;
-            esac
-            result=failure
-            if [[ "$outcome" == success ]]; then result=success; fi
-            id="$(jq -r --arg key "$key" '.[$key]' .pilot/pr-check-runs.json)"
-            [[ "$id" =~ ^[1-9][0-9]*$ ]]
-            jq -n --arg conclusion "$result" '{status:"completed",conclusion:$conclusion}' > /tmp/catalogue-check-result.json
-            gh api --method PATCH "repos/$GITHUB_REPOSITORY/check-runs/$id" --input /tmp/catalogue-check-result.json > /dev/null
-          done
+          PR_STATUS_PHASE=complete python .pilot/report-pr-status.py
       - name: Require current confirmation
         if: always() && (steps.prices.outcome != 'success' || steps.registration.outcome != 'success' || steps.courses.outcome != 'success')
         run: exit 1
@@ -132,7 +135,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 2
     permissions:
-      checks: write
+      statuses: write
     steps:
       # This job never checks out or executes code from the proposed branch.
       - name: Report build result on the exact proposed commit
@@ -140,10 +143,20 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR_SHA: ${{ needs.prices.outputs.sha }}
           BUILD_RESULT: ${{ needs.dispatched-build.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          result=failure
-          if [[ "$BUILD_RESULT" == success ]]; then result=success; fi
-          jq -n --arg sha "$PR_SHA" --arg result "$result" \
-            --arg url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
-            '{name:"build-and-test",head_sha:$sha,status:"completed",conclusion:$result,details_url:$url}' > /tmp/build-check.json
-          gh api --method POST "repos/$GITHUB_REPOSITORY/check-runs" --input /tmp/build-check.json
+          python - <<'PY'
+          import json
+          import os
+          import re
+          import subprocess
+
+          repo = os.environ['GITHUB_REPOSITORY']
+          sha = os.environ['PR_SHA']
+          if not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', repo) or not re.fullmatch(r'[0-9a-f]{40}', sha):
+              raise ValueError('Invalid repository or proposed commit')
+          state = 'success' if os.environ.get('BUILD_RESULT') == 'success' else 'failure'
+          payload = {'state': state, 'context': 'build-and-test', 'target_url': os.environ['RUN_URL']}
+          subprocess.run(['gh', 'api', '--method', 'POST', f'repos/{repo}/statuses/{sha}', '--input', '-'],
+                         input=json.dumps(payload), text=True, check=True, stdout=subprocess.DEVNULL)
+          PY

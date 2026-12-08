@@ -40,13 +40,81 @@ test('личный ключ берётся из # и сразу удаляетс
     assert.equal(h.client.state().me.nick,'А');
   }
 });
-test('ключ идёт только в GET Apps Script; без cookie и автоматической браузерной копии ответа',async()=>{
+test('ключ идёт только в GET Apps Script; без cookie и HTTP-кэша, локальная копия явно отделена',async()=>{
   const h=fixture({hash:'#key='+key,private:true});await h.client.refresh();
   const call=h.calls[0];assert.equal(new URL(call.url).origin,'https://script.google.com');
   assert.deepEqual(plain({method:call.init.method,mode:call.init.mode,credentials:call.init.credentials,cache:call.init.cache}),
     {method:'GET',mode:'cors',credentials:'omit',cache:'no-store'});
   assert.equal(call.init.body,undefined);assert.equal(call.init.headers,undefined);
-  assert.ok([...h.values.keys()].every(k=>[api.keyName,api.introName].includes(k)));
+  assert.ok([...h.values.keys()].every(k=>[api.keyName,api.introName,api.publicCacheName,api.privateCacheName].includes(k)));
+  const publicCopy=h.values.get(api.publicCacheName);
+  assert.equal(publicCopy.includes(key),false);assert.equal(publicCopy.includes('nick'),false);
+  assert.equal(JSON.parse(h.values.get(api.privateCacheName)).key,key);
+});
+
+test('повторное открытие сразу показывает количества, свежий ответ заменяет копию',async()=>{
+  const first=fixture();await first.client.refresh();
+  let finish;
+  const next=fixture({initial:Object.fromEntries(first.values),fetch:()=>new Promise(r=>finish=r)});
+  assert.equal(next.client.state().snapshot.races[2].want.count,1);
+  assert.equal(next.client.state().cached,true);
+  const pending=next.client.refresh();assert.equal(next.client.state().phase,'loading');
+  const fresh=structuredClone(guest);fresh.races[2].want.count=5;
+  finish(response(fresh));await pending;
+  assert.equal(next.client.state().snapshot.races[2].want.count,5);
+  assert.equal(next.client.state().cached,false);
+});
+
+test('личная копия привязана к ключу и адресу, не разрешает запись до свежего чтения',async()=>{
+  const first=fixture({hash:'#key='+key,private:true});await first.client.refresh();
+  const initial=Object.fromEntries(first.values),next=fixture({initial,private:true});
+  assert.equal(next.client.state().me.nick,'А');assert.equal(next.client.state().memberId,null);
+  assert.equal(next.client.state().snapshot.writable,false);
+  assert.equal(await next.client.write({raceId:2,kind:'хочу',state:'поставить',distanceId:null}),false);
+  for(const options of [{hash:'#key='+'b'.repeat(64)},{endpoint:endpoint.replace('/test/','/other/')}]){
+    const other=fixture({initial,...options});
+    assert.equal(other.client.state().me,null);
+    assert.equal(other.values.has(api.privateCacheName),false);
+  }
+});
+
+test('копия старше суток, будущая дата и повреждённый ответ не показываются',async()=>{
+  const first=fixture({now:()=>1000});await first.client.refresh();
+  const initial=Object.fromEntries(first.values);
+  for(const now of [()=>1000+api.maxCacheAge,()=>999]){
+    const next=fixture({initial,now});assert.equal(next.client.state().snapshot,null);
+    assert.equal(next.values.has(api.publicCacheName),false);
+  }
+  for(const value of ['{',JSON.stringify({endpoint,key:null,at:1000,data:member})]){
+    const next=fixture({initial:{[api.publicCacheName]:value},now:()=>1000});
+    assert.equal(next.client.state().snapshot,null);
+  }
+});
+
+test('выход удаляет личную копию и ники; публичная копия содержит только количества и ID точек',async()=>{
+  const data=structuredClone(member);data.own=[];
+  data.supportPoints=[{raceId:2,distanceId:null,place:'А',hours:'Б',supplies:'А',contact:'Б'}];
+  const first=fixture({hash:'#key='+key,fetch:()=>response(data)});await first.client.refresh();
+  const copy=JSON.parse(first.values.get(api.publicCacheName));
+  assert.deepEqual(copy.data.supportPoints,[{raceId:2,distanceId:null}]);
+  const initial=Object.fromEntries(first.values);
+  const next=fixture({initial,fetch:()=>response(guest)});await next.client.logout();
+  assert.equal(next.values.has(api.privateCacheName),false);
+  assert.equal(JSON.stringify([...next.values]).includes('nick'),false);
+  const reopened=fixture({initial:Object.fromEntries(next.values)});
+  assert.equal(reopened.client.state().me,null);assert.equal(reopened.client.state().cached,true);
+});
+
+test('отключение доступа и выход в другой вкладке очищают личную копию и поздний ответ',async()=>{
+  const first=fixture({hash:'#key='+key,private:true});await first.client.refresh();
+  const initial=Object.fromEntries(first.values);
+  const revoked=fixture({initial,fetch:url=>response(new URL(url).searchParams.has('key')?{ok:false,error:'inactive'}:guest)});
+  await revoked.client.refresh();assert.equal(revoked.values.has(api.privateCacheName),false);
+  let finish;
+  const next=fixture({initial,fetch:url=>new URL(url).searchParams.has('key')?new Promise(r=>finish=r):response(guest)});
+  const pending=next.client.refresh();next.values.delete(api.keyName);
+  await next.client.syncStorage();finish(response(member));await pending;
+  assert.equal(next.client.state().me,null);assert.equal(next.values.has(api.privateCacheName),false);
 });
 test('повторное открытие узнаёт ключ; пояснение скрывается только после Понятно',async()=>{
   const h=fixture({hash:'#key='+key,private:true});h.client.acknowledge();
