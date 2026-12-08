@@ -5,7 +5,6 @@ import json
 import re
 from pathlib import Path
 
-from pilot.review_queue import review_bucket
 
 COMMAND = re.compile(r'^(принять|отклонить)\s+([^\s]+)$', re.IGNORECASE)
 
@@ -22,6 +21,7 @@ def select_entries(queue, comment):
             raise ValueError('Вопрос уже закрыт или его нужно обновить перед решением.')
         selected = [row]
     else:
+        from pilot.review_queue import review_bucket
         race, separator, source = target.partition(':')
         if not separator or not race.isdecimal() or not source.startswith('regulation-schedule-'):
             raise ValueError('Группу можно выбрать только по номеру старта и источнику положения.')

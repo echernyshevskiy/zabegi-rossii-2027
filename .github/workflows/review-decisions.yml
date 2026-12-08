@@ -8,53 +8,76 @@ permissions:
   contents: read
   issues: read
 
+concurrency:
+  group: ${{ github.event.issue.number == 41 && github.event.comment.user.login == github.repository_owner && github.event.comment.author_association == 'OWNER' && 'source-pilot' || format('ignored-review-{0}', github.run_id) }}
+  queue: max
+  cancel-in-progress: false
+
 jobs:
   propose:
-    if: ${{ !github.event.issue.pull_request && github.event.comment.user.login == github.repository_owner && github.event.comment.author_association == 'OWNER' }}
+    if: ${{ !github.event.issue.pull_request && github.event.issue.number == 41 && github.event.comment.user.login == github.repository_owner && github.event.comment.author_association == 'OWNER' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     permissions:
       contents: read
       issues: read
+    outputs:
+      command: ${{ steps.command.outputs.command }}
     steps:
+      - name: Ignore ordinary conversation in the permanent issue
+        id: command
+        env:
+          COMMENT_BODY: ${{ github.event.comment.body }}
+        run: |
+          python3 - <<'PY'
+          import os, re
+          matched = bool(re.match(r'^\s*(принять|отклонить)\s+', os.environ['COMMENT_BODY'], re.I))
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
+              output.write('command=' + str(matched).lower() + '\n')
+          PY
       - uses: actions/checkout@v7
+        if: steps.command.outputs.command == 'true'
         with:
           ref: main
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-python@v7
+        if: steps.command.outputs.command == 'true'
         with:
           python-version: '3.12'
       - name: Install collector dependencies
+        if: steps.command.outputs.command == 'true'
         run: python -m pip install -r requirements-pilot.txt
-      - name: Check the dedicated review issue
-        env:
-          GH_TOKEN: ${{ github.token }}
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
-        run: |
-          body="$(gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE_NUMBER" --jq .body)"
-          grep -Fq '<!-- catalog-review -->' <<< "$body"
-      - name: Read the latest review queue
+      - name: Read revision-bound questions, digest numbers and documents
+        if: steps.command.outputs.command == 'true'
         run: |
           mkdir -p .pilot
           git fetch --no-tags origin refs/heads/pilot/review-state
           git show FETCH_HEAD:queue.json > .pilot/queue.json
-      - name: Create revision-bound decisions
-        id: decisions
-        env:
-          REVIEW_COMMENT: ${{ github.event.comment.body }}
-          ISSUE_URL: ${{ github.event.comment.html_url }}
-        run: |
-          python -m pilot.review_commands --queue .pilot/queue.json \
-            --decisions pilot/review_decisions.json --comment "$REVIEW_COMMENT" \
-            --issue-url "$ISSUE_URL" --selected .pilot/selected-review-ids.txt
-          git diff --check -- pilot/review_decisions.json
-          if git diff --quiet -- pilot/review_decisions.json; then
-            echo 'changed=false' >> "$GITHUB_OUTPUT"
-            echo 'Решение уже записано в main для текущих ревизий. Новый PR не требуется.' >> "$GITHUB_STEP_SUMMARY"
-          else
-            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          if git cat-file -e FETCH_HEAD:daily-digests.json; then
+            git show FETCH_HEAD:daily-digests.json > .pilot/daily-digests.json
           fi
+          if git cat-file -e FETCH_HEAD:documents.json; then
+            git show FETCH_HEAD:documents.json > .pilot/previous-documents.json
+          fi
+          if git cat-file -e FETCH_HEAD:course-inventory.json; then
+            git show FETCH_HEAD:course-inventory.json > .pilot/previous-inventory.json
+          fi
+      - name: Install the same legacy Word reader as the collector
+        if: steps.command.outputs.command == 'true'
+        continue-on-error: true
+        run: |
+          if ! command -v antiword >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install --no-install-recommends -y antiword
+          fi
+      - name: Check the dedicated review issue and fresh selected sources
+        id: decisions
+        if: steps.command.outputs.command == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # The reader verifies <!-- catalog-review --> and re-reads owner consent.
+        run: python -m pilot.owner_decisions prepare
       - name: Create a repository-scoped app token
         id: app-token
         if: steps.decisions.outputs.changed == 'true'
@@ -65,28 +88,19 @@ jobs:
           permission-contents: write
           permission-pull-requests: write
           permission-issues: read
-      - name: Open a decision PR for the owner
+      - name: Open one decision and data PR
         if: steps.decisions.outputs.changed == 'true'
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
           APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
-          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          AUTO_APPLY: ${{ vars.AUTO_APPLY }}
         run: |
-          branch="pilot/review-decision-$GITHUB_RUN_ID"
-          git switch -c "$branch"
-          git add -- pilot/review_decisions.json
           python -m pilot.bot_identity
-          git commit -m 'Предложить решения владельца по очереди'
-          git push origin "HEAD:refs/heads/$branch"
-          {
-            printf 'Решение владельца из #%s.\n\nID находок:\n' "$ISSUE_NUMBER"
-            sed 's/^/- `/; s/$/`/' .pilot/selected-review-ids.txt
-            printf '\nРевизии подставлены из последней очереди.\n\nЧто проверить владельцу: выбранные ID и решения соответствуют вашему комментарию; календарь этим PR не меняется. Дождитесь четырёх зелёных проверок. Слияние выполняет владелец.\n'
-            printf '\nПостоянная задача очереди остаётся открытой после слияния этого PR.\n'
-          } > .pilot/decision-pr-body.md
-          url="$(gh pr create --base main --head "$branch" \
-            --title "Решения по очереди из задачи #$ISSUE_NUMBER" \
-            --body-file .pilot/decision-pr-body.md)"
+          python -m pilot.owner_decisions publish
+          if [[ ! -s .pilot/owner/pr-url.txt ]]; then
+            exit 0
+          fi
+          url="$(cat .pilot/owner/pr-url.txt)"
           PR_URL="$url" python - <<'PY'
           import json
           import os
@@ -98,5 +112,43 @@ jobs:
           if references:
               raise ValueError('PR связан с автозакрытием задачи. Не сливайте его: задача очереди должна оставаться открытой.')
           PY
-          created="$(gh pr view "$url" --json createdAt --jq .createdAt)"
-          printf '[PR решений, готовый к проверке](%s)\nСоздан: %s\n' "$url" "$created" >> "$GITHUB_STEP_SUMMARY"
+      - name: Save the result for the isolated issue writer
+        if: ${{ always() && steps.command.outputs.command == 'true' }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: owner-decision-result
+          path: .pilot/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 30
+  reply:
+    needs: propose
+    if: ${{ always() && !cancelled() && needs.propose.outputs.command == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v6
+        continue-on-error: true
+        with:
+          name: owner-decision-result
+          path: .pilot
+      - name: Reply once without app issue-write permissions
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMENT_ID: ${{ github.event.comment.id }}
+        run: |
+          mkdir -p .pilot
+          if [[ ! -s .pilot/owner-feedback.md ]]; then
+            printf 'Не удалось получить итог обработки решения. Проверьте PR и запуск обработки в Actions.\n' > .pilot/owner-feedback.md
+          fi
+          python -m pilot.daily_digest reply --comment-id "$COMMENT_ID"
