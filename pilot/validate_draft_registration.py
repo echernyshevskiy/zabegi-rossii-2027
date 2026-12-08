@@ -7,6 +7,7 @@ import subprocess
 
 from pilot.check_sources import configured_sources,load_baselines,check_source
 from pilot.review_queue import role_rank
+from pilot.pr_validation import collect_with_retry, RECHECK
 
 
 def changed_states(before,after):
@@ -52,10 +53,12 @@ def main():
         print('No registration states changed.');return
     baselines=load_baselines();names={name for name,_ in changes}
     selected=[s for s in configured_sources(baselines) if s.race in names and 'registration' in s.checks]
-    with ThreadPoolExecutor(max_workers=4) as executor:
-        results=list(executor.map(lambda s:check_source(s,baselines[s.race],None),selected))
-    failures=validate({'sources':results},changes,baselines)
-    if failures:raise ValueError('Registration needs fresh confirmation: '+'; '.join(failures))
+    def collect():
+        with ThreadPoolExecutor(max_workers=4) as executor:
+            return {'sources':list(executor.map(lambda s:check_source(s,baselines[s.race],None),selected))}
+    report=collect_with_retry(collect)
+    failures=validate(report,changes,baselines)
+    if failures:raise ValueError('Регистрация не подтверждена свежими данными: '+'; '.join(failures)+'. '+RECHECK)
     print(f'Confirmed current registration states for {len(changes)} events.')
 
 

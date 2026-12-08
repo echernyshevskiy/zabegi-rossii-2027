@@ -10,6 +10,7 @@ from pilot.check_sources import MOSCOW, check_source, configured_sources, load_b
 from pilot.prepare_draft import price_observations, tariff_allows_price
 from pilot.check_sources import SOURCE_REGISTRY
 from work.price_data import price_day
+from pilot.pr_validation import collect_with_retry, RECHECK
 
 
 def changed_price_dates(before, after):
@@ -87,12 +88,14 @@ def main():
                  and until >= datetime.now(MOSCOW).date().isoformat())
     selected = [source for source in configured_sources(baselines)
                 if source.race in names and ('price_rub' in source.checks or 'tariff_rub' in source.checks)]
-    with ThreadPoolExecutor(max_workers=4) as executor:
-        results = list(executor.map(lambda source: check_source(source, baselines[source.race], None), selected))
-    report = {'day': datetime.now(MOSCOW).date().isoformat(), 'sources': results}
+    def collect():
+        with ThreadPoolExecutor(max_workers=4) as executor:
+            results = list(executor.map(lambda source: check_source(source, baselines[source.race], None), selected))
+        return {'day': datetime.now(MOSCOW).date().isoformat(), 'sources': results}
+    report = collect_with_retry(collect)
     failures = validate(report, changes, baselines) + validate_price_dates(report, dates, baselines)
     if failures:
-        raise ValueError('Prices need fresh confirmation: ' + '; '.join(failures))
+        raise ValueError('Цены не подтверждены свежими данными: ' + '; '.join(failures) + '. ' + RECHECK)
     print(f'Confirmed current prices for {len(changes)} courses.')
     manual = sum(not supports_price_dates(race, baselines) for race, *_ in dates)
     if manual:
