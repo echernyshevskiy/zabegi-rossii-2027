@@ -35,6 +35,8 @@ jobs:
           date=''
           verified_run=''
           ref=refs/remotes/origin/pilot/review-state
+          mkdir -p .pilot
+          git show "$ref:freshness.json" > .pilot/site-freshness.json 2>/dev/null || true
           if stamp="$(git show "$ref:last-verification.json" 2>/dev/null)"; then
             date="$(jq -er '.date | select(test("^[0-9]{4}-[0-9]{2}-[0-9]{2}$"))' <<< "$stamp")"
             verified_run="$(jq -er .run_id <<< "$stamp")"
@@ -52,7 +54,7 @@ jobs:
           PREVIOUS_REF: ${{ github.event.before }}
           VERIFIED_ON: ${{ steps.verification.outputs.date }}
         run: |
-          args=(--output dist/index.html --previous-ref "$PREVIOUS_REF")
+          args=(--output dist/index.html --previous-ref "$PREVIOUS_REF" --freshness .pilot/site-freshness.json)
           if [[ -n "$VERIFIED_ON" ]]; then args+=(--verified-on "$VERIFIED_ON"); fi
           python work/build_report.py "${args[@]}"
       - uses: actions/upload-pages-artifact@v4

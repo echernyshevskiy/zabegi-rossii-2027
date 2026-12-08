@@ -134,7 +134,9 @@ function updateRegistrationClock() {
   const changed=races.some(race=>{
     const before=registrationPresentation(race), after=registrationPresentation(race,next);
     return before.state!==after.state||before.label!==after.label||raceOptions(race).some(option=>
-      priceValidity(option).expired!==priceValidity(option,next).expired);
+      priceValidity(option).expired!==priceValidity(option,next).expired)||
+      (race.fieldChecks&&new Date(registrationNow.valueOf()+3*60*60000).toISOString().slice(0,10)!==
+        new Date(next.valueOf()+3*60*60000).toISOString().slice(0,10));
   });
   registrationNow=next;
   if (changed) {
@@ -519,6 +521,46 @@ function priceElement(option) {
   if (status.warning) wrapper.append(make('span',{class:'price-validity price-warning'},status.warning));
   return wrapper;
 }
+function fieldFreshness(race,now=registrationNow) {
+  if (!race.fieldChecks) return [];
+  const today=new Date(now.valueOf()+3*60*60000).toISOString().slice(0,10);
+  const day=value=>Date.parse(value+'T00:00:00Z')/86400000;
+  const threshold=day(race.start)-day(today)<=30?7:14;
+  const slots=raceOptions(race), lines=[];
+  for (const field of ['price','start']) {
+    const eligible=field==='price'?slots.filter(s=>s.price!==undefined&&!priceValidity(s,now).expired):
+      slots.filter(s=>Boolean(s.time));
+    // Expired tariffs already carry a warning beside their price. Summarise
+    // only the other prices; do not repeat that warning for the whole card.
+    if (field==='price'&&!eligible.length&&slots.some(s=>priceValidity(s,now).expired)) continue;
+    const noun=field==='price'?(slots.some(s=>priceValidity(s,now).expired)?'Остальные цены':'Цены'):'Время старта';
+    const checks=eligible.map(s=>race.fieldChecks[field][s.id]);
+    const covered=eligible.length>0&&checks.every(c=>c&&/^\d{4}-\d{2}-\d{2}$/.test(c.on)&&
+      Number.isFinite(day(c.on))&&day(c.on)<=day(today));
+    const on=covered?checks.map(c=>c.on).sort()[0]:null;
+    const age=on?day(today)-day(on):null;
+    const fresh=covered&&age<=threshold&&checks.every(c=>!c.uncertain);
+    let text;
+    if (fresh&&field==='start'&&checks.every(c=>c.regulation)) {
+      text='Время старта — по положению, проверено '+dateLabel(on);
+    } else if (fresh) {
+      const relative=age===0?'сегодня':age===1?'вчера':age+' '+
+        (age%10===1&&age%100!==11?'день':age%10>=2&&age%10<=4&&!(age%100>=12&&age%100<=14)?'дня':'дней')+' назад';
+      text=(field==='price'?noun+' проверены ':'Время старта проверено ')+relative;
+    } else {
+      text=noun+(on?' — по данным на '+dateLabel(on)+', уточните у организатора':' — уточните у организатора');
+    }
+    lines.push({field,text,on,fresh});
+  }
+  return lines;
+}
+function fieldFreshnessElement(race) {
+  const lines=fieldFreshness(race);
+  if (!lines.length) return null;
+  const summary=make('div',{class:'field-freshness','aria-label':'Проверка цен и времени старта'});
+  for (const line of lines) summary.append(make('p',{'data-field-check':line.field},line.text));
+  return summary;
+}
 function ascentLabel(option) {
   return option?.ascent===undefined?'':(option.ascentLowerBound?'≥ ':'+')+nf.format(option.ascent)+' м';
 }
@@ -644,6 +686,8 @@ function racePlanning(race,slots) {
   actions.append(shortlistLink);
   wrapper.append(actions);
   const table=courseDetails(race,slots);
+  const freshness=fieldFreshnessElement(race);
+  if (freshness) wrapper.append(freshness);
   wrapper.append(table||calendarControls(race));
   const trip=logistics(info,race.site);
   if (trip) wrapper.append(trip);

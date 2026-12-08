@@ -1,5 +1,7 @@
 
 .planning-toolbar,.quick-filters,.team-filters,.active-filters{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.field-freshness{display:grid;gap:3px;color:var(--muted);font-size:.78rem;line-height:1.45;margin-block:2px 8px}
+.field-freshness p{margin:0;color:var(--muted);overflow-wrap:anywhere}
 .planning-toolbar{justify-content:space-between;margin-top:9px}
 .quick-filter{min-height:35px;font-size:.8rem}
 .quick-filter[aria-pressed=true]{background:var(--brand);border-color:#788f63}
