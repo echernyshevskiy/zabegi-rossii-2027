@@ -1632,7 +1632,7 @@ def run(fixture_dir=None, *, previous=None, trigger='manual'):
     day = datetime.now(MOSCOW).date().isoformat()
     snapshot = snapshot_signature()
     input_kind = 'fixtures' if fixture_dir else 'live'
-    morning = recovery_sources(previous, sources, day=day, snapshot=snapshot, input_kind=input_kind) if trigger == 'evening' else None
+    morning = None  # Full checks never reuse a report from another run.
     selected = [source for source in sources if morning is None or morning[source.key].get('retryable') is True]
 
     groups = defaultdict(list)
@@ -1685,16 +1685,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, default=Path('.pilot/report.json'))
     parser.add_argument('--fixtures', type=Path, help='Read prepared samples instead of the network')
-    parser.add_argument('--trigger', choices=('manual', 'morning', 'evening'), default='manual')
-    parser.add_argument('--morning-report', type=Path)
+    parser.add_argument('--trigger', choices=('manual', 'scheduled'), default='manual')
     args = parser.parse_args()
-    previous = None
-    if args.morning_report and args.morning_report.is_file():
-        try:
-            previous = json.loads(args.morning_report.read_text(encoding='utf-8'))
-        except (OSError, ValueError):
-            print('The morning report is unreadable; using a full evening check.', file=sys.stderr)
-    report = run(args.fixtures, previous=previous, trigger=args.trigger)
+    report = run(args.fixtures, trigger=args.trigger)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     print(json.dumps({'status': report['status'], 'failed': report['failed'], **report['decisions'], 'coverage': report['coverage']},

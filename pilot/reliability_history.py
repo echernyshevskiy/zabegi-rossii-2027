@@ -90,25 +90,6 @@ def load_counts(repo, attempt):
         return None
 
 
-def morning_report(repo, branch, today):
-    endpoint = f'repos/{repo}/actions/workflows/source-pilot.yml/runs'
-    since = datetime.combine(today, time.min, MOSCOW).astimezone(timezone.utc).isoformat().replace('+00:00', 'Z')
-    try:
-        response = json.loads(github(endpoint, branch=branch, status='completed', created=f'>={since}', per_page=20))
-        for run in response['workflow_runs']:
-            # Unrelated manual jobs are never a substitute for a morning run.
-            if run['event'] not in ('schedule', 'workflow_dispatch'):
-                continue
-            if datetime.fromisoformat(run['created_at']).astimezone(MOSCOW).date() != today:
-                continue
-            report = load_report(repo, run['id'])
-            if report and report.get('trigger') == 'morning' and report.get('day') == today.isoformat():
-                return report
-    except (OSError, ValueError, TypeError, KeyError, subprocess.TimeoutExpired):
-        pass
-    return None
-
-
 def daily_attempts(attempts, first, today):
     grouped = {(first + timedelta(days=offset)).isoformat(): [] for offset in range((today - first).days + 1)}
     for attempt in sorted(attempts, key=lambda row: row['created_at']):
@@ -174,7 +155,7 @@ def render_history(days):
     if network_gaps:
         lines.append(f'Исход ещё {network_gaps} попыток не удалось прочитать через GitHub API.')
     lines.extend([
-        'Ручные запуски и пропущенная резервная проверка не входят в эти показатели. '
+        'Ручные запуски не входят в эти показатели. '
         'Сегодняшние данные предварительные. Для сводки за день выбирается последний успешный, '
         'затем последний частичный или последний завершившийся ошибкой прогон.',
         '',
@@ -217,15 +198,7 @@ def main():
     parser.add_argument('--branch', default='main')
     parser.add_argument('--today', default=datetime.now(MOSCOW).date(), type=date.fromisoformat)
     parser.add_argument('--output', type=Path, default=Path('.pilot/reliability-history.json'))
-    parser.add_argument('--morning-output', type=Path, help='Save a same-day morning report for an evening retry')
     args = parser.parse_args()
-    if args.morning_output is not None:
-        args.morning_output.unlink(missing_ok=True)
-        report = morning_report(args.repo, args.branch, args.today)
-        if report is not None:
-            args.morning_output.parent.mkdir(parents=True, exist_ok=True)
-            args.morning_output.write_text(json.dumps(report, ensure_ascii=False), encoding='utf-8')
-        return 0
     try:
         days = history(args.repo, args.branch, args.today)
     except (OSError, ValueError, KeyError, subprocess.TimeoutExpired):
