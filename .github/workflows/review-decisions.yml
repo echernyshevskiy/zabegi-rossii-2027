@@ -23,6 +23,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
+      - name: Install collector dependencies
+        run: python -m pip install -r requirements-pilot.txt
       - name: Check the dedicated review issue
         env:
           GH_TOKEN: ${{ github.token }}
