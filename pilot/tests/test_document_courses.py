@@ -3,6 +3,7 @@ from datetime import date
 import gzip,json
 from pathlib import Path
 from unittest import TestCase
+from pilot.tests.course_baseline import before_approved_facts
 from pilot.check_sources import load_baselines
 from pilot.document_schedule import profiles,extract_schedule,signature
 from pilot.document_courses import minutes
@@ -13,7 +14,7 @@ from pilot.field_coverage import build_coverage
 
 class CourseFactsTests(TestCase):
     def setUp(self):
-        self.b=load_baselines();self.ids={str(r['id']):dict(r,name=n) for n,r in self.b.items()};self.p=profiles()
+        self.b=before_approved_facts(load_baselines());self.ids={str(r['id']):dict(r,name=n) for n,r in self.b.items()};self.p=profiles()
         self.c={r['race_id']:r for r in json.loads(gzip.decompress((Path(__file__).parent/'fixtures/document-schedules.json.gz').read_bytes()))}
     def parse(self,rid,text=None,profile=None):return extract_schedule(text or self.c[rid]['text'],self.ids[rid],profile or self.p[rid])
     def report(self,rid):

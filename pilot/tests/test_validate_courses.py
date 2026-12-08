@@ -3,13 +3,14 @@ import gzip,json
 from pathlib import Path
 from unittest import TestCase
 from unittest.mock import patch
+from pilot.tests.course_baseline import before_approved_facts
 from pilot.check_sources import load_baselines,configured_sources,Source,make_field
 from pilot.document_schedule import profiles,extract_schedule,signature
 from pilot.validate_draft_courses import catalogue,changed_fields,validate,collect
 
 class DraftCourseValidation(TestCase):
     def setUp(self):
-        self.b=load_baselines();self.r={v['id']:dict(v,name=n) for n,v in self.b.items()}
+        self.b=before_approved_facts(load_baselines());self.r={v['id']:dict(v,name=n) for n,v in self.b.items()}
         self.p=profiles();self.c={int(c['race_id']):c for c in json.loads(gzip.decompress((Path(__file__).parent/'fixtures/document-schedules.json.gz').read_bytes()))}
     def snapshot(self):return {rid:dict(id=rid,name=v['name'],dates=v['dates'],slots=deepcopy(v['slots'])) for rid,v in self.r.items()}
     def report(self,rid):

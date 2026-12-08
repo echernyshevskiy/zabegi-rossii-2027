@@ -4,6 +4,7 @@ import gzip,json
 from pathlib import Path
 from unittest import TestCase
 from unittest.mock import patch
+from pilot.tests.course_baseline import before_approved_facts
 from pilot.check_sources import load_baselines,Source,make_field
 from pilot.document_schedule import profiles,extract_schedule,attach,signature
 from pilot.review_queue import update_queue
@@ -13,7 +14,7 @@ from pilot.document_monitor import update,document_key
 
 class ScheduleTests(TestCase):
     def setUp(self):
-        self.baselines=load_baselines();self.byid={str(v['id']):dict(v,name=n) for n,v in self.baselines.items()}
+        self.baselines=before_approved_facts(load_baselines());self.byid={str(v['id']):dict(v,name=n) for n,v in self.baselines.items()}
         self.profiles=profiles();self.cases={c['race_id']:c for c in json.loads(gzip.decompress((Path(__file__).parent/'fixtures/document-schedules.json.gz').read_bytes()))}
 
     def parse(self,rid='67',text=None,race=None,profile=None):
