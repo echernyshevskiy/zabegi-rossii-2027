@@ -87,7 +87,7 @@
 .team-write-feedback p{margin-top:6px;overflow-wrap:anywhere}
 .team-write-feedback button{min-height:44px;margin-left:6px}
 .save-button[aria-disabled="true"]{opacity:.65;cursor:default}
-.save-button.is-saving svg{opacity:.25}
+.save-button.is-saving svg{opacity:.75}
 .save-button.is-saving{position:relative}
 .save-button.is-saving::after{content:'…';position:absolute;font-weight:700}
 .save-button.save-error{outline:1px solid var(--ink);outline-offset:-4px}
