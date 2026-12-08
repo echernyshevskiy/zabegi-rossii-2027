@@ -1,5 +1,161 @@
 {
   "version": 1,
-  "proposals": {},
-  "latest": {}
+  "proposals": {
+    "f264260aca88a39c9a9ac204206c93f5cc18302db6589d8f7bdf63bb35196808": {
+      "base_sha": "f2f1396e3ae9971618ce3be033773728f649cb38",
+      "policy": "5728ac83b28dd3e4dc3dd0bb2b621abcf23bed0c060fa5f13e23918b67c36984",
+      "comment_id": 7525716603,
+      "comment_body": "принять 15, 16",
+      "comment_url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/issues/41#issuecomment-7525716603",
+      "selected": [
+        {
+          "category": "change",
+          "race_id": 35,
+          "race": "Altai Ultra-Trail",
+          "field": "price_rub",
+          "start": "2027-06-25",
+          "subject": "Детский · 1 км",
+          "current": 1650,
+          "observations": [
+            {
+              "source": "tariffs-35",
+              "url": "https://altai-trail.ru/aut/rules/",
+              "value": 1750,
+              "evidence": "до конца 2026 г.",
+              "rank": 3,
+              "decision": "candidate",
+              "slot_km": 1,
+              "slot_relay": null,
+              "document_edition": null,
+              "extractor_signature": null,
+              "page": null,
+              "fragment": null,
+              "slot_id": 8,
+              "tariff_verified": true,
+              "valid_from": "2026-12-07",
+              "valid_through": "2026-12-31",
+              "price_rub": null,
+              "checked_at": "2026-12-08T17:45:38.206449+00:00"
+            }
+          ],
+          "id": "35:price_rub:1",
+          "status": "pending",
+          "revision": "f286b92e25f67ee91d35088641a3d7d871f032e09ddc36bb8af38429e3ab9883",
+          "first_seen": "2026-12-08T12:24:45.200999+00:00",
+          "last_seen": "2026-12-08T17:45:38.206449+00:00",
+          "proposed": 1750,
+          "proposal_evidence": {
+            "source": "tariffs-35",
+            "url": "https://altai-trail.ru/aut/rules/",
+            "value": 1750,
+            "evidence": "до конца 2026 г.",
+            "rank": 3,
+            "decision": "candidate",
+            "slot_km": 1,
+            "slot_relay": null,
+            "document_edition": null,
+            "extractor_signature": null,
+            "page": null,
+            "fragment": null,
+            "slot_id": 8,
+            "tariff_verified": true,
+            "valid_from": "2026-12-07",
+            "valid_through": "2026-12-31",
+            "price_rub": null,
+            "checked_at": "2026-12-08T17:45:38.206449+00:00"
+          },
+          "decision_note": "",
+          "decision_url": ""
+        },
+        {
+          "category": "change",
+          "race_id": 35,
+          "race": "Altai Ultra-Trail",
+          "field": "price_rub",
+          "start": "2027-06-25",
+          "subject": "Детский · 2 км",
+          "current": 1650,
+          "observations": [
+            {
+              "source": "tariffs-35",
+              "url": "https://altai-trail.ru/aut/rules/",
+              "value": 1750,
+              "evidence": "до конца 2026 г.",
+              "rank": 3,
+              "decision": "candidate",
+              "slot_km": 2,
+              "slot_relay": null,
+              "document_edition": null,
+              "extractor_signature": null,
+              "page": null,
+              "fragment": null,
+              "slot_id": 9,
+              "tariff_verified": true,
+              "valid_from": "2026-12-07",
+              "valid_through": "2026-12-31",
+              "price_rub": null,
+              "checked_at": "2026-12-08T17:45:38.206449+00:00"
+            }
+          ],
+          "id": "35:price_rub:2",
+          "status": "pending",
+          "revision": "24b66ceb89f5d92a046ab818582123401cc15c3bd359e59875c46464e49413e7",
+          "first_seen": "2026-12-08T12:24:45.200999+00:00",
+          "last_seen": "2026-12-08T17:45:38.206449+00:00",
+          "proposed": 1750,
+          "proposal_evidence": {
+            "source": "tariffs-35",
+            "url": "https://altai-trail.ru/aut/rules/",
+            "value": 1750,
+            "evidence": "до конца 2026 г.",
+            "rank": 3,
+            "decision": "candidate",
+            "slot_km": 2,
+            "slot_relay": null,
+            "document_edition": null,
+            "extractor_signature": null,
+            "page": null,
+            "fragment": null,
+            "slot_id": 9,
+            "tariff_verified": true,
+            "valid_from": "2026-12-07",
+            "valid_through": "2026-12-31",
+            "price_rub": null,
+            "checked_at": "2026-12-08T17:45:38.206449+00:00"
+          },
+          "decision_note": "",
+          "decision_url": ""
+        }
+      ],
+      "action": "принять",
+      "changes": [
+        {
+          "id": "35:price_rub:1",
+          "race": "Altai Ultra-Trail",
+          "field": "price_rub",
+          "old": 1650,
+          "new": 1750,
+          "subject": "Детский · 1 км"
+        },
+        {
+          "id": "35:price_rub:2",
+          "race": "Altai Ultra-Trail",
+          "field": "price_rub",
+          "old": 1650,
+          "new": 1750,
+          "subject": "Детский · 2 км"
+        }
+      ],
+      "files": {
+        "pilot/review_decisions.json": "41baa45f3ac5ce54501ed9634ed0c40db99e51f305559bcf5f4da3c07e905372",
+        "work/race_details.json": "422553d8155274efb8b3f256ddcd5273e2ef27ca49f134e7edd4e66ac76031b6",
+        "work/races.txt": "86fd7c0470d5bbe63a4f48f502c57add691089fd4f6f9cc2874336c290f8649c"
+      },
+      "branch": "pilot/owner-7525716603-f264260aca88a39c9a9ac204206c93f5cc18302db6589d8f7bdf63bb35196808"
+    }
+  },
+  "latest": {
+    "35:price_rub:1": 7525716603,
+    "35:price_rub:2": 7525716603
+  }
 }
