@@ -293,7 +293,11 @@ class PublishTests(unittest.TestCase):
                 try:
                     os.chdir(root)
                     with patch.object(live, 'git', side_effect=git), patch.object(live, 'command', side_effect=command), \
-                         patch.object(live.subprocess, 'run') as run:
+                         patch.object(live.subprocess, 'run') as run, \
+                         patch.object(live, 'datetime', wraps=datetime) as clock:
+                        # Saved evidence is from DAY. Publishing intentionally
+                        # rechecks the real Moscow day, so freeze only the test.
+                        clock.now.return_value = datetime.fromisoformat(DAY+'T12:00:00+00:00')
                         live.publish('owner/repo', 'catalog-bot', folder, state, key, 'on')
                     for path, text in files.items():
                         self.assertEqual((root / path).read_text(encoding='utf-8'), text)
@@ -305,6 +309,30 @@ class PublishTests(unittest.TestCase):
                     self.assertFalse(any(c[:3] == ('gh', 'pr', 'merge') for c in calls))
                 finally:
                     os.chdir(original)
+
+    def test_moscow_midnight_rejects_saved_price_and_status_before_any_external_write(self):
+        for category in ['price','registration']:
+            plan,files=plan_for(saved()[category]);key=live.plan_id(plan)
+            state=dict(live.load_state(),current=key)
+            state['proposals'][key]=plan
+            details,races=data()
+            def git(*args):
+                if args[0]=='ls-remote':return BASE+'\trefs/heads/main'
+                if args[0]=='show':return json.dumps(details) if args[-1].endswith('.json') else races.rstrip('\n')
+                raise AssertionError('После устаревания не должны создаваться ветки')
+            with self.subTest(category=category),tempfile.TemporaryDirectory() as directory:
+                folder=Path(directory)
+                for path,text in files.items():(folder/Path(path).name).write_text(text,encoding='utf-8')
+                with patch.object(live,'git',side_effect=git),patch.object(live,'command') as command, \
+                     patch.object(live.subprocess,'run') as run,patch.object(live.Path,'write_text') as write, \
+                     patch.object(live,'datetime',wraps=datetime) as clock:
+                    # Still December 8 in UTC, already December 9 in Moscow.
+                    clock.now.return_value=datetime.fromisoformat(DAY+'T21:00:00+00:00')
+                    with self.assertRaisesRegex(ValueError,'больше не отвечает'):
+                        live.publish('owner/repo','catalog-bot',folder,state,key,'on')
+                command.assert_not_called()
+                run.assert_not_called()
+                write.assert_not_called()
 
     def test_switch_off_does_not_create_branches_or_prs(self):
         with patch.object(live, 'command') as command, patch.object(live.subprocess, 'run') as run:
