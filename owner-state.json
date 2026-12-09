@@ -156,10 +156,259 @@
       "merged_at": "2026-12-08T17:46:44Z",
       "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/55",
       "merged_automatically": true
+    },
+    "9d8c1c1911b9a52b7ef0b503ab687591ec2c92bedb52582711b728b4e19b82fe": {
+      "base_sha": "0ef2b3f35a1e8ee39e4a86298cb654b7fb307bd3",
+      "policy": "67b595684023ffaa36eb189653c606cc391b041dd8f2547988d3612c77bd874e",
+      "comment_id": 7549736703,
+      "comment_body": "принять 26, 27",
+      "comment_url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/issues/41#issuecomment-7549736703",
+      "selected": [
+        {
+          "category": "change",
+          "race_id": 70,
+          "race": "Шоколадный трейл",
+          "field": "date_range",
+          "start": "2027-04-24",
+          "subject": "event",
+          "current": [
+            "2027-04-24",
+            "2027-04-24"
+          ],
+          "observations": [
+            {
+              "source": "programme-70",
+              "url": "https://orgeo.ru/event/info/shock",
+              "value": [
+                "2027-04-18",
+                "2027-04-18"
+              ],
+              "evidence": "Даты события: 18 апреля 2027 (вс) Программа события:",
+              "rank": 2,
+              "decision": "candidate",
+              "slot_km": null,
+              "slot_relay": null,
+              "document_edition": null,
+              "extractor_signature": null,
+              "page": null,
+              "fragment": "Даты события: 18 апреля 2027 (вс) Программа события:",
+              "slot_id": null,
+              "tariff_verified": false,
+              "valid_from": null,
+              "valid_through": null,
+              "price_rub": null,
+              "move_single_day_courses": true,
+              "shift_times": {
+                "1": "12:15"
+              },
+              "checked_at": "2026-12-09T11:38:15.852910+00:00"
+            }
+          ],
+          "id": "70:date_range:event",
+          "status": "pending",
+          "revision": "287380ff840170313bbf15c78e11ad3463e4280eb303a28686aaf2d72752ebd4",
+          "first_seen": "2026-12-08T12:24:41.638953+00:00",
+          "last_seen": "2026-12-09T11:38:15.852910+00:00",
+          "proposed": [
+            "2027-04-18",
+            "2027-04-18"
+          ],
+          "proposal_evidence": {
+            "source": "programme-70",
+            "url": "https://orgeo.ru/event/info/shock",
+            "value": [
+              "2027-04-18",
+              "2027-04-18"
+            ],
+            "evidence": "Даты события: 18 апреля 2027 (вс) Программа события:",
+            "rank": 2,
+            "decision": "candidate",
+            "slot_km": null,
+            "slot_relay": null,
+            "document_edition": null,
+            "extractor_signature": null,
+            "page": null,
+            "fragment": "Даты события: 18 апреля 2027 (вс) Программа события:",
+            "slot_id": null,
+            "tariff_verified": false,
+            "valid_from": null,
+            "valid_through": null,
+            "price_rub": null,
+            "move_single_day_courses": true,
+            "shift_times": {
+              "1": "12:15"
+            },
+            "checked_at": "2026-12-09T11:38:15.852910+00:00"
+          },
+          "decision_note": "",
+          "decision_url": ""
+        },
+        {
+          "category": "change",
+          "race_id": 37,
+          "race": "Ночной полумарафон «Серые ночи»",
+          "field": "course_addition",
+          "start": "2027-06-26",
+          "subject": "Детский забег · 0–12 лет",
+          "current": null,
+          "observations": [
+            {
+              "source": "regulation-37",
+              "url": "https://reg.russiarunning.com/file/5663f5dd-a302-4764-98ff-43bd30f27e30/5_Polozhenie_Seryye_nochi_2027.pdf/download",
+              "value": {
+                "id": 3,
+                "km": 0.8,
+                "name": "Детский забег · 0–12 лет",
+                "audience": "kids",
+                "date": "2027-06-26",
+                "time": "21:30",
+                "legacyKeys": [
+                  [
+                    0.8,
+                    "Детский забег · 0–12 лет"
+                  ]
+                ],
+                "price": 1000,
+                "priceUntil": "2026-12-31",
+                "priceSource": "https://reg.russiarunning.com/file/5663f5dd-a302-4764-98ff-43bd30f27e30/5_Polozhenie_Seryye_nochi_2027.pdf/download"
+              },
+              "evidence": "Положение 2027, с.1–2: детские 800 м, 0–12 лет, 26 июня 21:30; тарифы по периодам",
+              "rank": 3,
+              "decision": "candidate",
+              "slot_km": 0.8,
+              "slot_relay": null,
+              "document_edition": "9626ff1631ab74dd7711e4ad0c0b13d643ea4ac14a941b3ff1ebbb46c7f41451",
+              "extractor_signature": null,
+              "page": null,
+              "fragment": null,
+              "slot_id": 3,
+              "tariff_verified": false,
+              "valid_from": null,
+              "valid_through": null,
+              "price_rub": null,
+              "move_single_day_courses": false,
+              "shift_times": null,
+              "checked_at": "2026-12-09T11:38:15.852658+00:00"
+            }
+          ],
+          "id": "37:course_addition:course-3",
+          "status": "pending",
+          "revision": "19512fd5a6e35fba25522373740182c7b0c28e70b2dfeb4e0a0d9b4394c24fec",
+          "first_seen": "2026-12-09T11:02:04.419805+00:00",
+          "last_seen": "2026-12-09T11:38:15.852658+00:00",
+          "proposed": {
+            "id": 3,
+            "km": 0.8,
+            "name": "Детский забег · 0–12 лет",
+            "audience": "kids",
+            "date": "2027-06-26",
+            "time": "21:30",
+            "legacyKeys": [
+              [
+                0.8,
+                "Детский забег · 0–12 лет"
+              ]
+            ],
+            "price": 1000,
+            "priceUntil": "2026-12-31",
+            "priceSource": "https://reg.russiarunning.com/file/5663f5dd-a302-4764-98ff-43bd30f27e30/5_Polozhenie_Seryye_nochi_2027.pdf/download"
+          },
+          "proposal_evidence": {
+            "source": "regulation-37",
+            "url": "https://reg.russiarunning.com/file/5663f5dd-a302-4764-98ff-43bd30f27e30/5_Polozhenie_Seryye_nochi_2027.pdf/download",
+            "value": {
+              "id": 3,
+              "km": 0.8,
+              "name": "Детский забег · 0–12 лет",
+              "audience": "kids",
+              "date": "2027-06-26",
+              "time": "21:30",
+              "legacyKeys": [
+                [
+                  0.8,
+                  "Детский забег · 0–12 лет"
+                ]
+              ],
+              "price": 1000,
+              "priceUntil": "2026-12-31",
+              "priceSource": "https://reg.russiarunning.com/file/5663f5dd-a302-4764-98ff-43bd30f27e30/5_Polozhenie_Seryye_nochi_2027.pdf/download"
+            },
+            "evidence": "Положение 2027, с.1–2: детские 800 м, 0–12 лет, 26 июня 21:30; тарифы по периодам",
+            "rank": 3,
+            "decision": "candidate",
+            "slot_km": 0.8,
+            "slot_relay": null,
+            "document_edition": "9626ff1631ab74dd7711e4ad0c0b13d643ea4ac14a941b3ff1ebbb46c7f41451",
+            "extractor_signature": null,
+            "page": null,
+            "fragment": null,
+            "slot_id": 3,
+            "tariff_verified": false,
+            "valid_from": null,
+            "valid_through": null,
+            "price_rub": null,
+            "move_single_day_courses": false,
+            "shift_times": null,
+            "checked_at": "2026-12-09T11:38:15.852658+00:00"
+          },
+          "decision_note": "",
+          "decision_url": ""
+        }
+      ],
+      "action": "принять",
+      "changes": [
+        {
+          "id": "70:date_range:event",
+          "race": "Шоколадный трейл",
+          "field": "date_range",
+          "old": [
+            "2027-04-24",
+            "2027-04-24"
+          ],
+          "new": [
+            "2027-04-18",
+            "2027-04-18"
+          ],
+          "subject": "event"
+        },
+        {
+          "id": "37:course_addition:course-3",
+          "race": "Ночной полумарафон «Серые ночи»",
+          "field": "course_addition",
+          "old": null,
+          "new": {
+            "id": 3,
+            "km": 0.8,
+            "name": "Детский забег · 0–12 лет",
+            "audience": "kids",
+            "date": "2027-06-26",
+            "time": "21:30",
+            "legacyKeys": [
+              [
+                0.8,
+                "Детский забег · 0–12 лет"
+              ]
+            ],
+            "price": 1000,
+            "priceUntil": "2026-12-31",
+            "priceSource": "https://reg.russiarunning.com/file/5663f5dd-a302-4764-98ff-43bd30f27e30/5_Polozhenie_Seryye_nochi_2027.pdf/download"
+          },
+          "subject": "Детский забег · 0–12 лет"
+        }
+      ],
+      "files": {
+        "pilot/review_decisions.json": "2153045666384b997288fe2c4bc210299d9e78efaba893c64c27ccde0e02495e",
+        "work/race_details.json": "a252760403299af588db84c099aba4256e0ab95d572373f8661d9d1bb7aed7ca",
+        "work/races.txt": "4bd2535e20f3ba1712a2a43a9a81bb571c678d7d24a931a1bb0883f8fb0ae7c0",
+        "work/distance_ids.json": "c1f542b95cd64f0df84f15dd77c43a8921b1372b8a8e6951d363a14ecd939ec8"
+      },
+      "branch": "pilot/owner-7549736703-9d8c1c1911b9a52b7ef0b503ab687591ec2c92bedb52582711b728b4e19b82fe"
     }
   },
   "latest": {
     "35:price_rub:1": 7525716603,
-    "35:price_rub:2": 7525716603
+    "35:price_rub:2": 7525716603,
+    "70:date_range:event": 7549736703,
+    "37:course_addition:course-3": 7549736703
   }
 }
