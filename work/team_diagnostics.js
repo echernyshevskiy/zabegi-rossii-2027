@@ -22,7 +22,7 @@ const TeamDiagnostics=(()=>{
     for(const name of ['wakeBefore','wakeAfter'])result[name]=[-1,0,1,2,3,4].includes(row[name])?row[name]:-1;
     result.wakeAgeMs=number(row.wakeAgeMs);
     for(const name of ['attempts','inFlightPeak','httpStatus','failure','fetchMs','parseMs','phase','timerLagMs','busyReplies','serverError','trace','traceAt','historyHit','serverPhase'])result[name]=number(row[name]);
-    for(const name of ['documentMs','documentWaitMs','documentTransferMs','domReadyMs','navigationType','preRequestMs','responseAtMs','dataAtMs','readyAtMs','validateMs','renderMs','uiWaitMs','initialRenderMs','earlyRead'])result[name]=number(row[name]);
+    for(const name of ['documentMs','documentWaitMs','documentTransferMs','domReadyMs','navigationType','preRequestMs','responseAtMs','dataAtMs','readyAtMs','validateMs','renderMs','uiWaitMs','initialRenderMs','earlyRead','documentTransferBytes','documentEncodedBytes','documentDecodedBytes'])result[name]=number(row[name]);
     for (const name of stepNames) result[name]=number(row[name]);
     return result;
   }

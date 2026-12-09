@@ -1,7 +1,7 @@
 // Один клиент/запрос на загрузку. До готовности интерфейса сохраняется только его состояние.
 const TeamStartup=(()=>{
   function navigationNumbers(entry) {
-    const result={documentMs:-1,documentWaitMs:-1,documentTransferMs:-1,domReadyMs:-1,navigationType:-1};
+    const result={documentMs:-1,documentWaitMs:-1,documentTransferMs:-1,domReadyMs:-1,navigationType:-1,documentTransferBytes:-1,documentEncodedBytes:-1,documentDecodedBytes:-1};
     if(!entry)return result;
     const valid=n=>typeof n==='number'&&Number.isFinite(n)&&n>=0;
     const delta=(end,start)=>valid(end)&&valid(start)&&end>0&&end>=start?end-start:-1;
@@ -10,6 +10,10 @@ const TeamStartup=(()=>{
     result.documentTransferMs=delta(entry.responseEnd,entry.responseStart);
     result.domReadyMs=delta(entry.domContentLoadedEventEnd,entry.startTime);
     result.navigationType=['navigate','reload','back_forward'].indexOf(entry.type);
+    // Размеры относятся только к документу. Ноль — измеренное значение, не доказательство кэша.
+    if(valid(entry.responseEnd)&&entry.responseEnd>0)for(const [field,source] of [
+      ['documentTransferBytes','transferSize'],['documentEncodedBytes','encodedBodySize'],['documentDecodedBytes','decodedBodySize']
+    ])if(valid(entry[source]))result[field]=entry[source];
     return result;
   }
   function create({createClient=TeamRead.create,diagnostics,clock=()=>performance.now(),navigation=()=>null,
@@ -42,14 +46,14 @@ const TeamStartup=(()=>{
   return {create,navigationNumbers};
 })();
 
-let teamStartup=null,teamStorage=null,teamDiagnostics=null,teamDiagRender=null;
+let teamStartup=null,teamStorage=null,teamDiagnostics=null,teamDiagRender=null,teamPendingMarksHandler=null;
 if(teamConfig) {
   try{teamStorage=localStorage;}catch{teamStorage={getItem(){throw Error('storage');},setItem(){throw Error('storage');},removeItem(){throw Error('storage');}};}
   if(TeamDiagnostics.enabled(location.hash))teamDiagnostics=TeamDiagnostics.create({storage:teamStorage,
     device:TeamDiagnostics.deviceType(navigator),onChange:state=>{if(teamDiagRender)teamDiagRender(state);},wakeState:()=>teamWake?.state()});
   const early=!(TeamDiagnostics.enabled(location.hash)&&location.hash.replace(/^#/,'').split(/[&?]/).includes('lateentry'));
   teamStartup=TeamStartup.create({endpoint:teamConfig.endpoint,storage:teamStorage,location,history,
-    fetch:(...args)=>fetch(...args),diagnostics:teamDiagnostics,early,onPendingMarks:applyPendingTeamMarks,
+    fetch:(...args)=>fetch(...args),diagnostics:teamDiagnostics,early,onPendingMarks:marks=>teamPendingMarksHandler?.(marks)??false,
     onRequest:()=>teamWake?.noteRequest(),navigation:()=>performance.getEntriesByType('navigation')[0],
     onState:state=>{teamReadState=state;teamActivity=Object.fromEntries(Object.entries(state.snapshot?.races||{}).map(([id,r])=>[id,{want:r.want.count,run:r.run.count}]));}});
   if(early)teamStartup.start();
