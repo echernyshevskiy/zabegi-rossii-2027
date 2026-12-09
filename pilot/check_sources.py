@@ -1251,7 +1251,9 @@ MARATHONEC_URL = 'https://marathonec.ru/calendar-beg/'
 MYRACE_URL = 'https://myrace.info/'
 COMMUNITY_URL = 'https://runc.run/'
 HERO_CITIES_URL = 'https://xn--80acghh.xn--p1ai/cities.json'
-DISCOVERY_SOURCES = {'marathonec', 'myrace-index', 'watch-openband', 'watch-zelrun'}
+from pilot.calendar_discovery import URLS as CALENDAR_URLS
+
+DISCOVERY_SOURCES = {'marathonec', 'myrace-index', 'watch-openband', 'watch-zelrun', *CALENDAR_URLS}
 
 
 def race_name_key(name):
@@ -1513,6 +1515,7 @@ def load_baselines():
 
 
 def configured_sources(baselines):
+    from pilot.calendar_discovery import parse as parse_calendar
     from pilot.official_pages import parse_page, parse_hero_city
     from pilot.document_links import parse_document_page
     names = {race['id']: name for name, race in baselines.items()}
@@ -1600,7 +1603,10 @@ def configured_sources(baselines):
         for key,event in SOURCE_REGISTRY.get('document_pages',{}).items() if int(key) in names
     )
     from pilot.race_additions import definitions as announcement_definitions
-    return (*SOURCES, *russiarunning, *regulations, *myrace, *community, *hero_cities, *tariffs, *programmes,
+    calendars = (Source(key, None, url, 'application/json' if key == 'zabeg-index' else 'text/html',
+                        partial(parse_calendar, key=key), (), timeout=60, connect_timeout=15)
+                 for key, url in CALENDAR_URLS.items())
+    return (*SOURCES, *calendars, *russiarunning, *regulations, *myrace, *community, *hero_cities, *tariffs, *programmes,
             *api_programmes, *toplist, *hard_calendar, *watches, *official, *hero_api, *document_pages,
             *announcement_definitions(baselines))
 
@@ -1611,6 +1617,9 @@ def fetch_remote(source, opener):
         accepted_types.add('application/octet-stream')
     request = Request(source.url, headers={'User-Agent': 'ZabegiRossii2027SourceCheck/0.1',
                                            'Accept': ', '.join(sorted(accepted_types))})
+    if source.key in CALENDAR_URLS:
+        request.add_header('Accept-Encoding', 'gzip')
+        request.add_header('Accept-Language', 'ru-RU,ru;q=0.9')
     if urlsplit(source.url).hostname == 'myrace.info':
         request.add_header('Accept-Language', 'en-US,en;q=0.9')
     for attempt in range(2):
@@ -1651,6 +1660,9 @@ def fetch(source, opener, fixture_dir):
         if source.key == 'myrace-index':
             from pilot.myrace_calendar import collect
             data = collect(data, lambda url: fetch_remote(replace(source,url=url),opener),max_bytes=MAX_BYTES)
+        elif source.key in {'firstbegovoy-index', 'probeg-index'}:
+            from pilot.calendar_discovery import collect
+            data = collect(source.key, data, lambda url: fetch_remote(replace(source,url=url),opener), max_bytes=MAX_BYTES)
     if not data.strip() or len(data) > MAX_BYTES:
         raise SourceError('empty response or resource exceeds size limit')
     if source.media_type == 'application/pdf' and not data.startswith(b'%PDF-'):
@@ -1700,7 +1712,7 @@ def source_checks(source, result):
 def snapshot_signature():
     paths = ('work/races.txt', 'work/race_details.json', 'work/course_data.py',
              'pilot/source_registry.json', 'pilot/check_sources.py', 'pilot/official_pages.py',
-             'pilot/race_additions.py','pilot/race_additions.json',
+             'pilot/race_additions.py','pilot/race_additions.json','pilot/calendar_discovery.py',
              'pilot/course_matching.py', 'pilot/course_reviews.json', 'pilot/document_links.py', 'pilot/document_monitor.py',
              'pilot/document_schedule.py','pilot/document_courses.py','pilot/document_schedules.json','requirements-pilot.txt')
     return hashlib.sha256(b''.join(hashlib.sha256((ROOT / path).read_bytes()).digest() for path in paths)).hexdigest()
