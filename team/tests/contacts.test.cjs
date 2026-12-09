@@ -66,10 +66,39 @@ test('передача выполняется только после прове
     if(options.method==='post'){creates++;issues.push({number:1,html_url:'https://github.com/owner/repo/issues/1',user:{login:'owner'},...JSON.parse(options.payload)});if(lost)throw Error('lost-private-response');}
     return {getResponseCode:()=>200,getContentText:()=>JSON.stringify(options.method==='post'?issues[0]:issues)};
   };
-  h.ctx.forwardSelectedTeamContacts();assert.equal(creates,0);assert.equal(sheet.cells[1][6],'Новое');
+  assert.throws(()=>h.ctx.forwardSelectedTeamContacts(),/нет обращений со статусом/);assert.equal(creates,0);assert.equal(sheet.cells[1][6],'Новое');
   sheet.getRange(2,7).setValue('К передаче');assert.throws(()=>h.ctx.forwardSelectedTeamContacts());assert.equal(creates,1);
   lost=false;h.ctx.forwardSelectedTeamContacts();assert.equal(creates,1);assert.equal(sheet.cells[1][6],'Передано');
   assert.equal(JSON.stringify(issues).includes('answer@example.invalid'),false);
+});
+test('передача читает выделение открытой таблицы, не переоткрывает её по ID',()=>{
+  const h=setup();vm.runInContext(fs.readFileSync(path.join(__dirname,'../apps_script/ProposalBridge.gs'),'utf8'),h.ctx);
+  h.props.TEAM_GITHUB_REPO='owner/repo';h.props.TEAM_GITHUB_TOKEN='test-private-token';h.post(payload(h));
+  const sheet=h.sheets.get('Обращения гостей');sheet.getRange(2,7).setValue('К передаче');
+  h.state.selection=sheet.getRange(2,7);let opened=0;
+  const open=h.ctx.SpreadsheetApp.openById;
+  h.ctx.SpreadsheetApp.openById=id=>{opened++;return {...open(id),getActiveRange:()=>null};};
+  h.state.fetch=(url,options)=>({getResponseCode:()=>200,getContentText:()=>JSON.stringify(options.method==='post'?
+    {number:1,html_url:'https://github.com/owner/repo/issues/1'}:[])});
+  assert.match(h.ctx.forwardSelectedTeamContacts(),/Передано обращений: 1/);
+  assert.equal(opened,0);assert.equal(sheet.cells[1][6],'Передано');
+});
+test('неверное выделение даёт точную подсказку без запросов GitHub или изменения строк',()=>{
+  const h=setup();vm.runInContext(fs.readFileSync(path.join(__dirname,'../apps_script/ProposalBridge.gs'),'utf8'),h.ctx);
+  h.post(payload(h));const sheet=h.sheets.get('Обращения гостей');
+  for(const [selection,message] of [[null,/нажмите любую ячейку/],
+    [h.sheets.get('Участники').getRange(2,1),/Откройте лист/],
+    [sheet.getRange(1,7),/попал заголовок/],
+    [sheet.getRange(2,7,11),/больше 10 строк/],
+    [sheet.getRange(2,7),/Установите его в столбце G/]]) {
+    h.state.selection=selection;assert.throws(()=>h.ctx.forwardSelectedTeamContacts(),message);
+  }
+  const active=h.ctx.SpreadsheetApp.getActiveSpreadsheet;
+  h.ctx.SpreadsheetApp.getActiveSpreadsheet=()=>null;
+  assert.throws(()=>h.ctx.forwardSelectedTeamContacts(),/Откройте рабочую таблицу/);
+  h.ctx.SpreadsheetApp.getActiveSpreadsheet=()=>({...active(),getId:()=> 'other-book'});
+  assert.throws(()=>h.ctx.forwardSelectedTeamContacts(),/Откройте рабочую таблицу/);
+  assert.equal(h.state.fetches.length,0);assert.equal(sheet.cells[1][6],'Новое');assert.equal(sheet.cells[1][8],'');
 });
 function fixture(){
   const h=setup(),calls=[];let lost=false,wait=null;

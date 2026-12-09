@@ -91,8 +91,16 @@ function teamContactPublic_(row) {
 function forwardSelectedTeamContacts() {
   if (typeof teamProposalBridgeConfig_!=='function') throw Error('Добавьте ProposalBridge.gs по инструкции очереди.');
   return teamLocked_(()=>{
-    const book=teamBook_(),range=book.getActiveRange();
-    if (!range || range.getSheet().getName()!==TEAM_SHEETS.contacts[0] || range.getRow()<2 || range.getNumRows()>10) throw Error('Выберите до 10 проверенных строк в «Обращениях гостей» со статусом «К передаче».');
+    // Выделение принадлежит открытой таблице пользователя, а не экземпляру openById.
+    const book=SpreadsheetApp.getActiveSpreadsheet();
+    if (!book || book.getId()!==teamConfig_().bookId) throw Error('Откройте рабочую таблицу календаря и запустите передачу из её меню «Забеги».');
+    const range=book.getActiveRange();
+    if (!range) throw Error('На листе «Обращения гостей» нажмите любую ячейку нужного обращения, затем выберите передачу в меню «Забеги».');
+    if (range.getSheet().getName()!==TEAM_SHEETS.contacts[0]) throw Error('Откройте лист «Обращения гостей», нажмите ячейку нужного обращения и повторите команду из меню «Забеги».');
+    if (range.getRow()<2) throw Error('В выделение попал заголовок. Выберите ячейку обращения начиная со второй строки, например G2.');
+    if (range.getNumRows()>10) throw Error('Выделено больше 10 строк. Нажмите одну ячейку нужного обращения или выделите до 10 строк без заголовка; весь столбец выбирать не нужно.');
+    const selected=range.getSheet().getRange(range.getRow(),1,range.getNumRows(),11).getValues();
+    if (!selected.some(row=>row[6]==='К передаче')) throw Error('В выбранных строках нет обращений со статусом «К передаче». Установите его в столбце G и повторите команду.');
     const sheet=range.getSheet(),config=teamProposalBridgeConfig_(),index=[];
     let complete=false;
     for(let page=1;page<=20;page++) {
