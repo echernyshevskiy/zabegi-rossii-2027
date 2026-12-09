@@ -176,7 +176,9 @@ def classified_discoveries(report, baselines):
                 race_id = baselines.get(names[0], {}).get('id') if len(names) == 1 else None
                 if race_id and baselines[names[0]]['dates'][0] <= lead['date'] <= baselines[names[0]]['dates'][1]:
                     continue
-            identity = race_id or url_key or [race_name_key(lead['name']), location_key(lead['place'])]
+            provider_identity = ([result['source'], lead['provider_event_id']]
+                                 if lead.get('provider_event_id') else None)
+            identity = race_id or provider_identity or url_key or [race_name_key(lead['name']), location_key(lead['place'])]
             key = f'discovery:{fingerprint(identity)[:20]}'
             current_dates = next((data['dates'] for data in baselines.values() if data['id'] == race_id), None) if race_id else None
             yield key, {
