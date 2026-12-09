@@ -15,9 +15,10 @@ NOW = datetime(2026, 12, 9, 23, tzinfo=timezone.utc)
 
 
 def current():
-    return (Path('work/races.txt').read_text(encoding='utf-8-sig'),
-            json.loads(Path('work/race_details.json').read_text(encoding='utf-8-sig')),
-            json.loads(Path('work/distance_ids.json').read_text(encoding='utf-8-sig')))
+    # Historical pre-batch catalogue, independent of what has since published.
+    previous = profiles()['150']
+    return (previous['row'] + '\n', {'ROSA RUN': deepcopy(previous['detail'])},
+            dict(version=1, races={'150': []}))
 
 
 def primary():
@@ -45,7 +46,7 @@ class PrimaryRaceAdditionTests(TestCase):
                 ('head', 'work/race_details.json'): json.dumps(prepared['details']),
                 ('head', 'work/races.txt'): prepared['rows'],
                 ('head', 'work/distance_ids.json'): json.dumps(prepared['registry']),
-                ('head', 'work/map_locations.json'): Path('work/map_locations.json').read_text(encoding='utf-8')}
+                ('head', 'work/map_locations.json'): '{}'}
         with patch('pilot.race_additions.read', side_effect=lambda ref, path: data[ref, path]):
             additions = verify_structure('base', 'head', catalogue(rows, details), catalogue(prepared['rows'], prepared['details']))
         self.assertEqual(len(additions), 3)
