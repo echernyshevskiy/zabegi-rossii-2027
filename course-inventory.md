@@ -7,100 +7,100 @@
 
 | Забег | Источник | Снимок | Дистанций / активностей | Добавлено | Исчезло | Изменено | Пробелы каталога | Последняя ошибка |
 |---|---|---|---:|---:|---:|---:|---:|---|
-| Altai Ultra-Trail | [myrace-35](https://myrace.info/events/2246) | 2026-12-09T13:16:12.709392+00:00 | 9 | 0 | 0 | 0 | 0 | — |
-| Arkhyz Wild Trail | [myrace-36](https://myrace.info/events/2018) | 2026-12-09T13:16:12.721659+00:00 | 11 | 0 | 0 | 0 | 0 | — |
-| City Trail 1 Izmailovo | [myrace](https://myrace.info/events/2234) | 2026-12-09T13:15:31.738704+00:00 | 6 | 0 | 0 | 0 | 0 | — |
-| City Trail 2 Volen | [myrace-81](https://myrace.info/events/2236) | 2026-12-09T13:16:16.498786+00:00 | 6 | 0 | 0 | 0 | 0 | — |
-| City Trail 3 Bitsa | [myrace-82](https://myrace.info/events/2237) | 2026-12-09T13:16:17.272268+00:00 | 6 | 0 | 0 | 0 | 0 | — |
-| City Trail 4 Losiny Ostrov | [myrace-83](https://myrace.info/events/2238) | 2026-12-09T13:16:17.307209+00:00 | 6 | 0 | 0 | 0 | 0 | — |
-| City Trail 5 Butovo | [myrace-84](https://myrace.info/events/2239) | 2026-12-09T13:16:17.896354+00:00 | 6 | 0 | 0 | 0 | 0 | — |
-| City Trail 6 X-Race | [myrace-85](https://myrace.info/events/2241) | 2026-12-09T13:16:17.935755+00:00 | 6 | 0 | 0 | 0 | 0 | — |
-| DEBUT Backyard Ultra | [toplist-125](https://toplist.run/race/debut-2027-2026) | 2026-12-09T13:16:42.313660+00:00 | 4 | 0 | 0 | 0 | 3 | — |
-| Dagestan Wild Trail | [myrace-11](https://myrace.info/events/2062) | 2026-12-09T13:16:10.296273+00:00 | 9 | 0 | 0 | 0 | 0 | — |
-| Grand Kislovodsk | [myrace-19](https://myrace.info/events/1900) | 2026-12-09T13:16:11.275827+00:00 | 9 | 0 | 0 | 0 | 0 | — |
-| HARD TRAIL SNOW | [russiarunning-5](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=snow2027) | 2026-12-09T13:15:43.120852+00:00 | 4 | 0 | 0 | 0 | 0 | — |
-| HARD TRAIL STORM | [russiarunning-8](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=storm2027) | 2026-12-09T13:15:43.491067+00:00 | 7 | 0 | 0 | 0 | 0 | — |
-| Ladoga Winter Trail | [myrace-90](https://myrace.info/events/2167) | 2026-12-09T13:16:19.214076+00:00 | 6 | 0 | 0 | 0 | 0 | — |
-| Lake Ice Race · Гонка по льду | [myrace-86](https://myrace.info/events/1698) | 2026-12-09T13:16:18.548654+00:00 | 5 | 0 | 0 | 0 | 0 | — |
-| Malidak | [myrace-48](https://myrace.info/events/2187) | 2026-12-09T13:16:14.522481+00:00 | 28 | 0 | 0 | 0 | 0 | — |
-| Nikola-Lenivets Winter Wild Trail | [myrace-7](https://myrace.info/events/2206) | 2026-12-09T13:16:10.045949+00:00 | 9 | 0 | 0 | 0 | 0 | — |
-| Novgorod ICE | [russiarunning-novgorod](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVGORODICE2027) | 2026-12-09T13:15:55.304191+00:00 | 5 | 0 | 0 | 0 | 0 | — |
-| PŌMA RUN CUP | [russiarunning-poma](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=POMARUNCUP2027) | 2026-12-09T13:15:56.854651+00:00 | 4 | 0 | 0 | 0 | 0 | — |
-| Riekkalansaari Ultra Trail | [myrace-47](https://myrace.info/events/2149) | 2026-12-09T13:16:14.487450+00:00 | 10 | 0 | 0 | 0 | 0 | — |
-| Rosa Wild Fest | [myrace-55](https://myrace.info/events/2144) | 2026-12-09T13:16:15.316627+00:00 | 16 | 0 | 0 | 0 | 0 | — |
-| SNOWY LYNX 2027 | [myrace-141](https://myrace.info/events/2284) | 2026-12-09T13:16:22.946354+00:00 | 2 | 0 | 0 | 0 | 0 | — |
-| VI Метеоритный GRUT «Путь к Олимпу» | [myrace-146](https://myrace.info/events/2106) | 2026-12-09T13:16:25.199203+00:00 | 7 | 0 | 0 | 0 | 0 | — |
-| VII горный трейл «Ромашка» | [myrace-144](https://myrace.info/events/2174) | 2026-12-09T13:16:24.585581+00:00 | 3 | 0 | 0 | 0 | 0 | — |
-| Vladivostok Ice Run | [russiarunning-89](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ICERUN27) | 2026-12-09T13:15:52.955066+00:00 | 6 | 0 | 0 | 0 | 0 | — |
-| Wild Peak | [myrace-73](https://myrace.info/events/2027) | 2026-12-09T13:16:16.230126+00:00 | 4 | 0 | 0 | 0 | 0 | — |
-| Wolf Trail Backyard Ultra «Волчьими тропами» | [russiarunning-121](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=WOLFTRAIL2027) | 2026-12-09T13:15:56.914014+00:00 | 3 | 0 | 0 | 0 | 0 | — |
-| Аргамак Трейл | [russiarunning-118](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=argamak2027) | 2026-12-09T13:15:55.759170+00:00 | 4 | 0 | 0 | 0 | 0 | — |
-| Арена Марафон | [russiarunning-64](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ArenaMarafon2027) | 2026-12-09T13:15:51.522049+00:00 | 5 | 0 | 0 | 0 | 0 | — |
-| Арктический марафон | [russiarunning](https://events.run-rus.com/event/ArcticMarathon_2027) | 2026-12-09T13:15:31.738855+00:00 | 5 | 0 | 0 | 0 | 0 | — |
-| Арктический марафон | [russiarunning-74](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ArcticMarathon_2027) | 2026-12-09T13:15:51.844354+00:00 | 5 | 0 | 0 | 0 | 0 | — |
-| Балтийский трейл «Белые ночи» | [russiarunning-38](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BaltiyskiytreylBelyenochi2027) | 2026-12-09T13:15:47.856118+00:00 | 4 | 0 | 0 | 0 | 0 | — |
-| Беговой фестиваль «Путь к Роднику» | [myrace-148](https://myrace.info/events/2175) | 2026-12-09T13:16:26.177110+00:00 | 7 | 0 | 0 | 0 | 0 | — |
-| Белый трейл | [toplist-65](https://toplist.run/race/belyi-treil-2027) | 2026-12-09T13:16:37.757983+00:00 | 6 | 0 | 0 | 0 | 0 | — |
-| Бештаугорский Крест | [russiarunning-10](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BeshtaugorskiyKrest2027) | 2026-12-09T13:15:44.328215+00:00 | 6 | 0 | 0 | 0 | 0 | — |
-| Бештаугорский Крест — зимний | [russiarunning-4](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BeshtaugorskiyKrestZimniy2027) | 2026-12-09T13:15:42.803880+00:00 | 2 | 0 | 0 | 0 | 0 | — |
-| Большой Енисейский трейл | [toplist-127](https://toplist.run/race/bolshoi-eniseiskii-treil-2027) | 2026-12-09T13:16:42.990451+00:00 | 6 | 0 | 0 | 0 | 0 | — |
-| Варада трейл | [toplist-130](https://toplist.run/race/varada-treil-2027) | 2026-12-09T13:16:44.089149+00:00 | 6 | 0 | 0 | 0 | 0 | — |
-| Вышний Волочёк Race 2027 | [myrace-147](https://myrace.info/events/2085) | 2026-12-09T13:16:25.298001+00:00 | 1 | 0 | 0 | 0 | 0 | — |
-| Вядь трейл. Горячее сердце зимы | [myrace-142](https://myrace.info/events/2216) | 2026-12-09T13:16:23.728454+00:00 | 3 | 0 | 0 | 0 | 0 | — |
-| Галичское Заозерье · городской полумарафон | [myrace-25](https://myrace.info/events/2208) | 2026-12-09T13:16:11.815847+00:00 | 6 | 0 | 0 | 0 | 0 | — |
-| Глинтвейновый забег | [myrace-87](https://myrace.info/events/2156) | 2026-12-09T13:16:18.635666+00:00 | 7 | 0 | 0 | 0 | 0 | — |
-| Горячий лёд Енисея | [toplist-117](https://toplist.run/race/ledovyi-marafon-goryachii-led-eniseya-2027) | 2026-12-09T13:16:41.588066+00:00 | 4 | 0 | 0 | 0 | 0 | — |
-| ЗАБЕГ ПЕРЕМЕН 2027 | [myrace-140](https://myrace.info/events/2267) | 2026-12-09T13:16:22.914199+00:00 | 1 | 0 | 0 | 0 | 0 | — |
-| ЗаБег.РФ · Ижевск | [russiarunning-27](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=POLUMARAFONZABEGRF) | 2026-12-09T13:15:46.351774+00:00 | 7 | 0 | 0 | 0 | 0 | — |
-| Закатная миля | [toplist-132](https://toplist.run/race/zakatnaya-milya-2027) | 2026-12-09T13:16:44.304680+00:00 | 2 | 0 | 0 | 0 | 1 | — |
-| Зимний забег DAGRUN | [russiarunning-113](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZimniyzabegDAGRUN2027) | 2026-12-09T13:15:55.287406+00:00 | 3 | 0 | 0 | 2 | 2 | — |
-| Золотая Чукотка Ультра | [myrace-43](https://myrace.info/events/2161) | 2026-12-09T13:16:13.607894+00:00 | 13 | 0 | 0 | 0 | 0 | — |
-| Золотая верста | [toplist-134](https://toplist.run/race/treil-zolotaya-versta-2027) | 2026-12-09T13:16:45.283769+00:00 | 5 | 0 | 0 | 0 | 2 | — |
-| Ирәмәл Ярыш | [myrace-94](https://myrace.info/events/2130) | 2026-12-09T13:16:19.903612+00:00 | 11 | 0 | 0 | 0 | 0 | — |
-| Каменск Урбан Трейл | [myrace-149](https://myrace.info/events/2256) | 2026-12-09T13:16:26.257455+00:00 | 10 | 0 | 0 | 0 | 0 | — |
-| Кисловодский марафон KAVKAZ.RUN | [russiarunning-123](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KislovodskiymarafonKAVKAZRUN2027) | 2026-12-09T13:15:57.376410+00:00 | 10 | 0 | 0 | 0 | 0 | — |
-| Крымский зимний ультратрейл | [russiarunning-111](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=cwut27) | 2026-12-09T13:15:54.673620+00:00 | 6 | 0 | 0 | 0 | 0 | — |
-| Кунтаг Ультра Трейл | [toplist-131](https://toplist.run/race/kuntag-ultra-treil-2027) | 2026-12-09T13:16:44.145421+00:00 | 4 | 0 | 0 | 0 | 1 | — |
-| Ледокол трейл | [toplist-138](https://toplist.run/race/ledokol-treil-2027-irkutsk-2027) | 2026-12-09T13:16:46.596883+00:00 | 2 | 0 | 0 | 0 | 0 | — |
-| МАРИЙ ФОРЕСТ RUN | [myrace-145](https://myrace.info/events/2143) | 2026-12-09T13:16:24.618181+00:00 | 1 | 0 | 0 | 0 | 0 | — |
-| Майская гроза | [russiarunning-16](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZABEGMAYSKAYaGROZA202725042027) | 2026-12-09T13:15:44.993880+00:00 | 3 | 0 | 0 | 0 | 0 | — |
-| Марафон «Алые паруса» | [russiarunning-119](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SCARLETSAILS2027) | 2026-12-09T13:15:56.794385+00:00 | 8 | 0 | 0 | 0 | 0 | — |
-| Марафон.Карабаш · шоссе | [myrace-104](https://myrace.info/events/2178) | 2026-12-09T13:16:22.914479+00:00 | 9 | 0 | 0 | 0 | 0 | — |
-| Марий Форест SnowRun · Backyard Ultra | [myrace-91](https://myrace.info/events/2028) | 2026-12-09T13:16:19.542755+00:00 | 1 | 0 | 0 | 0 | 0 | — |
-| Мышкинский полумарафон «По шести холмам» | [russiarunning-26](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Myshkin_27) | 2026-12-09T13:15:46.323064+00:00 | 4 | 0 | 0 | 0 | 0 | — |
-| Новосибирский весенний полумарафон | [myrace-15](https://myrace.info/events/2255) | 2026-12-09T13:16:10.918819+00:00 | 8 | 0 | 0 | 0 | 0 | — |
-| Норильск. Горный старт | [myrace-51](https://myrace.info/events/2064) | 2026-12-09T13:16:15.167626+00:00 | 7 | 0 | 0 | 0 | 0 | — |
-| Ночной забег PushkinRun | [russiarunning-75](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Nochnoyzabeg2027) | 2026-12-09T13:15:52.342523+00:00 | 2 | 0 | 0 | 0 | 0 | — |
-| Ночной забег «Европа — Азия» | [russiarunning-58](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegLaserNightRun2027) | 2026-12-09T13:15:50.821863+00:00 | 3 | 0 | 0 | 0 | 0 | — |
-| Ночной полумарафон «Серые ночи» | [russiarunning-37](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoypolumarafonSERYENOChI2027) | 2026-12-09T13:15:58.000463+00:00 | 3 | 0 | 0 | 0 | 0 | — |
-| Осенний Павловский забег | [russiarunning-79](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OsenniyPavlovskiyzabeg2027) | 2026-12-09T13:15:52.722116+00:00 | 3 | 0 | 0 | 0 | 0 | — |
-| Открытое первенство города Ставрополя по бэкъярду | [myrace-143](https://myrace.info/events/2186) | 2026-12-09T13:16:23.736563+00:00 | 4 | 0 | 0 | 0 | 0 | — |
-| Охота на Койского мамонта | [toplist-136](https://toplist.run/race/okhota-na-koiskogo-mamonta-2027-2026) | 2026-12-09T13:16:46.165638+00:00 | 1 | 0 | 0 | 0 | 0 | — |
-| Переславский марафон «Александровские вёрсты» | [russiarunning-29](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Pereslavl_27) | 2026-12-09T13:15:47.017136+00:00 | 5 | 0 | 0 | 0 | 0 | — |
-| Пермский марафон | [russiarunning-128](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Permskiymarafon2027) | 2026-12-09T13:15:57.420995+00:00 | 8 | 0 | 0 | 0 | 0 | — |
-| Петербургский марафон «Пушкин — Петербург» | [russiarunning-56](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=100yPeterburgskiyMarafonPushkinPeterburg) | 2026-12-09T13:15:50.019578+00:00 | 6 | 0 | 0 | 0 | 1 | — |
-| Петербургский полумарафон «Арена» | [russiarunning-12](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ArenaPolumarafon2027) | 2026-12-09T13:15:44.732720+00:00 | 3 | 0 | 0 | 0 | 0 | — |
-| Полумарафон «Здорово, Кострома!» | [russiarunning-32](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Kostroma_27) | 2026-12-09T13:15:47.158440+00:00 | 4 | 0 | 0 | 0 | 0 | — |
-| Полумарафон «Моя столица» | [russiarunning-61](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Moscow_27) | 2026-12-09T13:15:51.189927+00:00 | 3 | 0 | 0 | 0 | 0 | — |
-| Полумарафон «Ростов Великий» | [russiarunning-52](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Rostov_27) | 2026-12-09T13:15:49.541365+00:00 | 4 | 0 | 0 | 0 | 0 | — |
-| Полумарафон «Сергиевым путём» | [russiarunning-41](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_SPosad_27) | 2026-12-09T13:15:48.715677+00:00 | 3 | 0 | 0 | 0 | 0 | — |
-| Рождественский полумарафон | [russiarunning-3](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ICE2027) | 2026-12-09T13:15:42.117586+00:00 | 3 | 0 | 0 | 0 | 0 | — |
-| Рыбинский полумарафон «Великий хлебный путь» | [russiarunning-49](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Rybinsk_27) | 2026-12-09T13:15:49.405641+00:00 | 4 | 0 | 0 | 0 | 0 | — |
-| Сириус Автодром | [russiarunning-9](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SiriusAutodrom2027) | 2026-12-09T13:15:43.913168+00:00 | 8 | 0 | 0 | 0 | 4 | — |
-| Сосновый рай | [toplist-139](https://toplist.run/race/sosnovyi-rai-2027-2026) | 2026-12-09T13:16:47.393762+00:00 | 4 | 0 | 0 | 0 | 1 | — |
-| Спорт для всех, спорт для здоровья | [toplist-129](https://toplist.run/race/sport-dlya-vsekh-sport-dlya-zdorovya-2027) | 2026-12-09T13:16:43.321214+00:00 | 3 | 0 | 0 | 0 | 0 | — |
-| Т-Банк Elbrus Wild Trail | [myrace-45](https://myrace.info/events/2088) | 2026-12-09T13:16:13.619785+00:00 | 13 | 0 | 0 | 0 | 0 | — |
-| Трейл «Химкинский лес» | [toplist-95](https://toplist.run/race/khimkinskii-les-2027-yubilei-2027) | 2026-12-09T13:16:39.160978+00:00 | 4 | 0 | 0 | 0 | 0 | — |
-| Трейл «Шигирский идол» | [russiarunning-42](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TreylShigirskiyidol2027) | 2026-12-09T13:15:48.747381+00:00 | 3 | 0 | 0 | 0 | 0 | — |
-| Три вершины | [toplist-115](https://toplist.run/race/3vershiny-2027) | 2026-12-09T13:16:40.383963+00:00 | 3 | 0 | 0 | 0 | 0 | — |
-| Тульский зимний трейл | [russiarunning-tula](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TWT2027) | 2026-12-09T13:15:54.800536+00:00 | 5 | 0 | 0 | 0 | 0 | — |
-| Тутаевский полумарафон «Май. Мир. Молодость» | [russiarunning-18](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Tutaev_27) | 2026-12-09T13:15:45.537493+00:00 | 4 | 0 | 0 | 0 | 0 | — |
-| Угличский полумарафон «Волжский берег» | [russiarunning-39](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Uglich_27) | 2026-12-09T13:15:47.871928+00:00 | 4 | 0 | 0 | 0 | 0 | — |
-| Ультрамарафон «Таганай — Тургояк» | [myrace-33](https://myrace.info/events/2173) | 2026-12-09T13:16:11.960026+00:00 | 10 | 0 | 0 | 0 | 0 | — |
-| Ультратрейл «Восьмёрка» | [russiarunning-103](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ultratrailvosmerka2027) | 2026-12-09T13:15:53.574037+00:00 | 1 | 0 | 0 | 0 | 0 | — |
-| Ультратрейл «Тридцатка» | [russiarunning-109](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ULTRATREYLTRIDTsATKA2027) | 2026-12-09T13:15:54.303581+00:00 | 1 | 0 | 0 | 0 | 0 | — |
-| Хехцир Трейл · весна | [russiarunning-96](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=FernFlower) | 2026-12-09T13:15:53.514085+00:00 | 3 | 0 | 0 | 0 | 0 | — |
-| Царскосельский марафон | [russiarunning-23](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TsarskoselskiyMarafon2027) | 2026-12-09T13:15:45.699891+00:00 | 4 | 0 | 0 | 0 | 0 | — |
-| Челябинский марафон | [russiarunning-107](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Chelyabinskiymarafon2027) | 2026-12-09T13:15:54.025742+00:00 | 6 | 0 | 0 | 0 | 0 | — |
-| Шоколадный трейл | [myrace-70](https://myrace.info/events/2262) | 2026-12-09T13:16:15.809064+00:00 | 6 | 0 | 0 | 0 | 0 | — |
-| Ярославский полумарафон «Золотое кольцо» | [russiarunning-57](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Yaroslavl_27) | 2026-12-09T13:15:50.326091+00:00 | 4 | 0 | 0 | 0 | 0 | — |
+| Altai Ultra-Trail | [myrace-35](https://myrace.info/events/2246) | 2026-12-09T13:54:24.626378+00:00 | 9 | 0 | 0 | 0 | 0 | — |
+| Arkhyz Wild Trail | [myrace-36](https://myrace.info/events/2018) | 2026-12-09T13:54:25.591022+00:00 | 11 | 0 | 0 | 0 | 0 | — |
+| City Trail 1 Izmailovo | [myrace](https://myrace.info/events/2234) | 2026-12-09T13:53:36.056905+00:00 | 6 | 0 | 0 | 0 | 0 | — |
+| City Trail 2 Volen | [myrace-81](https://myrace.info/events/2236) | 2026-12-09T13:54:29.802737+00:00 | 6 | 0 | 0 | 0 | 0 | — |
+| City Trail 3 Bitsa | [myrace-82](https://myrace.info/events/2237) | 2026-12-09T13:54:30.731460+00:00 | 6 | 0 | 0 | 0 | 0 | — |
+| City Trail 4 Losiny Ostrov | [myrace-83](https://myrace.info/events/2238) | 2026-12-09T13:54:30.784940+00:00 | 6 | 0 | 0 | 0 | 0 | — |
+| City Trail 5 Butovo | [myrace-84](https://myrace.info/events/2239) | 2026-12-09T13:54:31.767399+00:00 | 6 | 0 | 0 | 0 | 0 | — |
+| City Trail 6 X-Race | [myrace-85](https://myrace.info/events/2241) | 2026-12-09T13:54:31.787440+00:00 | 6 | 0 | 0 | 0 | 0 | — |
+| DEBUT Backyard Ultra | [toplist-125](https://toplist.run/race/debut-2027-2026) | 2026-12-09T13:54:55.395647+00:00 | 4 | 0 | 0 | 0 | 3 | — |
+| Dagestan Wild Trail | [myrace-11](https://myrace.info/events/2062) | 2026-12-09T13:54:22.218623+00:00 | 9 | 0 | 0 | 0 | 0 | — |
+| Grand Kislovodsk | [myrace-19](https://myrace.info/events/1900) | 2026-12-09T13:54:23.481752+00:00 | 9 | 0 | 0 | 0 | 0 | — |
+| HARD TRAIL SNOW | [russiarunning-5](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=snow2027) | 2026-12-09T13:53:53.918559+00:00 | 4 | 0 | 0 | 0 | 0 | — |
+| HARD TRAIL STORM | [russiarunning-8](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=storm2027) | 2026-12-09T13:53:54.758224+00:00 | 7 | 0 | 0 | 0 | 0 | — |
+| Ladoga Winter Trail | [myrace-90](https://myrace.info/events/2167) | 2026-12-09T13:54:33.556356+00:00 | 6 | 0 | 0 | 0 | 0 | — |
+| Lake Ice Race · Гонка по льду | [myrace-86](https://myrace.info/events/1698) | 2026-12-09T13:54:32.722267+00:00 | 5 | 0 | 0 | 0 | 0 | — |
+| Malidak | [myrace-48](https://myrace.info/events/2187) | 2026-12-09T13:54:27.653324+00:00 | 28 | 0 | 0 | 0 | 0 | — |
+| Nikola-Lenivets Winter Wild Trail | [myrace-7](https://myrace.info/events/2206) | 2026-12-09T13:54:21.708425+00:00 | 9 | 0 | 0 | 0 | 0 | — |
+| Novgorod ICE | [russiarunning-novgorod](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVGORODICE2027) | 2026-12-09T13:54:08.166423+00:00 | 5 | 0 | 0 | 0 | 0 | — |
+| PŌMA RUN CUP | [russiarunning-poma](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=POMARUNCUP2027) | 2026-12-09T13:54:09.726324+00:00 | 4 | 0 | 0 | 0 | 0 | — |
+| Riekkalansaari Ultra Trail | [myrace-47](https://myrace.info/events/2149) | 2026-12-09T13:54:26.698265+00:00 | 10 | 0 | 0 | 0 | 0 | — |
+| Rosa Wild Fest | [myrace-55](https://myrace.info/events/2144) | 2026-12-09T13:54:28.622412+00:00 | 16 | 0 | 0 | 0 | 0 | — |
+| SNOWY LYNX 2027 | [myrace-141](https://myrace.info/events/2284) | 2026-12-09T13:54:35.572281+00:00 | 2 | 0 | 0 | 0 | 0 | — |
+| VI Метеоритный GRUT «Путь к Олимпу» | [myrace-146](https://myrace.info/events/2106) | 2026-12-09T13:54:37.512431+00:00 | 7 | 0 | 0 | 0 | 0 | — |
+| VII горный трейл «Ромашка» | [myrace-144](https://myrace.info/events/2174) | 2026-12-09T13:54:36.559481+00:00 | 3 | 0 | 0 | 0 | 0 | — |
+| Vladivostok Ice Run | [russiarunning-89](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ICERUN27) | 2026-12-09T13:54:05.742459+00:00 | 6 | 0 | 0 | 0 | 0 | — |
+| Wild Peak | [myrace-73](https://myrace.info/events/2027) | 2026-12-09T13:54:29.681788+00:00 | 4 | 0 | 0 | 0 | 0 | — |
+| Wolf Trail Backyard Ultra «Волчьими тропами» | [russiarunning-121](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=WOLFTRAIL2027) | 2026-12-09T13:54:09.737708+00:00 | 3 | 0 | 0 | 0 | 0 | — |
+| Аргамак Трейл | [russiarunning-118](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=argamak2027) | 2026-12-09T13:54:08.698524+00:00 | 4 | 0 | 0 | 0 | 0 | — |
+| Арена Марафон | [russiarunning-64](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ArenaMarafon2027) | 2026-12-09T13:54:04.329085+00:00 | 5 | 0 | 0 | 0 | 0 | — |
+| Арктический марафон | [russiarunning](https://events.run-rus.com/event/ArcticMarathon_2027) | 2026-12-09T13:53:36.057126+00:00 | 5 | 0 | 0 | 0 | 0 | — |
+| Арктический марафон | [russiarunning-74](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ArcticMarathon_2027) | 2026-12-09T13:54:04.538830+00:00 | 5 | 0 | 0 | 0 | 0 | — |
+| Балтийский трейл «Белые ночи» | [russiarunning-38](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BaltiyskiytreylBelyenochi2027) | 2026-12-09T13:54:00.621128+00:00 | 4 | 0 | 0 | 0 | 0 | — |
+| Беговой фестиваль «Путь к Роднику» | [myrace-148](https://myrace.info/events/2175) | 2026-12-09T13:54:38.313714+00:00 | 7 | 0 | 0 | 0 | 0 | — |
+| Белый трейл | [toplist-65](https://toplist.run/race/belyi-treil-2027) | 2026-12-09T13:54:48.754878+00:00 | 6 | 0 | 0 | 0 | 0 | — |
+| Бештаугорский Крест | [russiarunning-10](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BeshtaugorskiyKrest2027) | 2026-12-09T13:53:55.578621+00:00 | 6 | 0 | 0 | 0 | 0 | — |
+| Бештаугорский Крест — зимний | [russiarunning-4](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BeshtaugorskiyKrestZimniy2027) | 2026-12-09T13:53:53.254046+00:00 | 2 | 0 | 0 | 0 | 0 | — |
+| Большой Енисейский трейл | [toplist-127](https://toplist.run/race/bolshoi-eniseiskii-treil-2027) | 2026-12-09T13:54:56.385193+00:00 | 6 | 0 | 0 | 0 | 0 | — |
+| Варада трейл | [toplist-130](https://toplist.run/race/varada-treil-2027) | 2026-12-09T13:54:57.456271+00:00 | 6 | 0 | 0 | 0 | 0 | — |
+| Вышний Волочёк Race 2027 | [myrace-147](https://myrace.info/events/2085) | 2026-12-09T13:54:37.870758+00:00 | 1 | 0 | 0 | 0 | 0 | — |
+| Вядь трейл. Горячее сердце зимы | [myrace-142](https://myrace.info/events/2216) | 2026-12-09T13:54:35.954422+00:00 | 3 | 0 | 0 | 0 | 0 | — |
+| Галичское Заозерье · городской полумарафон | [myrace-25](https://myrace.info/events/2208) | 2026-12-09T13:54:23.782167+00:00 | 6 | 0 | 0 | 0 | 0 | — |
+| Глинтвейновый забег | [myrace-87](https://myrace.info/events/2156) | 2026-12-09T13:54:32.786386+00:00 | 7 | 0 | 0 | 0 | 0 | — |
+| Горячий лёд Енисея | [toplist-117](https://toplist.run/race/ledovyi-marafon-goryachii-led-eniseya-2027) | 2026-12-09T13:54:54.616641+00:00 | 4 | 0 | 0 | 0 | 0 | — |
+| ЗАБЕГ ПЕРЕМЕН 2027 | [myrace-140](https://myrace.info/events/2267) | 2026-12-09T13:54:35.225414+00:00 | 1 | 0 | 0 | 0 | 0 | — |
+| ЗаБег.РФ · Ижевск | [russiarunning-27](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=POLUMARAFONZABEGRF) | 2026-12-09T13:53:59.586839+00:00 | 7 | 0 | 0 | 0 | 0 | — |
+| Закатная миля | [toplist-132](https://toplist.run/race/zakatnaya-milya-2027) | 2026-12-09T13:54:58.395912+00:00 | 2 | 0 | 0 | 0 | 1 | — |
+| Зимний забег DAGRUN | [russiarunning-113](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZimniyzabegDAGRUN2027) | 2026-12-09T13:54:08.040589+00:00 | 3 | 0 | 0 | 2 | 2 | — |
+| Золотая Чукотка Ультра | [myrace-43](https://myrace.info/events/2161) | 2026-12-09T13:54:25.650515+00:00 | 13 | 0 | 0 | 0 | 0 | — |
+| Золотая верста | [toplist-134](https://toplist.run/race/treil-zolotaya-versta-2027) | 2026-12-09T13:54:59.430222+00:00 | 5 | 0 | 0 | 0 | 2 | — |
+| Ирәмәл Ярыш | [myrace-94](https://myrace.info/events/2130) | 2026-12-09T13:54:34.485479+00:00 | 11 | 0 | 0 | 0 | 0 | — |
+| Каменск Урбан Трейл | [myrace-149](https://myrace.info/events/2256) | 2026-12-09T13:54:38.758218+00:00 | 10 | 0 | 0 | 0 | 0 | — |
+| Кисловодский марафон KAVKAZ.RUN | [russiarunning-123](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KislovodskiymarafonKAVKAZRUN2027) | 2026-12-09T13:54:09.852293+00:00 | 10 | 0 | 0 | 0 | 0 | — |
+| Крымский зимний ультратрейл | [russiarunning-111](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=cwut27) | 2026-12-09T13:54:07.385876+00:00 | 6 | 0 | 0 | 0 | 0 | — |
+| Кунтаг Ультра Трейл | [toplist-131](https://toplist.run/race/kuntag-ultra-treil-2027) | 2026-12-09T13:54:58.142001+00:00 | 4 | 0 | 0 | 0 | 1 | — |
+| Ледокол трейл | [toplist-138](https://toplist.run/race/ledokol-treil-2027-irkutsk-2027) | 2026-12-09T13:55:00.686362+00:00 | 2 | 0 | 0 | 0 | 0 | — |
+| МАРИЙ ФОРЕСТ RUN | [myrace-145](https://myrace.info/events/2143) | 2026-12-09T13:54:37.149888+00:00 | 1 | 0 | 0 | 0 | 0 | — |
+| Майская гроза | [russiarunning-16](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZABEGMAYSKAYaGROZA202725042027) | 2026-12-09T13:53:58.294303+00:00 | 3 | 0 | 0 | 0 | 0 | — |
+| Марафон «Алые паруса» | [russiarunning-119](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SCARLETSAILS2027) | 2026-12-09T13:54:09.665085+00:00 | 8 | 0 | 0 | 0 | 0 | — |
+| Марафон.Карабаш · шоссе | [myrace-104](https://myrace.info/events/2178) | 2026-12-09T13:54:35.516704+00:00 | 9 | 0 | 0 | 0 | 0 | — |
+| Марий Форест SnowRun · Backyard Ultra | [myrace-91](https://myrace.info/events/2028) | 2026-12-09T13:54:33.603982+00:00 | 1 | 0 | 0 | 0 | 0 | — |
+| Мышкинский полумарафон «По шести холмам» | [russiarunning-26](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Myshkin_27) | 2026-12-09T13:53:58.930845+00:00 | 4 | 0 | 0 | 0 | 0 | — |
+| Новосибирский весенний полумарафон | [myrace-15](https://myrace.info/events/2255) | 2026-12-09T13:54:22.673657+00:00 | 8 | 0 | 0 | 0 | 0 | — |
+| Норильск. Горный старт | [myrace-51](https://myrace.info/events/2064) | 2026-12-09T13:54:27.709652+00:00 | 7 | 0 | 0 | 0 | 0 | — |
+| Ночной забег PushkinRun | [russiarunning-75](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Nochnoyzabeg2027) | 2026-12-09T13:54:05.150698+00:00 | 2 | 0 | 0 | 0 | 0 | — |
+| Ночной забег «Европа — Азия» | [russiarunning-58](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegLaserNightRun2027) | 2026-12-09T13:54:03.815490+00:00 | 3 | 0 | 0 | 0 | 0 | — |
+| Ночной полумарафон «Серые ночи» | [russiarunning-37](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoypolumarafonSERYENOChI2027) | 2026-12-09T13:54:10.257814+00:00 | 3 | 0 | 0 | 0 | 0 | — |
+| Осенний Павловский забег | [russiarunning-79](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OsenniyPavlovskiyzabeg2027) | 2026-12-09T13:54:05.384225+00:00 | 3 | 0 | 0 | 0 | 0 | — |
+| Открытое первенство города Ставрополя по бэкъярду | [myrace-143](https://myrace.info/events/2186) | 2026-12-09T13:54:36.413004+00:00 | 4 | 0 | 0 | 0 | 0 | — |
+| Охота на Койского мамонта | [toplist-136](https://toplist.run/race/okhota-na-koiskogo-mamonta-2027-2026) | 2026-12-09T13:54:59.645855+00:00 | 1 | 0 | 0 | 0 | 0 | — |
+| Переславский марафон «Александровские вёрсты» | [russiarunning-29](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Pereslavl_27) | 2026-12-09T13:53:59.769880+00:00 | 5 | 0 | 0 | 0 | 0 | — |
+| Пермский марафон | [russiarunning-128](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Permskiymarafon2027) | 2026-12-09T13:54:10.225683+00:00 | 8 | 0 | 0 | 0 | 0 | — |
+| Петербургский марафон «Пушкин — Петербург» | [russiarunning-56](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=100yPeterburgskiyMarafonPushkinPeterburg) | 2026-12-09T13:54:02.841770+00:00 | 6 | 0 | 0 | 0 | 1 | — |
+| Петербургский полумарафон «Арена» | [russiarunning-12](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ArenaPolumarafon2027) | 2026-12-09T13:53:55.647362+00:00 | 3 | 0 | 0 | 0 | 0 | — |
+| Полумарафон «Здорово, Кострома!» | [russiarunning-32](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Kostroma_27) | 2026-12-09T13:54:00.120881+00:00 | 4 | 0 | 0 | 0 | 0 | — |
+| Полумарафон «Моя столица» | [russiarunning-61](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Moscow_27) | 2026-12-09T13:54:03.908236+00:00 | 3 | 0 | 0 | 0 | 0 | — |
+| Полумарафон «Ростов Великий» | [russiarunning-52](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Rostov_27) | 2026-12-09T13:54:02.184075+00:00 | 4 | 0 | 0 | 0 | 0 | — |
+| Полумарафон «Сергиевым путём» | [russiarunning-41](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_SPosad_27) | 2026-12-09T13:54:01.443594+00:00 | 3 | 0 | 0 | 0 | 0 | — |
+| Рождественский полумарафон | [russiarunning-3](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ICE2027) | 2026-12-09T13:53:52.547774+00:00 | 3 | 0 | 0 | 0 | 0 | — |
+| Рыбинский полумарафон «Великий хлебный путь» | [russiarunning-49](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Rybinsk_27) | 2026-12-09T13:54:02.053334+00:00 | 4 | 0 | 0 | 0 | 0 | — |
+| Сириус Автодром | [russiarunning-9](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SiriusAutodrom2027) | 2026-12-09T13:53:54.800202+00:00 | 8 | 0 | 0 | 0 | 4 | — |
+| Сосновый рай | [toplist-139](https://toplist.run/race/sosnovyi-rai-2027-2026) | 2026-12-09T13:55:00.805079+00:00 | 4 | 0 | 0 | 0 | 1 | — |
+| Спорт для всех, спорт для здоровья | [toplist-129](https://toplist.run/race/sport-dlya-vsekh-sport-dlya-zdorovya-2027) | 2026-12-09T13:54:57.018769+00:00 | 3 | 0 | 0 | 0 | 0 | — |
+| Т-Банк Elbrus Wild Trail | [myrace-45](https://myrace.info/events/2088) | 2026-12-09T13:54:26.518686+00:00 | 13 | 0 | 0 | 0 | 0 | — |
+| Трейл «Химкинский лес» | [toplist-95](https://toplist.run/race/khimkinskii-les-2027-yubilei-2027) | 2026-12-09T13:54:51.452781+00:00 | 4 | 0 | 0 | 0 | 0 | — |
+| Трейл «Шигирский идол» | [russiarunning-42](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TreylShigirskiyidol2027) | 2026-12-09T13:54:01.488619+00:00 | 3 | 0 | 0 | 0 | 0 | — |
+| Три вершины | [toplist-115](https://toplist.run/race/3vershiny-2027) | 2026-12-09T13:54:53.990162+00:00 | 3 | 0 | 0 | 0 | 0 | — |
+| Тульский зимний трейл | [russiarunning-tula](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TWT2027) | 2026-12-09T13:54:07.470091+00:00 | 5 | 0 | 0 | 0 | 0 | — |
+| Тутаевский полумарафон «Май. Мир. Молодость» | [russiarunning-18](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Tutaev_27) | 2026-12-09T13:53:58.308133+00:00 | 4 | 0 | 0 | 0 | 0 | — |
+| Угличский полумарафон «Волжский берег» | [russiarunning-39](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Uglich_27) | 2026-12-09T13:54:00.751990+00:00 | 4 | 0 | 0 | 0 | 0 | — |
+| Ультрамарафон «Таганай — Тургояк» | [myrace-33](https://myrace.info/events/2173) | 2026-12-09T13:54:24.623011+00:00 | 10 | 0 | 0 | 0 | 0 | — |
+| Ультратрейл «Восьмёрка» | [russiarunning-103](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ultratrailvosmerka2027) | 2026-12-09T13:54:06.359561+00:00 | 1 | 0 | 0 | 0 | 0 | — |
+| Ультратрейл «Тридцатка» | [russiarunning-109](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ULTRATREYLTRIDTsATKA2027) | 2026-12-09T13:54:06.879280+00:00 | 1 | 0 | 0 | 0 | 0 | — |
+| Хехцир Трейл · весна | [russiarunning-96](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=FernFlower) | 2026-12-09T13:54:06.226614+00:00 | 3 | 0 | 0 | 0 | 0 | — |
+| Царскосельский марафон | [russiarunning-23](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TsarskoselskiyMarafon2027) | 2026-12-09T13:53:58.795559+00:00 | 4 | 0 | 0 | 0 | 0 | — |
+| Челябинский марафон | [russiarunning-107](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Chelyabinskiymarafon2027) | 2026-12-09T13:54:06.852906+00:00 | 6 | 0 | 0 | 0 | 0 | — |
+| Шоколадный трейл | [myrace-70](https://myrace.info/events/2262) | 2026-12-09T13:54:28.755640+00:00 | 6 | 0 | 0 | 0 | 0 | — |
+| Ярославский полумарафон «Золотое кольцо» | [russiarunning-57](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Yaroslavl_27) | 2026-12-09T13:54:02.859026+00:00 | 4 | 0 | 0 | 0 | 0 | — |
