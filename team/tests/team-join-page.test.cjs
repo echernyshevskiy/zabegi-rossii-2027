@@ -153,3 +153,11 @@ test('неизвестный статус и собственные общие �
  assert.throws(()=>api.normalize({...base,me:{...base.me,status:'disabled'}},true));
  assert.throws(()=>api.normalize({...base,me:{...base.me,status:'pending'},own:[{raceId:900001,kind:'хочу',distanceId:null}]},true));
 });
+test('после вступления новый участник сохраняет отметку в fast с текущим протоколом временных запросов',async()=>{
+ const h=harness();h.ctx.enableTeamFastStore();
+ const f=fixture({server:h,now:()=>h.state.now});assert.equal(await f.client.join('@fast'),true);
+ assert.equal(await f.client.write(mark),true);assert.equal(f.client.state().own.length,1);
+ const request=f.calls.find(call=>call.body?.kind==='хочу').body;
+ assert.equal(request.requestId[14],'7');
+ assert.equal(h.read(f.values.get(api.keyName)).own.length,1);
+});

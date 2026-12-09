@@ -1,7 +1,7 @@
 // Диагностика хранит только разрешённые числа. Ответы API и личные данные сюда не передаются.
 const TeamDiagnostics=(()=>{
   const storageKey='russia-races-2027-team-diag-v1',limit=200;
-  const stepNames=['config','open','recovery','people','catalog','marks','journal','persist','snapshot','points','fastRead','fastWrite','commit','history','summary'];
+  const stepNames=['config','open','recovery','people','catalog','marks','journal','persist','snapshot','points','fastRead','fastWrite','commit','history','summary','historyCache'];
   const number=value=>typeof value==='number'&&Number.isFinite(value)&&value>=0&&value<=1e12?Math.round(value):-1;
   const device=value=>['Android','iPhone','iPad','Desktop'].includes(value)?value:'Desktop';
   function enabled(hash) {return String(hash).replace(/^#/,'').split(/[&?]/).includes('diag');}
@@ -17,6 +17,7 @@ const TeamDiagnostics=(()=>{
       result:row.result,ms:number(row.ms),serverMs:number(row.serverMs),lockWaitMs:number(row.lockWaitMs)};
     for(const name of ['wakeBefore','wakeAfter'])result[name]=[-1,0,1,2,3,4].includes(row[name])?row[name]:-1;
     result.wakeAgeMs=number(row.wakeAgeMs);
+    for(const name of ['attempts','inFlightPeak','httpStatus','failure','fetchMs','parseMs','phase','timerLagMs','busyReplies','serverError','trace','traceAt','historyHit','serverPhase'])result[name]=number(row[name]);
     for (const name of stepNames) result[name]=number(row[name]);
     return result;
   }
@@ -41,9 +42,9 @@ const TeamDiagnostics=(()=>{
       const status=wake();
       const token={stage,action,kind,start:navigation?0:clock(),wakeBefore:status.code,wakeAgeMs:status.age};active.add(token);return token;
     }
-    function finish(token,{result,timing}={}) {
+    function finish(token,{result,timing,details}={}) {
       if (!active.delete(token)) return;
-      const row=cleanRow({...token,wakeAfter:wake().code,cold:0,result,ms:Math.max(0,clock()-token.start),
+      const row=cleanRow({...token,...details,historyHit:timing?.historyHit,serverPhase:timing?.serverPhase,wakeAfter:wake().code,cold:0,result,ms:Math.max(0,clock()-token.start),
         serverMs:timing?.serverMs,lockWaitMs:timing?.lockWaitMs,
         ...Object.fromEntries(stepNames.map(name=>[name,timing?.steps?.[name]]))});
       if (row) {rows.push(row);rows=rows.slice(-limit);changed();}

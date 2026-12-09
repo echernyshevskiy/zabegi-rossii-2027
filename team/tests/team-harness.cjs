@@ -4,7 +4,7 @@ const path = require('node:path');
 const crypto = require('node:crypto');
 
 function harness(options = {}) {
-  const state = { now: 1800000000000, busy: false, locked: false, fetches: [], fail: null, logs: [], ui: false, calls: [] };
+  const state = { now: Date.now(), busy: false, locked: false, fetches: [], fail: null, logs: [], ui: false, calls: [] };
   const props = { TEAM_SALT: crypto.randomUUID(), TEAM_WEB_APP_URL:'https://script.google.com/macros/s/test/exec' };
   const cache = new Map(),triggers=[];
   class Range {
@@ -77,7 +77,10 @@ function harness(options = {}) {
       computeDigest: (_, value) => [...crypto.createHash('sha256').update(value).digest()] },
     LockService: { getScriptLock: () => ({ tryLock() { if (state.busy || state.locked) return false; state.locked = true; return true; }, releaseLock() { state.locked = false; } }) },
     CacheService: { getScriptCache: () => ({ get(k) { const e = cache.get(k); return e && e.until > state.now ? e.value : null; },
-      put(k, v, ttl) { cache.set(k, { value: v, until: state.now + ttl * 1000 }); } }) },
+      put(k, v, ttl) { cache.set(k, { value: v, until: state.now + ttl * 1000 }); },
+      removeAll(keys) { for(const k of keys)cache.delete(k); },
+      getAll(keys) { return Object.fromEntries(keys.flatMap(k=>{const e=cache.get(k);return e&&e.until>state.now?[[k,e.value]]:[];})); },
+      putAll(values,ttl) { for(const [k,v]of Object.entries(values))cache.set(k,{value:v,until:state.now+ttl*1000}); } }) },
     ScriptApp: {getProjectTriggers:()=>triggers.slice(),deleteTrigger(t){triggers.splice(triggers.indexOf(t),1);},
       newTrigger(name){return {timeBased(){return this;},everyMinutes(n){this.interval=n;return this;},atHour(n){this.hour=n;return this;},everyDays(n){this.days=n;return this;},inTimezone(value){this.timezone=value;return this;},create(){const t={getHandlerFunction:()=>name,interval:this.interval,hour:this.hour,days:this.days,timezone:this.timezone};triggers.push(t);return t;}};}},
     Session: { getEffectiveUser: () => ({ getEmail: () => 'owner@example.invalid' }) },
@@ -95,8 +98,9 @@ function harness(options = {}) {
   const decode = output => JSON.parse(output.getContent());
   const read = key => decode(ctx.doGet({ parameter: key ? { key } : {} }));
   const post = value => decode(ctx.doPost({ postData: { contents: JSON.stringify(value) } }));
+  function timeId() {const r=crypto.randomUUID(),stamp=state.now.toString(16).padStart(12,'0');return stamp.slice(0,8)+'-'+stamp.slice(8)+'-7'+r.slice(15,18)+r.slice(18);}
   const make = (key, changes = {}) => ({ protocol: 'team-marks-v1', key, raceId: 900001,
-    requestId: crypto.randomUUID(), kind: 'хочу', state: 'поставить', ...changes });
+    requestId: timeId(), kind: 'хочу', state: 'поставить', ...changes });
   function add(id, nick = 'Тест ' + id, active = 'да') {
     const key = crypto.randomBytes(32).toString('hex');
     const s = sheets.get('Участники');

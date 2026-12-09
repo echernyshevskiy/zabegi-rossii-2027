@@ -55,7 +55,9 @@ test('timing включается явно, содержит только чис
   assert.equal(typeof reply.timing.serverMs,'number');assert.equal(typeof reply.timing.lockWaitMs,'number');
   assert.ok(Object.values(reply.timing.steps).every(v=>typeof v==='number'&&v>=0));
   const json=JSON.stringify(reply.timing);assert.equal(json.includes(key),false);assert.equal(json.includes('Тест'),false);
-  assert.equal(h.state.logs.length,0);assert.ok([...h.cache.values()].every(v=>!v.value.includes('serverMs')));
+  assert.ok(h.state.logs.length>0);
+  for(const line of h.state.logs){const log=JSON.parse(line);assert.ok(Object.values(log).every(v=>typeof v==='number'));assert.equal(line.includes(key),false);assert.equal(line.includes('Тест'),false);}
+  assert.ok([...h.cache.values()].every(v=>!v.value.includes('serverMs')));
   delete h.props.TEAM_TIMING;assert.equal(h.read(key).timing,undefined);
 });
 test('замер различает ожидание блокировки и работу с таблицей',()=>{

@@ -48,7 +48,7 @@ test('повтор до/после экспорта и после потери �
 test('история повторов остаётся только в кэше/архиве: нет постоянного ledger в Properties',()=>{
   const {h,a}=fixture();const req=h.make(a);h.post(req);assert.equal(record(h).logs.length,1);h.ctx.syncTeamFastStore();
   assert.equal(record(h).logs.length,0);assert.equal(Object.keys(record(h)).includes('receipts'),false);
-  assert.ok([...h.cache.keys()].some(k=>k.startsWith('fast:history:')));assert.equal(h.ctx.teamJournal_(h.book)[0].requestId,req.requestId);
+  assert.ok([...h.cache.keys()].some(k=>k.startsWith('fh2:')));assert.equal(h.ctx.teamJournal_(h.book)[0].requestId,req.requestId);
 });
 
 for(const failure of ['journal','marks','flush','cleanup'])test('сбой переноса '+failure+': журнал остаётся до подтверждения; следующий запуск без дубля',()=>{
@@ -140,7 +140,7 @@ test('общий предохранитель 480 КБ возвращает яв
 
 test('переполнение одного record не превышает 8800 байт и не теряет уже принятый журнал',()=>{
   const {h,a}=fixture();let error;
-  for(let i=0;i<500;i++){h.state.now+=1001;const reply=h.post(h.make(a,{requestId:'z'.repeat(70)+i.toString().padStart(10,'0')}));if(!reply.ok){error=reply.error;break;}}
+  for(let i=0;i<500;i++){h.state.now+=1001;const reply=h.post(h.make(a));if(!reply.ok){error=reply.error;break;}}
   assert.equal(error,'fast_backlog');assert.ok(h.props.TEAM_FAST_P_1.length<=8800);const count=record(h).logs.length;assert.ok(count>0);
   h.ctx.syncTeamFastStore();assert.equal(record(h).logs.length,0);assert.equal(h.ctx.teamJournal_(h.book).length,count);
 });
