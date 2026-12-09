@@ -47,11 +47,101 @@
         ]
       },
       "set": {
-        "catalog_id": 6
+        "catalog_id": 6,
+        "catalogue_group": [
+          {
+            "id": 6,
+            "km": 1.2,
+            "name": "Детская миля · 11–14 лет",
+            "date": "2027-04-03",
+            "audience": "kids"
+          },
+          {
+            "id": 7,
+            "km": 0.8,
+            "name": "Детская миля · 7–10 лет",
+            "date": "2027-04-03",
+            "audience": "kids"
+          },
+          {
+            "id": 8,
+            "km": 0.4,
+            "name": "Детская миля · 0–6 лет",
+            "date": "2027-04-03",
+            "audience": "kids"
+          }
+        ]
       },
-      "note": "Программа положения 2027, стр.2: миля 11–14 лет 1200 м. Для младших возрастов отдельные 800 и 400 м.",
-      "url": "https://reg.russiarunning.com/file/093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download",
-      "checked_at": "2026-12-07"
+      "note": "Общее предложение Детская миля покрывает три возрастные группы 0–14 лет: 1200/800/400 м. Подтверждено описанием организатора и программой положения, с.2. Только сопоставление состава; цену и время общего билета группам не переносить.",
+      "url": "https://events.run-rus.com/event/SiriusAutodrom2027",
+      "checked_at": "2026-12-09",
+      "conditions": {
+        "regulation_code": "093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918",
+        "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
+      }
+    },
+    "2_km_f": {
+      "expected": {
+        "name": "2.3 км",
+        "km": 2.3,
+        "raw_km": 2.3,
+        "date": "2027-04-03",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "2300m",
+            "name": " 2.3 км с футболкой"
+          },
+          {
+            "code": "2_km_f",
+            "name": "2.3 км"
+          }
+        ]
+      },
+      "conditions": {
+        "registration_disabled": {
+          "2300m": true,
+          "2_km_f": true
+        },
+        "regulation_code": "093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918",
+        "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
+      },
+      "set": {
+        "exclude_from_catalogue": true
+      },
+      "note": "Отключённое предложение API отсутствует среди доступных регистраций и в программе организатора 2027. Сохранить в снимке; при включении хотя бы одного варианта вернуть на разбор. Не считать отдельной дистанцией календаря.",
+      "url": "https://events.run-rus.com/event/SiriusAutodrom2027",
+      "checked_at": "2026-12-09"
+    },
+    "10km_elite": {
+      "expected": {
+        "name": "10 км Элита",
+        "km": 10,
+        "raw_km": 10,
+        "date": "2027-04-02",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "10km_elite",
+            "name": "10 км Элита"
+          }
+        ]
+      },
+      "conditions": {
+        "registration_disabled": {
+          "10km_elite": true
+        },
+        "regulation_code": "093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918",
+        "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
+      },
+      "set": {
+        "exclude_from_catalogue": true
+      },
+      "note": "Отключённое предложение API отсутствует среди доступных регистраций и в программе организатора 2027. Сохранить в снимке; при включении хотя бы одного варианта вернуть на разбор. Не считать отдельной дистанцией календаря.",
+      "url": "https://events.run-rus.com/event/SiriusAutodrom2027",
+      "checked_at": "2026-12-09"
     }
   },
   "10": {

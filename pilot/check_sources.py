@@ -13,7 +13,7 @@ import time
 from collections import Counter, defaultdict
 from collections.abc import Callable
 from concurrent.futures import Future, ThreadPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import date, datetime, timedelta, timezone
 from functools import partial
 from http.client import HTTPException, HTTPSConnection, IncompleteRead
@@ -130,7 +130,7 @@ def inventory_fields(field,baseline):
     rules=COURSE_REVIEWS.get(str(baseline.get('id')), {})
     if rules:
         field['observed']=apply_reviews(field['observed'],rules)
-        field['schema']=3
+        field['schema']=4 if any('catalogue_group' in r['set'] or r.get('conditions') for r in rules.values()) else 3
     fields=[field]
     if field['scope']!='running_courses' or not baseline.get('distances'):
         return fields
@@ -191,7 +191,7 @@ def myrace_inventory(page,baseline,event):
     return inventory_field(records,scope='activities',tracked_ids=tracked)
 
 
-def rr_inventory(slots,baseline,course_map):
+def rr_inventory(slots,baseline,course_map,*,context=None):
     groups=defaultdict(list)
     def label(name,start):
         name=KITS.sub('',name).strip()
@@ -224,7 +224,10 @@ def rr_inventory(slots,baseline,course_map):
         records.append(dict(code=row['code'],name=name,km=observed,raw_km=km,date=start.date().isoformat(),
                             relay=is_relay_course(row),audience=course_audience(name),catalog_id=mapped_id,
                             mapping_changed=mapping_changed,
-                            variants=[dict(code=r['code'],name=r['name']) for r in sorted(siblings,key=lambda r:r['code'])]))
+                            variants=[dict(code=r['code'],name=r['name']) for r in sorted(siblings,key=lambda r:r['code'])],
+                            registration_disabled={r['code']:r['disableRegistration']
+                                if type(r.get('disableRegistration')) is bool else None for r in siblings},
+                            **(context or {})))
     return inventory_field(records,tracked_ids=[s['id'] for s in baseline['slots'] if 'id' in s])
 
 
@@ -726,8 +729,19 @@ def parse_russiarunning_api(data, baseline, *, code, course_map=None, now=None):
                        else f'https://reg.russiarunning.com/file/{current_code}/{quote(filename, safe="")}/download')
             fields.append(make_field('regulation_link', current, expected, 'Ссылка на текущее положение на площадке'))
     try:
-        fields.extend(inventory_fields(rr_inventory(russiarunning_slots(payload,dates),baseline,course_map),baseline))
+        description=payload.get('descriptionHtml')
+        context=dict(regulation_code=payload.get('termsFileCode'),
+                     programme_sha256=hashlib.sha256(description.encode('utf-8')).hexdigest()
+                     if isinstance(description,str) else None)
+        fields.extend(inventory_fields(rr_inventory(russiarunning_slots(payload,dates),baseline,course_map,context=context),baseline))
         slots = russiarunning_slots(payload, dates, course_map)
+        reviewed_inventory=next(f['observed'] for f in fields if f['field']=='course_inventory')
+        excluded={v['code'] for row in reviewed_inventory
+                  if row.get('exclude_from_catalogue') and not row.get('mapping_changed')
+                  for v in row['variants']}
+        slots=[item for item in slots if item[0]['code'] not in excluded]
+        if not slots:
+            raise SourceError('No in-person running slots remain after reviewed exclusions')
     except SourceError as error:
         return fields + [unavailable_field(name, error)
                          for name in ('slot_start', 'registration_window', 'registration')]
@@ -1263,33 +1277,30 @@ def event_url_key(value):
 
 def parse_myrace_index(data, baselines):
     page = BeautifulSoup(data, 'html.parser')
-    cards = page.select('#items a.events-list__item[href]')
+    from pilot.myrace_calendar import cards
     known_links = {event_url_key(url) for baseline in baselines.values() for url in baseline['links'] if url}
     known_codes = {event['id'] for event in SOURCE_REGISTRY['myrace_events'].values()}
     fields, seen = [], set()
     season_cards = 0
-    for card in cards:
-        route = re.fullmatch(r'/events/(\d+)', card['href'])
+    for href, raw_date, name, place, kind in cards(page):
+        route = re.fullmatch(r'/events/(\d+)', href)
         if route is None:
             continue
-        raw_date = visible_text(card.select_one('.date'))
         try:
             day, _ = myrace_dates(raw_date)
         except ValueError:
             continue
         season_cards += 1
-        kind = visible_text(card.select_one('.type')).casefold()
+        kind = normalize(kind).casefold()
         category = {'бег': 'shosse', 'running': 'shosse', 'road running':'shosse',
                     'трейл': 'trejl', 'trail': 'trejl', 'trail running':'trejl'}.get(kind)
-        heading = card.select_one('h2')
-        name = normalize(' '.join(heading.find_all(string=True, recursive=False))) if heading else ''
-        place = visible_text(card.select_one('.flag'))
+        name, place = normalize(name), normalize(place)
         if not category or not name or not place or VIRTUAL_RUN.search(name):
             continue
         if re.search(r'абонемент|каникросс|с питомцем|кыргызстан|киргизия', name.casefold()):
             continue
         code = int(route[1])
-        link = urljoin(MYRACE_URL, card['href'])
+        link = urljoin(MYRACE_URL, href)
         if code in seen or code in known_codes or event_url_key(link) in known_links:
             continue
         seen.add(code)
@@ -1478,7 +1489,7 @@ SOURCES = (
     Source('russiarunning-kazan', 'СберПрайм Казанский марафон', 'https://events.run-rus.com/event/kazanmarathon2027',
            'text/html', parse_kazan, ('date_range', 'distances_km')),
     Source('marathonec', None, MARATHONEC_URL, 'text/html', parse_marathonec, ()),
-    Source('myrace-index', None, MYRACE_URL, 'text/html', parse_myrace_index, ()),
+    Source('myrace-index', None, urljoin(MYRACE_URL, 'events'), 'text/html', parse_myrace_index, ()),
 )
 
 
@@ -1635,6 +1646,9 @@ def fetch(source, opener, fixture_dir):
             data = reader.read(MAX_BYTES + 1)
     else:
         data = fetch_remote(source, opener)
+        if source.key == 'myrace-index':
+            from pilot.myrace_calendar import collect
+            data = collect(data, lambda url: fetch_remote(replace(source,url=url),opener),max_bytes=MAX_BYTES)
     if not data.strip() or len(data) > MAX_BYTES:
         raise SourceError('empty response or resource exceeds size limit')
     if source.media_type == 'application/pdf' and not data.startswith(b'%PDF-'):

@@ -22,14 +22,19 @@ def apply_reviews(records, rules):
         expected=rule['expected']
         if set(expected)!=set(REVIEW_IDENTITY):
             raise ValueError('Course review must guard the complete identity')
-        if any(row.get(k)!=expected[k] for k in REVIEW_IDENTITY):
+        conditions=rule.get('conditions',{})
+        if set(conditions)-{'registration_disabled','programme_sha256','regulation_code'}:
+            raise ValueError('Unsupported course review condition')
+        if (any(row.get(k)!=expected[k] for k in REVIEW_IDENTITY)
+                or any(row.get(k)!=value for k,value in conditions.items())):
             row['mapping_changed']=True
             continue
         row['reviewed_original']={k:deepcopy(row.get(k)) for k in REVIEW_IDENTITY}
         for key,value in rule['set'].items():
-            if key not in ('catalog_id','km','relay','audience','exclude_from_catalogue'):
+            if key not in ('catalog_id','km','relay','audience','exclude_from_catalogue','catalogue_group'):
                 raise ValueError('Unsupported reviewed course override')
-            row[key]=value
+            row[key]=deepcopy(value)
+        if conditions:row['reviewed_conditions']=deepcopy(conditions)
         row['review_url']=rule['url']
     return result
 
@@ -86,6 +91,26 @@ def catalogue_gaps(records,race,scope,tracked):
     slots=race['slots'];used=set();unmapped=[];changed=[]
     for row in sorted(records,key=lambda r:(r.get('catalog_id') is None,r['audience']=='unknown',r['code'])):
         if row.get('exclude_from_catalogue') and not row.get('mapping_changed'):
+            continue
+        if row.get('catalogue_group') and not row.get('mapping_changed'):
+            group=row['catalogue_group']
+            # This links one purchase option to known age groups only in the
+            # inventory. It never expands price or start-time observations.
+            valid=(isinstance(group,list) and 1<len(group)<=20 and row['audience']=='kids'
+                   and not row['relay'] and all(isinstance(target,dict) and
+                       set(target)=={'id','km','name','date','audience'} for target in group))
+            if valid:
+                ids=[target['id'] for target in group]
+                valid=(all(type(i) is int for i in ids) and len(ids)==len(set(ids))
+                       and not used.intersection(ids) and all(
+                           target['audience']=='kids' and target['date']==row.get('date')
+                           and sum(all(s.get(k)==v for k,v in target.items())
+                                   and not is_relay_course(s) for s in slots)==1
+                           for target in group))
+            if valid:
+                used.update(ids)
+            else:
+                changed.append(dict(code=row['code'],reason='Reviewed age groups no longer match the catalogue'))
             continue
         if (row.get('catalog_id') is None
                 and sum(s['km'] == row.get('km') for s in slots) > 1):
