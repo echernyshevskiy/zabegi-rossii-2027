@@ -78,6 +78,9 @@ jobs:
           if [[ -n "$state" ]]; then
             git fetch --no-tags origin "$ref"
             git show FETCH_HEAD:queue.json > .pilot/previous-queue.json
+            if git cat-file -e FETCH_HEAD:discovery-primary.json; then
+              git show FETCH_HEAD:discovery-primary.json > .pilot/previous-discovery-primary.json
+            fi
             if git cat-file -e FETCH_HEAD:queue-health.json; then
               git show FETCH_HEAD:queue-health.json > .pilot/previous-queue-health.json
             fi
@@ -138,6 +141,15 @@ jobs:
           if [[ -s .pilot/auto-key.txt ]]; then
             printf 'auto_id=%s\n' "$(cat .pilot/auto-key.txt)" >> "$GITHUB_OUTPUT"
           fi
+      - name: Verify reviewed primary sources of new candidates
+        id: discovery_primary
+        if: steps.prepare.outcome == 'success' && !cancelled()
+        continue-on-error: true
+        timeout-minutes: 3
+        run: |
+          python -m pilot.discovery_primary
+          cat .pilot/discovery-primary.md >> "$GITHUB_STEP_SUMMARY"
+          python -m pilot.race_additions
       - name: Prepare a single morning digest with permanent question numbers
         id: digest
         if: ${{ steps.prepare.outcome == 'success' && ((github.event_name == 'schedule' && github.event.schedule == '17 1 * * *') || inputs.publish_digest) }}
@@ -163,6 +175,7 @@ jobs:
             !.pilot/previous-digests.json
             !.pilot/previous-owner-state.json
             !.pilot/previous-queue-health.json
+            !.pilot/previous-discovery-primary.json
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 30
@@ -255,6 +268,10 @@ jobs:
           cp .pilot/queue-health.json .pilot/queue-health.md .
           cp .pilot/documents.json .pilot/documents.md .
           cp .pilot/auto-state.json .
+          if [[ -f .pilot/discovery-primary.json && -f .pilot/discovery-primary.md ]]; then
+            cp .pilot/discovery-primary.json .pilot/discovery-primary.md .
+            git add -- discovery-primary.json discovery-primary.md
+          fi
           git add -- queue.json README.md weekly-review.md freshness.json freshness.md coverage.json coverage.md course-inventory.json course-inventory.md quality-history.json quality-history.md documents.json documents.md
           git add -- auto-state.json
           git add -- queue-health.json queue-health.md
@@ -286,6 +303,9 @@ jobs:
           printf '[Последняя очередь решений](%s/%s/tree/pilot/review-state)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" >> "$GITHUB_STEP_SUMMARY"
           printf '\n[Свежесть полей](%s/%s/blob/pilot/review-state/freshness.md)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" >> "$GITHUB_STEP_SUMMARY"
           printf '\n[Покрытие по полям](%s/%s/blob/pilot/review-state/coverage.md)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" >> "$GITHUB_STEP_SUMMARY"
+          if [[ -f discovery-primary.md ]]; then
+            printf '\n[Первоисточники новых кандидатов](%s/%s/blob/pilot/review-state/discovery-primary.md)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" >> "$GITHUB_STEP_SUMMARY"
+          fi
           printf '\n[Состав дистанций](%s/%s/blob/pilot/review-state/course-inventory.md)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" >> "$GITHUB_STEP_SUMMARY"
   daily_digest:
     needs: [compare, review_state]

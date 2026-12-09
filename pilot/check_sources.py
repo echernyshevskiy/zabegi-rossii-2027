@@ -1714,6 +1714,7 @@ def snapshot_signature():
              'pilot/source_registry.json', 'pilot/check_sources.py', 'pilot/official_pages.py',
              'pilot/race_additions.py','pilot/race_additions.json','pilot/calendar_discovery.py',
              'pilot/discovery_groups.py','pilot/review_queue.py',
+             'pilot/discovery_primary.py',
              'pilot/course_matching.py', 'pilot/course_reviews.json', 'pilot/document_links.py', 'pilot/document_monitor.py',
              'pilot/document_schedule.py','pilot/document_courses.py','pilot/document_schedules.json','requirements-pilot.txt')
     return hashlib.sha256(b''.join(hashlib.sha256((ROOT / path).read_bytes()).digest() for path in paths)).hexdigest()
