@@ -263,7 +263,6 @@ account = account.replace('__TEAM_JOIN_FORM__', (WORK/'team_join_form.html').rea
 assert text.count('__TEAM_ACCOUNT_HTML__') == 1
 text = text.replace('__TEAM_ACCOUNT_HTML__', account if team_config else '')
 feedback_url = escape(team_config.get('feedbackUrl', ''), quote=True) if team_config else ''
-text = text.replace('__TEAM_FEEDBACK_LINK__', '<li class="site-footer-feedback"><a class="plain-button" href="'+feedback_url+'" target="_blank" rel="noopener noreferrer">Предложить улучшение<span class="sr-only"> (новая вкладка)</span></a></li>' if feedback_url else '')
 contact_button='<li><button id="contact-open" class="plain-button" type="button" aria-controls="contact-panel" aria-expanded="false">Написать нам</button></li>'
 if team_config:
     text=text.replace('<ul class="site-footer-links" role="list">','<ul class="site-footer-links" role="list">'+contact_button)
