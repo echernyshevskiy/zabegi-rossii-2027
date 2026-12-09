@@ -37,6 +37,7 @@ jobs:
       queue_ready: ${{ steps.prepare.outputs.queue_ready }}
       auto_id: ${{ steps.prepare.outputs.auto_id }}
       digest_ready: ${{ steps.digest.outputs.ready }}
+      report_status: ${{ steps.scan_outcome.outputs.status }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -167,7 +168,7 @@ jobs:
           retention-days: 30
   unavailable:
     needs: compare
-    if: ${{ !cancelled() && github.event_name == 'schedule' }}
+    if: ${{ !cancelled() && github.event_name == 'schedule' && needs.compare.outputs.report_status != '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

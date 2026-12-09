@@ -1,4 +1,5 @@
 import unittest
+from pathlib import Path
 from unittest.mock import Mock
 
 from pilot.source_unavailability import create_issues, failure_streaks
@@ -45,6 +46,18 @@ class SourceUnavailabilityTests(unittest.TestCase):
         previous = [(3, report(3, 'observed')), (2, report(2, 'error'))]
         streak = failure_streaks(current, previous)
         self.assertEqual(next(iter(streak.values()))[:2], (1, 4))
+
+    def test_scheduled_notifier_requires_report_but_does_not_hide_test_failure(self):
+        source=(Path(__file__).parents[2]/'.github/workflows/source-pilot.yml').read_text(encoding='utf-8')
+        self.assertIn('report_status: ${{ steps.scan_outcome.outputs.status }}',source)
+        job=source.split('  unavailable:',1)[1].split('  review_state:',1)[0]
+        self.assertIn("needs.compare.outputs.report_status != ''",job)
+        self.assertIn("github.event_name == 'schedule'",job)
+        self.assertIn('name: source-pilot-report',job)
+        # Do not gate on queue_ready: failed source scans still produce a
+        # report and must retain their real source-unavailability notification.
+        self.assertNotIn('queue_ready',job)
+        self.assertIn('python -m unittest discover -s pilot/tests',source)
 
 
 if __name__ == '__main__':
