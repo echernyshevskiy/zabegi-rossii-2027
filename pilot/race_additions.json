@@ -1059,6 +1059,86 @@
       ],
       "facts_sha256": "effd0b24f55cf0a525440bea012c725c81cbb2758123690696c0a8bc6604e560",
       "review_sha256": "3b3877dd9644b2b962f0ee406ad661d96ed19fdc8208ac58439668a26f2c51b1"
+    },
+    "159": {
+      "provider": "reviewed_html",
+      "html_kind": "volgograd_calendar",
+      "event_title": "Кросс «Память» Калач-Пятиморск",
+      "url": "https://volgogradmarathon.ru/",
+      "row": "159|11-21||VGG|||A|R|Пробег «Память» — Калач-на-Дону — Пятиморск|Калач-на-Дону — Пятиморск, Волгоградская область|Волгоград Марафон||Дата есть в календаре организатора. Дистанции, маршрут и программа сезона 2027 уточняются.|https://volgogradmarathon.ru/|https://volgogradmarathon.ru/",
+      "detail": {
+        "state": "unknown",
+        "slots": []
+      },
+      "distance_ids": [],
+      "documents": [],
+      "facts_sha256": "f04ac13bc9f1920abb0cd0bd7b8f484ac1d1b0d07f011799a6ccfcb5b7406a77",
+      "review_sha256": "66384d1daadb753052c10ac86a85580e087ef7a1a936fad3f4ec8268504d4a61"
+    },
+    "160": {
+      "provider": "reviewed_html",
+      "html_kind": "otime",
+      "event_title": "ЗАБЕГ В ПАРКЕ АЛЕКСАНДРИНО СПОРТ ДРАЙВ",
+      "url": "https://reg.o-time.ru/race/27050",
+      "document_url": "https://reg.o-time.ru/bul/27050.pdf",
+      "row": "160|11-21||SPE|59.83177|30.23534|C|R|Забег в парке Александрино|Санкт-Петербург, парк Александрино|СПОРТ ДРАЙВ||Парковый маршрут по аллеям и дорожкам. Покрытие уточняется. Время старта предварительное, возможны изменения в программе.|https://reg.o-time.ru/race/27050|https://sportdrivecompany.ru/zabeg-v-parke-aleksandrino-2027",
+      "detail": {
+        "state": "open",
+        "regUrl": "https://reg.o-time.ru/race/27050",
+        "deadline": "2027-11-18",
+        "regulationUrl": "https://reg.o-time.ru/bul/27050.pdf",
+        "registrationCheck": {
+          "on": "2026-12-10",
+          "state": "open",
+          "url": "https://reg.o-time.ru/race/27050"
+        },
+        "slots": [
+          {
+            "id": 1,
+            "km": 5,
+            "name": "5 км",
+            "legacyKeys": [
+              [
+                5,
+                "5 км"
+              ]
+            ],
+            "date": "2027-11-21",
+            "time": "10:55",
+            "price": 1200,
+            "priceUntil": "2027-10-01",
+            "priceSource": "https://reg.o-time.ru/race/27050"
+          },
+          {
+            "id": 2,
+            "km": 10,
+            "name": "10 км",
+            "legacyKeys": [
+              [
+                10,
+                "10 км"
+              ]
+            ],
+            "date": "2027-11-21",
+            "time": "10:35",
+            "price": 1400,
+            "priceUntil": "2027-10-01",
+            "priceSource": "https://reg.o-time.ru/race/27050"
+          }
+        ]
+      },
+      "distance_ids": [
+        1,
+        2
+      ],
+      "documents": [
+        {
+          "url": "https://reg.o-time.ru/bul/27050.pdf",
+          "sha256": "87808f25ee23a4894b626951e2c2c7a1df2f3372cdac8955a5df3f226e18c2b8"
+        }
+      ],
+      "facts_sha256": "cd747e57488f75a6a1f22e4c431640f280a6c794d956563a59c9ced27c86876f",
+      "review_sha256": "cf5ca262e2341aef8794b73bba2d33d1d9f2389b662718ed4546b213e1dfa966"
     }
   }
 }
