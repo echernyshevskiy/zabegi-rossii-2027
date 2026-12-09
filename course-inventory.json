@@ -205,7 +205,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:28:55.581266+00:00",
-      "last_seen": "2026-12-09T13:53:36.056905+00:00",
+      "last_seen": "2026-12-09T18:18:01.097506+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -468,7 +468,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:28:55.581495+00:00",
-      "last_seen": "2026-12-09T13:53:36.057126+00:00",
+      "last_seen": "2026-12-09T18:18:01.097733+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -623,7 +623,12 @@
               "code": "10",
               "name": "10 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "10": false
+          },
+          "regulation_code": "5f9c93eb-f851-4d46-b9c9-abb80e484681",
+          "programme_sha256": "9b516449ece6c02d26eff1aa2da06b5ce45345da174ea0b9bf3f19ea7c3f91c4"
         },
         {
           "code": "21",
@@ -640,7 +645,12 @@
               "code": "21",
               "name": "21.1 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "21": false
+          },
+          "regulation_code": "5f9c93eb-f851-4d46-b9c9-abb80e484681",
+          "programme_sha256": "9b516449ece6c02d26eff1aa2da06b5ce45345da174ea0b9bf3f19ea7c3f91c4"
         },
         {
           "code": "3",
@@ -657,12 +667,17 @@
               "code": "3",
               "name": "3 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "3": false
+          },
+          "regulation_code": "5f9c93eb-f851-4d46-b9c9-abb80e484681",
+          "programme_sha256": "9b516449ece6c02d26eff1aa2da06b5ce45345da174ea0b9bf3f19ea7c3f91c4"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:04.529934+00:00",
-      "last_seen": "2026-12-09T13:53:52.547774+00:00",
+      "last_seen": "2026-12-09T18:18:16.735448+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -776,7 +791,12 @@
               "code": "1",
               "name": "Крест"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "1": false
+          },
+          "regulation_code": "f30a74e1-2204-4c99-ac56-6b6f459ac6ae",
+          "programme_sha256": "72907a1b88ee6eeb29e741dea8d3b73266646d5484dfd55dfa3af629ae98fa74"
         },
         {
           "code": "269c34a5-6a71-409e-8548-2c9da00d0c93",
@@ -793,12 +813,17 @@
               "code": "269c34a5-6a71-409e-8548-2c9da00d0c93",
               "name": "Траверс"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "269c34a5-6a71-409e-8548-2c9da00d0c93": false
+          },
+          "regulation_code": "f30a74e1-2204-4c99-ac56-6b6f459ac6ae",
+          "programme_sha256": "72907a1b88ee6eeb29e741dea8d3b73266646d5484dfd55dfa3af629ae98fa74"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:05.265547+00:00",
-      "last_seen": "2026-12-09T13:53:53.254046+00:00",
+      "last_seen": "2026-12-09T18:18:17.565935+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -929,7 +954,12 @@
               "code": "3c4a7b55-235b-44f7-ac12-97bc9d89280f",
               "name": "500м"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "3c4a7b55-235b-44f7-ac12-97bc9d89280f": false
+          },
+          "regulation_code": "d6fcd46e-4aea-48d0-bf2b-24b04a7cf140",
+          "programme_sha256": "0ee7b0e868bc7912819d35232ae3d76078e4297554853c1888e73b5b9d3f6921"
         },
         {
           "code": "snow2027",
@@ -946,7 +976,12 @@
               "code": "snow2027",
               "name": "Т-7"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "snow2027": false
+          },
+          "regulation_code": "d6fcd46e-4aea-48d0-bf2b-24b04a7cf140",
+          "programme_sha256": "0ee7b0e868bc7912819d35232ae3d76078e4297554853c1888e73b5b9d3f6921"
         },
         {
           "code": "snow2027_1",
@@ -963,7 +998,12 @@
               "code": "snow2027_1",
               "name": "1км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "snow2027_1": false
+          },
+          "regulation_code": "d6fcd46e-4aea-48d0-bf2b-24b04a7cf140",
+          "programme_sha256": "0ee7b0e868bc7912819d35232ae3d76078e4297554853c1888e73b5b9d3f6921"
         },
         {
           "code": "snow2027dog",
@@ -980,12 +1020,17 @@
               "code": "snow2027dog",
               "name": "Догтрейл 7км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "snow2027dog": false
+          },
+          "regulation_code": "d6fcd46e-4aea-48d0-bf2b-24b04a7cf140",
+          "programme_sha256": "0ee7b0e868bc7912819d35232ae3d76078e4297554853c1888e73b5b9d3f6921"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:05.349531+00:00",
-      "last_seen": "2026-12-09T13:53:53.918559+00:00",
+      "last_seen": "2026-12-09T18:18:18.551312+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -1201,7 +1246,12 @@
               "code": "storm20271km",
               "name": "1км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "storm20271km": false
+          },
+          "regulation_code": "e1d98cc7-8296-4826-be9b-4acf3f4930d2",
+          "programme_sha256": "773332a790041e40d9f7b753e1bef9ecb32358c5fe052743bbe94807344f9fb2"
         },
         {
           "code": "storm2027500m",
@@ -1218,7 +1268,12 @@
               "code": "storm2027500m",
               "name": "500м"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "storm2027500m": false
+          },
+          "regulation_code": "e1d98cc7-8296-4826-be9b-4acf3f4930d2",
+          "programme_sha256": "773332a790041e40d9f7b753e1bef9ecb32358c5fe052743bbe94807344f9fb2"
         },
         {
           "code": "storm2027morj",
@@ -1235,7 +1290,12 @@
               "code": "storm2027morj",
               "name": "Забег Моржей"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "storm2027morj": false
+          },
+          "regulation_code": "e1d98cc7-8296-4826-be9b-4acf3f4930d2",
+          "programme_sha256": "773332a790041e40d9f7b753e1bef9ecb32358c5fe052743bbe94807344f9fb2"
         },
         {
           "code": "storm2027t12",
@@ -1252,7 +1312,12 @@
               "code": "storm2027t12",
               "name": "Т-12"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "storm2027t12": false
+          },
+          "regulation_code": "e1d98cc7-8296-4826-be9b-4acf3f4930d2",
+          "programme_sha256": "773332a790041e40d9f7b753e1bef9ecb32358c5fe052743bbe94807344f9fb2"
         },
         {
           "code": "storm2027t20",
@@ -1269,7 +1334,12 @@
               "code": "storm2027t20",
               "name": "Т-20"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "storm2027t20": false
+          },
+          "regulation_code": "e1d98cc7-8296-4826-be9b-4acf3f4930d2",
+          "programme_sha256": "773332a790041e40d9f7b753e1bef9ecb32358c5fe052743bbe94807344f9fb2"
         },
         {
           "code": "storm2027t6",
@@ -1286,7 +1356,12 @@
               "code": "storm2027t6",
               "name": "Т-7"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "storm2027t6": false
+          },
+          "regulation_code": "e1d98cc7-8296-4826-be9b-4acf3f4930d2",
+          "programme_sha256": "773332a790041e40d9f7b753e1bef9ecb32358c5fe052743bbe94807344f9fb2"
         },
         {
           "code": "strom2027dt",
@@ -1303,12 +1378,17 @@
               "code": "strom2027dt",
               "name": "Догтрейл 7км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "strom2027dt": false
+          },
+          "regulation_code": "e1d98cc7-8296-4826-be9b-4acf3f4930d2",
+          "programme_sha256": "773332a790041e40d9f7b753e1bef9ecb32358c5fe052743bbe94807344f9fb2"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:06.099242+00:00",
-      "last_seen": "2026-12-09T13:53:54.758224+00:00",
+      "last_seen": "2026-12-09T18:18:19.545541+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -1437,7 +1517,7 @@
       "race": "Сириус Автодром",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SiriusAutodrom2027",
       "scope": "running_courses",
-      "schema": 3,
+      "schema": 4,
       "reference": [
         {
           "code": "10_km_f",
@@ -1458,7 +1538,13 @@
               "code": "10km",
               "name": "10 км с футболкой"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "10km": false,
+            "10_km_f": false
+          },
+          "regulation_code": "093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918",
+          "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
         },
         {
           "code": "10km_elite",
@@ -1475,7 +1561,35 @@
               "code": "10km_elite",
               "name": "10 км Элита"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "10km_elite": true
+          },
+          "regulation_code": "093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918",
+          "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7",
+          "reviewed_original": {
+            "name": "10 км Элита",
+            "km": 10,
+            "raw_km": 10,
+            "date": "2027-04-02",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "10km_elite",
+                "name": "10 км Элита"
+              }
+            ]
+          },
+          "exclude_from_catalogue": true,
+          "reviewed_conditions": {
+            "registration_disabled": {
+              "10km_elite": true
+            },
+            "regulation_code": "093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918",
+            "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
+          },
+          "review_url": "https://events.run-rus.com/event/SiriusAutodrom2027"
         },
         {
           "code": "21_km_f",
@@ -1496,7 +1610,13 @@
               "code": "21km",
               "name": "21.1 км с футболкой"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "21km": false,
+            "21_km_f": false
+          },
+          "regulation_code": "093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918",
+          "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
         },
         {
           "code": "2_km_f",
@@ -1517,7 +1637,41 @@
               "code": "2_km_f",
               "name": "2.3 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "2300m": true,
+            "2_km_f": true
+          },
+          "regulation_code": "093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918",
+          "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7",
+          "reviewed_original": {
+            "name": "2.3 км",
+            "km": 2.3,
+            "raw_km": 2.3,
+            "date": "2027-04-03",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "2300m",
+                "name": " 2.3 км с футболкой"
+              },
+              {
+                "code": "2_km_f",
+                "name": "2.3 км"
+              }
+            ]
+          },
+          "exclude_from_catalogue": true,
+          "reviewed_conditions": {
+            "registration_disabled": {
+              "2300m": true,
+              "2_km_f": true
+            },
+            "regulation_code": "093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918",
+            "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
+          },
+          "review_url": "https://events.run-rus.com/event/SiriusAutodrom2027"
         },
         {
           "code": "42_km",
@@ -1538,7 +1692,13 @@
               "code": "42_kmf",
               "name": "42.2 км с футболкой"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "42_km": false,
+            "42_kmf": false
+          },
+          "regulation_code": "093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918",
+          "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
         },
         {
           "code": "5_km1",
@@ -1559,7 +1719,13 @@
               "code": "5_km1",
               "name": "5 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "5_km": false,
+            "5_km1": false
+          },
+          "regulation_code": "093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918",
+          "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
         },
         {
           "code": "elite_f",
@@ -1581,6 +1747,12 @@
               "name": " Детская элита. Слот с футболкой"
             }
           ],
+          "registration_disabled": {
+            "kids_elite": false,
+            "elite_f": false
+          },
+          "regulation_code": "093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918",
+          "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7",
           "reviewed_original": {
             "name": "Детская элита",
             "km": 1.6,
@@ -1621,6 +1793,12 @@
               "name": "Детская миля"
             }
           ],
+          "registration_disabled": {
+            "kids_mile": false,
+            "mile_f": false
+          },
+          "regulation_code": "093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918",
+          "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7",
           "reviewed_original": {
             "name": "Детская миля",
             "km": 1.2,
@@ -1639,7 +1817,34 @@
               }
             ]
           },
-          "review_url": "https://reg.russiarunning.com/file/093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download"
+          "catalogue_group": [
+            {
+              "id": 6,
+              "km": 1.2,
+              "name": "Детская миля · 11–14 лет",
+              "date": "2027-04-03",
+              "audience": "kids"
+            },
+            {
+              "id": 7,
+              "km": 0.8,
+              "name": "Детская миля · 7–10 лет",
+              "date": "2027-04-03",
+              "audience": "kids"
+            },
+            {
+              "id": 8,
+              "km": 0.4,
+              "name": "Детская миля · 0–6 лет",
+              "date": "2027-04-03",
+              "audience": "kids"
+            }
+          ],
+          "reviewed_conditions": {
+            "regulation_code": "093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918",
+            "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
+          },
+          "review_url": "https://events.run-rus.com/event/SiriusAutodrom2027"
         }
       ],
       "latest": [
@@ -1662,7 +1867,13 @@
               "code": "10km",
               "name": "10 км с футболкой"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "10km": false,
+            "10_km_f": false
+          },
+          "regulation_code": "093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918",
+          "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
         },
         {
           "code": "10km_elite",
@@ -1679,7 +1890,35 @@
               "code": "10km_elite",
               "name": "10 км Элита"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "10km_elite": true
+          },
+          "regulation_code": "093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918",
+          "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7",
+          "reviewed_original": {
+            "name": "10 км Элита",
+            "km": 10,
+            "raw_km": 10,
+            "date": "2027-04-02",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "10km_elite",
+                "name": "10 км Элита"
+              }
+            ]
+          },
+          "exclude_from_catalogue": true,
+          "reviewed_conditions": {
+            "registration_disabled": {
+              "10km_elite": true
+            },
+            "regulation_code": "093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918",
+            "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
+          },
+          "review_url": "https://events.run-rus.com/event/SiriusAutodrom2027"
         },
         {
           "code": "21_km_f",
@@ -1700,7 +1939,13 @@
               "code": "21km",
               "name": "21.1 км с футболкой"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "21km": false,
+            "21_km_f": false
+          },
+          "regulation_code": "093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918",
+          "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
         },
         {
           "code": "2_km_f",
@@ -1721,7 +1966,41 @@
               "code": "2_km_f",
               "name": "2.3 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "2300m": true,
+            "2_km_f": true
+          },
+          "regulation_code": "093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918",
+          "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7",
+          "reviewed_original": {
+            "name": "2.3 км",
+            "km": 2.3,
+            "raw_km": 2.3,
+            "date": "2027-04-03",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "2300m",
+                "name": " 2.3 км с футболкой"
+              },
+              {
+                "code": "2_km_f",
+                "name": "2.3 км"
+              }
+            ]
+          },
+          "exclude_from_catalogue": true,
+          "reviewed_conditions": {
+            "registration_disabled": {
+              "2300m": true,
+              "2_km_f": true
+            },
+            "regulation_code": "093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918",
+            "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
+          },
+          "review_url": "https://events.run-rus.com/event/SiriusAutodrom2027"
         },
         {
           "code": "42_km",
@@ -1742,7 +2021,13 @@
               "code": "42_kmf",
               "name": "42.2 км с футболкой"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "42_km": false,
+            "42_kmf": false
+          },
+          "regulation_code": "093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918",
+          "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
         },
         {
           "code": "5_km1",
@@ -1763,7 +2048,13 @@
               "code": "5_km1",
               "name": "5 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "5_km": false,
+            "5_km1": false
+          },
+          "regulation_code": "093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918",
+          "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
         },
         {
           "code": "elite_f",
@@ -1785,6 +2076,12 @@
               "name": " Детская элита. Слот с футболкой"
             }
           ],
+          "registration_disabled": {
+            "kids_elite": false,
+            "elite_f": false
+          },
+          "regulation_code": "093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918",
+          "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7",
           "reviewed_original": {
             "name": "Детская элита",
             "km": 1.6,
@@ -1825,6 +2122,12 @@
               "name": "Детская миля"
             }
           ],
+          "registration_disabled": {
+            "kids_mile": false,
+            "mile_f": false
+          },
+          "regulation_code": "093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918",
+          "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7",
           "reviewed_original": {
             "name": "Детская миля",
             "km": 1.2,
@@ -1843,69 +2146,39 @@
               }
             ]
           },
-          "review_url": "https://reg.russiarunning.com/file/093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download"
-        }
-      ],
-      "changes": {
-        "catalogue_gaps": {
-          "unlisted_courses": [
+          "catalogue_group": [
             {
-              "code": "10km_elite",
-              "name": "10 км Элита",
-              "km": 10,
-              "raw_km": 10,
-              "date": "2027-04-02",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "10km_elite",
-                  "name": "10 км Элита"
-                }
-              ]
-            },
-            {
-              "code": "2_km_f",
-              "name": "2.3 км",
-              "km": 2.3,
-              "raw_km": 2.3,
+              "id": 6,
+              "km": 1.2,
+              "name": "Детская миля · 11–14 лет",
               "date": "2027-04-03",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "2300m",
-                  "name": " 2.3 км с футболкой"
-                },
-                {
-                  "code": "2_km_f",
-                  "name": "2.3 км"
-                }
-              ]
-            }
-          ],
-          "not_found_in_source": [
+              "audience": "kids"
+            },
             {
               "id": 7,
               "km": 0.8,
               "name": "Детская миля · 7–10 лет",
+              "date": "2027-04-03",
               "audience": "kids"
             },
             {
               "id": 8,
               "km": 0.4,
               "name": "Детская миля · 0–6 лет",
+              "date": "2027-04-03",
               "audience": "kids"
             }
-          ]
+          ],
+          "reviewed_conditions": {
+            "regulation_code": "093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918",
+            "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
+          },
+          "review_url": "https://events.run-rus.com/event/SiriusAutodrom2027"
         }
-      },
-      "first_seen": "2026-12-07T17:24:30.726744+00:00",
-      "last_seen": "2026-12-09T13:53:54.800202+00:00",
+      ],
+      "changes": {},
+      "first_seen": "2026-12-09T18:18:20.676741+00:00",
+      "last_seen": "2026-12-09T18:18:20.676741+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -2033,12 +2306,12 @@
         {
           "code": "elite_f",
           "name": "Детская элита",
-          "km": 1.6,
+          "km": 1.2,
           "raw_km": 1.6,
           "date": "2027-04-03",
           "relay": false,
           "audience": "kids",
-          "catalog_id": null,
+          "catalog_id": 5,
           "mapping_changed": false,
           "variants": [
             {
@@ -2049,7 +2322,26 @@
               "code": "kids_elite",
               "name": " Детская элита. Слот с футболкой"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Детская элита",
+            "km": 1.6,
+            "raw_km": 1.6,
+            "date": "2027-04-03",
+            "relay": false,
+            "audience": "kids",
+            "variants": [
+              {
+                "code": "elite_f",
+                "name": "Детская элита"
+              },
+              {
+                "code": "kids_elite",
+                "name": " Детская элита. Слот с футболкой"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download"
         },
         {
           "code": "mile_f",
@@ -2059,7 +2351,7 @@
           "date": "2027-04-03",
           "relay": false,
           "audience": "kids",
-          "catalog_id": null,
+          "catalog_id": 6,
           "mapping_changed": false,
           "variants": [
             {
@@ -2070,7 +2362,26 @@
               "code": "mile_f",
               "name": "Детская миля"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "Детская миля",
+            "km": 1.2,
+            "raw_km": 1.2,
+            "date": "2027-04-03",
+            "relay": false,
+            "audience": "kids",
+            "variants": [
+              {
+                "code": "kids_mile",
+                "name": " Детская миля с футболкой"
+              },
+              {
+                "code": "mile_f",
+                "name": "Детская миля"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/file/093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download"
         }
       ]
     },
@@ -2231,7 +2542,12 @@
               "code": "1",
               "name": "Крест Плюс"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "1": false
+          },
+          "regulation_code": "2748e982-2a32-40d3-aed3-b0106ae7e346",
+          "programme_sha256": "fc0991c8460eaea813dce211e1a2ee01f5ed2acdaa4d25b25ed9d8af4bb62846"
         },
         {
           "code": "1tau",
@@ -2248,7 +2564,12 @@
               "code": "1tau",
               "name": "Тау"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "1tau": false
+          },
+          "regulation_code": "2748e982-2a32-40d3-aed3-b0106ae7e346",
+          "programme_sha256": "fc0991c8460eaea813dce211e1a2ee01f5ed2acdaa4d25b25ed9d8af4bb62846"
         },
         {
           "code": "63d61cae-fed8-4c6b-a1a6-c7f75473ccc7",
@@ -2265,7 +2586,12 @@
               "code": "63d61cae-fed8-4c6b-a1a6-c7f75473ccc7",
               "name": "Траверс"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "63d61cae-fed8-4c6b-a1a6-c7f75473ccc7": false
+          },
+          "regulation_code": "2748e982-2a32-40d3-aed3-b0106ae7e346",
+          "programme_sha256": "fc0991c8460eaea813dce211e1a2ee01f5ed2acdaa4d25b25ed9d8af4bb62846"
         },
         {
           "code": "95fd97d2-4e10-4088-82c1-365eabb745e6",
@@ -2283,6 +2609,11 @@
               "name": "Детский"
             }
           ],
+          "registration_disabled": {
+            "95fd97d2-4e10-4088-82c1-365eabb745e6": false
+          },
+          "regulation_code": "2748e982-2a32-40d3-aed3-b0106ae7e346",
+          "programme_sha256": "fc0991c8460eaea813dce211e1a2ee01f5ed2acdaa4d25b25ed9d8af4bb62846",
           "reviewed_original": {
             "name": "Детский",
             "km": 1,
@@ -2315,6 +2646,11 @@
               "name": "Чистый Бештау"
             }
           ],
+          "registration_disabled": {
+            "chistybeshtau26": false
+          },
+          "regulation_code": "2748e982-2a32-40d3-aed3-b0106ae7e346",
+          "programme_sha256": "fc0991c8460eaea813dce211e1a2ee01f5ed2acdaa4d25b25ed9d8af4bb62846",
           "reviewed_original": {
             "name": "Чистый Бештау",
             "km": 0.1,
@@ -2347,12 +2683,17 @@
               "code": "e1253841-bea1-4688-8cda-af673d91728b",
               "name": "Крест"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "e1253841-bea1-4688-8cda-af673d91728b": false
+          },
+          "regulation_code": "2748e982-2a32-40d3-aed3-b0106ae7e346",
+          "programme_sha256": "fc0991c8460eaea813dce211e1a2ee01f5ed2acdaa4d25b25ed9d8af4bb62846"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T17:24:31.116488+00:00",
-      "last_seen": "2026-12-09T13:53:55.578621+00:00",
+      "last_seen": "2026-12-09T18:18:21.753384+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -2534,7 +2875,12 @@
               "code": "10km",
               "name": "10 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "10km": false
+          },
+          "regulation_code": "33377053-6c78-4ffa-b264-01181acbff50",
+          "programme_sha256": "8a297b4ea80d289b0341c8e52cbd9461afa4ab17dd1c7aef9749f1e8e327db98"
         },
         {
           "code": "21km",
@@ -2551,7 +2897,12 @@
               "code": "21km",
               "name": "Полумарафон"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "21km": false
+          },
+          "regulation_code": "33377053-6c78-4ffa-b264-01181acbff50",
+          "programme_sha256": "8a297b4ea80d289b0341c8e52cbd9461afa4ab17dd1c7aef9749f1e8e327db98"
         },
         {
           "code": "5km",
@@ -2568,12 +2919,17 @@
               "code": "5km",
               "name": "5 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "5km": false
+          },
+          "regulation_code": "33377053-6c78-4ffa-b264-01181acbff50",
+          "programme_sha256": "8a297b4ea80d289b0341c8e52cbd9461afa4ab17dd1c7aef9749f1e8e327db98"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:06.976910+00:00",
-      "last_seen": "2026-12-09T13:53:55.647362+00:00",
+      "last_seen": "2026-12-09T18:18:22.570136+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -2719,7 +3075,12 @@
               "code": "maystorm10km",
               "name": "10 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "maystorm10km": false
+          },
+          "regulation_code": "e0b1da04-0be3-4e41-b7c9-8f72b0603324",
+          "programme_sha256": "67366980854a75b2fadd8a7186efdecd45ed1bf8bd501c258b3dab0818186549"
         },
         {
           "code": "maystorm5km",
@@ -2736,7 +3097,12 @@
               "code": "maystorm5km",
               "name": "5 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "maystorm5km": false
+          },
+          "regulation_code": "e0b1da04-0be3-4e41-b7c9-8f72b0603324",
+          "programme_sha256": "67366980854a75b2fadd8a7186efdecd45ed1bf8bd501c258b3dab0818186549"
         },
         {
           "code": "maystormkids800m",
@@ -2754,6 +3120,11 @@
               "name": "Kids (0-12 лет) "
             }
           ],
+          "registration_disabled": {
+            "maystormkids800m": false
+          },
+          "regulation_code": "e0b1da04-0be3-4e41-b7c9-8f72b0603324",
+          "programme_sha256": "67366980854a75b2fadd8a7186efdecd45ed1bf8bd501c258b3dab0818186549",
           "reviewed_original": {
             "name": "Kids (0-12 лет)",
             "km": 0.8,
@@ -2773,7 +3144,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T17:24:31.495060+00:00",
-      "last_seen": "2026-12-09T13:53:58.294303+00:00",
+      "last_seen": "2026-12-09T18:18:23.560865+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -2921,7 +3292,12 @@
               "code": "10km",
               "name": "10 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "10km": false
+          },
+          "regulation_code": "b01ec646-0ff6-4962-b1cf-9e13e0ea8115",
+          "programme_sha256": "e2a758328b6aa5cb3a21ee220d0207a3b6a5a1117d7792fa50ab954d5f0020ab"
         },
         {
           "code": "21km",
@@ -2938,7 +3314,12 @@
               "code": "21km",
               "name": "21,1 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "21km": false
+          },
+          "regulation_code": "b01ec646-0ff6-4962-b1cf-9e13e0ea8115",
+          "programme_sha256": "e2a758328b6aa5cb3a21ee220d0207a3b6a5a1117d7792fa50ab954d5f0020ab"
         },
         {
           "code": "3km",
@@ -2955,7 +3336,12 @@
               "code": "3km",
               "name": "3 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "3km": false
+          },
+          "regulation_code": "b01ec646-0ff6-4962-b1cf-9e13e0ea8115",
+          "programme_sha256": "e2a758328b6aa5cb3a21ee220d0207a3b6a5a1117d7792fa50ab954d5f0020ab"
         },
         {
           "code": "5km",
@@ -2972,12 +3358,17 @@
               "code": "5km",
               "name": "5 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "5km": false
+          },
+          "regulation_code": "b01ec646-0ff6-4962-b1cf-9e13e0ea8115",
+          "programme_sha256": "e2a758328b6aa5cb3a21ee220d0207a3b6a5a1117d7792fa50ab954d5f0020ab"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:07.914851+00:00",
-      "last_seen": "2026-12-09T13:53:58.308133+00:00",
+      "last_seen": "2026-12-09T18:18:24.389612+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -3142,7 +3533,12 @@
               "code": "11km",
               "name": "11 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "11km": false
+          },
+          "regulation_code": "3585e9bf-d630-49dd-8db6-76178cbef866",
+          "programme_sha256": "15db677e20835a4dda9d1b8d53c504b6bb938303db5c9549cfbc8b3885b17425"
         },
         {
           "code": "21km",
@@ -3159,7 +3555,12 @@
               "code": "21km",
               "name": "21,1 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "21km": false
+          },
+          "regulation_code": "3585e9bf-d630-49dd-8db6-76178cbef866",
+          "programme_sha256": "15db677e20835a4dda9d1b8d53c504b6bb938303db5c9549cfbc8b3885b17425"
         },
         {
           "code": "3km",
@@ -3176,7 +3577,12 @@
               "code": "3km",
               "name": "3 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "3km": false
+          },
+          "regulation_code": "3585e9bf-d630-49dd-8db6-76178cbef866",
+          "programme_sha256": "15db677e20835a4dda9d1b8d53c504b6bb938303db5c9549cfbc8b3885b17425"
         },
         {
           "code": "42km",
@@ -3193,12 +3599,17 @@
               "code": "42km",
               "name": "42,2 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "42km": false
+          },
+          "regulation_code": "3585e9bf-d630-49dd-8db6-76178cbef866",
+          "programme_sha256": "15db677e20835a4dda9d1b8d53c504b6bb938303db5c9549cfbc8b3885b17425"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:08.362270+00:00",
-      "last_seen": "2026-12-09T13:53:58.795559+00:00",
+      "last_seen": "2026-12-09T18:18:25.363375+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -3380,7 +3791,12 @@
               "code": "10km",
               "name": "10 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "10km": false
+          },
+          "regulation_code": "297a0634-25b3-4775-8534-ace8c56b73ab",
+          "programme_sha256": "0dc79d3944574a0d2e35659153bb866bd87db3dd71953ee5a4c2079de99cd039"
         },
         {
           "code": "21km",
@@ -3397,7 +3813,12 @@
               "code": "21km",
               "name": "21,1 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "21km": false
+          },
+          "regulation_code": "297a0634-25b3-4775-8534-ace8c56b73ab",
+          "programme_sha256": "0dc79d3944574a0d2e35659153bb866bd87db3dd71953ee5a4c2079de99cd039"
         },
         {
           "code": "3km",
@@ -3414,7 +3835,12 @@
               "code": "3km",
               "name": "3 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "3km": false
+          },
+          "regulation_code": "297a0634-25b3-4775-8534-ace8c56b73ab",
+          "programme_sha256": "0dc79d3944574a0d2e35659153bb866bd87db3dd71953ee5a4c2079de99cd039"
         },
         {
           "code": "5km",
@@ -3431,12 +3857,17 @@
               "code": "5km",
               "name": "5 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "5km": false
+          },
+          "regulation_code": "297a0634-25b3-4775-8534-ace8c56b73ab",
+          "programme_sha256": "0dc79d3944574a0d2e35659153bb866bd87db3dd71953ee5a4c2079de99cd039"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:08.694054+00:00",
-      "last_seen": "2026-12-09T13:53:58.930845+00:00",
+      "last_seen": "2026-12-09T18:18:26.118349+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -3758,6 +4189,11 @@
               "name": "Дистанция 10 км"
             }
           ],
+          "registration_disabled": {
+            "1993dd86-81b9-436f-b23f-24d2b2e72b63": false
+          },
+          "regulation_code": "9186af9f-eaab-4afc-bee1-a61a81b745b7",
+          "programme_sha256": "873de54a509f55ef413ac36d8e5ba9f10cceefa2fca82d34e22c3ffba27060b1",
           "reviewed_original": {
             "name": "Дистанция 10 км",
             "km": 10,
@@ -3790,6 +4226,11 @@
               "name": "Дистанция 5 км"
             }
           ],
+          "registration_disabled": {
+            "351a6117-3fbe-4e3a-8999-c4336b3b1488": false
+          },
+          "regulation_code": "9186af9f-eaab-4afc-bee1-a61a81b745b7",
+          "programme_sha256": "873de54a509f55ef413ac36d8e5ba9f10cceefa2fca82d34e22c3ffba27060b1",
           "reviewed_original": {
             "name": "Дистанция 5 км",
             "km": 5,
@@ -3822,6 +4263,11 @@
               "name": "Дистанция 1 км (18+)"
             }
           ],
+          "registration_disabled": {
+            "3c5fa0c6-2a0c-43b2-9f68-ff68c34c1c37": false
+          },
+          "regulation_code": "9186af9f-eaab-4afc-bee1-a61a81b745b7",
+          "programme_sha256": "873de54a509f55ef413ac36d8e5ba9f10cceefa2fca82d34e22c3ffba27060b1",
           "reviewed_original": {
             "name": "Дистанция 1 км (18+)",
             "km": 1,
@@ -3854,6 +4300,11 @@
               "name": "Детский забег 1км (10-13, 14-17 лет)"
             }
           ],
+          "registration_disabled": {
+            "3d41d91d-94e6-4d6b-8ed4-08bead940eb6": false
+          },
+          "regulation_code": "9186af9f-eaab-4afc-bee1-a61a81b745b7",
+          "programme_sha256": "873de54a509f55ef413ac36d8e5ba9f10cceefa2fca82d34e22c3ffba27060b1",
           "reviewed_original": {
             "name": "Детский забег 1км (10-13, 14-17 лет)",
             "km": 1,
@@ -3886,6 +4337,11 @@
               "name": "Командный зачет (3 по 5 км)"
             }
           ],
+          "registration_disabled": {
+            "f4565a8c-0d9d-49d0-8115-78fd825be243": false
+          },
+          "regulation_code": "9186af9f-eaab-4afc-bee1-a61a81b745b7",
+          "programme_sha256": "873de54a509f55ef413ac36d8e5ba9f10cceefa2fca82d34e22c3ffba27060b1",
           "reviewed_original": {
             "name": "Командный зачет (3 по 5 км)",
             "km": null,
@@ -3918,6 +4374,11 @@
               "name": "Дистанция 21,1 км"
             }
           ],
+          "registration_disabled": {
+            "f4648a6c-691d-409b-8d46-6d1b531cabac": false
+          },
+          "regulation_code": "9186af9f-eaab-4afc-bee1-a61a81b745b7",
+          "programme_sha256": "873de54a509f55ef413ac36d8e5ba9f10cceefa2fca82d34e22c3ffba27060b1",
           "reviewed_original": {
             "name": "Дистанция 21,1 км",
             "km": 21.1,
@@ -3950,6 +4411,11 @@
               "name": "Детский забег 500м (0-9 лет)"
             }
           ],
+          "registration_disabled": {
+            "fd4c29cf-f80c-4f4b-9353-0d8126fda369": false
+          },
+          "regulation_code": "9186af9f-eaab-4afc-bee1-a61a81b745b7",
+          "programme_sha256": "873de54a509f55ef413ac36d8e5ba9f10cceefa2fca82d34e22c3ffba27060b1",
           "reviewed_original": {
             "name": "Детский забег 500м (0-9 лет)",
             "km": 0.5,
@@ -3969,7 +4435,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T17:24:32.679040+00:00",
-      "last_seen": "2026-12-09T13:53:59.586839+00:00",
+      "last_seen": "2026-12-09T18:18:27.157542+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -4202,7 +4668,12 @@
               "code": "10km",
               "name": "10 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "10km": false
+          },
+          "regulation_code": "a83f8a32-a451-4901-94d8-0152b68af72b",
+          "programme_sha256": "58ece2db42a969c81e2df552314f12a1fa6c021351b0074b60a4bd17594ef718"
         },
         {
           "code": "21km",
@@ -4219,7 +4690,12 @@
               "code": "21km",
               "name": "21,1 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "21km": false
+          },
+          "regulation_code": "a83f8a32-a451-4901-94d8-0152b68af72b",
+          "programme_sha256": "58ece2db42a969c81e2df552314f12a1fa6c021351b0074b60a4bd17594ef718"
         },
         {
           "code": "3km",
@@ -4236,7 +4712,12 @@
               "code": "3km",
               "name": "3 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "3km": false
+          },
+          "regulation_code": "a83f8a32-a451-4901-94d8-0152b68af72b",
+          "programme_sha256": "58ece2db42a969c81e2df552314f12a1fa6c021351b0074b60a4bd17594ef718"
         },
         {
           "code": "42km",
@@ -4253,7 +4734,12 @@
               "code": "42km",
               "name": "42,2 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "42km": false
+          },
+          "regulation_code": "a83f8a32-a451-4901-94d8-0152b68af72b",
+          "programme_sha256": "58ece2db42a969c81e2df552314f12a1fa6c021351b0074b60a4bd17594ef718"
         },
         {
           "code": "5km",
@@ -4270,12 +4756,17 @@
               "code": "5km",
               "name": "5 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "5km": false
+          },
+          "regulation_code": "a83f8a32-a451-4901-94d8-0152b68af72b",
+          "programme_sha256": "58ece2db42a969c81e2df552314f12a1fa6c021351b0074b60a4bd17594ef718"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:11.043935+00:00",
-      "last_seen": "2026-12-09T13:53:59.769880+00:00",
+      "last_seen": "2026-12-09T18:18:27.815455+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -4457,7 +4948,12 @@
               "code": "10km",
               "name": "10 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "10km": false
+          },
+          "regulation_code": "c37ab8b3-0a13-4ba1-b6ed-8e3ce847ee33",
+          "programme_sha256": "be57154685702747db49e242c3d703f3f8954ddb50aaf853df49932d871a9697"
         },
         {
           "code": "21km",
@@ -4474,7 +4970,12 @@
               "code": "21km",
               "name": "21,1 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "21km": false
+          },
+          "regulation_code": "c37ab8b3-0a13-4ba1-b6ed-8e3ce847ee33",
+          "programme_sha256": "be57154685702747db49e242c3d703f3f8954ddb50aaf853df49932d871a9697"
         },
         {
           "code": "3km",
@@ -4491,7 +4992,12 @@
               "code": "3km",
               "name": "3 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "3km": false
+          },
+          "regulation_code": "c37ab8b3-0a13-4ba1-b6ed-8e3ce847ee33",
+          "programme_sha256": "be57154685702747db49e242c3d703f3f8954ddb50aaf853df49932d871a9697"
         },
         {
           "code": "5km",
@@ -4508,12 +5014,17 @@
               "code": "5km",
               "name": "5 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "5km": false
+          },
+          "regulation_code": "c37ab8b3-0a13-4ba1-b6ed-8e3ce847ee33",
+          "programme_sha256": "be57154685702747db49e242c3d703f3f8954ddb50aaf853df49932d871a9697"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:11.183529+00:00",
-      "last_seen": "2026-12-09T13:54:00.120881+00:00",
+      "last_seen": "2026-12-09T18:18:28.972563+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -4709,7 +5220,12 @@
               "code": "10km",
               "name": "10 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "10km": false
+          },
+          "regulation_code": "15dc6f07-e55c-4236-b915-7b3a17203836",
+          "programme_sha256": "075168bb827457158756c183bece9f4c76a43d40af397d9770854a15d1c0b85c"
         },
         {
           "code": "5km",
@@ -4726,7 +5242,12 @@
               "code": "5km",
               "name": "5 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "5km": false
+          },
+          "regulation_code": "15dc6f07-e55c-4236-b915-7b3a17203836",
+          "programme_sha256": "075168bb827457158756c183bece9f4c76a43d40af397d9770854a15d1c0b85c"
         },
         {
           "code": "5km10km",
@@ -4744,6 +5265,11 @@
               "name": "5 км + 10 км"
             }
           ],
+          "registration_disabled": {
+            "5km10km": false
+          },
+          "regulation_code": "15dc6f07-e55c-4236-b915-7b3a17203836",
+          "programme_sha256": "075168bb827457158756c183bece9f4c76a43d40af397d9770854a15d1c0b85c",
           "reviewed_original": {
             "name": "5 км + 10 км",
             "km": 15,
@@ -4777,6 +5303,11 @@
               "name": "Пижамный забег"
             }
           ],
+          "registration_disabled": {
+            "d501290f-1298-4d20-b71f-544a2e892806": false
+          },
+          "regulation_code": "15dc6f07-e55c-4236-b915-7b3a17203836",
+          "programme_sha256": "075168bb827457158756c183bece9f4c76a43d40af397d9770854a15d1c0b85c",
           "reviewed_original": {
             "name": "Пижамный забег",
             "km": 1,
@@ -4796,7 +5327,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T17:24:33.287310+00:00",
-      "last_seen": "2026-12-09T13:54:00.621128+00:00",
+      "last_seen": "2026-12-09T18:18:29.695775+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -4961,7 +5492,12 @@
               "code": "10km",
               "name": "10 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "10km": false
+          },
+          "regulation_code": "380f0dcf-d787-4735-913b-55e104ac53e1",
+          "programme_sha256": "6dcd2195c28e84b43d5eabd5d01555c0da5d099999614f9ed40470348e019528"
         },
         {
           "code": "21km",
@@ -4978,7 +5514,12 @@
               "code": "21km",
               "name": "21,1 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "21km": false
+          },
+          "regulation_code": "380f0dcf-d787-4735-913b-55e104ac53e1",
+          "programme_sha256": "6dcd2195c28e84b43d5eabd5d01555c0da5d099999614f9ed40470348e019528"
         },
         {
           "code": "3km",
@@ -4995,7 +5536,12 @@
               "code": "3km",
               "name": "3 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "3km": false
+          },
+          "regulation_code": "380f0dcf-d787-4735-913b-55e104ac53e1",
+          "programme_sha256": "6dcd2195c28e84b43d5eabd5d01555c0da5d099999614f9ed40470348e019528"
         },
         {
           "code": "5km",
@@ -5012,12 +5558,17 @@
               "code": "5km",
               "name": "5 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "5km": false
+          },
+          "regulation_code": "380f0dcf-d787-4735-913b-55e104ac53e1",
+          "programme_sha256": "6dcd2195c28e84b43d5eabd5d01555c0da5d099999614f9ed40470348e019528"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:11.840315+00:00",
-      "last_seen": "2026-12-09T13:54:00.751990+00:00",
+      "last_seen": "2026-12-09T18:18:30.566996+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -5165,7 +5716,12 @@
               "code": "10km",
               "name": "10 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "10km": false
+          },
+          "regulation_code": "3aada457-b791-4845-a1ef-d8947c54e284",
+          "programme_sha256": "96d463061b7c51f72bf5cf4aad4f7e154cb328603221d8dea2ba7638abe26bfc"
         },
         {
           "code": "21km",
@@ -5182,7 +5738,12 @@
               "code": "21km",
               "name": "21,1 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "21km": false
+          },
+          "regulation_code": "3aada457-b791-4845-a1ef-d8947c54e284",
+          "programme_sha256": "96d463061b7c51f72bf5cf4aad4f7e154cb328603221d8dea2ba7638abe26bfc"
         },
         {
           "code": "5km",
@@ -5199,12 +5760,17 @@
               "code": "5km",
               "name": "5 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "5km": false
+          },
+          "regulation_code": "3aada457-b791-4845-a1ef-d8947c54e284",
+          "programme_sha256": "96d463061b7c51f72bf5cf4aad4f7e154cb328603221d8dea2ba7638abe26bfc"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:12.460809+00:00",
-      "last_seen": "2026-12-09T13:54:01.443594+00:00",
+      "last_seen": "2026-12-09T18:18:31.411689+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -5350,7 +5916,12 @@
               "code": "trail10",
               "name": "10 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "trail10": false
+          },
+          "regulation_code": "775720f0-9301-4a58-b3aa-42b9ee9e8446",
+          "programme_sha256": "b84f0ad99dd29efbe737432c9dfd92e9564ec8c7f26d8cf0539b3f7c204553af"
         },
         {
           "code": "trail21",
@@ -5367,7 +5938,12 @@
               "code": "trail21",
               "name": "21.1 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "trail21": false
+          },
+          "regulation_code": "775720f0-9301-4a58-b3aa-42b9ee9e8446",
+          "programme_sha256": "b84f0ad99dd29efbe737432c9dfd92e9564ec8c7f26d8cf0539b3f7c204553af"
         },
         {
           "code": "trailkids",
@@ -5385,6 +5961,11 @@
               "name": "Детский забег"
             }
           ],
+          "registration_disabled": {
+            "trailkids": false
+          },
+          "regulation_code": "775720f0-9301-4a58-b3aa-42b9ee9e8446",
+          "programme_sha256": "b84f0ad99dd29efbe737432c9dfd92e9564ec8c7f26d8cf0539b3f7c204553af",
           "reviewed_original": {
             "name": "Детский забег",
             "km": 0.8,
@@ -5404,7 +5985,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T17:24:34.052903+00:00",
-      "last_seen": "2026-12-09T13:54:01.488619+00:00",
+      "last_seen": "2026-12-09T18:18:31.594912+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -5552,7 +6133,12 @@
               "code": "10km",
               "name": "10 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "10km": false
+          },
+          "regulation_code": "d79219cc-ccc7-4f1f-8b4d-0dc4a8e62545",
+          "programme_sha256": "7fdf9788fe66ada265d94876ccbd54e1fd989b15858792953bef2507c413b70c"
         },
         {
           "code": "21km",
@@ -5569,7 +6155,12 @@
               "code": "21km",
               "name": "21,1 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "21km": false
+          },
+          "regulation_code": "d79219cc-ccc7-4f1f-8b4d-0dc4a8e62545",
+          "programme_sha256": "7fdf9788fe66ada265d94876ccbd54e1fd989b15858792953bef2507c413b70c"
         },
         {
           "code": "3km",
@@ -5586,7 +6177,12 @@
               "code": "3km",
               "name": " 3 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "3km": false
+          },
+          "regulation_code": "d79219cc-ccc7-4f1f-8b4d-0dc4a8e62545",
+          "programme_sha256": "7fdf9788fe66ada265d94876ccbd54e1fd989b15858792953bef2507c413b70c"
         },
         {
           "code": "5km",
@@ -5603,12 +6199,17 @@
               "code": "5km",
               "name": "5 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "5km": false
+          },
+          "regulation_code": "d79219cc-ccc7-4f1f-8b4d-0dc4a8e62545",
+          "programme_sha256": "7fdf9788fe66ada265d94876ccbd54e1fd989b15858792953bef2507c413b70c"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:13.096648+00:00",
-      "last_seen": "2026-12-09T13:54:02.053334+00:00",
+      "last_seen": "2026-12-09T18:18:32.195519+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -5773,7 +6374,12 @@
               "code": "10km",
               "name": "10 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "10km": false
+          },
+          "regulation_code": "65024ba8-e0b3-4aa2-891d-e9be759a8540",
+          "programme_sha256": "88c879b76a6cfb3a56174c510185112ea165c79227dad82c934461132ac2cbb2"
         },
         {
           "code": "21km",
@@ -5790,7 +6396,12 @@
               "code": "21km",
               "name": "21,1 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "21km": false
+          },
+          "regulation_code": "65024ba8-e0b3-4aa2-891d-e9be759a8540",
+          "programme_sha256": "88c879b76a6cfb3a56174c510185112ea165c79227dad82c934461132ac2cbb2"
         },
         {
           "code": "3km",
@@ -5807,7 +6418,12 @@
               "code": "3km",
               "name": "3 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "3km": false
+          },
+          "regulation_code": "65024ba8-e0b3-4aa2-891d-e9be759a8540",
+          "programme_sha256": "88c879b76a6cfb3a56174c510185112ea165c79227dad82c934461132ac2cbb2"
         },
         {
           "code": "5km",
@@ -5824,12 +6440,17 @@
               "code": "5km",
               "name": "5 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "5km": false
+          },
+          "regulation_code": "65024ba8-e0b3-4aa2-891d-e9be759a8540",
+          "programme_sha256": "88c879b76a6cfb3a56174c510185112ea165c79227dad82c934461132ac2cbb2"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:13.553574+00:00",
-      "last_seen": "2026-12-09T13:54:02.184075+00:00",
+      "last_seen": "2026-12-09T18:18:32.631722+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -6058,7 +6679,12 @@
               "code": "10km",
               "name": "10 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "10km": false
+          },
+          "regulation_code": "c51183f8-4c9c-4781-a930-d5bba137a5d4",
+          "programme_sha256": "06b4b084888883957b42da3e0c47e2b027d2ee53e611049d037f228b423c9877"
         },
         {
           "code": "30km",
@@ -6075,7 +6701,12 @@
               "code": "30km",
               "name": "30 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "30km": false
+          },
+          "regulation_code": "c51183f8-4c9c-4781-a930-d5bba137a5d4",
+          "programme_sha256": "06b4b084888883957b42da3e0c47e2b027d2ee53e611049d037f228b423c9877"
         },
         {
           "code": "42_elite",
@@ -6093,6 +6724,11 @@
               "name": "ЭЛИТА 42,195"
             }
           ],
+          "registration_disabled": {
+            "42_elite": true
+          },
+          "regulation_code": "c51183f8-4c9c-4781-a930-d5bba137a5d4",
+          "programme_sha256": "06b4b084888883957b42da3e0c47e2b027d2ee53e611049d037f228b423c9877",
           "reviewed_original": {
             "name": "ЭЛИТА 42,195",
             "km": 42.2,
@@ -6125,6 +6761,11 @@
               "name": "42,2 км"
             }
           ],
+          "registration_disabled": {
+            "42km": false
+          },
+          "regulation_code": "c51183f8-4c9c-4781-a930-d5bba137a5d4",
+          "programme_sha256": "06b4b084888883957b42da3e0c47e2b027d2ee53e611049d037f228b423c9877",
           "reviewed_original": {
             "name": "42,2 км",
             "km": 42.2,
@@ -6156,7 +6797,12 @@
               "code": "5km",
               "name": "5 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "5km": false
+          },
+          "regulation_code": "c51183f8-4c9c-4781-a930-d5bba137a5d4",
+          "programme_sha256": "06b4b084888883957b42da3e0c47e2b027d2ee53e611049d037f228b423c9877"
         },
         {
           "code": "champ42",
@@ -6173,7 +6819,12 @@
               "code": "champ42",
               "name": "Чемпионат Санкт-Петербурга по марафону"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "champ42": true
+          },
+          "regulation_code": "c51183f8-4c9c-4781-a930-d5bba137a5d4",
+          "programme_sha256": "06b4b084888883957b42da3e0c47e2b027d2ee53e611049d037f228b423c9877"
         }
       ],
       "changes": {
@@ -6194,13 +6845,18 @@
                   "code": "champ42",
                   "name": "Чемпионат Санкт-Петербурга по марафону"
                 }
-              ]
+              ],
+              "registration_disabled": {
+                "champ42": true
+              },
+              "regulation_code": "c51183f8-4c9c-4781-a930-d5bba137a5d4",
+              "programme_sha256": "06b4b084888883957b42da3e0c47e2b027d2ee53e611049d037f228b423c9877"
             }
           ]
         }
       },
       "first_seen": "2026-12-07T17:24:34.640984+00:00",
-      "last_seen": "2026-12-09T13:54:02.841770+00:00",
+      "last_seen": "2026-12-09T18:18:32.961046+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -6415,7 +7071,13 @@
               "code": "10km_t-shirt",
               "name": "10 км с футболкой"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "10km": false,
+            "10km_t-shirt": true
+          },
+          "regulation_code": "0d8d9de8-c3d3-4662-98f8-0766c2a04712",
+          "programme_sha256": "67e8a2fbe4ac2f1298d2a1ea8c87d780bef0dadc8972d3c159c53e6766f65103"
         },
         {
           "code": "21km",
@@ -6436,7 +7098,13 @@
               "code": "21km_t-shirt",
               "name": "21,1 км с футболкой"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "21km": false,
+            "21km_t-shirt": true
+          },
+          "regulation_code": "0d8d9de8-c3d3-4662-98f8-0766c2a04712",
+          "programme_sha256": "67e8a2fbe4ac2f1298d2a1ea8c87d780bef0dadc8972d3c159c53e6766f65103"
         },
         {
           "code": "3km",
@@ -6453,7 +7121,12 @@
               "code": "3km",
               "name": "3 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "3km": false
+          },
+          "regulation_code": "0d8d9de8-c3d3-4662-98f8-0766c2a04712",
+          "programme_sha256": "67e8a2fbe4ac2f1298d2a1ea8c87d780bef0dadc8972d3c159c53e6766f65103"
         },
         {
           "code": "5km",
@@ -6474,12 +7147,18 @@
               "code": "5km_t-shirt",
               "name": "5 км с футболкой"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "5km": false,
+            "5km_t-shirt": true
+          },
+          "regulation_code": "0d8d9de8-c3d3-4662-98f8-0766c2a04712",
+          "programme_sha256": "67e8a2fbe4ac2f1298d2a1ea8c87d780bef0dadc8972d3c159c53e6766f65103"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:14.140114+00:00",
-      "last_seen": "2026-12-09T13:54:02.859026+00:00",
+      "last_seen": "2026-12-09T18:18:33.404655+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -6639,7 +7318,12 @@
               "code": "LaserNightRun10",
               "name": "10 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "LaserNightRun10": false
+          },
+          "regulation_code": "10ce2b0c-d817-46a5-b3ce-c1c45d5a9d90",
+          "programme_sha256": "2cbc3f94028da29875b3e6577d248e73b62f16be2d2baea3fb645ceeb8f652d0"
         },
         {
           "code": "LaserNightRun3",
@@ -6656,7 +7340,12 @@
               "code": "LaserNightRun3",
               "name": "3 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "LaserNightRun3": false
+          },
+          "regulation_code": "10ce2b0c-d817-46a5-b3ce-c1c45d5a9d90",
+          "programme_sha256": "2cbc3f94028da29875b3e6577d248e73b62f16be2d2baea3fb645ceeb8f652d0"
         },
         {
           "code": "LaserNightRunKids",
@@ -6673,12 +7362,17 @@
               "code": "LaserNightRunKids",
               "name": "Kids 800 m"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "LaserNightRunKids": false
+          },
+          "regulation_code": "10ce2b0c-d817-46a5-b3ce-c1c45d5a9d90",
+          "programme_sha256": "2cbc3f94028da29875b3e6577d248e73b62f16be2d2baea3fb645ceeb8f652d0"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:14.557186+00:00",
-      "last_seen": "2026-12-09T13:54:03.815490+00:00",
+      "last_seen": "2026-12-09T18:18:33.749736+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -6825,7 +7519,13 @@
               "code": "10km_t-shirt",
               "name": "10 км с футболкой"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "10km": false,
+            "10km_t-shirt": true
+          },
+          "regulation_code": "d88f006c-853d-4eb7-8b60-07445940e24b",
+          "programme_sha256": "34b64b1bb40547e0970885ce58d3ecdf748789f4b4092a71eb666dfa125b369a"
         },
         {
           "code": "21km",
@@ -6846,7 +7546,13 @@
               "code": "21km_t-shirt",
               "name": "21,1 км с футболкой"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "21km": false,
+            "21km_t-shirt": true
+          },
+          "regulation_code": "d88f006c-853d-4eb7-8b60-07445940e24b",
+          "programme_sha256": "34b64b1bb40547e0970885ce58d3ecdf748789f4b4092a71eb666dfa125b369a"
         },
         {
           "code": "5km",
@@ -6867,12 +7573,18 @@
               "code": "5km_t-shirt",
               "name": "5 км с футболкой"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "5km": false,
+            "5km_t-shirt": true
+          },
+          "regulation_code": "d88f006c-853d-4eb7-8b60-07445940e24b",
+          "programme_sha256": "34b64b1bb40547e0970885ce58d3ecdf748789f4b4092a71eb666dfa125b369a"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:14.770131+00:00",
-      "last_seen": "2026-12-09T13:54:03.908236+00:00",
+      "last_seen": "2026-12-09T18:18:34.150547+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -7118,7 +7830,12 @@
               "code": "10km",
               "name": "10 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "10km": false
+          },
+          "regulation_code": "c0e15dc5-d47d-4bf5-98e3-fcc8720efb73",
+          "programme_sha256": "2a3b43a2c5f6fa3d9609efa1edd0177c41c415f611501096381efb06a74b7759"
         },
         {
           "code": "21cup",
@@ -7136,6 +7853,11 @@
               "name": "Кубок России по полумарафону"
             }
           ],
+          "registration_disabled": {
+            "21cup": true
+          },
+          "regulation_code": "c0e15dc5-d47d-4bf5-98e3-fcc8720efb73",
+          "programme_sha256": "2a3b43a2c5f6fa3d9609efa1edd0177c41c415f611501096381efb06a74b7759",
           "reviewed_original": {
             "name": "Кубок России по полумарафону",
             "km": 21.1,
@@ -7168,6 +7890,11 @@
               "name": "Полумарафон"
             }
           ],
+          "registration_disabled": {
+            "21km": false
+          },
+          "regulation_code": "c0e15dc5-d47d-4bf5-98e3-fcc8720efb73",
+          "programme_sha256": "2a3b43a2c5f6fa3d9609efa1edd0177c41c415f611501096381efb06a74b7759",
           "reviewed_original": {
             "name": "Полумарафон",
             "km": 21.1,
@@ -7199,7 +7926,12 @@
               "code": "42km",
               "name": "Марафон"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "42km": false
+          },
+          "regulation_code": "c0e15dc5-d47d-4bf5-98e3-fcc8720efb73",
+          "programme_sha256": "2a3b43a2c5f6fa3d9609efa1edd0177c41c415f611501096381efb06a74b7759"
         },
         {
           "code": "5km",
@@ -7216,12 +7948,17 @@
               "code": "5km",
               "name": "5 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "5km": false
+          },
+          "regulation_code": "c0e15dc5-d47d-4bf5-98e3-fcc8720efb73",
+          "programme_sha256": "2a3b43a2c5f6fa3d9609efa1edd0177c41c415f611501096381efb06a74b7759"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T17:24:35.663758+00:00",
-      "last_seen": "2026-12-09T13:54:04.329085+00:00",
+      "last_seen": "2026-12-09T18:18:34.371604+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -7420,7 +8157,12 @@
               "code": "10km",
               "name": "10 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "10km": false
+          },
+          "regulation_code": "d00ccc20-2739-45bb-9bbf-e18eda20bfa4",
+          "programme_sha256": "cb79eb2ee064e1e5b5deec69ff98221decc8f1e8e5f1e8781313e9e65fa2fdfd"
         },
         {
           "code": "21km",
@@ -7437,7 +8179,12 @@
               "code": "21km",
               "name": "21,0975 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "21km": false
+          },
+          "regulation_code": "d00ccc20-2739-45bb-9bbf-e18eda20bfa4",
+          "programme_sha256": "cb79eb2ee064e1e5b5deec69ff98221decc8f1e8e5f1e8781313e9e65fa2fdfd"
         },
         {
           "code": "3000m",
@@ -7454,7 +8201,12 @@
               "code": "3000m",
               "name": "3000 м"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "3000m": false
+          },
+          "regulation_code": "d00ccc20-2739-45bb-9bbf-e18eda20bfa4",
+          "programme_sha256": "cb79eb2ee064e1e5b5deec69ff98221decc8f1e8e5f1e8781313e9e65fa2fdfd"
         },
         {
           "code": "42km",
@@ -7471,7 +8223,12 @@
               "code": "42km",
               "name": "42,195 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "42km": false
+          },
+          "regulation_code": "d00ccc20-2739-45bb-9bbf-e18eda20bfa4",
+          "programme_sha256": "cb79eb2ee064e1e5b5deec69ff98221decc8f1e8e5f1e8781313e9e65fa2fdfd"
         },
         {
           "code": "600m",
@@ -7488,12 +8245,17 @@
               "code": "600m",
               "name": "600 м"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "600m": false
+          },
+          "regulation_code": "d00ccc20-2739-45bb-9bbf-e18eda20bfa4",
+          "programme_sha256": "cb79eb2ee064e1e5b5deec69ff98221decc8f1e8e5f1e8781313e9e65fa2fdfd"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:15.430238+00:00",
-      "last_seen": "2026-12-09T13:54:04.538830+00:00",
+      "last_seen": "2026-12-09T18:18:34.817637+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -7641,7 +8403,12 @@
               "code": "10km",
               "name": "10 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "10km": false
+          },
+          "regulation_code": "b38c6d11-b757-43ef-9416-5279fa572ca7",
+          "programme_sha256": "d9b30a3e2c728a00237e99fd27b5e203159d3ed20e02d137d9b3d922b6fc76ae"
         },
         {
           "code": "5km",
@@ -7658,12 +8425,17 @@
               "code": "5km",
               "name": "5 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "5km": false
+          },
+          "regulation_code": "b38c6d11-b757-43ef-9416-5279fa572ca7",
+          "programme_sha256": "d9b30a3e2c728a00237e99fd27b5e203159d3ed20e02d137d9b3d922b6fc76ae"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:15.671088+00:00",
-      "last_seen": "2026-12-09T13:54:05.150698+00:00",
+      "last_seen": "2026-12-09T18:18:34.929760+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -7777,7 +8549,12 @@
               "code": "10km",
               "name": "10 КМ"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "10km": false
+          },
+          "regulation_code": "cc2bcc99-1964-4d53-ba39-ab5a314fa013",
+          "programme_sha256": "204f66f47cd19b9a4c9d65eb8e030fd3fca58fad2454722588d6ce8ef32064b2"
         },
         {
           "code": "21km",
@@ -7794,7 +8571,12 @@
               "code": "21km",
               "name": "ПОЛУМАРАФОН"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "21km": false
+          },
+          "regulation_code": "cc2bcc99-1964-4d53-ba39-ab5a314fa013",
+          "programme_sha256": "204f66f47cd19b9a4c9d65eb8e030fd3fca58fad2454722588d6ce8ef32064b2"
         },
         {
           "code": "3km",
@@ -7811,12 +8593,17 @@
               "code": "3km",
               "name": "3 КМ"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "3km": false
+          },
+          "regulation_code": "cc2bcc99-1964-4d53-ba39-ab5a314fa013",
+          "programme_sha256": "204f66f47cd19b9a4c9d65eb8e030fd3fca58fad2454722588d6ce8ef32064b2"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:16.233560+00:00",
-      "last_seen": "2026-12-09T13:54:05.384225+00:00",
+      "last_seen": "2026-12-09T18:18:35.189979+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -8028,7 +8815,12 @@
               "code": "10km",
               "name": "10 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "10km": false
+          },
+          "regulation_code": "b5b9a839-8131-4c07-a4e7-408f3b447a2e",
+          "programme_sha256": "afc2df523cada0248cff42b018279fea593ba6f95a02a7b98fcea985aab84182"
         },
         {
           "code": "15km",
@@ -8045,7 +8837,12 @@
               "code": "15km",
               "name": "15 км MixTrail"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "15km": false
+          },
+          "regulation_code": "b5b9a839-8131-4c07-a4e7-408f3b447a2e",
+          "programme_sha256": "afc2df523cada0248cff42b018279fea593ba6f95a02a7b98fcea985aab84182"
         },
         {
           "code": "1km",
@@ -8063,6 +8860,11 @@
               "name": "1 км (Детский забег)"
             }
           ],
+          "registration_disabled": {
+            "1km": false
+          },
+          "regulation_code": "b5b9a839-8131-4c07-a4e7-408f3b447a2e",
+          "programme_sha256": "afc2df523cada0248cff42b018279fea593ba6f95a02a7b98fcea985aab84182",
           "reviewed_original": {
             "name": "1 км (Детский забег)",
             "km": 1,
@@ -8094,7 +8896,12 @@
               "code": "21km",
               "name": "21,1 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "21km": false
+          },
+          "regulation_code": "b5b9a839-8131-4c07-a4e7-408f3b447a2e",
+          "programme_sha256": "afc2df523cada0248cff42b018279fea593ba6f95a02a7b98fcea985aab84182"
         },
         {
           "code": "21km_pair",
@@ -8112,6 +8919,11 @@
               "name": "21,1 км Love Marathon (парный забег)"
             }
           ],
+          "registration_disabled": {
+            "21km_pair": false
+          },
+          "regulation_code": "b5b9a839-8131-4c07-a4e7-408f3b447a2e",
+          "programme_sha256": "afc2df523cada0248cff42b018279fea593ba6f95a02a7b98fcea985aab84182",
           "reviewed_original": {
             "name": "21,1 км Love Marathon (парный забег)",
             "km": null,
@@ -8143,12 +8955,17 @@
               "code": "5km",
               "name": "5 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "5km": false
+          },
+          "regulation_code": "b5b9a839-8131-4c07-a4e7-408f3b447a2e",
+          "programme_sha256": "afc2df523cada0248cff42b018279fea593ba6f95a02a7b98fcea985aab84182"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T17:24:36.648524+00:00",
-      "last_seen": "2026-12-09T13:54:05.742459+00:00",
+      "last_seen": "2026-12-09T18:18:35.668458+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -8330,7 +9147,12 @@
               "code": "2ba5adf7-ce03-4f7d-bf3b-404306b6e612",
               "name": "Дерсу Узала (12 км.)"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "2ba5adf7-ce03-4f7d-bf3b-404306b6e612": false
+          },
+          "regulation_code": "6a2e19fa-1824-4b1d-a5dc-5e9bd0e973c1",
+          "programme_sha256": "3f3d440928342ed3b64ce538a376618aa64de7b088ecd84fdadf4178329a3dc7"
         },
         {
           "code": "351575ac-3c78-41a8-8892-7fdc4f2231b7",
@@ -8347,7 +9169,12 @@
               "code": "351575ac-3c78-41a8-8892-7fdc4f2231b7",
               "name": "Пять Звезд (7 км.)"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "351575ac-3c78-41a8-8892-7fdc4f2231b7": false
+          },
+          "regulation_code": "6a2e19fa-1824-4b1d-a5dc-5e9bd0e973c1",
+          "programme_sha256": "3f3d440928342ed3b64ce538a376618aa64de7b088ecd84fdadf4178329a3dc7"
         },
         {
           "code": "72bb46e7-e0e1-4a4e-9d1a-0ecb86433935",
@@ -8364,12 +9191,17 @@
               "code": "72bb46e7-e0e1-4a4e-9d1a-0ecb86433935",
               "name": "Хехцир (20 км. ITRA - 1 балл)"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "72bb46e7-e0e1-4a4e-9d1a-0ecb86433935": false
+          },
+          "regulation_code": "6a2e19fa-1824-4b1d-a5dc-5e9bd0e973c1",
+          "programme_sha256": "3f3d440928342ed3b64ce538a376618aa64de7b088ecd84fdadf4178329a3dc7"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:17.003220+00:00",
-      "last_seen": "2026-12-09T13:54:06.226614+00:00",
+      "last_seen": "2026-12-09T18:18:35.702245+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -8466,12 +9298,17 @@
               "code": "vosmerka_80",
               "name": "Восьмерка"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "vosmerka_80": false
+          },
+          "regulation_code": "e5480509-56e4-40a1-aae2-5453b208bf5c",
+          "programme_sha256": "38a682559686bcc0322776ab1d49e514ea9ea6c3444b85808c630677c8dbaca6"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:17.236007+00:00",
-      "last_seen": "2026-12-09T13:54:06.359561+00:00",
+      "last_seen": "2026-12-09T18:18:35.979491+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -8619,7 +9456,12 @@
               "code": "10km",
               "name": "10 км."
             }
-          ]
+          ],
+          "registration_disabled": {
+            "10km": false
+          },
+          "regulation_code": "6a53c27d-2cd0-4bf9-b231-778274a22b5b",
+          "programme_sha256": "3d1bb6e4d31e6d890f7615a37991ce95d433bcc61c3809e9df9129c23b1e9289"
         },
         {
           "code": "1km",
@@ -8636,7 +9478,12 @@
               "code": "1km",
               "name": "1 км."
             }
-          ]
+          ],
+          "registration_disabled": {
+            "1km": false
+          },
+          "regulation_code": "6a53c27d-2cd0-4bf9-b231-778274a22b5b",
+          "programme_sha256": "3d1bb6e4d31e6d890f7615a37991ce95d433bcc61c3809e9df9129c23b1e9289"
         },
         {
           "code": "21km",
@@ -8653,7 +9500,12 @@
               "code": "21km",
               "name": "21,1 км."
             }
-          ]
+          ],
+          "registration_disabled": {
+            "21km": false
+          },
+          "regulation_code": "6a53c27d-2cd0-4bf9-b231-778274a22b5b",
+          "programme_sha256": "3d1bb6e4d31e6d890f7615a37991ce95d433bcc61c3809e9df9129c23b1e9289"
         },
         {
           "code": "42km",
@@ -8670,7 +9522,12 @@
               "code": "42km",
               "name": "Марафон 42,2 км. "
             }
-          ]
+          ],
+          "registration_disabled": {
+            "42km": false
+          },
+          "regulation_code": "6a53c27d-2cd0-4bf9-b231-778274a22b5b",
+          "programme_sha256": "3d1bb6e4d31e6d890f7615a37991ce95d433bcc61c3809e9df9129c23b1e9289"
         },
         {
           "code": "5km",
@@ -8687,7 +9544,12 @@
               "code": "5km",
               "name": "5 км."
             }
-          ]
+          ],
+          "registration_disabled": {
+            "5km": false
+          },
+          "regulation_code": "6a53c27d-2cd0-4bf9-b231-778274a22b5b",
+          "programme_sha256": "3d1bb6e4d31e6d890f7615a37991ce95d433bcc61c3809e9df9129c23b1e9289"
         },
         {
           "code": "kids",
@@ -8704,12 +9566,17 @@
               "code": "kids",
               "name": "Детский забег"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "kids": false
+          },
+          "regulation_code": "6a53c27d-2cd0-4bf9-b231-778274a22b5b",
+          "programme_sha256": "3d1bb6e4d31e6d890f7615a37991ce95d433bcc61c3809e9df9129c23b1e9289"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:17.499317+00:00",
-      "last_seen": "2026-12-09T13:54:06.852906+00:00",
+      "last_seen": "2026-12-09T18:18:36.327606+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -8857,12 +9724,17 @@
               "code": "627036e4-dcf1-446b-9713-8d294c45763b",
               "name": "Тридцатка"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "627036e4-dcf1-446b-9713-8d294c45763b": false
+          },
+          "regulation_code": "a6bb2724-3123-495c-9afc-87a4b512679b",
+          "programme_sha256": "fb22d090b30315bc32896fdaec5df84cf657243fea40557cb00d81958aaa9a17"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:17.710134+00:00",
-      "last_seen": "2026-12-09T13:54:06.879280+00:00",
+      "last_seen": "2026-12-09T18:18:36.431216+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -9010,7 +9882,12 @@
               "code": "aziz",
               "name": "Азиз"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "aziz": false
+          },
+          "regulation_code": "2a41cd3b-1a4f-485b-9a2e-dd5d4889afa0",
+          "programme_sha256": "0f65e9e09e349a129fc2ea36088ffa448674e9f49e852691706c65ab873ed328"
         },
         {
           "code": "babulgan",
@@ -9027,7 +9904,12 @@
               "code": "babulgan",
               "name": "Бабулган"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "babulgan": false
+          },
+          "regulation_code": "2a41cd3b-1a4f-485b-9a2e-dd5d4889afa0",
+          "programme_sha256": "0f65e9e09e349a129fc2ea36088ffa448674e9f49e852691706c65ab873ed328"
         },
         {
           "code": "bigringbelbec",
@@ -9044,7 +9926,12 @@
               "code": "bigringbelbec",
               "name": "БКБ"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "bigringbelbec": false
+          },
+          "regulation_code": "2a41cd3b-1a4f-485b-9a2e-dd5d4889afa0",
+          "programme_sha256": "0f65e9e09e349a129fc2ea36088ffa448674e9f49e852691706c65ab873ed328"
         },
         {
           "code": "detskaya",
@@ -9061,7 +9948,12 @@
               "code": "detskaya",
               "name": "Детская"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "detskaya": false
+          },
+          "regulation_code": "2a41cd3b-1a4f-485b-9a2e-dd5d4889afa0",
+          "programme_sha256": "0f65e9e09e349a129fc2ea36088ffa448674e9f49e852691706c65ab873ed328"
         },
         {
           "code": "hodja",
@@ -9078,7 +9970,12 @@
               "code": "hodja",
               "name": "Ходжа"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "hodja": false
+          },
+          "regulation_code": "2a41cd3b-1a4f-485b-9a2e-dd5d4889afa0",
+          "programme_sha256": "0f65e9e09e349a129fc2ea36088ffa448674e9f49e852691706c65ab873ed328"
         },
         {
           "code": "mangup",
@@ -9095,12 +9992,17 @@
               "code": "mangup",
               "name": "Мангуп"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "mangup": false
+          },
+          "regulation_code": "2a41cd3b-1a4f-485b-9a2e-dd5d4889afa0",
+          "programme_sha256": "0f65e9e09e349a129fc2ea36088ffa448674e9f49e852691706c65ab873ed328"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:18.116431+00:00",
-      "last_seen": "2026-12-09T13:54:07.385876+00:00",
+      "last_seen": "2026-12-09T18:18:36.600520+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -9347,6 +10249,11 @@
               "name": "Детский забег 300 метров (до 5 лет)"
             }
           ],
+          "registration_disabled": {
+            "21eb0c65-643e-4d51-a770-372726235818": false
+          },
+          "regulation_code": "0ae90ab6-9b3c-4e77-9366-d39000ea65cf",
+          "programme_sha256": "3eb4a87679d630ff7024edc2078dbde686225d3f0330be2af335d2cd974357ef",
           "reviewed_original": {
             "name": "Детский забег 300 метров (до 5 лет)",
             "km": 0.3,
@@ -9379,6 +10286,11 @@
               "name": "Детский забег 600 метров (от 6 до 10 лет)"
             }
           ],
+          "registration_disabled": {
+            "65bc4908-40f9-4fa3-ae75-6c1893d0d96c": false
+          },
+          "regulation_code": "0ae90ab6-9b3c-4e77-9366-d39000ea65cf",
+          "programme_sha256": "3eb4a87679d630ff7024edc2078dbde686225d3f0330be2af335d2cd974357ef",
           "reviewed_original": {
             "name": "Детский забег 600 метров (от 6 до 10 лет)",
             "km": 0.6,
@@ -9410,7 +10322,12 @@
               "code": "ad6dde56-3bbf-4439-8934-f35afb534fab",
               "name": "Т6"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "ad6dde56-3bbf-4439-8934-f35afb534fab": false
+          },
+          "regulation_code": "0ae90ab6-9b3c-4e77-9366-d39000ea65cf",
+          "programme_sha256": "3eb4a87679d630ff7024edc2078dbde686225d3f0330be2af335d2cd974357ef"
         },
         {
           "code": "de8b80c3-d941-471a-83b4-aeaae3b63e87",
@@ -9428,6 +10345,11 @@
               "name": "Детский забег 1000 метров (от 11 до 16 лет)"
             }
           ],
+          "registration_disabled": {
+            "de8b80c3-d941-471a-83b4-aeaae3b63e87": false
+          },
+          "regulation_code": "0ae90ab6-9b3c-4e77-9366-d39000ea65cf",
+          "programme_sha256": "3eb4a87679d630ff7024edc2078dbde686225d3f0330be2af335d2cd974357ef",
           "reviewed_original": {
             "name": "Детский забег 1000 метров (от 11 до 16 лет)",
             "km": 1,
@@ -9459,12 +10381,17 @@
               "code": "e4500c08-ed16-412b-a2d5-1cb293b3d0cb",
               "name": "Т15"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "e4500c08-ed16-412b-a2d5-1cb293b3d0cb": false
+          },
+          "regulation_code": "0ae90ab6-9b3c-4e77-9366-d39000ea65cf",
+          "programme_sha256": "3eb4a87679d630ff7024edc2078dbde686225d3f0330be2af335d2cd974357ef"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T17:24:38.146513+00:00",
-      "last_seen": "2026-12-09T13:54:07.470091+00:00",
+      "last_seen": "2026-12-09T18:18:37.038937+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -9629,7 +10556,12 @@
               "code": "c71fb255-7cf7-42e2-96c1-e3a675c56db0",
               "name": "ЭСТАФЕТА "
             }
-          ]
+          ],
+          "registration_disabled": {
+            "c71fb255-7cf7-42e2-96c1-e3a675c56db0": false
+          },
+          "regulation_code": "4d927d40-a939-413d-8f4b-fe600610758b",
+          "programme_sha256": "c08c4fd08822433ef0def992beb69a2e9b4d5efc1319ff17b1a2c7d77b1d1c5f"
         },
         {
           "code": "f19a74de-a63f-456b-92b1-e09c83d94444",
@@ -9646,7 +10578,12 @@
               "code": "f19a74de-a63f-456b-92b1-e09c83d94444",
               "name": "Детский забег"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "f19a74de-a63f-456b-92b1-e09c83d94444": false
+          },
+          "regulation_code": "4d927d40-a939-413d-8f4b-fe600610758b",
+          "programme_sha256": "c08c4fd08822433ef0def992beb69a2e9b4d5efc1319ff17b1a2c7d77b1d1c5f"
         },
         {
           "code": "zima2025",
@@ -9663,7 +10600,12 @@
               "code": "zima2025",
               "name": "12km"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "zima2025": false
+          },
+          "regulation_code": "4d927d40-a939-413d-8f4b-fe600610758b",
+          "programme_sha256": "c08c4fd08822433ef0def992beb69a2e9b4d5efc1319ff17b1a2c7d77b1d1c5f"
         }
       ],
       "changes": {
@@ -9717,7 +10659,7 @@
         }
       },
       "first_seen": "2026-12-07T13:29:18.725024+00:00",
-      "last_seen": "2026-12-09T13:54:08.040589+00:00",
+      "last_seen": "2026-12-09T18:18:37.053314+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -9882,7 +10824,12 @@
               "code": "15km",
               "name": "15К"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "15km": false
+          },
+          "regulation_code": "3aec38fa-59da-4f10-a53c-7f097fa3d4ef",
+          "programme_sha256": "840b34905361cdd15a163780070ba53e70c7cc1ed0f58303a3351726d8fdf8aa"
         },
         {
           "code": "1km",
@@ -9899,7 +10846,12 @@
               "code": "1km",
               "name": "Детская верста"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "1km": false
+          },
+          "regulation_code": "3aec38fa-59da-4f10-a53c-7f097fa3d4ef",
+          "programme_sha256": "840b34905361cdd15a163780070ba53e70c7cc1ed0f58303a3351726d8fdf8aa"
         },
         {
           "code": "21km",
@@ -9916,7 +10868,12 @@
               "code": "21km",
               "name": "21К"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "21km": false
+          },
+          "regulation_code": "3aec38fa-59da-4f10-a53c-7f097fa3d4ef",
+          "programme_sha256": "840b34905361cdd15a163780070ba53e70c7cc1ed0f58303a3351726d8fdf8aa"
         },
         {
           "code": "6km",
@@ -9933,7 +10890,12 @@
               "code": "6km",
               "name": "6К"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "6km": false
+          },
+          "regulation_code": "3aec38fa-59da-4f10-a53c-7f097fa3d4ef",
+          "programme_sha256": "840b34905361cdd15a163780070ba53e70c7cc1ed0f58303a3351726d8fdf8aa"
         },
         {
           "code": "b50e26c4-2d56-42db-918b-b86a001bd2ff",
@@ -9950,12 +10912,17 @@
               "code": "b50e26c4-2d56-42db-918b-b86a001bd2ff",
               "name": "Ночные 15К"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "b50e26c4-2d56-42db-918b-b86a001bd2ff": false
+          },
+          "regulation_code": "3aec38fa-59da-4f10-a53c-7f097fa3d4ef",
+          "programme_sha256": "840b34905361cdd15a163780070ba53e70c7cc1ed0f58303a3351726d8fdf8aa"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:18.828113+00:00",
-      "last_seen": "2026-12-09T13:54:08.166423+00:00",
+      "last_seen": "2026-12-09T18:18:37.358523+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -10153,7 +11120,13 @@
               "code": "b34074d3-cd0a-4e0f-b10e-e69ee6e35f51",
               "name": "3 км для взрослых – «Золотая грива» (с майкой)"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "18b7d98d-77bb-455b-8682-1f2051e51b84": false,
+            "b34074d3-cd0a-4e0f-b10e-e69ee6e35f51": false
+          },
+          "regulation_code": "525873f0-570a-4990-a236-61f491efe87d",
+          "programme_sha256": "ef05f3b2b4fe1bf25dc97183e693c7ac603d53d1ee32ac229101182e21f02332"
         },
         {
           "code": "327916de-db4a-421e-8e4f-56c0629a17d8",
@@ -10174,7 +11147,13 @@
               "code": "bbd8378c-f593-4d02-82b2-cff3b9aa9162",
               "name": "20 км - «Дорогой ветра» (с майкой)"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "327916de-db4a-421e-8e4f-56c0629a17d8": false,
+            "bbd8378c-f593-4d02-82b2-cff3b9aa9162": false
+          },
+          "regulation_code": "525873f0-570a-4990-a236-61f491efe87d",
+          "programme_sha256": "ef05f3b2b4fe1bf25dc97183e693c7ac603d53d1ee32ac229101182e21f02332"
         },
         {
           "code": "4597a4fe-7e32-4f62-a23d-9409deddb43d",
@@ -10195,7 +11174,13 @@
               "code": "c2bc51c9-357b-4ab5-b268-d286c58b9889",
               "name": "7 км с 14 лет – «Быстрая Пальна» (без майки)"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "c2bc51c9-357b-4ab5-b268-d286c58b9889": false,
+            "4597a4fe-7e32-4f62-a23d-9409deddb43d": false
+          },
+          "regulation_code": "525873f0-570a-4990-a236-61f491efe87d",
+          "programme_sha256": "ef05f3b2b4fe1bf25dc97183e693c7ac603d53d1ee32ac229101182e21f02332"
         },
         {
           "code": "f8b7de61-77f8-4e09-986d-3ad5df8bf48f",
@@ -10212,12 +11197,17 @@
               "code": "f8b7de61-77f8-4e09-986d-3ad5df8bf48f",
               "name": "1.5 км для детей 6-13лет – «Конёк-Горбунок»"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "f8b7de61-77f8-4e09-986d-3ad5df8bf48f": false
+          },
+          "regulation_code": "525873f0-570a-4990-a236-61f491efe87d",
+          "programme_sha256": "ef05f3b2b4fe1bf25dc97183e693c7ac603d53d1ee32ac229101182e21f02332"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:19.189015+00:00",
-      "last_seen": "2026-12-09T13:54:08.698524+00:00",
+      "last_seen": "2026-12-09T18:18:37.633720+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -10507,7 +11497,12 @@
               "code": "21cc7252-6787-4870-b237-ca4ee99363a2",
               "name": "63, 3 км БЕГ"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "21cc7252-6787-4870-b237-ca4ee99363a2": false
+          },
+          "regulation_code": "ad82a9dc-09af-47d7-9b8b-ce331a53e506",
+          "programme_sha256": "d12eb7cc5cdcada6a759783b737d8f098660b0f63f48e7effa34345d77d78abb"
         },
         {
           "code": "3316e53a-ed26-429d-89c0-957a2097074c",
@@ -10525,6 +11520,11 @@
               "name": "1 км для взрослых \"Бегом за мечтой\""
             }
           ],
+          "registration_disabled": {
+            "3316e53a-ed26-429d-89c0-957a2097074c": false
+          },
+          "regulation_code": "ad82a9dc-09af-47d7-9b8b-ce331a53e506",
+          "programme_sha256": "d12eb7cc5cdcada6a759783b737d8f098660b0f63f48e7effa34345d77d78abb",
           "reviewed_original": {
             "name": "1 км для взрослых \"Бегом за мечтой\"",
             "km": 1,
@@ -10556,7 +11556,12 @@
               "code": "37bc2d1c-f5a4-4d42-a582-ac1b8954aa59",
               "name": "21,1 км БЕГ"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "37bc2d1c-f5a4-4d42-a582-ac1b8954aa59": false
+          },
+          "regulation_code": "ad82a9dc-09af-47d7-9b8b-ce331a53e506",
+          "programme_sha256": "d12eb7cc5cdcada6a759783b737d8f098660b0f63f48e7effa34345d77d78abb"
         },
         {
           "code": "5ba5eda0-c5bf-4d1a-a894-4ea41d787337",
@@ -10573,7 +11578,12 @@
               "code": "5ba5eda0-c5bf-4d1a-a894-4ea41d787337",
               "name": "10,55 км БЕГ"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "5ba5eda0-c5bf-4d1a-a894-4ea41d787337": false
+          },
+          "regulation_code": "ad82a9dc-09af-47d7-9b8b-ce331a53e506",
+          "programme_sha256": "d12eb7cc5cdcada6a759783b737d8f098660b0f63f48e7effa34345d77d78abb"
         },
         {
           "code": "89c5eb83-794b-481a-93b0-01fd8de28faa",
@@ -10591,6 +11601,11 @@
               "name": "FUN старты 1 км КОТОкросс, КАНИкросс, ТАКСОход, БЭБИстарт"
             }
           ],
+          "registration_disabled": {
+            "89c5eb83-794b-481a-93b0-01fd8de28faa": false
+          },
+          "regulation_code": "ad82a9dc-09af-47d7-9b8b-ce331a53e506",
+          "programme_sha256": "d12eb7cc5cdcada6a759783b737d8f098660b0f63f48e7effa34345d77d78abb",
           "reviewed_original": {
             "name": "FUN старты 1 км КОТОкросс, КАНИкросс, ТАКСОход, БЭБИстарт",
             "km": 1,
@@ -10622,7 +11637,12 @@
               "code": "a98f79d5-00ec-453b-bcdf-7aab8ece4356",
               "name": "5,275 БЕГ"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "a98f79d5-00ec-453b-bcdf-7aab8ece4356": false
+          },
+          "regulation_code": "ad82a9dc-09af-47d7-9b8b-ce331a53e506",
+          "programme_sha256": "d12eb7cc5cdcada6a759783b737d8f098660b0f63f48e7effa34345d77d78abb"
         },
         {
           "code": "c70c9f58-fbf6-4429-b562-0abde9261b9b",
@@ -10639,7 +11659,12 @@
               "code": "c70c9f58-fbf6-4429-b562-0abde9261b9b",
               "name": "42,2 КМ БЕГ"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "c70c9f58-fbf6-4429-b562-0abde9261b9b": false
+          },
+          "regulation_code": "ad82a9dc-09af-47d7-9b8b-ce331a53e506",
+          "programme_sha256": "d12eb7cc5cdcada6a759783b737d8f098660b0f63f48e7effa34345d77d78abb"
         },
         {
           "code": "f3a6070f-27c4-4fbf-b599-6d488771f27b",
@@ -10657,6 +11682,11 @@
               "name": "Детский старт 1 км бег"
             }
           ],
+          "registration_disabled": {
+            "f3a6070f-27c4-4fbf-b599-6d488771f27b": false
+          },
+          "regulation_code": "ad82a9dc-09af-47d7-9b8b-ce331a53e506",
+          "programme_sha256": "d12eb7cc5cdcada6a759783b737d8f098660b0f63f48e7effa34345d77d78abb",
           "reviewed_original": {
             "name": "Детский старт 1 км бег",
             "km": 1,
@@ -10676,7 +11706,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T17:24:38.814487+00:00",
-      "last_seen": "2026-12-09T13:54:09.665085+00:00",
+      "last_seen": "2026-12-09T18:18:38.936627+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -10909,7 +11939,12 @@
               "code": "2571f733-549b-4ab2-b90b-0c6db6722f47",
               "name": "Пепин Шафранный HARD"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "2571f733-549b-4ab2-b90b-0c6db6722f47": false
+          },
+          "regulation_code": "8c18165a-1bdc-45ef-a000-e216dcd4203e",
+          "programme_sha256": "ca593a4d2edd4d9df045525ae032c17c3a967ee3c1f28d4ab2e8bcffd34df0e7"
         },
         {
           "code": "40db8341-d978-4f6d-88f4-2a48915e176c",
@@ -10926,7 +11961,12 @@
               "code": "40db8341-d978-4f6d-88f4-2a48915e176c",
               "name": "Вечерняя \"Звёздочка\""
             }
-          ]
+          ],
+          "registration_disabled": {
+            "40db8341-d978-4f6d-88f4-2a48915e176c": false
+          },
+          "regulation_code": "8c18165a-1bdc-45ef-a000-e216dcd4203e",
+          "programme_sha256": "ca593a4d2edd4d9df045525ae032c17c3a967ee3c1f28d4ab2e8bcffd34df0e7"
         },
         {
           "code": "d26a1dee-95df-463e-b861-abac1f665d25",
@@ -10943,7 +11983,12 @@
               "code": "d26a1dee-95df-463e-b861-abac1f665d25",
               "name": "Синап Северный"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "d26a1dee-95df-463e-b861-abac1f665d25": false
+          },
+          "regulation_code": "8c18165a-1bdc-45ef-a000-e216dcd4203e",
+          "programme_sha256": "ca593a4d2edd4d9df045525ae032c17c3a967ee3c1f28d4ab2e8bcffd34df0e7"
         },
         {
           "code": "ddae86c7-76be-459c-a84b-016953e040e4",
@@ -10960,12 +12005,17 @@
               "code": "ddae86c7-76be-459c-a84b-016953e040e4",
               "name": "Спартан"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "ddae86c7-76be-459c-a84b-016953e040e4": false
+          },
+          "regulation_code": "8c18165a-1bdc-45ef-a000-e216dcd4203e",
+          "programme_sha256": "ca593a4d2edd4d9df045525ae032c17c3a967ee3c1f28d4ab2e8bcffd34df0e7"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:20.252828+00:00",
-      "last_seen": "2026-12-09T13:54:09.726324+00:00",
+      "last_seen": "2026-12-09T18:18:38.082209+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -11113,7 +12163,12 @@
               "code": "NIGHTRUN10K",
               "name": "Wolf Trail Ночной забег «Волчьими тропами» 10К "
             }
-          ]
+          ],
+          "registration_disabled": {
+            "NIGHTRUN10K": false
+          },
+          "regulation_code": "2ef2357c-9a56-42d4-9c0e-c95b7c700b54",
+          "programme_sha256": "3dd2ab46c81c16829c41983e3eaf7024eaf899463fa353f5e6f368c6df0859d2"
         },
         {
           "code": "SPUTNIK",
@@ -11130,7 +12185,12 @@
               "code": "SPUTNIK",
               "name": "Wolf Trail дневной забег СПУТНИК «Волчьими тропами» 6.706м"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "SPUTNIK": false
+          },
+          "regulation_code": "2ef2357c-9a56-42d4-9c0e-c95b7c700b54",
+          "programme_sha256": "3dd2ab46c81c16829c41983e3eaf7024eaf899463fa353f5e6f368c6df0859d2"
         },
         {
           "code": "WTBU2027",
@@ -11147,12 +12207,17 @@
               "code": "WTBU2027",
               "name": "Основной забег Wolf Trail Backyard Ultra «Волчьими Тропами»"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "WTBU2027": false
+          },
+          "regulation_code": "2ef2357c-9a56-42d4-9c0e-c95b7c700b54",
+          "programme_sha256": "3dd2ab46c81c16829c41983e3eaf7024eaf899463fa353f5e6f368c6df0859d2"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:20.394406+00:00",
-      "last_seen": "2026-12-09T13:54:09.737708+00:00",
+      "last_seen": "2026-12-09T18:18:38.929075+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -11462,7 +12527,12 @@
               "code": "10km",
               "name": "Десятка"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "10km": false
+          },
+          "regulation_code": "0b852a33-61c2-43c3-bd36-caa9fa061e48",
+          "programme_sha256": "ba998df406c4a03effbc228db23b091f469533046271bcddacfa0ae7fe5fc3ed"
         },
         {
           "code": "21km",
@@ -11479,7 +12549,12 @@
               "code": "21km",
               "name": "Полумарафон"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "21km": false
+          },
+          "regulation_code": "0b852a33-61c2-43c3-bd36-caa9fa061e48",
+          "programme_sha256": "ba998df406c4a03effbc228db23b091f469533046271bcddacfa0ae7fe5fc3ed"
         },
         {
           "code": "2km",
@@ -11496,7 +12571,12 @@
               "code": "2km",
               "name": "Двойка"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "2km": false
+          },
+          "regulation_code": "0b852a33-61c2-43c3-bd36-caa9fa061e48",
+          "programme_sha256": "ba998df406c4a03effbc228db23b091f469533046271bcddacfa0ae7fe5fc3ed"
         },
         {
           "code": "42km",
@@ -11513,7 +12593,12 @@
               "code": "42km",
               "name": "Марафон"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "42km": false
+          },
+          "regulation_code": "0b852a33-61c2-43c3-bd36-caa9fa061e48",
+          "programme_sha256": "ba998df406c4a03effbc228db23b091f469533046271bcddacfa0ae7fe5fc3ed"
         },
         {
           "code": "5km",
@@ -11530,7 +12615,12 @@
               "code": "5km",
               "name": "Пятерка"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "5km": false
+          },
+          "regulation_code": "0b852a33-61c2-43c3-bd36-caa9fa061e48",
+          "programme_sha256": "ba998df406c4a03effbc228db23b091f469533046271bcddacfa0ae7fe5fc3ed"
         },
         {
           "code": "deti_3-6",
@@ -11548,6 +12638,11 @@
               "name": "Детский забег (3-6 лет) "
             }
           ],
+          "registration_disabled": {
+            "deti_3-6": false
+          },
+          "regulation_code": "0b852a33-61c2-43c3-bd36-caa9fa061e48",
+          "programme_sha256": "ba998df406c4a03effbc228db23b091f469533046271bcddacfa0ae7fe5fc3ed",
           "reviewed_original": {
             "name": "Детский забег (3-6 лет)",
             "km": 0.5,
@@ -11580,6 +12675,11 @@
               "name": "Детский забег (7-10 лет) "
             }
           ],
+          "registration_disabled": {
+            "deti_7-10": false
+          },
+          "regulation_code": "0b852a33-61c2-43c3-bd36-caa9fa061e48",
+          "programme_sha256": "ba998df406c4a03effbc228db23b091f469533046271bcddacfa0ae7fe5fc3ed",
           "reviewed_original": {
             "name": "Детский забег (7-10 лет)",
             "km": 0.5,
@@ -11612,6 +12712,11 @@
               "name": "Карнавальный забег"
             }
           ],
+          "registration_disabled": {
+            "karnaval": false
+          },
+          "regulation_code": "0b852a33-61c2-43c3-bd36-caa9fa061e48",
+          "programme_sha256": "ba998df406c4a03effbc228db23b091f469533046271bcddacfa0ae7fe5fc3ed",
           "reviewed_original": {
             "name": "Карнавальный забег",
             "km": 1,
@@ -11644,6 +12749,11 @@
               "name": "Эстафета 4*10"
             }
           ],
+          "registration_disabled": {
+            "teamsrun": false
+          },
+          "regulation_code": "0b852a33-61c2-43c3-bd36-caa9fa061e48",
+          "programme_sha256": "ba998df406c4a03effbc228db23b091f469533046271bcddacfa0ae7fe5fc3ed",
           "reviewed_original": {
             "name": "Эстафета 4*10",
             "km": 42.2,
@@ -11675,12 +12785,17 @@
               "code": "tri_desytki",
               "name": "Тридцатка"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "tri_desytki": false
+          },
+          "regulation_code": "0b852a33-61c2-43c3-bd36-caa9fa061e48",
+          "programme_sha256": "ba998df406c4a03effbc228db23b091f469533046271bcddacfa0ae7fe5fc3ed"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T17:24:39.945940+00:00",
-      "last_seen": "2026-12-09T13:54:09.852293+00:00",
+      "last_seen": "2026-12-09T18:18:38.956799+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -12060,7 +13175,12 @@
               "code": "10km",
               "name": "Бег 10 000 м"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "10km": false
+          },
+          "regulation_code": "5a423611-ce7f-4d96-aab2-52596194d239",
+          "programme_sha256": "0d27c605db2af4621a5b8e9ccfa1a6253e07640abab9410e9e204dc81500904c"
         },
         {
           "code": "1km",
@@ -12078,6 +13198,11 @@
               "name": "Бег 1000 м (6-10 лет)"
             }
           ],
+          "registration_disabled": {
+            "1km": false
+          },
+          "regulation_code": "5a423611-ce7f-4d96-aab2-52596194d239",
+          "programme_sha256": "0d27c605db2af4621a5b8e9ccfa1a6253e07640abab9410e9e204dc81500904c",
           "reviewed_original": {
             "name": "Бег 1000 м (6-10 лет)",
             "km": 1,
@@ -12110,6 +13235,11 @@
               "name": "Бег 1000 м (Дети от 3-х до 5 лет с сопровождением)"
             }
           ],
+          "registration_disabled": {
+            "1km_little": false
+          },
+          "regulation_code": "5a423611-ce7f-4d96-aab2-52596194d239",
+          "programme_sha256": "0d27c605db2af4621a5b8e9ccfa1a6253e07640abab9410e9e204dc81500904c",
           "reviewed_original": {
             "name": "Бег 1000 м (Дети от 3-х до 5 лет с сопровождением)",
             "km": 1,
@@ -12141,7 +13271,12 @@
               "code": "21km",
               "name": "Бег по шоссе 21,0975 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "21km": false
+          },
+          "regulation_code": "5a423611-ce7f-4d96-aab2-52596194d239",
+          "programme_sha256": "0d27c605db2af4621a5b8e9ccfa1a6253e07640abab9410e9e204dc81500904c"
         },
         {
           "code": "2500mm",
@@ -12158,7 +13293,12 @@
               "code": "2500mm",
               "name": "Бег 2 500 м"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "2500mm": false
+          },
+          "regulation_code": "5a423611-ce7f-4d96-aab2-52596194d239",
+          "programme_sha256": "0d27c605db2af4621a5b8e9ccfa1a6253e07640abab9410e9e204dc81500904c"
         },
         {
           "code": "42km",
@@ -12175,7 +13315,12 @@
               "code": "42km",
               "name": "Бег по шоссе 42,195 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "42km": false
+          },
+          "regulation_code": "5a423611-ce7f-4d96-aab2-52596194d239",
+          "programme_sha256": "0d27c605db2af4621a5b8e9ccfa1a6253e07640abab9410e9e204dc81500904c"
         },
         {
           "code": "5km",
@@ -12192,7 +13337,12 @@
               "code": "5km",
               "name": "Бег 5 000 м"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "5km": false
+          },
+          "regulation_code": "5a423611-ce7f-4d96-aab2-52596194d239",
+          "programme_sha256": "0d27c605db2af4621a5b8e9ccfa1a6253e07640abab9410e9e204dc81500904c"
         },
         {
           "code": "relay",
@@ -12210,6 +13360,11 @@
               "name": "Экиден (Эстафета Бег по шоссе 42,195 км)"
             }
           ],
+          "registration_disabled": {
+            "relay": false
+          },
+          "regulation_code": "5a423611-ce7f-4d96-aab2-52596194d239",
+          "programme_sha256": "0d27c605db2af4621a5b8e9ccfa1a6253e07640abab9410e9e204dc81500904c",
           "reviewed_original": {
             "name": "Экиден (Эстафета Бег по шоссе 42,195 км)",
             "km": 42.2,
@@ -12229,7 +13384,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T17:24:40.211772+00:00",
-      "last_seen": "2026-12-09T13:54:10.225683+00:00",
+      "last_seen": "2026-12-09T18:18:39.015778+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -12670,7 +13825,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:30.322553+00:00",
-      "last_seen": "2026-12-09T13:54:21.708425+00:00",
+      "last_seen": "2026-12-09T18:18:54.097200+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -13119,7 +14274,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:30.355939+00:00",
-      "last_seen": "2026-12-09T13:54:22.218623+00:00",
+      "last_seen": "2026-12-09T18:18:54.541594+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -13536,7 +14691,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:31.009595+00:00",
-      "last_seen": "2026-12-09T13:54:22.673657+00:00",
+      "last_seen": "2026-12-09T18:18:55.275109+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -13969,7 +15124,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:31.168424+00:00",
-      "last_seen": "2026-12-09T13:54:23.481752+00:00",
+      "last_seen": "2026-12-09T18:18:55.311107+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -14322,7 +15477,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:31.204160+00:00",
-      "last_seen": "2026-12-09T13:54:23.782167+00:00",
+      "last_seen": "2026-12-09T18:18:56.272532+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -14755,7 +15910,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:31.842895+00:00",
-      "last_seen": "2026-12-09T13:54:24.623011+00:00",
+      "last_seen": "2026-12-09T18:18:56.344347+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -15220,7 +16375,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:31.894244+00:00",
-      "last_seen": "2026-12-09T13:54:24.626378+00:00",
+      "last_seen": "2026-12-09T18:18:57.303182+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -15733,7 +16888,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:31.966237+00:00",
-      "last_seen": "2026-12-09T13:54:25.591022+00:00",
+      "last_seen": "2026-12-09T18:18:57.382055+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -16342,7 +17497,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:32.765709+00:00",
-      "last_seen": "2026-12-09T13:54:25.650515+00:00",
+      "last_seen": "2026-12-09T18:18:58.095080+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -16983,7 +18138,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:32.772908+00:00",
-      "last_seen": "2026-12-09T13:54:26.518686+00:00",
+      "last_seen": "2026-12-09T18:18:58.189173+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -17528,7 +18683,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:32.836710+00:00",
-      "last_seen": "2026-12-09T13:54:26.698265+00:00",
+      "last_seen": "2026-12-09T18:18:59.109826+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -18601,7 +19756,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:33.668070+00:00",
-      "last_seen": "2026-12-09T13:54:27.653324+00:00",
+      "last_seen": "2026-12-09T18:18:59.152110+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -19290,7 +20445,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:33.686087+00:00",
-      "last_seen": "2026-12-09T13:54:27.709652+00:00",
+      "last_seen": "2026-12-09T18:18:59.923048+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -19931,7 +21086,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:33.704920+00:00",
-      "last_seen": "2026-12-09T13:54:28.622412+00:00",
+      "last_seen": "2026-12-09T18:19:00.213224+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -20396,7 +21551,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:34.540776+00:00",
-      "last_seen": "2026-12-09T13:54:28.755640+00:00",
+      "last_seen": "2026-12-09T18:19:00.780937+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -20637,7 +21792,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:34.596554+00:00",
-      "last_seen": "2026-12-09T13:54:29.681788+00:00",
+      "last_seen": "2026-12-09T18:19:01.224926+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -20910,7 +22065,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:34.612979+00:00",
-      "last_seen": "2026-12-09T13:54:29.802737+00:00",
+      "last_seen": "2026-12-09T18:19:01.824997+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -21215,7 +22370,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:35.206807+00:00",
-      "last_seen": "2026-12-09T13:54:30.731460+00:00",
+      "last_seen": "2026-12-09T18:19:02.035866+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -21520,7 +22675,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:35.212453+00:00",
-      "last_seen": "2026-12-09T13:54:30.784940+00:00",
+      "last_seen": "2026-12-09T18:19:02.593058+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -21825,7 +22980,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:35.277459+00:00",
-      "last_seen": "2026-12-09T13:54:31.767399+00:00",
+      "last_seen": "2026-12-09T18:19:02.848761+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -22130,7 +23285,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:35.850094+00:00",
-      "last_seen": "2026-12-09T13:54:31.787440+00:00",
+      "last_seen": "2026-12-09T18:19:03.354176+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -22403,7 +23558,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:35.880013+00:00",
-      "last_seen": "2026-12-09T13:54:32.722267+00:00",
+      "last_seen": "2026-12-09T18:19:03.829301+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -22724,7 +23879,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:36.120598+00:00",
-      "last_seen": "2026-12-09T13:54:32.786386+00:00",
+      "last_seen": "2026-12-09T18:19:04.140814+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -23045,7 +24200,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:36.818096+00:00",
-      "last_seen": "2026-12-09T13:54:33.556356+00:00",
+      "last_seen": "2026-12-09T18:19:04.599340+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -23190,7 +24345,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:36.866939+00:00",
-      "last_seen": "2026-12-09T13:54:33.603982+00:00",
+      "last_seen": "2026-12-09T18:19:05.015826+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -23575,7 +24730,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:36.905203+00:00",
-      "last_seen": "2026-12-09T13:54:34.485479+00:00",
+      "last_seen": "2026-12-09T18:19:05.405769+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -24056,7 +25211,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:38.762784+00:00",
-      "last_seen": "2026-12-09T13:54:35.516704+00:00",
+      "last_seen": "2026-12-09T18:19:07.141045+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -24249,7 +25404,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:37.861140+00:00",
-      "last_seen": "2026-12-09T13:54:35.225414+00:00",
+      "last_seen": "2026-12-09T18:19:06.418485+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -24362,7 +25517,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:37.873669+00:00",
-      "last_seen": "2026-12-09T13:54:35.572281+00:00",
+      "last_seen": "2026-12-09T18:19:07.188992+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -24515,7 +25670,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:38.690609+00:00",
-      "last_seen": "2026-12-09T13:54:35.954422+00:00",
+      "last_seen": "2026-12-09T18:19:07.258162+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -24708,7 +25863,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:38.762529+00:00",
-      "last_seen": "2026-12-09T13:54:36.413004+00:00",
+      "last_seen": "2026-12-09T18:19:07.961081+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -24885,7 +26040,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:38.783581+00:00",
-      "last_seen": "2026-12-09T13:54:36.559481+00:00",
+      "last_seen": "2026-12-09T18:19:08.039561+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -24982,7 +26137,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:39.509356+00:00",
-      "last_seen": "2026-12-09T13:54:37.149888+00:00",
+      "last_seen": "2026-12-09T18:19:08.798152+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -25239,7 +26394,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:39.525898+00:00",
-      "last_seen": "2026-12-09T13:54:37.512431+00:00",
+      "last_seen": "2026-12-09T18:19:08.863114+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -25400,7 +26555,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:39.567066+00:00",
-      "last_seen": "2026-12-09T13:54:37.870758+00:00",
+      "last_seen": "2026-12-09T18:19:09.011403+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -25657,7 +26812,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:40.338461+00:00",
-      "last_seen": "2026-12-09T13:54:38.313714+00:00",
+      "last_seen": "2026-12-09T18:19:09.873057+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -26106,7 +27261,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:40.355412+00:00",
-      "last_seen": "2026-12-09T13:54:38.758218+00:00",
+      "last_seen": "2026-12-09T18:19:09.989498+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -26463,7 +27618,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:42.152502+00:00",
-      "last_seen": "2026-12-09T13:54:48.754878+00:00",
+      "last_seen": "2026-12-09T18:19:17.323537+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -26720,7 +27875,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T17:24:58.539878+00:00",
-      "last_seen": "2026-12-09T13:54:51.452781+00:00",
+      "last_seen": "2026-12-09T18:19:19.019634+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -26887,7 +28042,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:43.588201+00:00",
-      "last_seen": "2026-12-09T13:54:53.990162+00:00",
+      "last_seen": "2026-12-09T18:19:20.419482+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -27069,7 +28224,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:44.814649+00:00",
-      "last_seen": "2026-12-09T13:54:54.616641+00:00",
+      "last_seen": "2026-12-09T18:19:21.103143+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -27346,7 +28501,7 @@
         }
       },
       "first_seen": "2026-12-07T17:25:01.029520+00:00",
-      "last_seen": "2026-12-09T13:54:55.395647+00:00",
+      "last_seen": "2026-12-09T18:19:22.444969+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -27603,7 +28758,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:47.430504+00:00",
-      "last_seen": "2026-12-09T13:54:56.385193+00:00",
+      "last_seen": "2026-12-09T18:19:23.641029+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -27800,7 +28955,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:47.961044+00:00",
-      "last_seen": "2026-12-09T13:54:57.018769+00:00",
+      "last_seen": "2026-12-09T18:19:24.460154+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -28042,7 +29197,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:48.095306+00:00",
-      "last_seen": "2026-12-09T13:54:57.456271+00:00",
+      "last_seen": "2026-12-09T18:19:25.109942+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -28289,7 +29444,7 @@
         }
       },
       "first_seen": "2026-12-07T13:29:48.835450+00:00",
-      "last_seen": "2026-12-09T13:54:58.142001+00:00",
+      "last_seen": "2026-12-09T18:19:25.169712+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -28476,7 +29631,7 @@
         }
       },
       "first_seen": "2026-12-07T17:25:02.811858+00:00",
-      "last_seen": "2026-12-09T13:54:58.395912+00:00",
+      "last_seen": "2026-12-09T18:19:25.589191+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -28708,7 +29863,7 @@
         }
       },
       "first_seen": "2026-12-07T13:29:49.888938+00:00",
-      "last_seen": "2026-12-09T13:54:59.430222+00:00",
+      "last_seen": "2026-12-09T18:19:26.583920+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -28830,7 +29985,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:50.617877+00:00",
-      "last_seen": "2026-12-09T13:54:59.645855+00:00",
+      "last_seen": "2026-12-09T18:19:27.652262+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -28922,7 +30077,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-07T13:29:51.784261+00:00",
-      "last_seen": "2026-12-09T13:55:00.686362+00:00",
+      "last_seen": "2026-12-09T18:19:28.036762+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -29109,7 +30264,7 @@
         }
       },
       "first_seen": "2026-12-07T13:29:51.931576+00:00",
-      "last_seen": "2026-12-09T13:55:00.805079+00:00",
+      "last_seen": "2026-12-09T18:19:28.927520+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -29249,7 +30404,12 @@
               "code": "EAWinter21",
               "name": "21.1 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "EAWinter21": false
+          },
+          "regulation_code": "5663f5dd-a302-4764-98ff-43bd30f27e30",
+          "programme_sha256": "02ca73d658eb9f150934cace506e24f1a260abffc255d052624d5b212b207488"
         },
         {
           "code": "EAWinter5",
@@ -29266,7 +30426,12 @@
               "code": "EAWinter5",
               "name": "10 км"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "EAWinter5": false
+          },
+          "regulation_code": "5663f5dd-a302-4764-98ff-43bd30f27e30",
+          "programme_sha256": "02ca73d658eb9f150934cace506e24f1a260abffc255d052624d5b212b207488"
         },
         {
           "code": "EAWinterKids",
@@ -29283,12 +30448,17 @@
               "code": "EAWinterKids",
               "name": "Kids 800m"
             }
-          ]
+          ],
+          "registration_disabled": {
+            "EAWinterKids": false
+          },
+          "regulation_code": "5663f5dd-a302-4764-98ff-43bd30f27e30",
+          "programme_sha256": "02ca73d658eb9f150934cace506e24f1a260abffc255d052624d5b212b207488"
         }
       ],
       "changes": {},
       "first_seen": "2026-12-07T18:05:36.241564+00:00",
-      "last_seen": "2026-12-09T13:54:10.257814+00:00",
+      "last_seen": "2026-12-09T18:18:39.500268+00:00",
       "last_error": null
     }
   }
