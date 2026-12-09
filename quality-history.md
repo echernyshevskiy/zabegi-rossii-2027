@@ -5,6 +5,7 @@
 
 | День | Режим | Результат | Охват стартов | Ошибки источников | Очередь | Новых | Закрыто | Отклонено | Возраст старейшего, дни |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| [2026-12-10](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/48415128707) | manual / workflow_dispatch | partial | 153 / 153 | 0 / 201 | 372 | 0 | 0 | 10 | 6 |
 | [2026-12-10](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/48404573999) | manual / workflow_dispatch | partial | 153 / 153 | 0 / 201 | 372 | 0 | 3 | 10 | 6 |
 | [2026-12-09](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/48402810230) | manual / workflow_dispatch | partial | 150 / 150 | 8 / 198 | 375 | 0 | 0 | 10 | 5 |
 | [2026-12-09](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/48400475264) | manual / workflow_dispatch | partial | 150 / 150 | 8 / 198 | 375 | 0 | 0 | 10 | 5 |
@@ -44,7 +45,6 @@
 | [2026-12-07](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/47812373545) | manual / workflow_dispatch | complete | 113 / 139 | 0 / 139 | 38 | 0 | 4 | 3 | 3 |
 | [2026-12-07](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/47811735826) | manual / workflow_dispatch | partial | 113 / 139 | 2 / 139 | 42 | 4 | 11 | 3 | 3 |
 | [2026-12-07](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/47808983606) | manual / workflow_dispatch | partial | 113 / 139 | 2 / 129 | 49 | 14 | 14 | 3 | 3 |
-| [2026-12-07](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/47803392748) | manual / workflow_dispatch | partial | 87 / 139 | 2 / 98 | 49 | 0 | 0 | 3 | 3 |
 
 ## Текущая очередь по полям
 
@@ -63,20 +63,20 @@
 
 | Источник | Прогонов с ошибкой | Проверок |
 |---|---:|---:|
-| grut | 28 | 56 |
-| rules | 28 | 56 |
-| regulation-68 | 13 | 24 |
-| official-22 | 13 | 24 |
-| official-67 | 13 | 24 |
-| official-72 | 13 | 24 |
-| official-76 | 13 | 24 |
-| official-77 | 13 | 24 |
-| myrace-index | 6 | 54 |
-| toplist-114 | 5 | 39 |
-| tariffs-35 | 1 | 40 |
-| programme-79 | 1 | 38 |
-| watch-zelrun | 1 | 39 |
-| official-6 | 1 | 24 |
-| official-102 | 1 | 24 |
-| document-page-6 | 1 | 23 |
-| document-page-36 | 1 | 20 |
+| grut | 28 | 57 |
+| rules | 28 | 57 |
+| regulation-68 | 13 | 25 |
+| official-22 | 13 | 25 |
+| official-67 | 13 | 25 |
+| official-72 | 13 | 25 |
+| official-76 | 13 | 25 |
+| official-77 | 13 | 25 |
+| myrace-index | 6 | 55 |
+| toplist-114 | 5 | 40 |
+| tariffs-35 | 1 | 41 |
+| programme-79 | 1 | 39 |
+| watch-zelrun | 1 | 40 |
+| official-6 | 1 | 25 |
+| official-102 | 1 | 25 |
+| document-page-6 | 1 | 24 |
+| document-page-36 | 1 | 21 |
