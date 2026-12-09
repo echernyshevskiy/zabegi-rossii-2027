@@ -36,6 +36,7 @@ MAX_PAGES=30
 MAX_DOCUMENTS=120
 CLOUD_HOSTS={'disk.yandex.ru','disk.360.yandex.ru','downloader.disk.yandex.ru','cloud-api.yandex.net',
              'docs.google.com','drive.google.com','drive.usercontent.google.com','vk.com'}
+RR_HOSTS={'russiarunning.com','reg.russiarunning.com','events.run-rus.com'}
 
 
 class TemporaryDocumentError(ValueError):
@@ -48,7 +49,7 @@ def compact(text):
 
 def document_key(url):
     p=urlsplit(clean_url(url));host=p.hostname.removeprefix('www.')
-    if host in ('reg.russiarunning.com','events.run-rus.com'):
+    if host in RR_HOSTS:
         if match:=re.match(r'/file/([0-9a-f-]{36})/',p.path,re.I):return 'rr:'+match[1].casefold()
     if host in ('docs.google.com','drive.google.com'):
         if match:=re.search(r'/(?:document|file)/d/([\w-]+)',p.path):return 'google:'+match[1]
@@ -62,7 +63,8 @@ def allowed_url(url,hosts):
     p=urlsplit(clean_url(url));host=p.hostname
     ascii_host=host.encode('idna').decode('ascii')
     approved={h.encode('idna').decode('ascii') for h in hosts if h}
-    if (ascii_host not in approved and not any(ascii_host.endswith('.'+h.removeprefix('www.')) for h in approved)
+    reviewed_rr_alias=ascii_host in RR_HOSTS and bool(approved & RR_HOSTS)
+    if (ascii_host not in approved and not reviewed_rr_alias and not any(ascii_host.endswith('.'+h.removeprefix('www.')) for h in approved)
             and ascii_host not in CLOUD_HOSTS and not ascii_host.endswith('.yandex.net')
             and not ascii_host.endswith('.googleusercontent.com') and not ascii_host.endswith('.userapi.com')):
         raise ValueError('New document host requires review')
@@ -277,6 +279,14 @@ def meaningful_link_change(before,after,ignored):
     return {document_key(u) for u in before}-ignored != {document_key(u) for u in after}-ignored
 
 
+def confirmed_known_alias(url,current,reference,known):
+    key=document_key(url);before=reference.get(key,{});after=current.get(key,{})
+    return (urlsplit(url).hostname in RR_HOSTS and key.startswith('rr:') and key in known
+            and before.get('validation')==after.get('validation')=='valid'
+            and before.get('sha256') is not None and before['sha256']==after.get('sha256')
+            and before.get('url')!=url)
+
+
 def snapshots(report,baselines):
     definitions={s.key:s for s in configured_sources(baselines)};rows={}
     reviewed=reviewed_regulations()
@@ -397,7 +407,8 @@ def update(report,baselines,previous,decisions,*,loader=download):
         origins=deepcopy(old.get('origins',{}))
         for key,links in batch['origins'].items():
             before=origins.get(key)
-            if before is not None and set(before)-link_ignored!=set(links)-link_ignored:
+            before_keys={document_key(url) for url in before.values()} if before is not None else None
+            if before_keys is not None and before_keys-link_ignored!=set(links)-link_ignored:
                 changes.setdefault('links_changed',[]).append(dict(source=key,before=sorted(before.values()),after=sorted(links.values())))
             origins[key]=links
         for origin,before in old.get('origins',{}).items():
@@ -432,6 +443,7 @@ def update(report,baselines,previous,decisions,*,loader=download):
                 if property=='new_links':
                     values=[dict(v,validation=current.get(document_key(v['url']),{}).get('validation',v['validation'])) for v in values
                             if document_key(v['url']) not in ignored
+                            and not confirmed_known_alias(v['url'],current,reference,known)
                             and current.get(document_key(v['url']),{}).get('validation')!='out_of_scope'
                             and (document_key(v['url']) in current or any(
                                 document_key(v['url']) in links and origin not in batch['origins']
