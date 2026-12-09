@@ -1,4 +1,4 @@
-// Обновлять вместе с Logic.gs, Owner.gs, FastCodec.gs и FastStore.gs. Probe.gs сюда НЕ копировать.
+// Обновлять вместе с Logic.gs, Owner.gs, Join.gs, FastCodec.gs и FastStore.gs. Probe.gs сюда НЕ копировать.
 var TEAM_SHEETS = {
   people: ['Участники', ['Номер участника', 'Ник', 'Хеш ключа', 'Активен', 'Добавлен', 'Ключ выдан']],
   marks: ['Отметки', ['Номер старта', 'Номер участника', 'Тип', 'Номер дистанции', 'Изменено']],
@@ -42,7 +42,7 @@ function teamEnsureRows_(sheet, lastRow) {
 }
 function teamPeople_(book) {
   const rows = teamRows_(book, 'people').map((r, i) => ({ row: i + 2, id: r[0], nick: String(r[1]).trim(),
-    keyHash: r[2], active: r[3] === 'да' }));
+    keyHash: r[2], active: r[3] === 'да', status: r[3] }));
   const seen = new Set();
   for (const p of rows.filter(p => p.id !== '')) {
     if (!TeamCore.id(p.id) || seen.has(p.id)) TeamCore.fail('storage_unavailable');
@@ -202,8 +202,11 @@ function teamReadSheet_(key) {
     t.measure('recovery', () => teamRecover_(book));
     const people = t.measure('people', () => teamPeople_(book));
     if (key && (typeof key !== 'string' || !/^[a-f0-9]{64}$/.test(key))) TeamCore.fail('invalid_key');
-    const member = key ? TeamCore.authenticate(people, teamHash_(key, config.salt)) : null;
-    return t.finish(t.measure('snapshot', () => teamSnapshot_(book, people, member, { config })));
+    const member = key ? TeamCore.authenticate(people, teamHash_(key, config.salt), true) : null;
+    const pending = member && member.status === 'ожидает';
+    const result = t.measure('snapshot', () => teamSnapshot_(book, people, pending ? null : member, { config }));
+    if (pending) { result.me = { id: member.id, nick: member.nick, status: 'pending' }; result.own = []; }
+    return t.finish(result);
   }, t.timing);
 }
 function doGet(e) {
@@ -254,7 +257,8 @@ function doPost(e) {
     let body;
     try { body = JSON.parse(e.postData.contents); } catch (_) { TeamCore.fail('invalid_request'); }
     if ((!body || body.action !== 'proposal') && e.postData.contents.length > 4096) TeamCore.fail('invalid_request');
-    return teamReply_(body && body.action === 'wake' ? teamWake_(body) :
+    return teamReply_(body && body.action === 'join' ? teamJoin_(body) :
+      body && body.action === 'wake' ? teamWake_(body) :
       body && body.action === 'proposal' ? teamSubmitProposal_(body) : teamWrite_(body));
   } catch (error) { return teamReply_(teamError_(error)); }
 }

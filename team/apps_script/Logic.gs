@@ -10,6 +10,13 @@ var TeamCore = (function () {
     invalid_proposal: 'Проверьте поля заявки: название, место, дату в 2027 году и ссылку на источник.',
     proposals_not_configured: 'Приём заявок ещё не настроен. Сообщите владельцу календаря.',
     proposal_limit: 'Можно отправить не больше 10 заявок за час. Повторите позже.',
+    invalid_nick: 'Введите ник от 1 до 40 знаков без служебных символов и знака формулы в начале.',
+    nick_taken: 'Этот ник уже занят. Если это вы и вы потеряли ссылку — напишите владельцу в Telegram',
+    invalid_invitation: 'Приглашение недействительно или закрыто. Напишите владельцу в Telegram.',
+    join_pending_limit: 'Слишком много участников ожидают одобрения. Напишите владельцу в Telegram.',
+    join_rate_limit: 'Лимит вступлений за час достигнут. Повторите позже или напишите владельцу в Telegram.',
+    join_invitation_limit: 'По этому приглашению достигнут лимит вступлений. Попросите владельца создать новое.',
+    pending: 'Отметки станут общими после одобрения владельцем',
     invalid_request: 'Некорректный запрос.', invalid_key: 'Ссылка недействительна. Попросите новую у владельца.',
     inactive: 'Доступ отключён. Обратитесь к владельцу.', invalid_race: 'Такого забега нет в календаре.',
     invalid_distance: 'Такой дистанции нет у забега.', rate_limit: 'Слишком много записей. Подождите минуту.',
@@ -31,9 +38,13 @@ var TeamCore = (function () {
     return { requestId: value.requestId, raceId: value.raceId, kind: value.kind,
       state: value.state, distanceId: value.kind === 'купил' ? value.distanceId : null };
   }
-  function authenticate(participants, keyHash) {
+  function authenticate(participants, keyHash, allowPending) {
     const matches = participants.filter(p => p.keyHash && p.keyHash === keyHash);
     if (matches.length !== 1 || !id(matches[0].id)) fail('invalid_key');
+    if (matches[0].status === 'ожидает') {
+      if (allowPending) return matches[0];
+      fail('pending');
+    }
     if (!matches[0].active) fail('inactive');
     return matches[0];
   }

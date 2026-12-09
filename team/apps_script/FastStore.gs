@@ -68,8 +68,11 @@ function teamFastRead_(key) {
   const t=teamTiming_(),config=t.measure('config',teamConfig_),properties=teamProps_().getProperties();
   if(!teamFastMeta_(properties).active)TeamCore.fail('not_configured');
   if(key&&(typeof key!=='string'||!/^[a-f0-9]{64}$/.test(key)))TeamCore.fail('invalid_key');
-  const env=teamFastEnv_(config,properties,t),member=key?TeamCore.authenticate(env.people,teamHash_(key,config.salt)):null;
-  return t.finish(teamFastSnapshot_(properties,config,env,member,t));
+  const env=teamFastEnv_(config,properties,t),member=key?TeamCore.authenticate(env.people,teamHash_(key,config.salt),true):null;
+  const pending=member&&member.status==='ожидает';
+  const result=teamFastSnapshot_(properties,config,env,pending?null:member,t);
+  if(pending){result.me={id:member.id,nick:member.nick,status:'pending'};result.own=[];}
+  return t.finish(result);
 }
 function teamFastWrite_(value) {
   const request=TeamCore.request(value),t=teamTiming_(),config=t.measure('config',teamConfig_),p=teamProps_();

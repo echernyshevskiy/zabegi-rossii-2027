@@ -34,7 +34,7 @@ function setupTeam() {
       if (type === 'people') {
         protection.setUnprotectedRanges([sheet.getRange(2, 2, count, 1), sheet.getRange(2, 4, count, 1)]);
         sheet.getRange(2, 4, count, 1).setDataValidation(SpreadsheetApp.newDataValidation()
-          .requireValueInList(['да', 'нет'], true).setAllowInvalid(false).build());
+          .requireValueInList(['да', 'нет', 'ожидает'], true).setAllowInvalid(false).build());
         sheet.getRange(2, 5, count, 2).setNumberFormat('dd.mm.yyyy hh:mm:ss');
       } else if (type === 'points') {
         protection.setUnprotectedRanges([sheet.getRange(2, 1, count, headers.length)]);
@@ -68,6 +68,11 @@ function setupTeam() {
 }
 function onOpen() {
   SpreadsheetApp.getUi().createMenu('Забеги').addItem('Выдать ссылку', 'issueTeamLink')
+    .addItem('Создать ссылку-приглашение', 'createTeamInvitation')
+    .addItem('Закрыть приглашение', 'closeTeamInvitation')
+    .addItem('Проверить вступление тестовым участником', 'runTeamJoinAcceptance')
+    .addItem('Одобрить выбранных', 'approveSelectedTeamParticipants')
+    .addItem('Настроить уведомления о вступлении', 'setupTeamJoinNotifications')
     .addItem('Включить доступ участнику', 'enableTeamParticipant')
     .addItem('Отключить доступ участнику', 'disableTeamParticipant')
     .addItem('Включить быстрое хранилище', 'enableTeamFastStore')
@@ -154,12 +159,13 @@ function issueTeamLink() {
     const sheet = range.getSheet();
     const row = range.getRow();
     const data = sheet.getRange(row, 1, 1, 6).getValues()[0];
-    const nick = String(data[1]).trim();
-    if (!nick || nick.length > 40 || /[\x00-\x1f]/.test(nick) || sheet.getRange(row, 2).getFormula()) {
+    const nick = teamJoinNick_(String(data[1]));
+    if (sheet.getRange(row, 2).getFormula()) {
       throw new Error('Введите ник обычным текстом: от 1 до 40 символов.');
     }
-    if (data[3] && data[3] !== 'да') throw new Error('Сначала поставьте «да» в колонке «Активен».');
+    if (data[3] && !['да', 'ожидает'].includes(data[3])) throw new Error('Сначала поставьте «да» в колонке «Активен».');
     const people = teamPeople_(book);
+    teamJoinUnique_(people, nick, row);
     let id = data[0];
     if (!id) {
       id = Math.max(Number(teamProps_().getProperty('TEAM_NEXT_PARTICIPANT_ID')) || 1,
@@ -171,7 +177,7 @@ function issueTeamLink() {
     if (!/^https:\/\/[^\s?#]+\/$/.test(site)) throw new Error('TEAM_SITE_URL должен быть HTTPS-адресом календаря без # и параметров, с / на конце.');
     const key = (Utilities.getUuid() + Utilities.getUuid()).replaceAll('-', '').toLowerCase();
     const now = new Date();
-    sheet.getRange(row, 1, 1, 6).setValues([[id, nick, teamHash_(key, config.salt), 'да', data[4] || now, now]]);
+    sheet.getRange(row, 1, 1, 6).setValues([[id, nick, teamHash_(key, config.salt), data[3] === 'ожидает' ? 'ожидает' : 'да', data[4] || now, now]]);
     SpreadsheetApp.flush();
     teamInvalidate_();
     return site + '#key=' + key;
