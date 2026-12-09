@@ -48,15 +48,95 @@ function teamFastEnv_(config,properties,t) {
   }
   return {people:people.rows,points:points.rows,getBook,version};
 }
-function teamFastHistory_(id,archive,getBook,t) {
-  const key='fast:history:'+id+':'+archive;
-  let rows=teamGetCache_(key);
-  if(!Array.isArray(rows)) {
-    rows=t.measure('history',()=>teamJournal_(getBook()).filter(e=>e.participantId===id&&e.status==='готово'));
-    teamPutCache_(key,rows,21600);
-  }
-  return rows;
+// Компактные квитанции: [requestId, точный отпечаток, время принятия, два бита ответа].
+var TEAM_REQUEST_AGE=24*3600000;
+function teamRequestTime_(id) {
+  if(!/^[a-f0-9]{8}-[a-f0-9]{4}-7[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(id))return null;
+  return parseInt(id.slice(0,8)+id.slice(9,13),16);
 }
+function teamRequestFresh_(request,now,known) {
+  const stamp=teamRequestTime_(request.requestId);
+  if(stamp!==null){
+    if(stamp>now+300000)TeamCore.fail('request_clock');
+    if(now-stamp>TEAM_REQUEST_AGE)TeamCore.fail('request_expired');
+  }else if(!known||now-known.at>TEAM_REQUEST_AGE)TeamCore.fail('request_expired');
+}
+function teamHistoryKeep_(entry,now) {
+  const stamp=teamRequestTime_(entry.requestId);
+  return now-entry.at<60000||now-(stamp===null?entry.at:stamp)<=TEAM_REQUEST_AGE;
+}
+function teamHistoryTuple_(entry) {
+  if(entry.fingerprint!==TeamCore.fingerprint(entry))TeamCore.fail('storage_unavailable');
+  return [entry.requestId,entry.raceId.toString(36)+'.'+(entry.distanceId||0).toString(36)+'.'+(entry.state==='поставить'?1:0),
+    entry.at,(entry.changed?1:0)+(entry.validation==='по каталогу'?2:0)];
+}
+function teamHistoryEntry_(tuple,id) {
+  if(!Array.isArray(tuple)||tuple.length!==4||typeof tuple[0]!=='string'||!/^[a-zA-Z0-9-]{16,80}$/.test(tuple[0])||
+    typeof tuple[1]!=='string'||!Number.isSafeInteger(tuple[2])||tuple[2]<0||![0,1,2,3].includes(tuple[3]))throw Error('cache');
+  const match=tuple[1].match(/^([0-9a-z]+)\.([0-9a-z]+)\.([01])$/);if(!match)throw Error('cache');
+  const raceId=parseInt(match[1],36),distance=parseInt(match[2],36);
+  if(!TeamCore.id(raceId)||!Number.isSafeInteger(distance)||distance<0||raceId.toString(36)!==match[1]||distance.toString(36)!==match[2])throw Error('cache');
+  const entry={requestId:tuple[0],raceId,participantId:id,kind:distance?'купил':'хочу',distanceId:distance||null,
+    state:match[3]==='1'?'поставить':'снять',at:tuple[2],changed:Boolean(tuple[3]&1),
+    validation:tuple[3]&2?'по каталогу':'по формату',status:'готово'};
+  entry.fingerprint=TeamCore.fingerprint(entry);return entry;
+}
+function teamHistoryKey_(id,archive){return 'fh2:'+id+':'+archive;}
+function teamHistoryDrop_(id,archive,partsOnly) {
+  try{
+    const cache=CacheService.getScriptCache(),key=teamHistoryKey_(id,archive),m=partsOnly||JSON.parse(cache.get(key)||'null');
+    if(!m||m.v!==2||!Number.isInteger(m.n)||m.n<1||m.n>800||!/^[a-f0-9-]{36}$/.test(m.g))return;
+    cache.removeAll([...Array.from({length:m.n},(_,i)=>key+':'+m.g+':'+i),...(partsOnly?[]:[key])]);
+  }catch{}
+}
+function teamHistoryPrime_(id,archive,rows,now) {
+  try{
+    const unique=new Map();
+    for(const e of rows)if(e.participantId===id&&e.status==='готово'&&teamHistoryKeep_(e,now)){
+      const tuple=teamHistoryTuple_(e),old=unique.get(e.requestId);
+      if(old&&JSON.stringify(old)!==JSON.stringify(tuple))TeamCore.fail('storage_unavailable');unique.set(e.requestId,tuple);
+    }
+    const parts=[];let group=[],size=2;
+    for(const tuple of unique.values()){
+      const length=JSON.stringify(tuple).length+1;
+      if(size+length>28000){parts.push(JSON.stringify(group));group=[];size=2;}
+      group.push(tuple);size+=length;
+    }
+    if(group.length||!parts.length)parts.push(JSON.stringify(group));
+    if(parts.length>800)return false;
+    const cache=CacheService.getScriptCache(),key=teamHistoryKey_(id,archive),generation=Utilities.getUuid();
+    let prior;try{prior=JSON.parse(cache.get(key)||'null');}catch{}
+    const values=Object.fromEntries(parts.map((value,index)=>[key+':'+generation+':'+index,value]));
+    cache.putAll(values,21600);
+    // Манифест публикуется последним; поколения исключают смешение параллельных загрузок.
+    cache.put(key,JSON.stringify({v:2,g:generation,n:parts.length,count:unique.size,at:now,
+      hash:teamHash_(parts.join(''),'history-v2')}),21600);
+    if(prior)teamHistoryDrop_(id,archive,prior);
+    return true;
+  }catch{return false;}
+}
+function teamHistoryCached_(id,archive,now) {
+  try{
+    const cache=CacheService.getScriptCache(),key=teamHistoryKey_(id,archive),m=JSON.parse(cache.get(key)||'null');
+    if(!m||m.v!==2||!Number.isInteger(m.n)||m.n<1||m.n>800||!Number.isInteger(m.count)||m.count<0||
+      !Number.isSafeInteger(m.at)||m.at>now||now-m.at>=21600000||!/^[a-f0-9-]{36}$/.test(m.g))return null;
+    const keys=Array.from({length:m.n},(_,i)=>key+':'+m.g+':'+i),values=cache.getAll(keys);
+    const parts=keys.map(k=>values[k]);
+    if(parts.some(p=>typeof p!=='string'||p.length>28000)||teamHash_(parts.join(''),'history-v2')!==m.hash)return null;
+    const tuples=parts.flatMap(p=>{const a=JSON.parse(p);if(!Array.isArray(a))throw Error('cache');return a;});
+    if(tuples.length!==m.count||new Set(tuples.map(t=>t[0])).size!==tuples.length)return null;
+    return tuples.map(t=>teamHistoryEntry_(t,id)).filter(e=>teamHistoryKeep_(e,now));
+  }catch{return null;}
+}
+function teamFastHistory_(id,archive,getBook,t) {
+  const now=Date.now(),cached=t.measure('historyCache',()=>teamHistoryCached_(id,archive,now));
+  t.timing.historyHit=cached===null?0:1;
+  if(cached!==null)return cached;
+  const rows=t.measure('history',()=>teamJournal_(getBook()).filter(e=>e.participantId===id&&e.status==='готово'));
+  teamHistoryPrime_(id,archive,rows,now);
+  return rows.filter(e=>teamHistoryKeep_(e,now));
+}
+
 function teamFastSnapshot_(properties,config,env,member,t) {
   const marks=t.measure('fastRead',()=>teamFastRecords_(properties).flatMap(item=>item.record.marks));
   const shared=t.measure('summary',()=>TeamCore.summary(env.people,marks,env.points,Boolean(member),config.publicDetails));
@@ -74,14 +154,17 @@ function teamFastRead_(key) {
   if(pending){result.me={id:member.id,nick:member.nick,status:'pending'};result.own=[];}
   return t.finish(result);
 }
-function teamFastWrite_(value) {
-  const request=TeamCore.request(value),t=teamTiming_(),config=t.measure('config',teamConfig_),p=teamProps_();
+function teamFastWrite_(value,trace) {
+  const request=TeamCore.request(value),t=teamTiming_(trace),config=t.measure('config',teamConfig_),p=teamProps_();
   const before=p.getProperties();if(!teamFastMeta_(before).active)TeamCore.fail('not_configured');
   const env=teamFastEnv_(config,before,t),member=TeamCore.authenticate(env.people,teamHash_(value.key,config.salt));
   const previous=teamFastRecord_(before,member.id);
   // При тёплом кэше это не читает таблицу. Потеря кэша не разрешает исполнить старый запрос заново.
+  if(teamRequestTime_(request.requestId)!==null)teamRequestFresh_(request,Date.now(),null);
   const history=teamFastHistory_(member.id,previous.archive,env.getBook,t);
-  const seen=[...history,...previous.logs].some(e=>e.requestId===request.requestId);
+  const known=[...history,...previous.logs].find(e=>e.requestId===request.requestId);
+  teamRequestFresh_(request,Date.now(),known);
+  const seen=Boolean(known);
   const catalog=seen?null:t.measure('catalog',()=>teamCatalog_(config,Date.now()));
   const outcome=teamLocked_(function(){
     const properties=p.getProperties();
@@ -96,6 +179,7 @@ function teamFastWrite_(value) {
       byRequest.set(entry.requestId,entry);
     }
     // Между копированием и очисткой одна команда может быть и в архиве, и в очереди.
+    teamRequestFresh_(request,Date.now(),byRequest.get(request.requestId));
     const planned=TeamCore.plan(request,member,record.marks,[...byRequest.values()],catalog,Date.now());
     if(!planned.duplicate){
       const nextMarks=planned.entry.changed?TeamCore.apply(record.marks,planned.entry):record.marks;
@@ -107,7 +191,7 @@ function teamFastWrite_(value) {
       if(used>350000){record.peak=Math.max(record.peak||0,used);encoded=TeamFastCodec.encode(record);next={...properties,[TEAM_FAST_PREFIX+member.id]:encoded};}
       if(TeamFastCodec.usage(next)>TeamFastCodec.hardLimit)TeamCore.fail('fast_full');
       // Единственная долговечная фиксация API-записи: состояние и журнал не расходятся.
-      t.measure('commit',()=>p.setProperty(TEAM_FAST_PREFIX+member.id,encoded));
+      t.measure('commit',()=>p.setProperty(TEAM_FAST_PREFIX+member.id,encoded));teamTracePhase_(trace,3);
       properties[TEAM_FAST_PREFIX+member.id]=encoded;
     }
     return {properties,entry:planned.entry,duplicate:planned.duplicate};
@@ -179,6 +263,8 @@ function teamFastSync_(maintenance) {
     const verified=teamJournal_(book),verifiedMap=new Map(verified.map(e=>[key(e),e]));
     for(const entry of entries){const v=verifiedMap.get(key(entry));if(!teamFastJournalMatches_(v,entry))TeamCore.fail('storage_unavailable');}
     if(teamFastCanonical_(teamMarks_(book))!==teamFastCanonical_(marks))TeamCore.fail('storage_unavailable');
+    // Кэширование вынесено из блокировки API; версия архива изменится после сверки.
+    for(const {id,record} of records)if(record.logs.length)teamHistoryPrime_(id,record.archive+1,verified,Date.now());
     const copied=new Set(entries.map(key));
     teamLocked_(function(){
       const lease=JSON.parse(p.getProperty('TEAM_FAST_SYNC_LEASE')||'null');if(lease?.token!==token)TeamCore.fail('busy');
@@ -190,11 +276,12 @@ function teamFastSync_(maintenance) {
           record.logs=remaining;record.archive++;record.rev++;
           const encoded=TeamFastCodec.encode(record);
           p.setProperty(TEAM_FAST_PREFIX+id,encoded);current[TEAM_FAST_PREFIX+id]=encoded;
-          teamPutCache_('fast:history:'+id+':'+record.archive,verified.filter(e=>e.participantId===id&&e.status==='готово'),21600);
+
         }
       }
       const meta=teamFastMeta_(current);meta.lastSyncAt=Date.now();p.setProperty('TEAM_FAST_META',JSON.stringify(meta));
     });
+    for(const {id,record} of records)if(record.logs.length)teamHistoryDrop_(id,record.archive);
     teamFastStatus_(book,p.getProperties());SpreadsheetApp.flush();
     return {marks:marks.length,journalCopied:entries.length};
   }finally{
@@ -231,7 +318,7 @@ function enableTeamFastStore(){
     try{
       teamRecover_(book);const people=teamPeople_(book),marks=teamMarks_(book),journal=teamJournal_(book);
       const records={},ids=new Set([...people.filter(x=>TeamCore.id(x.id)).map(x=>x.id),...marks.map(x=>x.participantId)]);
-      for(const id of ids){if(!TeamCore.id(id))TeamCore.fail('storage_unavailable');records[TEAM_FAST_PREFIX+id]=TeamFastCodec.encode({rev:1,archive:1,marks:marks.filter(m=>m.participantId===id),logs:[]});}
+      for(const id of ids){if(!TeamCore.id(id))TeamCore.fail('storage_unavailable');records[TEAM_FAST_PREFIX+id]=TeamFastCodec.encode({rev:1,archive:properties[TEAM_FAST_PREFIX+id]?teamFastRecord_(properties,id).archive+1:1,marks:marks.filter(m=>m.participantId===id),logs:[]});}
       const next={...p.getProperties()};for(const k of Object.keys(next))if(k.startsWith(TEAM_FAST_PREFIX))delete next[k];Object.assign(next,records);
       if(TeamFastCodec.usage(next)+20000>TeamFastCodec.hardLimit)TeamCore.fail('fast_full');
       const decoded=teamFastRecords_(next).flatMap(x=>x.record.marks);
@@ -244,7 +331,7 @@ function enableTeamFastStore(){
       p.setProperties(records);
       if(teamFastCanonical_(teamFastRecords_(p.getProperties()).flatMap(x=>x.record.marks))!==teamFastCanonical_(marks))TeamCore.fail('storage_unavailable');
       p.setProperty('TEAM_FAST_META',JSON.stringify({version:1,active:true,createdAt:Date.now(),lastSyncAt:Date.now()}));
-      for(const id of ids)teamPutCache_('fast:history:'+id+':1',journal.filter(e=>e.participantId===id&&e.status==='готово'),21600);
+      for(const id of ids)teamHistoryPrime_(id,teamFastRecord_(next,id).archive,journal,Date.now());
       teamSheet_(book,'marks').getRange(1,7).setValue('Только для просмотра. Правки здесь не влияют на сайт');
       SpreadsheetApp.flush();teamInvalidate_();p.setProperty('TEAM_STORE','fast');
       return 'Быстрый режим включён. Перенесено отметок: '+marks.length+'. Количества и состав совпали. Листы обновляются по минутному расписанию.';

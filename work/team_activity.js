@@ -77,9 +77,13 @@ const TeamRead=(()=>{
     });
     return {races,me,own,supportPoints,writable:privateRead&&Array.isArray(data.own)};
   }
+  function timeUuid(time,random) {
+    const stamp=Math.floor(time).toString(16).padStart(12,'0');
+    return stamp.slice(0,8)+'-'+stamp.slice(8)+'-7'+random.slice(15,18)+random.slice(18);
+  }
   function create(options) {
-    const {endpoint,storage,location,history,fetch:fetcher,onChange=()=>{},now=Date.now,
-      setTimer=setTimeout,clearTimer=clearTimeout,Controller=AbortController,uuid=()=>crypto.randomUUID(),diagnostics=null,onRequest=()=>{}}=options;
+    const {endpoint,storage,location,history,fetch:fetcher,onChange=()=>{},now=Date.now,clock=()=>typeof performance==='undefined'?now():performance.now(),
+      setTimer=setTimeout,clearTimer=clearTimeout,Controller=AbortController,uuid=()=>timeUuid(now(),crypto.randomUUID()),diagnostics=null,onRequest=()=>{}}=options;
     let key=null,intro=false,persistent=true,phase='idle',snapshot=null,accessError='',generation=0,pending=null,controller=null;
     let own=[],memberId=null,writing=false,cached=false,syncError='';
     let proposal={status:'idle',message:'',retryable:false},proposalOperation=null;
@@ -163,7 +167,7 @@ const TeamRead=(()=>{
     }
     function settle(op,success) {for (const resolve of op.waiters.splice(0)) resolve(success);}
     function finishMeasurement(op,result,timing) {
-      if (op.measurement) diagnostics.finish(op.measurement,{result,timing});
+      if (op.measurement) diagnostics.finish(op.measurement,{result,timing,details:op.details});
       op.measurement=null;
     }
     function cancelOperations() {
@@ -293,6 +297,7 @@ const TeamRead=(()=>{
       else schedule(operation);
       return promise;
     }
+    function traceId(id){let n=2166136261;for(const c of id)n=Math.imul(n^c.charCodeAt(0),16777619);return n>>>0;}
     async function sendOperation(operation) {
       const name=token(operation.mark);
       if (operations.get(name)!==operation||operation.running||operation.status==='error'||!key||writing||pending||phase!=='ready') return;
@@ -304,24 +309,36 @@ const TeamRead=(()=>{
       const epoch=generation,sentRevision=operation.revision;
       if (!operation.body) operation.body=JSON.stringify({protocol:'team-marks-v1',key,requestId:uuid(),...operation.mark});
       const request=JSON.parse(operation.body),activeController=new Controller();operation.controller=activeController;
-      const timer=setTimer(()=>activeController.abort(),20000);
-      let success=false,again=false,fallback=false,timing;
+      const sentAt=clock(),deadline=sentAt+20000;
+      const details=operation.details={attempts:0,inFlightPeak:0,httpStatus:-1,failure:0,fetchMs:0,parseMs:0,phase:0,
+        timerLagMs:-1,busyReplies:0,serverError:0,trace:traceId(request.requestId),traceAt:request.requestId[14]==='7'?Math.floor(parseInt(request.requestId.slice(0,8)+request.requestId.slice(9,13),16)/1000):-1};
+      const active=[...operations.values()].filter(op=>op.running);
+      for(const op of active)if(op.details)op.details.inFlightPeak=Math.max(op.details.inFlightPeak,active.length);
+      const timer=setTimer(()=>{details.failure=1;details.timerLagMs=Math.max(0,clock()-deadline);activeController.abort();},20000);
+      let success=false,again=false,fallback=false,timing,phaseStarted=clock();
       notify();
       try {
         let data;
         for (let attempt=0;;attempt++) {
           if (activeController.signal.aborted) throw Error('abort');
-          requestStarted();
+          timing=undefined;details.httpStatus=-1;details.serverError=0;
+          requestStarted();details.attempts++;details.phase=1;const fetchStart=phaseStarted=clock();
           const response=await fetcher(endpoint,{method:'POST',mode:'cors',credentials:'omit',redirect:'follow',cache:'no-store',
             headers:{'Content-Type':'text/plain;charset=UTF-8'},body:operation.body,signal:activeController.signal});
-          if (!response.ok) throw Error('http');
-          data=await response.json();
+          details.fetchMs+=Math.max(0,clock()-fetchStart);details.httpStatus=response.status??(response.ok?200:0);details.phase=2;phaseStarted=clock();
+          if(activeController.signal.aborted)throw Error('abort');
+          if (!response.ok) {details.failure=3;throw Error('http');}
+          details.phase=2;const parseStart=phaseStarted=clock();
+          try{data=await response.json();}catch(e){if(!details.failure)details.failure=4;throw e;}
+          details.parseMs+=Math.max(0,clock()-parseStart);timing=data?.timing;details.phase=3;
+          if(activeController.signal.aborted)throw Error('abort');
+          details.serverError=['busy','rate_limit','request_expired','request_clock','inactive','invalid_key','invalid_race','invalid_distance','request_conflict','storage_unavailable','fast_full','fast_backlog'].indexOf(data?.error)+1;
           if (epoch!==generation||operations.get(name)!==operation) return;
           // Только явный отказ busy: не более двух повторов с тем же телом/UUID.
           // Задержки входят в общий дедлайн 20 секунд; сетевой сбой сам не повторяется.
           if (data?.protocol==='team-marks-v1'&&data.ok===false&&data.error==='busy'&&attempt<2) {
-            operation.message='Хранилище занято. Ждём сохранения…';notify();
-            await waitForBusy(activeController.signal,500*(attempt+1));
+            details.busyReplies++;operation.message='Хранилище занято. Ждём сохранения…';notify();
+            details.phase=5;await waitForBusy(activeController.signal,500*(attempt+1));
             operation.message='Сохраняется…';
             continue;
           }
@@ -330,7 +347,8 @@ const TeamRead=(()=>{
         if (data?.ok===false&&['invalid_key','inactive'].includes(data.error)) {revoke(data.error);fallback=true;}
         else {
           if (!data?.ok) {
-            const storageMessages={busy:'Хранилище занято. Не удалось сохранить; нажмите «Повторить».',mark_limit:'Достигнут предел 150 отметок. Снимите ненужную отметку и нажмите «Повторить».',
+            details.failure=6;
+            const storageMessages={request_expired:'Запрос устарел. Обновите страницу, проверьте отметку и нажмите её заново.',request_clock:'Проверьте дату и время устройства, затем обновите страницу.',busy:'Хранилище занято. Не удалось сохранить; нажмите «Повторить».',mark_limit:'Достигнут предел 150 отметок. Снимите ненужную отметку и нажмите «Повторить».',
               fast_backlog:'Журнал ожидает переноса в таблицу. Подождите минуту и нажмите «Повторить».',
               fast_full:'Быстрое хранилище заполнено. Сообщите владельцу: доступен возврат в режим таблицы.'};
             operation.message=storageMessages[data?.error]||(data?.error==='rate_limit'?'Не удалось сохранить. Подождите минуту и повторите.':
@@ -338,18 +356,21 @@ const TeamRead=(()=>{
             throw Error('rejected');
           }
           const receipt=data.receipt;
-          if (!receipt||['requestId','raceId','kind','distanceId','state'].some(field=>receipt[field]!==request[field])) throw Error('receipt');
+          if (!receipt||['requestId','raceId','kind','distanceId','state'].some(field=>receipt[field]!==request[field])) {details.failure=5;throw Error('receipt');}
           accept(data,true);timing=data.timing;
           const present=own.some(mark=>token(mark)===name);
           confirmedPins.set(name,{...operation.mark,state:present?'поставить':'снять'});
           // Если во время запроса желание изменилось, отправляется только последнее состояние.
           again=(operation.revision!==sentRevision||operation.mark.state!==request.state)&&
             (operation.mark.state==='поставить')!==present;
-          operation.body=null;success=true;
+          operation.body=null;success=true;details.phase=4;
           if (!again) operations.delete(name);
         }
       } catch {
         if (epoch!==generation||operations.get(name)!==operation) return;
+        if(details.phase===1)details.fetchMs+=Math.max(0,clock()-phaseStarted);
+        if(details.phase===2)details.parseMs+=Math.max(0,clock()-phaseStarted);
+        if(!details.failure)details.failure=activeController.signal.aborted?1:2;
         operation.status='error';
         if (!operation.message||operation.message==='Сохраняется…') operation.message='Не удалось сохранить. Ответ не подтверждён; нажмите «Повторить».';
       } finally {
