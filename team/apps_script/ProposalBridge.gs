@@ -11,9 +11,46 @@ function teamProposalGitHub_(config, method, path, data) {
   const options = {method, muteHttpExceptions:true, followRedirects:false,
     headers:{Authorization:'Bearer '+config.token, Accept:'application/vnd.github+json', 'X-GitHub-Api-Version':'2022-11-28'}};
   if (data !== undefined) { options.contentType='application/json';options.payload=JSON.stringify(data); }
-  const response=UrlFetchApp.fetch('https://api.github.com/repos/'+config.repo+path,options);
-  if (response.getResponseCode()<200 || response.getResponseCode()>=300) throw Error('GitHub HTTP '+response.getResponseCode());
-  return JSON.parse(response.getContentText());
+  let response;
+  try { response=UrlFetchApp.fetch('https://api.github.com/repos/'+config.repo+path,options); }
+  catch (_) { const e=Error('Не выполнен запрос GitHub');e.bridgeCode='fetch_failed';throw e; }
+  const status=response.getResponseCode();
+  if (status<200 || status>=300) {
+    const e=Error('GitHub HTTP '+status);e.bridgeCode='github_http';e.httpStatus=status;throw e;
+  }
+  try { return JSON.parse(response.getContentText()); }
+  catch (_) { const e=Error('Неверный ответ GitHub');e.bridgeCode='invalid_json';throw e; }
+}
+function teamProposalBridgeDiagnostic_(stage,error) {
+  const labels={validate:'проверка полей заявки',list:'чтение Issues',create:'создание Issue',save:'сохранение ссылки в таблице',status:'обновление статуса',match:'сопоставление заявки с Issue'};
+  const prefix='Этап: '+(labels[stage]||'синхронизация')+'. ';
+  if (error && error.bridgeCode==='github_http') {
+    const hints={401:'Токен недействителен или истёк. Замените TEAM_GITHUB_TOKEN.',
+      403:'Проверьте Issues: Read and write, доступ токена к этому репозиторию и ограничения GitHub.',
+      404:'Проверьте TEAM_GITHUB_REPO и выбранный репозиторий в настройках токена.',
+      410:'Проверьте, включены ли Issues в репозитории.',
+      422:'GitHub отклонил поля запроса. Требуется проверка интеграции.',
+      429:'Ограничение частоты GitHub. Сохраните заявку и повторите позже.'};
+    const status=Number(error.httpStatus);
+    return prefix+'GitHub HTTP '+(Number.isInteger(status)?status:'?')+'. '+(hints[status]||'GitHub не выполнил запрос. Повторите позже.');
+  }
+  if (error && error.bridgeCode==='fetch_failed') return prefix+'Не выполнен внешний запрос. Проверьте разрешения Apps Script на внешние запросы и повторите позже.';
+  if (error && error.bridgeCode==='invalid_json') return prefix+'GitHub вернул ответ неизвестного формата.';
+  if (stage==='validate') return prefix+'Проверьте номер заявки, название, место, дату с 2027, полную ссылку и тип забега.';
+  if (stage==='save' || stage==='status') return prefix+'Проверьте доступ к таблице и повторите; существующий Issue будет найден без создания дубля.';
+  if (stage==='match') return prefix+'Проверьте дубли, автора или изменение заявки после первой отправки.';
+  return prefix+'Не удалось завершить действие. Заявка сохранена; повторите позже.';
+}
+function diagnoseTeamProposalBridge() {
+  const config=teamProposalBridgeConfig_();
+  let stage='list';
+  try {
+    const repo=teamProposalGitHub_(config,'get','');
+    if (repo.full_name!==config.repo || !repo.has_issues) throw Error('Issues недоступны');
+    teamProposalGitHub_(config,'get','/issues?state=all&per_page=1');
+    const message='Репозиторий и чтение Issues доступны. Право создания не проверялось: тестовый Issue не создавался. Запустите syncTeamProposalIssues для реальной заявки.';
+    console.log(message);return message;
+  } catch (error) { const message=teamProposalBridgeDiagnostic_(stage,error);console.log(message);return message; }
 }
 function teamProposalBridgeSheet_(book) {
   const sheet=book.getSheetByName('GitHub заявок') || book.insertSheet('GitHub заявок');
@@ -72,11 +109,12 @@ function syncTeamProposalIssues() {
     for (let i=0;i<rows.length && handled<10;i++) {
       const row=rows[i];
       if (!['Новое','На проверке'].includes(row[10])) continue;
-      let item, target=saved.findIndex(v=>v[0]===row[0]);
+      let item, stage='validate', target=saved.findIndex(v=>v[0]===row[0]);
       if (target<0) { target=saved.length;saved.push([row[0],'','','','','','']); }
       try {
         item=teamProposalPayload_(row);
         if (saved[target][1]===item.digest && saved[target][2]) {
+          stage='status';
           if (row[10]==='Новое') teamProposalMarkReview_(sheet,i+2,item.id);
           if (saved[target][4]!=='В очереди GitHub') {
             saved[target][4]='В очереди GitHub';saved[target][5]=new Date();saved[target][6]='';
@@ -87,6 +125,7 @@ function syncTeamProposalIssues() {
         handled++;
         // Полный список, а не поисковый индекс GitHub: восстановление после потери ответа POST.
         if (!index) {
+          stage='list';
           index=[];
           for (let page=1;;page++) {
             const batch=teamProposalGitHub_(config,'get','/issues?state=all&per_page=100&page='+page);
@@ -96,6 +135,7 @@ function syncTeamProposalIssues() {
           }
         }
         const prefix='<!-- race-proposal:v1 '+item.id+' ';
+        stage='match';
         const matches=index.filter(v=>(v.body||'').startsWith(prefix));
         if (matches.length>1) throw Error('Два Issues с одним номером заявки');
         let issue=matches[0];
@@ -103,21 +143,25 @@ function syncTeamProposalIssues() {
         // Изменённую заявку не переписываем поверх уже проведённого разбора.
         if (issue && !issue.body.startsWith(item.marker)) throw Error('Заявка изменена после отправки: проверьте Issue #'+issue.number);
         if (!issue) {
+          stage='create';
           issue=teamProposalGitHub_(config,'post','/issues',{title:item.title,body:item.body});
           if (!Number.isInteger(issue.number) || issue.number<=0 || issue.html_url!=='https://github.com/'+config.repo+'/issues/'+issue.number) throw Error('Некорректный ответ GitHub');
           index.push(issue);
         }
         saved[target]=[item.id,item.digest,issue.number,issue.html_url,'В очереди GitHub',new Date(),''];
+        stage='save';
         teamEnsureRows_(tracker,target+2);tracker.getRange(target+2,1,1,7).setValues([saved[target]]);SpreadsheetApp.flush();
         // Статус может быть изменён владельцем, пока выполнялся HTTP: перечитываем его.
-        teamProposalMarkReview_(sheet,i+2,item.id);
+        stage='status';teamProposalMarkReview_(sheet,i+2,item.id);
       } catch (error) {
         errors++;
         // Ответы GitHub/исключения fetch не пишем: они могут содержать конфиденциальные данные.
-        saved[target][4]='Нужен повтор';saved[target][5]=new Date();saved[target][6]='Не удалось передать. Проверьте доступ GitHub и журнал выполнения; заявка сохранена.';
+        const diagnostic=teamProposalBridgeDiagnostic_(stage,error);
+        console.log(diagnostic);
+        saved[target][4]='Нужен повтор';saved[target][5]=new Date();saved[target][6]=diagnostic;
         teamEnsureRows_(tracker,target+2);tracker.getRange(target+2,1,1,7).setValues([saved[target]]);
       }
     }
-    return 'Обработано: '+handled+'. Ошибок: '+errors+'.';
+    const summary='Обработано: '+handled+'. Ошибок: '+errors+'.';console.log(summary);return summary;
   } finally { lock.releaseLock(); }
 }
