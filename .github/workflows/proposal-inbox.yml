@@ -1,0 +1,74 @@
+name: Check participant race proposals
+
+on:
+  issues:
+    types: [opened, reopened, edited]
+  schedule:
+    - cron: '11,41 * * * *'
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: 'Номер заявки GitHub; 0 — проверить очередь'
+        default: '0'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: participant-proposal-inbox
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'issues' || startsWith(github.event.issue.body, '<!-- race-proposal:v1 '))
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    permissions:
+      contents: read
+      issues: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Prepare free checks using trusted code
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ github.event.issue.number || inputs.issue_number || '0' }}
+        run: |
+          [[ "$ISSUE_NUMBER" =~ ^[0-9]+$ ]]
+          python -m pilot.proposal_inbox prepare --issue "$ISSUE_NUMBER" >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: participant-proposal-inbox
+          path: .pilot/proposal-inbox.json
+          retention-days: 30
+          if-no-files-found: error
+  publish:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v6
+        with:
+          name: participant-proposal-inbox
+          path: .pilot
+      - name: Publish checks without changing catalogue or decisions
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m pilot.proposal_inbox publish
