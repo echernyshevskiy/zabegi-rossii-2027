@@ -240,8 +240,19 @@ def inspect(url,hosts,aliases,loader=download,*,include_text=False):
     data,mime=loader(url,hosts)
     rules=[r for r in SOURCE_REGISTRY.get('document_archives',[]) if document_key(r['url'])==document_key(url)]
     if len(rules)>1:raise ValueError('Ambiguous reviewed archive selection')
-    return dict(inspect_content(data,mime,aliases,include_text=include_text,
-                               archive_selection=rules[0] if rules else None),url=url)
+    info=inspect_content(data,mime,aliases,include_text=include_text,archive_selection=rules[0] if rules else None)
+    if info.get('validation')=='needs_ocr' and info.get('format')=='pdf':
+        reviewed=[r for r in SOURCE_REGISTRY.get('document_visual_reviews',[])
+                  if document_key(r['url'])==document_key(url) and r['sha256']==info['sha256'] and r['pages']==info.get('pages')]
+        if len(reviewed)==1:
+            rule=reviewed[0];identity=validate('\n'.join(p['text'] for p in rule['excerpts']),aliases)
+            if identity.get('validation')=='valid' and identity.get('season')==rule['season']:
+                info.update(identity,visual_review={k:rule[k] for k in ('scope','reviewed_on','report','excerpts')})
+                info.pop('reason',None)
+                # These are scoped, visually checked excerpts, not full OCR.
+                # Do not feed them into automatic schedule/course extraction.
+                info.pop('_text',None);info.pop('_page_starts',None)
+    return dict(info,url=url)
 
 
 def confirmed_replacements(rid,batch,current,verified):
@@ -336,6 +347,7 @@ def update(report,baselines,previous,decisions,*,loader=download):
                     if len(pinned)==1:
                         info.update(validate(text,[compact(pinned[0]['alias'])]))
                         info['identity_reviewed']=info['validation']=='valid'
+                        if info['identity_reviewed']:info.pop('reason',None)
                 if text and info['validation']=='valid':
                     info['schedule']=extract_schedule(text,batches[rid]['race'],profile,pages)
                     info['schedule']['document_edition']=info['edition']
@@ -433,6 +445,14 @@ def update(report,baselines,previous,decisions,*,loader=download):
             origins,reviewed_regulations().get(rid,{}).get('sha256'),batch['race'].get('regulation_url')]
         if rules:=SOURCE_REGISTRY.get('document_replacements',{}).get(rid):signature_data.append(rules)
         signature=fingerprint(signature_data)
+        prior_review=old.get('executor_review') or {}
+        executor_review=deepcopy(prior_review) if prior_review.get('signature')==signature else None
+        if (changes and set(changes)<={'editions','new_links','links_changed'}
+                and all(info['validation'] in ('valid','out_of_scope') and (rid,key) in verified
+                        and info.get('checked_at')==now for key,info in current.items())):
+            exact=[r for r in SOURCE_REGISTRY.get('executor_document_reviews',{}).get(rid,[]) if r['signature']==signature]
+            if len(exact)==1:
+                executor_review=deepcopy(exact[0]);reference=deepcopy(current);changes={}
         informational=bool(changes) and set(changes)=={'new_links'} and all(v['validation']=='valid' for v in changes['new_links'])
         queue_changes={} if informational else deepcopy(changes)
         if queue_changes:
@@ -450,6 +470,7 @@ def update(report,baselines,previous,decisions,*,loader=download):
                    last_seen=max(info.get('checked_at',now) for info in current.values()),
                    day=report.get('day'),snapshot=report.get('snapshot'),dismissed=dismissed,
                    question=bool(field['observed']),informational=informational and bool(changes))
+        if executor_review:entry['executor_review']=executor_review
         state['races'][rid]=entry
         before_signature=old.get('observation_signature')
         entry['observation_signature']=signature
@@ -473,7 +494,7 @@ def update(report,baselines,previous,decisions,*,loader=download):
             if lost_link or uncertain_link or (active and expected not in active) or (info and info['validation']!='valid'):
                 result['regulation_current']=False
                 result['fields']=[unavailable_field('regulation_revision','Положение требует сверки названия, сезона или текущей ссылки')]
-        if changes or old.get('changes'):batch['result'].setdefault('fields',[]).append(field)
+        if changes or old.get('changes') or executor_review:batch['result'].setdefault('fields',[]).append(field)
     cutoff=datetime.fromisoformat(now)-timedelta(days=90)
     state['history']=[r for r in state.get('history',[]) if datetime.fromisoformat(r['at'])>=cutoff][-2000:]
     state['summary']=dict(documents=sum(counts.values()),races=len(state['races']),validation=counts,attempted=min(len(jobs),MAX_DOCUMENTS),

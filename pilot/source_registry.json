@@ -1278,6 +1278,77 @@
           "evidence": "Положение 2027, с.1–2: детские 800 м, 0–12 лет, 26 июня 21:30; тарифы по периодам"
         }
       ]
+    },
+    "9": {
+      "url": "https://events.run-rus.com/file/093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download",
+      "sha256": "ad3c6ee0ad2baac58c5e80136c94629aaa0788f891fdccf5f56826d343e3ac44",
+      "timeout": 180,
+      "facts": [
+        {
+          "field": "slot_start",
+          "slot": "5km",
+          "slot_id": 1,
+          "km": 5,
+          "value": "2027-04-03 12:00",
+          "audience": "adult"
+        },
+        {
+          "field": "slot_start",
+          "slot": "10km",
+          "slot_id": 2,
+          "km": 10,
+          "value": "2027-04-04 08:40",
+          "audience": "adult"
+        },
+        {
+          "field": "slot_start",
+          "slot": "21km",
+          "slot_id": 3,
+          "km": 21.1,
+          "value": "2027-04-04 08:00",
+          "audience": "adult"
+        },
+        {
+          "field": "slot_start",
+          "slot": "42km",
+          "slot_id": 4,
+          "km": 42.2,
+          "value": "2027-04-04 08:00",
+          "audience": "adult"
+        },
+        {
+          "field": "slot_start",
+          "slot": "elite_f",
+          "slot_id": 5,
+          "km": 1.2,
+          "value": "2027-04-03 14:00",
+          "audience": "kids"
+        },
+        {
+          "field": "slot_start",
+          "slot": "детская миля",
+          "slot_id": 6,
+          "km": 1.2,
+          "value": "2027-04-03 14:10",
+          "audience": "kids"
+        },
+        {
+          "field": "slot_start",
+          "slot": "mile-7-10",
+          "slot_id": 7,
+          "km": 0.8,
+          "value": "2027-04-03 14:20",
+          "audience": "kids"
+        },
+        {
+          "field": "slot_start",
+          "slot": "mile-0-6",
+          "slot_id": 8,
+          "km": 0.4,
+          "value": "2027-04-03 14:30",
+          "audience": "kids"
+        }
+      ]
     }
   },
   "service_times": {
@@ -2073,5 +2144,79 @@
         ]
       }
     }
+  },
+  "document_visual_reviews": [
+    {
+      "url": "https://newyear.sport.mos.ru/documents/polozhenie-pervyy-start-2027.pdf",
+      "sha256": "2b99c20b5071f073e59bc990773a2c68019a27a35f14a2bf07f1efc569604f62",
+      "pages": 4,
+      "season": 2027,
+      "scope": "adult-programme-2027",
+      "reviewed_on": "2026-12-09",
+      "report": "reviews/document-followup-2026-12-09.md",
+      "excerpts": [
+        {
+          "page": 1,
+          "text": "ПОЛОЖЕНИЕ о проведении мероприятия «Первый старт»"
+        },
+        {
+          "page": 4,
+          "text": "1 января 2027 г. 00:00 Массовый старт на 5 км"
+        },
+        {
+          "page": 3,
+          "text": "7.4. Участие в Забеге бесплатное, стартовый взнос не взимается."
+        }
+      ]
+    },
+    {
+      "url": "https://events.run-rus.com/file/093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download",
+      "sha256": "ad3c6ee0ad2baac58c5e80136c94629aaa0788f891fdccf5f56826d343e3ac44",
+      "pages": 22,
+      "season": 2027,
+      "scope": "running-programme-2027",
+      "reviewed_on": "2026-12-09",
+      "report": "reviews/document-followup-2026-12-09.md",
+      "excerpts": [
+        {
+          "page": 1,
+          "text": "Положение о проведении фестиваля спорта «Сириус Автодром» 02 - 04 апреля 2027 г."
+        },
+        {
+          "page": 2,
+          "text": "03.04.2027 14:10 Старт забега Детская миля для участников 11–14 лет (1200 метров)."
+        }
+      ]
+    }
+  ],
+  "executor_document_reviews": {
+    "48": [
+      {
+        "signature": "d191b96f681eca771c264f6350899efde9f0cd345b9b5b48c9cd50c1161ed0ca",
+        "reviewed_on": "2026-12-09",
+        "report": "reviews/document-followup-2026-12-09.md"
+      }
+    ],
+    "50": [
+      {
+        "signature": "967a7bbbfdd6b6e5369d59bead5f93f71f55ba8c11a49136cd2468d2cd9f8ab7",
+        "reviewed_on": "2026-12-09",
+        "report": "reviews/document-followup-2026-12-09.md"
+      }
+    ],
+    "86": [
+      {
+        "signature": "39c222b301df92999cc07994bde66f55d914e28afcfb351aa11b957a39d9c8ab",
+        "reviewed_on": "2026-12-09",
+        "report": "reviews/document-followup-2026-12-09.md"
+      }
+    ],
+    "113": [
+      {
+        "signature": "318e12894a31f5be39107de02e8a23ccf5c2c7c67e87e86ecf04c995182e0e2d",
+        "reviewed_on": "2026-12-09",
+        "report": "reviews/document-followup-2026-12-09.md"
+      }
+    ]
   }
 }
