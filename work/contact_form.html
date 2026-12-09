@@ -1,0 +1,21 @@
+<section id="contact-panel" class="contact-panel" aria-labelledby="contact-title" hidden>
+  <div class="wrap contact-inner">
+    <h2 id="contact-title" tabindex="-1">Написать нам</h2>
+    <p class="contact-intro">Нашли ошибку, хотите предложить забег или поделиться идеей? Напишите здесь — вход не нужен.</p>
+    <form id="contact-form" class="contact-form">
+      <fieldset id="contact-fields">
+        <legend class="sr-only">Ваше обращение</legend>
+        <label for="contact-type">О чём хотите написать<select id="contact-type" name="type"><option>Ошибка в календаре</option><option>Предложить забег</option><option>Идея улучшения</option><option>Другое</option></select></label>
+        <label for="contact-message" class="contact-wide">Сообщение<textarea id="contact-message" name="message" rows="5" maxlength="2000" required aria-describedby="contact-message-hint"></textarea><span id="contact-message-hint">Укажите забег и что стоит исправить или добавить. До 2000 знаков.</span></label>
+        <label for="contact-source">Ссылка — необязательно<input id="contact-source" name="source" type="url" maxlength="1000" placeholder="https://" aria-describedby="contact-source-hint"><span id="contact-source-hint">Например, сайт организатора. Личную ссылку участника не прикладывайте.</span></label>
+        <label for="contact-reply">Контакт для ответа — необязательно<input id="contact-reply" name="contact" maxlength="200" autocomplete="off" aria-describedby="contact-reply-hint"><span id="contact-reply-hint">Email или Telegram. Без контакта мы не сможем ответить лично.</span></label>
+        <div hidden aria-hidden="true"><label>Сайт<input id="contact-website" name="website" tabindex="-1" autocomplete="off"></label></div>
+      </fieldset>
+      <p class="contact-privacy">Обращение и контакт получит только владелец календаря. Текст может быть передан в публичную очередь после его проверки; контакт для ответа не публикуется.</p>
+      <div class="contact-actions"><button id="contact-send" class="plain-button" type="submit">Отправить обращение</button><button id="contact-retry" class="plain-button" type="button" hidden>Повторить отправку</button></div>
+    </form>
+    <p id="contact-status" class="contact-status" role="status" aria-live="polite"></p>
+    __CONTACT_FALLBACK__
+    <button id="contact-close" class="plain-button" type="button">Свернуть форму</button>
+  </div>
+</section>
