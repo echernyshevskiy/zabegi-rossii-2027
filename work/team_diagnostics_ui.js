@@ -1,12 +1,9 @@
 // Панель существует только при отдельном флаге diag во фрагменте адреса.
-let teamDiagnostics=null;
-if (teamConfig&&TeamDiagnostics.enabled(location.hash)) {
-  let storage;
-  try {storage=localStorage;} catch {storage={getItem(){throw Error();},setItem(){throw Error();}};}
+if (teamDiagnostics) {
   const panel=make('section',{id:'team-diag',class:'team-diag','aria-labelledby':'team-diag-title'});
   const title=make('h2',{id:'team-diag-title'},'Замеры скорости');
   const description=make('p',{},'Вход измеряется от начала загрузки страницы до свежего подтверждения сервера, отметка — от нажатия до подтверждения. Копируются только числа и тип устройства.');
-  const guide=make('p',{},'Для первого входа закройте календарь на всех устройствах минимум на 15 минут, затем откройте снова и отметьте строку «После простоя». Соберите по 5 замеров. Для сравнения без пробуждения откройте #diag&nowake. Столбец «Пробуждение» показывает состояние перед действием и после ответа; «В процессе» не означает, что сервер уже проснулся. «−1» означает отсутствие замера.');
+  const guide=make('p',{},'Для первого входа закройте календарь на всех устройствах минимум на 15 минут, затем откройте снова и отметьте строку «После простоя». Соберите по 5 замеров. Для сравнения без пробуждения откройте #diag&nowake. Контроль входа после отрисовки — #diag&lateentry. Фазы загрузки и входа включены в копируемый отчёт. Столбец «Пробуждение» показывает состояние перед действием и после ответа; «В процессе» не означает, что сервер уже проснулся. «−1» означает отсутствие замера.');
   const actions=make('div',{class:'team-diag-actions'});
   const stageLabel=make('label',{},'Серия '),stage=make('select',{'aria-label':'Серия замеров'});
   stage.append(make('option',{value:'0'},'До'),make('option',{value:'1'},'После'));stageLabel.append(stage);
@@ -45,7 +42,7 @@ if (teamConfig&&TeamDiagnostics.enabled(location.hash)) {
     notice.textContent=state.persistent?'Сохраняются последние 200 замеров на этом устройстве.':'Браузер не сохраняет замеры между загрузками. Скопируйте отчёт перед закрытием страницы.';
     if (!fallback.hidden) fallback.value=teamDiagnostics.exportText();
   };
-  teamDiagnostics=TeamDiagnostics.create({storage,device:TeamDiagnostics.deviceType(navigator),onChange:render,wakeState:()=>teamWake?.state()});
+  teamDiagRender=render;
   stage.onchange=()=>teamDiagnostics.setStage(Number(stage.value));
   clear.onclick=()=>{teamDiagnostics.clear();fallback.hidden=true;fallback.value='';};
   copy.onclick=async()=>{
@@ -58,6 +55,7 @@ if (teamConfig&&TeamDiagnostics.enabled(location.hash)) {
 }
 
 // Добавление/удаление #diag в адресной строке может быть навигацией без загрузки документа.
+const teamDiagnosticMode=teamConfig?TeamDiagnostics.mode(location.hash):0;
 window.addEventListener('hashchange',()=>{
-  if (Boolean(teamDiagnostics)!==Boolean(teamConfig&&TeamDiagnostics.enabled(location.hash))) location.reload();
+  if (teamDiagnosticMode!==(teamConfig?TeamDiagnostics.mode(location.hash):0)) location.reload();
 });

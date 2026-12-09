@@ -148,13 +148,9 @@ function renderTeamState(state) {
   }
 }
 let teamReader=null;
-let teamTransfer=null,transferMember=null,teamStorage;
+let teamTransfer=null,transferMember=null;
 if (teamConfig) {
-  let storage;
-  try {storage=localStorage;} catch {storage={getItem(){throw Error('storage');},setItem(){throw Error('storage');},removeItem(){throw Error('storage');}};}
-  teamStorage=storage;
-  teamReader=TeamRead.create({endpoint:teamConfig.endpoint,storage,location,history,
-    fetch:(...args)=>fetch(...args),onChange:renderTeamState,onPendingMarks:applyPendingTeamMarks,diagnostics:teamDiagnostics,onRequest:()=>teamWake?.noteRequest()});
+  teamReader=teamStartup.client;
   get('team-logout').onclick=()=>teamReader.logout();
   get('team-my-link').onclick=()=>showTeamPersonalLink();
   get('team-link-close').onclick=()=>hideTeamPersonalLink({focus:true});
@@ -181,5 +177,6 @@ if (teamConfig) {
   window.addEventListener('beforeunload',event=>{
     if (teamReader.state().writing) {event.preventDefault();event.returnValue='';}
   });
-  teamReader.refresh({source:'navigation'});
+  teamStartup.attach(renderTeamState);
+  teamStartup.start();
 }

@@ -90,7 +90,7 @@ const TeamRead=(()=>{
   }
   function create(options) {
     const {endpoint,storage,location,history,fetch:fetcher,onChange=()=>{},now=Date.now,clock=()=>typeof performance==='undefined'?now():performance.now(),
-      setTimer=setTimeout,clearTimer=clearTimeout,Controller=AbortController,uuid=()=>timeUuid(now(),crypto.randomUUID()),diagnostics=null,onRequest=()=>{},onPendingMarks=()=>true}=options;
+      setTimer=setTimeout,clearTimer=clearTimeout,Controller=AbortController,uuid=()=>timeUuid(now(),crypto.randomUUID()),diagnostics=null,onRequest=()=>{},onPendingMarks=()=>true,finishNavigation=(token,data)=>diagnostics?.finish(token,data)}=options;
     let key=null,intro=false,persistent=true,phase='idle',snapshot=null,accessError='',generation=0,pending=null,controller=null;
     let own=[],memberId=null,writing=false,cached=false,syncError='';
     let proposal={status:'idle',message:'',retryable:false},proposalOperation=null;
@@ -230,28 +230,41 @@ const TeamRead=(()=>{
       const id=++generation,readKey=key;
       const measurement=readKey&&source==='navigation'?diagnostics?.begin({action:1,navigation:true}):null;
       let diagnosticResult=0,diagnosticTiming;
+      const readDetails={attempts:1,inFlightPeak:0,httpStatus:-1,failure:0,fetchMs:0,parseMs:0,phase:0,
+        timerLagMs:-1,preRequestMs:-1,responseAtMs:-1,dataAtMs:-1,validateMs:-1,renderMs:0};
+      let phaseStarted=clock();
       phase='loading';notify();
       const activeController=new Controller();controller=activeController;
-      const timer=setTimer(()=>activeController.abort(),20000);
+      const deadline=clock()+20000;
+      const timer=setTimer(()=>{readDetails.failure=1;readDetails.timerLagMs=Math.max(0,clock()-deadline);activeController.abort();},20000);
       let publicFallback=false;
       pending=(async()=>{
         try {
           const url=new URL(endpoint);
           url.searchParams.set('read',String(now()));
           if (readKey) url.searchParams.set('key',readKey);
-          requestStarted();
+          requestStarted();readDetails.phase=1;readDetails.preRequestMs=phaseStarted=clock();
           const response=await fetcher(url.href,{method:'GET',mode:'cors',credentials:'omit',redirect:'follow',cache:'no-store',signal:activeController.signal});
-          if (!response.ok) throw Error('http');
-          const data=await response.json();
+          readDetails.fetchMs=Math.max(0,clock()-phaseStarted);readDetails.responseAtMs=clock();
+          readDetails.httpStatus=response.status??(response.ok?200:0);readDetails.phase=2;phaseStarted=clock();
+          if(activeController.signal.aborted)throw Error('abort');
+          if (!response.ok) {readDetails.failure=3;throw Error('http');}
+          let data;try{data=await response.json();}catch(e){if(!readDetails.failure)readDetails.failure=4;throw e;}
+          readDetails.parseMs=Math.max(0,clock()-phaseStarted);readDetails.dataAtMs=clock();readDetails.phase=3;diagnosticTiming=data?.timing;
+          readDetails.serverError=['busy','rate_limit','request_expired','request_clock','inactive','invalid_key','invalid_race','invalid_distance','request_conflict','storage_unavailable','fast_full','fast_backlog'].indexOf(data?.error)+1;
+          if(activeController.signal.aborted)throw Error('abort');
           if (id!==generation) return;
           if (data?.ok===false&&['invalid_key','inactive'].includes(data.error)&&readKey) {
-            revoke(data.error);publicFallback=true;
+            readDetails.failure=6;revoke(data.error);publicFallback=true;
           } else {
-            accept(data,Boolean(readKey));confirmedPins.clear();
+            const validateStart=clock();accept(data,Boolean(readKey));confirmedPins.clear();readDetails.validateMs=Math.max(0,clock()-validateStart);readDetails.phase=4;
             diagnosticResult=1;diagnosticTiming=data.timing;
           }
         } catch {
           if (id!==generation) return;
+          if(readDetails.phase===1)readDetails.fetchMs=Math.max(0,clock()-phaseStarted);
+          if(readDetails.phase===2)readDetails.parseMs=Math.max(0,clock()-phaseStarted);
+          if(!readDetails.failure)readDetails.failure=activeController.signal.aborted?1:readDetails.phase===3?6:2;
           if (source==='reconcile'&&snapshot?.me) {
             phase='ready';syncError='Отметки подтверждены, но сверить общие данные не удалось. Повторите чтение.';
           } else {
@@ -260,10 +273,10 @@ const TeamRead=(()=>{
         } finally {
           clearTimer(timer);
           if (id===generation) {
-            pending=null;controller=null;notify();flushWaiting();
-            if (measurement) diagnostics.finish(measurement,{result:diagnosticResult,timing:diagnosticTiming});
+            pending=null;controller=null;const renderStart=clock();notify();readDetails.renderMs=Math.max(0,clock()-renderStart);flushWaiting();
+            if (measurement) finishNavigation(measurement,{result:diagnosticResult,timing:diagnosticTiming,details:readDetails});
             if (publicFallback) return refresh();
-          } else if (measurement) diagnostics.finish(measurement,{result:2});
+          } else if (measurement) finishNavigation(measurement,{result:2,details:readDetails});
         }
       })();
       return pending;
