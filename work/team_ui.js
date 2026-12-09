@@ -4,6 +4,10 @@ function teamOperation(raceId,distanceId=null) {
 }
 function renderTeamSaveButton(button,race) {
   const distanceId=button.dataset.option?Number(button.dataset.option.slice(9)):null;
+  if (teamReadState.awaiting) {
+    button.setAttribute('aria-disabled','false');button.title='Отметки станут общими после одобрения владельцем';
+    button.setAttribute('aria-label',button.getAttribute('aria-label')+' · Отметки станут общими после одобрения владельцем');return;
+  }
   const operation=teamOperation(race.id,distanceId);
   const blocked=!teamReadState.hasKey||teamReadState.proposalBusy||teamReadState.phase==='unavailable'||operation?.status==='error';
   button.setAttribute('aria-disabled',String(Boolean(blocked)));
@@ -45,6 +49,7 @@ function renderTeamTransfer() {
   const panel=get('team-transfer'),id=teamReadState.memberId;
   if (teamTransfer&&transferMember!==id) {teamTransfer.cancel();teamTransfer=null;}
   if (!teamReadState.hasKey||id===null||id===undefined) {panel.hidden=true;return;}
+  if (teamReadState.awaiting) {teamTransfer?.cancel();teamTransfer=null;transferMember=null;panel.hidden=true;return;}
   if (!teamTransfer&&teamReadState.snapshot?.writable) {
     transferMember=id;
     teamTransfer=TeamTransfer.create({storage:teamStorage,memberId:id,records:savedRaces,races,client:teamReader,
@@ -113,16 +118,18 @@ function renderTeamState(state) {
   teamActivity=Object.fromEntries(Object.entries(state.snapshot?.races||{}).map(([id,race])=>
     [id,{want:race.want.count,run:race.run.count}]));
   const identity=get('team-identity'),status=get('team-status');
-  identity.textContent=state.hasKey&&state.memberId===null&&state.phase==='loading'?'Вход…':state.me?'Вы: '+state.me.nick:state.hasKey?'Вход по личной ссылке':'';
+  identity.textContent=state.hasKey&&state.memberId===null&&state.phase==='loading'?'Вход…':state.me?'Вы: '+state.me.nick+(state.me.status==='pending'?' · ожидает одобрения':''):state.hasKey?'Вход по личной ссылке':'';
   get('team-account-line').hidden=!state.hasKey;
-  get('team-shortlist-note').hidden=state.hasKey;
+  get('team-shortlist-note').hidden=state.hasKey&&!state.awaiting;
+  get('team-shortlist-note').textContent=state.awaiting?'Пока вы ожидаете одобрения, отметки сохраняются на этом устройстве. После одобрения можно перенести их в команду.':'Войдите по личной ссылке, чтобы сохранять отметки между устройствами.';
   get('team-logout').hidden=!state.hasKey;
   get('team-privacy').hidden=!state.intro;
   const message=state.cached?'Общие отметки обновляются…':state.phase==='unavailable'?'Общие отметки временно недоступны':'';
   status.textContent=[state.accessError,state.syncError,message,!state.persistent&&state.hasKey?
     'Браузер не разрешил сохранить ключ: личную ссылку нужно будет открыть заново после закрытия вкладки.':''].filter(Boolean).join(' ');
   status.hidden=!status.textContent;
-  get('team-account').hidden=!state.hasKey&&!status.textContent&&!state.intro;
+  get('team-account').hidden=!state.hasKey&&!status.textContent&&!state.intro&&!state.join?.found;
+  renderTeamJoinState(state);
   get('team-retry').hidden=state.phase!=='unavailable'&&!state.syncError;
   get('team-write-status').replaceChildren(teamWriteFeedback());
   if (state.hasKey&&state.phase==='unavailable') get('team-write-status').append(make('p',{},'Не удалось сохранить: сначала восстановите чтение общих отметок.'));
@@ -147,8 +154,26 @@ if (teamConfig) {
   try {storage=localStorage;} catch {storage={getItem(){throw Error('storage');},setItem(){throw Error('storage');},removeItem(){throw Error('storage');}};}
   teamStorage=storage;
   teamReader=TeamRead.create({endpoint:teamConfig.endpoint,storage,location,history,
-    fetch:(...args)=>fetch(...args),onChange:renderTeamState,diagnostics:teamDiagnostics,onRequest:()=>teamWake?.noteRequest()});
+    fetch:(...args)=>fetch(...args),onChange:renderTeamState,onPendingMarks:applyPendingTeamMarks,diagnostics:teamDiagnostics,onRequest:()=>teamWake?.noteRequest()});
   get('team-logout').onclick=()=>teamReader.logout();
+  get('team-my-link').onclick=()=>showTeamPersonalLink();
+  get('team-link-close').onclick=()=>hideTeamPersonalLink({focus:true});
+  get('team-link-copy').onclick=async()=>{
+    const field=get('team-link-value'),link=field.value;
+    if (!link||!teamReader.state().hasKey) return;
+    try {
+      if (!navigator.clipboard?.writeText) throw Error('clipboard');
+      await navigator.clipboard.writeText(link);
+      if (teamReader.state().hasKey&&field.value===link) get('team-link-status').textContent='Личная ссылка скопирована. Сохраните её в надёжном месте.';
+    } catch {
+      if (teamReader.state().hasKey&&field.value===link) {field.focus();field.select();get('team-link-status').textContent='Не удалось скопировать автоматически. Ссылка выделена — скопируйте её вручную.';}
+    }
+  };
+  get('team-join-form').onsubmit=async event=>{
+    event.preventDefault();
+    if (await teamReader.join(get('team-join-nick').value,get('team-join-website').value)) get('team-join-form').reset();
+    else if (!get('team-join-nick').disabled) get('team-join-nick').focus({preventScroll:true});
+  };
   get('team-privacy-ok').onclick=()=>teamReader.acknowledge();
   get('team-retry').onclick=()=>teamReader.refresh();
   document.addEventListener('visibilitychange',()=>{if (!document.hidden) teamReader.refresh();});

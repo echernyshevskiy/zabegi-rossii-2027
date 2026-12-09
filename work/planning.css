@@ -63,6 +63,24 @@
 .team-account-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 #team-identity{font-weight:700;overflow-wrap:anywhere}
 .team-account .plain-button{min-height:44px}
+.team-join,.team-personal-link{margin-top:16px;padding:20px;max-width:620px;background:var(--white);border-radius:12px;box-sizing:border-box}
+.team-join h2,.team-personal-link h2{font-size:1.2rem;line-height:1.3;margin:0 0 12px;text-wrap:balance}
+.team-join p,.team-personal-link p{font-size:.88rem;line-height:1.55}
+.team-join form{margin-top:18px;max-width:420px}
+.team-join label{font-size:.95rem;font-weight:700}
+.team-join .team-join-hint{margin:6px 0 10px;color:var(--muted);font-size:.83rem}
+.team-join input,.team-personal-link input{box-sizing:border-box;width:100%;min-height:46px;border:1px solid var(--line);border-radius:6px;background:var(--white);color:var(--ink);font:inherit;font-size:1rem;padding:11px 12px;caret-color:var(--focus)}
+.team-join input::placeholder{color:var(--muted);opacity:1}
+.team-join .team-join-submit{margin-top:12px;background:var(--brand);font-weight:700;min-width:128px}
+.team-join .team-join-submit:hover{background:var(--brand-strong)}
+.team-join-status{margin-top:12px;overflow-wrap:anywhere}
+.team-join-status:empty,#team-link-status:empty{display:none}
+.team-link-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.team-personal-link input{margin-top:12px;font-size:.85rem}
+.team-join :is(input,button,a):focus-visible,.team-personal-link :is(input,button):focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.team-join :is(input,button):disabled{opacity:.65;cursor:wait}
+.team-join input::selection,.team-personal-link input::selection{background:var(--brand-strong);color:var(--ink)}
+@media(max-width:750px){.team-join,.team-personal-link{padding:16px;margin-top:12px;max-width:100%}.team-account-line{gap:6px 12px}.team-join .team-join-submit{width:100%}}
 .team-status,.team-local-note{color:var(--muted);margin-top:4px}
 .team-privacy{margin-top:12px;padding:12px 14px;background:var(--soft);border-radius:6px}
 .team-privacy p{max-width:70ch}

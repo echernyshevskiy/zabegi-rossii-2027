@@ -251,19 +251,21 @@ for marker, value in {'__RECORDS__':records,'__LEGACY_RACE_IDS__':legacy_ids,'__
     assert text.count(marker)==1, marker
     text=text.replace(marker,js(value))
 account = '''<div id="team-account" class="team-account" aria-label="Участник календаря" hidden>
-  <div id="team-account-line" class="team-account-line" hidden><p id="team-identity"></p><button id="team-logout" class="plain-button" type="button" hidden>Выйти</button></div>
+  <div id="team-account-line" class="team-account-line" hidden><p id="team-identity"></p><button id="team-my-link" class="plain-button" type="button" aria-controls="team-personal-link" aria-expanded="false" hidden>Моя ссылка для другого устройства</button><button id="team-logout" class="plain-button" type="button" hidden>Выйти</button></div>
   <p id="team-status" class="team-status" role="status" hidden></p>
   <button id="team-retry" class="plain-button" type="button" hidden>Повторить чтение</button>
   <div id="team-write-status" class="team-write-status" role="status"></div>
   <section id="team-transfer" class="team-transfer" aria-label="Перенос отметок с устройства" hidden></section>
   <div id="team-privacy" class="team-privacy" hidden><p>Ваш ник и отметки видят участники команды со своими ссылками. Посетители без ссылки видят только количество. На устройстве сохраняется последняя копия не старше суток; «Выйти» удаляет ники и личные отметки из этой копии. Ссылка — ваш ключ: не пересылайте её. Если потеряли или переслали — попросите новую у владельца.</p><button id="team-privacy-ok" class="plain-button" type="button">Понятно</button></div>
+__TEAM_JOIN_FORM__
 </div>'''
+account = account.replace('__TEAM_JOIN_FORM__', (WORK/'team_join_form.html').read_text(encoding='utf-8'))
 assert text.count('__TEAM_ACCOUNT_HTML__') == 1
 text = text.replace('__TEAM_ACCOUNT_HTML__', account if team_config else '')
 feedback_url = escape(team_config.get('feedbackUrl', ''), quote=True) if team_config else ''
 text = text.replace('__TEAM_FEEDBACK_LINK__', '<li class="site-footer-feedback"><a class="plain-button" href="'+feedback_url+'" target="_blank" rel="noopener noreferrer">Предложить улучшение<span class="sr-only"> (новая вкладка)</span></a></li>' if feedback_url else '')
 participant_help = '''<details class="team-help"><summary>Как пользоваться общими отметками</summary>
-<p>Откройте свою личную ссылку на каждом устройстве. Это ваш ключ — не пересылайте его. При входе в шапке появится ваш ник. Для отметок не нужен вход в Google.</p>
+<p>Откройте приглашение команды, укажите «Ник ТГ» и сохраните выданную личную ссылку. Для другого устройства нажмите «Моя ссылка для другого устройства» рядом с ником. Это ваш ключ — не пересылайте его. При входе в шапке появится ваш ник. Для отметок не нужен вход в Google.</p>
 <p>Сердечко добавляет забег в «Хочу». «Купил слот» у дистанции отмечает покупку. Повторное нажатие снимает выбор. Отметка меняется сразу; «Сохраняется…» означает, что сервер ещё не подтвердил запись. Другие отметки доступны. При ошибке вернётся подтверждённое состояние: нажмите «Повторить». Не закрывайте страницу до результата.</p>
 <p>Ник и отметки видят участники по личным ссылкам; гости видят только количества. Купивший слот показывается только в «Купили». Для свежих отметок команды обновите страницу или вернитесь на её вкладку.</p>
 <p>На общем устройстве нажмите «Выйти». Если ссылка потеряна или переслана — попросите новую у владельца.</p>
@@ -290,7 +292,7 @@ for marker,filename in [('__TERRITORY_CSS__','territory.css'),('__PLANNING_CSS__
                         ('__TEAM_DIAGNOSTICS_UI_JS__','team_diagnostics_ui.js'),
                         ('__TEAM_ACTIVITY_JS__','team_activity.js'),('__TEAM_WAKE_JS__','team_wake.js'),
                         ('__TEAM_WAKE_UI_JS__','team_wake_ui.js'),('__TEAM_UI_JS__','team_ui.js'),
-                        ('__TEAM_TRANSFER_JS__','team_transfer.js'),
+                        ('__TEAM_TRANSFER_JS__','team_transfer.js'),('__TEAM_JOIN_UI_JS__','team_join_ui.js'),
                         ('__TEAM_SUPPORT_JS__','team_support.js'),
                         ('__PROPOSAL_UI_JS__','proposal_ui.js'),
                         ('__PLANNING_JS__','planning.js'),('__MONTH_CALENDAR_JS__','month_calendar.js'),
