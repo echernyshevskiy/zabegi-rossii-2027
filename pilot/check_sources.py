@@ -152,7 +152,7 @@ def myrace_inventory(page,baseline,event):
     if block is None or 'block-text' not in block.get('class',[]):
         raise SourceError('MyRace activity inventory is missing')
     groups=defaultdict(list)
-    expected=event.get('price_slots',{})
+    expected=myrace_activity_lengths(baseline,event.get('price_slots',{}),event.get('activity_ids'))
     expected_labels={label.casefold():km for label,km in expected.items()}
     tracked=[s['id'] for s in baseline.get('slots',[]) if 'id' in s and s['km'] in expected.values() and s.get('audience')!='kids']
     for row in block.select('.event-details-amount'):
@@ -344,7 +344,7 @@ def parse_myrace(data, baseline, *, event=None, today=None):
             fields.append(make_field('date_range', ranges, baseline['dates'], date_text))
     if 'price_slots' in event:
         try:
-            fields.extend(myrace_prices(page, baseline, event['price_slots']))
+            fields.extend(myrace_prices(page, baseline, event['price_slots'],event.get('activity_ids')))
         except SourceError as error:
             fields.append(unavailable_field('price_rub', error))
     checkout = f"/checkout/start/{event['id']}"
@@ -370,7 +370,23 @@ def parse_myrace(data, baseline, *, event=None, today=None):
     return fields
 
 
-def myrace_prices(page, baseline, expected):
+def myrace_activity_lengths(baseline,expected,bindings=None):
+    if bindings is None:return expected
+    if set(bindings)!=set(expected) or len({b['id'] for b in bindings.values()})!=len(bindings):
+        raise SourceError('Reviewed MyRace activity IDs are incomplete or repeated')
+    result={}
+    for label,rule in bindings.items():
+        slots=[s for s in baseline['slots'] if s.get('id')==rule['id']]
+        if (len(slots)!=1 or slots[0].get('audience','adult')!='adult' or slots[0].get('name','')!=rule['name']
+                or slots[0]['km'] not in rule['lengths']
+                or sum(s['km']==slots[0]['km'] for s in baseline['slots'])!=1):
+            raise SourceError('Reviewed MyRace activity binding changed')
+        result[label]=slots[0]['km']
+    return result
+
+
+def myrace_prices(page, baseline, expected,bindings=None):
+    expected=myrace_activity_lengths(baseline,expected,bindings)
     distances = {label.casefold(): km for label, km in expected.items()}
     slots = Counter(slot['km'] for slot in baseline['slots'] if slot.get('audience') != 'kids')
     if any(slots[km] != 1 for km in distances.values()) or len(set(distances.values())) != len(distances):
@@ -395,6 +411,9 @@ def myrace_prices(page, baseline, expected):
         text = visible_text(amounts[0])
         km = distances[key]
         prices[key] = check_price(text, baseline, km, label)
+        if bindings:
+            rule=next(r for name,r in bindings.items() if name.casefold()==key)
+            prices[key]['slot_id']=rule['id']
     if prices.keys() != distances.keys():
         raise SourceError('MyRace activity block is incomplete')
     return list(prices.values())

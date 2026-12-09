@@ -22,6 +22,21 @@ def minutes(value):
     return int(total)
 
 
+def km_name_change(race_id,slot,km):
+    """Only a reviewed measurement rule may correct its old numeric label."""
+    from pilot.document_schedule import profiles
+    rules=[r for r in profiles().get(str(race_id),{}).get('course_facts',[])
+           if r['field']=='km' and r['slot_id']==slot['id'] and r.get('rename')]
+    if not rules:return None
+    if len(rules)!=1:raise ValueError('Неоднозначное правило названия дистанции')
+    rule=rules[0];rename=rule['rename'];name=slot.get('name','')
+    if (km!=rename['km'] or name not in (rename['from'],rename['to'])
+            or (rule.get('identity_km') is not None and slot['km'] not in rule['identity_km'])
+            or any(slot.get(k,'adult' if k=='audience' else '')!=v for k,v in rule['identity'].items())):
+        raise ValueError('Изменились длина или привязка проверенного названия')
+    return dict(old=name,new=rename['to']) if name!=rename['to'] else None
+
+
 def course_fields(text,race,profile,proof):
     fields=[];issues=[]
     for rule in profile.get('course_facts',[]):
@@ -32,6 +47,8 @@ def course_fields(text,race,profile,proof):
             slot=slots[0]
             if any(slot.get(k,'adult' if k=='audience' else '')!=v for k,v in rule['identity'].items()):
                 raise ValueError('Изменилась привязка дистанции')
+            if rule.get('identity_km') is not None and slot['km'] not in rule['identity_km']:
+                raise ValueError('Изменилась проверенная длина привязки дистанции')
             found=list(re.finditer(rule['pattern'],text,re.I))
             if not found:raise ValueError('Не найден проверенный фрагмент дистанции')
             values=[]
@@ -41,7 +58,13 @@ def course_fields(text,race,profile,proof):
                         raise ValueError('Единица длительности обрезана; число участников не является временем')
                     value=minutes(m['value'])
                 elif field_name=='km':
-                    value=float(number(m['value']))
+                    value=number(m['value'])
+                    if m.groupdict().get('metres') is not None:
+                        metres=number(m['metres'])
+                        if metres!=metres.to_integral_value() or not 0<=metres<1000:
+                            raise ValueError('Неоднозначная дробная часть длины')
+                        value+=metres/1000
+                    value=float(value)
                     if not 0<value<=1000:raise ValueError('Недопустимая длина дистанции')
                 elif field_name=='distance_bound_km':
                     value=dict(min=float(number(m['min'])) if m.groupdict().get('min') is not None else None,max=float(number(m['value'])))
@@ -54,6 +77,8 @@ def course_fields(text,race,profile,proof):
             field=make_field(field_name,value,old,'',slot.get('name') or f"{slot['km']:g} км")
             if old is None and field_name!='distance_bound_km':field['decision']='candidate'
             field.update(proof(found[0]),slot_id=slot['id'],slot_km=slot['km'],slot_audience=slot.get('audience','adult'))
+            if field_name=='km' and rule.get('rename'):
+                field['name_change']=km_name_change(race['id'],slot,value)
             fields.append(field)
         except (ValueError,KeyError,TypeError,InvalidOperation) as error:
             issues.append(dict(field=field_name,slot_id=rule['slot_id'],reason=str(error)))

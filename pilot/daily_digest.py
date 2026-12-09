@@ -50,6 +50,14 @@ def value(value):
     return text if len(text) <= 600 else text[:600] + '…'
 
 
+def change_value(row,after=False):
+    result=value(row['proposed'] if after else row['current'])
+    rename=(row.get('proposal_evidence') or {}).get('name_change')
+    if row['field']=='km' and rename:
+        result+=' км; '+value(rename['new'] if after else rename['old'])
+    return result
+
+
 def recommendation(row, *, day=None, failures=()):
     if row['field'] not in {'price_rub', 'price_until', 'registration', 'date_range', 'slot_start',
                             'time_limit_min', 'km', 'distances_km', 'course_addition'} or row.get('category') != 'change':
@@ -210,6 +218,8 @@ def prepare(queue, before, day, *, applied=(), attention=(), failures=(), last_s
                             'course_addition': 'Добавить подтверждённую дистанцию'}
             if row['field'] == 'date_range' and (row.get('proposal_evidence') or {}).get('move_single_day_courses'):
                 action_names['date_range'] = 'Перенести день забега и его дистанций; часы и ID сохранить'
+            if row['field']=='km' and (row.get('proposal_evidence') or {}).get('name_change'):
+                action_names['km']='Изменить длину и соответствующее название; ID сохранить'
             why_owner = next((c['reason'] for c in owner_changes if matches_change(row, c) and c.get('reason')),
                              'Требуется ваше согласие на эту правку календаря')
             if why_owner == 'Нет цены площадки регистрации':
@@ -218,8 +228,8 @@ def prepare(queue, before, day, *, applied=(), attention=(), failures=(), last_s
             if row['field'] == 'course_addition':
                 why_owner = 'Добавление дистанции требует вашего явного согласия'
             # Table cells keep literal permanent numbers, including gaps.
-            proposed = value(row['proposed']) if row.get('proposed') is not None else 'Нет однозначного значения'
-            previous = 'Дистанции нет в календаре' if row['field'] == 'course_addition' else value(row['current'])
+            proposed = change_value(row,True) if row.get('proposed') is not None else 'Нет однозначного значения'
+            previous = 'Дистанции нет в календаре' if row['field'] == 'course_addition' else change_value(row)
             block = [f"| **{number}** | {value(label)} | "
                      f"{table_cell(action_names[row['field']])} | "
                      f"{previous} | {proposed} | {'; '.join(proof) or '—'} | "

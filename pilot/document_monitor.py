@@ -330,6 +330,12 @@ def update(report,baselines,previous,decisions,*,loader=download):
             if profile and document_key(profile['url'])==key:
                 info=inspect(url,hosts,aliases,loader,include_text=True)
                 text=info.pop('_text',None);pages=info.pop('_page_starts',[])
+                if text and info['validation']=='identity_unconfirmed':
+                    pinned=[r for r in SOURCE_REGISTRY.get('document_identity',{}).get(rid,{}).get('documents',[])
+                            if document_key(r['url'])==key and r['sha256']==info.get('sha256')]
+                    if len(pinned)==1:
+                        info.update(validate(text,[compact(pinned[0]['alias'])]))
+                        info['identity_reviewed']=info['validation']=='valid'
                 if text and info['validation']=='valid':
                     info['schedule']=extract_schedule(text,batches[rid]['race'],profile,pages)
                     info['schedule']['document_edition']=info['edition']

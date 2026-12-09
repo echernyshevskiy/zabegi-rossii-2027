@@ -1,6 +1,8 @@
 """The catalogue state before the eighteen approved course facts in PR #16."""
 
 from copy import deepcopy
+import json
+from pathlib import Path
 
 # Race ID -> slot ID -> fields introduced by PR #16. Values guard against
 # silently hiding a later, different edit in a test baseline.
@@ -36,4 +38,17 @@ def before_approved_facts(baselines):
                             f"Unexpected {field} on race {race_id}, slot {slot_id}: {slot[field]!r}"
                         )
                     del slot[field]
+    return previous
+
+
+def before_measurement_proposals(baselines):
+    """Freeze pre-proposal input even when the accepted data PR is under test."""
+    previous=deepcopy(baselines)
+    fixture=json.loads((Path(__file__).parent/'fixtures/dagrun-norilsk-before.json').read_text(encoding='utf-8'))
+    for race in previous.values():
+        if str(race['id']) not in fixture:continue
+        before=fixture[str(race['id'])]
+        race.update(deepcopy(before))
+        race['prices']={s['km']:s['price'] for s in race['slots'] if 'price' in s}
+        race['distances']=sorted({s['km'] for s in race['slots'] if s.get('audience')!='kids'})
     return previous
