@@ -315,9 +315,72 @@
         "work/race_details.json": "1332b9bb811e285bf75e7431ddedc16be05caef73ddbf47e707d069bc9ac0a00",
         "work/races.txt": "27d846900a88f8d583c6810fea6d292fc67463c940ded6357f37186e58d4babf"
       }
+    },
+    "6bc5cd0d3cae07f105327956e9e2a1ccb39aa3b1fa7d7a1f0cae7b6dacffca92": {
+      "base_sha": "7279780f9cb90f42d3ed7fdb35231ec48656576d",
+      "changes": [
+        {
+          "race": "Сириус Автодром",
+          "race_id": 9,
+          "start": "2027-04-02",
+          "end": "2027-04-04",
+          "field": "slot_start",
+          "subject": "21.1 км",
+          "slot_id": 3,
+          "binding_verified": true,
+          "old": null,
+          "evidence": [
+            {
+              "source": "russiarunning-9",
+              "role": "registration",
+              "rank": 1,
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SiriusAutodrom2027",
+              "value": "2027-04-04 08:00",
+              "decision": "observed_only",
+              "checked_at": "2026-12-09T21:03:16.044650+00:00",
+              "fragment": "21_km_f: 21.1 км, raceDate=2027-04-04T08:00:00",
+              "slot_km": 21.1,
+              "binding_verified": true,
+              "unavailable": false,
+              "suspicious": false,
+              "explicit": false,
+              "document_verified": false,
+              "tariff_verified": false,
+              "valid_from": null,
+              "valid_through": null,
+              "service": false
+            },
+            {
+              "source": "regulation-9",
+              "role": "regulation",
+              "rank": 3,
+              "url": "https://events.run-rus.com/file/093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download",
+              "value": "2027-04-04 08:00",
+              "decision": "candidate",
+              "checked_at": "2026-12-09T21:03:33.897255+00:00",
+              "fragment": "Сверено по программе положения 2027 года",
+              "slot_km": 21.1,
+              "binding_verified": true,
+              "unavailable": false,
+              "suspicious": false,
+              "explicit": false,
+              "document_verified": true,
+              "tariff_verified": false,
+              "valid_from": null,
+              "valid_through": null
+            }
+          ],
+          "suspicious": false,
+          "new": "2027-04-04 08:00"
+        }
+      ],
+      "files": {
+        "work/race_details.json": "aaec6c2673d0ff195ac8c78428e5241d521d0f34cb9f38cce7ae978d46651273",
+        "work/races.txt": "8d7870923b5d195876b4a18e5b2ce99e0e2f599b78dc80900376ecc4a88b35ad"
+      }
     }
   },
   "history": [],
   "tracked": {},
-  "current": "047a97ad6ba848448be8797cad887cbb722aa5031467a8d1060e04d452007a3c"
+  "current": "6bc5cd0d3cae07f105327956e9e2a1ccb39aa3b1fa7d7a1f0cae7b6dacffca92"
 }
