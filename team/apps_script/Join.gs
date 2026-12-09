@@ -31,7 +31,9 @@ function createTeamInvitation() {
   const link = teamLocked_(function () {
     teamJoinOwnerBook_();
     const config = teamConfig_(), site = teamJoinSite_(), invite = teamJoinSecret_();
-    teamProps_().setProperty('TEAM_JOIN_HASH', teamHash_(invite, config.salt + ':join'));
+    const hash = teamHash_(invite, config.salt + ':join');
+    teamProps_().setProperties({ TEAM_JOIN_HASH: hash,
+      TEAM_JOIN_ADMISSIONS: JSON.stringify({ version: 1, hash, count: 0 }) });
     return site + '#join=' + invite;
   });
   const escaped = link.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
@@ -41,7 +43,7 @@ function createTeamInvitation() {
 }
 function closeTeamInvitation() {
   return teamLocked_(function () {
-    teamJoinOwnerBook_();teamProps_().deleteProperty('TEAM_JOIN_HASH');
+    teamJoinOwnerBook_();teamProps_().deleteProperty('TEAM_JOIN_HASH');teamProps_().deleteProperty('TEAM_JOIN_ADMISSIONS');
     return 'Приглашение закрыто. Личные ссылки участников продолжают работать.';
   });
 }
@@ -54,24 +56,34 @@ function teamJoin_(value) {
   return teamLocked_(function () {
     // Тот же lock, что у выдачи ссылок, закрытия приглашения, одобрения и записи отметок.
     const config = teamConfig_(), p = teamProps_();
-    if (p.getProperty('TEAM_JOIN_HASH') !== teamHash_(value.invite, config.salt + ':join')) TeamCore.fail('invalid_invitation');
-    const approval = p.getProperty('TEAM_JOIN_APPROVAL') !== 'нет';
+    const invitationHash = p.getProperty('TEAM_JOIN_HASH');
+    if (invitationHash !== teamHash_(value.invite, config.salt + ':join')) TeamCore.fail('invalid_invitation');
+    let admissions;
+    try { admissions = JSON.parse(p.getProperty('TEAM_JOIN_ADMISSIONS') || 'null'); }
+    catch (_) { TeamCore.fail('storage_unavailable'); }
+    if (!admissions || admissions.version !== 1 || admissions.hash !== invitationHash ||
+        !Number.isSafeInteger(admissions.count) || admissions.count < 0 || admissions.count > 30) TeamCore.fail('storage_unavailable');
+    if (admissions.count >= 30) TeamCore.fail('join_invitation_limit');
+    const approvalSetting = p.getProperty('TEAM_JOIN_APPROVAL');
+    // Без настройки участник активен сразу; явное «да» оставляет прежний режим ожидания.
+    const approval = approvalSetting !== null && approvalSetting !== '' && approvalSetting !== 'нет';
     const book = teamBook_(config), people = teamPeople_(book);
     teamJoinUnique_(people, nick);
-    if (people.filter(person => person.status === 'ожидает').length >= 15) TeamCore.fail('join_pending_limit');
+    if (approval && people.filter(person => person.status === 'ожидает').length >= 15) TeamCore.fail('join_pending_limit');
     const now = Date.now();
     let ledger;
     try { ledger = JSON.parse(p.getProperty('TEAM_JOIN_RATE') || '{"version":1,"times":[]}'); }
     catch (_) { TeamCore.fail('storage_unavailable'); }
-    if (!ledger || ledger.version !== 1 || !Array.isArray(ledger.times) || ledger.times.length > 20 ||
+    if (!ledger || ledger.version !== 1 || !Array.isArray(ledger.times) || ledger.times.length > 30 ||
         ledger.times.some(at => !Number.isSafeInteger(at) || at < 0 || at > now)) TeamCore.fail('storage_unavailable');
     const recent = ledger.times.filter(at => now - at < 3600000);
-    if (recent.length >= 20) TeamCore.fail('join_rate_limit');
+    if (recent.length >= 30) TeamCore.fail('join_rate_limit');
     const id = Math.max(Number(p.getProperty('TEAM_NEXT_PARTICIPANT_ID')) || 1, ...people.filter(person => TeamCore.id(person.id)).map(person => person.id + 1));
     if (!TeamCore.id(id) || !TeamCore.id(id + 1)) TeamCore.fail('storage_unavailable');
     const key = teamJoinSecret_(), status = approval ? 'ожидает' : 'да';
     // Резерв до записи: обрыв не позволяет обойти лимит или повторно выдать номер.
-    p.setProperties({ TEAM_JOIN_RATE: JSON.stringify({ version: 1, times: [...recent, now] }), TEAM_NEXT_PARTICIPANT_ID: String(id + 1) });
+    p.setProperties({ TEAM_JOIN_RATE: JSON.stringify({ version: 1, times: [...recent, now] }),
+      TEAM_JOIN_ADMISSIONS: JSON.stringify({ ...admissions, count: admissions.count + 1 }), TEAM_NEXT_PARTICIPANT_ID: String(id + 1) });
     const sheet = teamSheet_(book, 'people'), row = sheet.getLastRow() + 1;
     teamEnsureRows_(sheet, row);
     teamInvalidate_();

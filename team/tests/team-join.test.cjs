@@ -5,6 +5,7 @@ const { harness } = require('./team-harness.cjs');
 
 function setup(mode = 'sheet') {
   const h = harness();
+  h.props.TEAM_JOIN_APPROVAL = 'да'; // Отдельные проверки ожидания; рабочее значение по умолчанию — доступ сразу.
   const old = h.add(1, 'Прежний участник');
   if (mode === 'fast') h.ctx.enableTeamFastStore();
   h.state.ui = true;
@@ -123,9 +124,9 @@ test('15 ожидающих на команду; одобрение/отклон
   h.sheets.get('Участники').getRange(3,4).setValue('нет');
   assert.equal(join('Новый').ok, true);
 });
-test('20 вступлений в скользящий час, без сброса при новом приглашении и при потере кэша', () => {
+test('30 вступлений в скользящий час, без сброса при новом приглашении и при потере кэша', () => {
   const { h, join } = setup(); h.props.TEAM_JOIN_APPROVAL = 'нет';
-  for (let n=0;n<20;n++) assert.equal(join('Ник '+n).me.status, 'active');
+  for (let n=0;n<30;n++) assert.equal(join('Ник '+n).me.status, 'active');
   h.cache.clear(); h.ctx.createTeamInvitation();
   const invite = h.state.dialog.match(/#join=([a-f0-9]{64})/)[1];
   h.state.now += 3599999;
@@ -133,13 +134,26 @@ test('20 вступлений в скользящий час, без сброс�
   h.state.now += 1;
   assert.equal(join('Следующий', {invite}).ok, true);
 });
-test('одобрение безопасно по умолчанию, только точное «нет» отключает его', () => {
-  for (const setting of [undefined, '', 'да', 'NO', 'false']) {
-    const { h, join } = setup(); if (setting !== undefined) h.props.TEAM_JOIN_APPROVAL = setting;
-    assert.equal(join().me.status, 'pending');
+test('без настройки участник сразу активен в обоих режимах; явное одобрение остаётся по желанию', () => {
+  for (const mode of ['sheet', 'fast']) for (const setting of [undefined, '', 'нет', 'да', 'NO', 'false']) {
+    const { h, join } = setup(mode);
+    if (setting === undefined) delete h.props.TEAM_JOIN_APPROVAL; else h.props.TEAM_JOIN_APPROVAL = setting;
+    const result = join(), automatic = setting === undefined || setting === '' || setting === 'нет';
+    assert.equal(result.me.status, automatic ? 'active' : 'pending');
+    assert.equal(h.post(h.make(result.joined.key)).ok, automatic);
   }
-  const { h, join } = setup();h.props.TEAM_JOIN_APPROVAL = 'нет';
-  const key=join().joined.key; assert.equal(h.post(h.make(key)).ok, true);
+});
+test('автоматический доступ не включает отключённые аккаунты и не обходит запрет повторного ника', () => {
+  const { h, join }=setup();delete h.props.TEAM_JOIN_APPROVAL;
+  const key=join('Участник').joined.key;
+  h.state.selection=h.sheets.get('Участники').getRange(3,2);h.ctx.disableTeamParticipant();
+  assert.equal(h.read(key).error,'inactive');assert.equal(h.post(h.make(key)).error,'inactive');
+  assert.equal(join('УЧАСТНИК').error,'nick_taken');assert.equal(h.sheets.get('Участники').cells[2][3],'нет');
+});
+test('старые ожидающие не блокируют новый автоматический доступ и не одобряются задним числом', () => {
+  const { h, join }=setup();for(let n=0;n<15;n++)join('Ожидающий '+n);
+  delete h.props.TEAM_JOIN_APPROVAL;assert.equal(join('Сразу активный').me.status,'active');
+  assert.equal(h.sheets.get('Участники').cells[2][3],'ожидает');
 });
 test('ошибки и занятая блокировка не открывают исходный запрос, ключи, приглашение или хеши', () => {
   const { h, invite, join } = setup();
@@ -252,4 +266,41 @@ test('второе вступление во время записи перво�
   };
   assert.equal(join('Одновременно').ok,true);assert.equal(nested.error,'busy');
   assert.equal(join('Одновременно').error,'nick_taken');assert.equal(h.sheets.get('Участники').getLastRow(),3);
+});
+test('одно приглашение допускает только 30 вступлений за всё время, включая отключённых участников', () => {
+  const { h, join }=setup();delete h.props.TEAM_JOIN_APPROVAL;
+  for(let n=0;n<30;n++) {
+    if(n===20)h.state.now+=3600000;
+    assert.equal(join('Участник '+n).me.status,'active');
+  }
+  h.state.now+=3600000;h.cache.clear();
+  h.sheets.get('Участники').getRange(3,4).setValue('нет');
+  assert.equal(join('Лишний').error,'join_invitation_limit');
+  h.ctx.createTeamInvitation();const invite=h.state.dialog.match(/#join=([a-f0-9]{64})/)[1];
+  assert.equal(join('Следующий',{invite}).ok,true);
+  assert.equal(JSON.parse(h.props.TEAM_JOIN_ADMISSIONS).count,1);
+});
+test('сбой записи резервирует место приглашения, повтор с занятым ником место не расходует', () => {
+  const { h, join }=setup();h.state.fail=range=>range.sheet.name==='Участники';
+  assert.equal(join().error,'storage_unavailable');assert.equal(JSON.parse(h.props.TEAM_JOIN_ADMISSIONS).count,1);
+  assert.equal(join().ok,true);assert.equal(JSON.parse(h.props.TEAM_JOIN_ADMISSIONS).count,2);
+  assert.equal(join().error,'nick_taken');assert.equal(JSON.parse(h.props.TEAM_JOIN_ADMISSIONS).count,2);
+});
+test('повреждение или удаление счётчика приглашения не снимает предел вступлений', () => {
+  const { h, join }=setup();
+  for(const value of [undefined,'bad','null',JSON.stringify({version:1,hash:h.props.TEAM_JOIN_HASH,count:-1}),
+    JSON.stringify({version:1,hash:'wrong',count:0})]) {
+    if(value===undefined)delete h.props.TEAM_JOIN_ADMISSIONS;else h.props.TEAM_JOIN_ADMISSIONS=value;
+    assert.equal(join().error,'storage_unavailable');
+  }
+  assert.equal(h.sheets.get('Участники').getLastRow(),2);
+});
+
+test('25 человек вступают подряд без ожидания, повторный вход не расходует лимиты', () => {
+  const { h, join }=setup();delete h.props.TEAM_JOIN_APPROVAL;
+  const keys=[];for(let n=0;n<25;n++)keys.push(join('Участник '+n).joined.key);
+  for(const key of keys){assert.equal(h.read(key).ok,true);assert.equal(h.post(h.make(key)).ok,true);}
+  assert.equal(JSON.parse(h.props.TEAM_JOIN_RATE).times.length,25);
+  assert.equal(JSON.parse(h.props.TEAM_JOIN_ADMISSIONS).count,25);
+  assert.equal(h.sheets.get('Участники').cells.slice(2).every(row=>row[3]==='да'),true);
 });
