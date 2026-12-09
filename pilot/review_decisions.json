@@ -493,5 +493,38 @@
     "note": "Решение владельца в https://github.com/echernyshevskiy/zabegi-rossii-2027/issues/41#issuecomment-7525716603",
     "url": "https://altai-trail.ru/aut/rules/",
     "value": 1750
+  },
+  "70:date_range:event": {
+    "revision": "287380ff840170313bbf15c78e11ad3463e4280eb303a28686aaf2d72752ebd4",
+    "outcome": "approve",
+    "note": "Решение владельца в https://github.com/echernyshevskiy/zabegi-rossii-2027/issues/41#issuecomment-7549736703",
+    "url": "https://orgeo.ru/event/info/shock",
+    "value": [
+      "2027-04-18",
+      "2027-04-18"
+    ]
+  },
+  "37:course_addition:course-3": {
+    "revision": "19512fd5a6e35fba25522373740182c7b0c28e70b2dfeb4e0a0d9b4394c24fec",
+    "outcome": "approve",
+    "note": "Решение владельца в https://github.com/echernyshevskiy/zabegi-rossii-2027/issues/41#issuecomment-7549736703",
+    "url": "https://reg.russiarunning.com/file/5663f5dd-a302-4764-98ff-43bd30f27e30/5_Polozhenie_Seryye_nochi_2027.pdf/download",
+    "value": {
+      "id": 3,
+      "km": 0.8,
+      "name": "Детский забег · 0–12 лет",
+      "audience": "kids",
+      "date": "2027-06-26",
+      "time": "21:30",
+      "legacyKeys": [
+        [
+          0.8,
+          "Детский забег · 0–12 лет"
+        ]
+      ],
+      "price": 1000,
+      "priceUntil": "2026-12-31",
+      "priceSource": "https://reg.russiarunning.com/file/5663f5dd-a302-4764-98ff-43bd30f27e30/5_Polozhenie_Seryye_nochi_2027.pdf/download"
+    }
   }
 }
