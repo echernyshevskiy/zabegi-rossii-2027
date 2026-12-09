@@ -146,7 +146,7 @@ def classify_field(field, race_id):
     return target, key, value, subject
 
 
-def classified_discoveries(report, baselines):
+def raw_discoveries(report, baselines):
     dismissed = {(item['date'], event_url_key(item['link'])) for item in SOURCE_REGISTRY['discovery_dismissed']}
     for result in report['sources']:
         if result['source'] not in DISCOVERY_SOURCES or 'error' in result:
@@ -184,11 +184,60 @@ def classified_discoveries(report, baselines):
             yield key, {
                 'category': category, 'race_id': race_id, 'race': lead['name'], 'start': lead['date'],
                 'field': 'date_range', 'subject': 'event', 'current': current_dates,
+                'discovery_members': [dict(id=key, native_key=key, source=result['source'], name=lead['name'],
+                                           place=lead['place'], date=lead['date'], url=lead['link'])],
                 'observations': [dict(source=result['source'], url=lead['link'], value=lead['date'],
                                       rank=1 if result['source'] == 'myrace-index' else 0,
                                       evidence=' · '.join(filter(None, (lead['place'], lead['distances'], ', '.join(names)))),
                                       checked_at=result['checked_at'])],
             }
+
+
+def classified_discoveries(report, baselines, previous=None):
+    """Keep distinct events separate even when their calendar uses one URL."""
+    groups = defaultdict(list)
+    for key, item in raw_discoveries(report, baselines):
+        groups[key].append(item)
+    for key, rows in groups.items():
+        if any(row.get('race_id') is not None or not row.get('discovery_members') for row in rows):
+            for row in rows:
+                yield key, row
+            continue
+        distinct = {}
+        for row in rows:
+            member = row['discovery_members'][0]
+            identity = (member['source'], race_name_key(member['name']), location_key(member['place']), member['date'])
+            if identity in distinct:
+                distinct[identity]['observations'].extend(o for o in row['observations']
+                                                         if o not in distinct[identity]['observations'])
+            else:
+                distinct[identity] = row
+        old = (previous or {}).get(key, {})
+        historical = {}
+        for entry in (previous or {}).values():
+            for member in entry.get('discovery_members', []):
+                if member.get('native_key', member['id']) == key:
+                    historical[member['id']] = member
+        ordered = sorted(distinct, key=lambda identity: (
+            not (race_name_key(old.get('race', '')) == identity[1] and old.get('start') == identity[3]), identity))
+        assigned = set()
+        for identity in ordered:
+            matches = [native for native, member in historical.items()
+                       if (member['source'], race_name_key(member['name']), location_key(member['place'])) == identity[:3]]
+            exact = [native for native in matches if historical[native]['date'] == identity[3]]
+            matches = exact or matches
+            native = matches[0] if len(matches) == 1 else None
+            base_available = (key not in assigned and (not old or (
+                race_name_key(old.get('race', '')) == identity[1]
+                and (key not in historical or location_key(historical[key]['place']) == identity[2]))))
+            if native is None:
+                native = key if base_available else 'discovery:' + fingerprint([key, identity])[:20]
+            if native in assigned:
+                native = 'discovery:' + fingerprint([key, identity])[:20]
+            assigned.add(native)
+            row = distinct[identity]
+            row['discovery_members'][0]['id'] = native
+            yield native, row
 
 
 def document_revisions(report, configured, previous):
@@ -251,10 +300,12 @@ def field_observations(report, baselines, configured, verified_documents):
                                               checked_at=result['checked_at'])]}
 
 
-def review_entries(report, baselines, configured, verified_documents):
+def review_entries(report, baselines, configured, verified_documents, previous=None, decisions=None):
+    from pilot.discovery_groups import consolidate
     groups = {}
     fields = field_observations(report, baselines, configured, verified_documents)
-    for key, item in chain(fields, classified_discoveries(report, baselines)):
+    discoveries = consolidate(classified_discoveries(report, baselines, previous), previous, decisions)
+    for key, item in chain(fields, discoveries):
         group = groups.setdefault(key, item)
         if group is not item:
             group['observations'].extend(item['observations'])
@@ -324,7 +375,7 @@ def update_queue(report, baselines, previous, decisions):
     configured.update({s.key:s for s in definitions(baselines)})
     revisions = document_revisions(report, configured, previous.get('document_revisions', {}))
     verified = {int(key) for key, document in reviewed_regulations().items() if revisions.get(key) == document['sha256']}
-    groups = review_entries(report, baselines, configured, verified)
+    groups = review_entries(report, baselines, configured, verified, entries, decisions)
     fresh = set()
     unavailable = {result['source'] for result in observations(report) if 'error' in result}
     blocked={r['source']:set(r.get('blocked_fields',[])) for r in report.get('document_schedules',[])}
@@ -348,6 +399,18 @@ def update_queue(report, baselines, previous, decisions):
         if current:
             entries[key] = current
             fresh.add(key)
+    # Retain superseded native records for audit; no decision or old digest is
+    # rewritten. A failed source never causes its only surviving record to close.
+    for key in list(fresh):
+        item = entries[key]
+        if item['category'] != 'new':
+            continue
+        for member in item.get('discovery_members', []):
+            alias = member['id']
+            if (alias != key and alias in entries and alias not in fresh
+                    and alias not in decisions and entries[alias]['status'] == 'pending'):
+                entries[alias] = dict(entries[alias], status='resolved', duplicate_of=key, resolved_by=key)
+                fresh.add(alias)
     # Older purchase-option keys sometimes used a normalized shirt label. A
     # fresh authoritative programme can settle that legacy question only when
     # the same permanent ID and current calendar timestamp are explicit.
