@@ -4,6 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Забеги России 2027 — календарь и карта</title>
+<script>
+'use strict';
+const teamConfig=__TEAM_CONFIG__;
+let teamActivity=teamConfig?{}:__TEAM_ACTIVITY__;
+let teamReadState={phase:'loading',snapshot:null,me:null};
+__TEAM_DIAGNOSTICS_JS__
+__TEAM_ACTIVITY_JS__
+__TEAM_WAKE_JS__
+__TEAM_WAKE_UI_JS__
+__TEAM_STARTUP_JS__
+</script>
 <style>
 __TERRITORY_CSS__
 __PLANNING_CSS__
@@ -13,6 +24,7 @@ __INTER_LICENSE__
 -->
 </head>
 <body>
+<p id="calendar-load-error" class="wrap" role="alert" hidden>Не удалось загрузить календарь. <button class="plain-button" type="button" onclick="location.reload()">Повторить загрузку</button></p>
 <div class="page-scroll">
 <header id="page-top">
   <div class="mast">
@@ -185,9 +197,6 @@ __CONTACT_FORM__
 'use strict';
 const races=__RECORDS__;
 const legacyRaceIds=__LEGACY_RACE_IDS__;
-const teamConfig=__TEAM_CONFIG__;
-let teamActivity=teamConfig?{}:__TEAM_ACTIVITY__;
-let teamReadState={phase:'loading',snapshot:null,me:null};
 const names=__REGIONS__;
 const shapes=__SHAPES__;
 const grid=__GRID__;
@@ -752,15 +761,11 @@ for (const [key,control] of Object.entries(controls)) control.addEventListener(k
   refresh();
 });
 __SHORTLIST_STORAGE_JS__
-__TEAM_DIAGNOSTICS_JS__
-__TEAM_ACTIVITY_JS__
-__TEAM_WAKE_JS__
-__TEAM_WAKE_UI_JS__
 __TEAM_TRANSFER_JS__
 __TEAM_SUPPORT_JS__
 __PLANNING_JS__
 __MONTH_CALENDAR_JS__
-__TEAM_STARTUP_JS__
+teamPendingMarksHandler=applyPendingTeamMarks;
 const backToTop=get('back-to-top');
 backToTop.onclick=()=>{
   get('page-title').focus({preventScroll:true});

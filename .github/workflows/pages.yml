@@ -54,7 +54,7 @@ jobs:
           PREVIOUS_REF: ${{ github.event.before }}
           VERIFIED_ON: ${{ steps.verification.outputs.date }}
         run: |
-          args=(--output dist/index.html --previous-ref "$PREVIOUS_REF" --freshness .pilot/site-freshness.json)
+          args=(--web-assets --output dist/index.html --previous-ref "$PREVIOUS_REF" --freshness .pilot/site-freshness.json)
           if [[ -n "$VERIFIED_ON" ]]; then args+=(--verified-on "$VERIFIED_ON"); fi
           python work/build_report.py "${args[@]}"
       - uses: actions/upload-pages-artifact@v4

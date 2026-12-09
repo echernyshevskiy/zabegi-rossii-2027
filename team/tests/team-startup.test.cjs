@@ -84,3 +84,14 @@ test('неизвестные browser timing не превращаются в н�
 test('диагностические режимы меняют только разрешённые флаги, секрет не участвует в режиме',()=>{
  for(const [hash,mode]of [['',0],['#nowake&lateentry',0],['#diag',1],['#diag&nowake',3],['#diag&lateentry',5],['#key=SECRET&diag&nowake&lateentry',7]])assert.equal(diagApi.mode(hash),mode);
 });
+
+test('размеры документа — только числовые байты, нули сохраняются без вывода о кэше',()=>{
+ const base={startTime:0,responseEnd:20,responseStart:10,requestStart:5};
+ const numbers=plain(startupApi.navigationNumbers({...base,transferSize:500,encodedBodySize:200,decodedBodySize:900,name:'SECRET'}));
+ assert.equal(numbers.documentTransferBytes,500);assert.equal(numbers.documentEncodedBytes,200);assert.equal(numbers.documentDecodedBytes,900);
+ assert.equal(numbers.name,undefined);
+ const zero=plain(startupApi.navigationNumbers({...base,transferSize:0,encodedBodySize:0,decodedBodySize:0}));
+ assert.equal(zero.documentTransferBytes,0);
+ const unknown=plain(startupApi.navigationNumbers({...base,transferSize:'secret',encodedBodySize:NaN,decodedBodySize:-2}));
+ assert.equal(unknown.documentTransferBytes,-1);assert.equal(unknown.documentEncodedBytes,-1);assert.equal(unknown.documentDecodedBytes,-1);
+});

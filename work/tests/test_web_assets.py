@@ -1,0 +1,66 @@
+import base64
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+import unittest
+
+WORK = Path(__file__).resolve().parents[1]
+
+
+class WebBuildTests(unittest.TestCase):
+    def test_web_build_is_small_complete_and_keeps_early_read_before_styles_and_data(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory) / 'nested' / 'index.html'
+            result = subprocess.run([sys.executable, '-S', str(WORK/'build_report.py'), '--web-assets', '--output', str(output)],
+                                    cwd=WORK.parent, capture_output=True, encoding='utf-8', env=dict(os.environ, PYTHONIOENCODING='utf-8'))
+            self.assertEqual(result.returncode, 0, result.stderr)
+            html = output.read_text(encoding='utf-8')
+            self.assertLess(output.stat().st_size, 100_000)
+            self.assertLess(html.index('teamStartup.start()'), html.index('rel="stylesheet"'))
+            self.assertNotIn('const races=[', html)
+            self.assertNotIn('data:font/', html)
+            self.assertNotIn('data:image/png', html)
+            refs = re.findall(r'(?:href|src)="(assets/[^"<>]+)"', html)
+            self.assertEqual(len(refs), 3)
+            contents = {}
+            for ref in refs:
+                path = output.parent/ref
+                self.assertTrue(path.is_file(), ref)
+                raw = path.read_bytes()
+                self.assertIn(hashlib.sha256(raw).hexdigest()[:20], path.name)
+                contents[path.suffix] = raw
+            css = contents['.css'].decode('utf-8')
+            font_name = re.search(r'url\("(inter\.[^"/]+\.woff2)"\)', css)[1]
+            self.assertEqual((output.parent/'assets'/font_name).read_bytes(), (WORK/'territory-inter.woff2').read_bytes())
+            self.assertEqual(contents['.png'], (WORK/'por-flame.png').read_bytes())
+            js = contents['.js'].decode('utf-8')
+            self.assertIn('const races=', js)
+            self.assertIn('teamPendingMarksHandler=applyPendingTeamMarks', js)
+            self.assertIn('contact-open', js)
+            self.assertNotIn('const TeamRead=', js)
+            self.assertIn('calendar-load-error', html)
+            self.assertIn('onerror=', html)
+            self.assertIn('defer src=', html)
+            self.assertIn((WORK/'territory-inter-license.txt').read_text(encoding='utf-8'), html)
+            self.assertGreater(len(json.loads((output.parent/'races.json').read_text(encoding='utf-8'))['races']), 0)
+
+    def test_asset_names_follow_content_and_never_use_previous_payload(self):
+        sys.path.insert(0, str(WORK))
+        from web_assets import split_web_assets
+        font = base64.b64encode(b'font').decode()
+        image = base64.b64encode(b'image').decode()
+        template = '<script>early()</script><style>src:url("data:font/woff2;base64,'+font+'")</style><img src="data:image/png;base64,'+image+'"><script>PAYLOAD</script>'
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            first = split_web_assets(template.replace('PAYLOAD', 'old()'), folder)
+            second = split_web_assets(template.replace('PAYLOAD', 'new()'), folder)
+            one = re.search(r'defer src="([^"]+)"', first)[1]
+            two = re.search(r'defer src="([^"]+)"', second)[1]
+            self.assertNotEqual(one, two)
+            self.assertEqual((folder/two).read_text(encoding='utf-8'), 'new()')
+            self.assertEqual(re.search(r'href="([^"]+)"', first)[1], re.search(r'href="([^"]+)"', second)[1])

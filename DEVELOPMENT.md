@@ -602,3 +602,5 @@ Pages читает freshness.json из уже загруженной служе�
 дублирования — team/tests/field-freshness.test.cjs. Снимки реального DOM до/после
 на 1440 и 390 px — reviews/assets/autoapply-stage6. Календарь и races.json
 не требуют дат подтверждения для сборки; новые секреты/настройки не нужны.
+
+Сборка сайта: `python work/build_report.py --web-assets --output dist/index.html`. Передавать весь `dist/` вместе с `assets/`. Без флага остаётся автономный HTML. Устройство и замеры — [Вход до загрузки календаря](team/SPEED-DOCUMENT-START.md).

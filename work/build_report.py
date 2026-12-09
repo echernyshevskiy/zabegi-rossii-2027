@@ -13,6 +13,7 @@ from urllib.parse import unquote, urlsplit
 from course_data import catalog_distances
 from distance_data import validate_distances, previous_registry, race_catalog
 from team_config import load_team_config
+from web_assets import split_web_assets
 from price_data import validate_price_dates
 from font_coverage import validate_font
 from freshness_data import load_freshness,project_freshness
@@ -26,6 +27,7 @@ parser.add_argument('--previous-ref', help='Коммит предыдущей п
 parser.add_argument('--verified-on', type=date.fromisoformat, help='Дата последней завершённой сверки источников по Москве.')
 parser.add_argument('--team-config', type=Path, default=WORK/'team_config.json', help='Необязательный файл публичного адреса хранилища.')
 parser.add_argument('--freshness', type=Path, help='Необязательный журнал подтверждений полей из служебной ветки.')
+parser.add_argument('--web-assets', action='store_true', help='Небольшой HTML и ресурсы с хешем содержимого для сайта; без флага — автономный HTML.')
 args = parser.parse_args()
 REGION_NAMES = {
     'AL': 'Республика Алтай', 'ALT': 'Алтайский край',
@@ -312,6 +314,8 @@ for marker,filename in [('__POR_FLAME__','por-flame.png'),('__INTER_FONT__','ter
     text=text.replace(marker,base64.b64encode((WORK/filename).read_bytes()).decode('ascii'))
 output = args.output
 output.parent.mkdir(parents=True, exist_ok=True)
+if args.web_assets:
+    text=split_web_assets(text,output.parent)
 output.write_text(text,encoding='utf-8')
 (output.parent/'races.json').write_text(json.dumps(catalog, ensure_ascii=False, separators=(',', ':'))+'\n', encoding='utf-8')
 (output.parent/proposal_publications_filename).write_text(json.dumps(proposal_publications(WORK.parent,{r['id'] for r in records}),ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
