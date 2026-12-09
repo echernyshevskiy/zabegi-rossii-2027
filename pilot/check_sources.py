@@ -1588,8 +1588,10 @@ def configured_sources(baselines):
                partial(parse_document_page,event=event),('regulation_links',),timeout=40,connect_timeout=15)
         for key,event in SOURCE_REGISTRY.get('document_pages',{}).items() if int(key) in names
     )
+    from pilot.race_additions import definitions as announcement_definitions
     return (*SOURCES, *russiarunning, *regulations, *myrace, *community, *hero_cities, *tariffs, *programmes,
-            *api_programmes, *toplist, *hard_calendar, *watches, *official, *hero_api, *document_pages)
+            *api_programmes, *toplist, *hard_calendar, *watches, *official, *hero_api, *document_pages,
+            *announcement_definitions(baselines))
 
 
 def fetch_remote(source, opener):
@@ -1684,6 +1686,7 @@ def source_checks(source, result):
 def snapshot_signature():
     paths = ('work/races.txt', 'work/race_details.json', 'work/course_data.py',
              'pilot/source_registry.json', 'pilot/check_sources.py', 'pilot/official_pages.py',
+             'pilot/race_additions.py','pilot/race_additions.json',
              'pilot/course_matching.py', 'pilot/course_reviews.json', 'pilot/document_links.py', 'pilot/document_monitor.py',
              'pilot/document_schedule.py','pilot/document_courses.py','pilot/document_schedules.json','requirements-pilot.txt')
     return hashlib.sha256(b''.join(hashlib.sha256((ROOT / path).read_bytes()).digest() for path in paths)).hexdigest()
