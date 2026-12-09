@@ -111,6 +111,954 @@
         "place": "Нижний Новгород"
       },
       "facts_sha256": "48304c47ed4dba30efe032cf84055d28ce7671184ff60f8784de85c157e95d70"
+    },
+    "154": {
+      "provider": "reviewed_platform",
+      "row": "154|01-06||MOS|55.826684|37.482719|A|R|Покровские пруды — Рождество 2027|Москва, парк Покровское-Стрешнево|КЛБ «IRC — Интернет Раннинг Клаб»||Асфальтированная парковая трасса; зимой возможен снежный покров. Несколько стартовых потоков. Также проводится шестичасовой бег — это формат по времени, а не дистанция 6 км.|https://events.run-rus.com/event/88ProbegMarafonPokrovskiePrudyRozhdestvo202706012027|https://events.run-rus.com/event/88ProbegMarafonPokrovskiePrudyRozhdestvo202706012027",
+      "detail": {
+        "state": "open",
+        "slots": [
+          {
+            "id": 1,
+            "km": 0.5,
+            "name": "0,5 км",
+            "legacyKeys": [
+              [
+                0.5,
+                "0,5 км"
+              ]
+            ]
+          },
+          {
+            "id": 2,
+            "km": 1,
+            "name": "1 км",
+            "legacyKeys": [
+              [
+                1,
+                "1 км"
+              ]
+            ]
+          },
+          {
+            "id": 3,
+            "km": 1.609,
+            "name": "1,609 км",
+            "legacyKeys": [
+              [
+                1.609,
+                "1,609 км"
+              ]
+            ]
+          },
+          {
+            "id": 4,
+            "km": 2,
+            "name": "2 км",
+            "legacyKeys": [
+              [
+                2,
+                "2 км"
+              ]
+            ]
+          },
+          {
+            "id": 5,
+            "km": 3,
+            "name": "3 км",
+            "legacyKeys": [
+              [
+                3,
+                "3 км"
+              ]
+            ]
+          },
+          {
+            "id": 6,
+            "km": 3.218,
+            "name": "3,218 км",
+            "legacyKeys": [
+              [
+                3.218,
+                "3,218 км"
+              ]
+            ]
+          },
+          {
+            "id": 7,
+            "km": 5,
+            "name": "5 км",
+            "legacyKeys": [
+              [
+                5,
+                "5 км"
+              ]
+            ]
+          },
+          {
+            "id": 8,
+            "km": 10,
+            "name": "10 км",
+            "legacyKeys": [
+              [
+                10,
+                "10 км"
+              ]
+            ]
+          },
+          {
+            "id": 9,
+            "km": 15,
+            "name": "15 км",
+            "legacyKeys": [
+              [
+                15,
+                "15 км"
+              ]
+            ]
+          },
+          {
+            "id": 10,
+            "km": 21.1,
+            "name": "21,1 км",
+            "legacyKeys": [
+              [
+                21.1,
+                "21,1 км"
+              ]
+            ]
+          },
+          {
+            "id": 11,
+            "km": 30,
+            "name": "30 км",
+            "legacyKeys": [
+              [
+                30,
+                "30 км"
+              ]
+            ]
+          },
+          {
+            "id": 12,
+            "km": 42.195,
+            "name": "42,195 км",
+            "legacyKeys": [
+              [
+                42.195,
+                "42,195 км"
+              ]
+            ]
+          },
+          {
+            "id": 13,
+            "km": 50,
+            "name": "50 км",
+            "legacyKeys": [
+              [
+                50,
+                "50 км"
+              ]
+            ]
+          }
+        ],
+        "regUrl": "https://events.run-rus.com/event/88ProbegMarafonPokrovskiePrudyRozhdestvo202706012027",
+        "registrationCheck": {
+          "on": "2026-12-10",
+          "state": "open",
+          "url": "https://events.run-rus.com/event/88ProbegMarafonPokrovskiePrudyRozhdestvo202706012027"
+        },
+        "regulationUrl": "https://reg.russiarunning.com/file/51b0be32-3184-4920-94d8-7c7c57983ed5/88%20%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B5%20%D0%9F%D1%80%D1%83%D0%B4%D1%8B%2006.01.2027%20rr.pdf/download"
+      },
+      "distance_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=88ProbegMarafonPokrovskiePrudyRozhdestvo202706012027",
+      "primary": {
+        "provider": "russiarunning",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=88ProbegMarafonPokrovskiePrudyRozhdestvo202706012027",
+        "code": "88ProbegMarafonPokrovskiePrudyRozhdestvo202706012027",
+        "name": "88 Пробег-Марафон \"Покровские Пруды - Рождество 2027\" 06.01.2027",
+        "place": "г. Москва, Ленинградское шоссе дом 25 а стр 24"
+      },
+      "reviewed_courses": [
+        {
+          "code": "4246de7a-6fb4-461d-a0ab-111871453bdf",
+          "name": "0,5 км",
+          "reported_km": 0.5,
+          "id": 1
+        },
+        {
+          "code": "d8e6128b-ad84-4af4-81a2-e2454a2e720b",
+          "name": "1 км",
+          "reported_km": 1,
+          "id": 2
+        },
+        {
+          "code": "d7e055e7-d616-48c5-bf6e-0cd358efcbad",
+          "name": "1 миля",
+          "reported_km": 1.609,
+          "id": 3
+        },
+        {
+          "code": "fa38b77a-fdc9-452a-b551-f7cdff21804c",
+          "name": "2 км",
+          "reported_km": 2,
+          "id": 4
+        },
+        {
+          "code": "5323eebd-99a9-4508-9780-1438ba86c4fb",
+          "name": "3 км",
+          "reported_km": 3,
+          "id": 5
+        },
+        {
+          "code": "9fc0f1ee-5734-4fe2-94f2-e83e323e857b",
+          "name": "2 мили",
+          "reported_km": 3.218,
+          "id": 6
+        },
+        {
+          "code": "221d90ff-665e-4a8f-98c5-56ee0da816dc",
+          "name": "5 км",
+          "reported_km": 5,
+          "id": 7
+        },
+        {
+          "code": "d2a55bc7-c034-4790-ab3b-46d47a5575ff",
+          "name": "10 км",
+          "reported_km": 10,
+          "id": 8
+        },
+        {
+          "code": "6277bf70-93bf-484a-8dfe-380ce75e1d39",
+          "name": "15 км",
+          "reported_km": 15,
+          "id": 9
+        },
+        {
+          "code": "97cb70ef-6fde-45b5-af3b-d3e0d771c7cf",
+          "name": "21,1 км",
+          "reported_km": 21.1,
+          "id": 10
+        },
+        {
+          "code": "10a0f7a3-62c7-43e6-a2a0-40db2f2519f4",
+          "name": "30 км",
+          "reported_km": 30,
+          "id": 11
+        },
+        {
+          "code": "04c36284-dc07-47a5-8dda-aadb901f1da1",
+          "name": "42,2 км",
+          "reported_km": 42.2,
+          "id": 12
+        },
+        {
+          "code": "671681de-280f-4c30-8793-071e38500fd9",
+          "name": "50 км",
+          "reported_km": 50,
+          "id": 13
+        }
+      ],
+      "documents": [
+        {
+          "url": "https://reg.russiarunning.com/file/51b0be32-3184-4920-94d8-7c7c57983ed5/88%20%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B5%20%D0%9F%D1%80%D1%83%D0%B4%D1%8B%2006.01.2027%20rr.pdf/download",
+          "sha256": "82d2300135d9faf24c7128c9d74bdd5db59d4367d2ef4ac5038fa87f43cb4963"
+        }
+      ],
+      "facts_sha256": "1092acb9a07366b314c73229ae1e2aaa228d2f0afa9d928c59cf8bb3a7fb83ed",
+      "review_sha256": "9349ee87827b266d60ffaadd9b0055dd5638cf3311b9051289ee90324a83a9c4"
+    },
+    "155": {
+      "provider": "reviewed_platform",
+      "row": "155|01-07||MOS|55.742722|37.795223|A|R|Рождественский забег «А побегать?»|Москва, Перовский сквер|Беговой проект CITY RUN / «А побегать?»||Асфальт и брусчатка, круг 1050 м. Дистанции 1 и 3 км доступны с 10 лет, 5 км — с 12, 10 км — с 16, 21,1 км — с 18. Полумарафон заявлен в положении; доступность его слотов уточняйте при регистрации.|https://events.run-rus.com/event/ROZhDESTVENSKIYZABEG2027|https://events.run-rus.com/event/ROZhDESTVENSKIYZABEG2027",
+      "detail": {
+        "state": "open",
+        "slots": [
+          {
+            "id": 1,
+            "km": 1,
+            "name": "1 км",
+            "legacyKeys": [
+              [
+                1,
+                "1 км"
+              ]
+            ],
+            "time": "10:00",
+            "date": "2027-01-07"
+          },
+          {
+            "id": 2,
+            "km": 3,
+            "name": "3 км",
+            "legacyKeys": [
+              [
+                3,
+                "3 км"
+              ]
+            ],
+            "time": "10:00",
+            "date": "2027-01-07"
+          },
+          {
+            "id": 3,
+            "km": 5,
+            "name": "5 км",
+            "legacyKeys": [
+              [
+                5,
+                "5 км"
+              ]
+            ],
+            "time": "10:00",
+            "date": "2027-01-07"
+          },
+          {
+            "id": 4,
+            "km": 10,
+            "name": "10 км",
+            "legacyKeys": [
+              [
+                10,
+                "10 км"
+              ]
+            ],
+            "time": "10:00",
+            "date": "2027-01-07"
+          },
+          {
+            "id": 5,
+            "km": 21.1,
+            "name": "21,1 км",
+            "legacyKeys": [
+              [
+                21.1,
+                "21,1 км"
+              ]
+            ],
+            "time": "10:00",
+            "date": "2027-01-07"
+          }
+        ],
+        "regUrl": "https://events.run-rus.com/event/ROZhDESTVENSKIYZABEG2027",
+        "registrationCheck": {
+          "on": "2026-12-10",
+          "state": "open",
+          "url": "https://events.run-rus.com/event/ROZhDESTVENSKIYZABEG2027"
+        },
+        "regulationUrl": "https://reg.russiarunning.com/file/56a34daf-7754-4a74-9cf5-89751ead808f/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_86%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_7%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%A0%D0%9E%D0%96%D0%94%D0%95%D0%A1%D0%A2%D0%92%D0%95%D0%9D%D0%A1%D0%9A%D0%98%D0%99.doc/download"
+      },
+      "distance_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG2027",
+      "primary": {
+        "provider": "russiarunning",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG2027",
+        "code": "ROZhDESTVENSKIYZABEG2027",
+        "name": "РОЖДЕСТВЕНСКИЙ ЗАБЕГ",
+        "place": "Москва, Перовский сквер"
+      },
+      "reviewed_courses": [
+        {
+          "code": "1",
+          "name": "1 км (с 10 лет)",
+          "reported_km": 1,
+          "id": 1
+        },
+        {
+          "code": "3",
+          "name": "3 км (с 10 лет)",
+          "reported_km": 3,
+          "id": 2
+        },
+        {
+          "code": "5",
+          "name": "5 км (с 12 лет)",
+          "reported_km": 5,
+          "id": 3
+        },
+        {
+          "code": "10km",
+          "name": "10 км (с 16 лет)",
+          "reported_km": 10,
+          "id": 4
+        },
+        {
+          "code": "21",
+          "name": "Полумарафон (с 18 лет)",
+          "reported_km": 21.1,
+          "id": 5
+        }
+      ],
+      "documents": [
+        {
+          "url": "https://reg.russiarunning.com/file/56a34daf-7754-4a74-9cf5-89751ead808f/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_86%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_7%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%A0%D0%9E%D0%96%D0%94%D0%95%D0%A1%D0%A2%D0%92%D0%95%D0%9D%D0%A1%D0%9A%D0%98%D0%99.doc/download",
+          "sha256": "97d7432c846960a848e95e1ec366b90124cb9fd0ad916460ebcd5432d460fb64"
+        }
+      ],
+      "facts_sha256": "9623b794fb4f6e618f908f97d370df4ca8ace5896b1def24070a5ef82b8b0bdc",
+      "review_sha256": "4803e7c1534a1a28d6b62d63874af223028b851b526e52e59673c68ac2420a68"
+    },
+    "156": {
+      "provider": "reviewed_platform",
+      "row": "156|01-10||MOS|||A|R|Битцевская прямая — Рождество 2027|Москва, Битцевский лес|КЛБ «IRC — Интернет Раннинг Клаб»||Асфальтированная парковая трасса; зимой возможен снежный покров. Несколько стартовых потоков. Также проводится шестичасовой бег — это формат по времени, а не дистанция 6 км.|https://events.run-rus.com/event/181ProbegMarafonBittsevskayaPryamayaRozhdestvo202710012027|https://events.run-rus.com/event/181ProbegMarafonBittsevskayaPryamayaRozhdestvo202710012027",
+      "detail": {
+        "state": "open",
+        "slots": [
+          {
+            "id": 1,
+            "km": 0.5,
+            "name": "0,5 км",
+            "legacyKeys": [
+              [
+                0.5,
+                "0,5 км"
+              ]
+            ]
+          },
+          {
+            "id": 2,
+            "km": 1,
+            "name": "1 км",
+            "legacyKeys": [
+              [
+                1,
+                "1 км"
+              ]
+            ]
+          },
+          {
+            "id": 3,
+            "km": 1.609,
+            "name": "1,609 км",
+            "legacyKeys": [
+              [
+                1.609,
+                "1,609 км"
+              ]
+            ]
+          },
+          {
+            "id": 4,
+            "km": 2,
+            "name": "2 км",
+            "legacyKeys": [
+              [
+                2,
+                "2 км"
+              ]
+            ]
+          },
+          {
+            "id": 5,
+            "km": 3,
+            "name": "3 км",
+            "legacyKeys": [
+              [
+                3,
+                "3 км"
+              ]
+            ]
+          },
+          {
+            "id": 6,
+            "km": 3.218,
+            "name": "3,218 км",
+            "legacyKeys": [
+              [
+                3.218,
+                "3,218 км"
+              ]
+            ]
+          },
+          {
+            "id": 7,
+            "km": 5,
+            "name": "5 км",
+            "legacyKeys": [
+              [
+                5,
+                "5 км"
+              ]
+            ]
+          },
+          {
+            "id": 8,
+            "km": 10,
+            "name": "10 км",
+            "legacyKeys": [
+              [
+                10,
+                "10 км"
+              ]
+            ]
+          },
+          {
+            "id": 9,
+            "km": 15,
+            "name": "15 км",
+            "legacyKeys": [
+              [
+                15,
+                "15 км"
+              ]
+            ]
+          },
+          {
+            "id": 10,
+            "km": 21.1,
+            "name": "21,1 км",
+            "legacyKeys": [
+              [
+                21.1,
+                "21,1 км"
+              ]
+            ]
+          },
+          {
+            "id": 11,
+            "km": 30,
+            "name": "30 км",
+            "legacyKeys": [
+              [
+                30,
+                "30 км"
+              ]
+            ]
+          },
+          {
+            "id": 12,
+            "km": 42.195,
+            "name": "42,195 км",
+            "legacyKeys": [
+              [
+                42.195,
+                "42,195 км"
+              ]
+            ]
+          },
+          {
+            "id": 13,
+            "km": 50,
+            "name": "50 км",
+            "legacyKeys": [
+              [
+                50,
+                "50 км"
+              ]
+            ]
+          }
+        ],
+        "regUrl": "https://events.run-rus.com/event/181ProbegMarafonBittsevskayaPryamayaRozhdestvo202710012027",
+        "registrationCheck": {
+          "on": "2026-12-10",
+          "state": "open",
+          "url": "https://events.run-rus.com/event/181ProbegMarafonBittsevskayaPryamayaRozhdestvo202710012027"
+        },
+        "regulationUrl": "https://reg.russiarunning.com/file/ba324824-e588-4805-b4cd-7bcef704ef88/181%20%D0%B1%D0%B8%D1%82%D1%86%D0%B5%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BF%D1%80%D1%8F%D0%BC%D0%B0%D1%8F%2010.01.2027%20rr.pdf/download"
+      },
+      "distance_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=181ProbegMarafonBittsevskayaPryamayaRozhdestvo202710012027",
+      "primary": {
+        "provider": "russiarunning",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=181ProbegMarafonBittsevskayaPryamayaRozhdestvo202710012027",
+        "code": "181ProbegMarafonBittsevskayaPryamayaRozhdestvo202710012027",
+        "name": "181 Пробег-Марафон \"Битцевская Прямая - Рождество 2027\" 10.01.2027",
+        "place": "г. Москва, Миклухо-Маклая, дом 44, Островитянова 53"
+      },
+      "reviewed_courses": [
+        {
+          "code": "e932b0e6-f36c-490e-aa42-bc81f2c8359e",
+          "name": "0,5 км",
+          "reported_km": 0.5,
+          "id": 1
+        },
+        {
+          "code": "cd844552-7d95-4282-9a00-6dcb4809b887",
+          "name": "1 км",
+          "reported_km": 1,
+          "id": 2
+        },
+        {
+          "code": "0df8752e-2384-41e0-b042-fbf4040b4900",
+          "name": "1 миля",
+          "reported_km": 1.609,
+          "id": 3
+        },
+        {
+          "code": "a00d1a7e-4939-4f0c-b12d-b987f63a663b",
+          "name": "2 км",
+          "reported_km": 2,
+          "id": 4
+        },
+        {
+          "code": "edb7445d-5e70-4292-8f36-30accf2fe1af",
+          "name": "3 км",
+          "reported_km": 3,
+          "id": 5
+        },
+        {
+          "code": "fec83095-607c-4045-b26f-9fb6a0686014",
+          "name": "2 мили",
+          "reported_km": 3.218,
+          "id": 6
+        },
+        {
+          "code": "63c81e37-34fd-41eb-aec9-5938f752127d",
+          "name": "5 км",
+          "reported_km": 5,
+          "id": 7
+        },
+        {
+          "code": "4fa8b629-d577-43ad-87ea-63a1f904f2db",
+          "name": "10 км",
+          "reported_km": 10,
+          "id": 8
+        },
+        {
+          "code": "7efce5ef-1ad8-4d90-b065-8a3cc8c64f1e",
+          "name": "15 км",
+          "reported_km": 15,
+          "id": 9
+        },
+        {
+          "code": "41e12682-d0e6-424f-82ee-8dea00dfab7f",
+          "name": "21,1 км",
+          "reported_km": 21.1,
+          "id": 10
+        },
+        {
+          "code": "6581c41b-9444-4bdf-af84-3c3d6f7c10c4",
+          "name": "30 км",
+          "reported_km": 30,
+          "id": 11
+        },
+        {
+          "code": "2a396d96-0a2e-4557-af7e-042655944db3",
+          "name": "42,2 км",
+          "reported_km": 42.2,
+          "id": 12
+        },
+        {
+          "code": "99acc1be-f28d-4fc6-af79-8944a301e5d2",
+          "name": "50 км",
+          "reported_km": 50,
+          "id": 13
+        }
+      ],
+      "documents": [
+        {
+          "url": "https://reg.russiarunning.com/file/ba324824-e588-4805-b4cd-7bcef704ef88/181%20%D0%B1%D0%B8%D1%82%D1%86%D0%B5%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BF%D1%80%D1%8F%D0%BC%D0%B0%D1%8F%2010.01.2027%20rr.pdf/download",
+          "sha256": "6f1a872df807b5cdd50167cd9f0996716846731752d8b152e85b9e04856d4ff0"
+        }
+      ],
+      "facts_sha256": "7f718a3ef402b7d34890d0abf2e990e41c424ebf795fb8808e8938fa17a4044a",
+      "review_sha256": "6e273d5737d8b1b49a50d6c4a6a0f4920b8bb339508152f6c9491405c1bbe839"
+    },
+    "157": {
+      "provider": "reviewed_platform",
+      "row": "157|02-06||MOS|55.742722|37.795223|A|R|Восточный гороскоп — Год Козы|Москва, Перовский сквер|Беговой проект CITY RUN / «А побегать?»||Асфальт и брусчатка, круг 1050 м. Дистанции 1 и 3 км доступны с 10 лет, 5 км — с 12, 10 км — с 16, 21,1 км — с 18. Полумарафон заявлен в положении; доступность его слотов уточняйте при регистрации.|https://events.run-rus.com/event/GODKOZY|https://events.run-rus.com/event/GODKOZY",
+      "detail": {
+        "state": "open",
+        "slots": [
+          {
+            "id": 1,
+            "km": 1,
+            "name": "1 км",
+            "legacyKeys": [
+              [
+                1,
+                "1 км"
+              ]
+            ],
+            "time": "10:00",
+            "date": "2027-02-06"
+          },
+          {
+            "id": 2,
+            "km": 3,
+            "name": "3 км",
+            "legacyKeys": [
+              [
+                3,
+                "3 км"
+              ]
+            ],
+            "time": "10:00",
+            "date": "2027-02-06"
+          },
+          {
+            "id": 3,
+            "km": 5,
+            "name": "5 км",
+            "legacyKeys": [
+              [
+                5,
+                "5 км"
+              ]
+            ],
+            "time": "10:00",
+            "date": "2027-02-06"
+          },
+          {
+            "id": 4,
+            "km": 10,
+            "name": "10 км",
+            "legacyKeys": [
+              [
+                10,
+                "10 км"
+              ]
+            ],
+            "time": "10:00",
+            "date": "2027-02-06"
+          },
+          {
+            "id": 5,
+            "km": 21.1,
+            "name": "21,1 км",
+            "legacyKeys": [
+              [
+                21.1,
+                "21,1 км"
+              ]
+            ],
+            "time": "10:00",
+            "date": "2027-02-06"
+          }
+        ],
+        "regUrl": "https://events.run-rus.com/event/GODKOZY",
+        "registrationCheck": {
+          "on": "2026-12-10",
+          "state": "open",
+          "url": "https://events.run-rus.com/event/GODKOZY"
+        },
+        "regulationUrl": "https://reg.russiarunning.com/file/df678802-44aa-4b2b-b80f-8060bb1f7bdf/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_141%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_6%20%D1%84%D0%B5%D0%B2%D1%80%D0%B0%D0%BB%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%93%D0%9E%D0%94%20%D0%9A%D0%9E%D0%97%D0%AB.doc/download"
+      },
+      "distance_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=GODKOZY",
+      "primary": {
+        "provider": "russiarunning",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=GODKOZY",
+        "code": "GODKOZY",
+        "name": "ВОСТОЧНЫЙ ГОРОСКОП _ ГОД КОЗЫ",
+        "place": "Москва, Перовский сквер"
+      },
+      "reviewed_courses": [
+        {
+          "code": "1",
+          "name": "1 км (с 10 лет)",
+          "reported_km": 1,
+          "id": 1
+        },
+        {
+          "code": "3",
+          "name": "3 км (с 10 лет)",
+          "reported_km": 3,
+          "id": 2
+        },
+        {
+          "code": "5",
+          "name": "5 км (с 12 лет)",
+          "reported_km": 5,
+          "id": 3
+        },
+        {
+          "code": "10km",
+          "name": "10 км (с 16 лет)",
+          "reported_km": 10,
+          "id": 4
+        },
+        {
+          "code": "21",
+          "name": "Полумарафон (с 18 лет)",
+          "reported_km": 21.1,
+          "id": 5
+        }
+      ],
+      "documents": [
+        {
+          "url": "https://reg.russiarunning.com/file/df678802-44aa-4b2b-b80f-8060bb1f7bdf/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_141%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_6%20%D1%84%D0%B5%D0%B2%D1%80%D0%B0%D0%BB%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%93%D0%9E%D0%94%20%D0%9A%D0%9E%D0%97%D0%AB.doc/download",
+          "sha256": "38289cef9ee98a5ce8c147bdec3b04df5cc8530bb3bfd19934a3d1d99c4185bf"
+        }
+      ],
+      "facts_sha256": "0de25533b032d907cb3463fdf79f81a58f250126098be27ba7f4e1d99c29b227",
+      "review_sha256": "4e075b84b05df71ffcd53ce6cf39c662595c51d75e3b9c0296e4696decbb37a6"
+    },
+    "158": {
+      "provider": "reviewed_platform",
+      "row": "158|02-14||MOS|55.742722|37.795223|A|R|День святого Валентина «А побегать?»|Москва, Перовский сквер|Беговой проект CITY RUN / «А побегать?»||Асфальт и брусчатка, круг 1050 м. Дистанции 1 и 3 км доступны с 10 лет, 5 км — с 12, 10 км — с 16, 21,1 км — с 18. Полумарафон заявлен в положении; доступность его слотов уточняйте при регистрации.|https://events.run-rus.com/event/DENSVYaTOGOVALENTINA2027|https://events.run-rus.com/event/DENSVYaTOGOVALENTINA2027",
+      "detail": {
+        "state": "open",
+        "slots": [
+          {
+            "id": 1,
+            "km": 1,
+            "name": "1 км",
+            "legacyKeys": [
+              [
+                1,
+                "1 км"
+              ]
+            ],
+            "time": "10:00",
+            "date": "2027-02-14"
+          },
+          {
+            "id": 2,
+            "km": 3,
+            "name": "3 км",
+            "legacyKeys": [
+              [
+                3,
+                "3 км"
+              ]
+            ],
+            "time": "10:00",
+            "date": "2027-02-14"
+          },
+          {
+            "id": 3,
+            "km": 5,
+            "name": "5 км",
+            "legacyKeys": [
+              [
+                5,
+                "5 км"
+              ]
+            ],
+            "time": "10:00",
+            "date": "2027-02-14"
+          },
+          {
+            "id": 4,
+            "km": 10,
+            "name": "10 км",
+            "legacyKeys": [
+              [
+                10,
+                "10 км"
+              ]
+            ],
+            "time": "10:00",
+            "date": "2027-02-14"
+          },
+          {
+            "id": 5,
+            "km": 21.1,
+            "name": "21,1 км",
+            "legacyKeys": [
+              [
+                21.1,
+                "21,1 км"
+              ]
+            ],
+            "time": "10:00",
+            "date": "2027-02-14"
+          }
+        ],
+        "regUrl": "https://events.run-rus.com/event/DENSVYaTOGOVALENTINA2027",
+        "registrationCheck": {
+          "on": "2026-12-10",
+          "state": "open",
+          "url": "https://events.run-rus.com/event/DENSVYaTOGOVALENTINA2027"
+        },
+        "regulationUrl": "https://reg.russiarunning.com/file/beb5208a-acfb-4286-a519-e6ea43aae443/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_142%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_14%20%D1%84%D0%B5%D0%B2%D1%80%D0%B0%D0%BB%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%94%D0%B5%D0%BD%D1%8C%20%D0%A1%D0%B2%D1%8F%D1%82%D0%BE%D0%B3%D0%BE%20%D0%92%D0%B0%D0%BB%D0%B5%D0%BD%D1%82%D0%B8%D0%BD%D0%B0.doc/download"
+      },
+      "distance_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DENSVYaTOGOVALENTINA2027",
+      "primary": {
+        "provider": "russiarunning",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DENSVYaTOGOVALENTINA2027",
+        "code": "DENSVYaTOGOVALENTINA2027",
+        "name": "ДЕНЬ СВЯТОГО ВАЛЕНТИНА",
+        "place": "Москва, Перовский сквер"
+      },
+      "reviewed_courses": [
+        {
+          "code": "1",
+          "name": "1 км (с 10 лет)",
+          "reported_km": 1,
+          "id": 1
+        },
+        {
+          "code": "3",
+          "name": "3 км (с 10 лет)",
+          "reported_km": 3,
+          "id": 2
+        },
+        {
+          "code": "5",
+          "name": "5 км (с 12 лет)",
+          "reported_km": 5,
+          "id": 3
+        },
+        {
+          "code": "10km",
+          "name": "10 км (с 16 лет)",
+          "reported_km": 10,
+          "id": 4
+        },
+        {
+          "code": "21",
+          "name": "Полумарафон (с 18 лет)",
+          "reported_km": 21.1,
+          "id": 5
+        }
+      ],
+      "documents": [
+        {
+          "url": "https://reg.russiarunning.com/file/beb5208a-acfb-4286-a519-e6ea43aae443/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_142%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_14%20%D1%84%D0%B5%D0%B2%D1%80%D0%B0%D0%BB%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%94%D0%B5%D0%BD%D1%8C%20%D0%A1%D0%B2%D1%8F%D1%82%D0%BE%D0%B3%D0%BE%20%D0%92%D0%B0%D0%BB%D0%B5%D0%BD%D1%82%D0%B8%D0%BD%D0%B0.doc/download",
+          "sha256": "8535a5d4882412d5587597058c321e40b73256692a471e78cc8301d132afda88"
+        }
+      ],
+      "facts_sha256": "effd0b24f55cf0a525440bea012c725c81cbb2758123690696c0a8bc6604e560",
+      "review_sha256": "3b3877dd9644b2b962f0ee406ad661d96ed19fdc8208ac58439668a26f2c51b1"
     }
   }
 }

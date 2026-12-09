@@ -37,6 +37,9 @@ def verify_structure(base,head,before,after):
             if (profile['detail'].get('state')!='unknown' or profile.get('distance_ids')!=[1]
                     or profile['detail'].get('slots')!=[dict(id=1,km=5,name='5 км',legacyKeys=[[5,'5 км']])]):
                 raise ValueError('Профиль первоисточника допускает только подтверждённые 5 км без цены, часов и регистрации')
+        elif profile.get('provider')=='reviewed_platform':
+            if not profile.get('review_sha256') or not profile.get('reviewed_courses'):
+                raise ValueError('Нет проверенного состава первоисточника')
         elif after[rid]['slots'] or profile['detail'].get('state')!='planned':
             raise ValueError('Поддерживается только анонс без дистанций и открытой регистрации')
         result.append(dict(race_id=rid,slot_id=None,field='race_addition',old=None,new=after[rid],profile=profile))
@@ -58,6 +61,10 @@ def extract(html,profile):
 
 def confirm(addition,fetch=None):
     profile=addition['profile'];url=profile['url']
+    if profile.get('provider')=='reviewed_platform':
+        from pilot.reviewed_additions import confirm as confirm_reviewed
+        return dict(race_id=addition['race_id'],field='race_addition',url=url,
+                    checked_at=datetime.now(timezone.utc).isoformat(),**confirm_reviewed(profile,fetch=fetch))
     if profile.get('provider')=='ironstar_primary':
         from pilot.discovery_primary import request,ironstar,fingerprint
         facts=ironstar((fetch or request)(url),profile['primary'])
@@ -78,6 +85,14 @@ def confirm(addition,fetch=None):
 
 def parse_announcement(data,baseline,*,profile):
     from pilot.check_sources import SourceError,make_field
+    if profile.get('provider')=='reviewed_platform':
+        from pilot.reviewed_additions import observed
+        facts,state=observed(data,profile)
+        fields=[make_field('date_range',facts['dates'],baseline['dates'],'Проверенная карточка события'),
+                make_field('distances_km',sorted({s['km'] for s in profile['detail']['slots']}),baseline['distances'],'Редакторская сверка состава и положения')]
+        if profile['primary']['provider']=='russiarunning':
+            fields.append(make_field('registration',state,baseline.get('state'),'Проверены сроки и доступность очных беговых билетов'))
+        return fields
     if profile.get('provider')=='ironstar_primary':
         from pilot.discovery_primary import ironstar
         facts=ironstar(data,profile['primary'])
@@ -94,9 +109,11 @@ def definitions(baselines):
     from functools import partial
     from pilot.check_sources import Source
     names={r['id']:n for n,r in baselines.items()}
-    return [Source('announcement-'+rid,names[int(rid)],profile['url'],'text/html',
+    return [Source('announcement-'+rid,names[int(rid)],profile['url'],
+                   'application/json' if profile.get('provider')=='reviewed_platform' and profile['primary']['provider']=='russiarunning' else 'text/html',
                    partial(parse_announcement,profile=profile),
-                   ('date_range','distances_km') if profile.get('provider')=='ironstar_primary' else ('date_range',))
+                   ('date_range','distances_km','registration') if profile.get('provider')=='reviewed_platform' and profile['primary']['provider']=='russiarunning' else
+                   ('date_range','distances_km') if profile.get('provider') in ('ironstar_primary','reviewed_platform') else ('date_range',))
             for rid,profile in profiles().items() if int(rid) in names]
 
 
@@ -116,7 +133,10 @@ def prepare(state,rows,details,registry,*,now=None):
             if profile.get('provider')=='ironstar_primary' and names_by_id[int(rid)]!=profile['row'].split('|')[8]:
                 blocked.append(dict(race_id=int(rid),reason='Постоянный номер уже занят другим стартом'));break
             continue
-        if int(rid)!=expected or profile.get('provider')!='ironstar_primary':
+        if profile.get('provider')=='reviewed_platform' and not any(
+                state.get('entries',{}).get(key,{}).get('latest',{}).get('url')==profile['url'] for key in state.get('active',[])):
+            continue
+        if int(rid)!=expected or profile.get('provider') not in ('ironstar_primary','reviewed_platform'):
             blocked.append(dict(race_id=int(rid),reason='Номер или формат профиля требует редакторской сверки'));break
         candidates=[entry.get('last_success',{}) for key,entry in state.get('entries',{}).items()
                     if key in state.get('active',[]) and entry.get('latest',{}).get('status') in ('confirmed_core','cached')]

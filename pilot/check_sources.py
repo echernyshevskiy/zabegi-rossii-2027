@@ -1724,7 +1724,7 @@ def source_checks(source, result):
 def snapshot_signature():
     paths = ('work/races.txt', 'work/race_details.json', 'work/course_data.py',
              'pilot/source_registry.json', 'pilot/check_sources.py', 'pilot/official_pages.py',
-             'pilot/race_additions.py','pilot/race_additions.json','pilot/calendar_discovery.py',
+             'pilot/race_additions.py','pilot/race_additions.json','pilot/reviewed_additions.py','pilot/calendar_discovery.py',
              'pilot/discovery_groups.py','pilot/review_queue.py',
              'pilot/discovery_primary.py',
              'pilot/source_transport.py',
