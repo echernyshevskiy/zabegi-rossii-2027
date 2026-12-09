@@ -10,6 +10,8 @@ var TEAM_SHEETS = {
 TEAM_SHEETS.proposals = ['Предложения забегов', ['Номер заявки', 'Отправлено', 'Номер участника', 'Ник',
   'Название забега', 'Город или локация и регион', 'Дата или месяц', 'Ссылка на источник', 'Тип забега',
   'Дистанции и детали', 'Статус', 'Комментарий владельца', 'Состав заявки']];
+TEAM_SHEETS.contacts = ['Обращения гостей', ['Номер обращения', 'Отправлено', 'Тема', 'Текст',
+  'Ссылка', 'Контакт для ответа', 'Статус', 'Комментарий владельца', 'GitHub', 'Состав обращения', 'Отправитель']];
 function teamProps_() { return PropertiesService.getScriptProperties(); }
 function teamConfig_() {
   const p = teamProps_();
@@ -235,7 +237,7 @@ function teamReadSheet_(key) {
   }, t.timing);
 }
 function doGet(e) {
-  try { return teamReply_(teamRead_(e && e.parameter && e.parameter.key)); }
+  try { return teamReply_(e?.parameter?.action === 'contact' ? teamContactTicket_(e.parameter) : teamRead_(e && e.parameter && e.parameter.key)); }
   catch (error) { return teamReply_(teamError_(error)); }
 }
 function teamWriteSheet_(value,trace) {
@@ -283,10 +285,11 @@ function doPost(e) {
     if (!e || !e.postData || typeof e.postData.contents !== 'string' || e.postData.contents.length > 8192) TeamCore.fail('invalid_request');
     let body;
     try { body = JSON.parse(e.postData.contents); } catch (_) { TeamCore.fail('invalid_request'); }
-    if ((!body || body.action !== 'proposal') && e.postData.contents.length > 4096) TeamCore.fail('invalid_request');
+    if ((!body || !['proposal','contact'].includes(body.action)) && e.postData.contents.length > 4096) TeamCore.fail('invalid_request');
     if(!body?.action)trace=teamTraceStart_(body);
     const result=body && body.action === 'join' ? teamJoin_(body) :
       body && body.action === 'wake' ? teamWake_(body) :
+      body && body.action === 'contact' ? teamSubmitContact_(body) :
       body && body.action === 'proposal' ? teamSubmitProposal_(body) : teamWrite_(body,trace);
     teamTracePhase_(trace,4);return teamReply_(teamTraceReply_(trace,result));
   } catch (error) { teamTracePhase_(trace,5);return teamReply_(teamTraceReply_(trace,teamError_(error))); }

@@ -264,6 +264,13 @@ assert text.count('__TEAM_ACCOUNT_HTML__') == 1
 text = text.replace('__TEAM_ACCOUNT_HTML__', account if team_config else '')
 feedback_url = escape(team_config.get('feedbackUrl', ''), quote=True) if team_config else ''
 text = text.replace('__TEAM_FEEDBACK_LINK__', '<li class="site-footer-feedback"><a class="plain-button" href="'+feedback_url+'" target="_blank" rel="noopener noreferrer">Предложить улучшение<span class="sr-only"> (новая вкладка)</span></a></li>' if feedback_url else '')
+contact_button='<li><button id="contact-open" class="plain-button" type="button" aria-controls="contact-panel" aria-expanded="false">Написать нам</button></li>'
+if team_config:
+    text=text.replace('<ul class="site-footer-links" role="list">','<ul class="site-footer-links" role="list">'+contact_button)
+contact_form=(WORK/'contact_form.html').read_text(encoding='utf-8') if team_config else ''
+contact_form=contact_form.replace('__CONTACT_FALLBACK__','<p class="contact-fallback">Если форма недоступна, <a href="'+feedback_url+'" target="_blank" rel="noopener noreferrer">напишите владельцу в Telegram<span class="sr-only"> (новая вкладка)</span></a>.</p>' if feedback_url else '')
+text=text.replace('__CONTACT_FORM__',contact_form)
+text=text.replace('__PLANNING_CSS__','__PLANNING_CSS__\n'+(WORK/'contact.css').read_text(encoding='utf-8'))
 participant_help = '''<details class="team-help"><summary>Как пользоваться общими отметками</summary>
 <p>Откройте приглашение команды, укажите «Ник ТГ» и сохраните выданную личную ссылку. Для другого устройства нажмите «Моя ссылка для другого устройства» рядом с ником. Это ваш ключ — не пересылайте его. При входе в шапке появится ваш ник. Для отметок не нужен вход в Google.</p>
 <p>Сердечко добавляет забег в «Хочу». «Купил слот» у дистанции отмечает покупку. Повторное нажатие снимает выбор. Отметка меняется сразу; «Сохраняется…» означает, что сервер ещё не подтвердил запись. Другие отметки доступны. При ошибке вернётся подтверждённое состояние: нажмите «Повторить». Не закрывайте страницу до результата.</p>
@@ -295,6 +302,7 @@ for marker,filename in [('__TERRITORY_CSS__','territory.css'),('__PLANNING_CSS__
                         ('__TEAM_TRANSFER_JS__','team_transfer.js'),('__TEAM_JOIN_UI_JS__','team_join_ui.js'),
                         ('__TEAM_SUPPORT_JS__','team_support.js'),
                         ('__PROPOSAL_UI_JS__','proposal_ui.js'),
+                        ('__CONTACT_CLIENT_JS__','contact_client.js'),('__CONTACT_UI_JS__','contact_ui.js'),
                         ('__PLANNING_JS__','planning.js'),('__MONTH_CALENDAR_JS__','month_calendar.js'),
                         ('__INTER_LICENSE__','territory-inter-license.txt')]:
     assert text.count(marker)==1, marker
