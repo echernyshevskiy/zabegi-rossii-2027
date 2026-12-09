@@ -51,6 +51,7 @@ function harness(options = {}) {
   const book = { getId: () => 'test-book', getSheetByName: name => { state.calls.push({ method: 'getSheetByName' }); return sheets.get(name) || null; },
     insertSheet(name) { const s = new Sheet(name); sheets.set(name, s); return s; },
     toast(message,title){state.toasts ||= [];state.toasts.push({message,title});},
+    getOwner: () => ({ getEmail: () => 'owner@example.invalid' }),
     getSpreadsheetLocale: () => 'ru_RU', getActiveRange: () => state.selection };
   const properties = { getProperties() {state.calls.push({method:'getProperties'});return {...props};}, getProperty: k => { state.calls.push({ method: 'getProperty' }); return props[k] ?? null; }, setProperty(k, v) {
       state.calls.push({ method: 'setProperty' });
@@ -69,17 +70,25 @@ function harness(options = {}) {
         return { showModalDialog(html) { state.dialog = html.value; }, createMenu() { return { addItem() { return this; }, addToUi() {} }; } };
       } },
     Utilities: { getUuid: () => crypto.randomUUID(), DigestAlgorithm: { SHA_256: 'sha256' }, Charset: { UTF_8: 'utf8' },
+      formatDate: (date, timezone, pattern) => {
+        if (timezone !== 'Europe/Moscow' || pattern !== 'yyyy-MM-dd') throw Error('unexpected format');
+        return new Date(date.getTime() + 3 * 3600000).toISOString().slice(0,10);
+      },
       computeDigest: (_, value) => [...crypto.createHash('sha256').update(value).digest()] },
     LockService: { getScriptLock: () => ({ tryLock() { if (state.busy || state.locked) return false; state.locked = true; return true; }, releaseLock() { state.locked = false; } }) },
     CacheService: { getScriptCache: () => ({ get(k) { const e = cache.get(k); return e && e.until > state.now ? e.value : null; },
       put(k, v, ttl) { cache.set(k, { value: v, until: state.now + ttl * 1000 }); } }) },
     ScriptApp: {getProjectTriggers:()=>triggers.slice(),deleteTrigger(t){triggers.splice(triggers.indexOf(t),1);},
-      newTrigger(name){return {timeBased(){return this;},everyMinutes(n){this.interval=n;return this;},create(){const t={getHandlerFunction:()=>name,interval:this.interval};triggers.push(t);return t;}};}},
+      newTrigger(name){return {timeBased(){return this;},everyMinutes(n){this.interval=n;return this;},atHour(n){this.hour=n;return this;},everyDays(n){this.days=n;return this;},inTimezone(value){this.timezone=value;return this;},create(){const t={getHandlerFunction:()=>name,interval:this.interval,hour:this.hour,days:this.days,timezone:this.timezone};triggers.push(t);return t;}};}},
+    Session: { getEffectiveUser: () => ({ getEmail: () => 'owner@example.invalid' }) },
+    MailApp: { getRemainingDailyQuota: () => 100, sendEmail(message) {
+      state.emails ||= []; if(state.failMail) throw Error('mail-secret'); state.emails.push(message);
+    } },
     ContentService: { MimeType: { JSON: 'json' }, createTextOutput(text) { return { getContent: () => text, setMimeType() { return this; } }; } },
     HtmlService: { createHtmlOutput(value) { return { value, setWidth() { return this; }, setHeight() { return this; } }; } },
     UrlFetchApp: { fetch(url, options) { state.fetches.push({ url, options }); return state.fetch(url, options); } }
   });
-  for (const file of ['Logic.gs', 'FastCodec.gs', 'FastStore.gs', 'Web.gs', 'Owner.gs', 'Acceptance.gs', 'Pilot.gs']) {
+  for (const file of ['Logic.gs', 'FastCodec.gs', 'FastStore.gs', 'Web.gs', 'Join.gs', 'Owner.gs', 'Acceptance.gs', 'Pilot.gs']) {
     vm.runInContext(file === 'Web.gs' && options.webSource || fs.readFileSync(path.join(__dirname, '../apps_script', file), 'utf8'), ctx, { filename: file });
   }
   ctx.setupTeam();
@@ -101,7 +110,7 @@ function harness(options = {}) {
     }
     throw Error('offline-url-secret');
   };
-  return { ctx, core: ctx.TeamCore, state, props, cache, sheets, book, add, read, post, make,
+  return { ctx, core: ctx.TeamCore, state, props, cache, sheets, book, triggers, add, read, post, make,
     plain: value => JSON.parse(JSON.stringify(value)) };
 }
 module.exports = { harness };
