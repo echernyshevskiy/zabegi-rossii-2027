@@ -195,7 +195,10 @@ def update(queue, previous=None, *, load=request, now=None, max_requests=10):
             return load(url), None
         except Exception as error:
             # No request headers, raw response or user-supplied exception text in logs.
-            return None, type(error).__name__
+            reason = type(error).__name__
+            if isinstance(error, OSError) and type(error.errno) is int:
+                reason += f' errno={error.errno}'
+            return None, reason
     with ThreadPoolExecutor(max_workers=3) as pool:
         for url, result in zip(routes, pool.map(attempt, routes)):
             routes[url] = result

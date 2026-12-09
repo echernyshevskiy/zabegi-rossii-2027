@@ -1,5 +1,4 @@
 from copy import deepcopy
-from pathlib import Path
 from unittest.mock import patch
 import hashlib,json,unittest
 from pilot.race_additions import extract,confirm,profiles,verify_structure,parse_announcement
@@ -26,12 +25,15 @@ class RaceAdditionsTests(unittest.TestCase):
         def fail(url):raise TimeoutError()
         with self.assertRaises(TimeoutError):confirm(addition,fail)
     def inputs(self):
-        p=profiles()['150'];rows=Path('work/races.txt').read_text(encoding='utf-8-sig')
-        if p['row'] not in rows:rows=rows.rstrip()+'\n'+p['row']+'\n'
-        details=json.loads(Path('work/race_details.json').read_text(encoding='utf-8'));details['ROSA RUN']=p['detail']
+        p=profiles()['150']
+        # Reproduce the historical 149 -> 150 addition, including after the live
+        # catalogue has gained 151+. Published data is not a test's old snapshot.
+        old='149|10-01||MOS|||A|R|Существующий старт|Москва|Организатор|||https://example.org/149/'
+        rows=old+'\n'+p['row']+'\n'
+        details={'Существующий старт':{'slots':[]},'ROSA RUN':deepcopy(p['detail'])}
         before_details=deepcopy(details);before_details.pop('ROSA RUN')
         before_text='\n'.join(s for s in rows.splitlines() if not s.startswith('150|'))+'\n'
-        registry=json.loads(Path('work/distance_ids.json').read_text(encoding='utf-8'));registry['races']['150']=[]
+        registry={'version':1,'races':{'149':[],'150':[]}}
         data={('base','work/race_details.json'):json.dumps(before_details),('head','work/race_details.json'):json.dumps(details),
               ('head','work/races.txt'):rows,('head','work/distance_ids.json'):json.dumps(registry),('head','work/map_locations.json'):'{}'}
         return catalogue(before_text,before_details),catalogue(rows,details),data
