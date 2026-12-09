@@ -6,6 +6,7 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from pilot.discovery_primary import HERO_URL, ironstar, request, update, zabeg
+from pilot.proposal_inbox import public_target
 
 
 FIXTURES = Path(__file__).parent / 'fixtures/discovery_primary'
@@ -159,3 +160,18 @@ class DiscoveryPrimaryTests(TestCase):
             with self.assertRaises(ValueError): request(url)
         with patch('socket.getaddrinfo', return_value=[(0, 0, 0, '', ('127.0.0.1', 443))]):
             with self.assertRaises(ValueError): request(URL)
+
+    def test_dual_stack_prefers_validated_ipv4_but_rejects_mixed_private_answers(self):
+        public = [(0, 0, 0, '', ('2606:4700:4700::1111', 443)), (0, 0, 0, '', ('8.8.8.8', 443))]
+        with patch('socket.getaddrinfo', return_value=public):
+            self.assertEqual(public_target(URL)[1], '8.8.8.8')
+        with patch('socket.getaddrinfo', return_value=public + [(0, 0, 0, '', ('127.0.0.1', 443))]):
+            with self.assertRaises(ValueError): public_target(URL)
+        with patch('socket.getaddrinfo', return_value=public[:1]):
+            self.assertEqual(public_target(URL)[1], '2606:4700:4700::1111')
+
+    def test_connection_errno_is_visible_without_raw_transport_details(self):
+        def fail(url): raise OSError(101, 'private diagnostics')
+        result = update(queue(candidate()), load=fail, now=NOW)
+        self.assertEqual(result['entries']['one']['latest']['reason'], 'OSError errno=101')
+        self.assertNotIn('private diagnostics', json.dumps(result))

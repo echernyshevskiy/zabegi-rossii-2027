@@ -58,7 +58,9 @@ def public_target(url):
     addresses={row[4][0] for row in socket.getaddrinfo(p.hostname,443,type=socket.SOCK_STREAM)}
     if not addresses or any(not ipaddress.ip_address(v).is_global or ipaddress.ip_address(v).is_multicast for v in addresses):
         raise ValueError('Непубличный адрес источника')
-    return p,sorted(addresses)[0]
+    # GitHub-hosted runners may resolve IPv6 without having an IPv6 route.
+    # All answers were validated above; prefer an available IPv4 destination.
+    return p,sorted(addresses,key=lambda value:(ipaddress.ip_address(value).version!=4,value))[0]
 
 
 def request_page(url):
