@@ -166,7 +166,16 @@ def collect(changes,baselines):
     report=dict(sources=results,input='live',day=datetime.now(MOSCOW).date().isoformat(),
                 status='partial' if any('error' in r or r.get('status')=='partial' for r in results) else 'complete',
                 snapshot='pr-live-verification',trigger='manual',document_checked_at=datetime.now(timezone.utc).isoformat())
-    documents=monitor_documents(report,selected_bases,{}, {})
+    # Monitor documents only where a changed fact actually uses a regulation.
+    # Other event documents belong to the editorial queue, not this PR's proof.
+    definitions=(*selected,*document_definitions(selected_bases))
+    document_ids={c['race_id'] for c in changes if c['field']=='course_addition'}
+    for name,race in selected_bases.items():
+        if any(s.race==name and s.key.startswith('regulation-') and claims(s,c,race)
+               for s in definitions for c in changes if c['race_id']==race['id'] and c['field']!='course_addition'):
+            document_ids.add(race['id'])
+    document_bases={n:r for n,r in selected_bases.items() if r['id'] in document_ids}
+    documents=monitor_documents(report,document_bases,{}, {}) if document_bases else {}
     report['pr_documents']=list(documents.get('races',{}).values())
     return report
 

@@ -104,6 +104,33 @@ class DraftCourseValidation(TestCase):
              patch('pilot.validate_draft_courses.check_group',return_value=[dict(source='fake',error='timeout',status='error')]),\
              patch('pilot.validate_draft_courses.monitor_documents'):
             self.assertEqual(collect([self.change()],self.b)['status'],'partial')
+    def test_orgeo_move_does_not_fetch_unrelated_calendar_document(self):
+        changes=[self.change(70,None,'date_range',['2027-04-24']*2,['2027-04-18']*2),
+                 self.change(70,1,'slot_start','2027-04-24 12:15','2027-04-18 12:15')]
+        with patch('pilot.validate_draft_courses.check_group',return_value=[]),\
+             patch('pilot.validate_draft_courses.monitor_documents') as monitor:
+            report=collect(changes,self.b)
+        monitor.assert_not_called()
+        self.assertEqual(report['pr_documents'],[])
+
+    def test_combined_owner_pr_keeps_required_addition_document_but_not_orgeo_document(self):
+        changes=[self.change(37,3,'course_addition'),self.change(70,None,'date_range')]
+        with patch('pilot.validate_draft_courses.check_group',return_value=[]),\
+             patch('pilot.validate_draft_courses.monitor_documents',return_value={'races':{}}) as monitor:
+            collect(changes,self.b)
+        self.assertEqual({r['id'] for r in monitor.call_args.args[1].values()},{37})
+
+    def test_required_profile_document_failure_still_retries_and_blocks(self):
+        from pilot.pr_validation import collect_with_retry
+        failed={'races':{'26':{'latest':{'pdf':dict(url=self.p['26']['url'],validation='error',error='timeout')}}}}
+        with patch('pilot.validate_draft_courses.check_group',return_value=[]),\
+             patch('pilot.validate_draft_courses.monitor_documents',return_value=failed) as monitor,\
+             patch('pilot.pr_validation.time.sleep') as sleep:
+            with self.assertRaisesRegex(ValueError,'Источник не ответил после повторной попытки'):
+                collect_with_retry(lambda:collect([self.change()],self.b))
+        self.assertEqual(monitor.call_count,2)
+        self.assertEqual({r['id'] for r in monitor.call_args.args[1].values()},{26})
+        sleep.assert_called_once_with(180)
     def test_old_browser_marks_cannot_lose_their_keys(self):
         before={1:dict(id=1,dates=['2027-01-01']*2,slots=[dict(id=1,km=5,legacyKeys=[[5,'']])])}
         after=deepcopy(before)
