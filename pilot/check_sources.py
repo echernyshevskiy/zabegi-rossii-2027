@@ -1016,7 +1016,16 @@ def parse_toplist(data, baseline, *, url, today=None):
         known = [slot for slot in baseline['slots'] if slot['km'] == km]
         if len(known) != 1:
             continue
-        field = check_price(amount, baseline, km, label)
+        try:
+            field = check_price(amount, baseline, km, label)
+        except SourceError:
+            # A donation minimum or malformed price must not discard the
+            # independently verified event identity, dates and course inventory.
+            field = dict(unavailable_field('price_rub',
+                f'Цена «{amount}» не подтверждает точный обязательный взнос'),
+                subject=label, slot_km=km, slot_id=known[0].get('id'))
+            amounts.append(field)
+            continue
         try:
             future_dates = []
             for notice in card.select('.distance-price-notice__item'):

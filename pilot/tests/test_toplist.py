@@ -37,6 +37,23 @@ class ToplistChecks(unittest.TestCase):
         with self.assertRaises(ValueError):
             parse_toplist(self.sample(), {}, url='https://toplist.run/race/other-2027')
 
+    def test_minimum_or_invalid_price_preserves_date_and_other_prices(self):
+        for amount in ('от 1000 ₽', '1000 EUR', '1000–2000 ₽'):
+            html = self.sample(current=amount, notice='')
+            html += ('<div class="race-distance-card">'
+                     '<div class="race-distance-card__title">10 км</div>'
+                     '<div class="distance-registration-card__price">4000 ₽</div></div>')
+            baseline = {'dates': ['2027-04-11']*2,
+                        'slots': [{'id': 1, 'km': 7.8}, {'id': 2, 'km': 10}], 'prices': {}}
+            fields = parse_toplist(html, baseline, url=self.url, today=date(2026, 12, 9))
+            self.assertEqual(fields[0]['decision'], 'unchanged')
+            prices = [f for f in fields if f['field'] == 'price_rub']
+            self.assertEqual(prices[0]['decision'], 'review')
+            self.assertEqual(prices[0]['slot_id'], 1)
+            self.assertNotIsInstance(prices[0]['observed'], int)
+            self.assertEqual(prices[1]['observed'], 4000)
+            self.assertFalse(any(f['field'] == 'price_until' for f in fields))
+
     def test_deadline_is_attached_only_to_the_same_current_price(self):
         fields = self.parse('2027-03-14', current='2900 ₽')
         end = next(f for f in fields if f['field'] == 'price_until')
