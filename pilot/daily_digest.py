@@ -204,7 +204,9 @@ def last_scheduled_run(repo):
     try:
         response=api(f'repos/{repo}/actions/workflows/source-pilot.yml/runs?event=schedule&branch=main&per_page=30')
         runs=[r for r in response['workflow_runs'] if r.get('event')=='schedule' and r.get('head_branch')=='main']
-        return max(runs,key=lambda r:timestamp(r.get('run_started_at') or r['created_at']),default=None)
+        # Creation identifies the scheduled event; manually rerunning an older event
+        # must not hide a newer failed scheduled event.
+        return max(runs,key=lambda r:timestamp(r.get('created_at') or r['run_started_at']),default=None)
     except (OSError,ValueError,KeyError,TypeError,subprocess.SubprocessError):return None
 
 

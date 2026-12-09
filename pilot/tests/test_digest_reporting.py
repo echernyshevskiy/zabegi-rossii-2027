@@ -57,6 +57,11 @@ class DigestReporting(unittest.TestCase):
         with patch.object(daily,'api',side_effect=subprocess.CalledProcessError(1,['gh'])):
             self.assertIsNone(daily.last_scheduled_run('owner/repo'))
         self.assertIn('нет подтверждённых',daily.scheduled_line(None))
+    def test_rerunning_an_older_scheduled_event_does_not_hide_newer_failure(self):
+        old=dict(event='schedule',head_branch='main',created_at='2026-12-08T01:00:00Z',run_started_at='2026-12-09T15:00:00Z',status='completed',conclusion='success')
+        latest=dict(old,created_at='2026-12-09T02:00:00Z',run_started_at='2026-12-09T02:00:00Z',conclusion='failure')
+        with patch.object(daily,'api',return_value=dict(workflow_runs=[old,latest])):
+            self.assertEqual(daily.last_scheduled_run('owner/repo'),latest)
     def test_same_day_snapshot_and_question_numbers_remain_immutable(self):
         state,first=daily.prepare(queue(),None,'2026-12-09',applied=[change(origin='owner')])
         old=deepcopy(state)
