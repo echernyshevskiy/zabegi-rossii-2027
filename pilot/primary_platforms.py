@@ -32,6 +32,8 @@ def reviewed_url(url):
     p = urlsplit(url)
     if p.scheme != 'https' or p.username or p.password or p.port not in (None, 443) or p.fragment:
         return False
+    if url in ('https://volgogradmarathon.ru/', 'https://reg.o-time.ru/race/27050'):
+        return True
     if p.hostname == 'racetime.online':
         return not p.query and bool(re.fullmatch(r'/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', p.path))
     if p.hostname == 'reg.russiarunning.com' and p.path == '/api/events/detailedEvent':
