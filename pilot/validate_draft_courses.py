@@ -200,14 +200,24 @@ def main():
     parser.add_argument('--output',type=Path,default=Path('.pilot/pr-course-verification.json'));args=parser.parse_args()
     head=subprocess.check_output(['git','rev-parse','--verify','--end-of-options',f'{args.head}^{{commit}}'],text=True).strip()
     base=subprocess.check_output(['git','merge-base','origin/main',head],text=True).strip()
-    changes=changed_fields(read_catalogue(base),read_catalogue(head))
+    before,after=read_catalogue(base),read_catalogue(head)
+    from pilot.race_additions import verify_structure,confirm as confirm_race
+    additions=verify_structure(base,head,before,after)
+    changes=changed_fields(before,{rid:r for rid,r in after.items() if rid in before})
     from pilot.course_additions import verify_registry
     def registry(ref):
         return json.loads(subprocess.check_output(['git','show',f'{ref}:work/distance_ids.json']).decode('utf-8-sig'))
-    verify_registry(registry(base),registry(head),changes)
-    if not changes:
+    target_registry=registry(head)
+    for addition in additions:target_registry['races'].pop(str(addition['race_id']))
+    verify_registry(registry(base),target_registry,changes)
+    if not changes and not additions:
         print('No dates, start times, course lengths or durations changed.');return
-    baselines=load_baselines();report=collect_with_retry(lambda:collect(changes,baselines));failures,evidence=validate(report,changes,baselines)
+    baselines=load_baselines();report=collect_with_retry(lambda:collect(changes,baselines)) if changes else {}
+    failures,evidence=validate(report,changes,baselines)
+    for addition in additions:
+        try:evidence.append(confirm_race(addition))
+        except Exception as error:failures.append(dict(race_id=addition['race_id'],slot_id=None,field='race_addition',reason=str(error)))
+    changes += [{k:v for k,v in a.items() if k!='profile'} for a in additions]
     args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(json.dumps(dict(head=head,base=base,changes=changes,failures=failures,evidence=evidence,
                                          document_schedules=report.get('document_schedules',[])),ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
