@@ -311,6 +311,23 @@
             ""
           ]
         ]
+      },
+      {
+        "id": 3,
+        "km": 0.8,
+        "name": "Детский забег · 0–12 лет",
+        "audience": "kids",
+        "date": "2027-06-26",
+        "time": "21:30",
+        "legacyKeys": [
+          [
+            0.8,
+            "Детский забег · 0–12 лет"
+          ]
+        ],
+        "price": 1000,
+        "priceUntil": "2026-12-31",
+        "priceSource": "https://reg.russiarunning.com/file/5663f5dd-a302-4764-98ff-43bd30f27e30/5_Polozhenie_Seryye_nochi_2027.pdf/download"
       }
     ]
   },
@@ -606,7 +623,7 @@
       {
         "km": 12,
         "price": 2300,
-        "date": "2027-04-24",
+        "date": "2027-04-18",
         "time": "12:15",
         "limit": 120,
         "id": 1,
