@@ -760,6 +760,7 @@ __TEAM_TRANSFER_JS__
 __TEAM_SUPPORT_JS__
 __PLANNING_JS__
 __MONTH_CALENDAR_JS__
+__TEAM_STARTUP_JS__
 const backToTop=get('back-to-top');
 backToTop.onclick=()=>{
   get('page-title').focus({preventScroll:true});
@@ -769,10 +770,12 @@ const topObserver=new IntersectionObserver(([entry])=>{backToTop.hidden=entry.is
 topObserver.observe(get('page-top'));
 setInterval(updateRegistrationClock,15000);
 document.addEventListener('visibilitychange',()=>{if (!document.hidden) updateRegistrationClock();});
+teamStartup?.renderStart();
 drawBase();
 drawShortlist();
 setView(0,0,width);
 refresh();
+teamStartup?.renderEnd();
 new ResizeObserver(()=>drawMarkers()).observe(map);
 coarseMap.addEventListener('change',drawMarkers);
 __TEAM_DIAGNOSTICS_UI_JS__

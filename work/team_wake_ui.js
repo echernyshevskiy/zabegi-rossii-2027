@@ -12,10 +12,6 @@ if(teamConfig) {
   };
   teamWake=TeamWake.create({endpoint:teamConfig.endpoint,storage,fetch:(...args)=>fetch(...args),
     authorized,locks:navigator.locks,disabled});
-  window.addEventListener('hashchange',()=>{
-    const current=TeamDiagnostics.enabled(location.hash)&&location.hash.replace(/^#/,'').split(/[&?]/).includes('nowake');
-    if(current!==disabled)location.reload();
-  });
   void teamWake.touch();
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)void teamWake.touch();});
 }

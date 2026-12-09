@@ -5,6 +5,10 @@ const TeamDiagnostics=(()=>{
   const number=value=>typeof value==='number'&&Number.isFinite(value)&&value>=0&&value<=1e12?Math.round(value):-1;
   const device=value=>['Android','iPhone','iPad','Desktop'].includes(value)?value:'Desktop';
   function enabled(hash) {return String(hash).replace(/^#/,'').split(/[&?]/).includes('diag');}
+  function mode(hash) {
+    const parts=String(hash).replace(/^#/,'').split(/[&?]/);
+    return enabled(hash)?1+(parts.includes('nowake')?2:0)+(parts.includes('lateentry')?4:0):0;
+  }
   function deviceType(navigator) {
     const agent=navigator.userAgent||'';
     return /Android/i.test(agent)?'Android':/iPhone/i.test(agent)?'iPhone':
@@ -18,6 +22,7 @@ const TeamDiagnostics=(()=>{
     for(const name of ['wakeBefore','wakeAfter'])result[name]=[-1,0,1,2,3,4].includes(row[name])?row[name]:-1;
     result.wakeAgeMs=number(row.wakeAgeMs);
     for(const name of ['attempts','inFlightPeak','httpStatus','failure','fetchMs','parseMs','phase','timerLagMs','busyReplies','serverError','trace','traceAt','historyHit','serverPhase'])result[name]=number(row[name]);
+    for(const name of ['documentMs','documentWaitMs','documentTransferMs','domReadyMs','navigationType','preRequestMs','responseAtMs','dataAtMs','readyAtMs','validateMs','renderMs','uiWaitMs','initialRenderMs','earlyRead'])result[name]=number(row[name]);
     for (const name of stepNames) result[name]=number(row[name]);
     return result;
   }
@@ -58,5 +63,5 @@ const TeamDiagnostics=(()=>{
     }
     return {state,begin,finish,setCold,setStage,clear,exportText};
   }
-  return {enabled,deviceType,create,storageKey};
+  return {enabled,mode,deviceType,create,storageKey};
 })();
