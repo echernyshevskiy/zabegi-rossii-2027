@@ -1,0 +1,2802 @@
+{
+  "version": 1,
+  "checked_at": "2026-12-09T20:44:54.780149+00:00",
+  "active": [
+    "discovery:00cbfb8d3ab63d082b1d",
+    "discovery:0e4eb716cebb69198552",
+    "discovery:2489316979ad28a77671",
+    "discovery:b71c075b6729b1642398",
+    "discovery:f2db26c6044c164493c3",
+    "discovery:f7ba00084ab023b91f76",
+    "discovery:31168ce3f39c7c8714e0",
+    "discovery:3b28c606544ae88f67c1",
+    "discovery:5664d482703470cd1fcd",
+    "discovery:7424db0f483a26e95a5d",
+    "discovery:b92bf910bd3cc13dbaf2",
+    "discovery:e896470f75d68ed318a0",
+    "discovery:f1b9616a601f11e01f35",
+    "discovery:9e85eaf5054dac0f1e7d",
+    "discovery:fbff3c80963f63bd68aa",
+    "discovery:a484e5b19c3a1d9fdc58",
+    "discovery:cf18d9e148f8ec486056",
+    "discovery:e7c6f07ae704a422f36b",
+    "discovery:2303f181cbfe07170992",
+    "discovery:7ec72e8fec8523928c75",
+    "discovery:a19662ad71e66a53e6e5",
+    "discovery:7e2c00d4d766adca130c",
+    "discovery:912b3e7f84e01bb777b3",
+    "discovery:56c81ba44f118b0effaa",
+    "discovery:260f6c943c271984445e",
+    "discovery:3689b2263f80d06e5105",
+    "discovery:fc17ccfeec49465568bf",
+    "discovery:f03421158e72525a6465",
+    "discovery:3b4562fab583c4daf540",
+    "discovery:c42d3c95aab1224ffc9c",
+    "discovery:e1a05b98018c69ae5013",
+    "discovery:a35da59cce059265e749",
+    "discovery:44979fde122d841b021f",
+    "discovery:00a5e0ea679345cd0f52",
+    "discovery:0c3cf899b657510f5d87",
+    "discovery:a6d5517e6f35735ca9ee",
+    "discovery:d5273eea939ba78079e7",
+    "discovery:e4e3e394551cf4ca9015",
+    "discovery:613944c27d53fb74f47f",
+    "discovery:0f255c06445a9b761ab8",
+    "discovery:95a713aba495c0dcbdb1",
+    "discovery:ac8e0f6023a007db2ec3",
+    "discovery:ca07102c68d9b68594f7",
+    "discovery:92254360eb737a3da0e3",
+    "discovery:20ad73f08e5493008181",
+    "discovery:1b4b608fe79044522853",
+    "discovery:67a8bbc318c2ec74b619",
+    "discovery:ce2c0264cc298fb192ee",
+    "discovery:1414cc02bd0df74dbbb4",
+    "discovery:906de94c0c5b4c080dfb",
+    "discovery:22123ca4ea180a89e260",
+    "discovery:e6f30bb0a9ae00b6afad",
+    "discovery:846d090e898bc6dab77e",
+    "discovery:a1a0a0116ce804751369",
+    "discovery:552a3a81fd5a4762095d",
+    "discovery:10d85c2ca566c3e8a604",
+    "discovery:be083bd417e484f4a973",
+    "discovery:e3b47815d0a3895d3e2f",
+    "discovery:501ce27a3e22921c6dc2",
+    "discovery:287f535c050fcd24696c",
+    "discovery:1572192c9ebaf713d5df",
+    "discovery:8fc38a416661e0b39ed1",
+    "discovery:05f3eab48b40635fbe4a",
+    "discovery:7607bc91ce2dd97c0e09",
+    "discovery:f54edd7191697f0b88ca",
+    "discovery:1d6bdac0cf502e97eeb0",
+    "discovery:b882f4bd257fde651446",
+    "discovery:deb9ef949143b33f2c36",
+    "discovery:1e19bce3d2474455f355",
+    "discovery:29b46e7be6de86c50ed0",
+    "discovery:73154c4328246c23ba8c",
+    "discovery:5861724dd4c587b9f00f",
+    "discovery:76ccc33f712925e488dc",
+    "discovery:9f48098f0166c3dd6865",
+    "discovery:437b2b4f0f026c25fbab",
+    "discovery:bcb79facfa3d329f9ee9",
+    "discovery:a25fa15211dc0f7f30d8",
+    "discovery:1aa36d285dea70cf224f",
+    "discovery:7969e1e8891748e1833f",
+    "discovery:6c3db43f9c61e4bb94de",
+    "discovery:78f4a78dd54f71c14f4a",
+    "discovery:9cd7f3db69ea6ea569e6",
+    "discovery:242169e5e981135ac341",
+    "discovery:61473a410dc28b6775fc",
+    "discovery:73840ef079cd5ca762cb",
+    "discovery:c81f655ff48ce5cebb8c",
+    "discovery:049c58cc65823d0ffc70",
+    "discovery:0c9ce8771a2b16385772",
+    "discovery:1683f52b8c790f3e8761",
+    "discovery:16de7163d72b9fcb5867",
+    "discovery:1da1dfd23b30b712340e",
+    "discovery:26d7b12a91dc11421e82",
+    "discovery:2985b58e1af8e0d1cbf7",
+    "discovery:2af2754b33a03d6b2eb4",
+    "discovery:2b5da1011eb6e601be69",
+    "discovery:2dc26661b99d5fb61b7b",
+    "discovery:30b78fb54246efb88fc0",
+    "discovery:3103d1ee503438a67afe",
+    "discovery:31a3d2c8e7249bb6a67f",
+    "discovery:3481256609a79012b2b9",
+    "discovery:364888ed219170417308",
+    "discovery:37600e65e7e3e867dd0d",
+    "discovery:39abbd83cd29f0a3d7fa",
+    "discovery:3ac20986f21a9b48f452",
+    "discovery:3c4b589277151a6f7c73",
+    "discovery:3faa7d5bb39b30e9804c",
+    "discovery:437612e4e685f7ceb0d2",
+    "discovery:4afc82df7909dac986e1",
+    "discovery:4b0f52c950ff2c800333",
+    "discovery:51d906a93df2d324f661",
+    "discovery:5881946482bf7e3d5630",
+    "discovery:5ea262b44b80f830d60b",
+    "discovery:648023ceda70ccba8443",
+    "discovery:6da2b6709aed569abde5",
+    "discovery:6e041ead75617824aa71",
+    "discovery:7280bac7f2703388e077",
+    "discovery:72b49ea594cf3e653ac6",
+    "discovery:79690276a5416085dad5",
+    "discovery:7ac60b9af6962b404cf4",
+    "discovery:7ebefefd6cb9e2a8be01",
+    "discovery:7f7a858f3d9d42b61596",
+    "discovery:809458c1317719d7246f",
+    "discovery:82b8a6746b88b4353b7d",
+    "discovery:8c09fcf50e010b8500b4",
+    "discovery:8d1a36bf3923f54bd088",
+    "discovery:8db57630275c8384b294",
+    "discovery:92e636b63090aea1355e",
+    "discovery:955d7b1c204873e303b2",
+    "discovery:95d3a2c73ae3d3f738bf",
+    "discovery:9645038b5bc803f25d3f",
+    "discovery:9b3a4059a23dcae2be38",
+    "discovery:a16eaf089f8d46ea9d23",
+    "discovery:a1c86ec9432eaa945fbd",
+    "discovery:a4750ed210c97a564d94",
+    "discovery:a6d11baa1f9129cb2e89",
+    "discovery:a8899845b27ae6320056",
+    "discovery:a9bd4b7ef9b6897c5cbf",
+    "discovery:ac86cfa49ae56756e61a",
+    "discovery:ad158cc1c77e7cdec18e",
+    "discovery:beeddad8760048a72e8b",
+    "discovery:c07d2a1df422915ad353",
+    "discovery:c179799d2045c05dea75",
+    "discovery:c255ae7539454e8b46da",
+    "discovery:c525c50bac646b43db79",
+    "discovery:c72bdf1d2c0f5db0c7f0",
+    "discovery:c92b808e645c47754aa1",
+    "discovery:cb779c984efa27cc9d41",
+    "discovery:cfc9a5019c86e8250b9f",
+    "discovery:d86b302d375248f39aaa",
+    "discovery:dd6929f1026a21cb6520",
+    "discovery:dd79b5590423f9f755e4",
+    "discovery:de497aa35f8f0d276512",
+    "discovery:e093179c8abe26746bd6",
+    "discovery:e1df2c97469b30309620",
+    "discovery:e373d8540db18e4f09a1",
+    "discovery:e62d61107f173a35e86e",
+    "discovery:ea4c78e1069b920c5536",
+    "discovery:eb7991995b3ae1722312",
+    "discovery:ebd6701c94b5d5e6d963",
+    "discovery:ef623c969510fe8a7a32",
+    "discovery:f34153978dec7ff021f1",
+    "discovery:f63f0b3d3e2dff153078",
+    "discovery:3ce7b8ba820971292d1e",
+    "discovery:c7bfa69ed585a75a6999",
+    "discovery:e4b8f447ff9af50ae1b7",
+    "discovery:1271c45f58d5cb270c51",
+    "discovery:08bc8b014c14939f3841",
+    "discovery:79bc700cd3149cbc75b2",
+    "discovery:c4922dd42d4aeb276119",
+    "discovery:dd0006da67304ad91668",
+    "discovery:f058472b86443d9fc342",
+    "discovery:fadeb52e1afaddaee935",
+    "discovery:568876039959eae9c074",
+    "discovery:e32771f46a62ab88bd52",
+    "discovery:c8b99d88c848d3b410b0",
+    "discovery:4f3479a661e67022781e",
+    "discovery:e1eb97d31cf12d6f1c3f",
+    "discovery:08ea23651d4eb0c3bb06",
+    "discovery:acb6f549590a8bd55e8b",
+    "discovery:ed9a23f98c12c647f2b7",
+    "discovery:ff6e4189e1c687bff87e",
+    "discovery:e4ee0be93dbb8fbcad3d",
+    "discovery:69f27214584b50fed2dd",
+    "discovery:e7dca9a893c4578e1a02",
+    "discovery:3460eed9710131e203b9",
+    "discovery:218ffc7aec7b2298c0fe",
+    "discovery:6084d5e1c4488bffb0b5",
+    "discovery:b0ad6b65d46a232ceb17",
+    "discovery:913f6921f7a2e03d7ed4",
+    "discovery:0506c6bef903c7907d52",
+    "discovery:8f71937fd2fb0d1bbf42",
+    "discovery:1f70e49fc1644d78afe7",
+    "discovery:446182ac2faa7cb64e5a",
+    "discovery:7702f068072d8d18c016",
+    "discovery:e40a605053d28e5b9117",
+    "discovery:21885616294ed38f0327",
+    "discovery:c7218d25932cbd4437f8",
+    "discovery:41153ab51c29b9ab6e83",
+    "discovery:df66dfabb4de0a45c795",
+    "discovery:cb08810acc42e0265a78",
+    "discovery:d73fb53a674b09d65d83",
+    "discovery:e4e3137c4091f3a94672",
+    "discovery:0e847e605bdf2b9809ec",
+    "discovery:d0bbee87531e3550253b",
+    "discovery:f58494bd3545dff23948",
+    "discovery:0bed5fd13f7c61504221",
+    "discovery:67659bcd95e347a2b13f",
+    "discovery:0200cbc4c5e7b39c7fe6",
+    "discovery:55fc3318c6c8bca390ac",
+    "discovery:37e1cbdfec846693c169",
+    "discovery:afd8ed6f7f35aaae0e6e",
+    "discovery:b47d658d32a8aa475152",
+    "discovery:faee855ce6c1f2f370f5",
+    "discovery:1ec5146d7ab983ebc3f0",
+    "discovery:d24e836a28a61ecdf941",
+    "discovery:2619360afb4c31c8b054",
+    "discovery:36528306948fff1866af",
+    "discovery:3935de1961b9c74de939",
+    "discovery:bde05499954ee5698480",
+    "discovery:e03170fc01793e247acf",
+    "discovery:75b730b1f81b3e04db79",
+    "discovery:5c6e0eeafd4426bb69fd",
+    "discovery:dad72dac24e423971370",
+    "discovery:ed37c35de0627285d9c2",
+    "discovery:6a69b30d4c6e0adb57dd",
+    "discovery:e41a0784423660641df9",
+    "discovery:bc2e5c86eb6e99f1d481",
+    "discovery:78000d653d988d968a91",
+    "discovery:e962c7aa75bc389f65bb",
+    "discovery:ee9743ef5e2f9a0ce319",
+    "discovery:6c8d7f64631e3a12de2c",
+    "discovery:59ae59ad3bbbf1993585",
+    "discovery:e2f895bcedfd9ee8b329",
+    "discovery:0c287cd78c072cabc22e",
+    "discovery:35b940a14658dd7fa2be",
+    "discovery:6051e62f18665ad1f466",
+    "discovery:b63b32ef197074daa36c",
+    "discovery:2555b4bc0b812d9c202b",
+    "discovery:c970d9510ab127fe422b",
+    "discovery:de786ef9d4d75adb00bf",
+    "discovery:fe5a83c13708066100fb",
+    "discovery:19705a90b6bf8edb1a68",
+    "discovery:377f9ca1100c06218cb0",
+    "discovery:6e848403c25bbe9938d4",
+    "discovery:8fca0b9d77d68498dcaa",
+    "discovery:75ef2d763f7100a1ac27",
+    "discovery:7700f949a46dbbff3522",
+    "discovery:14b8b6f81fecafa1019d",
+    "discovery:5373d2cd842c966c1349",
+    "discovery:65da87301959eda98729",
+    "discovery:67878df927ff960b4d88",
+    "discovery:c80df4fa6c0729921fba",
+    "discovery:e50c79e1031f7691ae78",
+    "discovery:d6bf22ead88e90475ac3",
+    "discovery:f4ddf1ea5d06ef0f4a5b",
+    "discovery:1b2945642bef1d8b3555",
+    "discovery:4437d18da613b5b81a71",
+    "discovery:67fd224cfffba10c59e2",
+    "discovery:b8947c354e98b3825726",
+    "discovery:d4bd0639d3136f8330ac",
+    "discovery:4d00cddf612454c42ec2",
+    "discovery:0a37e68c6f27c7759fd1",
+    "discovery:979a4e797b1b49f8489e",
+    "discovery:689a4ad1a07a7374c558",
+    "discovery:45c6d9fef6a36222aa7e",
+    "discovery:3321ac869cce6880d259",
+    "discovery:50b7bce4ebef3af450fa",
+    "discovery:564f14ad1aae56e754d9",
+    "discovery:bb17f7537c642b4b0980",
+    "discovery:7c6288e5e3c2445af401",
+    "discovery:d198bfc7ba9ec7a4ccf6",
+    "discovery:36de3dee3f456e4ab872",
+    "discovery:3f54dcf1c9aaf93dd9e0"
+  ],
+  "requests": 9,
+  "entries": {
+    "discovery:00cbfb8d3ab63d082b1d": {
+      "candidate_signature": "34474d778d4b985ddd5c14452d1f6a6b4ba9f7f9e3edbf8dbba1295c034e928f",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:0e4eb716cebb69198552": {
+      "candidate_signature": "83b427e9d52447592c10e6392a481657dd22b27c07cdde8215ee53f7d3b8f583",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:2489316979ad28a77671": {
+      "candidate_signature": "d018aafbfdef0561a62f6a368ffd2f17599108787497e13cc1426c6307d2a898",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:b71c075b6729b1642398": {
+      "candidate_signature": "cf3bd7950c51410066d03df549478dc73373c3b47b7750765ba359e2c0bdc5e1",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:f2db26c6044c164493c3": {
+      "candidate_signature": "0e4bfd14e2990299e784c5ba66eb43869531ae8b2ca672688443fbeda15b14e8",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:f7ba00084ab023b91f76": {
+      "candidate_signature": "12824704c6e2bf1fcabef0ca8c0cb77d807dbd858efc6d9eaf37cebd57cf68b1",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:31168ce3f39c7c8714e0": {
+      "candidate_signature": "05bdea3e844c8e64f3153f25301a2a6355f03c0556a22f7783b22b5c9ce4096e",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:3b28c606544ae88f67c1": {
+      "candidate_signature": "17c06b72afc61da7fe04a726e08a3f4b9ca6998a73dba88b90321917056397bf",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:5664d482703470cd1fcd": {
+      "candidate_signature": "e3085401257dfd998c0e59acf71bf9793cbaba03ba3e3d3f75184ccfaa16a346",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:7424db0f483a26e95a5d": {
+      "candidate_signature": "a32206061c111d853bc5130f0294b5834fe9c3c9fbf009e3548eebe2dfdfc068",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:b92bf910bd3cc13dbaf2": {
+      "candidate_signature": "a0a11acee3056599aa642aca26493a1c44340001385c6bc5f38c1d3363edbf85",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:e896470f75d68ed318a0": {
+      "candidate_signature": "e462a59eda43e175fcb1e5cb2cc2a3e7d9b5b6cc8b591dc032010e2823cbc53e",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:f1b9616a601f11e01f35": {
+      "candidate_signature": "b3cad5dd13ff9f0108ee6cb986dc4611c362d99448d9171ea779759d37face35",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:9e85eaf5054dac0f1e7d": {
+      "candidate_signature": "353222365af2e0e2d261e8062d0b7bce7e3eb6e391f7ff337ea6876e6ec182b3",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:fbff3c80963f63bd68aa": {
+      "candidate_signature": "48913ffed6274fe86133118cfdea41384d30fd1569ecf88663c94d258c0c3b74",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:a484e5b19c3a1d9fdc58": {
+      "candidate_signature": "c8e9e53775c3720e8490073108b68207f2516fab5f3f25b9ded2d1aeaaa9ae80",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:cf18d9e148f8ec486056": {
+      "candidate_signature": "4916ff3f22380fe35d5cee8fdb3402ee44b00ae26fe548024c43c39d61a3d1be",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:e7c6f07ae704a422f36b": {
+      "candidate_signature": "9730e84cb2257caf7a7488035a209bfe2410334607ad31bdcc8727703e64ad13",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:2303f181cbfe07170992": {
+      "candidate_signature": "661025ad00dafc89600ff9dcb176931e710de14483f393b399cf08133ae60efa",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:7ec72e8fec8523928c75": {
+      "candidate_signature": "4b2d0c0d78dc7ecae965772654bbe768bbcc574817d039cdc1bb0e2dbf3940f5",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:a19662ad71e66a53e6e5": {
+      "candidate_signature": "921805721c1bf25572b490dd2f93d38e2031819cb2013a45f0761eb95144ea09",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:7e2c00d4d766adca130c": {
+      "candidate_signature": "235f09da6a209b286252a42b66e75fc88685521b30d80e2652d5572a76091516",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:912b3e7f84e01bb777b3": {
+      "candidate_signature": "13320efbf291b5c1abb481e83382cf6016ca4fd0fce328630737c3fe640516c3",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:56c81ba44f118b0effaa": {
+      "candidate_signature": "743c1a8326a79558a8e5fcb897ed3cf0bfda0b0e623c75c7ccd50f013786d2db",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:260f6c943c271984445e": {
+      "candidate_signature": "add72a7216a79d38f39d435c3f400c95a214a7ec82b17cc4fd78f45faa6943b2",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:3689b2263f80d06e5105": {
+      "candidate_signature": "326edbafcd414dfb6b42c2acca7f754595038d85ba736315c08a85507c16ef96",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:fc17ccfeec49465568bf": {
+      "candidate_signature": "74f39fe5f463f84b9224d7c8469339822a5df964b9121c423c12ee255eb4f469",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:f03421158e72525a6465": {
+      "candidate_signature": "49fbee587fc548b3d747beaef80ac4f96bc57f41e95fbb940c77373e4539edfc",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:3b4562fab583c4daf540": {
+      "candidate_signature": "2291aec2e1ac0534ab3fd209763e6145a476730889d0d76b7ca2e222d65e58e7",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:c42d3c95aab1224ffc9c": {
+      "candidate_signature": "1f98a0e4115d59b59319ba7a4578072c0a7bb71bb309dd080bde8e47ec0dc494",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:e1a05b98018c69ae5013": {
+      "candidate_signature": "2ff34c4bf31cdbb45a3cd286484b8843a0b5b64c3b33f1302a79e252d891cb70",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:a35da59cce059265e749": {
+      "candidate_signature": "ec7a0eff19780b25a85cd5f28dbda47a48f3c8c5b37fc82575d1b9f94f30bf43",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:44979fde122d841b021f": {
+      "candidate_signature": "f09f332a806d6a7cbf066d2836c8faec3df446c865ec9147cd448371e29cd04e",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:00a5e0ea679345cd0f52": {
+      "candidate_signature": "0d9bf8b00d77bac03ccf14776bd6c5e97cddcfe05a8c1905ab2626ff560fb6db",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:0c3cf899b657510f5d87": {
+      "candidate_signature": "e7fa4055da53a6fed970203a02c812301a7dee74c67e1f6a916df7ac4c70ce0f",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:a6d5517e6f35735ca9ee": {
+      "candidate_signature": "b5d3ba21ae61b0e34fe6dcc27f859187d6cdbee8953c374d00f4ccc22e1f6b64",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:d5273eea939ba78079e7": {
+      "candidate_signature": "5b4a5197b4ef0a3de1fe05a4be3a0e251623313e94f082a14572189c0980f691",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:e4e3e394551cf4ca9015": {
+      "candidate_signature": "7c07fc7b6f4dc374b562756af5b6b6914c292433cda9e41f9d0cb2bf2aae1d83",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:613944c27d53fb74f47f": {
+      "candidate_signature": "680f0643299c3cd2050155750c515fc133747d77aba0d4eff927a58ccc6e6408",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:0f255c06445a9b761ab8": {
+      "candidate_signature": "a543f7fd6b6eb3f6ab0fee491f00c0f280de25239a4c788ad6b9d316d161580b",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:95a713aba495c0dcbdb1": {
+      "candidate_signature": "53d9aa0908360b6fba56643e328bf692ac12f04e48666828ed943757f4fda91f",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:ac8e0f6023a007db2ec3": {
+      "candidate_signature": "2460b7e7d9799b5d6569a986be520444627b73cf7033fe49dcbbce9bb65830c5",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:ca07102c68d9b68594f7": {
+      "candidate_signature": "6cbd0dafdee3a386a22db6c05b42e8080e2afa1b51cd1ee44d6297c5e28a80b5",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:92254360eb737a3da0e3": {
+      "candidate_signature": "1143857e6f5c60287ae8a6f36b5befe7221a7cac0df7faef0fe146442349b098",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:20ad73f08e5493008181": {
+      "candidate_signature": "364b988e35e006b11a3af73564f2aa9b0948f620e78ab2705fbb810b1057c280",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:1b4b608fe79044522853": {
+      "candidate_signature": "81419db68bca941953613c97b86c8938c5ba9dd34d0534f9e8d2189478642ad9",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:67a8bbc318c2ec74b619": {
+      "candidate_signature": "69553676f9b39d73b9a6f2be5d614fc11da857d2beced6d5ed334ed9d875d663",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:ce2c0264cc298fb192ee": {
+      "candidate_signature": "69eb464ee7e5e8987932ff9e86ff5ac22d03ce0d9e484f561f92fdd05f131a1e",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:1414cc02bd0df74dbbb4": {
+      "candidate_signature": "2ef5a15410426b26a414959e4dacaa0e98fa337af140a35dd6ffc16aca939cc8",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:906de94c0c5b4c080dfb": {
+      "candidate_signature": "1ed883b3102ff7d26922a665417d29adf737a72a41a585e4a64c63ff2b7a02e8",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:22123ca4ea180a89e260": {
+      "candidate_signature": "da98a609f2b67351d24f69aade438a50c056e16d50be5caa653314435fe294eb",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:e6f30bb0a9ae00b6afad": {
+      "candidate_signature": "304de2adc1617a2f8c39ec3a967dee1ed08561509858d34d24ac20efcf56112d",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:846d090e898bc6dab77e": {
+      "candidate_signature": "e613aac0068927ef792f8f3bc9ae9a6cebd48d4cf293f5ce7bec46ab89110311",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:a1a0a0116ce804751369": {
+      "candidate_signature": "017d1b07c997dcc4839ebf4081bf9faa23d838f73ab99ff801f0a1c3ba102c81",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:552a3a81fd5a4762095d": {
+      "candidate_signature": "3ca44e4fb3af9005bf0f96d26dbdb992bb8cfa28a862b16beeb5eac55f8e1813",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:10d85c2ca566c3e8a604": {
+      "candidate_signature": "852bf869aff7c3b25100ee2f13fdd93628b8d75503d33fb3fc366585a77d5df1",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:be083bd417e484f4a973": {
+      "candidate_signature": "5e9e9a0c22c7d20a16674f11f225e172f7f5eac2b922314d42ea23698d2b7d5d",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:e3b47815d0a3895d3e2f": {
+      "candidate_signature": "8fb4ad9c9b53e31658cf46c4965082066557562ab2fa1e63708abc07c337497c",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:501ce27a3e22921c6dc2": {
+      "candidate_signature": "4677ec2a5b81ba16b03e28c5d1f00175be5f3aa7024b0daba21aedd9bb93655e",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:287f535c050fcd24696c": {
+      "candidate_signature": "208e26e7cc18d1110dbb9ed6746f9dcdc741ee6b1fc838660831c63db7adcd9e",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:1572192c9ebaf713d5df": {
+      "candidate_signature": "bb247dd868a7bb2f61ddd7dae85082ca69e385c18f306dc493c4e99bea68fad9",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:8fc38a416661e0b39ed1": {
+      "candidate_signature": "b941b8d1f5dc3db3ac20fe37f6d7a728d5824f337641a28e3f14f6651681b5af",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:05f3eab48b40635fbe4a": {
+      "candidate_signature": "e9f109c284d4b41811d9dd07d5cb38ade2d3016b36bc7816c6d2cf97a4a19528",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:7607bc91ce2dd97c0e09": {
+      "candidate_signature": "8e08f90b0883dc1f567c14ae8f85f8faf4f79ce470a6dc322f2336662387207b",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:f54edd7191697f0b88ca": {
+      "candidate_signature": "ae8ba5abccbb885e658bd79fa8e5e6ecd800ca92ab395f3e18016166c642c3e6",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:1d6bdac0cf502e97eeb0": {
+      "candidate_signature": "fb291317bc4ffe78ec0434941567f3a29a5cbefd25385a31cd6ec7052a14aa22",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:b882f4bd257fde651446": {
+      "candidate_signature": "3ea5a22fdeb6c6bcb530985f39f6e30f46b3c70ee8c74db2d3c962939e8a9f0f",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:deb9ef949143b33f2c36": {
+      "candidate_signature": "e8ca8d4ff131d363009dbcd6ffc521f28cc8919eefc8b9b151e6139af8dbc30f",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:1e19bce3d2474455f355": {
+      "candidate_signature": "826f4d6b2177b8a3f626f0d739927f31ce36759a6231f0f9f74362d7b0119270",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:29b46e7be6de86c50ed0": {
+      "candidate_signature": "0facd54ca8755c9f5dbfff4a5aa121fd95d44d0236379bb4677de59071ebcecc",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:73154c4328246c23ba8c": {
+      "candidate_signature": "8388c7efbacc8402e9d437be7e5dd5117a219794a118dbeaa2d7b1effd1b89f0",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:5861724dd4c587b9f00f": {
+      "candidate_signature": "0a462ae57d89c33a42b5976de0863ef5c7b0d53954a3c556799c413b32c884cf",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:76ccc33f712925e488dc": {
+      "candidate_signature": "aa34a4e1061250c900ca215e4e41bb7f0bba111cd21cdb26cfbc327d8150bca9",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:9f48098f0166c3dd6865": {
+      "candidate_signature": "d8a9ad6b9ea706d1582957870cb2e04dbfa08a168eb6d62be498a12d16370854",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:437b2b4f0f026c25fbab": {
+      "candidate_signature": "82853a0612e198a1d96529a7901c027b569fed25046ea98badf89a31f82fd710",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:bcb79facfa3d329f9ee9": {
+      "candidate_signature": "d98ac0d2ac53eea4673c033ff0c277d4f12d4f74f916d26c96636c8af970355b",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:a25fa15211dc0f7f30d8": {
+      "candidate_signature": "586db0606aba68a3d8785a59ed3422a9a3b4aa3c0aa72d59510a5a01189ba717",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:1aa36d285dea70cf224f": {
+      "candidate_signature": "e9d7b4ed35ecea1ba238503903bd78ffdf23d7f36020e64c77a931f5377f1463",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:7969e1e8891748e1833f": {
+      "candidate_signature": "41eeb54e95d676621d6d0b344ca0deaf9d4caae3b04f4dac3f1f41df4cb48549",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:6c3db43f9c61e4bb94de": {
+      "candidate_signature": "66f1911bb08b2ac280de7f897abc16271c23caeb4c3b822c47b4f3f8ad2af27b",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:78f4a78dd54f71c14f4a": {
+      "candidate_signature": "11a7cb03daa44b0eb0992881d18b74a7f958f4621235064f649298dc0560c9da",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:9cd7f3db69ea6ea569e6": {
+      "candidate_signature": "2efccafeb4469fe48304fd99b85beee924a10e8f25fb7fc44264de9d9d25c153",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:242169e5e981135ac341": {
+      "candidate_signature": "b80e64f04f47b4eace8fee17a658bf854c21835694317a7bb2f16f5d91ae2938",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:61473a410dc28b6775fc": {
+      "candidate_signature": "31c0d00351ae8544ea25670e8735c1ab086c2b574198e167465794c5e0d90dd1",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:73840ef079cd5ca762cb": {
+      "candidate_signature": "f22162625679c82e3cba1bd3c64ef887185a6b5cd75e854dcd5b43f89623fb08",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:c81f655ff48ce5cebb8c": {
+      "candidate_signature": "5e8decae798f19c956b6357a58fbc690cd233e9e7b4d5a688a24408b803be797",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:049c58cc65823d0ffc70": {
+      "candidate_signature": "c8437404ba7f535917026e335db4c9d8dfc6b24b8584292eddeb9398329fd811",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:0c9ce8771a2b16385772": {
+      "candidate_signature": "7839fef6212de5e6e968d38cce154e5dc1312f62048f4a0650d22ac6d8f1520f",
+      "latest": {
+        "status": "unavailable",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://xn--80acghh.xn--p1ai/cities.json",
+        "reason": "OSError"
+      }
+    },
+    "discovery:1683f52b8c790f3e8761": {
+      "candidate_signature": "3ad44490fd840afd3ac9937631784e9ff633837d9bea28817133f6d499a7ec3c",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:16de7163d72b9fcb5867": {
+      "candidate_signature": "ed321293b4347acdf189667e07d677f1203deaabf544a3ffc4bf1f189dfafba7",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:1da1dfd23b30b712340e": {
+      "candidate_signature": "85fc0e80132006c2f0a899484b8bf1a88aa715ed940fd1919e0b001d55bf5b12",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:26d7b12a91dc11421e82": {
+      "candidate_signature": "99f7086530fb3ee7f5dac68d69fd54adc2f1d9fa5ff29f6ae770e7c7e7e52a6d",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:2985b58e1af8e0d1cbf7": {
+      "candidate_signature": "edec2951c54068a358ca966dba443a7b3955ad32ff56649903d6f1054df2d17d",
+      "latest": {
+        "status": "unavailable",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://xn--80acghh.xn--p1ai/cities.json",
+        "reason": "OSError"
+      }
+    },
+    "discovery:2af2754b33a03d6b2eb4": {
+      "candidate_signature": "c12281fd32020b4850524780b37116316ddb120d2ac39dbedc3e702a63c1a022",
+      "latest": {
+        "status": "unavailable",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://xn--80acghh.xn--p1ai/cities.json",
+        "reason": "OSError"
+      }
+    },
+    "discovery:2b5da1011eb6e601be69": {
+      "candidate_signature": "7a9a4203d3be187c0e49cb5cfa3e8b3c7c8d9b21d80e26ba7ec85870f2bf584a",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:2dc26661b99d5fb61b7b": {
+      "candidate_signature": "11838edd2dae09b3a3ef55d61e9665b46b9d0b97a41e54854c3560ae5ccc4f39",
+      "latest": {
+        "status": "unavailable",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://xn--80acghh.xn--p1ai/cities.json",
+        "reason": "OSError"
+      }
+    },
+    "discovery:30b78fb54246efb88fc0": {
+      "candidate_signature": "4052d6249a8c6157c37bdf881fb365a90cdef21769a48a3c849cd5691e752705",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:3103d1ee503438a67afe": {
+      "candidate_signature": "6c187c12f5255045640ec9538e8f78372d6744476bb7a5b67d102ad1544717c7",
+      "latest": {
+        "status": "unavailable",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://xn--80acghh.xn--p1ai/cities.json",
+        "reason": "OSError"
+      }
+    },
+    "discovery:31a3d2c8e7249bb6a67f": {
+      "candidate_signature": "d21439090450df6f2f8d0fb04ffb4d8a2d84924489d238605344ff4b50352ace",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:3481256609a79012b2b9": {
+      "candidate_signature": "564a297d5d3903360e29ffa35e56efd1b5f548441ea508a035ab918a69b4d83b",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:364888ed219170417308": {
+      "candidate_signature": "06a41db020061c1fd9b8e15296a8ba18221d9785f03816adf0c81e93194c97c0",
+      "latest": {
+        "status": "unavailable",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://xn--80acghh.xn--p1ai/cities.json",
+        "reason": "OSError"
+      }
+    },
+    "discovery:37600e65e7e3e867dd0d": {
+      "candidate_signature": "25055c9f6e55fb41d405a8caed2b882851827a1548cba9a6dca308cc61b93b09",
+      "latest": {
+        "status": "unavailable",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://xn--80acghh.xn--p1ai/cities.json",
+        "reason": "OSError"
+      }
+    },
+    "discovery:39abbd83cd29f0a3d7fa": {
+      "candidate_signature": "9294e05262886b8a82576f47a0b5ede95fd432c74dc11a6481de9ae75c692d06",
+      "latest": {
+        "status": "unavailable",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://xn--80acghh.xn--p1ai/cities.json",
+        "reason": "OSError"
+      }
+    },
+    "discovery:3ac20986f21a9b48f452": {
+      "candidate_signature": "4ead649a519b2ea8db4fd34893dbd0ce735905511176374a6fe8f6595ff57f18",
+      "latest": {
+        "status": "unavailable",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://xn--80acghh.xn--p1ai/cities.json",
+        "reason": "OSError"
+      }
+    },
+    "discovery:3c4b589277151a6f7c73": {
+      "candidate_signature": "fe20c3354eb161394b7ad54fd836b30613863fd2b3cd7668a8379fcdd30577c3",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:3faa7d5bb39b30e9804c": {
+      "candidate_signature": "fccd15024be0975371f3a9ffa2f03c8c4b8a25e59b4eb211b699ed5b66c8da7f",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:437612e4e685f7ceb0d2": {
+      "candidate_signature": "8c153b7ab7c5f6b46173c7a67f273fa953f8084195959c2dabf59d3e727942e8",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:4afc82df7909dac986e1": {
+      "candidate_signature": "b47591ec242945b74270a495c356c15c864c0c66f65455ea381356a9b6886a5a",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:4b0f52c950ff2c800333": {
+      "candidate_signature": "54a24d4143853ff0af72b6e1533f186f75ae305cc0e360ba6f602ed93a507019",
+      "latest": {
+        "status": "unavailable",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://xn--80acghh.xn--p1ai/cities.json",
+        "reason": "OSError"
+      }
+    },
+    "discovery:51d906a93df2d324f661": {
+      "candidate_signature": "4b582ac8ba8507de76ef5935a5f88912d625b56c0a5cc7a7e446978755f5845a",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:5881946482bf7e3d5630": {
+      "candidate_signature": "c1a89055da359389924515e2ec73b44b868c17307f828283637a8effaa1eb731",
+      "latest": {
+        "status": "unavailable",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://xn--80acghh.xn--p1ai/cities.json",
+        "reason": "OSError"
+      }
+    },
+    "discovery:5ea262b44b80f830d60b": {
+      "candidate_signature": "4282b11547cb41d6b1a8c3eab25d6f902bd79d1e5f6863397e8920db46844f0d",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:648023ceda70ccba8443": {
+      "candidate_signature": "4b817a9e6431b9ee290f681ba5919fc3cfddcb06d265af89f311cf50ebf180b8",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:6da2b6709aed569abde5": {
+      "candidate_signature": "5e49315aec43ea7200c19d1cf3fd9420c7f2a45b18eb6698ef15db462e02a05e",
+      "latest": {
+        "status": "unavailable",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://xn--80acghh.xn--p1ai/cities.json",
+        "reason": "OSError"
+      }
+    },
+    "discovery:6e041ead75617824aa71": {
+      "candidate_signature": "f22cc2b7262e46b43d8920ab681574d3edc0e47ae66e8c83ffb72ff43926c576",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:7280bac7f2703388e077": {
+      "candidate_signature": "2a124f47901a906773dcbbac8f548f5e37ef89a1ccb2fdb97e6596af3092f314",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:72b49ea594cf3e653ac6": {
+      "candidate_signature": "073f3a690cf00edb25027c075f7ac87594205ef856eee926dd05d831beeb30f1",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:79690276a5416085dad5": {
+      "candidate_signature": "16f9708281d8275b982d1d3ba9226de4e637922ada2f8d9ea83269a23f3f1fa9",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:7ac60b9af6962b404cf4": {
+      "candidate_signature": "d24a95f8d88d227bddb0e53dbf8b28a5b342ae8415fef14eac33e92af679ec7c",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:7ebefefd6cb9e2a8be01": {
+      "candidate_signature": "a1ffb4b342396daaddc13233128ab7ca3015f3a665f9343f6b2e5d45c90cd2c1",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:7f7a858f3d9d42b61596": {
+      "candidate_signature": "dd1c7a5eca39dfefea9be06c3637f2c56d362be04e80234279eb011ae9b4583f",
+      "latest": {
+        "status": "unavailable",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://xn--80acghh.xn--p1ai/cities.json",
+        "reason": "OSError"
+      }
+    },
+    "discovery:809458c1317719d7246f": {
+      "candidate_signature": "29946280faecdfb313c3f7a33997e43b190707e65efa94ecd05d9daca1a93565",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:82b8a6746b88b4353b7d": {
+      "candidate_signature": "64c4cd30f7a9330435e56807dda7f6bf72c45817936df7f434a007396d0220c0",
+      "latest": {
+        "status": "unavailable",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://xn--80acghh.xn--p1ai/cities.json",
+        "reason": "OSError"
+      }
+    },
+    "discovery:8c09fcf50e010b8500b4": {
+      "candidate_signature": "f888267c3c0dbd228882c20d25de7f90b658d3c780bfef82c352d44bd66d74c9",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:8d1a36bf3923f54bd088": {
+      "candidate_signature": "3fcd651e99d2f39bb3b15f2b664dba0128903fe4b77db3db2387ea5c52fe8299",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:8db57630275c8384b294": {
+      "candidate_signature": "d866051dd25c7bfccd7c83d3118aed3e3db7e64079558b8b93d76f3822c1c3cc",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:92e636b63090aea1355e": {
+      "candidate_signature": "ab217bd9d5abf7d0a78a84f635ed0ba1992e58a37dabc202021d804792d5a827",
+      "latest": {
+        "status": "unavailable",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://xn--80acghh.xn--p1ai/cities.json",
+        "reason": "OSError"
+      }
+    },
+    "discovery:955d7b1c204873e303b2": {
+      "candidate_signature": "cc5ea6b841cfd9103ff9b634abeb195186d1140f37b92db3f9e6aaeb6a27f749",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:95d3a2c73ae3d3f738bf": {
+      "candidate_signature": "126b5e3651d5092ff74376fc3a329d806d1913e531ce46bd161ce007f4dea66c",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:9645038b5bc803f25d3f": {
+      "candidate_signature": "bb9bd62dd665e50c7b5de61e7827c2c591ff36fb17c6b10e88dba992a517072c",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:9b3a4059a23dcae2be38": {
+      "candidate_signature": "1f5d28cf9d36e926d675790137d294a009286a9478a43d40154ea95a843a95e0",
+      "latest": {
+        "status": "unavailable",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://xn--80acghh.xn--p1ai/cities.json",
+        "reason": "OSError"
+      }
+    },
+    "discovery:a16eaf089f8d46ea9d23": {
+      "candidate_signature": "f11338d10351b2793b00020c7684164836080ca2873ec6d9e0a56b5c4bead0f6",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:a1c86ec9432eaa945fbd": {
+      "candidate_signature": "b5166c02843568ad6c101214ae9295456263879bdaeae836f74dd4cdac13280f",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:a4750ed210c97a564d94": {
+      "candidate_signature": "15168e72b86e48de4f5521d523894003eaf33decabe05b72f4dde6c90bf04d70",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:a6d11baa1f9129cb2e89": {
+      "candidate_signature": "5cb449fe6819fe1e275f8a633328c92d5e8c9a4599a6bf1f1ba0ab3eac24b912",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:a8899845b27ae6320056": {
+      "candidate_signature": "17f360c3ca7320a7310678d62915b5c5fde84acef25aa61cf53e1c97272095a6",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:a9bd4b7ef9b6897c5cbf": {
+      "candidate_signature": "abe3e692ef8575dda85ded9f875d2df23a60a6e88dde8578426c693fc4ac5f09",
+      "latest": {
+        "status": "unavailable",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://xn--80acghh.xn--p1ai/cities.json",
+        "reason": "OSError"
+      }
+    },
+    "discovery:ac86cfa49ae56756e61a": {
+      "candidate_signature": "ac843307024151daefec5cf006cfc5e92915f79a69d7bb4a163056a06dbb61f8",
+      "latest": {
+        "status": "unavailable",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://xn--80acghh.xn--p1ai/cities.json",
+        "reason": "OSError"
+      }
+    },
+    "discovery:ad158cc1c77e7cdec18e": {
+      "candidate_signature": "117d78f88f23de1cf681959b9a9fc09de6cf629aa5ae1212f9847e2b466c3dcd",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:beeddad8760048a72e8b": {
+      "candidate_signature": "a20ef77e19ee47590cc8e12d403b77b471298be68cf59a863f386a055583ab78",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:c07d2a1df422915ad353": {
+      "candidate_signature": "01b426bf555776fcc78b7532cd2da9bf0c4bb6a8fa6c88da8db69b2a698ef811",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:c179799d2045c05dea75": {
+      "candidate_signature": "294697faf044825ad82e76a5e4901c8516cdd98a61e18dd70d9f5b987774cc0c",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:c255ae7539454e8b46da": {
+      "candidate_signature": "5d71288adb265a164245c00ddb48af0cfa51a25550c31d576295837d889c385c",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:c525c50bac646b43db79": {
+      "candidate_signature": "a0263ba9e59f02ca53627cbc5409eee0af929f4beebedcfd25c9cc8d53af1b3d",
+      "latest": {
+        "status": "unavailable",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://xn--80acghh.xn--p1ai/cities.json",
+        "reason": "OSError"
+      }
+    },
+    "discovery:c72bdf1d2c0f5db0c7f0": {
+      "candidate_signature": "d30171d00b26d3da026a007a8217d7951da101dd41cb80091beac16d7e82f41b",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:c92b808e645c47754aa1": {
+      "candidate_signature": "f503efd97a44e3b73731a5588bb4106dd67359d911d59279e484b8326cb06515",
+      "latest": {
+        "status": "unavailable",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://xn--80acghh.xn--p1ai/cities.json",
+        "reason": "OSError"
+      }
+    },
+    "discovery:cb779c984efa27cc9d41": {
+      "candidate_signature": "b726431b97ede3cf56e0dcc34280310fb3969546c076ae402e95fea32491e9f3",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:cfc9a5019c86e8250b9f": {
+      "candidate_signature": "9f1f3e30bea3cc82217e4a7d01820ac2d42a095d1c98e04d5ecc8a075be1c68f",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:d86b302d375248f39aaa": {
+      "candidate_signature": "96843e4259d8ea04504f8196329695d134c6e356741f7155dca87d58db702b08",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:dd6929f1026a21cb6520": {
+      "candidate_signature": "02cf7619327e8b91495b8b15fefbe83a226a339b3644dbe5e60f1b23c2ca0f81",
+      "latest": {
+        "status": "unavailable",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://xn--80acghh.xn--p1ai/cities.json",
+        "reason": "OSError"
+      }
+    },
+    "discovery:dd79b5590423f9f755e4": {
+      "candidate_signature": "ae3f49ab675cda5845f4abfe31973b6cad4b6388756c4af84fc1670dea104e2d",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:de497aa35f8f0d276512": {
+      "candidate_signature": "9b1451cab227b5f7a93c58fa101f6fb5cfc1854acc9402cfab3513712692573f",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:e093179c8abe26746bd6": {
+      "candidate_signature": "6f25828357f2015707ed885505e7a779261abbde5c16bccccb2a7398e178d447",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:e1df2c97469b30309620": {
+      "candidate_signature": "d50d7311bc8b2685de5aeca05c3fd2c16901211f5871745644cec9845a86b495",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:e373d8540db18e4f09a1": {
+      "candidate_signature": "9e0606d1d2b84cb8074c5bcd81cf886a040a6fe2118d556bfb0ce4a13fc6d4e6",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:e62d61107f173a35e86e": {
+      "candidate_signature": "d7939b353b54260fee891cfc6021dcab01ed2e7a89ddaed5f57671eed50a7db2",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:ea4c78e1069b920c5536": {
+      "candidate_signature": "d827918949e6bc044fc747f148c29f629bf71c236150350233ac489f3942e595",
+      "latest": {
+        "status": "unavailable",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://xn--80acghh.xn--p1ai/cities.json",
+        "reason": "OSError"
+      }
+    },
+    "discovery:eb7991995b3ae1722312": {
+      "candidate_signature": "fc480e2774c8c2116b62447cbc68847d20a0024d336f12cb4204aea411b54c0b",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:ebd6701c94b5d5e6d963": {
+      "candidate_signature": "43d9e48c6b6b5769df3d27aa1859d7df7fe743b0a3081061343d863219d40f74",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:ef623c969510fe8a7a32": {
+      "candidate_signature": "c61988b0e073f55a99f3caaf80d27d197c3cd20e43d5736620bb104f84d51317",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:f34153978dec7ff021f1": {
+      "candidate_signature": "9ed33f9e403342b816fbc8d8f79f62e65340339a1c40dbb3b74c4b9ec6ecb3b1",
+      "latest": {
+        "status": "unavailable",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://xn--80acghh.xn--p1ai/cities.json",
+        "reason": "OSError"
+      }
+    },
+    "discovery:f63f0b3d3e2dff153078": {
+      "candidate_signature": "987fe97eafb110bc9dc031ab75ec51784263b3a14481c2f9cf002fe8f1b7adb6",
+      "latest": {
+        "status": "unavailable",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://xn--80acghh.xn--p1ai/cities.json",
+        "reason": "OSError"
+      }
+    },
+    "discovery:3ce7b8ba820971292d1e": {
+      "candidate_signature": "d90a1a22283394a9d432f7fd553205e766ff8217d543f228b5ef697b460c55f0",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:c7bfa69ed585a75a6999": {
+      "candidate_signature": "340fc91190eaaa45eb2eb6efdd4150d4357e0f2b213d88463d77d887271c94a6",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:e4b8f447ff9af50ae1b7": {
+      "candidate_signature": "06b6d68cf02272212fb6b28167fb10ca2471052680b9ad8eaec47908e1a60bc2",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:1271c45f58d5cb270c51": {
+      "candidate_signature": "90acc3a5d58dbb6000d591c9d51131ed3d19382a10775d0959dec1fc112bc96f",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:08bc8b014c14939f3841": {
+      "candidate_signature": "1fdd9d39411fa34c6e6033142e6667369578a83dd0c8b29c280dfbde91ecc1be",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:79bc700cd3149cbc75b2": {
+      "candidate_signature": "59ce86ea59b11b534e6a1a9d63f705c66ff610a86aefee6061aa34f606c9d6e4",
+      "latest": {
+        "status": "children_only",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Самостоятельный детский старт; нужен отдельный редакторский отбор"
+      }
+    },
+    "discovery:c4922dd42d4aeb276119": {
+      "candidate_signature": "bfd5544c27108da4fbbcecb978d8cf5a2f86aa58fbbd18b5ed1bd9e81ea0bf70",
+      "latest": {
+        "status": "confirmed_core",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://iron-star.com/event/ironlady-voronezh-2027",
+        "facts": {
+          "name": "IRONLADY ВОРОНЕЖ 2027",
+          "dates": [
+            "2027-06-05",
+            "2027-06-05"
+          ],
+          "place": "Воронеж",
+          "organizer": "IRONSTAR",
+          "distances_km": [
+            5.0
+          ],
+          "regulation_links": []
+        },
+        "sha256": "5be7047b7f4dcbeec79b4b792713073e60088ab35c137a80e15c290543169aa6",
+        "facts_sha256": "8dafeb0be71ceaafc43b82c318a0c7ac17f6918cdcff3845382ab4fb474e41be",
+        "candidate_signature": "bfd5544c27108da4fbbcecb978d8cf5a2f86aa58fbbd18b5ed1bd9e81ea0bf70",
+        "candidate_date": "2027-06-05"
+      },
+      "last_success": {
+        "status": "confirmed_core",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://iron-star.com/event/ironlady-voronezh-2027",
+        "facts": {
+          "name": "IRONLADY ВОРОНЕЖ 2027",
+          "dates": [
+            "2027-06-05",
+            "2027-06-05"
+          ],
+          "place": "Воронеж",
+          "organizer": "IRONSTAR",
+          "distances_km": [
+            5.0
+          ],
+          "regulation_links": []
+        },
+        "sha256": "5be7047b7f4dcbeec79b4b792713073e60088ab35c137a80e15c290543169aa6",
+        "facts_sha256": "8dafeb0be71ceaafc43b82c318a0c7ac17f6918cdcff3845382ab4fb474e41be",
+        "candidate_signature": "bfd5544c27108da4fbbcecb978d8cf5a2f86aa58fbbd18b5ed1bd9e81ea0bf70",
+        "candidate_date": "2027-06-05"
+      }
+    },
+    "discovery:dd0006da67304ad91668": {
+      "candidate_signature": "f818fdaa4b137e1d562bda0b31067600c2ee8147b7898d60f028adcff395646f",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:f058472b86443d9fc342": {
+      "candidate_signature": "6ce5cb872f6d7e3090417eefe5d91cbee50c6f969c7c7160090501cd7c67151d",
+      "latest": {
+        "status": "confirmed_core",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://iron-star.com/event/manstar-voronezh-2027",
+        "facts": {
+          "name": "MANSTAR ВОРОНЕЖ 2027",
+          "dates": [
+            "2027-06-05",
+            "2027-06-05"
+          ],
+          "place": "Воронеж",
+          "organizer": "IRONSTAR",
+          "distances_km": [
+            5.0
+          ],
+          "regulation_links": []
+        },
+        "sha256": "452f7380afe719435c4f4a203d57ed3cae6a192337186fcf5b1332b549677e3b",
+        "facts_sha256": "f4bfc455f5454d44468e88fba77849f75c1eced2fe676c1903192839af74ab54",
+        "candidate_signature": "6ce5cb872f6d7e3090417eefe5d91cbee50c6f969c7c7160090501cd7c67151d",
+        "candidate_date": "2027-06-05"
+      },
+      "last_success": {
+        "status": "confirmed_core",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://iron-star.com/event/manstar-voronezh-2027",
+        "facts": {
+          "name": "MANSTAR ВОРОНЕЖ 2027",
+          "dates": [
+            "2027-06-05",
+            "2027-06-05"
+          ],
+          "place": "Воронеж",
+          "organizer": "IRONSTAR",
+          "distances_km": [
+            5.0
+          ],
+          "regulation_links": []
+        },
+        "sha256": "452f7380afe719435c4f4a203d57ed3cae6a192337186fcf5b1332b549677e3b",
+        "facts_sha256": "f4bfc455f5454d44468e88fba77849f75c1eced2fe676c1903192839af74ab54",
+        "candidate_signature": "6ce5cb872f6d7e3090417eefe5d91cbee50c6f969c7c7160090501cd7c67151d",
+        "candidate_date": "2027-06-05"
+      }
+    },
+    "discovery:fadeb52e1afaddaee935": {
+      "candidate_signature": "bdac145bb06382f96039d9f554552ced4c111efb45005f1774ce6b9086610801",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:568876039959eae9c074": {
+      "candidate_signature": "e496a30ab16f02fcccff97c04c15f216b7e78dbbfc4ee7d76611807471967809",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:e32771f46a62ab88bd52": {
+      "candidate_signature": "9b12a47da13304bc15536eb312e717d166333c91bec2c48a470f6d571fd42135",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:c8b99d88c848d3b410b0": {
+      "candidate_signature": "b8f617dc580940d3bf3846be4a6d98bf3231da95f578b8c86090bbedd1127191",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:4f3479a661e67022781e": {
+      "candidate_signature": "f794d7df4b886a0c1567fc968a85289d3aad5d454067efa09888d16c2a668f03",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:e1eb97d31cf12d6f1c3f": {
+      "candidate_signature": "3ebc8f13bb0de2865a015228b3aaf59c8614901a7d419b61bb43842319a3360d",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:08ea23651d4eb0c3bb06": {
+      "candidate_signature": "10b69dd4e05a6c2c9c543a8df49046d356b28a751ac69b5aa20fd2e55ec869ed",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:acb6f549590a8bd55e8b": {
+      "candidate_signature": "e20b4454fe4387ab7d58c6588526ffd79e05cb23f5311f847c56b2fad70d5079",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:ed9a23f98c12c647f2b7": {
+      "candidate_signature": "7381bf7e35adb4bb1483d0aec4d60e700290c1f5b0dc9765cf8002b07810de78",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:ff6e4189e1c687bff87e": {
+      "candidate_signature": "6b20fabcf390014f7b0b7ea5ae631760c6f5b27ce727abfb5585f71530b2a01d",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:e4ee0be93dbb8fbcad3d": {
+      "candidate_signature": "44078047b77d86497f12aeae0c5cb7a473b34930bd8b2a053db06f7c36b9a167",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:69f27214584b50fed2dd": {
+      "candidate_signature": "fcf64b2482729f864fb418d7cdeaaa9bcb7e87b2d8c149da7882bf2531d796fd",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:e7dca9a893c4578e1a02": {
+      "candidate_signature": "7efe093d73cad736c1c3695d49a0b396f715ccdee6c2f2541a0c69832b3392c1",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:3460eed9710131e203b9": {
+      "candidate_signature": "920992a33c2642db89526bb903f8c7f6cc502ec462f982e8393b19baad978fec",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:218ffc7aec7b2298c0fe": {
+      "candidate_signature": "6114b75397b9a48399bfe6a7b8a8f74833b177c30b114c2a5c8e09a4b5576161",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:6084d5e1c4488bffb0b5": {
+      "candidate_signature": "d90acb2e50cec442f81ed088f2fd538c6a57d143c82e5fcb8b052f3a7b4a94e4",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:b0ad6b65d46a232ceb17": {
+      "candidate_signature": "3dd9bab9b84f0642deb50b28d07db33422e4b0be4281dc17e9b5acb51111a20b",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:913f6921f7a2e03d7ed4": {
+      "candidate_signature": "c009438eca4ab70adb1cf49c2af1370f06b336a5162db8def9740d779f00cfb1",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:0506c6bef903c7907d52": {
+      "candidate_signature": "86727a64cc1cd8691546cfc451cfc1ff8531388772600ab23911f5115e5fda00",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:8f71937fd2fb0d1bbf42": {
+      "candidate_signature": "adeaf2daafa388b83034b8cf24e979245a533ff8917b5d732afdf8a609776258",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:1f70e49fc1644d78afe7": {
+      "candidate_signature": "fb4d2d1c94e31686e523c85948127886b63e9fc5d07bab500798ae5808fe61c9",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:446182ac2faa7cb64e5a": {
+      "candidate_signature": "dd33a3d98510b08b8dfcf315dead6ddfd542a218e02b082f369b8cdac593ac78",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:7702f068072d8d18c016": {
+      "candidate_signature": "32beef9c31695152c2efcc180684b82d693f1667022ce9ae8dcf8325c5835ed9",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:e40a605053d28e5b9117": {
+      "candidate_signature": "ffe42da60d5497195add511b5be89168e7b9d6c569eacb2aa0884a73c85a31cc",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:21885616294ed38f0327": {
+      "candidate_signature": "39d9e91c4dcb60b41200e01989418b7d39473a314678fe99ca3c21beb37979f7",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:c7218d25932cbd4437f8": {
+      "candidate_signature": "e44380aa52176783e197e4a55123babddf8f025cc2bf06bdcf29cf0d9cbd0914",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:41153ab51c29b9ab6e83": {
+      "candidate_signature": "da9201e03b65c34559807adba2e66cfe60970171a8ae92e12f948f725b599f83",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:df66dfabb4de0a45c795": {
+      "candidate_signature": "ad6dd57254a768857a5eda2f45b9ea77f8156ac519e42af958c9edd74537de85",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:cb08810acc42e0265a78": {
+      "candidate_signature": "8d1c58d33e3e8ce3dda7b4607efd5768c6426e3efb1c513571f6371ddba260f8",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:d73fb53a674b09d65d83": {
+      "candidate_signature": "b4ef766a128d18a5cf63fd8d90f723653bb1ba9046cedc4e109381a52681eecc",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:e4e3137c4091f3a94672": {
+      "candidate_signature": "e27debbebb4a0abb7174362d1a9326de3538355f39d32f415a34244a976bea37",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:0e847e605bdf2b9809ec": {
+      "candidate_signature": "96393908bd11860c07449732d1228e9e59627e810e838f0d5d2af4162ba419cc",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:d0bbee87531e3550253b": {
+      "candidate_signature": "737e3bc4d07526a7764d6713b3d88b9062ea997a5d6eb3669dda07e1365a5d64",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:f58494bd3545dff23948": {
+      "candidate_signature": "327d661460f6d939f66e2052b27ae7cdcb770a3cbd4feca07a770cd9469e713d",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:0bed5fd13f7c61504221": {
+      "candidate_signature": "40600e6be0750071a6f97cb96404bdfb136b2e4a040b391a01af42a50c83e805",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:67659bcd95e347a2b13f": {
+      "candidate_signature": "560ef85ec949d923e7e89a31808711c073f66bca1e5a2bbd16279d5f302c302f",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:0200cbc4c5e7b39c7fe6": {
+      "candidate_signature": "41b3369dd7a9b08bd12893eb420b9605516bb1045896b6cd7cc28bb59a1481f5",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:55fc3318c6c8bca390ac": {
+      "candidate_signature": "d136e14ad69909f6c630755696c68a1c50996c0c9f4a80debd21bd84f9a3f46e",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:37e1cbdfec846693c169": {
+      "candidate_signature": "aea54302a559971a6729bbf612b37075341ab08a50eaa55891d2edc821a11ce3",
+      "latest": {
+        "status": "children_only",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Самостоятельный детский старт; нужен отдельный редакторский отбор"
+      }
+    },
+    "discovery:afd8ed6f7f35aaae0e6e": {
+      "candidate_signature": "ca83f4d7b36d2c171019621c002039703c47eb7fc4b1c05a6c470cbe0055f992",
+      "latest": {
+        "status": "confirmed_core",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://iron-star.com/event/manstar-nizhniy-novgorod-2027",
+        "facts": {
+          "name": "MANSTAR НИЖНИЙ НОВГОРОД 2027",
+          "dates": [
+            "2027-08-21",
+            "2027-08-21"
+          ],
+          "place": "Нижний Новгород",
+          "organizer": "IRONSTAR",
+          "distances_km": [
+            5.0
+          ],
+          "regulation_links": []
+        },
+        "sha256": "b7d1fc1aeac7116ef650c7dd668210d393006697caadf1cbb55f5c5e6c828464",
+        "facts_sha256": "48304c47ed4dba30efe032cf84055d28ce7671184ff60f8784de85c157e95d70",
+        "candidate_signature": "ca83f4d7b36d2c171019621c002039703c47eb7fc4b1c05a6c470cbe0055f992",
+        "candidate_date": "2027-08-21"
+      },
+      "last_success": {
+        "status": "confirmed_core",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://iron-star.com/event/manstar-nizhniy-novgorod-2027",
+        "facts": {
+          "name": "MANSTAR НИЖНИЙ НОВГОРОД 2027",
+          "dates": [
+            "2027-08-21",
+            "2027-08-21"
+          ],
+          "place": "Нижний Новгород",
+          "organizer": "IRONSTAR",
+          "distances_km": [
+            5.0
+          ],
+          "regulation_links": []
+        },
+        "sha256": "b7d1fc1aeac7116ef650c7dd668210d393006697caadf1cbb55f5c5e6c828464",
+        "facts_sha256": "48304c47ed4dba30efe032cf84055d28ce7671184ff60f8784de85c157e95d70",
+        "candidate_signature": "ca83f4d7b36d2c171019621c002039703c47eb7fc4b1c05a6c470cbe0055f992",
+        "candidate_date": "2027-08-21"
+      }
+    },
+    "discovery:b47d658d32a8aa475152": {
+      "candidate_signature": "9386cfd0f6cee398192ba524ed769debe0edb2cd1824d1a3b5b5f9098cac1291",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:faee855ce6c1f2f370f5": {
+      "candidate_signature": "9093484541bca0602f391d764043710a885b647dd838bfca004dc0a9cea46dc0",
+      "latest": {
+        "status": "confirmed_core",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://iron-star.com/event/ironlady-nizhniy-novgorod-2027",
+        "facts": {
+          "name": "IRONLADY НИЖНИЙ НОВГОРОД 2027",
+          "dates": [
+            "2027-08-21",
+            "2027-08-21"
+          ],
+          "place": "Нижний Новгород",
+          "organizer": "IRONSTAR",
+          "distances_km": [
+            5.0
+          ],
+          "regulation_links": []
+        },
+        "sha256": "8fa14ad2633b7c89ae02ee732e3a89126afb2e8e3d6535c65df27bfb69c6fce0",
+        "facts_sha256": "3edb961b656345d304e280185a7dfe88ba0d1ff0a2241762752147e84fe6164c",
+        "candidate_signature": "9093484541bca0602f391d764043710a885b647dd838bfca004dc0a9cea46dc0",
+        "candidate_date": "2027-08-21"
+      },
+      "last_success": {
+        "status": "confirmed_core",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://iron-star.com/event/ironlady-nizhniy-novgorod-2027",
+        "facts": {
+          "name": "IRONLADY НИЖНИЙ НОВГОРОД 2027",
+          "dates": [
+            "2027-08-21",
+            "2027-08-21"
+          ],
+          "place": "Нижний Новгород",
+          "organizer": "IRONSTAR",
+          "distances_km": [
+            5.0
+          ],
+          "regulation_links": []
+        },
+        "sha256": "8fa14ad2633b7c89ae02ee732e3a89126afb2e8e3d6535c65df27bfb69c6fce0",
+        "facts_sha256": "3edb961b656345d304e280185a7dfe88ba0d1ff0a2241762752147e84fe6164c",
+        "candidate_signature": "9093484541bca0602f391d764043710a885b647dd838bfca004dc0a9cea46dc0",
+        "candidate_date": "2027-08-21"
+      }
+    },
+    "discovery:1ec5146d7ab983ebc3f0": {
+      "candidate_signature": "e1a709b1d45b57b35f78575de3334130f43459bfac648f7f7d4e1a1f6b9f3067",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:d24e836a28a61ecdf941": {
+      "candidate_signature": "63a542b62eacee2e15ac7cad3bbe0af2b8e414424c1646e6599a7f718dab53c2",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:2619360afb4c31c8b054": {
+      "candidate_signature": "1de3de2342579f2d3754da2aac23162c55429f82fded399592b47ff1535d1b26",
+      "latest": {
+        "status": "children_only",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Самостоятельный детский старт; нужен отдельный редакторский отбор"
+      }
+    },
+    "discovery:36528306948fff1866af": {
+      "candidate_signature": "e4e3a571f419a7f06ef936d1d53cc08504eab9704a22eba32484f563dc1c3440",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:3935de1961b9c74de939": {
+      "candidate_signature": "9ac8101f1a6c9f93307b89308a2e8ed07aec4cc74cdbafc4226b891aba418710",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:bde05499954ee5698480": {
+      "candidate_signature": "9b4f5768f8cd1947d2185edd5390ae04b4748cc0723707614c87b89c40166d75",
+      "latest": {
+        "status": "confirmed_core",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://iron-star.com/event/manstar-zavidovo-2027",
+        "facts": {
+          "name": "MANSTAR ЗАВИДОВО 2027",
+          "dates": [
+            "2027-08-28",
+            "2027-08-28"
+          ],
+          "place": "Завидово",
+          "organizer": "IRONSTAR",
+          "distances_km": [
+            5.0
+          ],
+          "regulation_links": []
+        },
+        "sha256": "1e9dd1009a3dc0fbe0437ad1e5d65db3cc82bb6bee6141731c2ca2b29be0d3d0",
+        "facts_sha256": "2074f0529bfaa877738c23cb2074b5968f255276f2b9361e32790110a9fc9aae",
+        "candidate_signature": "9b4f5768f8cd1947d2185edd5390ae04b4748cc0723707614c87b89c40166d75",
+        "candidate_date": "2027-08-28"
+      },
+      "last_success": {
+        "status": "confirmed_core",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://iron-star.com/event/manstar-zavidovo-2027",
+        "facts": {
+          "name": "MANSTAR ЗАВИДОВО 2027",
+          "dates": [
+            "2027-08-28",
+            "2027-08-28"
+          ],
+          "place": "Завидово",
+          "organizer": "IRONSTAR",
+          "distances_km": [
+            5.0
+          ],
+          "regulation_links": []
+        },
+        "sha256": "1e9dd1009a3dc0fbe0437ad1e5d65db3cc82bb6bee6141731c2ca2b29be0d3d0",
+        "facts_sha256": "2074f0529bfaa877738c23cb2074b5968f255276f2b9361e32790110a9fc9aae",
+        "candidate_signature": "9b4f5768f8cd1947d2185edd5390ae04b4748cc0723707614c87b89c40166d75",
+        "candidate_date": "2027-08-28"
+      }
+    },
+    "discovery:e03170fc01793e247acf": {
+      "candidate_signature": "b3b8029e59740c0afdc6234e69c0a928be4caee53d219c12fdc4baed16cf755f",
+      "latest": {
+        "status": "confirmed_core",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://iron-star.com/event/ironlady-zavidovo-2027",
+        "facts": {
+          "name": "IRONLADY ЗАВИДОВО 2027",
+          "dates": [
+            "2027-08-28",
+            "2027-08-28"
+          ],
+          "place": "Завидово",
+          "organizer": "IRONSTAR",
+          "distances_km": [
+            5.0
+          ],
+          "regulation_links": []
+        },
+        "sha256": "d2a2695dba8ae87077b03652e6eb3d843400854ba0f605ca8bd0a880171b155f",
+        "facts_sha256": "2fac1ce4b46dfb3b47edf611fbc8ee7dd9a3d9705c738039bce7460801d1716e",
+        "candidate_signature": "b3b8029e59740c0afdc6234e69c0a928be4caee53d219c12fdc4baed16cf755f",
+        "candidate_date": "2027-08-28"
+      },
+      "last_success": {
+        "status": "confirmed_core",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://iron-star.com/event/ironlady-zavidovo-2027",
+        "facts": {
+          "name": "IRONLADY ЗАВИДОВО 2027",
+          "dates": [
+            "2027-08-28",
+            "2027-08-28"
+          ],
+          "place": "Завидово",
+          "organizer": "IRONSTAR",
+          "distances_km": [
+            5.0
+          ],
+          "regulation_links": []
+        },
+        "sha256": "d2a2695dba8ae87077b03652e6eb3d843400854ba0f605ca8bd0a880171b155f",
+        "facts_sha256": "2fac1ce4b46dfb3b47edf611fbc8ee7dd9a3d9705c738039bce7460801d1716e",
+        "candidate_signature": "b3b8029e59740c0afdc6234e69c0a928be4caee53d219c12fdc4baed16cf755f",
+        "candidate_date": "2027-08-28"
+      }
+    },
+    "discovery:75b730b1f81b3e04db79": {
+      "candidate_signature": "601394507727b2f3ea9f6930a5eeb7264945821899e75c8f4b4ea6105294343e",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:5c6e0eeafd4426bb69fd": {
+      "candidate_signature": "361db2910c02575c7b8905274960bfa7ca280d449cb307ec75d7274f6bf96b8f",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:dad72dac24e423971370": {
+      "candidate_signature": "835bea6c0e5f9e13dc89f2949c74381760a7126977208833396d41095fc17cec",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:ed37c35de0627285d9c2": {
+      "candidate_signature": "ed4d79de0081b7ea9a31019ff9fa873fd93802b5ce8d518310f863eeafebede8",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:6a69b30d4c6e0adb57dd": {
+      "candidate_signature": "257713a09700ed330c8a437f7cca359da604d78a792e8d957cae40656fa14faf",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:e41a0784423660641df9": {
+      "candidate_signature": "e7a6afce5aef74280a90d8716b13ca05599f5ddd75f30baee1286c2763104c52",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:bc2e5c86eb6e99f1d481": {
+      "candidate_signature": "43535aaf64d282d97ee4bbbc402fd04c7f8aed30a4067e22b4ebcaf9c7182218",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:78000d653d988d968a91": {
+      "candidate_signature": "b3e67c289b2d58715535bf120bffc21139d1f2461131dddb68dd27dfe1b04d49",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:e962c7aa75bc389f65bb": {
+      "candidate_signature": "982e41f1824b3281da3ab2017a5b11fbf46d6e0a7a61cc416707ef7b7e56e2d7",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:ee9743ef5e2f9a0ce319": {
+      "candidate_signature": "e0fc1ffd9595d756b2170668acf1ee637d9600c377edd7e69601459d3a6feb2b",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:6c8d7f64631e3a12de2c": {
+      "candidate_signature": "9b78bb54d0ce6c4d551104ae982dc6631119cc266aa509a9c0b209c35b03d111",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:59ae59ad3bbbf1993585": {
+      "candidate_signature": "a902ccc52f58a44886d121c241c4150baa31a2f91e0b383a5045d69e49f90cef",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:e2f895bcedfd9ee8b329": {
+      "candidate_signature": "0ddadcc6ab48d9ed5eec14c6ede5977f5a007631b18769c85460d66a1bcab957",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:0c287cd78c072cabc22e": {
+      "candidate_signature": "10e856b20133481c8cdf0017dacdffd1e36476677e7640c22d1226b46b922b43",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:35b940a14658dd7fa2be": {
+      "candidate_signature": "a7040679c28e9a0eb9d1c659bbe77ed36e1336777c1efa205e95b1ddbc0b793a",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:6051e62f18665ad1f466": {
+      "candidate_signature": "09f1655bff47e8374cebbaac660d7815a8c9195882467b2842addb789d882b68",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:b63b32ef197074daa36c": {
+      "candidate_signature": "d01ae282e863f98071a20724f859e88403aa0d85380f9daa857f904f2641fcbb",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:2555b4bc0b812d9c202b": {
+      "candidate_signature": "755b0cac4ddeecfc3545003426d8dd1542f707b107998f9a0d2526e47be35959",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:c970d9510ab127fe422b": {
+      "candidate_signature": "82403b4dfc923f7012f42abc2669cfefeaaa0d8f049406eb9e673580ed6c3f4f",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:de786ef9d4d75adb00bf": {
+      "candidate_signature": "78a79fb73fa4327b3c1f58b0c74deb2d7f91132c122ec6200836fd2f2e3e8e00",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:fe5a83c13708066100fb": {
+      "candidate_signature": "6114728c7275b87a8ee361172711ddced881a42397622723a8e0402a0b39f803",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:19705a90b6bf8edb1a68": {
+      "candidate_signature": "92ced5d7bebdcef2245310980be2ff160d1d5f8b6aa6faf5c171246c624fbb2d",
+      "latest": {
+        "status": "children_only",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Самостоятельный детский старт; нужен отдельный редакторский отбор"
+      }
+    },
+    "discovery:377f9ca1100c06218cb0": {
+      "candidate_signature": "120f3a3879db5685b38959a2a907bef4388e3b6e26d0650f872c4df2ac3006bd",
+      "latest": {
+        "status": "confirmed_core",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://iron-star.com/event/manstar-sirius-2027",
+        "facts": {
+          "name": "MANSTAR СИРИУС 2027",
+          "dates": [
+            "2027-10-01",
+            "2027-10-01"
+          ],
+          "place": "Сириус (Сочи)",
+          "organizer": "IRONSTAR",
+          "distances_km": [
+            5.0
+          ],
+          "regulation_links": []
+        },
+        "sha256": "7888669fbb80f1da5d8e8fe9b75fc943cb35b558a5628bd39d6d6b5249754bd4",
+        "facts_sha256": "8bb12e96b0ee3fcd6e675589a6e383ec5c648f1e5dea5aabb363c29a581d466c",
+        "candidate_signature": "120f3a3879db5685b38959a2a907bef4388e3b6e26d0650f872c4df2ac3006bd",
+        "candidate_date": "2027-10-01"
+      },
+      "last_success": {
+        "status": "confirmed_core",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://iron-star.com/event/manstar-sirius-2027",
+        "facts": {
+          "name": "MANSTAR СИРИУС 2027",
+          "dates": [
+            "2027-10-01",
+            "2027-10-01"
+          ],
+          "place": "Сириус (Сочи)",
+          "organizer": "IRONSTAR",
+          "distances_km": [
+            5.0
+          ],
+          "regulation_links": []
+        },
+        "sha256": "7888669fbb80f1da5d8e8fe9b75fc943cb35b558a5628bd39d6d6b5249754bd4",
+        "facts_sha256": "8bb12e96b0ee3fcd6e675589a6e383ec5c648f1e5dea5aabb363c29a581d466c",
+        "candidate_signature": "120f3a3879db5685b38959a2a907bef4388e3b6e26d0650f872c4df2ac3006bd",
+        "candidate_date": "2027-10-01"
+      }
+    },
+    "discovery:6e848403c25bbe9938d4": {
+      "candidate_signature": "e2bd09c954e9754520d293e8d4a49b25119e2070b7c4a3dc320792744372665a",
+      "latest": {
+        "status": "confirmed_core",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://iron-star.com/event/ironlady-sirius-2027",
+        "facts": {
+          "name": "IRONLADY СИРИУС 2027",
+          "dates": [
+            "2027-10-01",
+            "2027-10-01"
+          ],
+          "place": "Сириус (Сочи)",
+          "organizer": "IRONSTAR",
+          "distances_km": [
+            5.0
+          ],
+          "regulation_links": []
+        },
+        "sha256": "b2e8a238541e9b3829801ee6fc5c2d6e98c5716b64bf763a3e8cf8dc68cb9ae0",
+        "facts_sha256": "3cf8d66a37eccb9822b7ba5db0bcc0f94e63f2f4c5b0cf8ce5ebefcf0ee4b10e",
+        "candidate_signature": "e2bd09c954e9754520d293e8d4a49b25119e2070b7c4a3dc320792744372665a",
+        "candidate_date": "2027-10-01"
+      },
+      "last_success": {
+        "status": "confirmed_core",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "url": "https://iron-star.com/event/ironlady-sirius-2027",
+        "facts": {
+          "name": "IRONLADY СИРИУС 2027",
+          "dates": [
+            "2027-10-01",
+            "2027-10-01"
+          ],
+          "place": "Сириус (Сочи)",
+          "organizer": "IRONSTAR",
+          "distances_km": [
+            5.0
+          ],
+          "regulation_links": []
+        },
+        "sha256": "b2e8a238541e9b3829801ee6fc5c2d6e98c5716b64bf763a3e8cf8dc68cb9ae0",
+        "facts_sha256": "3cf8d66a37eccb9822b7ba5db0bcc0f94e63f2f4c5b0cf8ce5ebefcf0ee4b10e",
+        "candidate_signature": "e2bd09c954e9754520d293e8d4a49b25119e2070b7c4a3dc320792744372665a",
+        "candidate_date": "2027-10-01"
+      }
+    },
+    "discovery:8fca0b9d77d68498dcaa": {
+      "candidate_signature": "f959ab7c1150162c8a3a59bb7f87ef2a71a1d37d6c12d4f46ed37c14d91820b2",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:75ef2d763f7100a1ac27": {
+      "candidate_signature": "623f3fb90d27139fa560a3a357fb432fbd726762403949c18b1c579c1dd8c1a5",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:7700f949a46dbbff3522": {
+      "candidate_signature": "beae7881ea3059fc8bf8bff397decc8ede59af3a6c9e508c004358e7f86dd60e",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:14b8b6f81fecafa1019d": {
+      "candidate_signature": "0aada47c4d073fd09d9df807148ce68a4a9b689f6fa3b81d452b2986df3e5b41",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:5373d2cd842c966c1349": {
+      "candidate_signature": "4bbf1edfe35cbd41cd2f4e2b7ffbebee6c279c74e8b38432bec3df1d9100ef14",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:65da87301959eda98729": {
+      "candidate_signature": "56831ed2a217d8f39b6990c358be03c83bbd7a9f60bbe820f29c79df30aadb23",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:67878df927ff960b4d88": {
+      "candidate_signature": "9d8ef300cd03b7dbf85f4b6ef1b0a3fa897b8f580a32d5b78dd34245e2cb9bcc",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:c80df4fa6c0729921fba": {
+      "candidate_signature": "db77d8fe286525f26664d97b6a61fc6c0fa17f04e1929656211d91bea64c6a7a",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:e50c79e1031f7691ae78": {
+      "candidate_signature": "660de0aa0f7f10a7de9c872f912f979bd6af34517f641771c39902cfcc5ebb69",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:d6bf22ead88e90475ac3": {
+      "candidate_signature": "efb5eaa951aed0a838e2e8ec0a0a7dc711f4d0befd285cc27ba0a50ee6b28e35",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:f4ddf1ea5d06ef0f4a5b": {
+      "candidate_signature": "2b814e1b240229dd563724d7889653bd5949110586ae1109622da3af929f738b",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:1b2945642bef1d8b3555": {
+      "candidate_signature": "b91f678c80bc48c369e789cd565c76a410f0106d19936b7c3313cddf494fa45d",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:4437d18da613b5b81a71": {
+      "candidate_signature": "36a406f7390ae240dca164f20ccc5360e874239ca604438d9b99de0ff077f925",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:67fd224cfffba10c59e2": {
+      "candidate_signature": "503d2e11746ba0d8414e371cf8b754394775738ba27dce21830d731d0c2d7f4f",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:b8947c354e98b3825726": {
+      "candidate_signature": "00bbf7fb33b29123f645a399091bff839870167d1c71a10afeb56289acf854e5",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:d4bd0639d3136f8330ac": {
+      "candidate_signature": "0cc500ee683eb394ea8b1742685cc27d269157a0045c0bc751683da12f42b9ad",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:4d00cddf612454c42ec2": {
+      "candidate_signature": "50a6b0d466e30952cbc9f517b5272276643df25dbfe830a915bee19dd35787be",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:0a37e68c6f27c7759fd1": {
+      "candidate_signature": "ce65524a597fae1ef61df3c9f48b30af516cf2ba54bac45e1f587895b1d7786c",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:979a4e797b1b49f8489e": {
+      "candidate_signature": "899807469091ab160822480812d101a3ec5f8b1194595df9400b7761b7f74d5f",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:689a4ad1a07a7374c558": {
+      "candidate_signature": "0f5d5594d203cf42f8069a6f6b85795672171c26ed15e48523fc217812ec5753",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:45c6d9fef6a36222aa7e": {
+      "candidate_signature": "22277d97c422fcf89cc07ed22c7cc100be68574c851178dd7232ad0068c7b570",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:3321ac869cce6880d259": {
+      "candidate_signature": "b87a2902ee84703e678b1bd2f56e2d1a2e7ccf4e0bd870df1ce006cb29111407",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:50b7bce4ebef3af450fa": {
+      "candidate_signature": "12d8cbb3732394fd7729eabc046d7a4c4151a0417daf655049e817f4ef7a8af9",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:564f14ad1aae56e754d9": {
+      "candidate_signature": "646d4226df2c6fc978efeddda9ca876773b748cb2f408d1f5d6eb8258b298c0f",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:bb17f7537c642b4b0980": {
+      "candidate_signature": "f4b05f3e10d59a0bfd202a50a39e6338224ae1a9ac9ed11eee2ae76a5393dd1b",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:7c6288e5e3c2445af401": {
+      "candidate_signature": "2ebc8066cdaaa59dfddf1bcaf4c4c6c535dc18a9fe37002efdcbb98a6bac0add",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:d198bfc7ba9ec7a4ccf6": {
+      "candidate_signature": "3fa5d2b2212e3a36203b803e6f0d07c180fd1ef09acb4ddbef9a6b3007f3e891",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:36de3dee3f456e4ab872": {
+      "candidate_signature": "a80b56147ec2d1de4b435e89f673bba17f9e1b5ec4fb88766773ca495daf7360",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    },
+    "discovery:3f54dcf1c9aaf93dd9e0": {
+      "candidate_signature": "02ceed6c81bcf5a125c563e32920bf0fd0764b883481a32a8609d2cddbbe03df",
+      "latest": {
+        "status": "needs_adapter",
+        "checked_at": "2026-12-09T20:44:54.780149+00:00",
+        "reason": "Нет проверенного адаптера первоисточника"
+      }
+    }
+  }
+}
