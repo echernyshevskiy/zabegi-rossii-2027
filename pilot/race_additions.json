@@ -21,6 +21,96 @@
         "2027 год",
         "Регистрация откроется совсем скоро"
       ]
+    },
+    "151": {
+      "provider": "ironstar_primary",
+      "row": "151|06-05||VOR|||A|R|MANSTAR Воронеж 2027|Воронеж|IRONSTAR||Мужской забег по городской набережной. Возраст — от 14 лет.|https://iron-star.com/event/manstar-voronezh-2027|https://iron-star.com/event/manstar-voronezh-2027",
+      "detail": {
+        "state": "unknown",
+        "slots": [
+          {
+            "id": 1,
+            "km": 5,
+            "name": "5 км",
+            "legacyKeys": [
+              [
+                5,
+                "5 км"
+              ]
+            ]
+          }
+        ]
+      },
+      "distance_ids": [
+        1
+      ],
+      "url": "https://iron-star.com/event/manstar-voronezh-2027",
+      "primary": {
+        "url": "https://iron-star.com/event/manstar-voronezh-2027",
+        "name": "MANSTAR ВОРОНЕЖ 2027",
+        "place": "Воронеж"
+      },
+      "facts_sha256": "f4bfc455f5454d44468e88fba77849f75c1eced2fe676c1903192839af74ab54"
+    },
+    "152": {
+      "provider": "ironstar_primary",
+      "row": "152|06-05||VOR|||A|R|IRONLADY Воронеж 2027|Воронеж|IRONSTAR||Женский забег на 5 км.|https://iron-star.com/event/ironlady-voronezh-2027|https://iron-star.com/event/ironlady-voronezh-2027",
+      "detail": {
+        "state": "unknown",
+        "slots": [
+          {
+            "id": 1,
+            "km": 5,
+            "name": "5 км",
+            "legacyKeys": [
+              [
+                5,
+                "5 км"
+              ]
+            ]
+          }
+        ]
+      },
+      "distance_ids": [
+        1
+      ],
+      "url": "https://iron-star.com/event/ironlady-voronezh-2027",
+      "primary": {
+        "url": "https://iron-star.com/event/ironlady-voronezh-2027",
+        "name": "IRONLADY ВОРОНЕЖ 2027",
+        "place": "Воронеж"
+      },
+      "facts_sha256": "8dafeb0be71ceaafc43b82c318a0c7ac17f6918cdcff3845382ab4fb474e41be"
+    },
+    "153": {
+      "provider": "ironstar_primary",
+      "row": "153|08-21||NIZ|||A|R|MANSTAR Нижний Новгород 2027|Нижний Новгород|IRONSTAR||Мужской забег по городской набережной. Возраст — от 14 лет.|https://iron-star.com/event/manstar-nizhniy-novgorod-2027|https://iron-star.com/event/manstar-nizhniy-novgorod-2027",
+      "detail": {
+        "state": "unknown",
+        "slots": [
+          {
+            "id": 1,
+            "km": 5,
+            "name": "5 км",
+            "legacyKeys": [
+              [
+                5,
+                "5 км"
+              ]
+            ]
+          }
+        ]
+      },
+      "distance_ids": [
+        1
+      ],
+      "url": "https://iron-star.com/event/manstar-nizhniy-novgorod-2027",
+      "primary": {
+        "url": "https://iron-star.com/event/manstar-nizhniy-novgorod-2027",
+        "name": "MANSTAR НИЖНИЙ НОВГОРОД  2027",
+        "place": "Нижний Новгород"
+      },
+      "facts_sha256": "48304c47ed4dba30efe032cf84055d28ce7671184ff60f8784de85c157e95d70"
     }
   }
 }

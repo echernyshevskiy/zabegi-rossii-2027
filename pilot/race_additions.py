@@ -30,10 +30,15 @@ def verify_structure(base,head,before,after):
         if not profile or rid!=max(before,default=0)+offset:raise ValueError('Нет точного проверенного профиля нового старта в доверенном коде')
         name=after[rid]['name']
         if (rows[rid]!=profile['row'] or name in base_details or details.get(name)!=profile['detail']
-                or registry.get('races',{}).get(str(rid))!=[] or str(rid) in maps):
+                or registry.get('races',{}).get(str(rid))!=profile.get('distance_ids',[]) or str(rid) in maps):
             raise ValueError('Новый старт не совпадает с проверенной карточкой анонса')
         # The first supported format is deliberately narrow: no unverified courses, prices or map point.
-        if after[rid]['slots'] or profile['detail'].get('state')!='planned':raise ValueError('Поддерживается только анонс без дистанций и открытой регистрации')
+        if profile.get('provider')=='ironstar_primary':
+            if (profile['detail'].get('state')!='unknown' or profile.get('distance_ids')!=[1]
+                    or profile['detail'].get('slots')!=[dict(id=1,km=5,name='5 км',legacyKeys=[[5,'5 км']])]):
+                raise ValueError('Профиль первоисточника допускает только подтверждённые 5 км без цены, часов и регистрации')
+        elif after[rid]['slots'] or profile['detail'].get('state')!='planned':
+            raise ValueError('Поддерживается только анонс без дистанций и открытой регистрации')
         result.append(dict(race_id=rid,slot_id=None,field='race_addition',old=None,new=after[rid],profile=profile))
     return result
 
@@ -53,6 +58,13 @@ def extract(html,profile):
 
 def confirm(addition,fetch=None):
     profile=addition['profile'];url=profile['url']
+    if profile.get('provider')=='ironstar_primary':
+        from pilot.discovery_primary import request,ironstar,fingerprint
+        facts=ironstar((fetch or request)(url),profile['primary'])
+        if fingerprint(facts)!=profile['facts_sha256']:
+            raise ValueError('Основные факты первоисточника изменились; нужна повторная сверка')
+        return dict(race_id=addition['race_id'],field='race_addition',url=url,
+                    checked_at=datetime.now(timezone.utc).isoformat(),facts_sha256=profile['facts_sha256'],facts=facts)
     if not re.fullmatch(r'https://t\.me/s/ironstar_official/\d+',url):raise ValueError('Неизвестный первичный источник')
     if fetch is None:
         with urlopen(Request(url,headers={'User-Agent':'RunningCalendar/1.0'}),timeout=40) as response:
@@ -66,6 +78,11 @@ def confirm(addition,fetch=None):
 
 def parse_announcement(data,baseline,*,profile):
     from pilot.check_sources import SourceError,make_field
+    if profile.get('provider')=='ironstar_primary':
+        from pilot.discovery_primary import ironstar
+        facts=ironstar(data,profile['primary'])
+        return [make_field('date_range',facts['dates'],baseline['dates'],'Дата в карточке и разметке события'),
+                make_field('distances_km',facts['distances_km'],baseline['distances'],'Явное поле дистанции на странице организатора')]
     try:fragment=extract(data,profile)
     except ValueError as error:raise SourceError(str(error)) from error
     row=profile['row'].split('|')
@@ -78,5 +95,68 @@ def definitions(baselines):
     from pilot.check_sources import Source
     names={r['id']:n for n,r in baselines.items()}
     return [Source('announcement-'+rid,names[int(rid)],profile['url'],'text/html',
-                   partial(parse_announcement,profile=profile),('date_range',))
+                   partial(parse_announcement,profile=profile),
+                   ('date_range','distances_km') if profile.get('provider')=='ironstar_primary' else ('date_range',))
             for rid,profile in profiles().items() if int(rid) in names]
+
+
+def prepare(state,rows,details,registry,*,now=None):
+    """Prepare exact reviewed additions as artifacts; never write the catalogue."""
+    from copy import deepcopy
+    from datetime import timedelta
+    from pilot.discovery_primary import fingerprint
+    now=now or datetime.now(timezone.utc)
+    ids=[int(line.split('|')[0]) for line in rows.splitlines() if line and not line.startswith('#')]
+    names_by_id={int(line.split('|')[0]):line.split('|')[8] for line in rows.splitlines() if line and not line.startswith('#')}
+    expected=max(ids)+1
+    output_details,output_registry=deepcopy(details),deepcopy(registry)
+    additions=[];blocked=[]
+    for rid,profile in sorted(profiles().items(),key=lambda pair:int(pair[0])):
+        if int(rid) in ids:
+            if profile.get('provider')=='ironstar_primary' and names_by_id[int(rid)]!=profile['row'].split('|')[8]:
+                blocked.append(dict(race_id=int(rid),reason='Постоянный номер уже занят другим стартом'));break
+            continue
+        if int(rid)!=expected or profile.get('provider')!='ironstar_primary':
+            blocked.append(dict(race_id=int(rid),reason='Номер или формат профиля требует редакторской сверки'));break
+        candidates=[entry.get('last_success',{}) for key,entry in state.get('entries',{}).items()
+                    if key in state.get('active',[]) and entry.get('latest',{}).get('status') in ('confirmed_core','cached')]
+        matches=[proof for proof in candidates if proof.get('url')==profile['url']
+                 and proof.get('facts_sha256')==profile['facts_sha256']
+                 and fingerprint(proof.get('facts'))==profile['facts_sha256']
+                 and now-timedelta(hours=6)<=datetime.fromisoformat(proof['checked_at'])<=now
+                 and proof.get('candidate_signature')]
+        if len(matches)!=1:
+            blocked.append(dict(race_id=int(rid),reason='Нет единственного свежего подтверждения точного проверенного профиля'));break
+        row=profile['row'].split('|');name=row[8]
+        if name in output_details:raise ValueError('Имя нового старта уже используется')
+        rows=rows.rstrip()+'\n'+profile['row']+'\n'
+        output_details[name]=deepcopy(profile['detail'])
+        output_registry['races'][rid]=deepcopy(profile['distance_ids'])
+        additions.append(dict(race_id=int(rid),name=name,url=profile['url'],facts_sha256=profile['facts_sha256']))
+        expected+=1
+    return dict(additions=additions,blocked=blocked,rows=rows,details=output_details,registry=output_registry)
+
+
+def main():
+    import argparse
+    parser=argparse.ArgumentParser(description='Prepare reviewed new-race files without publishing them')
+    parser.add_argument('--primary',type=Path,default=Path('.pilot/discovery-primary.json'))
+    parser.add_argument('--output',type=Path,default=Path('.pilot/new-races'))
+    args=parser.parse_args();root=Path(__file__).resolve().parent.parent
+    state=json.loads(args.primary.read_text(encoding='utf-8'))
+    result=prepare(state,(root/'work/races.txt').read_text(encoding='utf-8-sig'),
+                   json.loads((root/'work/race_details.json').read_text(encoding='utf-8-sig')),
+                   json.loads((root/'work/distance_ids.json').read_text(encoding='utf-8-sig')))
+    args.output.mkdir(parents=True,exist_ok=True)
+    (args.output/'plan.json').write_text(json.dumps({k:result[k] for k in ('additions','blocked')},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    if result['additions']:
+        (args.output/'races.txt').write_text(result['rows'],encoding='utf-8')
+        for name,value in [('race_details.json',result['details']),('distance_ids.json',result['registry'])]:
+            (args.output/name).write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    else:
+        for name in ('races.txt','race_details.json','distance_ids.json'):
+            (args.output/name).unlink(missing_ok=True)
+    print(f"Prepared new races: {len(result['additions'])}; catalogue unchanged")
+
+
+if __name__=='__main__':main()
