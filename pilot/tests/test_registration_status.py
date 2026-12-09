@@ -96,3 +96,12 @@ class ToplistPayloadChecks(unittest.TestCase):
         with self.assertRaises(ValueError):read_event(page,self.url,self.event)
         page=BeautifulSoup(self.sample(distances=[]),'html.parser')
         with self.assertRaises(ValueError):read_event(page,self.url,self.event)
+
+    def test_donation_minimum_preserves_registration_and_inventory(self):
+        baseline={'id':1,'dates':['2027-05-01']*2,'slots':[{'id':1,'km':5}],
+                  'prices':{},'state':'open','distances':[5]}
+        fields=parse_toplist(self.sample().replace('3000 ₽','от 1000 ₽'),baseline,
+                             url=self.url,today=date(2026,12,9))
+        self.assertTrue(any(f['field']=='registration' and f['observed']=='open' for f in fields))
+        self.assertTrue(any(f['field']=='distances_km' and f['decision']=='unchanged' for f in fields))
+        self.assertTrue(any(f['field']=='price_rub' and f['decision']=='review' for f in fields))
