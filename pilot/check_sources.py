@@ -1430,6 +1430,8 @@ def parse_reviewed_regulation(data, baseline, *, document):
         fields.append(dict(make_field(fact['field'], value, known, 'Сверено по программе положения 2027 года',
                                       f"{fact['km']:g} км"), slot_code=fact['slot'], slot_km=fact['km'],
                            slot_audience=fact.get('audience'), slot_id=fact.get('slot_id')))
+        if len(slots)==1 and known is None and fact['field']=='slot_start':
+            fields[-1]['decision']='candidate'
     if document.get('additions'):
         from pilot.course_additions import proposals, verify_slot, same
         for slot, _, proof in proposals(baseline['id']):
@@ -1504,7 +1506,7 @@ def configured_sources(baselines):
                partial(parse_reviewed_regulation, document=document),
                ('regulation_revision',) + (('distances_km',) if 'distances_km' in document else ())
                + (('date_range',) if 'dates' in document else ())
-               + (('course_addition',) if document.get('additions') else ()))
+               + (('course_addition',) if document.get('additions') else ()), timeout=document.get('timeout',20))
         for key, document in reviewed_regulations().items() if int(key) in names
     )
     myrace = (
@@ -1711,7 +1713,8 @@ def check_source(source, baseline, fixture_dir, *, shared=None):
         result['sha256'] = hashlib.sha256(data).hexdigest()
         stage = 'parse'
         result['fields'] = source.parse(data, baseline)
-        if any(f['field'] == 'course_addition' for f in result['fields']):
+        if (any(f['field'] == 'course_addition' for f in result['fields'])
+                or (source.key.startswith('regulation-') and any(f['field']=='regulation_revision' for f in result['fields']))):
             result['document_edition'] = result['sha256']
         if (source.race is not None and source.media_type=='text/html'
                 and not any(f['field']=='regulation_links' for f in result['fields'])):
