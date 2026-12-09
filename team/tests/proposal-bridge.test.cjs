@@ -4,10 +4,11 @@ function setup(){
   const h=harness();vm.runInContext(fs.readFileSync(path.join(__dirname,'../apps_script/ProposalBridge.gs'),'utf8'),h.ctx);
   let busy=false;h.ctx.LockService.getUserLock=()=>({tryLock(){if(busy)return false;busy=true;return true;},releaseLock(){busy=false;}});
   h.props.TEAM_GITHUB_REPO='owner/calendar';h.props.TEAM_GITHUB_TOKEN='test-secret-token';
-  const issues=[];let lose=false,fail=false;
+  const issues=[];let lose=false,fail=false,http=null;
   h.state.fetch=(url,options)=>{
     assert.ok(url.startsWith('https://api.github.com/repos/owner/calendar'));
     if(fail)throw Error('token-in-error');
+    if(http && (!http.method || options.method===http.method)) return {getResponseCode:()=>http.code,getContentText:()=>'{"message":"private-secret-do-not-log"}'};
     let result;
     if(url.endsWith('/owner/calendar'))result={full_name:'owner/calendar',has_issues:true};
     else if(options.method==='post'){
@@ -19,7 +20,7 @@ function setup(){
   };
   const key=h.add(1,'PRIVATE NICK'),id=crypto.randomUUID();
   h.post({protocol:'team-marks-v1',action:'proposal',key,requestId:id,data:{name:'Rosa Run',place:'Эстосадок',date:'8–10 октября 2027',source:'https://rosarun.ru/',type:'Трейл',details:''}});
-  return {h,issues,id,key,setLose(){lose=true;},setFail(v){fail=v;}};
+  return {h,issues,id,key,setLose(){lose=true;},setFail(v){fail=v;},setHTTP(code,method){http={code,method};}};
 }
 test('private participant data never enters issue; sync is idempotent',()=>{
   const {h,issues,key}=setup();h.ctx.syncTeamProposalIssues();h.ctx.syncTeamProposalIssues();
@@ -69,4 +70,28 @@ test('saved Issue survives a temporarily busy marks lock',()=>{
   h.state.busy=false;h.ctx.syncTeamProposalIssues();assert.equal(issues.length,1);
   assert.equal(h.sheets.get('Предложения забегов').cells[1][10],'На проверке');
   assert.equal(h.sheets.get('GitHub заявок').cells[1][4],'В очереди GitHub');
+});
+test('HTTP failures expose the stage and status, never raw API response or credentials',()=>{
+  for(const code of [401,403,404,422,429,500]){
+    const {h,issues,setHTTP}=setup();setHTTP(code,'post');h.ctx.syncTeamProposalIssues();
+    const message=h.sheets.get('GitHub заявок').cells[1][6];
+    assert.match(message,/создание Issue/);assert.ok(message.includes('HTTP '+code));
+    assert.ok(!message.includes('private-secret'));assert.ok(!message.includes('test-secret-token'));
+    assert.ok(h.state.logs.some(v=>v.includes('HTTP '+code)));assert.equal(issues.length,0);
+  }
+});
+test('read permission failures are distinguished from create permission failures',()=>{
+  const {h,setHTTP}=setup();setHTTP(403,'get');h.ctx.syncTeamProposalIssues();
+  assert.match(h.sheets.get('GitHub заявок').cells[1][6],/чтение Issues.*HTTP 403/);
+});
+test('diagnostic is read-only and explains that write permission has not been tested',()=>{
+  const {h,issues}=setup();const result=h.ctx.diagnoseTeamProposalBridge();
+  assert.equal(issues.length,0);assert.match(result,/Право создания не проверялось/);
+  assert.ok(!h.state.fetches.some(v=>v.options.method==='post'));
+});
+test('invalid input identifies validation stage without leaking private cells',()=>{
+  const {h,issues}=setup();h.sheets.get('Предложения забегов').cells[1][8]='неизвестный тип';
+  h.ctx.syncTeamProposalIssues();assert.equal(issues.length,0);
+  const message=h.sheets.get('GitHub заявок').cells[1][6];assert.match(message,/проверка полей заявки/);
+  assert.ok(!message.includes('PRIVATE NICK'));
 });
