@@ -218,6 +218,7 @@ class DigestTests(unittest.TestCase):
             (folder/'review-state.json').write_text(source, encoding='utf-8')
             with patch.object(owner, 'base_data', return_value=inputs()), \
                     patch.object(daily, 'recent_changes', return_value=([], [])), \
+                    patch.object(daily, 'last_scheduled_run', return_value=None), \
                     patch('sys.argv', ['daily_digest', 'prepare', '--repo', 'owner/repo', '--out-dir', tmp]):
                 daily.main()
             saved = json.loads((folder/'daily-digests.json').read_text(encoding='utf-8'))['days'][DAY]
@@ -297,15 +298,16 @@ class DigestTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 prepare_digest(queue(row()), before, DAY)
 
-    def test_actual_merger_distinguishes_automatic_application_from_manual_merge(self):
+    def test_owner_consent_is_owner_origin_regardless_of_who_merges(self):
         key,plan,_=plan_for()
         pr=dict(url='https://github.com/owner/repo/pull/10',state='MERGED',mergedAt='2026-12-08T09:00:00Z',
                 author={'login':'app/catalog-bot','is_bot':True},statusCheckRollup=[])
-        for merger,expected in [({'login':'owner','is_bot':False},0),({'login':'catalog-bot[bot]','is_bot':True},1)]:
+        for merger in [{'login':'owner','is_bot':False},{'login':'catalog-bot[bot]','is_bot':True}]:
             state=dict(proposals={key:deepcopy(plan)})
             with patch.object(daily,'command',return_value=json.dumps([dict(pr,mergedBy=merger)])):
                 applied,_=daily.recent_changes('owner/repo',{},state,datetime(2026,12,8,12,tzinfo=timezone.utc))
-            self.assertEqual(len(applied),expected)
+            self.assertEqual(len(applied),1)
+            self.assertEqual(applied[0]['origin'],'owner')
 
 
 class ExactDecisionTests(unittest.TestCase):

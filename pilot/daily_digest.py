@@ -6,6 +6,7 @@ import json
 import os
 from pathlib import Path
 import re
+import subprocess
 
 from pilot.auto_apply import digest, moscow_day
 from pilot.review_transport import ISSUE, api, command, comments, post_once, trusted_comment, write
@@ -163,6 +164,69 @@ def decision_inbox(queue, day, *, failures=(), files=None, baselines=None, autom
     return questions, executor_items, documents
 
 
+def unique_applied(changes):
+    """Deduplicate one actual PR patch, retaining distinct distances and owner consent."""
+    result={};priority={'automatic':0,'manual':1,'owner':2}
+    for row in changes:
+        row=dict(row);row.setdefault('origin','automatic')
+        rid=row.get('race_id')
+        if rid is None and re.match(r'^\d+:',str(row.get('id',''))):rid=int(row['id'].split(':')[0])
+        target=('slot',row['slot_id']) if row.get('slot_id') is not None else ('subject',row.get('subject') or row.get('id') or 'event')
+        key=digest([row.get('url','').rstrip('/'),rid or row['race'].casefold(),row['field'],target,row['old'],row['new']])
+        if key not in result or priority.get(row['origin'],1)>priority.get(result[key]['origin'],1):result[key]=row
+    return list(result.values())
+
+
+def applied_lines(changes):
+    from pilot.review_queue import FIELD_NAMES,safe_link,table_cell
+    lines=[]
+    groups=[('automatic','Применено автоматически без решения владельца за сутки'),
+            ('owner','Применено по вашему решению за сутки'),('manual','Применено вручную за сутки')]
+    for origin,title in groups:
+        rows=[r for r in unique_applied(changes) if r['origin']==origin]
+        if not rows and origin!='automatic':continue
+        lines += ['**'+title+'**','']
+        if not rows:lines += ['Подтверждённых применённых изменений нет.','']
+        for row in rows:
+            label=row['race'];subject=row.get('subject')
+            if subject and subject!='event':label+=' · '+subject
+            elif row.get('slot_id') is not None:label+=f" · дистанция №{row['slot_id']}"
+            elif row.get('km') is not None:label+=f" · {row['km']:g} км"
+            label=table_cell(label).replace('@','@\u200b')
+            lines += [f"- {label} · {table_cell(FIELD_NAMES.get(row['field'],row['field']))}: "
+                      f"{value(row['old'])} → {value(row['new'])}. [PR]({safe_link(row['url'])})"]
+        lines += ['']
+    return lines
+
+
+def last_scheduled_run(repo):
+    """Read current schedule results; a later successful manual run cannot hide a failure."""
+    try:
+        response=api(f'repos/{repo}/actions/workflows/source-pilot.yml/runs?event=schedule&branch=main&per_page=30')
+        runs=[r for r in response['workflow_runs'] if r.get('event')=='schedule' and r.get('head_branch')=='main']
+        # Creation identifies the scheduled event; manually rerunning an older event
+        # must not hide a newer failed scheduled event.
+        return max(runs,key=lambda r:timestamp(r.get('created_at') or r['run_started_at']),default=None)
+    except (OSError,ValueError,KeyError,TypeError,subprocess.SubprocessError):return None
+
+
+def scheduled_line(run):
+    if not run:return 'нет подтверждённых сведений'
+    if isinstance(run,str):return timestamp(run).astimezone(timezone(timedelta(hours=3))).strftime('%d.%m.%Y %H:%M МСК')+'; статус не подтверждён'
+    from pilot.review_queue import safe_link
+    started=run.get('run_started_at') or run.get('created_at')
+    when=timestamp(started).astimezone(timezone(timedelta(hours=3))).strftime('%d.%m.%Y %H:%M МСК') if started else 'время не подтверждено'
+    result=run.get('conclusion');status=run.get('status')
+    states={'failure':'завершился с ошибкой','cancelled':'отменён','timed_out':'превышено время выполнения',
+            'success':'успешно завершён','action_required':'требует действия','startup_failure':'ошибка запуска',
+            'stale':'остановлен как устаревший','skipped':'пропущен','neutral':'завершён без подтверждённого успеха'}
+    if status in ('queued','requested','waiting','pending'):label='ожидает выполнения'
+    elif status=='in_progress':label='выполняется; итог ещё неизвестен'
+    else:label=states.get(result,'итог не подтверждён')
+    url=safe_link(run.get('html_url',''))
+    return f"{when} — **{label}**"+(f' ([запуск]({url}))' if url else '')
+
+
 def prepare(queue, before, day, *, applied=(), attention=(), failures=(), last_scheduled=None,
             files=None, baselines=None, automatic=(), owner_changes=(), in_progress=()):
     from pilot.review_queue import FIELD_NAMES, safe_link, table_cell as raw_cell
@@ -171,6 +235,7 @@ def prepare(queue, before, day, *, applied=(), attention=(), failures=(), last_s
     state = fresh_state(before)
     if day in state['days']:
         return state, state['days'][day]
+    applied=unique_applied(applied)
     all_questions, executor_items, documents = decision_inbox(queue,day,failures=failures,
         files=files,baselines=baselines,automatic=automatic,in_progress=in_progress)
     questions = all_questions[:10]
@@ -178,16 +243,10 @@ def prepare(queue, before, day, *, applied=(), attention=(), failures=(), last_s
     # Source failures and unfinished bot checks belong to the executor, not the
     # owner's decision inbox. No message if there is no decision or applied news.
     news = bool(questions or applied)
-    snapshot = dict(day=day, items={}, applied=list(applied), failures=sorted(failures),
+    snapshot = dict(day=day, items={}, applied=list(applied), failures=sorted(failures),last_scheduled=deepcopy(last_scheduled),
                     executor_items=executor_items, ready_count=len(all_questions), deferred_items=deferred, body='')
     if news:
-        lines = [f'Календарь: сводка за {day}', '', '**Применено автоматически за сутки**', '']
-        if not applied:
-            lines += ['Подтверждённых применённых изменений нет.', '']
-        for change in applied:
-            url = safe_link(change['url'])
-            lines += [f"- {table_cell(change['race'])} · {table_cell(FIELD_NAMES.get(change['field'], change['field']))}: "
-                      f"{value(change['old'])} → {value(change['new'])}. [PR]({url})"]
+        lines = [f'Календарь: сводка за {day}', '']+applied_lines(applied)
         lines += ['', '**Ждёт вашего решения**', '']
         if questions:
             lines += ['Каждая строка — готовая правка календаря. **Принять** — разрешить именно эту правку: '
@@ -249,16 +308,15 @@ def prepare(queue, before, day, *, applied=(), attention=(), failures=(), last_s
                       'остальные появятся в следующих сводках после свежей проверки.','']
         if not questions:
             lines += ['Новых вопросов к вам нет.', '']
-        last = 'нет подтверждённых сведений' if not last_scheduled else (
-            timestamp(last_scheduled).astimezone(timezone(timedelta(hours=3))).strftime('%d.%m.%Y %H:%M МСК'))
+        last = scheduled_line(last_scheduled)
         lines += ['**Не требует решения:** '
                   f'на разборе исполнителя — {len(executor_items)} (в том числе документов — {len(documents)}); '
-                  f'сбоев источников — {len(failures)}; последний плановый запуск — {last}.', '']
+                  f'сбоев источников — {len(failures)}; последний плановый запуск на момент подготовки — {last}.', '']
         if questions:
             lines += ['Ответьте отдельным комментарием: `принять НОМЕРА` или `отклонить НОМЕРА`, '
                       'перечислив номера из таблицы через запятую. Номера закреплены за вопросом '
                       'и его редакцией и не выдаются другим вопросам.', '']
-        snapshot['snapshot_id'] = digest({k: snapshot[k] for k in ('day', 'items', 'applied', 'failures')})
+        snapshot['snapshot_id'] = digest({k: snapshot[k] for k in ('day', 'items', 'applied', 'failures','last_scheduled')})
         snapshot['body'] = f"<!-- catalog-digest:{snapshot['snapshot_id']} -->\n\n" + '\n'.join(lines)
     state['days'][day] = snapshot
     for old in sorted(state['days'])[:-90]:
@@ -296,17 +354,25 @@ def recent_changes(repo, auto_state, owner_state, now):
     """Read actual merges, not just prepared plans; include red pending auto PRs."""
     applied, attention = [], []
     since = now - timedelta(days=1)
+    def append_changes(kind,plan,url,automatic):
+        origin='owner' if kind=='owner' else 'automatic' if automatic else 'manual'
+        selected={r.get('id'):r for r in plan.get('selected',[])}
+        for change in plan.get('changes',[]):
+            row=dict(change,url=url,origin=origin)
+            source=selected.get(row.get('id'),{})
+            if not row.get('subject') and source.get('subject'):row['subject']=source['subject']
+            slot=(source.get('proposal_evidence') or {}).get('slot_id')
+            if row.get('slot_id') is None and slot is not None:row['slot_id']=slot
+            applied.append(row)
     for kind, state in [('auto', auto_state), ('owner', owner_state)]:
         for key, plan in state.get('proposals', {}).items():
             if plan.get('outcome') == 'closed':
                 continue
             if plan.get('outcome') == 'merged':
-                if timestamp(plan['merged_at']) < since:
+                if not since <= timestamp(plan['merged_at']) <= now:
                     continue
-                if plan.get('merged_automatically') is True:
-                    applied.extend(dict(c, url=plan['url']) for c in plan.get('changes', []))
-                    continue
-                if plan.get('merged_automatically') is False:
+                if type(plan.get('merged_automatically')) is bool:
+                    append_changes(kind,plan,plan['url'],plan['merged_automatically'])
                     continue
             branch = ('pilot/auto-' + key) if kind == 'auto' else plan['branch']
             prs = json.loads(command('gh', 'pr', 'list', '--repo', repo, '--head', branch,
@@ -322,13 +388,12 @@ def recent_changes(repo, auto_state, owner_state, now):
                     plan['outcome'] = 'closed'
                 elif pr['state'] == 'OPEN':
                     plan.update(outcome='open', url=pr['url'])
-                if pr.get('mergedAt') and timestamp(pr['mergedAt']) >= since and automatic:
-                    for change in plan.get('changes', []):
-                        applied.append(dict(change, url=pr['url']))
+                if pr.get('mergedAt') and since <= timestamp(pr['mergedAt']) <= now:
+                    append_changes(kind,plan,pr['url'],automatic)
                 elif pr['state'] == 'OPEN' and any((s.get('conclusion') in {'FAILURE', 'CANCELLED', 'TIMED_OUT'}
                                                    or s.get('state') in {'FAILURE', 'ERROR'}) for s in pr.get('statusCheckRollup') or []):
                     attention.append(pr)
-    return applied, attention
+    return unique_applied(applied),list({r['url']:r for r in attention}.values())
 
 
 def main():
@@ -348,16 +413,14 @@ def main():
         owner_state = read('previous-owner-state.json', dict(version=1, proposals={}, latest={}))
         applied, attention = recent_changes(args.repo, read('auto-state.json', {}), owner_state, now)
         (folder / 'owner-state.json').write_text(json.dumps(owner_state, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
-        health = read('schedule-health.json', {})
-        runs = [health.get('current_run'), health.get('previous_scheduled_run')]
-        times = [r.get('run_started_at') or r['created_at'] for r in runs if r]
+        last_run=last_scheduled_run(args.repo)
         from pilot.owner_decisions import base_data
         files, baselines = base_data('HEAD')
         preview = read('auto-preview.json', {})
         state, snapshot = prepare(read('review-state.json', {}), read('previous-digests.json', None),
             report['day'], applied=applied, attention=attention,
             failures=sorted(r['url'] for r in report['sources'] if 'error' in r),
-            last_scheduled=max(times, key=timestamp) if times else None,
+            last_scheduled=last_run,
             files=files, baselines=baselines, automatic=preview.get('automatic', []),
             owner_changes=preview.get('owner', []),
             in_progress=[row for plan in owner_state.get('proposals', {}).values()

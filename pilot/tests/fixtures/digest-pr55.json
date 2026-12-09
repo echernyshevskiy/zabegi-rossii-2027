@@ -1,0 +1,19 @@
+{
+  "proposals": {
+    "reviewed-price-change": {
+      "branch": "pilot/owner-7525716603-reviewed",
+      "outcome": "merged",
+      "merged_at": "2026-12-08T17:46:44Z",
+      "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/55",
+      "merged_automatically": true,
+      "selected": [
+        {"id":"35:price_rub:1","proposal_evidence":{"slot_id":8}},
+        {"id":"35:price_rub:2","proposal_evidence":{"slot_id":9}}
+      ],
+      "changes": [
+        {"id":"35:price_rub:1","race":"Altai Ultra-Trail","field":"price_rub","old":1650,"new":1750,"subject":"Детский · 1 км"},
+        {"id":"35:price_rub:2","race":"Altai Ultra-Trail","field":"price_rub","old":1650,"new":1750,"subject":"Детский · 2 км"}
+      ]
+    }
+  }
+}
