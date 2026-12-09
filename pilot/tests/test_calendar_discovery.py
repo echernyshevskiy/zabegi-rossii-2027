@@ -16,6 +16,36 @@ def sample(key):
 
 
 class CalendarDiscoveryTests(TestCase):
+    def test_same_city_in_different_names_does_not_suggest_a_duplicate(self):
+        key = 'firstbegovoy-index'
+        for city in ('Воронеж', 'Нижний Новгород', 'Петропавловск-Камчатский'):
+            baseline = {f'MANSTAR {city} 2027': dict(id=999, dates=['2027-06-05']*2, place=city, links=[])}
+            html = ('<html><body><select name="sport"><option value="run" selected>Бег</option></select>'
+                    '<li><div>22 мая 2027</div><h2>ЗаБег.РФ '+city+'</h2>'
+                    '<div class="text-sm text-muted-foreground">'+city+'</div>'
+                    '<a href="/events/new-race">Подробнее</a></li></body></html>').encode()
+            row = self.leads(key, html, baseline)[0]
+            self.assertEqual((row['category'], row['race_id'], row['possible_matches']), ('new', None, []))
+
+    def test_ironstar_child_event_is_distinct_from_published_adult_events_in_same_city(self):
+        baselines = {brand+' Воронеж 2027': dict(id=i, dates=['2027-06-05']*2, place='Воронеж',
+                     links=['https://iron-star.com/event/'+brand.lower()+'-voronezh-2027'])
+                     for i, brand in enumerate(('MANSTAR', 'IRONLADY'), 900)}
+        rows = self.leads('ironstar-index', baselines=baselines)
+        self.assertEqual([r['name'] for r in rows], ['STARKIDS ВОРОНЕЖ 2027'])
+        self.assertEqual((rows[0]['category'], rows[0]['possible_matches']), ('new', []))
+
+    def test_combined_brand_announcement_still_requires_identity_review(self):
+        baselines = {brand+' Воронеж 2027': dict(id=i, dates=['2027-06-05']*2, place='Воронеж', links=[])
+                     for i, brand in enumerate(('MANSTAR', 'IRONLADY'), 900)}
+        html = ('<html><body><select name="sport"><option value="run" selected>Бег</option></select>'
+                '<li><div>5 июня 2027</div><h2>Ironlady и Manstar Voronezh 2027</h2>'
+                '<div class="text-sm text-muted-foreground">Воронеж</div>'
+                '<a href="/events/combined">Подробнее</a></li></body></html>').encode()
+        row = self.leads('firstbegovoy-index', html, baselines)[0]
+        self.assertEqual(row['category'], 'ambiguous')
+        self.assertEqual(set(row['possible_matches']), set(baselines))
+
     def leads(self, key, data=None, baselines=None):
         return [f['observed'] for f in parse(data if data is not None else sample(key),
                                            baselines or {}, key=key)]

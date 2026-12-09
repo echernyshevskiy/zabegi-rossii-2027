@@ -1611,6 +1611,11 @@ def configured_sources(baselines):
             *announcement_definitions(baselines))
 
 
+from pilot.source_transport import HostCooldown, Transport, batches as transport_batches
+
+TRANSPORT = Transport()
+
+
 def fetch_remote(source, opener):
     accepted_types = {source.media_type}
     if source.media_type in ('application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'):
@@ -1624,7 +1629,10 @@ def fetch_remote(source, opener):
         request.add_header('Accept-Language', 'en-US,en;q=0.9')
     for attempt in range(2):
         try:
-            with opener.open(request, timeout=source.connect_timeout or source.timeout) as reader:
+            from contextlib import ExitStack
+            with ExitStack() as stack:
+                stack.enter_context(TRANSPORT.request(source.url, temporary=is_temporary))
+                reader = stack.enter_context(opener.open(request, timeout=source.connect_timeout or source.timeout))
                 media_type = reader.headers.get_content_type()
                 if reader.status != 200 or media_type not in accepted_types:
                     raise SourceError(f'unexpected HTTP {reader.status} or content type {media_type}')
@@ -1642,6 +1650,8 @@ def fetch_remote(source, opener):
                         raise SourceError('Invalid or truncated gzip response') from error
                 return data
         except (URLError, OSError, IncompleteRead) as error:
+            if isinstance(error, HostCooldown):
+                raise
             if isinstance(error, HTTPError):
                 error.close()
                 if error.code == 429:
@@ -1673,6 +1683,8 @@ def fetch(source, opener, fixture_dir):
 
 
 def is_temporary(error):
+    if isinstance(error, HostCooldown):
+        return True
     if isinstance(error, HTTPError):
         return error.code in TEMPORARY_HTTP
     if isinstance(error, URLError):
@@ -1715,6 +1727,8 @@ def snapshot_signature():
              'pilot/race_additions.py','pilot/race_additions.json','pilot/calendar_discovery.py',
              'pilot/discovery_groups.py','pilot/review_queue.py',
              'pilot/discovery_primary.py',
+             'pilot/source_transport.py',
+             'pilot/primary_platforms.py',
              'pilot/course_matching.py', 'pilot/course_reviews.json', 'pilot/document_links.py', 'pilot/document_monitor.py',
              'pilot/document_schedule.py','pilot/document_courses.py','pilot/document_schedules.json','requirements-pilot.txt')
     return hashlib.sha256(b''.join(hashlib.sha256((ROOT / path).read_bytes()).digest() for path in paths)).hexdigest()
@@ -1766,6 +1780,8 @@ def check_source(source, baseline, fixture_dir, *, shared=None):
         result['error_phase'] = stage
         result['error'] = normalize(str(error))[:240]
         result['retryable'] = is_temporary(error)
+        if isinstance(error, HostCooldown):
+            result.update(deferred=True, retry_after_seconds=error.retry_after_seconds)
         if source.fallback and fixture_dir is None:
             try:
                 fallback = source.fallback
@@ -1827,9 +1843,13 @@ def run(fixture_dir=None, *, previous=None, trigger='manual'):
     for source in selected:
         key = source.key if fixture_dir is not None else (source.url, source.media_type)
         groups[key].append(source)
+    TRANSPORT.reset()
+    scheduled = transport_batches(groups.values()) if fixture_dir is None else [[group] for group in groups.values()]
+    def check_batch(batch):
+        return [result for group in batch for result in check_group(group, baselines, fixture_dir)]
     with ThreadPoolExecutor(max_workers=4) as executor:
-        batches = executor.map(lambda group: check_group(group, baselines, fixture_dir), groups.values())
-        observed = {result['source']: result for batch in batches for result in batch}
+        checked_batches = executor.map(check_batch, scheduled)
+        observed = {result['source']: result for batch in checked_batches for result in batch}
     results = []
     for source in sources:
         current = observed.get(source.key)
