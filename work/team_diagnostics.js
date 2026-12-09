@@ -15,10 +15,12 @@ const TeamDiagnostics=(()=>{
         ![0,1].includes(row.stage)||![0,1,2].includes(row.result)||number(row.ms)<0) return null;
     const result={stage:row.stage,action:row.action,kind:row.kind,cold:row.action===1&&row.cold===1?1:0,
       result:row.result,ms:number(row.ms),serverMs:number(row.serverMs),lockWaitMs:number(row.lockWaitMs)};
+    for(const name of ['wakeBefore','wakeAfter'])result[name]=[-1,0,1,2,3,4].includes(row[name])?row[name]:-1;
+    result.wakeAgeMs=number(row.wakeAgeMs);
     for (const name of stepNames) result[name]=number(row[name]);
     return result;
   }
-  function create({storage,device:type,clock=()=>performance.now(),onChange=()=>{}}) {
+  function create({storage,device:type,clock=()=>performance.now(),onChange=()=>{},wakeState=()=>({code:-1,age:-1})}) {
     let stage=0,rows=[],persistent=true;
     try {
       const saved=JSON.parse(storage.getItem(storageKey));
@@ -34,12 +36,14 @@ const TeamDiagnostics=(()=>{
       try {storage.setItem(storageKey,JSON.stringify({version:1,stage,rows}));} catch {persistent=false;}
       try {onChange(state());} catch { /* Панель не может прервать сохранение отметки. */ }
     }
+    function wake(){try{return wakeState()||{};}catch{return {};}}
     function begin({action,kind=0,navigation=false}) {
-      const token={stage,action,kind,start:navigation?0:clock()};active.add(token);return token;
+      const status=wake();
+      const token={stage,action,kind,start:navigation?0:clock(),wakeBefore:status.code,wakeAgeMs:status.age};active.add(token);return token;
     }
     function finish(token,{result,timing}={}) {
       if (!active.delete(token)) return;
-      const row=cleanRow({...token,cold:0,result,ms:Math.max(0,clock()-token.start),
+      const row=cleanRow({...token,wakeAfter:wake().code,cold:0,result,ms:Math.max(0,clock()-token.start),
         serverMs:timing?.serverMs,lockWaitMs:timing?.lockWaitMs,
         ...Object.fromEntries(stepNames.map(name=>[name,timing?.steps?.[name]]))});
       if (row) {rows.push(row);rows=rows.slice(-limit);changed();}

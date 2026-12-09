@@ -20,14 +20,28 @@ function teamFastRecord_(properties,id) {
 function teamFastRecords_(properties) {
   return Object.keys(properties).filter(k=>/^TEAM_FAST_P_[1-9]\d*$/.test(k)).map(k=>{const id=Number(k.slice(TEAM_FAST_PREFIX.length));if(!TeamCore.id(id))TeamCore.fail('storage_unavailable');return {id,record:teamFastRecord_(properties,id)};});
 }
-function teamFastEnv_(config,properties,t) {
-  let book;
-  const getBook=()=>book||(book=t.measure('open',()=>teamBook_(config)));
-  const version=properties.TEAM_CACHE_VERSION||'initial',key='fast:people:'+version;
+function teamFastPeople_(version,getBook,t) {
+  const key='fast:people:'+version;
   let people=teamGetCache_(key);
   if(!people||!Number.isFinite(people.at)||Date.now()-people.at<0||Date.now()-people.at>=60000) {
     people={at:Date.now(),rows:t.measure('people',()=>teamPeople_(getBook()))};teamPutCache_(key,people,60);
   }
+  return people;
+}
+function teamWake_(value) {
+  if(!value||value.protocol!=='team-marks-v1'||value.action!=='wake'||
+    Object.keys(value).some(k=>!['protocol','action'].includes(k)))TeamCore.fail('invalid_request');
+  teamStoreMode_();
+  const config=teamConfig_(),version=teamProps_().getProperty('TEAM_CACHE_VERSION')||'initial';
+  const t=teamTiming_();
+  teamFastPeople_(version,()=>teamBook_(config),t);
+  return {protocol:'team-marks-v1',ok:true,awake:1};
+}
+function teamFastEnv_(config,properties,t) {
+  let book;
+  const getBook=()=>book||(book=t.measure('open',()=>teamBook_(config)));
+  const version=properties.TEAM_CACHE_VERSION||'initial';
+  const people=teamFastPeople_(version,getBook,t);
   let points=teamGetCache_('fast:points:'+version);
   if(!points||!Number.isFinite(points.at)||Date.now()-points.at<0||Date.now()-points.at>=60000) {
     points={at:Date.now(),rows:t.measure('points',()=>teamPoints_(getBook()))};teamPutCache_('fast:points:'+version,points,60);

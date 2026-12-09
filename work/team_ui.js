@@ -147,7 +147,7 @@ if (teamConfig) {
   try {storage=localStorage;} catch {storage={getItem(){throw Error('storage');},setItem(){throw Error('storage');},removeItem(){throw Error('storage');}};}
   teamStorage=storage;
   teamReader=TeamRead.create({endpoint:teamConfig.endpoint,storage,location,history,
-    fetch:(...args)=>fetch(...args),onChange:renderTeamState,diagnostics:teamDiagnostics});
+    fetch:(...args)=>fetch(...args),onChange:renderTeamState,diagnostics:teamDiagnostics,onRequest:()=>teamWake?.noteRequest()});
   get('team-logout').onclick=()=>teamReader.logout();
   get('team-privacy-ok').onclick=()=>teamReader.acknowledge();
   get('team-retry').onclick=()=>teamReader.refresh();

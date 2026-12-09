@@ -254,7 +254,8 @@ function doPost(e) {
     let body;
     try { body = JSON.parse(e.postData.contents); } catch (_) { TeamCore.fail('invalid_request'); }
     if ((!body || body.action !== 'proposal') && e.postData.contents.length > 4096) TeamCore.fail('invalid_request');
-    return teamReply_(body && body.action === 'proposal' ? teamSubmitProposal_(body) : teamWrite_(body));
+    return teamReply_(body && body.action === 'wake' ? teamWake_(body) :
+      body && body.action === 'proposal' ? teamSubmitProposal_(body) : teamWrite_(body));
   } catch (error) { return teamReply_(teamError_(error)); }
 }
 function teamProposalRequest_(value) {

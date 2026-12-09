@@ -79,13 +79,14 @@ const TeamRead=(()=>{
   }
   function create(options) {
     const {endpoint,storage,location,history,fetch:fetcher,onChange=()=>{},now=Date.now,
-      setTimer=setTimeout,clearTimer=clearTimeout,Controller=AbortController,uuid=()=>crypto.randomUUID(),diagnostics=null}=options;
+      setTimer=setTimeout,clearTimer=clearTimeout,Controller=AbortController,uuid=()=>crypto.randomUUID(),diagnostics=null,onRequest=()=>{}}=options;
     let key=null,intro=false,persistent=true,phase='idle',snapshot=null,accessError='',generation=0,pending=null,controller=null;
     let own=[],memberId=null,writing=false,cached=false,syncError='';
     let proposal={status:'idle',message:'',retryable:false},proposalOperation=null;
     const operations=new Map(),confirmedPins=new Map();
     let reconcileScheduled=false;
     const token=mark=>mark.raceId+':'+mark.kind+':'+(mark.distanceId??null);
+    function requestStarted(){try{onRequest();}catch{}}
     function save(name,value) {try {if (value===null) storage.removeItem(name);else storage.setItem(name,value);return true;} catch {persistent=false;return false;}}
     function stored(name) {try {return storage.getItem(name);} catch {persistent=false;return null;}}
     function loadCache(name,owner) {
@@ -214,6 +215,7 @@ const TeamRead=(()=>{
           const url=new URL(endpoint);
           url.searchParams.set('read',String(now()));
           if (readKey) url.searchParams.set('key',readKey);
+          requestStarted();
           const response=await fetcher(url.href,{method:'GET',mode:'cors',credentials:'omit',redirect:'follow',cache:'no-store',signal:activeController.signal});
           if (!response.ok) throw Error('http');
           const data=await response.json();
@@ -309,6 +311,7 @@ const TeamRead=(()=>{
         let data;
         for (let attempt=0;;attempt++) {
           if (activeController.signal.aborted) throw Error('abort');
+          requestStarted();
           const response=await fetcher(endpoint,{method:'POST',mode:'cors',credentials:'omit',redirect:'follow',cache:'no-store',
             headers:{'Content-Type':'text/plain;charset=UTF-8'},body:operation.body,signal:activeController.signal});
           if (!response.ok) throw Error('http');
@@ -379,6 +382,7 @@ const TeamRead=(()=>{
       const timer=setTimer(()=>activeController.abort(),20000);
       let success=false,fallback=false;
       try {
+        requestStarted();
         const response=await fetcher(endpoint,{method:'POST',mode:'cors',credentials:'omit',redirect:'follow',cache:'no-store',
           headers:{'Content-Type':'text/plain;charset=UTF-8'},body:operation.body,signal:activeController.signal});
         if (!response.ok) throw Error('http');
