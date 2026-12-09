@@ -16,6 +16,7 @@ function setupTeam() {
       throw new Error('Скрипт уже связан с другой таблицей. Используйте отдельный проект для новой таблицы.');
     }
     for (const type of Object.keys(TEAM_SHEETS)) {
+      if (type === 'contacts') continue;
       if (type === 'proposals') { teamSetupProposals_(book); continue; }
       const [name, headers] = TEAM_SHEETS[type];
       let sheet = book.getSheetByName(name);
@@ -81,6 +82,9 @@ function onOpen() {
     .addItem('Подтвердить предупреждение хранилища', 'acknowledgeTeamFastWarning')
     .addItem('Вернуться в режим таблицы', 'disableTeamFastStore')
     .addItem('Подготовить предложения забегов', 'setupTeamProposals')
+    .addItem('Включить форму обращений гостей', 'setupTeamContacts')
+    .addItem('Отключить форму обращений гостей', 'disableTeamContacts')
+    .addItem('Передать проверенные обращения в GitHub', 'forwardSelectedTeamContacts')
     .addItem('Включить передачу заявок в GitHub', 'enableTeamProposalBridge')
     .addItem('Передать заявки в GitHub сейчас', 'syncTeamProposalIssues')
     .addItem('Отключить передачу заявок в GitHub', 'disableTeamProposalBridge')

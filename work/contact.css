@@ -1,0 +1,20 @@
+.contact-panel {border-block-start:1px solid var(--line);background:var(--white)}
+#contact-open {min-height:44px}
+.contact-inner {padding-block:36px;max-width:900px}
+.contact-inner h2 {margin:0 0 12px;font-size:1.7rem;line-height:1.2}
+.contact-intro {max-width:65ch;margin:0 0 24px}
+.contact-form fieldset {border:0;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;gap:22px 24px;min-width:0}
+.contact-form label {display:flex;flex-direction:column;gap:8px;min-width:0;font-weight:500}
+.contact-wide {grid-column:1/-1}
+.contact-form input,.contact-form select,.contact-form textarea {box-sizing:border-box;width:100%;max-width:100%;min-height:44px;border:1px solid var(--line);border-radius:4px;padding:11px 12px;background:var(--white);color:var(--ink);font:inherit}
+.contact-form textarea {resize:vertical;min-height:128px}
+.contact-form label span,.contact-privacy,.contact-fallback {font-size:.875rem;font-weight:400;line-height:1.55;color:var(--muted)}
+.contact-privacy {max-width:70ch;margin:22px 0 16px}
+.contact-actions {display:flex;flex-wrap:wrap;gap:12px}
+.contact-actions button {min-height:44px;padding:10px 18px;background:var(--ink);color:var(--white);border-color:var(--ink)}
+.contact-actions button:disabled {opacity:.6;cursor:wait}
+.contact-status {margin:16px 0 0;max-width:70ch;overflow-wrap:anywhere}
+.contact-status:empty {display:none}
+.contact-inner>button {margin-top:16px;min-height:44px}
+.contact-form :focus-visible,.contact-inner>button:focus-visible {outline:2px solid var(--ink);outline-offset:3px}
+@media(max-width:650px){.contact-form fieldset{grid-template-columns:1fr}.contact-inner{padding-block:26px}.contact-inner h2{font-size:1.5rem}}
