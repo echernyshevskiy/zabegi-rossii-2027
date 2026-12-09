@@ -196,7 +196,7 @@ def validate(text,aliases):
     return dict(validation='season_unconfirmed',seasons=sorted(years),reason='Сезон отсутствует или противоречив; даты тарифов и имя файла не являются подтверждением')
 
 
-def inspect_content(data,mime,aliases,*,archive_allowed=True,include_text=False):
+def inspect_content(data,mime,aliases,*,archive_allowed=True,include_text=False,archive_selection=None):
     if data.startswith(b'PK'):
         with ZipFile(BytesIO(data)) as archive:
             if 'word/document.xml' not in archive.namelist():
@@ -205,10 +205,19 @@ def inspect_content(data,mime,aliases,*,archive_allowed=True,include_text=False)
                 if (not archive_allowed or not members or len(members)>8 or sum(i.file_size for i in members)>MAX_BYTES*2
                         or any(i.file_size>MAX_BYTES for i in members)):
                     return dict(base,validation='archive_unconfirmed',reason='Архив требует ручного выбора документа или превышает лимит чтения')
+                if archive_selection is not None:
+                    selected=[i for i in members if i.filename==archive_selection['member']]
+                    # Public cloud ZIPs may be repacked on every download. Bind all
+                    # document paths and bytes, excluding ZIP timestamps/compression.
+                    manifest=fingerprint(sorted((i.filename,sha256(archive.read(i)).hexdigest()) for i in members))
+                    if (manifest!=archive_selection['manifest_sha256'] or len(selected)!=1
+                            or sha256(archive.read(selected[0])).hexdigest()!=archive_selection['member_sha256']):
+                        return dict(base,validation='archive_unconfirmed',reason='Проверенная редакция архива или выбранного положения изменилась')
+                    members=selected
                 candidates=[]
                 for item in members:
                     try:
-                        value=inspect_content(archive.read(item),'text/plain' if item.filename.lower().endswith('.txt') else 'application/octet-stream',aliases,archive_allowed=False)
+                        value=inspect_content(archive.read(item),'text/plain' if item.filename.lower().endswith('.txt') else 'application/octet-stream',aliases,archive_allowed=False,include_text=include_text)
                         if value['validation']=='valid':candidates.append((item.filename,value))
                     except Exception:continue
                 if len(candidates)!=1:return dict(base,validation='archive_unconfirmed',reason='В архиве не найден единственный документ с подтверждёнными названием и сезоном')
@@ -229,7 +238,10 @@ def inspect_content(data,mime,aliases,*,archive_allowed=True,include_text=False)
 
 def inspect(url,hosts,aliases,loader=download,*,include_text=False):
     data,mime=loader(url,hosts)
-    return dict(inspect_content(data,mime,aliases,include_text=include_text),url=url)
+    rules=[r for r in SOURCE_REGISTRY.get('document_archives',[]) if document_key(r['url'])==document_key(url)]
+    if len(rules)>1:raise ValueError('Ambiguous reviewed archive selection')
+    return dict(inspect_content(data,mime,aliases,include_text=include_text,
+                               archive_selection=rules[0] if rules else None),url=url)
 
 
 def confirmed_replacements(rid,batch,current,verified):
