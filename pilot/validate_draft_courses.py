@@ -52,9 +52,14 @@ def changed_fields(before,after):
         if old['dates']!=new['dates']:pairs.append(('date_range',None,old['dates'],new['dates']))
         for sid,slot in old_slots.items():
             target=new_slots[sid]
+            from pilot.document_courses import km_name_change
+            rename=km_name_change(rid,slot,target['km']) if slot.get('name')!=target.get('name') else None
+            if rename and (rename!=dict(old=slot.get('name',''),new=target.get('name','')) or slot['km']==target['km']):
+                raise ValueError('Название изменено вне проверенной правки длины')
             if not {tuple(k) for k in slot.get('legacyKeys',[])} <= {tuple(k) for k in target.get('legacyKeys',[])}:
                 raise ValueError(f'{rid}/{sid}: удалены ключи прежних отметок пользователей')
             for key in ('name','audience','nominalKm','relay'):
+                if key=='name' and rename:continue
                 if slot.get(key)!=target.get(key):raise ValueError(f'{rid}/{sid}: изменена идентичность дистанции ({key})')
             if slot.get('end')!=target.get('end'):raise ValueError(f'{rid}/{sid}: изменение дня окончания требует отдельной проверки')
             for field,a,b in [('km',slot['km'],target['km']),('time_limit_min',slot.get('limit'),target.get('limit')),
@@ -74,7 +79,10 @@ def changed_fields(before,after):
                     value=datetime.strptime(b,'%Y-%m-%d %H:%M')
                     if value.year!=2027 or not new['dates'][0]<=b[:10]<=new['dates'][1]:raise ValueError()
                 except (ValueError,TypeError):raise ValueError('Invalid start timestamp')
-            changes.append(dict(race_id=rid,slot_id=sid,field=field,old=a,new=b))
+            change=dict(race_id=rid,slot_id=sid,field=field,old=a,new=b)
+            if field=='km' and old_slots[sid].get('name')!=new_slots[sid].get('name'):
+                change['name_change']=dict(old=old_slots[sid].get('name',''),new=new_slots[sid].get('name',''))
+            changes.append(change)
     return changes
 
 
@@ -142,6 +150,8 @@ def validate(report,changes,baselines):
             for f in result.get('fields',[]):
                 if f['field']!=field or (sid is not None and mapped_slot(f,race)!=sid):continue
                 if f.get('baseline')!=change['old']:continue
+                if field=='km' and f.get('name_change')!=change.get('name_change'):
+                    ambiguous=True;continue
                 if f['decision']=='review':ambiguous=True;continue
                 if f['decision'] not in ('unchanged','candidate','observed_only'):continue
                 if field=='slot_start' and (service_time_reason(f,source.key,race['id'],{int(k) for k in reviewed_regulations()})

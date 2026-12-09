@@ -191,6 +191,8 @@ class ReviewQueueChecks(unittest.TestCase):
         self.assertEqual(detail['registrationCheck']['state'], 'soldout')
 
     def test_relay_change_targets_only_relay_and_resolves_old_lineup_warning(self):
+        from pilot.tests.course_baseline import before_measurement_proposals
+        self.baselines=before_measurement_proposals(self.baselines)
         source = 'russiarunning-113'
         old_lineup = make_field('slot_start', 'Данные не подтверждены', None,
                                 'Среди слотов отсутствуют дистанции или варианты из календаря, км: 12',

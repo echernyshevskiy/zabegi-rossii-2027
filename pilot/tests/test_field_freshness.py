@@ -88,6 +88,8 @@ class FieldFreshnessChecks(unittest.TestCase):
         self.assertEqual(self.entries(self.update(self.result(source, 5, midnight)), source), [])
 
     def test_relay_cannot_confirm_an_individual_start_at_the_same_time(self):
+        from pilot.tests.course_baseline import before_measurement_proposals
+        self.baselines=before_measurement_proposals(self.baselines)
         source = 'russiarunning-113'
         race = self.baselines[self.sources[source].race]
         race = dict(race, slots=[slot for slot in race['slots'] if slot['km'] == 12])

@@ -245,6 +245,7 @@ def field_observations(report, baselines, configured, verified_documents):
                                               price_rub=field.get('price_rub'),
                                               move_single_day_courses=field.get('move_single_day_courses',False),
                                               shift_times=field.get('shift_times'),
+                                              name_change=field.get('name_change'),
                                               checked_at=result['checked_at'])]}
 
 
@@ -272,6 +273,8 @@ def decide_entry(key, item, old, decisions):
             and evidence.get('decision') == 'observed_only'))
         and evidence['value'] != item['current'] for evidence in strongest)
     revision_data=[item['current'],sorted(values)]
+    renames=sorted((e['source'],fingerprint(e['name_change'])) for e in strongest if e.get('name_change'))
+    if renames:revision_data.append(renames)
     if item['field'] == 'date_range' and any(e.get('move_single_day_courses') for e in strongest):
         revision_data.append(sorted((e['source'],fingerprint(e.get('shift_times'))) for e in strongest
                                     if e.get('move_single_day_courses')))

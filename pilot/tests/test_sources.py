@@ -431,7 +431,8 @@ class SourceChecks(unittest.TestCase):
         self.assertEqual(fields[-1]['decision'], 'review')
 
     def test_relay_and_individual_start_use_separate_times_at_the_same_distance(self):
-        baseline = self.baselines['Зимний забег DAGRUN']
+        from pilot.tests.course_baseline import before_measurement_proposals
+        baseline = before_measurement_proposals(self.baselines)['Зимний забег DAGRUN']
         individual = {'name': '12km', 'code': 'solo', 'distance': 12, 'disciplineCode': 'run',
                       'raceDate': '2027-01-07T09:00:00', 'isParticipantLimitReached': True,
                       'disableRegistration': False, 'availableRegistrationsCount': 0,

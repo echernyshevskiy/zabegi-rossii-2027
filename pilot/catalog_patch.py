@@ -99,9 +99,15 @@ def apply_field(item, columns, detail, race):
                 or new in {float(km) for km in columns[11].split(',') if km}):
             return False
         target=matches[0]
+        from pilot.document_courses import km_name_change
+        try:name_change=km_name_change(race.get('id'),target,new)
+        except (ValueError,KeyError,TypeError):return False
+        if evidence.get('name_change')!=name_change:return False
+        target_name=name_change['new'] if name_change else target.get('name','')
         if any(s is not target and s['km']==new and s.get('date',start)==target.get('date',start)
-               and s.get('name','')==target.get('name','') and s.get('audience','adult')==target.get('audience','adult') for s in slots):return False
+               and s.get('name','')==target_name and s.get('audience','adult')==target.get('audience','adult') for s in slots):return False
         matches[0]['km'] = new
+        if name_change:matches[0]['name']=name_change['new']
         return True
     if field=='time_limit_min':
         matches=[s for s in slots if evidence.get('slot_id') is not None and s.get('id')==evidence['slot_id']

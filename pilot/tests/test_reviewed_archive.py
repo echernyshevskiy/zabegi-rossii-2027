@@ -11,6 +11,7 @@ from pilot.document_monitor import inspect, inspect_content, compact
 from pilot.document_schedule import extract_schedule, profiles
 from pilot.review_queue import fingerprint, update_queue
 from pilot.catalog_patch import apply_field
+from pilot.tests.course_baseline import before_measurement_proposals
 
 
 TEXT=(Path(__file__).parent/'fixtures/norilsk-regulation-2027.txt').read_text(encoding='utf-8')
@@ -91,7 +92,7 @@ class ReviewedArchiveTests(TestCase):
         self.assertEqual(value['_page_starts'],[0,100])
 
     def test_norilsk_limit_is_an_owner_proposal_and_changes_only_stable_id_three(self):
-        baselines=load_baselines()
+        baselines=before_measurement_proposals(load_baselines())
         race=next(dict(r,name=n) for n,r in baselines.items() if r['id']==51)
         profile=profiles()['51']
         parsed=extract_schedule(TEXT,race,profile)

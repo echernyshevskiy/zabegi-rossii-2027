@@ -101,7 +101,9 @@ def build_patch(selected, action, files, baselines, url):
     registered = False
     indices = {int(line.split('|', 1)[0]): i for i, line in enumerate(rows) if line and not line.startswith('#')}
     changes = []
-    for row in selected:
+    # Measurements may share a stable ID with a duration proposal. Apply the
+    # duration against its original length before updating that length.
+    for row in sorted(selected,key=lambda r:r['field']=='km'):
         decisions, _ = apply_comment({'entries': {row['id']: row}}, decisions, f"{action} {row['id']}", url)
         if action == 'отклонить' or row['field'] == 'regulation_changes':
             continue
@@ -304,17 +306,17 @@ def finish(repo, slug, state, enabled):
 
 def render_body(plan):
     from pilot.review_queue import FIELD_NAMES, table_cell, safe_link
-    from pilot.daily_digest import value, subject
+    from pilot.daily_digest import value, subject, change_value
     lines = ['# Решение владельца и данные календаря', '',
              f"[Явное решение владельца]({safe_link(plan['comment_url'])}). Решение и данные находятся в одном PR.", '',
              '| Старт · дистанция | Поле | Было → стало | Источник |', '|---|---|---|---|']
     for row in plan['selected']:
         proof = row.get('proposal_evidence') or row['observations'][0]
         label = table_cell(subject(row)).replace('@', '@\u200b')
-        result = value(row['proposed']) if plan['action'] == 'принять' else 'оставить как есть'
+        result = change_value(row,True) if plan['action'] == 'принять' else 'оставить как есть'
         if plan['action'] == 'принять' and proof.get('move_single_day_courses'):
             result += '; даты дистанций переносятся, часы и постоянные ID сохраняются'
-        lines += [f"| {label} | {FIELD_NAMES[row['field']]} | {value(row['current'])} → {result} | [Источник]({safe_link(proof['url'])}) |"]
+        lines += [f"| {label} | {FIELD_NAMES[row['field']]} | {change_value(row)} → {result} | [Источник]({safe_link(proof['url'])}) |"]
     lines += ['', 'Источники перепроверены после ответа. При четырёх зелёных проверках и AUTO_APPLY=on '
               'приложение примет этот PR. Постоянная задача решений остаётся открытой.', '']
     return '\n'.join(lines)

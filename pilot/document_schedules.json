@@ -9,9 +9,68 @@
     "course_facts": [
       {
         "slot_id": 3,
-        "identity": {"name": "", "audience": "adult", "km": 30},
+        "identity": {
+          "name": "",
+          "audience": "adult"
+        },
         "field": "time_limit_min",
-        "pattern": "3\\.3\\s*Сапсан Т30\\s*[-–—](?:(?!3\\.4).)*?КВ\\s*[-–—]\\s*(?P<value>\\d+\\s+час(?:а|ов)?(?:\\s+\\d+\\s+минут(?:а|ы)?)?)"
+        "pattern": "3\\.3\\s*Сапсан Т30\\s*[-–—](?:(?!3\\.4).)*?КВ\\s*[-–—]\\s*(?P<value>\\d+\\s+час(?:а|ов)?(?:\\s+\\d+\\s+минут(?:а|ы)?)?)",
+        "identity_km": [
+          30,
+          28
+        ]
+      },
+      {
+        "slot_id": 1,
+        "identity": {
+          "name": "",
+          "audience": "adult"
+        },
+        "field": "km",
+        "pattern": "3\\.5\\s*Полярная лиса Т5\\s*[-–—]\\s*Длина дистанции\\s*[-–—]\\s*(?P<value>\\d+(?:[.,]\\d+)?)\\s*км",
+        "identity_km": [
+          5,
+          4.9
+        ]
+      },
+      {
+        "slot_id": 2,
+        "identity": {
+          "name": "",
+          "audience": "adult"
+        },
+        "field": "km",
+        "pattern": "3\\.4\\s*Северный олень Т17\\s*[-–—]\\s*Длина дистанции\\s*[-–—]\\s*(?P<value>\\d+(?:[.,]\\d+)?)\\s*км",
+        "identity_km": [
+          17,
+          16.9
+        ]
+      },
+      {
+        "slot_id": 3,
+        "identity": {
+          "name": "",
+          "audience": "adult"
+        },
+        "field": "km",
+        "pattern": "3\\.3\\s*Сапсан Т30\\s*[-–—]\\s*Длина дистанции\\s*[-–—]\\s*(?P<value>\\d+(?:[.,]\\d+)?)\\s*км",
+        "identity_km": [
+          30,
+          28
+        ]
+      },
+      {
+        "slot_id": 4,
+        "identity": {
+          "name": "",
+          "audience": "adult"
+        },
+        "field": "km",
+        "pattern": "3\\.2\\s*Белый медведь Т50\\s*[-–—]\\s*Длина дистанции\\s*[-–—]\\s*(?P<value>\\d+(?:[.,]\\d+)?)\\s*км",
+        "identity_km": [
+          50,
+          53
+        ]
       }
     ]
   },
@@ -583,6 +642,46 @@
         "pattern": "1,066 км\\. «Детская верста» \\(детский забег\\) в (?P<time>\\d{1,2}[:.]\\d{2})",
         "block": "Дневные соревнования состоятся (?P<date>\\d{1,2}(?:\\s*[-–—]\\s*\\d{1,2})?\\s+[а-яё]+\\s+20\\d{2}).*?(?P<body>Старт на дистанции:.*?)(?=III\\.)",
         "code": "1km"
+      }
+    ]
+  },
+  "113": {
+    "url": "https://reg.russiarunning.com/file/4d927d40-a939-413d-8f4b-fe600610758b/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%97%D0%B8%D0%BC%D0%BD%D0%B8%D0%B9%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3%20DagRun%202027%20%D1%80%D0%B5%D0%B4.%20%D0%BE%D1%82%2009.12.docx/download",
+    "source": "russiarunning-113",
+    "dates": [
+      "Забег проводится\\s*(?P<date>\\d{1,2}\\.\\d{1,2}\\.20\\d{2})"
+    ],
+    "times": [],
+    "course_facts": [
+      {
+        "slot_id": 1,
+        "identity": {
+          "audience": "adult",
+          "name": ""
+        },
+        "field": "km",
+        "pattern": "5\\.1\\.\\s*Основная дистанция Зимнего забега\\s*(?P<value>\\d+(?:[.,]\\d+)?)\\s*км",
+        "identity_km": [
+          12,
+          11.5
+        ]
+      },
+      {
+        "slot_id": 2,
+        "identity": {
+          "audience": "adult"
+        },
+        "field": "km",
+        "pattern": "5\\.2\\.\\s*Длина эстафетной дистанции\\s*(?P<value>\\d+)\\s*км\\s*(?P<metres>\\d+)\\s*м\\b",
+        "rename": {
+          "from": "Эстафета · 12 км на команду",
+          "to": "Эстафета · 11,5 км на команду",
+          "km": 11.5
+        },
+        "identity_km": [
+          12,
+          11.5
+        ]
       }
     ]
   }
