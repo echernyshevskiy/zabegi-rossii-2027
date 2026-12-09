@@ -167,10 +167,34 @@ function teamSnapshot_(book, people, member, options) {
 function teamLocked_(callback, timing) {
   const lock = LockService.getScriptLock();
   const started = Date.now();
-  if (!lock.tryLock(5000)) TeamCore.fail('busy');
+  teamTracePhase_(timing?.traceContext,1);
+  const acquired=lock.tryLock(5000);
   if (timing) timing.lockWaitMs = Date.now() - started;
+  teamTracePhase_(timing?.traceContext,acquired?2:6);
+  if (!acquired) TeamCore.fail('busy');
   try { return callback(); } finally { lock.releaseLock(); }
 }
+// Числовая трасса только при TEAM_TIMING=да: ни ключей, ни UUID, ни участника/забега.
+function teamTraceId_(id) {let n=2166136261;for(const c of id){n=Math.imul(n^c.charCodeAt(0),16777619);}return n>>>0;}
+function teamTraceStart_(value) {
+  if(teamProps_().getProperty('TEAM_TIMING')!=='да'||!value||typeof value.requestId!=='string'||
+    !/^[a-zA-Z0-9-]{16,80}$/.test(value.requestId))return null;
+  const stamp=teamRequestTime_(value.requestId),trace={id:teamTraceId_(value.requestId),at:stamp===null?-1:Math.floor(stamp/1000),started:Date.now()};
+  teamTracePhase_(trace,0);return trace;
+}
+function teamTracePhase_(trace,phase) {
+  if(!trace)return;
+  trace.phase=phase;if(![4,5].includes(phase))trace.workPhase=phase;
+  try{console.log(JSON.stringify({teamTrace:1,trace:trace.id,traceAt:trace.at,receivedAt:Math.floor(trace.started/1000),
+    phase,ms:Date.now()-trace.started,lockWaitMs:trace.timing?.lockWaitMs??-1,historyHit:trace.timing?.historyHit??-1}));}catch{}
+}
+function teamTraceReply_(trace,data) {
+  if(!trace)return data;
+  const timing=trace.timing||{},steps=trace.steps||{};
+  return {...data,timing:{serverMs:Date.now()-trace.started,lockWaitMs:timing.lockWaitMs??-1,
+    historyHit:timing.historyHit??-1,serverPhase:trace.workPhase??trace.phase,trace:trace.id,traceAt:trace.at,steps}};
+}
+
 function teamReply_(data) {
   return ContentService.createTextOutput(JSON.stringify(data)).setMimeType(ContentService.MimeType.JSON);
 }
@@ -178,10 +202,11 @@ function teamError_(error) {
   const code = error && Object.prototype.hasOwnProperty.call(TeamCore.messages, error.code) ? error.code : 'storage_unavailable';
   return { protocol: TeamCore.protocol, ok: false, error: code, message: TeamCore.messages[code], storageProtocol: 'fast-properties-v1' };
 }
-function teamTiming_() {
+function teamTiming_(trace) {
   const enabled = teamProps_().getProperty('TEAM_TIMING') === 'да';
   const started = Date.now(), steps = {};
   const timing = { lockWaitMs: 0 };
+  if(trace){trace.timing=timing;trace.steps=steps;timing.traceContext=trace;}
   function measure(name, callback) {
     if (!enabled) return callback();
     const before = Date.now();
@@ -189,7 +214,7 @@ function teamTiming_() {
   }
   function finish(data) {
     // Только длительности, без ключей, ников, номеров участников и содержимого запросов.
-    if (enabled) data.timing = { serverMs: Date.now() - started, lockWaitMs: timing.lockWaitMs, steps };
+    if (enabled) data.timing = { serverMs: Date.now() - started, lockWaitMs: timing.lockWaitMs, historyHit:timing.historyHit??-1, steps };
     return data;
   }
   return { measure, finish, timing };
@@ -213,9 +238,9 @@ function doGet(e) {
   try { return teamReply_(teamRead_(e && e.parameter && e.parameter.key)); }
   catch (error) { return teamReply_(teamError_(error)); }
 }
-function teamWriteSheet_(value) {
+function teamWriteSheet_(value,trace) {
   const request = TeamCore.request(value);
-  const t = teamTiming_();
+  const t = teamTiming_(trace);
   return teamLocked_(function () {
     const now = Date.now();
     const config = t.measure('config', teamConfig_);
@@ -225,6 +250,7 @@ function teamWriteSheet_(value) {
     const people = t.measure('people', () => teamPeople_(book));
     const member = TeamCore.authenticate(people, teamHash_(value.key, config.salt));
     // Повтор не требует сети и не расходует лимит.
+    if(teamRequestTime_(request.requestId)!==null)teamRequestFresh_(request,now,null);
     const seen = journal.some(j => j.participantId === member.id && j.requestId === request.requestId);
     const catalog = seen ? null : t.measure('catalog', () => teamCatalog_(config, now));
     const marks = t.measure('marks', () => teamMarks_(book));
@@ -252,15 +278,18 @@ function teamWriteSheet_(value) {
   }, t.timing);
 }
 function doPost(e) {
+  let trace=null;
   try {
     if (!e || !e.postData || typeof e.postData.contents !== 'string' || e.postData.contents.length > 8192) TeamCore.fail('invalid_request');
     let body;
     try { body = JSON.parse(e.postData.contents); } catch (_) { TeamCore.fail('invalid_request'); }
     if ((!body || body.action !== 'proposal') && e.postData.contents.length > 4096) TeamCore.fail('invalid_request');
-    return teamReply_(body && body.action === 'join' ? teamJoin_(body) :
+    if(!body?.action)trace=teamTraceStart_(body);
+    const result=body && body.action === 'join' ? teamJoin_(body) :
       body && body.action === 'wake' ? teamWake_(body) :
-      body && body.action === 'proposal' ? teamSubmitProposal_(body) : teamWrite_(body));
-  } catch (error) { return teamReply_(teamError_(error)); }
+      body && body.action === 'proposal' ? teamSubmitProposal_(body) : teamWrite_(body,trace);
+    teamTracePhase_(trace,4);return teamReply_(teamTraceReply_(trace,result));
+  } catch (error) { teamTracePhase_(trace,5);return teamReply_(teamTraceReply_(trace,teamError_(error))); }
 }
 function teamProposalRequest_(value) {
   const allowed = ['protocol', 'key', 'requestId', 'action', 'data'];
@@ -315,7 +344,7 @@ function teamRead_(key) {
   if(teamStoreMode_()==='fast')return {...teamFastRead_(key),store:'fast',storageProtocol:'fast-properties-v1'};
   teamGuardSheet_();return {...teamReadSheet_(key),store:'sheet',storageProtocol:'fast-properties-v1'};
 }
-function teamWrite_(value) {
-  if(teamStoreMode_()==='fast')return {...teamFastWrite_(value),store:'fast',storageProtocol:'fast-properties-v1'};
-  teamGuardSheet_();return {...teamWriteSheet_(value),store:'sheet',storageProtocol:'fast-properties-v1'};
+function teamWrite_(value,trace) {
+  if(teamStoreMode_()==='fast')return {...teamFastWrite_(value,trace),store:'fast',storageProtocol:'fast-properties-v1'};
+  teamGuardSheet_();return {...teamWriteSheet_(value,trace),store:'sheet',storageProtocol:'fast-properties-v1'};
 }
