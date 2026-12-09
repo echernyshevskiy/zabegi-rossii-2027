@@ -2,34 +2,34 @@
 
 Подтверждение основных фактов не означает добавление в каталог или подтверждение регистрации, цены и времени.
 
-Запросов: 9. Статусы: children_only: 4, confirmed_core: 8, needs_adapter: 237, unavailable: 24
+Запросов: 9. Статусы: children_only: 4, confirmed_core: 32, needs_adapter: 237
 
 | Кандидат / ID | Результат | Первоисточник |
 |---|---|---|
-| discovery:0c9ce8771a2b16385772 | unavailable · OSError | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
-| discovery:2985b58e1af8e0d1cbf7 | unavailable · OSError | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
-| discovery:2af2754b33a03d6b2eb4 | unavailable · OSError | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
-| discovery:2dc26661b99d5fb61b7b | unavailable · OSError | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
-| discovery:3103d1ee503438a67afe | unavailable · OSError | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
-| discovery:364888ed219170417308 | unavailable · OSError | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
-| discovery:37600e65e7e3e867dd0d | unavailable · OSError | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
-| discovery:39abbd83cd29f0a3d7fa | unavailable · OSError | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
-| discovery:3ac20986f21a9b48f452 | unavailable · OSError | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
-| discovery:4b0f52c950ff2c800333 | unavailable · OSError | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
-| discovery:5881946482bf7e3d5630 | unavailable · OSError | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
-| discovery:6da2b6709aed569abde5 | unavailable · OSError | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
-| discovery:7f7a858f3d9d42b61596 | unavailable · OSError | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
-| discovery:82b8a6746b88b4353b7d | unavailable · OSError | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
-| discovery:92e636b63090aea1355e | unavailable · OSError | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
-| discovery:9b3a4059a23dcae2be38 | unavailable · OSError | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
-| discovery:a9bd4b7ef9b6897c5cbf | unavailable · OSError | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
-| discovery:ac86cfa49ae56756e61a | unavailable · OSError | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
-| discovery:c525c50bac646b43db79 | unavailable · OSError | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
-| discovery:c92b808e645c47754aa1 | unavailable · OSError | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
-| discovery:dd6929f1026a21cb6520 | unavailable · OSError | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
-| discovery:ea4c78e1069b920c5536 | unavailable · OSError | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
-| discovery:f34153978dec7ff021f1 | unavailable · OSError | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
-| discovery:f63f0b3d3e2dff153078 | unavailable · OSError | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Иркутск · 2027-05-22, 2027-05-22 · Иркутск | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Хабаровск · 2027-05-22, 2027-05-22 · Хабаровск | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Тверь · 2027-05-22, 2027-05-22 · Тверь | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Ялта · 2027-05-22, 2027-05-22 · Ялта | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Пермь · 2027-05-22, 2027-05-22 · Пермь | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Тюмень · 2027-05-22, 2027-05-22 · Тюмень | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Якутск · 2027-05-22, 2027-05-22 · Якутск | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Екатеринбург · 2027-05-22, 2027-05-22 · Екатеринбург | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Тамбов · 2027-05-22, 2027-05-22 · Тамбов | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Саратов · 2027-05-22, 2027-05-22 · Саратов | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Сириус · 2027-05-22, 2027-05-22 · Сириус | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Барнаул · 2027-05-22, 2027-05-22 · Барнаул | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Ставрополь · 2027-05-22, 2027-05-22 · Ставрополь | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Новосибирск · 2027-05-22, 2027-05-22 · Новосибирск | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Уфа · 2027-05-22, 2027-05-22 · Уфа | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Ярославль · 2027-05-22, 2027-05-22 · Ярославль | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Москва · 2027-05-22, 2027-05-22 · Москва | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Ростов-на-Дону · 2027-05-22, 2027-05-22 · Ростов-на-Дону | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Челябинск · 2027-05-22, 2027-05-22 · Челябинск | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Владимир · 2027-05-22, 2027-05-22 · Владимир | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Кемерово · 2027-05-22, 2027-05-22 · Кемерово | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Ульяновск · 2027-05-22, 2027-05-22 · Ульяновск | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Владивосток · 2027-05-22, 2027-05-22 · Владивосток | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Воронеж · 2027-05-22, 2027-05-22 · Воронеж | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
 | IRONLADY ВОРОНЕЖ 2027 · 2027-06-05, 2027-06-05 · Воронеж | confirmed_core | [Источник](https://iron-star.com/event/ironlady-voronezh-2027) |
 | MANSTAR ВОРОНЕЖ 2027 · 2027-06-05, 2027-06-05 · Воронеж | confirmed_core | [Источник](https://iron-star.com/event/manstar-voronezh-2027) |
 | MANSTAR НИЖНИЙ НОВГОРОД 2027 · 2027-08-21, 2027-08-21 · Нижний Новгород | confirmed_core | [Источник](https://iron-star.com/event/manstar-nizhniy-novgorod-2027) |
@@ -38,3 +38,7 @@
 | IRONLADY ЗАВИДОВО 2027 · 2027-08-28, 2027-08-28 · Завидово | confirmed_core | [Источник](https://iron-star.com/event/ironlady-zavidovo-2027) |
 | MANSTAR СИРИУС 2027 · 2027-10-01, 2027-10-01 · Сириус (Сочи) | confirmed_core | [Источник](https://iron-star.com/event/manstar-sirius-2027) |
 | IRONLADY СИРИУС 2027 · 2027-10-01, 2027-10-01 · Сириус (Сочи) | confirmed_core | [Источник](https://iron-star.com/event/ironlady-sirius-2027) |
+
+Найдены ссылки на положения. Содержание и сезон документов этим этапом не подтверждены:
+
+- [Документ 1](https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx)
