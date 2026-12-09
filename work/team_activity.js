@@ -8,19 +8,23 @@ const TeamRead=(()=>{
   function takeLink(location,history) {
     const parts=location.hash.replace(/^#/,'').split(/[&?]/).filter(Boolean);
     const tokens=parts.filter(p=>p.startsWith('key='));
-    if (!tokens.length) return {found:false};
-    const rest=parts.filter(p=>!p.startsWith('key='));
+    const invitations=parts.filter(p=>p.startsWith('join='));
+    if (!tokens.length&&!invitations.length) return {found:false};
+    const rest=parts.filter(p=>!p.startsWith('key=')&&!p.startsWith('join='));
     history.replaceState(history.state,'',location.pathname+location.search+(rest.length?'#'+rest.join('&'):''));
-    let key;
+    let key,invite;
     try {key=decodeURIComponent(tokens[0].slice(4));} catch {}
-    return {found:true,key:tokens.length===1&&validKey(key)?key:null};
+    try {invite=decodeURIComponent(invitations[0].slice(5));} catch {}
+    return {found:tokens.length>0,key:tokens.length===1&&validKey(key)&&!invitations.length?key:null,
+      invitationFound:invitations.length>0,invite:invitations.length===1&&validKey(invite)&&!tokens.length?invite:null};
   }
   function normalize(data,privateRead) {
     if (!data||data.protocol!=='team-marks-v1'||data.ok!==true||!data.races||typeof data.races!=='object'||Array.isArray(data.races)) throw Error('response');
+    const awaiting=privateRead&&data.me?.status==='pending',withNames=privateRead&&!awaiting;
     function group(value) {
       if (!value||!Number.isSafeInteger(value.count)||value.count<0||value.count>10000) throw Error('group');
       const result={count:value.count};
-      if (privateRead) {
+      if (withNames) {
         if (!Array.isArray(value.members)||value.members.length!==value.count) throw Error('members');
         const ids=new Set();
         result.members=value.members.map(member=>{
@@ -38,7 +42,7 @@ const TeamRead=(()=>{
         if (!/^[1-9]\d*$/.test(id)||!positive(Number(id))) throw Error('distance');
         item.distances[id]=group(buyers);
       }
-      if (privateRead) {
+      if (withNames) {
         const buyers=new Set(item.run.members.map(p=>p.id));
         if (item.want.members.some(p=>buyers.has(p.id))) throw Error('duplicate_buyer');
       }
@@ -47,11 +51,14 @@ const TeamRead=(()=>{
     let me=null;
     if (privateRead) {
       if (!data.me||!positive(data.me.id)||typeof data.me.nick!=='string'||data.me.nick.length>200) throw Error('identity');
+      if (data.me.status!==undefined&&!['active','pending'].includes(data.me.status)) throw Error('identity_status');
       me={id:data.me.id,nick:data.me.nick};
+      if (awaiting) me.status='pending';
     } else if (data.me||data.own) throw Error('public_identity');
     const own=[];
     if (privateRead&&data.own!==undefined) {
       if (!Array.isArray(data.own)) throw Error('own');
+      if (awaiting&&data.own.length) throw Error('pending_own');
       const seen=new Set();
       for (const mark of data.own) {
         if (!mark||!positive(mark.raceId)||!['хочу','купил'].includes(mark.kind)||
@@ -75,7 +82,7 @@ const TeamRead=(()=>{
       }
       return result;
     });
-    return {races,me,own,supportPoints,writable:privateRead&&Array.isArray(data.own)};
+    return {races,me,own,supportPoints,writable:privateRead&&!awaiting&&Array.isArray(data.own)};
   }
   function timeUuid(time,random) {
     const stamp=Math.floor(time).toString(16).padStart(12,'0');
@@ -83,10 +90,11 @@ const TeamRead=(()=>{
   }
   function create(options) {
     const {endpoint,storage,location,history,fetch:fetcher,onChange=()=>{},now=Date.now,clock=()=>typeof performance==='undefined'?now():performance.now(),
-      setTimer=setTimeout,clearTimer=clearTimeout,Controller=AbortController,uuid=()=>timeUuid(now(),crypto.randomUUID()),diagnostics=null,onRequest=()=>{}}=options;
+      setTimer=setTimeout,clearTimer=clearTimeout,Controller=AbortController,uuid=()=>timeUuid(now(),crypto.randomUUID()),diagnostics=null,onRequest=()=>{},onPendingMarks=()=>true}=options;
     let key=null,intro=false,persistent=true,phase='idle',snapshot=null,accessError='',generation=0,pending=null,controller=null;
     let own=[],memberId=null,writing=false,cached=false,syncError='';
     let proposal={status:'idle',message:'',retryable:false},proposalOperation=null;
+    let invite=null,joining=false,knownPending=false,joinState={found:false,status:'idle',message:''};
     const operations=new Map(),confirmedPins=new Map();
     let reconcileScheduled=false;
     const token=mark=>mark.raceId+':'+mark.kind+':'+(mark.distanceId??null);
@@ -116,6 +124,10 @@ const TeamRead=(()=>{
     if (endpoint) {
       let link;
       try {link=takeLink(location,history);} catch {link={found:true,key:null};accessError='Не удалось обработать личную ссылку. Откройте её заново в обычном браузере.';}
+      if (link.invitationFound) {
+        invite=link.invite;
+        joinState={found:true,status:invite?'idle':'error',message:invite?'':'Приглашение некорректно. Попросите владельца прислать новую ссылку.'};
+      }
       if (link.found) {
         key=link.key;
         save(keyName,key);save(introName,null);
@@ -129,6 +141,7 @@ const TeamRead=(()=>{
       const privateSnapshot=key?loadCache(privateCacheName,key):null;
       if (!key) save(privateCacheName,null);
       snapshot=privateSnapshot||loadCache(publicCacheName,null);
+      knownPending=snapshot?.me?.status==='pending';
       if (snapshot) {snapshot.writable=false;own=snapshot.own;cached=true;}
     }
     function hasPending() {return [...operations.values()].some(op=>op.status!=='error');}
@@ -161,7 +174,7 @@ const TeamRead=(()=>{
     function state() {
       const visible=projected();
       return {enabled:Boolean(endpoint),phase,me:snapshot?.me||null,...visible,memberId,
-        writing:writing||hasPending(),proposalBusy:writing,proposal,
+        writing:writing||joining||hasPending(),proposalBusy:writing||joining,proposal,join:{...joinState,available:Boolean(invite)},awaiting:knownPending,
         operations:[...operations.values()].map(({mark,status,message})=>({mark:{...mark},status,message})),
         hasKey:Boolean(key),intro,persistent,accessError,cached,syncError};
     }
@@ -191,12 +204,19 @@ const TeamRead=(()=>{
     function accept(data,privateRead) {
       const next=normalize(data,privateRead);
       if (privateRead&&memberId!==null&&next.me.id!==memberId) throw Error('identity_changed');
+      if (next.me?.status==='pending'&&operations.size) {
+        const local=[...operations.values()].filter(op=>op.status!=='error').map(op=>({...op.mark}));
+        cancelOperations();
+        if (local.length&&!onPendingMarks(local)) accessError='Отметки остались только в этой вкладке: браузер не разрешил сохранить избранное.';
+      }
       snapshot=next;own=next.own;memberId=next.me?.id??null;phase='ready';cached=false;syncError='';
+      knownPending=next.me?.status==='pending';
       storeCache(next);
     }
     function revoke(error) {
       cancelOperations();
       key=null;snapshot=null;own=[];memberId=null;intro=false;cached=false;syncError='';
+      knownPending=false;
       proposal={status:'idle',message:'',retryable:false};proposalOperation=null;
       save(keyName,null);save(introName,null);save(privateCacheName,null);
       accessError=error==='inactive'?'Ваш доступ отключён. Обратитесь к владельцу.':'Личная ссылка недействительна. Попросите новую у владельца.';
@@ -205,7 +225,7 @@ const TeamRead=(()=>{
     function notify() {onChange(state());}
     async function refresh({source='background'}={}) {
       if (!endpoint) return;
-      if (writing||hasPending()&&phase!=='idle'&&phase!=='unavailable') return;
+      if (writing||joining||hasPending()&&phase!=='idle'&&phase!=='unavailable') return;
       if (pending) return pending;
       const id=++generation,readKey=key;
       const measurement=readKey&&source==='navigation'?diagnostics?.begin({action:1,navigation:true}):null;
@@ -252,7 +272,10 @@ const TeamRead=(()=>{
       ++generation;controller?.abort();pending=null;controller=null;
       cancelOperations();
       key=null;snapshot=null;own=[];memberId=null;writing=false;intro=false;accessError='';cached=false;syncError='';
+      knownPending=false;
       proposal={status:'idle',message:'',retryable:false};proposalOperation=null;
+      joining=false;
+      if (joinState.status==='saving'||joinState.status==='success') joinState={found:Boolean(invite),status:'idle',message:''};
       if (!keepStoredKey&&!save(keyName,null)) accessError='Не удалось удалить сохранённый ключ из браузера. Не используйте личную ссылку на общем устройстве до удаления ключа.';
       save(introName,null);
       if (!save(privateCacheName,null)) accessError+=' Не удалось удалить локальную копию данных участника. Очистите данные сайта в браузере.';
@@ -273,7 +296,7 @@ const TeamRead=(()=>{
       });
     }
     function write(mark,{retry=false}={}) {
-      if (!endpoint||!key||writing) return Promise.resolve(false);
+      if (!endpoint||!key||writing||joining||knownPending) return Promise.resolve(false);
       if (!positive(mark.raceId)||!['хочу','купил'].includes(mark.kind)||!['поставить','снять'].includes(mark.state)||
         (mark.kind==='купил'?!positive(mark.distanceId):mark.distanceId!=null)) return Promise.resolve(false);
       const name=token(mark);let operation=operations.get(name);
@@ -386,7 +409,7 @@ const TeamRead=(()=>{
     }
     function acknowledge() {intro=false;save(introName,'yes');notify();}
     async function submitProposal(data,{retry=false}={}) {
-      if (!endpoint||!key||memberId===null||writing||hasPending()) return false;
+      if (!endpoint||!key||memberId===null||writing||joining||hasPending()||knownPending) return false;
       if (retry) {if (!proposalOperation||!proposal.retryable) return false;}
       else {
         if (phase!=='ready'||proposal.retryable) return false;
@@ -435,7 +458,64 @@ const TeamRead=(()=>{
     function syncStorage() {
       if (key&&stored(keyName)!==key) return logout({keepStoredKey:true});
     }
-    return {state,refresh,logout,acknowledge,write,submitProposal,syncStorage};
+    function personalLink() {
+      if (!key) return null;
+      try {
+        const url=new URL(location.href||location.origin+location.pathname);
+        url.search='';url.hash='key='+key;
+        return url.href;
+      } catch {return null;}
+    }
+    async function join(nick,website='') {
+      if (!endpoint||!invite||key||joining||writing) return false;
+      const originalNick=nick;
+      nick=typeof nick==='string'?nick.trim():'';
+      if (!nick||[...nick].length>40||/[\x00-\x1f\x7f\u200b-\u200f\u202a-\u202e\u2060-\u206f]/.test(originalNick)||/^[=']/.test(nick)) {
+        joinState={...joinState,status:'error',message:'Введите Ник ТГ от 1 до 40 знаков без служебных символов.'};notify();return false;
+      }
+      const id=++generation;controller?.abort();pending=null;
+      const activeController=new Controller();controller=activeController;
+      joining=true;joinState={found:true,status:'saving',message:'Вступаем в команду…'};notify();
+      const timer=setTimer(()=>activeController.abort(),20000);
+      let success=false;
+      try {
+        const response=await fetcher(endpoint,{method:'POST',mode:'cors',credentials:'omit',redirect:'follow',cache:'no-store',
+          headers:{'Content-Type':'text/plain;charset=UTF-8'},
+          body:JSON.stringify({protocol:'team-marks-v1',action:'join',invite,nick,website}),signal:activeController.signal});
+        if (!response.ok) throw Error('http');
+        const data=await response.json();
+        if (id!==generation) return false;
+        if (data?.protocol==='team-marks-v1'&&data.ok===false) {
+          const messages={nick_taken:'Этот ник уже занят. Если это вы и вы потеряли ссылку — напишите владельцу в Telegram',
+            invalid_nick:'Введите Ник ТГ от 1 до 40 знаков без служебных символов.',
+            invalid_invitation:'Приглашение недействительно или закрыто. Попросите владельца прислать новое.',
+            join_rate_limit:'Достигнут лимит: 30 вступлений за час. Повторите позже или напишите владельцу.',
+            join_invitation_limit:'По этому приглашению уже вступили 30 человек. Попросите владельца создать новое.',
+            join_pending_limit:'Слишком много участников ожидают одобрения. Напишите владельцу.',
+            busy:'Хранилище занято. Повторите вступление.'};
+          joinState={found:true,status:'error',message:messages[data.error]||'Не удалось вступить. Повторите позже или напишите владельцу.'};
+        } else {
+          if (data?.protocol!=='team-marks-v1'||data.ok!==true||!validKey(data.joined?.key)||!positive(data.me?.id)||
+              data.me.nick!==nick||!['active','pending'].includes(data.me.status)) throw Error('response');
+          key=data.joined.key;invite=null;
+          save(keyName,key);save(introName,'yes');save(privateCacheName,null);intro=false;
+          cancelOperations();memberId=null;own=[];accessError='';syncError='';cached=false;phase='idle';
+          snapshot={races:{},supportPoints:[],me:{id:data.me.id,nick},own:[],writable:false};
+          if (data.me.status==='pending') snapshot.me.status='pending';
+          knownPending=data.me.status==='pending';
+          joinState={found:true,status:'success',message:data.me.status==='pending'?'Вы вступили. Ожидаем одобрения владельца.':'Вы в команде. Сохраните личную ссылку.'};
+          success=true;
+        }
+      } catch {
+        if (id!==generation) return false;
+        joinState={found:true,status:'error',message:'Подтверждение не получено. Вступление могло завершиться. Если ник уже занят, попросите владельца выдать личную ссылку; не создавайте другой ник.'};
+      } finally {
+        clearTimer(timer);
+        if (id===generation) {joining=false;controller=null;notify();if (success) await refresh();}
+      }
+      return success;
+    }
+    return {state,refresh,logout,acknowledge,write,submitProposal,syncStorage,join,personalLink};
   }
   return {keyName,introName,publicCacheName,privateCacheName,maxCacheAge,takeLink,normalize,create};
 })();

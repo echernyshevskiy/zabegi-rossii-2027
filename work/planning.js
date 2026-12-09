@@ -25,7 +25,7 @@ function readShortlist() {
   try {return ShortlistStorage.read(localStorage,races,legacyRaceIds);} catch {return new Map();}
 }
 function writeShortlist(saved) {
-  try {ShortlistStorage.write(localStorage,saved);} catch {}
+  try {return ShortlistStorage.write(localStorage,saved);} catch {return false;}
 }
 function civilDate(date) {return new Date(date+'T00:00:00Z');}
 function dateLabel(date,includeYear=false) {
@@ -264,7 +264,7 @@ function optionKey(option) {
   return ShortlistStorage.optionKey(option);
 }
 function activeSavedRaces() {
-  if (!teamConfig||!teamReadState.hasKey) return savedRaces;
+  if (!teamConfig||!teamReadState.hasKey||teamReadState.awaiting) return savedRaces;
   const records=new Map();
   for (const mark of teamReadState.own||[]) {
     const id=String(mark.raceId),entry=records.get(id)||{want:false,bought:new Set(),previous:[]};
@@ -309,7 +309,7 @@ function updateTeamPreview(race) {
   }
 }
 function toggleSaved(race,option) {
-  if (teamConfig&&teamReadState.hasKey) return toggleTeamSaved(race,option);
+  if (teamConfig&&teamReadState.hasKey&&!teamReadState.awaiting) return toggleTeamSaved(race,option);
   const key=stableKey(race);
   const selection=optionKey(option);
   const entry=savedRaces.get(key)||{want:false,bought:new Set(),previous:[]};
@@ -323,15 +323,17 @@ function toggleSaved(race,option) {
   }
   if (entry.want||entry.bought.size) savedRaces.set(key,entry);
   else savedRaces.delete(key);
-  writeShortlist(savedRaces);
+  const savedLocally=writeShortlist(savedRaces);
+  if (!savedLocally&&get('team-status')) {get('team-status').textContent='Браузер не разрешил сохранить избранное. Отметки останутся только в этой вкладке.';get('team-status').hidden=false;}
   get('copy-status').textContent='';
   get('copy-fallback').hidden=true;
   drawShortlist();
   for (const button of document.querySelectorAll('[data-saved-race="'+race.id+'"]')) renderSaveButton(button,race);
   for (const shortcut of document.querySelectorAll('[data-shortlist-race="'+race.id+'"]')) shortcut.hidden=!raceIsSaved(race);
   const detail=get('race-detail-'+race.id);
-  const message=option?(marked?'Купил слот':'Отметка о покупке снята'):
-    (marked?'Добавлено в «Хочу пробежать»':'Убрано из «Хочу пробежать»');
+  const message=(option?(marked?'Купил слот':'Отметка о покупке снята'):
+    (marked?'Добавлено в «Хочу пробежать»':'Убрано из «Хочу пробежать»'))+
+    (savedLocally?'':' Не удалось сохранить на устройстве: отметка останется только в этой вкладке.');
   const feedback=detail&&!detail.hidden&&[...detail.querySelectorAll('.save-distance')]
     .find(button=>button.dataset.option===selection)?.closest('tr').querySelector('.option-save-feedback');
   if (feedback) {

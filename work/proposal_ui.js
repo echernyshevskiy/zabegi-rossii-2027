@@ -2,7 +2,7 @@ function renderProposalState(state) {
   if (!teamConfig) return;
   const form=get('proposal-form'),identity=String(state.memberId??'');
   if (form.dataset.member!==identity) {form.reset();form.dataset.member=identity;}
-  const member=state.hasKey&&state.memberId!==null&&state.memberId!==undefined;
+  const member=state.hasKey&&state.memberId!==null&&state.memberId!==undefined&&!state.awaiting;
   form.hidden=!member;get('proposal-access').hidden=member;
   const action=state.proposal||{status:'idle',message:'',retryable:false};
   get('proposal-fields').disabled=state.writing||action.retryable||state.phase!=='ready';

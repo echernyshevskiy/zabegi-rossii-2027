@@ -1,0 +1,41 @@
+// Секреты выводятся только в явном окне личной ссылки; state и сообщения их не содержат.
+let teamJoinedLinkShown=false;
+function showTeamPersonalLink({focus=true}={}) {
+  const link=teamReader?.personalLink();
+  if (!link) return;
+  get('team-link-value').value=link;get('team-link-status').textContent='';
+  get('team-personal-link').hidden=false;
+  get('team-my-link').setAttribute('aria-expanded','true');
+  if (focus) {get('team-link-title').focus({preventScroll:true});get('team-personal-link').scrollIntoView({block:'nearest'});}
+}
+function hideTeamPersonalLink({focus=false}={}) {
+  get('team-personal-link').hidden=true;get('team-link-value').value='';get('team-link-status').textContent='';
+  get('team-my-link').setAttribute('aria-expanded','false');
+  if (focus&&!get('team-my-link').hidden) get('team-my-link').focus({preventScroll:true});
+}
+function renderTeamJoinState(state) {
+  const entry=state.join||{},form=get('team-join-form');
+  get('team-join').hidden=!entry.found||entry.status==='success';
+  get('team-join-existing').hidden=!state.hasKey;
+  form.hidden=state.hasKey||!entry.available;
+  form.setAttribute('aria-busy',String(entry.status==='saving'));
+  get('team-join-nick').disabled=entry.status==='saving';
+  get('team-join-submit').disabled=entry.status==='saving'||state.hasKey;
+  get('team-join-submit').textContent=entry.status==='saving'?'Вступаем…':'Вступить';
+  get('team-join-status').textContent=entry.message||'';
+  get('team-my-link').hidden=!state.hasKey;
+  get('team-join-owner').hidden=entry.status!=='error'||!teamConfig.feedbackUrl;
+  if (teamConfig.feedbackUrl) get('team-join-owner').href=teamConfig.feedbackUrl;
+  if (!state.hasKey) {hideTeamPersonalLink();teamJoinedLinkShown=false;}
+  if (state.hasKey&&entry.status==='success'&&!teamJoinedLinkShown) {teamJoinedLinkShown=true;showTeamPersonalLink();}
+}
+function applyPendingTeamMarks(marks) {
+  for (const mark of marks) {
+    const id=String(mark.raceId),record=savedRaces.get(id)||{want:false,bought:new Set(),previous:[]};
+    if (mark.kind==='хочу') record.want=mark.state==='поставить';
+    else if (mark.state==='поставить') record.bought.add('distance:'+mark.distanceId);
+    else record.bought.delete('distance:'+mark.distanceId);
+    if (record.want||record.bought.size) savedRaces.set(id,record);else savedRaces.delete(id);
+  }
+  return writeShortlist(savedRaces);
+}
