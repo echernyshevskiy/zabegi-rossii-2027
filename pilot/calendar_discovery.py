@@ -276,7 +276,9 @@ def parse(data, baselines, *, key):
             known_tokens = set(location_key(b['place']).split()) - generic
             same_place = bool(local_tokens & known_tokens)
             # Partial distinctive names only suggest a duplicate, never confirm it.
-            shared_words = (set(title.split()) & set(existing.split())) - {'марафон', 'полумарафон', 'забег', 'трейл', 'running', 'trail'}
+            shared_words = ((set(title.split()) & set(existing.split()))
+                            - local_tokens - known_tokens
+                            - {'марафон', 'полумарафон', 'забег', 'трейл', 'running', 'trail'})
             similar_name = same_place and any(len(word) >= 7 for word in shared_words)
             # Shared RUNC root/Hero registration URLs do not identify a race.
             same_url = key != 'runc-index' and any(u in known_urls[n] and counts[u] == 1 and u[1]

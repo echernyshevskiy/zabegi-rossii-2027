@@ -1,0 +1,32 @@
+{
+  "racetime": {
+    "url": "https://racetime.online/Kaluga_beg/losi2027",
+    "retrieved": "2026-12-10",
+    "sha256": "b9ebbd2d80a79f565cdacc16e8bac394ea7fbee2fe612a02bd6b0c865d2ab42e",
+    "note": "Compact event identity/date/place excerpt; offers/descriptions/assets omitted."
+  },
+  "racetime-rozhdestvo": {
+    "url": "https://racetime.online/ti/ChristmasRace2027",
+    "retrieved": "2026-12-10",
+    "sha256": "ba35f272d2bcf110b850bed5b342e87ba3d7b1a7fdccc8f033c7748861c026f2",
+    "note": "Compact event identity/date/place excerpt; offers/descriptions/assets omitted."
+  },
+  "rr-rozhdestvo": {
+    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG2027",
+    "retrieved": "2026-12-10",
+    "sha256": "902f3fb33e9173d599b09b385299fdedfcc15c763e20d365083635b385b4c54a",
+    "note": "Compact core facts; contacts, legal details and race offers omitted."
+  },
+  "rr-pokrovskie": {
+    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=88ProbegMarafonPokrovskiePrudyRozhdestvo202706012027",
+    "retrieved": "2026-12-10",
+    "sha256": "360cbc3d68150cd4af0552dc0f52a62524f14405632e826dd47934c5360ca990",
+    "note": "Compact core facts; contacts, legal details and race offers omitted."
+  },
+  "rr-otrail": {
+    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027",
+    "retrieved": "2026-12-10",
+    "sha256": "d4404e96e9f280ef6081e4afcd109ec6b30e4093a918cc3f9d7be92eb5a8cd9b",
+    "note": "Compact core facts for reviewed bilingual brand spelling; unrelated metadata omitted."
+  }
+}

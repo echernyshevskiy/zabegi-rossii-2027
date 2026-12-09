@@ -28,7 +28,8 @@ from bs4 import BeautifulSoup
 from pypdf import PdfReader
 
 from pilot.check_sources import (MAX_BYTES, ROOT, SOURCE_REGISTRY, SOURCES, MOSCOW_MARATHON_TITLES, configured_sources,
-                                 is_temporary, make_field, reviewed_regulations, unavailable_field)
+                                 TRANSPORT, is_temporary, make_field, reviewed_regulations, unavailable_field)
+from pilot.source_transport import HostCooldown, batches as transport_batches
 from pilot.document_links import clean_url
 from pilot.review_queue import classify_field, fingerprint, safe_link, table_cell
 
@@ -81,7 +82,7 @@ def download(url,hosts):
     opener=build_opener(SafeRedirect(hosts))
     def read(target):
         target=allowed_url(target,hosts)
-        with opener.open(Request(target,headers={'User-Agent':'PowerOfRunningCalendarRegulations/1.0'}),timeout=20) as response:
+        with TRANSPORT.request(target,temporary=is_temporary), opener.open(Request(target,headers={'User-Agent':'PowerOfRunningCalendarRegulations/1.0'}),timeout=20) as response:
             raw=response.read(MAX_BYTES+1)
             if not raw or len(raw)>MAX_BYTES:raise ValueError('Empty or oversized document')
             if response.headers.get('Content-Encoding')=='gzip':
@@ -366,13 +367,16 @@ def update(report,baselines,previous,decisions,*,loader=download):
         except Exception as error:
             if isinstance(error,(KeyboardInterrupt,SystemExit)):raise
             value=dict(url=url,validation='error',error=str(error)[:180],retryable=is_temporary(error) or isinstance(error,TemporaryDocumentError),checked_at=now)
+            if isinstance(error,HostCooldown):value.update(deferred=True,retry_after_seconds=error.retry_after_seconds)
             if isinstance(error,HTTPError):value['http_status']=error.code
             return rid,key,value
     # Bound work per run; deferred records retain the previous good snapshot.
     jobs.sort(key=lambda j:state['races'].get(j[0],{}).get('latest',{}).get(j[1],{}).get('checked_at',''))
+    scheduled=transport_batches([[job] for job in jobs[:MAX_DOCUMENTS]],url_of=lambda group:group[0][2])
+    def work_batch(batch):return [work(job) for group in batch for job in group]
     with ThreadPoolExecutor(max_workers=6) as executor:
-        for rid,key,value in executor.map(work,jobs[:MAX_DOCUMENTS]):
-            outputs[rid,key]=value;verified.add((rid,key))
+        for group in executor.map(work_batch,scheduled):
+            for rid,key,value in group:outputs[rid,key]=value;verified.add((rid,key))
     for rid,key,_,_ in jobs[MAX_DOCUMENTS:]:
         if saved:=state['races'].get(rid,{}).get('latest',{}).get(key):outputs[rid,key]=deepcopy(saved)
     counts={};diagnostic_errors=0

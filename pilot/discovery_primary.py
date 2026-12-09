@@ -22,6 +22,7 @@ from bs4 import BeautifulSoup
 from pilot.calendar_discovery import dated
 from pilot.check_sources import event_url_key, location_key, race_name_key
 from pilot.proposal_inbox import public_target
+from pilot.primary_platforms import route as platform_route, reviewed_url, russiarunning, racetime
 
 
 HERO_URL = 'https://xn--80acghh.xn--p1ai/cities.json'
@@ -47,12 +48,22 @@ def target(row):
                     return dict(provider='children', url=member['url'])
                 if re.fullmatch(r'/event/(?:manstar|ironlady)-[a-z0-9-]+-2027', p.path):
                     return dict(provider='ironstar', url=member['url'], name=member['name'], place=member['place'])
+    platforms = {}
+    for member in row.get('discovery_members', []):
+        for url in [member['url'], *member.get('primary_urls', [])]:
+            found = platform_route(url)
+            if found:
+                platforms[found['url']] = dict(found, name=member['name'], place=member['place'])
+    if len(platforms) == 1:
+        return next(iter(platforms.values()))
+    if platforms:
+        return dict(provider='ambiguous_links', url='')
     return None
 
 
 def request(url):
     """Reviewed routes only; validate/pin public IP, no redirects, bounded gzip."""
-    if url != HERO_URL and not re.fullmatch(r'https://iron-star\.com/event/(?:manstar|ironlady)-[a-z0-9-]+-2027', url):
+    if url != HERO_URL and not re.fullmatch(r'https://iron-star\.com/event/(?:manstar|ironlady)-[a-z0-9-]+-2027', url) and not reviewed_url(url):
         raise ValueError('Primary-source route is not reviewed')
     parsed, address = public_target(url)
     connection = http.client.HTTPSConnection(parsed.hostname, timeout=25)
@@ -60,11 +71,12 @@ def request(url):
         connection.sock = ssl.create_default_context().wrap_socket(
             socket.create_connection((address, 443), timeout=15), server_hostname=parsed.hostname)
         connection.sock.settimeout(25)
-        connection.request('GET', parsed.path, headers={'User-Agent': 'RunningCalendarPrimaryCheck/1.0',
-                           'Accept': 'application/json' if url == HERO_URL else 'text/html',
+        json_resource = url == HERO_URL or parsed.path == '/api/events/detailedEvent'
+        connection.request('GET', parsed.path + ('?' + parsed.query if parsed.query else ''), headers={'User-Agent': 'RunningCalendarPrimaryCheck/1.0',
+                           'Accept': 'application/json' if json_resource else 'text/html',
                            'Accept-Encoding': 'gzip', 'Accept-Language': 'ru-RU,ru;q=0.9'})
         response = connection.getresponse()
-        expected = 'application/json' if url == HERO_URL else 'text/html'
+        expected = 'application/json' if json_resource else 'text/html'
         if response.status != 200 or expected not in response.getheader('Content-Type', '').lower():
             raise ValueError('Primary source did not return the reviewed content type with HTTP 200')
         raw = response.read(MAX_BYTES + 1)
@@ -163,11 +175,17 @@ def update(queue, previous=None, *, load=request, now=None, max_requests=10):
         raise ValueError('Unsupported primary verification state')
     now = now or datetime.now(timezone.utc)
     stamp = now.isoformat()
-    extractor = hashlib.sha256(Path(__file__).read_bytes()).hexdigest()
+    extractor = hashlib.sha256(Path(__file__).read_bytes() + Path(__file__).with_name('primary_platforms.py').read_bytes()).hexdigest()
     entries = dict(previous.get('entries', {}))
     selected, routes = {}, {}
+    def priority(pair):
+        key, row = pair
+        old = entries.get(key, {})
+        latest = old.get('latest', {})
+        last = old.get('last_attempt_at') or (latest.get('checked_at', '') if latest.get('url') else '')
+        return last, row['start'], key
     rows = sorted(((k, r) for k, r in queue['entries'].items() if r['status'] == 'pending' and r['category'] == 'new'),
-                  key=lambda pair: (pair[1]['start'], pair[0]))
+                  key=priority)
     active = []
     for key, row in rows:
         active.append(key)
@@ -176,9 +194,11 @@ def update(queue, previous=None, *, load=request, now=None, max_requests=10):
         old = entries.get(key, {})
         item = dict(old, candidate_signature=signature)
         entries[key] = item
-        if route is None or route['provider'] == 'children':
-            item['latest'] = dict(status='needs_adapter' if route is None else 'children_only', checked_at=stamp,
-                                  reason='Нет проверенного адаптера первоисточника' if route is None else 'Самостоятельный детский старт; нужен отдельный редакторский отбор')
+        if route is None or route['provider'] in ('children', 'ambiguous_links'):
+            status = 'children_only' if route and route['provider'] == 'children' else 'needs_adapter'
+            reason = ('Самостоятельный детский старт; нужен отдельный редакторский отбор' if status == 'children_only' else
+                      'Несколько разных первичных ссылок требуют сопоставления' if route else 'Нет проверенного адаптера первоисточника')
+            item['latest'] = dict(status=status, checked_at=stamp, reason=reason)
             continue
         success = old.get('last_success', {})
         if (old.get('candidate_signature') == signature and success.get('candidate_signature') == signature
@@ -205,11 +225,12 @@ def update(queue, previous=None, *, load=request, now=None, max_requests=10):
     for key, (row, route) in selected.items():
         data, error = routes[route['url']]
         item = entries[key]
+        item['last_attempt_at'] = stamp
         if error:
             item['latest'] = dict(status='unavailable', checked_at=stamp, url=route['url'], reason=error)
             continue
         try:
-            facts = (ironstar if route['provider'] == 'ironstar' else zabeg)(data, route)
+            facts = {'ironstar': ironstar, 'zabeg': zabeg, 'russiarunning': russiarunning, 'racetime': racetime}[route['provider']](data, route)
             status = 'confirmed_core' if facts['dates'][0] == row['start'] else 'date_conflict'
             result = dict(status=status, checked_at=stamp, url=route['url'], facts=facts,
                           sha256=hashlib.sha256(data).hexdigest(), facts_sha256=fingerprint(facts),
