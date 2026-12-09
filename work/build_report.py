@@ -16,6 +16,7 @@ from team_config import load_team_config
 from price_data import validate_price_dates
 from font_coverage import validate_font
 from freshness_data import load_freshness,project_freshness
+from proposal_publications import build_feed as proposal_publications, FILENAME as proposal_publications_filename
 
 WORK = Path(__file__).resolve().parent
 OUTPUT = WORK.parent / 'outputs' / 'zabegi-rossii-2027.html'
@@ -303,6 +304,7 @@ output = args.output
 output.parent.mkdir(parents=True, exist_ok=True)
 output.write_text(text,encoding='utf-8')
 (output.parent/'races.json').write_text(json.dumps(catalog, ensure_ascii=False, separators=(',', ':'))+'\n', encoding='utf-8')
+(output.parent/proposal_publications_filename).write_text(json.dumps(proposal_publications(WORK.parent,{r['id'] for r in records}),ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
 print({ 'records': len(records), 'road': sum(r['kind']=='A' for r in records), 'city_trail':sum(r['kind']=='C' for r in records),
         'mountain_trail':sum(r['kind']=='M' for r in records), 'trail':sum(r['kind']=='T' for r in records),
         'regions':len({r['region'] for r in records}), 'map_regions':len(shapes), 'mapped':sum(r['xy'] is not None for r in records),

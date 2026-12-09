@@ -4,8 +4,12 @@ function setup(){
   const h=harness();vm.runInContext(fs.readFileSync(path.join(__dirname,'../apps_script/ProposalBridge.gs'),'utf8'),h.ctx);
   let busy=false;h.ctx.LockService.getUserLock=()=>({tryLock(){if(busy)return false;busy=true;return true;},releaseLock(){busy=false;}});
   h.props.TEAM_GITHUB_REPO='owner/calendar';h.props.TEAM_GITHUB_TOKEN='test-secret-token';
-  const issues=[];let lose=false,fail=false,http=null;
+  const issues=[];let lose=false,fail=false,http=null,publications=[],comments=[];
   h.state.fetch=(url,options)=>{
+    if(url==='https://owner.github.io/calendar/proposal-publications.json'){
+      assert.equal(options.headers.Authorization,undefined);
+      return {getResponseCode:()=>200,getContentText:()=>JSON.stringify({version:1,publications})};
+    }
     assert.ok(url.startsWith('https://api.github.com/repos/owner/calendar'));
     if(fail)throw Error('token-in-error');
     if(http && (!http.method || options.method===http.method)) return {getResponseCode:()=>http.code,getContentText:()=>'{"message":"private-secret-do-not-log"}'};
@@ -13,14 +17,17 @@ function setup(){
     if(url.endsWith('/owner/calendar'))result={full_name:'owner/calendar',has_issues:true};
     else if(options.method==='post'){
       const body=JSON.parse(options.payload),number=issues.length+1;
-      result={...body,number,html_url:'https://github.com/owner/calendar/issues/'+number,user:{login:'owner'}};
+      result={...body,number,state:'open',html_url:'https://github.com/owner/calendar/issues/'+number,user:{login:'owner'}};
       issues.push(result);if(lose){lose=false;throw Error('lost-response');}
-    }else result=issues;
+    }else if(/\/comments\?/.test(url))result=comments;
+    else if(/\/issues\/\d+$/.test(url))result=issues.find(v=>v.number===Number(url.match(/\d+$/)[0]));
+    else result=issues;
     return {getResponseCode:()=>200,getContentText:()=>JSON.stringify(result)};
   };
   const key=h.add(1,'PRIVATE NICK'),id=crypto.randomUUID();
   h.post({protocol:'team-marks-v1',action:'proposal',key,requestId:id,data:{name:'Rosa Run',place:'Эстосадок',date:'8–10 октября 2027',source:'https://rosarun.ru/',type:'Трейл',details:''}});
-  return {h,issues,id,key,setLose(){lose=true;},setFail(v){fail=v;},setHTTP(code,method){http={code,method};}};
+  return {h,issues,id,key,setLose(){lose=true;},setFail(v){fail=v;},setHTTP(code,method){http={code,method};},
+    setPublications(value){publications=value;},setComments(value){comments=value;}};
 }
 test('private participant data never enters issue; sync is idempotent',()=>{
   const {h,issues,key}=setup();h.ctx.syncTeamProposalIssues();h.ctx.syncTeamProposalIssues();
@@ -94,4 +101,47 @@ test('invalid input identifies validation stage without leaking private cells',(
   h.ctx.syncTeamProposalIssues();assert.equal(issues.length,0);
   const message=h.sheets.get('GitHub заявок').cells[1][6];assert.match(message,/проверка полей заявки/);
   assert.ok(!message.includes('PRIVATE NICK'));
+});
+function publication(s){
+  const item=s.h.ctx.teamProposalPayload_(s.h.sheets.get('Предложения забегов').cells[1]);
+  return {issue:1,request_id:s.id,proposal_digest:item.digest,race_id:150,pr:76,commit:'a'.repeat(40),race_name:'ROSA RUN',introduced_race_hash:'b'.repeat(64)};
+}
+test('only published receipt AND trusted completion of the exact issue mark the sheet added',()=>{
+  const s=setup();s.h.ctx.syncTeamProposalIssues();const receipt=publication(s);
+  s.setPublications([receipt]);s.issues[0].state='closed';
+  s.setComments([{user:{login:'github-actions[bot]'},body:'<!-- proposal-publication:'+JSON.stringify(receipt)+' -->'}]);
+  s.h.ctx.syncTeamProposalIssues();s.h.ctx.syncTeamProposalIssues();
+  const row=s.h.sheets.get('Предложения забегов').cells[1];
+  assert.equal(row[10],'Добавлено');assert.match(row[11],/https:\/\/owner.github.io\/calendar\//);
+  assert.equal((row[11].match(/Опубликовано:/g)||[]).length,1);
+  assert.equal(s.h.sheets.get('GitHub заявок').cells[1][4],'Опубликовано');assert.equal(s.issues.length,1);
+});
+test('closing the issue or matching names alone never mark added',()=>{
+  const s=setup();s.h.ctx.syncTeamProposalIssues();s.issues[0].state='closed';s.h.ctx.syncTeamProposalIssues();
+  assert.equal(s.h.sheets.get('Предложения забегов').cells[1][10],'На проверке');
+  const receipt=publication(s);s.setPublications([receipt]);s.h.ctx.syncTeamProposalIssues();
+  assert.equal(s.h.sheets.get('Предложения забегов').cells[1][10],'На проверке');
+});
+test('forged comments and mismatched request digest do not mark added',()=>{
+  const s=setup();s.h.ctx.syncTeamProposalIssues();const receipt=publication(s);s.setPublications([receipt]);s.issues[0].state='closed';
+  s.setComments([{user:{login:'stranger'},body:'<!-- proposal-publication:'+JSON.stringify(receipt)+' -->'}]);s.h.ctx.syncTeamProposalIssues();
+  assert.equal(s.h.sheets.get('Предложения забегов').cells[1][10],'На проверке');
+  s.setComments([{user:{login:'github-actions[bot]'},body:'<!-- proposal-publication:'+JSON.stringify({...receipt,proposal_digest:'c'.repeat(64)})+' -->'}]);
+  s.h.ctx.syncTeamProposalIssues();assert.equal(s.h.sheets.get('Предложения забегов').cells[1][10],'На проверке');
+});
+test('publication failure preserves status and owner rejection is never overwritten',()=>{
+  const s=setup();s.h.ctx.syncTeamProposalIssues();const old=s.h.state.fetch;
+  s.h.state.fetch=(url,options)=>{if(url.includes('.github.io'))throw Error('private-secret');return old(url,options);};
+  s.h.ctx.syncTeamProposalIssues();assert.equal(s.h.sheets.get('Предложения забегов').cells[1][10],'На проверке');
+  assert.ok(!s.h.sheets.get('GitHub заявок').cells[1][6].includes('private-secret'));
+  s.h.sheets.get('Предложения забегов').cells[1][10]='Отклонено';s.h.ctx.syncTeamProposalIssues();
+  assert.equal(s.h.sheets.get('Предложения забегов').cells[1][10],'Отклонено');
+});
+test('interrupted tracker write is repaired after sheet status was already updated',()=>{
+  const s=setup();s.h.ctx.syncTeamProposalIssues();const receipt=publication(s);s.setPublications([receipt]);s.issues[0].state='closed';
+  s.setComments([{user:{login:'github-actions[bot]'},body:'<!-- proposal-publication:'+JSON.stringify(receipt)+' -->'}]);
+  s.h.state.fail=range=>range.sheet.name==='GitHub заявок';s.h.ctx.syncTeamProposalIssues();
+  assert.equal(s.h.sheets.get('Предложения забегов').cells[1][10],'Добавлено');
+  s.h.ctx.syncTeamProposalIssues();assert.equal(s.h.sheets.get('GitHub заявок').cells[1][4],'Опубликовано');
+  assert.equal((s.h.sheets.get('Предложения забегов').cells[1][11].match(/Опубликовано:/g)||[]).length,1);
 });

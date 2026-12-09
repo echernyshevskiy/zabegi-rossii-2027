@@ -1,0 +1,72 @@
+name: Complete published race proposals
+
+on:
+  workflow_run:
+    workflows: [Publish calendar]
+    branches: [main]
+    types: [completed]
+  schedule:
+    - cron: '23,53 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: participant-proposal-inbox
+  queue: max
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      issues: read
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Verify merged additions against the public site
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m pilot.proposal_completion prepare >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v6
+        with:
+          name: proposal-completion
+          path: .pilot/proposal-completion.json
+          retention-days: 30
+          if-no-files-found: error
+  publish:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: read
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v6
+        with:
+          name: proposal-completion
+          path: .pilot
+      - name: Recheck publication, record receipt and close the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m pilot.proposal_completion publish
