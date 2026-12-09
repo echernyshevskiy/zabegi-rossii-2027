@@ -22,7 +22,7 @@ function teamProposalGitHub_(config, method, path, data) {
   catch (_) { const e=Error('Неверный ответ GitHub');e.bridgeCode='invalid_json';throw e; }
 }
 function teamProposalBridgeDiagnostic_(stage,error) {
-  const labels={validate:'проверка полей заявки',list:'чтение Issues',create:'создание Issue',save:'сохранение ссылки в таблице',status:'обновление статуса',match:'сопоставление заявки с Issue'};
+  const labels={validate:'проверка полей заявки',list:'чтение Issues',create:'создание Issue',save:'сохранение ссылки в таблице',status:'обновление статуса',match:'сопоставление заявки с Issue',publication:'проверка публикации'};
   const prefix='Этап: '+(labels[stage]||'синхронизация')+'. ';
   if (error && error.bridgeCode==='github_http') {
     const hints={401:'Токен недействителен или истёк. Замените TEAM_GITHUB_TOKEN.',
@@ -36,6 +36,7 @@ function teamProposalBridgeDiagnostic_(stage,error) {
   }
   if (error && error.bridgeCode==='fetch_failed') return prefix+'Не выполнен внешний запрос. Проверьте разрешения Apps Script на внешние запросы и повторите позже.';
   if (error && error.bridgeCode==='invalid_json') return prefix+'GitHub вернул ответ неизвестного формата.';
+  if (error && error.bridgeCode==='publication_unavailable') return prefix+'Подтверждение на публичном сайте пока недоступно. Статус заявки сохранён; повторите позже.';
   if (stage==='validate') return prefix+'Проверьте номер заявки, название, место, дату с 2027, полную ссылку и тип забега.';
   if (stage==='save' || stage==='status') return prefix+'Проверьте доступ к таблице и повторите; существующий Issue будет найден без создания дубля.';
   if (stage==='match') return prefix+'Проверьте дубли, автора или изменение заявки после первой отправки.';
@@ -95,6 +96,56 @@ function teamProposalMarkReview_(sheet,row,id) {
     if (current[0]===id && current[10]==='Новое') sheet.getRange(row,11).setValue('На проверке');
   });
 }
+function teamProposalReceiptKey_(value) {
+  const keys=['issue','request_id','proposal_digest','race_id','pr','commit','race_name','introduced_race_hash'];
+  if (!value || Object.keys(value).sort().join('|')!==keys.slice().sort().join('|') ||
+      !['issue','race_id','pr'].every(k=>Number.isSafeInteger(value[k]) && value[k]>0) ||
+      !/^[a-f0-9-]{36}$/.test(value.request_id) || !/^[a-f0-9]{64}$/.test(value.proposal_digest) ||
+      !/^[a-f0-9]{64}$/.test(value.introduced_race_hash) || !/^[a-f0-9]{40}$/.test(value.commit) ||
+      typeof value.race_name!=='string' || !value.race_name || value.race_name.length>200) return null;
+  return JSON.stringify(keys.map(k=>value[k]));
+}
+function teamProposalPublications_(config) {
+  try {
+    const [owner,repo]=config.repo.split('/');
+    // No Authorization header: credentials are sent only to api.github.com by teamProposalGitHub_.
+    const response=UrlFetchApp.fetch('https://'+owner+'.github.io/'+repo+'/proposal-publications.json',
+      {method:'get',muteHttpExceptions:true,followRedirects:false,headers:{'Cache-Control':'no-cache'}});
+    if (response.getResponseCode()!==200 || response.getContentText().length>500000) throw Error('receipt unavailable');
+    const data=JSON.parse(response.getContentText());
+    if (data.version!==1 || !Array.isArray(data.publications) || data.publications.some(v=>!teamProposalReceiptKey_(v))) throw Error('receipt format');
+    return data.publications;
+  } catch (_) { const error=Error('Publication unavailable');error.bridgeCode='publication_unavailable';throw error; }
+}
+function teamProposalFinishPublished_(config,sheet,row,item,saved,publications) {
+  const matches=publications.filter(v=>v.request_id===item.id && v.proposal_digest===item.digest && v.issue===Number(saved[2]));
+  if (matches.length!==1) return false;
+  const receipt=matches[0],issue=teamProposalGitHub_(config,'get','/issues/'+receipt.issue);
+  if (issue.state!=='closed' || !issue.user || issue.user.login!==config.repo.split('/')[0] || !(issue.body||'').startsWith(item.marker)) return false;
+  let confirmed=false;
+  for (let page=1;page<=20;page++) {
+    const comments=teamProposalGitHub_(config,'get','/issues/'+receipt.issue+'/comments?per_page=100&page='+page);
+    for (const comment of comments) {
+      if (!comment.user || comment.user.login!=='github-actions[bot]') continue;
+      const match=(comment.body||'').match(/<!-- proposal-publication:(.+) -->/);
+      if (!match) continue;
+      try { if (teamProposalReceiptKey_(JSON.parse(match[1]))===teamProposalReceiptKey_(receipt)) confirmed=true; } catch (_) {}
+    }
+    if (confirmed || comments.length<100) break;
+  }
+  if (!confirmed) return false;
+  return teamLocked_(()=>{
+    const current=sheet.getRange(row,1,1,13).getValues()[0];
+    if (current[0]!==item.id || teamProposalPayload_(current).digest!==item.digest || current[10]==='Отклонено') return false;
+    if (current[10]!=='Добавлено') {
+      const [owner,repo]=config.repo.split('/'),existing=String(current[11]||'').replace(/^'/,'');
+      const note='Опубликовано: https://'+owner+'.github.io/'+repo+'/ · https://github.com/'+config.repo+'/pull/'+receipt.pr;
+      sheet.getRange(row,11,1,2).setValues([['Добавлено',"'"+(existing?existing+'\n':'')+note]]);
+      SpreadsheetApp.flush();
+    }
+    return true;
+  });
+}
 function syncTeamProposalIssues() {
   const config=teamProposalBridgeConfig_();
   // Один мост за раз, но не держим общий lock отметок участников во время HTTP.
@@ -105,15 +156,22 @@ function syncTeamProposalIssues() {
     if (!sheet) throw Error('Нет листа предложений');
     const rows=sheet.getLastRow()<2?[]:sheet.getRange(2,1,sheet.getLastRow()-1,13).getValues();
     const saved=tracker.getLastRow()<2?[]:tracker.getRange(2,1,tracker.getLastRow()-1,7).getValues();
-    let index=null, handled=0, errors=0;
+    let index=null, publications, handled=0, errors=0;
     for (let i=0;i<rows.length && handled<10;i++) {
       const row=rows[i];
-      if (!['Новое','На проверке'].includes(row[10])) continue;
       let item, stage='validate', target=saved.findIndex(v=>v[0]===row[0]);
+      if (!['Новое','На проверке'].includes(row[10]) && !(row[10]==='Добавлено' && target>=0 && saved[target][2] && saved[target][4]!=='Опубликовано')) continue;
       if (target<0) { target=saved.length;saved.push([row[0],'','','','','','']); }
       try {
         item=teamProposalPayload_(row);
         if (saved[target][1]===item.digest && saved[target][2]) {
+          stage='publication';
+          if (publications===undefined) publications=teamProposalPublications_(config);
+          if (teamProposalFinishPublished_(config,sheet,i+2,item,saved[target],publications)) {
+            handled++;saved[target][4]='Опубликовано';saved[target][5]=new Date();saved[target][6]='';
+            tracker.getRange(target+2,1,1,7).setValues([saved[target]]);continue;
+          }
+          if (row[10]==='Добавлено') continue;
           stage='status';
           if (row[10]==='Новое') teamProposalMarkReview_(sheet,i+2,item.id);
           if (saved[target][4]!=='В очереди GitHub') {
@@ -122,6 +180,7 @@ function syncTeamProposalIssues() {
           }
           continue;
         }
+        if (row[10]==='Добавлено') continue;
         handled++;
         // Полный список, а не поисковый индекс GitHub: восстановление после потери ответа POST.
         if (!index) {
