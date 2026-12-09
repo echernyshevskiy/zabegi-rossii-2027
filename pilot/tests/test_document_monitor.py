@@ -92,6 +92,47 @@ class DocumentControls(TestCase):
         self.assertEqual(document_key('https://drive.google.com/file/d/test-id/preview'),
                          document_key('https://drive.usercontent.google.com/download?id=test-id&export=download'))
 
+    def test_rr_root_alias_is_scoped_and_same_uuid_does_not_allow_other_hosts(self):
+        code='12345678-1234-1234-1234-123456789abc'
+        root=f'https://russiarunning.com/file/{code}/rules.pdf/download'
+        registration=root.replace('russiarunning.com','reg.russiarunning.com')
+        self.assertEqual(document_key(root),document_key(registration))
+        self.assertEqual(allowed_url(root,{'reg.russiarunning.com'}),root)
+        for url,hosts in [(root,{'example.org'}),
+                          (root.replace('russiarunning.com','russiarunning.com.evil.test'),{'reg.russiarunning.com'}),
+                          (root.replace('russiarunning.com','other.run-rus.com'),{'reg.russiarunning.com'})]:
+            with self.assertRaises(ValueError):allowed_url(url,hosts)
+
+    def test_known_rr_alias_retires_only_duplicate_old_link_after_fresh_same_bytes(self):
+        root='https://russiarunning.com/file/12345678-1234-1234-1234-123456789abc/rules.pdf/download'
+        reg=root.replace('russiarunning.com','reg.russiarunning.com')
+        self.url=reg;self.base['Snow Valley']['regulation_url']=reg
+        self.sources=self.sources[:1];self.responses={reg:VALID.encode(),root:VALID.encode()}
+        initial=self.run_monitor(self.report([reg]))
+        before=deepcopy(initial);entry=before['races']['900']
+        # State written before the root host was recognized used its whole URL
+        # as an identity, separate from the known platform UUID.
+        entry['origins']['official-900']={root:root}
+        entry['changes']={'new_links':[dict(url=root,validation='error')],
+                          'needs_review':[dict(url=root,validation='error')]}
+        entry['question']=True
+        self.calls=[]
+        current=self.run_monitor(self.report([reg,root],stamp='2026-12-08T09:00:00Z'),before)
+        self.assertEqual(self.calls,[root])
+        self.assertEqual(current['races']['900']['changes'],{})
+        self.assertFalse(current['races']['900']['question'])
+        self.responses[root]=VALID.encode()+b' revised text'
+        revised=self.run_monitor(self.report([root],stamp='2026-12-09T09:00:00Z'),before)
+        self.assertTrue(revised['races']['900']['question'])
+        self.assertTrue(revised['races']['900']['changes']['editions'])
+        self.responses[root]=VALID.replace('2027','2026').encode()
+        wrong=self.run_monitor(self.report([root],stamp='2026-12-09T09:00:00Z'),before)
+        self.assertTrue(wrong['races']['900']['question'])
+        self.assertTrue(wrong['races']['900']['changes']['needs_review'])
+        self.responses[root]=TimeoutError('unavailable')
+        unavailable=self.run_monitor(self.report([root],stamp='2026-12-09T09:00:00Z'),before)
+        self.assertTrue(unavailable['races']['900']['question'])
+
     def test_embedded_google_document_is_discovered_without_trusting_filename_year(self):
         event=dict(url='https://example.org/rules',identity='Положение FTR2027',embedded=True)
         html='<title>Положение FTR2027</title><iframe src="https://drive.google.com/file/d/abc/preview"></iframe>'
