@@ -427,6 +427,10 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn('permission-contents: write', source)
         self.assertIn('permission-pull-requests: write', source)
         self.assertIn('pilot.auto_apply_live finish', source)
+        install=source.index('python -m pip install -r requirements-pilot.txt')
+        self.assertLess(source.index('ref: main'),install)
+        self.assertLess(install,source.index('id: app-token'))
+        self.assertLess(install,source.index('pilot.owner_decisions finish'))
 
     def test_auto_pr_waits_until_the_rollback_ledger_is_saved(self):
         source = (ROOT / '.github/workflows/source-pilot.yml').read_text(encoding='utf-8')
