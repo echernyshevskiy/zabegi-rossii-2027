@@ -74,6 +74,8 @@ def inspect_history(state, head):
         commits = git('rev-list', '--first-parent', '--reverse', f'{since}..{head}', '--', *FILES).splitlines()
         for sha in commits:
             details = json.loads(git('show', f'{sha}:{FILES[0]}'))
+            if change.get('field')=='race_addition' and details.get(change['race']) and not details[change['race']].get('retiredRace'):
+                continue
             if field_value(details, change, git('show', f'{sha}:work/races.txt') if change.get('policy_version')==2 else None) != change['new']:
                 state['history'].append(dict(change, kind='rollback', commit=sha))
                 del state['tracked'][target]
@@ -145,7 +147,7 @@ def source_history(state, observations, day):
 def patch_data(changes, details, races, registry=None):
     if changes and all(c.get('policy_version') == 2 for c in changes):
         from pilot.autopilot_data import patch
-        if registry is None and any(c['field']=='course_addition' for c in changes):
+        if registry is None and any(c['field'] in ('course_addition','race_addition') for c in changes):
             registry=json.loads(Path('work/distance_ids.json').read_text(encoding='utf-8-sig'))
         return patch(changes, details, races, registry)
     """Apply all or none to detached copies. Never mutate published inputs."""
@@ -206,6 +208,7 @@ def render_body(plan, run_url):
         links = ' · '.join(f'[источник {i+1}]({safe_link(url)})' for i, url in
                            enumerate(sorted({e['url'] for e in c['evidence']})))
         value = ('⚠ резкое изменение цены; ' if c.get('sharp_price') else '') + display(c['new']) + (f"; цена действует до {c['price_until']}" if c.get('price_until') else '')
+        if c['field']=='race_addition':value=c['start']+' · '+table_cell(c['new']['row'].split('|')[9])+' · '+', '.join(str(s['km'])+' км'+(' — '+str(s['price'])+' ₽' if 'price' in s else '') for s in c['new']['detail']['slots'])
         lines.append(f"| {table_cell(subject)} | {FIELD_NAMES.get(c['field'],c['field'])} | {display(c['old'])} → {value} | {links} |")
     lines.extend(['', f'[Доказательства и ручные находки этого прогона]({safe_link(run_url)})', '',
                   'Красная, пропущенная или неизвестная обязательная проверка блокирует слияние. '

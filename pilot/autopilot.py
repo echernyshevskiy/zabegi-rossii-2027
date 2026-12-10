@@ -13,7 +13,7 @@ from pilot.auto_apply import digest, identity, value_key, rollback_blocks, trust
 
 MAX_RUN=60
 MAX_RACE=15
-FIELDS={'tariff_schedule','registration','price_rub','price_until','slot_start','time_limit_min','date_range','course_addition','source_notes','cancellation'}
+FIELDS={'tariff_schedule','registration','price_rub','price_until','slot_start','time_limit_min','date_range','course_addition','source_notes','cancellation','race_addition'}
 
 
 def at(value):
@@ -26,7 +26,7 @@ def source_rank(key,url,registry):
     host=(urlsplit(url).hostname or '').removeprefix('www.')
     if key.startswith('regulation-') or key=='rules':return 3
     if host in {'toplist.run','probeg.org','marathonec.ru'} or key.startswith(('toplist','probeg','marathonec')):return 2
-    if key.startswith('tariffs-'):return 1
+    if key.startswith(('tariffs-','new-race-')):return 1
     from pilot.auto_apply_replay import role
     kind=role(key,registry)
     if kind in ('registration','organizer') or key.startswith(('runningcommunity-','heroleague-','programme-','announcement-')):return 1
@@ -157,6 +157,13 @@ def reason(change,*,day,blocked):
     try:
         if moscow_day(proof['checked_at'])!=day:return 'Источник не проверен в день прогона'
     except (KeyError,ValueError,TypeError):return 'Не подтверждено время источника'
+    if field=='race_addition':
+        if proof['rank']!=1:return 'Новый старт требует первоисточника'
+        try:
+            from pilot.new_races import rules
+            meta=new['detail']['newRaceSource']
+            if meta['owner'] or meta['rules_digest']!=digest(rules()) or change['old'] is not None:return 'Неверная новая карточка'
+        except (KeyError,ValueError,TypeError):return 'Неверная новая карточка'
     if field=='source_notes':return None
     if field in {'tariff_schedule','price_rub','price_until','slot_start','time_limit_min','course_addition'} and (type(change.get('slot_id')) is not int or not change.get('binding_verified')):return 'Нет точной привязки дистанции'
     if field=='registration' and (new not in {'open','closed','planned','soldout'} or not proof.get('explicit')):return 'Нет явного статуса регистрации'
@@ -212,7 +219,7 @@ def classify(changes,*,day,auto_apply='off',history=()):
     bundles=defaultdict(list)
     for c in automatic:bundles[c['race_id']].append(c)
     selected=[]
-    ordered=sorted(bundles.values(),key=lambda group:(not any(c.get('tier_a') for c in group),group[0]['start'],group[0]['race_id']))
+    ordered=sorted(bundles.values(),key=lambda group:(not any(c['field']=='race_addition' for c in group),group[0]['race_id'] if any(c['field']=='race_addition' for c in group) else 0,not any(c.get('tier_a') for c in group),group[0]['start'],group[0]['race_id']))
     for group in ordered:
         if len(group)>MAX_RACE:
             why=f'Превышен лимит {MAX_RACE} правок на один старт'

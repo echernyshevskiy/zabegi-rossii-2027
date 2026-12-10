@@ -1,0 +1,138 @@
+"""Stage 2 admission, queue migration, source replay and explicit weekly consent."""
+from copy import deepcopy
+from datetime import datetime,timezone
+import json,unittest
+from pathlib import Path
+from unittest.mock import patch
+from pilot import new_races as n
+from pilot.candidate_cards import extract,length
+from pilot.autopilot import classify
+from pilot.autopilot_data import patch as apply,value
+from pilot.new_race_commands import select,fresh,build
+from pilot.review_transport import BOT
+
+NOW=datetime(2026,12,10,12,tzinfo=timezone.utc)
+ROUTE=dict(provider='russiarunning',code='Test2027',url='https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Test2027',name='Снежный полумарафон',place='Москва')
+RACES='1|05-01||MOS|||A|C|Старый старт|Москва|Org||||https://example.org\n'
+def payload():
+    return dict(code='Test2027',title='Снежный полумарафон',place='Москва',organizerName='Организатор',disciplineCode='run',beginDate='2027-01-20T00:00:00',endDate='2027-01-20T00:00:00',races=[dict(code='adult',name='10 км',distance=10,disciplineCode='run',raceDate='2027-01-20T10:00:00',hideRaceDate=False,hideAvailabilityParticipantsCount=True,disableRegistration=False,isParticipantLimitReached=False,registrationOpenDate='2026-12-01T00:00:00+03:00',registrationCloseDate='2027-01-19T00:00:00+03:00')])
+def raw(p=None):return json.dumps(p or payload()).encode()
+def card():return extract(raw(),ROUTE,n.rules(),NOW)
+def candidate(key='one',category='new'):
+    return dict(id=key,revision='revision1',category=category,race_id=None,race=ROUTE['name'],start='2027-01-20',field='date_range',status='pending',discovery_members=[dict(source='probeg-index',url='https://probeg.org/event/1/',name=ROUTE['name'],place='Москва',date='2027-01-20',primary_urls=[])])
+
+class Admission(unittest.TestCase):
+    def test_complete_rr_no_invented_price_and_permanent_ids(self):
+        c=card();self.assertEqual(c['slots'][0]['km'],10);self.assertNotIn('price',c['slots'][0]);self.assertEqual(c['state'],'open')
+        change=n.change(c,2,'2026-12-10',ROUTE,NOW.isoformat());out=apply([change],{},RACES,dict(version=1,races={'1':[]}))
+        detail=json.loads(out['work/race_details.json'])[c['name']]
+        self.assertEqual(detail['newUntil'],'2026-12-24');self.assertEqual(detail['slots'][0]['id'],1)
+        self.assertEqual(json.loads(out['work/distance_ids.json'])['races']['2'],[1]);self.assertEqual(value({c['name']:detail},change,out['work/races.txt']),change['new'])
+        self.assertEqual(len(classify([change],day='2026-12-10',auto_apply='on')['automatic']),1)
+
+    def test_explicit_price_only_with_own_currency_and_display_flag(self):
+        p=payload();p['races'][0].update(participationPrice=1234,priceCurrency='RUB',showParticipationPrice=True)
+        self.assertEqual(extract(raw(p),ROUTE,n.rules(),NOW)['slots'][0]['price'],1234)
+        p['races'][0]['showParticipationPrice']=False;self.assertNotIn('price',extract(raw(p),ROUTE,n.rules(),NOW)['slots'][0])
+
+    def test_excluded_kids_virtual_wrong_identity_and_hour_units(self):
+        for label,extra in [('Детский 10 км',{}),('10 км',dict(isVirtualRace=True))]:
+            p=payload();p['races'][0].update(name=label,**extra)
+            with self.subTest(label=label,extra=extra),self.assertRaises(ValueError):extract(raw(p),ROUTE,n.rules(),NOW)
+        p=payload();p['eventAddress']='Москва, стадион Лужники'
+        with self.assertRaises(ValueError):extract(raw(p),ROUTE,n.rules(),NOW)
+        for text in ['1 час','2 часа, 90 минут','бег 6 часов 10 км']:self.assertIsNone(length(text))
+        self.assertEqual(length('1500 м'),1.5)
+        p=payload();p['place']='Казань'
+        with self.assertRaises(ValueError):extract(raw(p),ROUTE,n.rules(),NOW)
+
+    def test_fresh_replay_rejects_changed_card_rules_and_forged_price(self):
+        c=n.change(card(),2,'2026-12-10',ROUTE,NOW.isoformat())
+        self.assertEqual(n.verify(c['new'],2,fetch=lambda _:raw())['name'],ROUTE['name'])
+        changed=deepcopy(c['new']);changed['detail']['slots'][0]['price']=0
+        with self.assertRaises(ValueError):n.verify(changed,2,fetch=lambda _:raw())
+        changed=deepcopy(c['new']);changed['detail']['newRaceSource']['rules_digest']='other'
+        with self.assertRaises(ValueError):n.verify(changed,2,fetch=lambda _:raw())
+
+    def test_rollback_keeps_ids_and_marks_retired(self):
+        c=n.change(card(),2,'2026-12-10',ROUTE,NOW.isoformat());out=apply([c],{},RACES,dict(version=1,races={'1':[]}))
+        inverse=dict(c,old=c['new'],new=None)
+        rolled=apply([inverse],json.loads(out['work/race_details.json']),out['work/races.txt'],json.loads(out['work/distance_ids.json']),rollback=True)
+        self.assertTrue(json.loads(rolled['work/race_details.json'])[c['race']]['retiredRace']);self.assertEqual(rolled['work/races.txt'],out['work/races.txt'])
+        self.assertIsNone(value(json.loads(rolled['work/race_details.json']),c,rolled['work/races.txt']))
+        self.assertNotIn('work/distance_ids.json',rolled)
+
+class Queue(unittest.TestCase):
+    def test_aggregate_and_ambiguous_move_out_of_questions_with_stable_numbers(self):
+        q=dict(entries={k:candidate(k,cat) for k,cat in [('a','new'),('b','ambiguous')]})
+        with patch.object(n,'target',return_value=None):state,changes=n.update(q,{},RACES,{},now=NOW)
+        self.assertEqual(state['counts'],dict(weekly=2));self.assertFalse(changes);self.assertTrue(all(r['status']=='resolved' for r in q['entries'].values()))
+        with patch.object(n,'target',return_value=None):again,_=n.update(q,state,RACES,{},now=NOW)
+        self.assertEqual(again['next_number'],3);self.assertEqual(again['entries']['a']['number'],1)
+
+    def test_later_primary_auto_adds_and_duplicate_source_does_not_duplicate_card(self):
+        q=dict(entries={'a':candidate('a'),'b':candidate('b')})
+        with patch.object(n,'target',return_value=ROUTE):state,changes=n.update(q,{},RACES,{},fetch=lambda _:raw(),now=NOW)
+        self.assertEqual(len(changes),1);self.assertEqual(state['counts'],dict(automatic=1,closed=1))
+        out=apply(changes,{},RACES,dict(version=1,races={'1':[]}))
+        with patch.object(n,'target',return_value=ROUTE):after,changes=n.update(q,state,out['work/races.txt'],json.loads(out['work/race_details.json']),fetch=lambda _:raw(),now=NOW)
+        self.assertFalse(changes);self.assertEqual(after['counts'],dict(closed=2))
+
+    def test_failure_never_uses_old_success(self):
+        q=dict(entries={'a':candidate()})
+        with patch.object(n,'target',return_value=ROUTE):state,_=n.update(q,{},RACES,{},fetch=lambda _:raw(),now=NOW)
+        with patch.object(n,'target',return_value=ROUTE):after,changes=n.update(q,state,RACES,{},fetch=lambda _:(_ for _ in ()).throw(ValueError('404')),now=NOW)
+        self.assertFalse(changes);self.assertEqual(after['counts'],dict(weekly=1));self.assertNotIn('card',after['entries']['one'])
+
+    def test_weekly_numbers_require_trusted_published_snapshot_before_comment(self):
+        state=dict(entries={'a':dict(number=4,disposition='weekly',row=candidate(),revision='r')})
+        posted=[dict(user=dict(login=BOT,type='Bot'),created_at='2026-12-10T10:00:00Z',body='<!-- new-races-list:'+'a'*40+' -->')]
+        result=select('добавить 4',posted,NOW.isoformat(),lambda _:state);self.assertEqual(result[0]['number'],4)
+        with self.assertRaises(ValueError):select('добавить 7',posted,NOW.isoformat(),lambda _:state)
+        with self.assertRaises(ValueError):select('добавить 4',[],NOW.isoformat(),lambda _:state)
+        with self.assertRaises(ValueError):select('добавить 4',posted,'2026-12-09T00:00:00Z',lambda _:state)
+
+    def test_owner_addition_is_atomic_reproducible_and_still_requires_adult(self):
+        files={'work/races.txt':RACES,'work/race_details.json':'{}\n','work/distance_ids.json':json.dumps(dict(version=1,races={'1':[]})),'pilot/review_decisions.json':'{}\n'}
+        entries=[dict(number=4,row=candidate(),revision='r',list_sha='a'*40)]
+        with patch('pilot.new_races.target',return_value=ROUTE):selected=fresh(entries,files,fetch=lambda _:raw(),now=NOW)
+        output,changes=build(selected,files);self.assertIn('Снежный',output['work/races.txt']);self.assertTrue(changes[0]['new']['detail']['newRaceSource']['owner'])
+        with patch('pilot.new_races.target',return_value=ROUTE),self.assertRaises(ValueError):fresh(entries,dict(files,**output),fetch=lambda _:raw(),now=NOW)
+        with self.assertRaises(ValueError):n.verify(changes[0]['new'],2,fetch=lambda _:raw())
+        n.verify(changes[0]['new'],2,fetch=lambda _:raw(),owner=True)
+
+class SavedPages(unittest.TestCase):
+    def test_real_complete_cards_and_published_distances(self):
+        folder=Path(__file__).parent/'fixtures/new-races'
+        for provider in ('russiarunning','racetime','ironstar','probeg'):
+            with self.subTest(provider=provider):
+                route=json.loads((folder/(provider+'.route.json')).read_text(encoding='utf-8'))
+                c=extract((folder/(provider+'.source')).read_bytes(),route,n.rules(),NOW)
+                self.assertTrue(any(s['audience']=='adult' for s in c['slots']))
+                self.assertTrue(all(0<s['km']<=1000 for s in c['slots']))
+                if provider=='russiarunning':
+                    self.assertTrue(all('Командный зачет' not in s['name'] for s in c['slots']))
+                    self.assertTrue(all('price' not in s for s in c['slots']))
+                if provider=='probeg':
+                    self.assertEqual(c['source_rank'],2);self.assertEqual(c['dates'],['2027-02-23']*2)
+                    self.assertIn(42.2,[s['km'] for s in c['slots']]);self.assertFalse(n.allowed(c,n.rules()))
+
+    def test_myrace_own_activity_price_and_no_location_fallback(self):
+        route=dict(provider='myrace',url='https://myrace.info/events/999',name='Снежный полумарафон',place='Москва')
+        html=('<html><div class="event-header"><div class="heading-huge">Снежный полумарафон</div><a class="text-large">20 января 2027</a><span class="event-location">Москва</span></div>'
+              '<div class="event-details__title">Активности</div><div class="block-text"><div class="event-details-amount"><div>10 км</div><div>1500 руб</div></div></div></html>').encode()
+        c=extract(html,route,n.rules(),NOW);self.assertEqual(c['slots'][0]['price'],1500)
+        with self.assertRaises(ValueError):extract(html.replace('Москва'.encode(),b''),route,n.rules(),NOW)
+
+    def test_new_source_field_checks_bind_exact_code_and_detect_changed_length(self):
+        from pilot.new_race_sources import parse
+        from pilot.course_matching import validated
+        c=n.change(card(),2,'2026-12-10',ROUTE,NOW.isoformat())
+        b=dict(id=2,dates=card()['dates'],distances=[10],slots=c['new']['detail']['slots'])
+        fields=parse(raw(),b,route=ROUTE);inventory=next(f['observed'] for f in fields if f['field']=='course_inventory')
+        self.assertEqual(validated(inventory)[0]['catalog_id'],1)
+        p=payload();p['races'][0]['distance']=15
+        fields=parse(raw(p),b,route=ROUTE);inventory=next(f['observed'] for f in fields if f['field']=='course_inventory')
+        self.assertTrue(inventory[0]['mapping_changed']);self.assertNotIn('catalog_id',inventory[0])
+
+if __name__=='__main__':unittest.main()

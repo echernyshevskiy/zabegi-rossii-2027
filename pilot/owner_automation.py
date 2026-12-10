@@ -59,7 +59,7 @@ def auto_capable(field, sources, race, registry, schedules=None):
     return any(source_rank(source.key,source.url,registry) in (1,2) for source in sources)
 
 
-def build(rows, baselines, sources, documents, config, *, day, enabled='unknown', queue=None, queue_sha='', coverage=None, auto_state=None):
+def build(rows, baselines, sources, documents, config, *, day, enabled='unknown', queue=None, queue_sha='', coverage=None, auto_state=None,new_races=None):
     active=defaultdict(list)
     for source in sources:
         if source.race in baselines:
@@ -87,7 +87,7 @@ def build(rows, baselines, sources, documents, config, *, day, enabled='unknown'
                                   prices=checked('price_rub'),registration=checked('registration')))
     return dict(day=day,total=len(rows),enabled=enabled,counts=counts,organizers=organizers,
                 platforms=sorted(platform_rows,key=lambda r:(-r['count'],r['name'])),config=config,
-                active=active,queue=queue,queue_sha=queue_sha,coverage=coverage,auto_state=auto_state)
+                active=active,queue=queue,queue_sha=queue_sha,coverage=coverage,auto_state=auto_state,new_races=new_races)
 
 
 def render(data):
@@ -107,8 +107,10 @@ def render(data):
         '|---|---:|---:|---:|']
     for key,title in FIELDS.items():
         n=c[key];lines.append(f"| {title} | {n['auto']} | {n['proposal']} | {n['untracked']} |")
+    from pilot.new_races import rules as new_rules
+    addition_cap=new_rules()['max_additions_per_run']
     leads=str(categories['new'])+' находок' if data.get('queue') is not None else 'Число находок неизвестно'
-    lines += [f'| Новые старты | 0 | {leads} | За пределами подключённых источников: число неизвестно |','',
+    lines += [f'| Новые старты | Полные карточки площадок и организаторов уровня А, до {addition_cap} за прогон | {leads} | За пределами подключённых источников: число неизвестно |','',
         'Для новых стартов нет конечного числа всех возможных событий, поэтому доля от каталога не вычисляется. '
         'Точные числа находок приведены ниже по сохранённой очереди.','',
         'Первоисточник — площадка регистрации или официальный сайт — применяется автоматически при точной привязке. '
@@ -133,6 +135,9 @@ def render(data):
         date_conflicts=sum(r['field']=='date_range' and r.get('category')!='new' for r in pending)
         lines += [f"Открытая очередь: **{len(pending)}**; находки новых стартов: **{categories['new']}**; "
                   f"расхождения дат: **{date_conflicts}**.", '']
+    if data.get('new_races'):
+        counts=data['new_races'].get('counts',{})
+        lines += [f"Новые находки: автоплан — {counts.get('automatic',0)}, недельный список — {counts.get('weekly',0)}, закрыто по правилам — {counts.get('closed',0)}. Автоплан ещё не означает слияние.",'[Найдено, не добавлено](https://github.com/echernyshevskiy/zabegi-rossii-2027/blob/pilot/review-state/new-races.md). Критерии: `pilot/new_race_rules.json`.','']
     auto=data.get('auto_state')
     if auto is not None:
         merged=[p for p in auto['proposals'].values() if p.get('outcome')=='merged']
@@ -179,7 +184,7 @@ def generate(output, *, enabled='unknown', state_ref=None, day=None, saved=None)
     saved=dict(saved or {});sha=''
     if state_ref:
         sha=command('git','rev-parse',state_ref)
-        saved={key:read_git_json(sha,path) for key,path in [('queue','queue.json'),('coverage','coverage.json'),('auto_state','auto-state.json')]}
+        saved={key:read_git_json(sha,path,{} if key=='new_races' else None) for key,path in [('queue','queue.json'),('coverage','coverage.json'),('auto_state','auto-state.json'),('new_races','new-races.json')]}
     data=build(rows,baselines,(*configured_sources(baselines),*definitions(baselines)),reviewed_regulations(),config,
                day=day or datetime.now(MOSCOW).date().isoformat(),enabled=enabled,queue_sha=sha,**saved)
     output.parent.mkdir(parents=True,exist_ok=True)

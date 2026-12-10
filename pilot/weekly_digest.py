@@ -138,7 +138,7 @@ def count_owner_decisions(state,posted,repo,start,end):
     for plan in state.get('proposals',{}).values():
         comment=actual.get(plan.get('comment_id'))
         if (not comment or comment['body']!=plan.get('comment_body')
-                or not re.match(r'^(принять|отклонить)\s+',comment['body'].strip(),re.I)
+                or not re.match(r'^(принять|отклонить|добавить|откатить)\s+',comment['body'].strip(),re.I)
                 or not start<=timestamp(comment['created_at'])<end):
             continue
         for row in plan.get('selected',[]):
@@ -216,6 +216,8 @@ def render(snapshot):
         '**Документы — для исполнителя, ответа владельца не требуют**','',
         'Это список на следующий разбор исполнителем, а не обещание автоматического разбора агентом. '
         'Владельцу выносятся только конкретные подтверждённые правки календаря.','']
+    if 'new_races_count' in snapshot:
+        lines += [f"<!-- new-races-list:{snapshot['queue_sha']} -->",f"**Найдено, не добавлено: {snapshot['new_races_count']}** · [Таблица с номерами](https://github.com/{snapshot['repo']}/blob/{snapshot['queue_sha']}/new-races.md).",'Можно ответить `добавить 4, 7`; карточки проверяются заново.','']
     if snapshot['documents']:
         lines += ['| Старт | Что проверить | Источник |','| --- | --- | --- |']
         for row in snapshot['documents']:
@@ -312,7 +314,12 @@ def collect(repo, now):
                             kind=kind,hands_off=hands_off,changes=changes))
     health=read_git_json(queue_sha,'queue-health.json',{})
     decisions=count_owner_decisions(owner,comments(repo),repo,start,end)
-    return prepare(repo,now,main,queue_sha,queue,commits,initial_imports,health,decisions)
+    snapshot=prepare(repo,now,main,queue_sha,queue,commits,initial_imports,health,decisions)
+    new=read_git_json(queue_sha,'new-races.json',{})
+    snapshot.pop('signature',None)
+    snapshot['new_races_count']=sum(e.get('disposition')=='weekly' for e in new.get('entries',{}).values())
+    snapshot['body']=render(snapshot);snapshot['signature']=digest(snapshot)
+    return snapshot
 
 
 def publish(repo,snapshot,now):

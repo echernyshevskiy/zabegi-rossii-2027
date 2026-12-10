@@ -65,7 +65,7 @@ def verify_head(head):
     command('git','fetch','--no-tags','origin',ref)
     state=read_git_json(ref,'owner-state.json',{'proposals':{}})
     for key,plan in state.get('proposals',{}).items():
-        if plan.get('action')!='откатить' or plan.get('outcome') in ('closed','merged'):continue
+        if plan.get('action') not in ('откатить','добавить') or plan.get('outcome') in ('closed','merged'):continue
         remote=api(f"repos/{repo}/git/ref/heads/{plan['branch']}")['object']['sha']
         if remote!=head:continue
         verify_consent_shape(key,plan);owner_comment(repo,plan['comment_id'],plan['comment_body'])
@@ -74,5 +74,8 @@ def verify_head(head):
         if not set(paths)<=set(files):raise ValueError('В откате есть посторонние файлы')
         proposed={p:command('git','show',f'{head}:{p}')+'\n' for p in files}
         verify_plan(plan,files,baselines,proposed)
+        if plan['action']=='добавить':
+            from pilot.new_races import verify
+            for row in plan['selected']:verify(row['proposed'],row['race_id'],owner=True)
         return True
     return False

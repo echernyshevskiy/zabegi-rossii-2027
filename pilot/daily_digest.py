@@ -52,6 +52,9 @@ def value(value):
 
 
 def change_value(row,after=False):
+    if row['field']=='race_addition':
+        item=row['proposed'] if after else row['current']
+        return 'нет в календаре' if item is None else table_cell(item['row'].split('|')[8]+' · '+item['row'].split('|')[9])
     result=value(row['proposed'] if after else row['current'])
     rename=(row.get('proposal_evidence') or {}).get('name_change')
     if row['field']=='km' and rename:
@@ -196,6 +199,8 @@ def applied_lines(changes):
             elif row.get('km') is not None:label+=f" · {row['km']:g} км"
             label=table_cell(label).replace('@','@\u200b')
             before_value=value(row['old']);after_value=value(row['new'])
+            if row['field']=='race_addition':
+                before_value='нет в календаре';after_value=table_cell(row['new']['row'].split('|')[9])+' · '+', '.join(str(s['km'])+' км' for s in row['new']['detail']['slots'])
             if row['field']=='tariff_schedule':
                 before_value=str(len(row['old']))+' периодов';after_value=str(len(row['new']))+' периодов'
             if row['field']=='source_notes':

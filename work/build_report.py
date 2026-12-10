@@ -31,6 +31,7 @@ parser.add_argument('--freshness', type=Path, help='Необязательный
 parser.add_argument('--web-assets', action='store_true', help='Небольшой HTML и ресурсы с хешем содержимого для сайта; без флага — автономный HTML.')
 args = parser.parse_args()
 REGION_NAMES = {
+    'RU':'Регион уточняется',
     'AL': 'Республика Алтай', 'ALT': 'Алтайский край',
     'BA': 'Республика Башкортостан', 'BU': 'Республика Бурятия',
     'DA': 'Республика Дагестан', 'KB': 'Кабардино-Балкарская Республика', 'KC': 'Карачаево-Черкесская Республика',
@@ -182,7 +183,7 @@ with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
         assert re.fullmatch(r'[1-9]\d*', race_id), fields
         from_date, through = '2027-'+start, '2027-'+(end or start)
         assert date.fromisoformat(from_date) <= date.fromisoformat(through), fields
-        assert code in names and kind in ('A','C','T') and status in ('C','D','R'), fields
+        assert code in names and kind in ('A','C','T','U') and status in ('C','D','R'), fields
         assert evidence.startswith('https://') and (not site or site[0].startswith('https://')), fields
         detail = details.get(name)
         urls = site or [evidence]
@@ -249,6 +250,7 @@ records.sort(key=lambda r:(r['start'],r['name']))
 project_freshness(records,load_freshness(args.freshness))
 registry = json.loads((WORK/'distance_ids.json').read_text(encoding='utf-8'))
 validate_distances(records, registry, previous_registry(WORK, args.previous_ref))
+records=[r for r in records if not r.get('detail',{}).get('retiredRace')]
 catalog = race_catalog(records)
 team_config = load_team_config(args.team_config)
 text=(WORK/'report.template.html').read_text(encoding='utf-8-sig')

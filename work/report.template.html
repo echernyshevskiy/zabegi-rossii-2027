@@ -51,7 +51,7 @@ __INTER_LICENSE__
 <form class="filters" id="filters" aria-label="Фильтры календаря">
 <div class="filter-query"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="4.7"/><path d="m12 12 4.2 4.2"/></svg><input id="query" type="search" aria-label="Поиск забега или города" placeholder="Забег или город" autocomplete="off"></div>
 <select id="region" aria-label="Регион"><option value="">Регион</option></select>
-<select class="filter-extra" id="kind" aria-label="Тип забега"><option value="">Тип забега</option><option value="A">Асфальт</option><option value="C">Сититрейл</option><option value="M">Горный трейл</option><option value="T">Трейл</option></select>
+<select class="filter-extra" id="kind" aria-label="Тип забега"><option value="">Тип забега</option><option value="A">Асфальт</option><option value="C">Сититрейл</option><option value="M">Горный трейл</option><option value="T">Трейл</option><option value="U">Покрытие уточняется</option></select>
 <button type="button" class="plain-button" id="toggle-filters" aria-controls="organizer-filter kind quick-registration-upcoming quick-weekend quick-support-point" aria-expanded="false">Ещё фильтры</button>
 <details id="organizer-filter" class="organizer-filter filter-extra">
   <summary id="organizer-toggle">Организатор</summary>
@@ -235,8 +235,8 @@ const months=['Январь','Февраль','Март','Апрель','Май'
 const shortMonths=['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
 const genMonths=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
 const statuses={R:'Форма регистрации',D:'Страница или положение',C:'Календарь организатора'};
-const kinds={A:'Асфальт',C:'Сититрейл',M:'Горный трейл',T:'Трейл'};
-const colors={A:'road',C:'city',M:'mountain-trail',T:'general-trail'};
+const kinds={A:'Асфальт',C:'Сититрейл',M:'Горный трейл',T:'Трейл',U:'Покрытие уточняется'};
+const colors={A:'road',C:'city',M:'mountain-trail',T:'general-trail',U:'unknown-surface'};
 const kindCodes=Object.keys(kinds);
 const ranges={short:[0,5],five:[5,10],ten:[10,20],half:[20,30],long:[30,43],ultra:[43,Infinity]};
 const nf=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:3});
@@ -697,6 +697,8 @@ function raceRow(race) {
   title.append(name,make('span',{class:'race-org'},race.org||'Организатор уточняется'));
   const sourceKinds=Object.values(race.detail?.autopilotNotes||{}).map(note=>note.kind);
   const sourceLabel=race.detail?.cancelled?'Старт отменён':sourceKinds.includes('missing')?'Нет в источнике, уточните у организатора':(sourceKinds.includes('conflict')||sourceKinds.includes('review'))?'Уточните у организатора':sourceKinds.includes('aggregator')?'По данным агрегатора':'';
+  const added=race.detail?.addedOn,until=race.detail?.newUntil,today=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Moscow'});
+  if (added && until && added<=today && today<until) title.append(make('span',{class:'new-race'},'Новый'));
   if (sourceLabel) title.append(make('span',{class:'as-of'},sourceLabel));
   if (hasSupportPoint(race)) title.append(supportBadge('race-support-point'));
   const place=make('span',{class:'cell-place'},race.place);

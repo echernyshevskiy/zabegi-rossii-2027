@@ -17,6 +17,7 @@ FILES = ('pilot/review_decisions.json', 'work/race_details.json', 'work/races.tx
 POLICY = ('pilot/source_registry.json', 'pilot/document_schedules.json', 'pilot/check_sources.py',
           'pilot/catalog_patch.py', 'pilot/review_commands.py', 'pilot/owner_decisions.py', 'pilot/course_additions.py',
           'pilot/autopilot.py','pilot/autopilot_data.py','pilot/rollback.py',
+          'pilot/new_races.py','pilot/candidate_cards.py','pilot/new_race_commands.py','pilot/new_race_rules.json',
           'work/organizer_data.py','work/organizers.json','pilot/organizer_priorities.json')
 
 
@@ -97,6 +98,9 @@ def confirm_revision(selected, queue, report, baselines):
 
 
 def build_patch(selected, action, files, baselines, url):
+    if action=='добавить':
+        from pilot.new_race_commands import build
+        return build(selected,files)
     if action == 'откатить':
         from pilot.rollback import build
         return build(selected,files,baselines)
@@ -185,7 +189,7 @@ def verify_plan(plan, files, baselines, head_files):
 def verify_consent_shape(key, plan):
     expected = digest([plan['comment_id'], plan['comment_body'],
                        [(r['id'], r['revision']) for r in plan['selected']]])
-    action = re.match(r'^\s*(принять|отклонить|откатить)\s+', plan['comment_body'], re.I)
+    action = re.match(r'^\s*(принять|отклонить|откатить|добавить)\s+', plan['comment_body'], re.I)
     if (key != expected or plan['branch'] != f"pilot/owner-{plan['comment_id']}-{expected}"
             or not action or action[1].lower() != plan['action']):
         raise ValueError('Набор или действие не совпадают с точным комментарием владельца')
@@ -321,7 +325,7 @@ def render_body(plan):
     for row in plan['selected']:
         proof = row.get('proposal_evidence') or row['observations'][0]
         label = table_cell(subject(row)).replace('@', '@\u200b')
-        result = change_value(row,True) if plan['action'] in ('принять','откатить') else 'оставить как есть'
+        result = change_value(row,True) if plan['action'] in ('принять','откатить','добавить') else 'оставить как есть'
         if plan['action'] == 'принять' and proof.get('move_single_day_courses'):
             result += '; даты дистанций переносятся, часы и постоянные ID сохраняются'
         lines += [f"| {label} | {FIELD_NAMES[row['field']]} | {change_value(row)} → {result} | [Источник]({safe_link(proof['url'])}) |"]
@@ -349,7 +353,16 @@ def main():
         try:
             comment = owner_comment(repo, number, event['comment']['body'])
             queue = load('.pilot/queue.json', {})
-            action, selected = select(queue, comment['body'], load('.pilot/daily-digests.json', {}), comments(repo), comment['created_at'],load('.pilot/auto-state.json',{}))
+            if re.match(r'^\s*добавить\s+',comment['body'],re.I):
+                from pilot.new_race_commands import select as select_new,fresh
+                def read_list(sha):
+                    git('fetch','--no-tags','origin',sha)
+                    return read_git_json(sha,'new-races.json')
+                entries=select_new(comment['body'],comments(repo),comment['created_at'],read_list)
+                files,baselines=base_data(git('rev-parse','HEAD'))
+                selected=fresh(entries,files);action='добавить'
+            else:
+                action, selected = select(queue, comment['body'], load('.pilot/daily-digests.json', {}), comments(repo), comment['created_at'],load('.pilot/auto-state.json',{}))
             if action == 'откатить':
                 base_sha=git('rev-parse','HEAD');files,baselines=base_data(base_sha)
                 for row in selected:
@@ -364,7 +377,7 @@ def main():
                     prs=api(f"repos/{repo}/pulls?state=closed&head={repo.split('/')[0]}:pilot/auto-{row['auto_key']}&per_page=100")
                     if len(prs)!=1 or not prs[0].get('merged_at'):
                         raise ValueError('Исходный автоматический PR не слит')
-            else:
+            elif action!='добавить':
                 report, baselines = collect_fresh(selected, load('.pilot/previous-documents.json', {}),
                                                load('.pilot/previous-inventory.json', {}))
                 selected = confirm_revision(selected, queue, report, baselines)

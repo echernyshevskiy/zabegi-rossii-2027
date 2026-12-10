@@ -42,7 +42,7 @@ class OwnerAutomationTests(unittest.TestCase):
     def test_discovery_dates_are_not_reported_as_existing_event_date_changes(self):
         text=render(self.data())
         self.assertIn('находки новых стартов: **1**; расхождения дат: **1**',text)
-        self.assertIn('| Новые старты | 0 | 1 находок |',text)
+        self.assertIn('Полные карточки площадок и организаторов уровня А',text)
 
     def test_explicit_exclusion_and_unknown_priority(self):
         d=self.data();rows=[r for g in d['organizers'] for r in g['races']]

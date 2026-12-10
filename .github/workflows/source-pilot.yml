@@ -35,7 +35,7 @@ jobs:
     outputs:
       draft_id: ${{ steps.prepare.outputs.draft_id }}
       queue_ready: ${{ steps.prepare.outputs.queue_ready }}
-      auto_id: ${{ steps.prepare.outputs.auto_id }}
+      auto_id: ${{ steps.final_auto.outputs.auto_id }}
       digest_ready: ${{ steps.digest.outputs.ready }}
       report_status: ${{ steps.scan_outcome.outputs.status }}
     steps:
@@ -78,6 +78,9 @@ jobs:
           if [[ -n "$state" ]]; then
             git fetch --no-tags origin "$ref"
             git show FETCH_HEAD:queue.json > .pilot/previous-queue.json
+            if git cat-file -e FETCH_HEAD:new-races.json; then
+              git show FETCH_HEAD:new-races.json > .pilot/previous-new-races.json
+            fi
             if git cat-file -e FETCH_HEAD:discovery-primary.json; then
               git show FETCH_HEAD:discovery-primary.json > .pilot/previous-discovery-primary.json
             fi
@@ -142,15 +145,27 @@ jobs:
           if [[ -s .pilot/auto-key.txt ]]; then
             printf 'auto_id=%s\n' "$(cat .pilot/auto-key.txt)" >> "$GITHUB_OUTPUT"
           fi
-      - name: Verify reviewed primary sources of new candidates
+      - name: Verify complete cards and route new races
         id: discovery_primary
         if: steps.prepare.outcome == 'success' && !cancelled()
         continue-on-error: true
-        timeout-minutes: 3
+        timeout-minutes: 10
+        env:
+          AUTO_APPLY: ${{ vars.AUTO_APPLY }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           python -m pilot.discovery_primary
           cat .pilot/discovery-primary.md >> "$GITHUB_STEP_SUMMARY"
           python -m pilot.race_additions
+          python -m pilot.new_races
+          cat .pilot/new-races.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Read final automatic plan after new-card processing
+        id: final_auto
+        if: steps.prepare.outcome == 'success' && !cancelled()
+        run: |
+          if [[ -s .pilot/auto-key.txt ]]; then
+            printf 'auto_id=%s\n' "$(cat .pilot/auto-key.txt)" >> "$GITHUB_OUTPUT"
+          fi
       - name: Prepare a single morning digest with permanent question numbers
         id: digest
         if: ${{ steps.prepare.outcome == 'success' && ((github.event_name == 'schedule' && github.event.schedule == '17 1 * * *') || inputs.publish_digest) }}
@@ -177,6 +192,7 @@ jobs:
             !.pilot/previous-owner-state.json
             !.pilot/previous-queue-health.json
             !.pilot/previous-discovery-primary.json
+            !.pilot/previous-new-races.json
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 30
@@ -272,6 +288,10 @@ jobs:
           if [[ -f .pilot/documents.json && -f .pilot/documents.md ]]; then
             cp .pilot/documents.json .pilot/documents.md .
             git add -- documents.json documents.md
+          fi
+          if [[ -f .pilot/new-races.json ]]; then
+            cp .pilot/new-races.json .pilot/new-races.md .
+            git add -- new-races.json new-races.md
           fi
           cp .pilot/auto-state.json .
           if [[ -f .pilot/discovery-primary.json && -f .pilot/discovery-primary.md ]]; then
