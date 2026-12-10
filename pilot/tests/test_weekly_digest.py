@@ -129,6 +129,42 @@ class SummaryTests(unittest.TestCase):
         self.assertEqual(result['urls'],['https://example.org/rules.pdf'])
 
 
+class CollectionTests(unittest.TestCase):
+    def test_historical_tariff_change_and_current_reader_coverage_are_collected_together(self):
+        # Exercise collect/load/catalogue, which helper-only render tests miss.
+        parent='c'*40;commit='d'*40
+        row='1|05-01||MOS|||A|R|Забег|Москва||10||https://example.org|'
+        old=json.dumps({'Забег':dict(slots=[dict(id=1,km=10,price=1000)])})
+        new=json.dumps({'Забег':dict(slots=[dict(id=1,km=10,price=1200)])})
+        def git(*args):
+            if args==('rev-parse','HEAD'):return SHA
+            if args[0]=='rev-parse':return 'b'*40
+            if args[0]=='log':return commit+'\t2026-12-02T12:00:00+00:00\towner@example.org'
+            if args[0]=='rev-list':return commit+' '+parent
+            if args[0]=='show':
+                ref,path=args[1].split(':',1)
+                return row if path==weekly.DATA[0] else old if ref==parent else new
+            raise AssertionError(args)
+        def saved(ref,path,default=None):
+            return {'entries':{}} if path=='queue.json' else default
+        with patch.object(weekly,'git',side_effect=git), \
+             patch.object(weekly,'command',return_value='[]'), \
+             patch.object(weekly,'read_git_json',side_effect=saved), \
+             patch.object(weekly,'comments',return_value=[]), \
+             patch.object(weekly.subprocess,'run') as exists, \
+             patch.object(weekly,'write') as write:
+            exists.return_value.returncode=0
+            result=weekly.collect(REPO,NOW)
+        self.assertEqual(len(result['commits']),1)
+        change=result['commits'][0]['changes']
+        self.assertEqual([(c['field'],c['old'],c['new']) for c in change],
+                         [('tariff',[1000,None],[1200,None])])
+        self.assertGreater(result['price_readers']['covered'],0)
+        self.assertEqual(result['body'],weekly.render(result))
+        self.assertEqual(result['signature'],digest({k:v for k,v in result.items() if k!='signature'}))
+        write.assert_not_called()
+
+
 class PublicationTests(unittest.TestCase):
     def setUp(self):
         self.issue=patch.object(weekly,'api',return_value={'state':'open','body':'<!-- catalog-review -->'})
