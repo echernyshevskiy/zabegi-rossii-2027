@@ -432,6 +432,15 @@ class WorkflowTests(unittest.TestCase):
         self.assertLess(install,source.index('id: app-token'))
         self.assertLess(install,source.index('pilot.owner_decisions finish'))
 
+    def test_auto_publication_installs_dependencies_before_the_write_token(self):
+        source = (ROOT / '.github/workflows/source-pilot.yml').read_text(encoding='utf-8')
+        auto = source.split('  auto_draft:', 1)[1].split('  draft:', 1)[0]
+        install = auto.index('python -m pip install -r requirements-pilot.txt')
+        self.assertLess(auto.index('ref: main'), install)
+        self.assertLess(auto.index('actions/setup-python@'), install)
+        self.assertLess(install, auto.index('actions/create-github-app-token@'))
+        self.assertLess(install, auto.index('pilot.auto_apply_live publish'))
+
     def test_auto_pr_waits_until_the_rollback_ledger_is_saved(self):
         source = (ROOT / '.github/workflows/source-pilot.yml').read_text(encoding='utf-8')
         auto = source.split('  auto_draft:', 1)[1].split('  draft:', 1)[0]
