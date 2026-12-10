@@ -12,6 +12,21 @@
     65,
     127
   ],
+  "toplist_nonrunning_options": {
+    "114": [
+      {
+        "event_id": 14760,
+        "event_slug": "blagotvoritelnyi-zabeg-serdtse-gornostaya-2027",
+        "course_id": 46918,
+        "date": "2027-01-10",
+        "label": "0 км / не бегу, но помогу",
+        "description": "не бегу, но помогу",
+        "slug": "0-km",
+        "climb": 0,
+        "isArbitrarySlotPrice": 1
+      }
+    ]
+  },
   "tariff_sources": {
     "35": "https://altai-trail.ru/aut/rules/"
   },

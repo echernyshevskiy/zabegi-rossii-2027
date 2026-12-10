@@ -5,7 +5,7 @@ from math import isfinite
 from urllib.parse import urlsplit
 
 
-def read_event(page, url, event):
+def read_event(page, url, event, *, nonrunning_options=()):
     node=page.select_one('script#__NUXT_DATA__[type="application/json"]')
     if node is None:
         return None
@@ -29,16 +29,31 @@ def read_event(page, url, event):
     if not isinstance(data['distances'],list) or not data['distances']:
         raise ValueError('TopList embedded courses are empty')
     courses=[]
-    for ref in data['distances']:
+    cards=page.select('.race-distance-card')
+    for index,ref in enumerate(data['distances']):
         raw=value(ref)
         if not isinstance(raw,dict):
             raise ValueError('Malformed TopList course')
         course={key:value(raw[key]) for key in
                 ('id','length','distanceDate','isRegistrationOpen','slotNumber','registrationsCount')}
         if (type(course['id']) is not int or type(course['length']) not in (int,float)
-                or not isfinite(course['length']) or not 0<course['length']<=1000
+                or not isfinite(course['length'])
                 or not data['beginDate']<=course['distanceDate']<=data['endDate']):
             raise ValueError('Invalid TopList course identity, distance or date')
+        reviewed=[rule for rule in nonrunning_options if rule['course_id']==course['id']]
+        if reviewed:
+            if len(reviewed)!=1:
+                raise ValueError('Ambiguous TopList non-running option review')
+            rule=reviewed[0]
+            node=cards[index].select_one('.race-distance-card__title') if len(cards)==len(data['distances']) else None
+            label=' '.join(node.get_text(' ',strip=True).split()) if node else ''
+            if (data['id']!=rule['event_id'] or slug!=rule['event_slug'] or course['length']!=0
+                    or course['distanceDate']!=rule['date'] or label!=rule['label']
+                    or any(value(raw[key])!=rule[key] for key in ('description','slug','climb','isArbitrarySlotPrice'))):
+                raise ValueError('Reviewed TopList non-running option changed')
+            course.update(nonrunning=True,nonrunning_label=label)
+        if not 0<course['length']<=1000 and not course.get('nonrunning'):
+            raise ValueError('Invalid TopList course distance')
         courses.append(course)
     if len({c['id'] for c in courses})!=len(courses):
         raise ValueError('Duplicate TopList course identifier')
