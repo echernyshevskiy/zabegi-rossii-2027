@@ -10,4 +10,4 @@ description = "Exact source ID comparisons in three reviewed tests"
 condition = "AND"
 paths = ['''(?:^|/)pilot/tests/test_(?:beshtau_spring_programme|course_identity|official_pages)\.py$''']
 regexTarget = "match"
-regexes = ['''^(?:s|source)\.key\s*==\s*['"](?:russiarunning-10|regulation-107|regulation-50)['"]$''']
+regexes = ['''^(?:s|source)\.key\s*==\s*['"](?:regulation-10|regulation-107|regulation-50)['"]$''']
