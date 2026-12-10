@@ -265,9 +265,9 @@ account = account.replace('__TEAM_JOIN_FORM__', (WORK/'team_join_form.html').rea
 assert text.count('__TEAM_ACCOUNT_HTML__') == 1
 text = text.replace('__TEAM_ACCOUNT_HTML__', account if team_config else '')
 feedback_url = escape(team_config.get('feedbackUrl', ''), quote=True) if team_config else ''
-contact_button='<li><button id="contact-open" class="plain-button" type="button" aria-controls="contact-panel" aria-expanded="false">Написать нам</button></li>'
-if team_config:
-    text=text.replace('<ul class="site-footer-links" role="list">','<ul class="site-footer-links" role="list">'+contact_button)
+contact_row = '<div class="site-footer-contact"><p>Нашли ошибку, знаете забег, которого нет в календаре, или есть идея — напишите нам.</p><button id="contact-open" class="plain-button" type="button" aria-controls="contact-panel" aria-expanded="false">Написать нам</button></div>'
+assert text.count('__CONTACT_ROW__') == 1
+text = text.replace('__CONTACT_ROW__', contact_row if team_config else '')
 contact_form=(WORK/'contact_form.html').read_text(encoding='utf-8') if team_config else ''
 contact_form=contact_form.replace('__CONTACT_FALLBACK__','<p class="contact-fallback">Если форма недоступна, <a href="'+feedback_url+'" target="_blank" rel="noopener noreferrer">напишите владельцу в Telegram<span class="sr-only"> (новая вкладка)</span></a>.</p>' if feedback_url else '')
 text=text.replace('__CONTACT_FORM__',contact_form)
