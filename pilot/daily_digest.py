@@ -1,4 +1,4 @@
-"""One actionable daily issue comment, with permanent revision-bound numbers."""
+"""One news digest per day, with permanent revision-bound question and rollback numbers."""
 import argparse
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
@@ -200,7 +200,8 @@ def applied_lines(changes):
             label=table_cell(label).replace('@','@\u200b')
             before_value=value(row['old']);after_value=value(row['new'])
             if row['field']=='race_addition':
-                before_value='нет в календаре';after_value=table_cell(row['new']['row'].split('|')[9])+' · '+', '.join(str(s['km'])+' км' for s in row['new']['detail']['slots'])
+                before_value='нет в календаре' if row['old'] is None else 'есть в календаре'
+                after_value='снят после отката' if row['new'] is None else table_cell(row['new']['row'].split('|')[9])+' · '+', '.join(str(s['km'])+' км' for s in row['new']['detail']['slots'])
             if row['field']=='tariff_schedule':
                 before_value=str(len(row['old']))+' периодов';after_value=str(len(row['new']))+' периодов'
             if row['field']=='source_notes':
@@ -241,13 +242,13 @@ def scheduled_line(run):
     return f"{when} — **{label}**"+(f' ([запуск]({url}))' if url else '')
 
 
-def prepare(queue, before, day, *, applied=(), attention=(), failures=(), last_scheduled=None,
+def _prepare_numbered(queue, before, day, *, applied=(), attention=(), failures=(), last_scheduled=None,
             files=None, baselines=None, automatic=(), owner_changes=(), in_progress=()):
     from pilot.review_queue import FIELD_NAMES, safe_link, table_cell as raw_cell
     def table_cell(text):
         return raw_cell(text).replace('@', '@\u200b')
     state = fresh_state(before)
-    if day in state['days']:
+    if day in state['days'] and state['days'][day].get('body'):
         return state, state['days'][day]
     applied=unique_applied(applied)
     automatic_items={}
@@ -260,7 +261,7 @@ def prepare(queue, before, day, *, applied=(), attention=(), failures=(), last_s
             automatic_items[str(change['number'])]=deepcopy(change)
     all_questions, executor_items, documents = decision_inbox(queue,day,failures=failures,
         files=files,baselines=baselines,automatic=automatic,in_progress=in_progress)
-    limit=3 if queue.get('autopilot',{}).get('policy_version')==2 else 10
+    limit=max(0,3-len(queue.get('autopilot',{}).get('conflict_questions',[])[:3]))
     questions = all_questions[:limit]
     deferred = {r['id']:dict(revision=r['revision']) for r in all_questions[limit:]}
     # Source failures and unfinished bot checks belong to the executor, not the
@@ -340,7 +341,7 @@ def prepare(queue, before, day, *, applied=(), attention=(), failures=(), last_s
             snapshot['items'][str(number)] = dict(id=row['id'], revision=row['revision'])
         lines += ['']
         if deferred:
-            lines += [f'Ещё готовых правок в очереди — {len(deferred)}. В одной сводке не больше 10 вопросов; '
+            lines += [f'Ещё готовых правок в очереди — {len(deferred)}. В одной сводке не больше 3 вопросов; '
                       'остальные появятся в следующих сводках после свежей проверки.','']
         if not questions:
             lines += ['Новых вопросов к вам нет.', '']
@@ -358,6 +359,48 @@ def prepare(queue, before, day, *, applied=(), attention=(), failures=(), last_s
     for old in sorted(state['days'])[:-90]:
         del state['days'][old]
     return state, snapshot
+
+
+def prepare(queue,before,day,*,repo=None,**options):
+    """Keep exact question/rollback allocation; render only new snapshots as news."""
+    from pilot.daily_news import render,full_document
+    from datetime import date
+    date.fromisoformat(day)
+    if before and before.get('days',{}).get(day,{}).get('body'):
+        state=fresh_state(before)
+        return state,state['days'][day]
+    state,snapshot=_prepare_numbered(queue,before,day,**options)
+    snapshot['format_version']=3
+    snapshot['conflict_questions']=deepcopy(queue.get('autopilot',{}).get('conflict_questions',[])[:3])
+    snapshot['question_count']=len(snapshot['items'])+len(snapshot['conflict_questions'])
+    snapshot['source_alerts']=[deepcopy(a) for a in options.get('attention',[]) if isinstance(a,dict) and a.get('source_outage') and a.get('hours',0)>48]
+    # Preserve the already preflighted canonical question rows and permanent IDs.
+    question_rows=[line for line in snapshot['body'].splitlines() if line.startswith(('| № |','| --- |','| **'))]
+    meaningful=bool(snapshot['items'] or snapshot['conflict_questions'] or snapshot['applied'] or snapshot['source_alerts'])
+    if not meaningful:
+        snapshot['body']=''
+        return state,snapshot
+    details={}
+    if options.get('files'):
+        details=json.loads(options['files']['work/race_details.json'].lstrip('\ufeff'))
+    for row in snapshot['applied']:
+        detail=details.get(row['race'],{})
+        row['currently_unavailable']=bool(detail.get('cancelled') or detail.get('retiredRace'))
+        public=detail.get('regUrl')
+        if row['field']=='race_addition' and row['new']:public=row['new']['detail'].get('regUrl') or public
+        if public:row['public_url']=public
+    repo=repo or os.environ.get('GITHUB_REPOSITORY') or 'echernyshevskiy/zabegi-rossii-2027'
+    if snapshot['applied']:
+        snapshot['full_changes_path']='daily-changes/'+day+'.md'
+        snapshot['full_changes_text']=full_document(snapshot)
+        snapshot['full_changes_digest']=digest(snapshot['full_changes_text'])
+    body=render(snapshot,question_rows,repo)
+    if len(body)>47000:body=render(snapshot,question_rows,repo,detail_limit=5)
+    if len(body)>48000:body=render(snapshot,question_rows,repo,detail_limit=0)
+    if len(body)>48000:raise ValueError('Сводка не помещается в комментарий; публикация остановлена')
+    snapshot['snapshot_id']=digest({k:v for k,v in snapshot.items() if k not in ('body','snapshot_id')})
+    snapshot['body']=f"<!-- catalog-digest:{snapshot['snapshot_id']} -->\n\n"+body
+    return state,snapshot
 
 
 def resolve_numbers(queue, comment, state, posted, created_at):
@@ -386,7 +429,7 @@ def resolve_numbers(queue, comment, state, posted, created_at):
     return match.group(1).lower(), rows
 
 
-def recent_changes(repo, auto_state, owner_state, now, reported=None):
+def recent_changes(repo, auto_state, owner_state, now, reported=None,*,include_editorial=False,reported_editorial=()):
     """Read actual merges, not just prepared plans; include red pending auto PRs."""
     applied, attention = [], []
     since = now - timedelta(days=1)
@@ -395,7 +438,7 @@ def recent_changes(repo, auto_state, owner_state, now, reported=None):
         if origin!='automatic' and plan.get('merged_at') and not since<=timestamp(plan['merged_at'])<=now:return
         selected={r.get('id'):r for r in plan.get('selected',[])}
         for change in plan.get('changes',[]):
-            row=dict(change,url=url,origin=origin)
+            row=dict(change,url=url,origin=origin,merged_at=plan.get('merged_at'))
             if kind=='auto':
                 row.update(auto_key=key,change_digest=digest(change))
                 if automatic and reported is not None and digest([key,row['change_digest']]) in reported:continue
@@ -433,6 +476,11 @@ def recent_changes(repo, auto_state, owner_state, now, reported=None):
                 elif pr['state'] == 'OPEN' and any((s.get('conclusion') in {'FAILURE', 'CANCELLED', 'TIMED_OUT'}
                                                    or s.get('state') in {'FAILURE', 'ERROR'}) for s in pr.get('statusCheckRollup') or []):
                     attention.append(pr)
+    if include_editorial:
+        from pilot.daily_news import editorial_changes,editorial_key
+        covered={p['url'] for journal in (auto_state,owner_state) for p in journal.get('proposals',{}).values() if p.get('outcome')=='merged' and p.get('url')}
+        covered.update(r['url'] for r in applied)
+        applied.extend(r for r in editorial_changes(repo,now,covered) if editorial_key(r) not in reported_editorial)
     return unique_applied(applied),list({r['url']:r for r in attention}.values())
 
 
@@ -455,12 +503,16 @@ def main():
         if previous_digests is not None:
             posted_bodies={p['body'].replace('\r\n','\n').strip() for p in comments(args.repo) if trusted_comment(p)}
             reported=set(previous_digests.get('reported_automatic',[]))
+            editorial_reported=set(previous_digests.get('reported_editorial',[]))
             for snap in previous_digests.get('days',{}).values():
                 if snap.get('body','').replace('\r\n','\n').strip() in posted_bodies:
                     reported.update(digest([c['auto_key'],c['change_digest']]) for c in snap.get('automatic_items',{}).values())
+                    from pilot.daily_news import editorial_key
+                    editorial_reported.update(editorial_key(c) for c in snap.get('applied',[]) if c.get('origin') in ('manual','unconfirmed'))
             previous_digests['reported_automatic']=sorted(reported)
-        else:reported=set()
-        applied, attention = recent_changes(args.repo, read('auto-state.json', {}), owner_state, now,reported=reported)
+            previous_digests['reported_editorial']=sorted(editorial_reported)
+        else:reported=set();editorial_reported=set()
+        applied, attention = recent_changes(args.repo, read('auto-state.json', {}), owner_state, now,reported=reported,include_editorial=True,reported_editorial=editorial_reported)
         (folder / 'owner-state.json').write_text(json.dumps(owner_state, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
         attention += [dict(a,source_outage=True) for a in read('tier-health.json',{}).get('alerts',[])]
         last_run=last_scheduled_run(args.repo)
@@ -468,7 +520,7 @@ def main():
         files, baselines = base_data('HEAD')
         preview = read('auto-preview.json', {})
         state, snapshot = prepare(read('review-state.json', {}), previous_digests,
-            report['day'], applied=applied, attention=attention,
+            report['day'],repo=args.repo, applied=applied, attention=attention,
             failures=sorted(r['url'] for r in report['sources'] if 'error' in r),
             last_scheduled=last_run,
             files=files, baselines=baselines, automatic=preview.get('automatic', []),
@@ -481,6 +533,13 @@ def main():
             encoding='utf-8')
         (folder / 'daily-digests.json').write_text(json.dumps(state, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
         (folder / 'daily-digest.md').write_text(snapshot['body'], encoding='utf-8')
+        if snapshot.get('format_version')==3 and snapshot.get('full_changes_path'):
+            from pilot.daily_news import full_document
+            full=full_document(snapshot)
+            if digest(full)!=snapshot['full_changes_digest']:raise ValueError('Полный список правок изменился')
+            if snapshot['full_changes_path']!='daily-changes/'+snapshot['day']+'.md':raise ValueError('Неверный путь полного списка')
+            path=folder/snapshot['full_changes_path'];path.parent.mkdir(parents=True,exist_ok=True)
+            path.write_text(full,encoding='utf-8')
     elif args.mode == 'publish':
         state = read('daily-digests.json', {})
         snapshot = state.get('days', {}).get(moscow_day(datetime.now(timezone.utc).isoformat()).isoformat(), {})
@@ -493,10 +552,12 @@ def main():
             if trusted_comment(row) and MARKER.search(row['body']) and moscow_day(row['created_at']).isoformat() == day:
                 print('Сводка за сегодня уже опубликована.')
                 return
+        from pilot.daily_news import verify_full_changes
+        verify_full_changes(snapshot,lambda path:command('git','show','FETCH_HEAD:'+path))
         issue = api(f'repos/{args.repo}/issues/{ISSUE}')
         if issue['state'] != 'open' or '<!-- catalog-review -->' not in (issue.get('body') or ''):
             raise ValueError('Не подтверждена постоянная задача сводки')
-        text = ('<!-- catalog-review -->\n\nЕжедневная сводка и решения по календарю. '
+        text = ('<!-- catalog-review -->\n\nНовости календаря: новые старты, открытия регистрации и автоматические изменения. Номера автоматических правок поддерживают `откатить 3, 5`. '
                 'После сводки отвечайте `принять 1, 3` или `отклонить 2` с её номерами. '
                 'Бот перепроверит источники и предложит решение вместе с изменениями одним PR. '
                 'Полные ID из очереди также работают.\n\n'

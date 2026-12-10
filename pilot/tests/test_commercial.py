@@ -144,7 +144,7 @@ class Publication(unittest.TestCase):
         from pilot.daily_digest import prepare
         alert=dict(source_outage=True,race='Крупный старт',hours=49,url='https://example.org/event')
         state,snap=prepare(dict(entries={},autopilot=dict(policy_version=2)),None,'2026-12-10',attention=[alert])
-        self.assertIn('Сбои источников уровня А',snap['body']);self.assertFalse(snap['items']);self.assertNotIn('Ждёт вашего решения',snap['body'])
+        self.assertIn('Сбой источника уровня А',snap['body']);self.assertFalse(snap['items']);self.assertNotIn('Ждёт вашего решения',snap['body'])
 
     def test_old_health_is_not_reported_as_fresh_next_week(self):
         t=TierHealth();state=health.update(t.report(),B,now=NOW)

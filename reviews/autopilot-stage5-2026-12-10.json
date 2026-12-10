@@ -1,0 +1,80 @@
+{
+  "base": "4f657f20f1d817f300369b4d7f367e5c4dd0cab9",
+  "queue_sha": "349eb16a083335112e40f928c4c874aa29884503",
+  "as_of": "2026-12-10T18:30:28.051341+00:00",
+  "method": "Actual merged bot/owner journals plus first-parent main data history; read-only preparation, no issue or service-branch writes.",
+  "applied": 21,
+  "automatic": 1,
+  "editorial": 10,
+  "news_count": 10,
+  "questions": 0,
+  "pending": 40,
+  "price_readers": 113,
+  "races": 160,
+  "weekly_metrics": {
+    "as_of": "2026-12-10T18:25:52.945341+00:00",
+    "previous_as_of": null,
+    "rows": [
+      {
+        "key": "questions",
+        "title": "Опубликованных вопросов в день, максимум",
+        "target": "≤3, обычно 0",
+        "unit": "",
+        "value": 0,
+        "previous": 0,
+        "delta": 0
+      },
+      {
+        "key": "auto_share",
+        "title": "Изменений без ручной работы за полную неделю",
+        "target": "≥80%",
+        "unit": "%",
+        "value": 0.0,
+        "previous": null,
+        "delta": null
+      },
+      {
+        "key": "tier_fresh",
+        "title": "Уровень А: все взрослые цены и регистрация не старше 3 суток",
+        "target": "≥95%",
+        "unit": "%",
+        "value": null,
+        "previous": null,
+        "delta": null
+      },
+      {
+        "key": "price_coverage",
+        "title": "Настроенное автоматическое чтение цен",
+        "target": "≥70%",
+        "unit": "%",
+        "value": 70.6,
+        "previous": null,
+        "delta": null
+      },
+      {
+        "key": "executor_pending",
+        "title": "Очередь исполнителя, включая отложенное",
+        "target": "≤30",
+        "unit": "",
+        "value": 37,
+        "previous": null,
+        "delta": null
+      },
+      {
+        "key": "review_minutes",
+        "title": "Максимум учтённого ручного разбора на старт",
+        "target": "≤15 мин",
+        "unit": " мин",
+        "value": null,
+        "previous": null,
+        "delta": null
+      }
+    ],
+    "recorded_reviews": 0,
+    "missing_history": true,
+    "historical_period": [
+      "2026-11-30T00:00:00+03:00",
+      "2026-12-07T00:00:00+03:00"
+    ]
+  }
+}

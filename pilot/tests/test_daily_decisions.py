@@ -79,7 +79,7 @@ class DigestTests(unittest.TestCase):
         q = queue(row())
         _, s = prepare_digest(q, None, DAY, failures=['https://unavailable.example'], last_scheduled='2026-12-08T01:17:00Z')
         for text in ['| **1** |', 'Проверочный забег', '| 1000 | 1200 |', 'https://example.org/registration',
-                     'рекомендация |', 'принять', '04:17 МСК', 'сбоев источников — 1',
+                     'рекомендация |', 'принять',
                      'Принять', 'Отклонить', 'Рекомендация — подсказка']:
             self.assertIn(text, s['body'])
         self.assertNotIn('1:price_rub:10', s['body'])
@@ -281,7 +281,7 @@ class DigestTests(unittest.TestCase):
         _, s = prepare_digest(queue(), None, DAY, applied=[dict(race='Старт', field='price_rub', old=1000,
                             new=1200, url='https://github.com/owner/repo/pull/1')],
                              attention=[{'url':'https://github.com/owner/repo/pull/2'}])
-        self.assertIn('1000 → 1200', s['body'])
+        self.assertIn('1000 ₽ → 1200 ₽', s['body'])
         self.assertNotIn('Требует внимания', s['body'])
         self.assertNotIn('Ответьте', s['body'])
 

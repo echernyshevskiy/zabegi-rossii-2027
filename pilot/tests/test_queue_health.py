@@ -30,14 +30,14 @@ def sample(day='2026-12-22',**update):
 
 
 class DailyPortionTests(unittest.TestCase):
-    def test_at_most_ten_earliest_real_applicable_questions_and_no_numbers_for_deferred(self):
+    def test_at_most_three_earliest_real_applicable_questions_and_no_numbers_for_deferred(self):
         q,files,bases=many()
         state,s=daily.prepare(q,None,DAY,files=files,baselines=bases)
-        self.assertEqual((len(s['items']),s['ready_count'],len(s['deferred_items'])),(10,17,7))
-        self.assertEqual([x['id'] for x in s['items'].values()],[f'{i}:price_rub:10' for i in range(1,11)])
-        self.assertEqual(state['next_number'],11)
-        self.assertEqual(len(state['numbers']),10)
-        self.assertIn('Ещё готовых правок в очереди — 7',s['body'])
+        self.assertEqual((len(s['items']),s['ready_count'],len(s['deferred_items'])),(3,17,14))
+        self.assertEqual([x['id'] for x in s['items'].values()],[f'{i}:price_rub:10' for i in range(1,4)])
+        self.assertEqual(state['next_number'],4)
+        self.assertEqual(len(state['numbers']),3)
+        self.assertIn('Остальные 14 готовых вопросов отложены',s['body'])
         self.assertFalse(set(s['deferred_items']) & set(s['executor_items']))
         # An immutable, already published day must never be re-limited/reworded.
         old=deepcopy(state);old['days'][DAY]['body']='historical 25 questions'
@@ -50,8 +50,8 @@ class DailyPortionTests(unittest.TestCase):
         for r in q['entries'].values():
             for proof in r['observations']:proof['checked_at']='2026-12-09T09:00:00Z'
         state,s=daily.prepare(q,state,'2026-12-09',files=files,baselines=bases)
-        self.assertEqual(list(s['items']),[str(n) for n in range(11,18)])
-        self.assertEqual(s['deferred_items'],{})
+        self.assertEqual(list(s['items']),[str(n) for n in range(4,7)])
+        self.assertEqual(len(s['deferred_items']),11)
 
 
 class HealthTests(unittest.TestCase):
