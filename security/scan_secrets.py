@@ -26,12 +26,23 @@ def main():
     with tempfile.TemporaryDirectory() as directory:
         temporary = Path(directory)
         probe = temporary / 'probe'
-        probe.mkdir()
+        (probe / 'pilot/tests').mkdir(parents=True)
         fake_token = 'ghp_' + hashlib.sha256(b'nonfunctional-security-negative-control').hexdigest()[:36]
-        (probe / 'example.txt').write_text('token = "' + fake_token + '"', encoding='utf-8')
+        (probe / 'pilot/tests/test_course_identity.py').write_text('token = "' + fake_token + '"', encoding='utf-8')
         result, findings = scan('dir', probe, temporary / 'probe.json')
         if result != 1 or not findings:
             raise RuntimeError('Secret scanner negative control was not detected')
+        subprocess.run(['git', 'init', '-q', str(probe)], check=True)
+        def commit(message):
+            subprocess.run(['git', '-C', str(probe), 'add', '.'], check=True)
+            subprocess.run(['git', '-C', str(probe), '-c', 'user.name=Security control',
+                            '-c', 'user.email=security-control@example.invalid', 'commit', '-q', '-m', message], check=True)
+        commit('Add synthetic control')
+        (probe / 'pilot/tests/test_course_identity.py').write_text('# removed\n', encoding='utf-8')
+        commit('Remove synthetic control')
+        result, findings = scan('git', probe, temporary / 'history.json', '--log-opts=--all')
+        if result != 1 or not findings:
+            raise RuntimeError('Added-then-removed secret was not detected in history')
         snapshot = temporary / 'snapshot'
         snapshot.mkdir()
         archive = temporary / 'snapshot.tar'

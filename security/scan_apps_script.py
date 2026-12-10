@@ -3,6 +3,7 @@ import csv
 import hashlib
 import json
 import os
+import shutil
 from pathlib import Path
 import subprocess
 import tempfile
@@ -31,6 +32,7 @@ def main():
         raise RuntimeError('No Apps Script files found')
     environment = dict(os.environ, LGTM_INDEX_FILETYPES='.gs:JS')
     run('pack', 'install', PACK)
+    shutil.copyfile(PACK / 'codeql-pack.lock.yml', output / 'codeql-pack.lock.yml')
     with tempfile.TemporaryDirectory() as directory:
         temporary = Path(directory)
         probe = temporary / 'probe'

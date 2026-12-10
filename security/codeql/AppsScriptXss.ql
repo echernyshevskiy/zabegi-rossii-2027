@@ -13,9 +13,14 @@ import javascript
 
 module AppsScriptConfig implements DataFlow::ConfigSig {
   predicate isSource(DataFlow::Node node) {
-    exists(Function handler |
+    exists(Function handler, DataFlow::SourceNode request |
       handler.getName() = ["doGet", "doPost"] and
-      node.asParameter() = handler.getParameter(0)
+      request = DataFlow::parameterNode(handler.getParameter(0)) and
+      (
+        node = request.getAPropertyRead(["parameter", "parameters"]).getAPropertyRead()
+        or node = request.getAPropertyRead("postData").getAPropertyRead("contents")
+        or node = request.getAPropertyRead("queryString")
+      )
     )
   }
 

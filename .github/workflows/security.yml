@@ -37,8 +37,9 @@ jobs:
           PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: python security/scan_secrets.py
       - name: Audit Python dependencies
-        run: |
-          python -m pip_audit -r requirements-pilot.txt -r requirements-fonts.txt -r requirements-security.txt
+        env:
+          SECURITY_OUTPUT: ${{ runner.temp }}/security-results
+        run: python security/audit_dependencies.py
       - name: Analyze original Apps Script files with CodeQL
         env:
           SECURITY_OUTPUT: ${{ runner.temp }}/security-results
