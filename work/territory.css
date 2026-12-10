@@ -87,7 +87,7 @@ button:disabled { opacity: .58; cursor: default; }
 }
 .mast-mark img { display: block; width: 23px; height: auto; }
 .mast-tagline { color: var(--muted); font-size: .8rem; }
-.mast-tagline a { display: inline-flex; align-items: center; min-height: 44px; vertical-align: middle; }
+.mast-tagline a { display: inline-flex; align-items: center; min-height: 44px; vertical-align: baseline; }
 .mast-about {
   display: inline-flex;
   align-items: center;

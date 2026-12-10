@@ -194,7 +194,7 @@ __PROPOSAL_FORM__
 <footer id="about" class="site-footer" aria-labelledby="about-title">
   <div class="wrap site-footer-inner">
     <div class="site-footer-community">
-      <h2 id="about-title">О нас</h2>
+      <h2 id="about-title" tabindex="-1">О нас</h2>
       <p>Мы — беговое сообщество Power of Running для людей, влюблённых в активный образ жизни, бег и путешествия.</p>
       <p>Участие в марафонах и забегах, в том числе за пределами России, — одна из целей, ради которых было создано сообщество, но не главная. Бег для нас больше, чем просто физическая нагрузка. Это ключ к свободе, новым знакомствам, впечатлениям и бесконечным возможностям тревел-спорта.</p>
       <a class="site-footer-join" href="https://t.me/power_of_running" target="_blank" rel="noopener noreferrer">Вступить в Telegram<span class="sr-only"> (новая вкладка)</span></a>
@@ -865,6 +865,15 @@ backToTop.onclick=()=>{
   get('page-title').focus({preventScroll:true});
   get('page-top').scrollIntoView({block:'start'});
 };
+const aboutLink=document.querySelector('.mast-about');
+aboutLink.addEventListener('click',event=>{
+  if (event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey) return;
+  event.preventDefault();
+  if (location.hash!=='#about') history.pushState(null,'','#about');
+  get('about-title').focus({preventScroll:true});
+  // Avoid relying on smooth fragment scrolling while the mobile scroll area resizes.
+  get('about').scrollIntoView({block:'start',behavior:'instant'});
+});
 const topObserver=new IntersectionObserver(([entry])=>{backToTop.hidden=entry.isIntersecting;});
 topObserver.observe(get('page-top'));
 setInterval(updateRegistrationClock,15000);
