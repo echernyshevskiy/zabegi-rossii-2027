@@ -2,20 +2,20 @@
 
 Подтверждение основных фактов не означает добавление в каталог или подтверждение регистрации, цены и времени.
 
-Запросов: 10. Статусы: cached: 33, children_only: 4, confirmed_core: 7, deferred: 27, needs_adapter: 193, needs_review: 3
+Запросов: 10. Статусы: cached: 40, children_only: 4, confirmed_core: 6, date_conflict: 1, deferred: 20, needs_adapter: 193, needs_review: 3
 
 | Кандидат / ID | Результат | Первоисточник |
 |---|---|---|
-| discovery:c970d9510ab127fe422b | needs_review · Primary city does not match candidate | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=djeirah2027) |
-| Качкарский мар 2027 · 2027-09-26, 2027-09-26 · Оренбург | confirmed_core | [Источник](https://racetime.online/orenburg/KachkarskiyMar2027) |
-| MANSTAR СИРИУС 2027 · 2027-10-01, 2027-10-01 · Сириус (Сочи) | confirmed_core | [Источник](https://iron-star.com/event/manstar-sirius-2027) |
-| IRONLADY СИРИУС 2027 · 2027-10-01, 2027-10-01 · Сириус (Сочи) | confirmed_core | [Источник](https://iron-star.com/event/ironlady-sirius-2027) |
-| Трейлфест Минводы 2027 · 2027-10-09, 2027-10-09 · гора Змейка, Минеральные Воды | confirmed_core | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TreylfestMinvody2027) |
-| Кросс Гребени · 2027-10-17, 2027-10-17 · Оренбург | confirmed_core | [Источник](https://racetime.online/orenburg/Grebeni2027) |
-| discovery:67fd224cfffba10c59e2 | needs_review · Primary event name does not match candidate | [Источник](https://racetime.online/ti/RostovSotka2027) |
-| discovery:0a37e68c6f27c7759fd1 | needs_review · RussiaRunning dates are outside the explicit 2027 season | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IIIpolumarafonRusskiySever) |
-| 88 Пробег-Марафон &quot;Покровские Пруды - Рождество 2027&quot; 06.01.2027 · 2027-01-06, 2027-01-06 · г. Москва, Ленинградское шоссе дом 25 а стр 24 | confirmed_core | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=88ProbegMarafonPokrovskiePrudyRozhdestvo202706012027) |
-| ЛОСЬ. ТРЕЙЛ 2027 · 2027-01-09, 2027-01-09 · Калуга | confirmed_core | [Источник](https://racetime.online/Kaluga_beg/losi2027) |
+| 181 Пробег-Марафон &quot;Битцевская Прямая - Рождество 2027&quot; 10.01.2027 · 2027-01-10, 2027-01-10 · г. Москва, Миклухо-Маклая, дом 44, Островитянова 53 | confirmed_core | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=181ProbegMarafonBittsevskayaPryamayaRozhdestvo202710012027) |
+| discovery:7ec72e8fec8523928c75 | needs_review · Primary city does not match candidate | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=56ylegkoatleticheskiyprobegPulkovoPushkin) |
+| Пробег &quot;Крещенские морозы&quot; · 2027-01-19, 2027-01-19 · Ростов-на-Дону | confirmed_core | [Источник](https://racetime.online/ti/Morozy2027) |
+| ВОСТОЧНЫЙ ГОРОСКОП _ ГОД КОЗЫ · 2027-02-06, 2027-02-06 · Москва, Перовский сквер | confirmed_core | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=GODKOZY) |
+| О-трейл ЭСТАФЕТА ПОКОЛЕНИЙ 2027 · 2027-02-20, 2027-02-20 · г. Лермонтов | confirmed_core | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027) |
+| discovery:613944c27d53fb74f47f | needs_review · Primary event name does not match candidate | [Источник](https://racetime.online/ti/Oficermarathon2027) |
+| АРКТИЧЕСКИЙ МАРАФОН · 2027-02-27, 2027-02-27 · г. Архангельск, Набережная Северной Двины | confirmed_core | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IVAKTIChESKIYZABEG) |
+| 3-й Ростовский полумарафон-гандикап · 2027-03-14, 2027-03-14 · Ростов-на-Дону | confirmed_core | [Источник](https://racetime.online/ti/PMgandicap2027) |
+| discovery:846d090e898bc6dab77e | needs_review · Primary city does not match candidate | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Simferopolskiypolumarafon2027) |
+| ТРЕЙЛФЕСТ ЮЖНЫЙ СЛОН 2027 · 2027-03-27, 2027-03-28 · Ставропольский край, г. Железноводск | date_conflict · В календаре-источнике: 2027-03-28 | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST) |
 | ЗаБег.РФ · Иркутск · 2027-05-22, 2027-05-22 · Иркутск | cached | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
 | ЗаБег.РФ · Хабаровск · 2027-05-22, 2027-05-22 · Хабаровск | cached | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
 | ЗаБег.РФ · Тверь · 2027-05-22, 2027-05-22 · Тверь | cached | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
@@ -49,12 +49,24 @@
 | MANSTAR ЗАВИДОВО 2027 · 2027-08-28, 2027-08-28 · Завидово | cached | [Источник](https://iron-star.com/event/manstar-zavidovo-2027) |
 | IRONLADY ЗАВИДОВО 2027 · 2027-08-28, 2027-08-28 · Завидово | cached | [Источник](https://iron-star.com/event/ironlady-zavidovo-2027) |
 | Альфа-Банк Донской марафон · 2027-09-19, 2027-09-19 · Ростов-на-Дону | cached | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Donskoymarafon2026) |
+| 88 Пробег-Марафон &quot;Покровские Пруды - Рождество 2027&quot; 06.01.2027 · 2027-01-06, 2027-01-06 · г. Москва, Ленинградское шоссе дом 25 а стр 24 | cached | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=88ProbegMarafonPokrovskiePrudyRozhdestvo202706012027) |
+| ЛОСЬ. ТРЕЙЛ 2027 · 2027-01-09, 2027-01-09 · Калуга | cached | [Источник](https://racetime.online/Kaluga_beg/losi2027) |
+| Качкарский мар 2027 · 2027-09-26, 2027-09-26 · Оренбург | cached | [Источник](https://racetime.online/orenburg/KachkarskiyMar2027) |
+| MANSTAR СИРИУС 2027 · 2027-10-01, 2027-10-01 · Сириус (Сочи) | cached | [Источник](https://iron-star.com/event/manstar-sirius-2027) |
+| IRONLADY СИРИУС 2027 · 2027-10-01, 2027-10-01 · Сириус (Сочи) | cached | [Источник](https://iron-star.com/event/ironlady-sirius-2027) |
+| Трейлфест Минводы 2027 · 2027-10-09, 2027-10-09 · гора Змейка, Минеральные Воды | cached | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TreylfestMinvody2027) |
+| Кросс Гребени · 2027-10-17, 2027-10-17 · Оренбург | cached | [Источник](https://racetime.online/orenburg/Grebeni2027) |
 
 Найдены ссылки на положения. Содержание и сезон документов этим этапом не подтверждены:
 
 - [Документ 1](https://reg.russiarunning.com/file/1b25020b-b38d-4b9d-90bb-cee6b356b7e5/2025%20%D0%94%D0%BE%D0%BD%D1%81%D0%BA%D0%BE%D0%B9%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD.docx/download)
 - [Документ 2](https://reg.russiarunning.com/file/51b0be32-3184-4920-94d8-7c7c57983ed5/88%20%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B5%20%D0%9F%D1%80%D1%83%D0%B4%D1%8B%2006.01.2027%20rr.pdf/download)
 - [Документ 3](https://reg.russiarunning.com/file/7288627d-b7b0-40f1-8531-a8ddcbfd5905/2026_11_16_%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A2%D1%80%D0%B5%D0%B8%CC%86%D0%BB%D1%84%D0%B5%D1%81%D1%82_%D0%9C%D0%B8%D0%BD%D0%92%D0%BE%D0%B4%D1%8B_27.pdf/download)
-- [Документ 4](https://reg.russiarunning.com/file/75b4928f-fe18-41cf-b87c-b50b575bf0d6/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%9A%D0%BE%D0%BB%D1%8B%D0%B2%D0%B0%D0%BD%D1%8C%20%D1%82%D1%80%D0%B5%D0%B9%D0%BB%202027.docx/download)
-- [Документ 5](https://reg.russiarunning.com/file/a27317f6-5b18-402c-af82-48c8b12a7dd4/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%91%D0%93_2027.pdf/download)
-- [Документ 6](https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx)
+- [Документ 4](https://reg.russiarunning.com/file/7511c571-3b56-4ac6-81c0-739863e17c72/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%AE%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%A1%D0%BB%D0%BE%D0%BD%20%D0%A4%D0%B5%D1%81%D1%82%202027.pdf/download)
+- [Документ 5](https://reg.russiarunning.com/file/75b4928f-fe18-41cf-b87c-b50b575bf0d6/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%9A%D0%BE%D0%BB%D1%8B%D0%B2%D0%B0%D0%BD%D1%8C%20%D1%82%D1%80%D0%B5%D0%B9%D0%BB%202027.docx/download)
+- [Документ 6](https://reg.russiarunning.com/file/a27317f6-5b18-402c-af82-48c8b12a7dd4/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%91%D0%93_2027.pdf/download)
+- [Документ 7](https://reg.russiarunning.com/file/ba324824-e588-4805-b4cd-7bcef704ef88/181%20%D0%B1%D0%B8%D1%82%D1%86%D0%B5%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BF%D1%80%D1%8F%D0%BC%D0%B0%D1%8F%2010.01.2027%20rr.pdf/download)
+- [Документ 8](https://reg.russiarunning.com/file/c769c470-87db-46dd-b2ec-1968884598d7/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%AD%D1%81%D1%82%D0%B0%D1%84%D0%B5%D1%82%D0%B0%20%D0%BF%D0%BE%D0%BA%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D0%B9%202027.pdf/download)
+- [Документ 9](https://reg.russiarunning.com/file/df678802-44aa-4b2b-b80f-8060bb1f7bdf/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_141%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_6%20%D1%84%D0%B5%D0%B2%D1%80%D0%B0%D0%BB%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%93%D0%9E%D0%94%20%D0%9A%D0%9E%D0%97%D0%AB.doc/download)
+- [Документ 10](https://reg.russiarunning.com/file/eafda08c-636b-4e37-b05f-e9b24d70dc66/%D0%90%D1%80%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%202027.docx/download)
+- [Документ 11](https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx)
