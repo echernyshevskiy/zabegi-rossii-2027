@@ -18,6 +18,7 @@ POLICY = ('pilot/source_registry.json', 'pilot/document_schedules.json', 'pilot/
           'pilot/catalog_patch.py', 'pilot/review_commands.py', 'pilot/owner_decisions.py', 'pilot/course_additions.py',
           'pilot/autopilot.py','pilot/autopilot_data.py','pilot/rollback.py',
           'pilot/commercial.py','pilot/commercial_sources.json','pilot/tier_monitor.py',
+          'pilot/document_facts.py','pilot/executor_review.py',
           'pilot/new_races.py','pilot/candidate_cards.py','pilot/new_race_commands.py','pilot/new_race_rules.json',
           'work/organizer_data.py','work/organizers.json','pilot/organizer_priorities.json')
 

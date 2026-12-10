@@ -216,6 +216,9 @@ def render(snapshot):
         '**Документы — для исполнителя, ответа владельца не требуют**','',
         'Это список на следующий разбор исполнителем, а не обещание автоматического разбора агентом. '
         'Владельцу выносятся только конкретные подтверждённые правки календаря.','']
+    if 'executor_documents' in snapshot:
+        work=snapshot['executor_documents']
+        lines += [f"Документы исполнителю: {len(work)}; отложено: {sum(bool(r.get('review_after')) and not r.get('due',True) for r in work)}. На старт — 15 минут, затем отсрочка на неделю. Это не вопросы владельцу.",'']
     if snapshot.get('price_readers'):
         p=snapshot['price_readers']
         lines += [f"Настроенное чтение цен: **{p['covered']}/{p['total']} ({p['percent']}%)**; цель — 70%. Это наличие читателя, не число свежих подтверждённых цен.",'']
@@ -332,6 +335,10 @@ def collect(repo, now):
     baselines=load_baselines();covered=len({s.race for s in configured_sources(baselines) if 'price_rub' in s.checks})
     snapshot['price_readers']=dict(covered=covered,total=len(baselines),percent=round(100*covered/len(baselines),1))
     snapshot['tier_health']=tier
+    work=queue.get('executor_documents',[])
+    if 'executor_documents' in queue:snapshot['executor_documents']=work
+    existing={d['race'] for d in snapshot['documents']}
+    snapshot['documents'].extend(dict(race=r['race'],subject=r['subject']+((' · отложено до '+r['review_after']) if r.get('review_after') else ''),urls=r['urls']) for r in work if r['race'] not in existing)
     snapshot['new_races_count']=sum(e.get('disposition')=='weekly' for e in new.get('entries',{}).values())
     snapshot['body']=render(snapshot);snapshot['signature']=digest(snapshot)
     return snapshot

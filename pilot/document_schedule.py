@@ -32,7 +32,7 @@ def definitions(baselines):
 
 
 def observations(report):
-    return [*report['sources'],*report.get('document_schedules',[])]
+    return [*report['sources'],*report.get('document_schedules',[]),*report.get('document_facts',[])]
 
 
 def dates(value):

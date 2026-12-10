@@ -376,6 +376,8 @@ def update_queue(report, baselines, previous, decisions):
     configured = {source.key: source for source in configured_sources(baselines)}
     from pilot.document_schedule import definitions,observations
     configured.update({s.key:s for s in definitions(baselines)})
+    from pilot.document_facts import definitions as fact_definitions
+    configured.update({s.key:s for s in fact_definitions(report,baselines)})
     revisions = document_revisions(report, configured, previous.get('document_revisions', {}))
     verified = {int(key) for key, document in reviewed_regulations().items() if revisions.get(key) == document['sha256']}
     groups = review_entries(report, baselines, configured, verified, entries, decisions)
