@@ -56,7 +56,8 @@ CodeQL CLI 2.27.6 запускается с `LGTM_INDEX_FILETYPES=.gs:JS`. Ис�
 
 - `apps-script-coverage.json`: SHA коммита, перечень/хеши исходников и доказанный AST;
 - `apps-script.sarif`: результаты CodeQL с исходными путями/строками;
-- `codeql-pack.lock.yml`: разрешённые версии библиотек дополнительного запроса;
+- `codeql-pack.lock.yml`: lockfile запроса; при библиотеках из bundle список
+  дополнительных загрузок пуст, версия `javascript-all` 3.0.2 задана в `qlpack.yml`;
 - `dependency-audit.json`: результат аудита зависимостей.
 
 Действующий CodeQL default setup для Python, JS/HTML и Actions остаётся включённым.
