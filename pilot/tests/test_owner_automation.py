@@ -102,10 +102,10 @@ class OwnerAutomationTests(unittest.TestCase):
             report=generate(Path(folder)/'OWNER-AUTOMATION.md',enabled='on')
         actual={g['name']:sorted(r['id'] for r in g['races']) for g in report['organizers'] if g['name']!='Не указан'}
         self.assertEqual(actual,{r['name']:r['race_ids'] for r in expected['organizers']})
-        self.assertEqual(len(actual),76)
-        missing=next(g for g in report['organizers'] if g['name']=='Не указан')
-        self.assertEqual(len(missing['races']),3)
-        self.assertFalse(missing['tier'])
+        missing=[g for g in report['organizers'] if g['name']=='Не указан']
+        self.assertEqual(sorted(r['id'] for g in missing for r in g['races']),
+                         sorted(r['id'] for r in expected['missing_organizer']))
+        self.assertTrue(all(not g['tier'] for g in missing))
 
     def test_weekly_report_pr_cannot_merge_or_modify_catalogue(self):
         workflow=(Path(__file__).parents[2]/'.github/workflows/owner-automation-report.yml').read_text(encoding='utf-8')

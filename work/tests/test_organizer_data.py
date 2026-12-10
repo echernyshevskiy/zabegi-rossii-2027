@@ -1,6 +1,4 @@
 from copy import deepcopy
-import json
-from pathlib import Path
 import unittest
 
 from work.organizer_data import OrganizerRegistry, statistics
@@ -51,23 +49,42 @@ class OrganizerTests(unittest.TestCase):
         self.assertEqual(record['detail'],original['detail'])
         self.assertIn('AUT',record['orgAliases'])
 
-    def test_catalogue_statistics_match_unique_race_memberships_and_missing_data(self):
-        registry=OrganizerRegistry.load();root=Path(__file__).resolve().parents[1]
-        details=json.loads((root/'race_details.json').read_text(encoding='utf-8-sig'));records=[]
-        for line in (root/'races.txt').read_text(encoding='utf-8-sig').splitlines():
-            if not line or line.startswith('#'):continue
-            row=line.split('|');r=dict(id=int(row[0]),name=row[8],org=details.get(row[8],{}).get('organizer',row[10]));registry.apply(r);records.append(r)
+    def test_statistics_match_unique_race_memberships_shares_and_missing_data(self):
+        registry=OrganizerRegistry(dict(version=1,organizers=[
+            dict(id='one',name='One Team',aliases=['Brand','Legal Name']),
+            dict(id='partner',name='Partner',aliases=[]),
+        ]))
+        records=[dict(id=10,name='First',org='Brand / Legal Name'),
+                 dict(id=20,name='Joint',org='One Team / Partner'),
+                 dict(id=30,name='Unknown',org='Unknown Team'),
+                 dict(id=40,name='Missing',org=''),
+                 dict(id=50,name='Also missing')]
+        for record in records:registry.apply(record)
         result=statistics(records);teams={r['name']:r for r in result['organizers']}
-        self.assertEqual(result['total_races'],len(records))
-        self.assertEqual(teams['Altai Ultra-Trail']['race_ids'],[15,35,65,66,71,78])
-        self.assertEqual(teams['CITY RUN']['count'],3)
-        self.assertEqual(teams['IRONSTAR']['count'],4)
-        self.assertEqual(teams['Марий Форест RUN']['count'],2)
-        self.assertEqual(teams['Wild Trail']['share_percent'],7.5)
-        self.assertEqual(len(result['missing_organizer']),3)
-        self.assertEqual(teams['Красмарафон']['count'],6)
-        self.assertEqual(teams['Лига Героев']['count'],4)
+        self.assertEqual(result['total_races'],5)
+        self.assertEqual(result['total_organizers'],3)
+        self.assertEqual(teams['One Team']['race_ids'],[10,20])
+        self.assertEqual(teams['One Team']['count'],2)
+        self.assertEqual(teams['One Team']['share_percent'],40)
+        self.assertEqual(teams['Partner']['race_ids'],[20])
+        self.assertEqual(teams['Partner']['count'],1)
+        self.assertEqual(teams['Partner']['share_percent'],20)
+        self.assertEqual(teams['Unknown Team']['race_ids'],[30])
+        self.assertEqual(result['missing_organizer'],[
+            dict(id=40,name='Missing'),dict(id=50,name='Also missing')])
         self.assertTrue(all(len(r['race_ids'])==r['count'] for r in result['organizers']))
+
+        # Adding a valid race must update both the count and its denominator.
+        added=dict(id=60,name='New race',org='Legal Name')
+        registry.apply(added)
+        grown=statistics(records+[added])
+        teams={r['name']:r for r in grown['organizers']}
+        self.assertEqual(grown['total_races'],6)
+        self.assertEqual(teams['One Team']['race_ids'],[10,20,60])
+        self.assertEqual(teams['One Team']['count'],3)
+        self.assertEqual(teams['One Team']['share_percent'],50)
+        self.assertEqual(teams['Partner']['share_percent'],16.667)
+        self.assertEqual(grown['missing_organizer'],result['missing_organizer'])
 
     def test_statistics_reject_duplicate_races(self):
         with self.assertRaises(ValueError):statistics([dict(id=1,name='One'),dict(id=1,name='One')])
