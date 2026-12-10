@@ -455,3 +455,43 @@ class DocumentControls(TestCase):
             first=self.run_monitor(self.report([self.url,new]));self.calls=[]
             second=self.run_monitor(self.report([self.url,new],stamp='2026-12-07T10:00:00Z'),first)
         self.assertEqual(self.calls,[new]);self.assertIn(self.url,second['races']['900']['last_good'])
+
+    def test_pinned_identity_without_schedule_requires_exact_document_edition_and_valid_season(self):
+        from hashlib import sha256
+        from pilot.check_sources import SOURCE_REGISTRY
+        text='Положение. 86 забег «А ПОБЕГАТЬ?» в Перовском сквере, 7 января 2027 года. '+('Правила участия. '*10)
+        raw=text.encode();self.responses[self.url]=raw
+        rule=dict(url=self.url,sha256=sha256(raw).hexdigest(),alias='86 забег «А ПОБЕГАТЬ?» в Перовском сквере')
+        with patch.dict(SOURCE_REGISTRY,document_identity={'900':{'documents':[rule]}}):
+            first=self.run_monitor(self.report());info=first['races']['900']['latest'][self.url]
+            self.assertEqual(info['validation'],'valid');self.assertTrue(info['identity_reviewed'])
+            self.assertNotIn('schedule',info);self.assertNotIn('_text',info)
+            self.responses[self.url]=raw+b' changed'
+            changed=self.run_monitor(self.report(),first)['races']['900']['latest'][self.url]
+            self.assertEqual(changed['validation'],'identity_unconfirmed')
+            self.responses[self.url]=raw
+            new='https://example.org/other.pdf';self.responses[new]=raw
+            other=self.run_monitor(self.report([new]))['races']['900']['latest'][new]
+            self.assertEqual(other['validation'],'identity_unconfirmed')
+        for year in ('2026','2028'):
+            raw=text.replace('2027',year).encode();self.responses[self.url]=raw
+            pinned=dict(rule,sha256=sha256(raw).hexdigest())
+            with patch.dict(SOURCE_REGISTRY,document_identity={'900':{'documents':[pinned]}}):
+                info=self.run_monitor(self.report())['races']['900']['latest'][self.url]
+                self.assertEqual(info['validation'],'wrong_season');self.assertFalse(info['identity_reviewed'])
+        self.responses[self.url]=text.encode()
+        for identities in ({'901':{'documents':[rule]}},{'900':{'documents':[rule,dict(rule)]}}):
+            with patch.dict(SOURCE_REGISTRY,document_identity=identities):
+                info=self.run_monitor(self.report())['races']['900']['latest'][self.url]
+                self.assertEqual(info['validation'],'identity_unconfirmed')
+
+    def test_reviewed_christmas_document_has_scoped_identity_not_a_series_wide_alias(self):
+        from pilot.check_sources import SOURCE_REGISTRY,load_baselines
+        from pilot.document_monitor import aliases_for
+        spec=SOURCE_REGISTRY['document_identity']['155'];self.assertNotIn('aliases',spec)
+        self.assertEqual(len(spec['documents']),1);rule=spec['documents'][0]
+        self.assertIn('56a34daf-7754-4a74-9cf5-89751ead808f',rule['url'])
+        self.assertEqual(rule['sha256'],'97d7432c846960a848e95e1ec366b90124cb9fd0ad916460ebcd5432d460fb64')
+        self.assertIn('Перовском сквере',rule['alias'])
+        b=load_baselines();race=next(dict(r,name=n) for n,r in b.items() if r['id']==155)
+        self.assertNotIn(compact('А побегать?'),aliases_for(race,b))

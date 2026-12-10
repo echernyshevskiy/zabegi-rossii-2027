@@ -349,17 +349,19 @@ def update(report,baselines,previous,decisions,*,loader=download):
         rid,key,url,aliases=job
         try:
             profile=schedule_profiles.get(rid)
-            if profile and document_key(profile['url'])==key:
+            schedule_document=profile and document_key(profile['url'])==key
+            identity_rules=[r for r in SOURCE_REGISTRY.get('document_identity',{}).get(rid,{}).get('documents',[])
+                            if document_key(r['url'])==key]
+            if schedule_document or identity_rules:
                 info=inspect(url,hosts,aliases,loader,include_text=True)
                 text=info.pop('_text',None);pages=info.pop('_page_starts',[])
                 if text and info['validation']=='identity_unconfirmed':
-                    pinned=[r for r in SOURCE_REGISTRY.get('document_identity',{}).get(rid,{}).get('documents',[])
-                            if document_key(r['url'])==key and r['sha256']==info.get('sha256')]
+                    pinned=[r for r in identity_rules if r['sha256']==info.get('sha256')]
                     if len(pinned)==1:
                         info.update(validate(text,[compact(pinned[0]['alias'])]))
                         info['identity_reviewed']=info['validation']=='valid'
                         if info['identity_reviewed']:info.pop('reason',None)
-                if text and info['validation']=='valid':
+                if schedule_document and text and info['validation']=='valid':
                     info['schedule']=extract_schedule(text,batches[rid]['race'],profile,pages)
                     info['schedule']['document_edition']=info['edition']
             else:info=inspect(url,hosts,aliases,loader)
