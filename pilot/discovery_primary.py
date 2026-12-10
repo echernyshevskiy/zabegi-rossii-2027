@@ -83,8 +83,10 @@ def request(url):
     connection = http.client.HTTPSConnection(parsed.hostname, timeout=25)
     try:
         context = ssl.create_default_context()
-        if context.minimum_version < ssl.TLSVersion.TLSv1_2:
-            context.minimum_version = ssl.TLSVersion.TLSv1_2
+        minimum_version = context.minimum_version
+        context.minimum_version = ssl.TLSVersion.TLSv1_2
+        if minimum_version > ssl.TLSVersion.TLSv1_2:
+            context.minimum_version = minimum_version
         connection.sock = context.wrap_socket(
             socket.create_connection((address, 443), timeout=15), server_hostname=parsed.hostname)
         connection.sock.settimeout(25)
