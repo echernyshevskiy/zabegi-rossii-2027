@@ -501,21 +501,7 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 }
 
 @media (max-width: 750px), (pointer: coarse) and (max-height: 500px) {
-  body {
-    display: grid;
-    grid-template-rows: minmax(0,1fr) auto;
-    block-size: 100vh;
-    block-size: 100dvh;
-    overflow: hidden;
-  }
-  .page-scroll { position: relative; min-width: 0; overflow: auto; scroll-behavior: smooth; }
-  .page-scroll:has(+ .back-to-top:not([hidden])) { border-block-end: 1px solid var(--line); }
-  .back-to-top {
-    position: static;
-    justify-self: end;
-    margin-block: 6px max(6px, env(safe-area-inset-bottom));
-    margin-inline-end: max(15px, env(safe-area-inset-right));
-  }
+  .site-footer { padding-bottom: calc(80px + env(safe-area-inset-bottom)); }
 }
 
 @media (max-width: 750px) {
