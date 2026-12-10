@@ -1,0 +1,53 @@
+{
+  "code": "PelmenIzhevsk",
+  "title": "Новогодний многодневный забег «Пельменный Кубок» -3 этап город Ижевск",
+  "place": "город Ижевск",
+  "beginDate": "2027-01-07T14:00:00",
+  "endDate": "2027-01-07T18:00:00",
+  "disciplineCode": "run",
+  "organizerName": "ОПЕРАТОР СПОРТИВНЫХ СТАРТОВ УДМУРТИИ АНО",
+  "termsFileCode": "30f1d2d1-a5ee-438c-af38-ae1b78bff359",
+  "termsFilePath": "пельменный кубок 2027.docx",
+  "races": [
+    {
+      "code": "23e257bb-f845-4b86-b1e7-012dc3d05b46",
+      "name": "Детский забег 800 метров (13-15 лет)",
+      "distance": 0.8,
+      "disciplineCode": "run",
+      "isVirtualRace": false,
+      "raceDate": "2027-01-07T14:00:00"
+    },
+    {
+      "code": "4bbdbba9-bb2e-4c93-845b-1be6fe33034e",
+      "name": "Детский забег 400 метров (0-9; 10-12 лет)",
+      "distance": 0.4,
+      "disciplineCode": "run",
+      "isVirtualRace": false,
+      "raceDate": "2027-01-07T14:00:00"
+    },
+    {
+      "code": "d4b103c1-5d28-47ee-b2e3-478158fb4e96",
+      "name": "Забег 10 км (18+)",
+      "distance": 10,
+      "disciplineCode": "run",
+      "isVirtualRace": false,
+      "raceDate": "2027-01-07T14:00:00"
+    },
+    {
+      "code": "3d1c480c-b27c-4b25-8810-62bf1b7a9530",
+      "name": "Командный зачет 3 по 5 км",
+      "distance": 0,
+      "disciplineCode": "run-relay",
+      "isVirtualRace": false,
+      "raceDate": "2027-01-07T14:00:00"
+    },
+    {
+      "code": "67db891b-8d7c-4c06-839d-a19df15b1111",
+      "name": "Забег 5 км (16+)",
+      "distance": 5,
+      "disciplineCode": "run",
+      "isVirtualRace": false,
+      "raceDate": "2027-01-07T14:00:00"
+    }
+  ]
+}

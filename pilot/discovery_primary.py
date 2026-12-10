@@ -20,7 +20,7 @@ from urllib.parse import urljoin, urlsplit
 from bs4 import BeautifulSoup
 
 from pilot.calendar_discovery import dated
-from pilot.check_sources import event_url_key, location_key, race_name_key
+from pilot.check_sources import SOURCE_REGISTRY, event_url_key, location_key, race_name_key
 from pilot.proposal_inbox import public_target
 from pilot.primary_platforms import route as platform_route, reviewed_url, russiarunning, racetime
 
@@ -38,6 +38,17 @@ def text(node):
 
 
 def target(row):
+    reviewed = {}
+    for member in row.get('discovery_members', []):
+        rule = SOURCE_REGISTRY.get('discovery_primary_links', {}).get(member['url'])
+        if (rule and member.get('source') == rule['source'] and row['start'] == rule['date']
+                and all(member.get(k) == rule[k] for k in ('name', 'place', 'date'))):
+            found = platform_route(rule['primary_url'])
+            if found:
+                reviewed[found['url']] = dict(found, name=rule['primary_name'], place=rule['place'])
+    if reviewed and any(m.get('source') in ('zabeg-index', 'ironstar-index')
+                        for m in row.get('discovery_members', [])):
+        return dict(provider='ambiguous_links', url='')
     for member in row.get('discovery_members', []):
         if member['source'] == 'zabeg-index':
             return dict(provider='zabeg', url=HERO_URL, name=member['name'], place=member['place'])
@@ -54,6 +65,9 @@ def target(row):
             found = platform_route(url)
             if found:
                 platforms[found['url']] = dict(found, name=member['name'], place=member['place'])
+    # Exact reviewed links supplement discovery, never override another event's
+    # primary URL. A conflict still takes the ordinary ambiguous-links path.
+    platforms.update(reviewed)
     if len(platforms) == 1:
         return next(iter(platforms.values()))
     if platforms:
