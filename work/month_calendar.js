@@ -6,7 +6,11 @@ const agendaDateFormat=new Intl.DateTimeFormat('ru-RU',{
 const monthLocations=['в январе','в феврале','в марте','в апреле','в мае','в июне',
   'в июле','в августе','в сентябре','в октябре','в ноябре','в декабре'];
 const monthPreviewLanes=3;
-let catalogMode=location.hash==='#calendar-month'?'month':location.hash==='#map-title'?'map':'list';
+function catalogHashMode() {
+  const anchor=TeamDiagnostics.anchor(location.hash);
+  return anchor==='map-title'?'map':anchor==='calendar-month'?'month':anchor==='catalog'?'list':null;
+}
+let catalogMode=catalogHashMode()||'list';
 let calendarMonth=calendarToday.getFullYear()===calendarYear?calendarToday.getMonth()+1:1;
 let agendaDay='';
 
@@ -146,7 +150,8 @@ function drawCatalog() {
   get('catalog-list-panel').hidden=catalogMode==='map';
   get('catalog-map').hidden=catalogMode!=='map';
   get('calendar-month').hidden=!monthly;
-  drawMonths(matchingWithoutMonth);
+  if (monthly) drawMonths(matchingWithoutMonth);
+  if (catalogMode==='map') drawMap();
   let scope=visible;
   let rows=visible;
   let otherMonths=false;
@@ -165,7 +170,7 @@ function drawCatalog() {
   get('result-count').textContent=agendaOpen?dayLabel(agendaDay)+' · '+raceCount(rows.length):
     monthly?raceCount(scope.length)+' '+monthLocations[calendarMonth-1]:
     'Показано '+scope.length+' из '+races.length;
-  const content=rows.map(raceRow);
+  const content=catalogMode==='map'?[]:rows.map(raceRow);
   // The shared empty state and recovery actions live above all three views.
   get('races').replaceChildren(...content);
 }
@@ -208,7 +213,7 @@ get('month-agenda-back').onclick=()=>{
   controlForDay(day)?.focus();
 };
 function openCatalogHash() {
-  const mode=location.hash==='#map-title'?'map':location.hash==='#calendar-month'?'month':location.hash==='#catalog'?'list':null;
+  const mode=catalogHashMode();
   if (!mode) return;
   setCatalogMode(mode);
   const target=get(mode==='map'?'map-title':mode==='month'?'month-view-heading':'catalog-title');

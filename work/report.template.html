@@ -254,6 +254,7 @@ const organizerSearchTerms=new Map([...organizerLabels].map(([key,label])=>[key,
   normal([label,...races.filter(race=>raceOrganizers.get(race.id).includes(key)).map(race=>race.name)].join(' '))]));
 const map=get('map'), markers=get('markers');
 const regionPaths=new Map(), byId=new Map(races.map(race=>[race.id,race])), opened=new Set();
+let mapBuilt=false;
 let visible=races, matchingWithoutMonth=races, counts=new Map(), selected=[], peekCode='';
 let pointFilter=null;
 let view={x:0,y:0,w:width,h:height}, drag=null, dragged=false, panFrame=0;
@@ -380,7 +381,19 @@ map.addEventListener('keydown',event=>{
     index<0?0:(index+(horizontal||vertical)+targets.length)%targets.length;
   targets[next].focus({preventScroll:true});
 });
+// Карта впервые строится только при открытии её вида.
+function drawMap() {
+  if (get('catalog-map').hidden) return;
+  drawBase();
+  setView(view.x,view.y,view.w,false);
+  drawRegionStates();
+  peek(peekCode);
+  drawMarkers();
+  drawSelection();
+}
 function drawBase() {
+  if (mapBuilt) return;
+  mapBuilt=true;
   for (const points of grid) get('grid').append(svg('polyline',{points:points.map(p=>p.join(',')).join(' '),class:'graticule'}));
   for (const [code,geometry] of shapes) {
     const path=svg('path',{d:geometry,class:'region','fill-rule':'evenodd',role:'button',tabindex:-1,'data-map-key':'region-'+code});
@@ -479,6 +492,7 @@ function pointLocation(list) {
   return regions.length<=2?regions.join(' · '):regions.slice(0,2).join(' · ')+' и ещё '+(regions.length-2);
 }
 function drawMarkers() {
+  if (get('catalog-map').hidden) return;
   const ratio=map.getScreenCTM()?.a||.8;
   const radius=5.2/ratio, hitRadius=(coarseMap.matches?22:13)/ratio;
   const cluster=hitRadius*2;
@@ -558,6 +572,7 @@ function showRace(id, day) {
   button.scrollIntoView({block:'center'});
 }
 function drawSelection() {
+  if (get('catalog-map').hidden) return;
   get('map-clear').hidden=!selected.length&&!controls.region.value&&!pointFilter;
   const panel=get('selection');
   const list=selected.map(id=>byId.get(id)).filter(race=>visible.includes(race));
@@ -771,10 +786,6 @@ function refresh() {
   ].filter(Boolean).join(' ');
   get('reset').disabled=!pointFilter&&!Object.values(controls).some(control=>control.value)&&quickFilters.size===0;
   drawStats();
-  drawRegionStates();
-  peek(peekCode);
-  drawMarkers();
-  drawSelection();
   drawFilterChips();
   drawCatalog();
 }
@@ -869,7 +880,8 @@ const aboutLink=document.querySelector('.mast-about');
 aboutLink.addEventListener('click',event=>{
   if (event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey) return;
   event.preventDefault();
-  if (location.hash!=='#about') history.pushState(null,'','#about');
+  const targetHash=TeamDiagnostics.withAnchor(location.hash,'about');
+  if (location.hash!==targetHash) history.pushState(null,'',targetHash);
   get('about-title').focus({preventScroll:true});
   // Avoid relying on smooth fragment scrolling while the mobile scroll area resizes.
   get('about').scrollIntoView({block:'start',behavior:'instant'});
@@ -879,9 +891,8 @@ topObserver.observe(get('page-top'));
 setInterval(updateRegistrationClock,15000);
 document.addEventListener('visibilitychange',()=>{if (!document.hidden) updateRegistrationClock();});
 teamStartup?.renderStart();
-drawBase();
 drawShortlist();
-setView(0,0,width);
+setView(0,0,width,false);
 refresh();
 teamStartup?.renderEnd();
 new ResizeObserver(()=>drawMarkers()).observe(map);

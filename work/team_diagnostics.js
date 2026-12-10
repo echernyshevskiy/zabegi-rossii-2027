@@ -9,6 +9,14 @@ const TeamDiagnostics=(()=>{
     const parts=String(hash).replace(/^#/,'').split(/[&?]/);
     return enabled(hash)?1+(parts.includes('nowake')?2:0)+(parts.includes('lateentry')?4:0):0;
   }
+  // Навигация по странице сохраняет только разрешённые флаги замеров, без секретов.
+  function anchor(hash) {
+    return String(hash).replace(/^#/,'').split(/[&?]/).find(part=>['about','catalog','map-title','calendar-month','filters'].includes(part))||'';
+  }
+  function withAnchor(hash,target) {
+    const flags=enabled(hash)?String(hash).replace(/^#/,'').split(/[&?]/).filter(part=>['diag','nowake','lateentry'].includes(part)):[];
+    return '#'+[target,...new Set(flags)].join('&');
+  }
   function deviceType(navigator) {
     const agent=navigator.userAgent||'';
     return /Android/i.test(agent)?'Android':/iPhone/i.test(agent)?'iPhone':
@@ -22,7 +30,7 @@ const TeamDiagnostics=(()=>{
     for(const name of ['wakeBefore','wakeAfter'])result[name]=[-1,0,1,2,3,4].includes(row[name])?row[name]:-1;
     result.wakeAgeMs=number(row.wakeAgeMs);
     for(const name of ['attempts','inFlightPeak','httpStatus','failure','fetchMs','parseMs','phase','timerLagMs','busyReplies','serverError','trace','traceAt','historyHit','serverPhase'])result[name]=number(row[name]);
-    for(const name of ['documentMs','documentWaitMs','documentTransferMs','domReadyMs','navigationType','preRequestMs','responseAtMs','dataAtMs','readyAtMs','validateMs','renderMs','uiWaitMs','initialRenderMs','earlyRead','documentTransferBytes','documentEncodedBytes','documentDecodedBytes'])result[name]=number(row[name]);
+    for(const name of ['documentMs','documentWaitMs','documentTransferMs','domReadyMs','navigationType','preRequestMs','responseAtMs','dataAtMs','readyAtMs','validateMs','renderMs','uiWaitMs','initialRenderMs','earlyRead','documentTransferBytes','documentEncodedBytes','documentDecodedBytes','catalogView'])result[name]=number(row[name]);
     for (const name of stepNames) result[name]=number(row[name]);
     return result;
   }
@@ -63,5 +71,5 @@ const TeamDiagnostics=(()=>{
     }
     return {state,begin,finish,setCold,setStage,clear,exportText};
   }
-  return {enabled,mode,deviceType,create,storageKey};
+  return {enabled,mode,anchor,withAnchor,deviceType,create,storageKey};
 })();

@@ -17,12 +17,13 @@ const TeamStartup=(()=>{
     return result;
   }
   function create({createClient=TeamRead.create,diagnostics,clock=()=>performance.now(),navigation=()=>null,
-    early=true,onState=()=>{},...options}) {
+    early=true,onState=()=>{},view=()=>-1,...options}) {
     let listener=null,started=false,promise=null,renderStart=-1,renderEnd=-1;
     const completed=[];
     function finish(token,data,extra={}) {
       let nav={};try{nav=navigationNumbers(navigation());}catch{nav=navigationNumbers(null);}
-      diagnostics?.finish(token,{...data,details:{...data.details,...nav,earlyRead:early?1:0,
+      let catalogView=-1;try{catalogView=view();}catch{}
+      diagnostics?.finish(token,{...data,details:{...data.details,...nav,earlyRead:early?1:0,catalogView,
         initialRenderMs:renderStart>=0&&renderEnd>=renderStart?renderEnd-renderStart:-1,
         ...extra,readyAtMs:clock()}});
     }
@@ -54,6 +55,7 @@ if(teamConfig) {
   const early=!(TeamDiagnostics.enabled(location.hash)&&location.hash.replace(/^#/,'').split(/[&?]/).includes('lateentry'));
   teamStartup=TeamStartup.create({endpoint:teamConfig.endpoint,storage:teamStorage,location,history,
     fetch:(...args)=>fetch(...args),diagnostics:teamDiagnostics,early,onPendingMarks:marks=>teamPendingMarksHandler?.(marks)??false,
+    view:()=>['list','map','month'].indexOf(document.getElementById('catalog')?.dataset.view),
     onRequest:()=>teamWake?.noteRequest(),navigation:()=>performance.getEntriesByType('navigation')[0],
     onState:state=>{teamReadState=state;teamActivity=Object.fromEntries(Object.entries(state.snapshot?.races||{}).map(([id,r])=>[id,{want:r.want.count,run:r.run.count}]));}});
   if(early)teamStartup.start();

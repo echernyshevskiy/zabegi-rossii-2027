@@ -54,6 +54,15 @@ if (teamDiagnostics) {
   document.querySelector('main').prepend(panel);render(teamDiagnostics.state());
 }
 
+// В режиме замеров обычный якорь не должен выключать diag и перезагружать страницу.
+if (teamDiagnostics) get('back-to-filters').addEventListener('click',event=>{
+  if (event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey) return;
+  event.preventDefault();
+  const targetHash=TeamDiagnostics.withAnchor(location.hash,'filters');
+  if (location.hash!==targetHash) history.pushState(null,'',targetHash);
+  get('filters').scrollIntoView({block:'start'});
+});
+
 // Добавление/удаление #diag в адресной строке может быть навигацией без загрузки документа.
 const teamDiagnosticMode=teamConfig?TeamDiagnostics.mode(location.hash):0;
 window.addEventListener('hashchange',()=>{
