@@ -43,6 +43,7 @@ jobs:
       - name: Analyze original Apps Script files with CodeQL
         env:
           SECURITY_OUTPUT: ${{ runner.temp }}/security-results
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: python security/scan_apps_script.py
       - name: Save coverage and CodeQL results
         if: always()

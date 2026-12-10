@@ -20,8 +20,12 @@ def run(*args, **kwargs):
 
 def findings(path):
     data = json.loads(path.read_text(encoding='utf-8'))
+    if any(note.get('level') == 'error' for result in data['runs']
+           for invocation in result.get('invocations', [])
+           for note in invocation.get('toolExecutionNotifications', [])):
+        raise RuntimeError('CodeQL execution/extraction errors must not be treated as a clean scan')
     return [row for result in data['runs'] for row in result.get('results', [])
-            if row.get('kind', 'fail') == 'fail' and row.get('level', 'warning') != 'note']
+            if row.get('kind', 'fail') == 'fail']
 
 
 def main():
@@ -38,14 +42,15 @@ def main():
         probe = temporary / 'probe'
         probe.mkdir()
         (probe / 'canary.gs').write_text(
-            'function doGet(e) { return HtmlService.createHtmlOutput(e.parameter.message); }\n', encoding='utf-8')
+            'function doGet(e) { return HtmlService.createHtmlOutput(e.parameter.message); }\n'
+            'function doPost(e) { return HtmlService.createHtmlOutput("<p>Static text</p>"); }\n', encoding='utf-8')
         control_db = temporary / 'control-db'
         run('database', 'create', control_db, '--language=javascript', f'--source-root={probe}', env=environment)
         control_report = temporary / 'control.sarif'
         run('database', 'analyze', control_db, PACK / 'AppsScriptXss.ql', '--format=sarif-latest',
-            f'--output={control_report}', '--threads=2')
+            f'--output={control_report}', '--threads=2', '--ram=4096')
         controls = findings(control_report)
-        if not any(r['ruleId'] == 'js/apps-script-html-injection' and
+        if len(controls) != 1 or not any(r['ruleId'] == 'js/apps-script-html-injection' and
                    r['locations'][0]['physicalLocation']['artifactLocation']['uri'].endswith('canary.gs')
                    for r in controls):
             raise RuntimeError('Apps Script flow control was not detected at its original .gs path')
@@ -69,10 +74,11 @@ def main():
             'files': expected, 'extracted_ast': extracted, 'flow_control_detected': True,
             'sha256': {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in expected},
             'commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip(),
+            'pull_request_head': os.environ.get('PR_HEAD_SHA', ''),
         }, indent=2), encoding='utf-8')
         report = output / 'apps-script.sarif'
         run('database', 'analyze', database, 'codeql/javascript-queries:codeql-suites/javascript-code-scanning.qls',
-            PACK / 'AppsScriptXss.ql', '--format=sarif-latest', f'--output={report}', '--threads=2')
+            PACK / 'AppsScriptXss.ql', '--format=sarif-latest', f'--output={report}', '--threads=2', '--ram=4096')
         detected = findings(report)
         print(f'Apps Script coverage: {len(extracted)}/{len(expected)}; CodeQL findings: {len(detected)}')
         if detected:
