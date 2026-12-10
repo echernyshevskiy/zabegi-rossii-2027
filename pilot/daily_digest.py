@@ -155,6 +155,8 @@ def decision_inbox(queue, day, *, failures=(), files=None, baselines=None, autom
         elif any(row['id'] == r['id'] and row['revision'] == r['revision'] for r in in_progress):
             # The owner already answered this exact revision; its PR is pending.
             continue
+        elif queue.get('autopilot',{}).get('policy_version') == 2 and [row['race_id'],row['field']] not in queue['autopilot']['owner_conflicts']:
+            executor_items[row['id']] = 'Разбирается автоматикой; вопрос владельцу не требуется'
         else:
             why = question_blocker(row, day, failures, files, baselines, questions)
             if why:
@@ -193,8 +195,15 @@ def applied_lines(changes):
             elif row.get('slot_id') is not None:label+=f" · дистанция №{row['slot_id']}"
             elif row.get('km') is not None:label+=f" · {row['km']:g} км"
             label=table_cell(label).replace('@','@\u200b')
-            lines += [f"- {label} · {table_cell(FIELD_NAMES.get(row['field'],row['field']))}: "
-                      f"{value(row['old'])} → {value(row['new'])}. [PR]({safe_link(row['url'])})"]
+            before_value=value(row['old']);after_value=value(row['new'])
+            if row['field']=='tariff_schedule':
+                before_value=str(len(row['old']))+' периодов';after_value=str(len(row['new']))+' периодов'
+            if row['field']=='source_notes':
+                before_value=str(len(row['old']))+' пометок';after_value=str(len(row['new']))+' пометок'
+            prefix=f"**№{row['number']}** · " if row.get('number') else ''
+            if row.get('sharp_price'):prefix+='⚠ резкое изменение цены · '
+            lines += [f"- {prefix}{label} · {table_cell(FIELD_NAMES.get(row['field'],row['field']))}: "
+                      f"{before_value} → {after_value}. [PR]({safe_link(row['url'])})"]
         lines += ['']
     return lines
 
@@ -236,18 +245,34 @@ def prepare(queue, before, day, *, applied=(), attention=(), failures=(), last_s
     if day in state['days']:
         return state, state['days'][day]
     applied=unique_applied(applied)
+    automatic_items={}
+    for change in applied:
+        if change.get('origin')=='automatic' and change.get('auto_key') and change.get('change_digest'):
+            token='rollback:'+digest([change.get('auto_key'),change.get('change_digest')])
+            if token not in state['numbers']:
+                state['numbers'][token]=state['next_number'];state['next_number']+=1
+            change['number']=state['numbers'][token]
+            automatic_items[str(change['number'])]=deepcopy(change)
     all_questions, executor_items, documents = decision_inbox(queue,day,failures=failures,
         files=files,baselines=baselines,automatic=automatic,in_progress=in_progress)
-    questions = all_questions[:10]
-    deferred = {r['id']:dict(revision=r['revision']) for r in all_questions[10:]}
+    limit=3 if queue.get('autopilot',{}).get('policy_version')==2 else 10
+    questions = all_questions[:limit]
+    deferred = {r['id']:dict(revision=r['revision']) for r in all_questions[limit:]}
     # Source failures and unfinished bot checks belong to the executor, not the
     # owner's decision inbox. No message if there is no decision or applied news.
-    news = bool(questions or applied)
-    snapshot = dict(day=day, items={}, applied=list(applied), failures=sorted(failures),last_scheduled=deepcopy(last_scheduled),
+    conflict_questions=queue.get('autopilot',{}).get('conflict_questions',[])[:3]
+    if queue.get('autopilot',{}).get('policy_version')==2:questions=[]
+    news = bool(questions or applied or conflict_questions)
+    snapshot = dict(day=day, items={}, automatic_items=automatic_items, applied=list(applied), failures=sorted(failures),last_scheduled=deepcopy(last_scheduled),
                     executor_items=executor_items, ready_count=len(all_questions), deferred_items=deferred, body='')
     if news:
         lines = [f'Календарь: сводка за {day}', '']+applied_lines(applied)
-        lines += ['', '**Ждёт вашего решения**', '']
+        if automatic_items:lines += ['Откат: `откатить 3, 5` — укажите номера автоматических правок. Бот создаст PR обратных изменений; повторное применение того же значения источника блокируется.','']
+        if questions:lines += ['', '**Ждёт вашего решения**', '']
+        if conflict_questions:
+            lines += ['**Вопросы по длительным конфликтам первоисточников**','']
+            for c in conflict_questions:
+                lines += [f"- {table_cell(c['race'])}: источники расходятся с {c['conflict_since']}. Сейчас выбран более свежий факт: {value(c['new'])}. Какому источнику доверять в дальнейшем?",'']
         if questions:
             lines += ['Каждая строка — готовая правка календаря. **Принять** — разрешить именно эту правку: '
                       'бот ещё раз проверит источник и создаст PR; при зелёных проверках и включённом '
@@ -350,15 +375,19 @@ def resolve_numbers(queue, comment, state, posted, created_at):
     return match.group(1).lower(), rows
 
 
-def recent_changes(repo, auto_state, owner_state, now):
+def recent_changes(repo, auto_state, owner_state, now, reported=None):
     """Read actual merges, not just prepared plans; include red pending auto PRs."""
     applied, attention = [], []
     since = now - timedelta(days=1)
     def append_changes(kind,plan,url,automatic):
         origin='owner' if kind=='owner' else 'automatic' if automatic else 'manual'
+        if origin!='automatic' and plan.get('merged_at') and not since<=timestamp(plan['merged_at'])<=now:return
         selected={r.get('id'):r for r in plan.get('selected',[])}
         for change in plan.get('changes',[]):
             row=dict(change,url=url,origin=origin)
+            if kind=='auto':
+                row.update(auto_key=key,change_digest=digest(change))
+                if automatic and reported is not None and digest([key,row['change_digest']]) in reported:continue
             source=selected.get(row.get('id'),{})
             if not row.get('subject') and source.get('subject'):row['subject']=source['subject']
             slot=(source.get('proposal_evidence') or {}).get('slot_id')
@@ -369,7 +398,7 @@ def recent_changes(repo, auto_state, owner_state, now):
             if plan.get('outcome') == 'closed':
                 continue
             if plan.get('outcome') == 'merged':
-                if not since <= timestamp(plan['merged_at']) <= now:
+                if not (kind=='auto' and reported is not None) and not since <= timestamp(plan['merged_at']) <= now:
                     continue
                 if type(plan.get('merged_automatically')) is bool:
                     append_changes(kind,plan,plan['url'],plan['merged_automatically'])
@@ -388,7 +417,7 @@ def recent_changes(repo, auto_state, owner_state, now):
                     plan['outcome'] = 'closed'
                 elif pr['state'] == 'OPEN':
                     plan.update(outcome='open', url=pr['url'])
-                if pr.get('mergedAt') and since <= timestamp(pr['mergedAt']) <= now:
+                if pr.get('mergedAt') and ((kind=='auto' and reported is not None) or since <= timestamp(pr['mergedAt']) <= now):
                     append_changes(kind,plan,pr['url'],automatic)
                 elif pr['state'] == 'OPEN' and any((s.get('conclusion') in {'FAILURE', 'CANCELLED', 'TIMED_OUT'}
                                                    or s.get('state') in {'FAILURE', 'ERROR'}) for s in pr.get('statusCheckRollup') or []):
@@ -411,13 +440,22 @@ def main():
         report = read('report.json', {})
         now = datetime.now(timezone.utc)
         owner_state = read('previous-owner-state.json', dict(version=1, proposals={}, latest={}))
-        applied, attention = recent_changes(args.repo, read('auto-state.json', {}), owner_state, now)
+        previous_digests=read('previous-digests.json',None)
+        if previous_digests is not None:
+            posted_bodies={p['body'].replace('\r\n','\n').strip() for p in comments(args.repo) if trusted_comment(p)}
+            reported=set(previous_digests.get('reported_automatic',[]))
+            for snap in previous_digests.get('days',{}).values():
+                if snap.get('body','').replace('\r\n','\n').strip() in posted_bodies:
+                    reported.update(digest([c['auto_key'],c['change_digest']]) for c in snap.get('automatic_items',{}).values())
+            previous_digests['reported_automatic']=sorted(reported)
+        else:reported=set()
+        applied, attention = recent_changes(args.repo, read('auto-state.json', {}), owner_state, now,reported=reported)
         (folder / 'owner-state.json').write_text(json.dumps(owner_state, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
         last_run=last_scheduled_run(args.repo)
         from pilot.owner_decisions import base_data
         files, baselines = base_data('HEAD')
         preview = read('auto-preview.json', {})
-        state, snapshot = prepare(read('review-state.json', {}), read('previous-digests.json', None),
+        state, snapshot = prepare(read('review-state.json', {}), previous_digests,
             report['day'], applied=applied, attention=attention,
             failures=sorted(r['url'] for r in report['sources'] if 'error' in r),
             last_scheduled=last_run,

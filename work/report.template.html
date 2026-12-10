@@ -694,6 +694,9 @@ function raceRow(race) {
     name.insertBefore(site,name.querySelector('.race-team-mark'));
   }
   title.append(name,make('span',{class:'race-org'},race.org||'Организатор уточняется'));
+  const sourceKinds=Object.values(race.detail?.autopilotNotes||{}).map(note=>note.kind);
+  const sourceLabel=race.detail?.cancelled?'Старт отменён':sourceKinds.includes('missing')?'Нет в источнике, уточните у организатора':(sourceKinds.includes('conflict')||sourceKinds.includes('review'))?'Уточните у организатора':sourceKinds.includes('aggregator')?'По данным агрегатора':'';
+  if (sourceLabel) title.append(make('span',{class:'as-of'},sourceLabel));
   if (hasSupportPoint(race)) title.append(supportBadge('race-support-point'));
   const place=make('span',{class:'cell-place'},race.place);
   if (race.place!==names[race.region]) place.append(make('span',{class:'cell-region'},names[race.region]));

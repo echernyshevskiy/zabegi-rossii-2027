@@ -38,11 +38,11 @@ class SourceRetryTests(TestCase):
         self.assertIs(collect_with_retry(lambda: report, sleep=sleep), report)
         sleep.assert_not_called()
 
-    def test_document_download_is_also_retried(self):
+    def test_auxiliary_document_download_does_not_block_primary_validation(self):
         report = {'pr_documents': [{'latest': {'pdf': {'url': 'https://organizer.example/a.pdf', 'validation': 'error', 'error': 'timeout'}}}]}
         collect, sleep = Mock(side_effect=[report, {}]), Mock()
-        self.assertEqual(collect_with_retry(collect, sleep=sleep), {})
-        sleep.assert_called_once_with(180)
+        self.assertEqual(collect_with_retry(collect, sleep=sleep), report)
+        sleep.assert_not_called()
 
 
 class RevisionTests(TestCase):

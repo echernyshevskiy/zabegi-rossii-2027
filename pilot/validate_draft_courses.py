@@ -6,7 +6,7 @@ from datetime import datetime,timezone
 from io import StringIO
 from pathlib import Path
 
-from pilot.check_sources import MOSCOW,configured_sources,load_baselines,check_group,reviewed_regulations,source_checks
+from pilot.check_sources import MOSCOW,SOURCE_REGISTRY,configured_sources,load_baselines,check_group,reviewed_regulations,source_checks
 from pilot.document_monitor import update as monitor_documents
 from pilot.document_schedule import profiles,definitions as document_definitions,observations
 from pilot.review_queue import role_rank,service_time_reason
@@ -26,7 +26,7 @@ def catalogue(text,details):
         slots=details.get(name,{}).get('slots',[])
         if any(type(s.get('id')) is not int or s['id']<=0 for s in slots) or len({s['id'] for s in slots})!=len(slots):
             raise ValueError(f'{rid}: missing or duplicate course ID')
-        rows[rid]=dict(id=rid,name=name,dates=['2027-'+c[1],'2027-'+(c[2] or c[1])],slots=slots)
+        rows[rid]=dict(id=rid,name=name,dates=['2027-'+c[1],'2027-'+(c[2] or c[1])],slots=slots,retiredSlots=details.get(name,{}).get('retiredSlots',[]))
     return rows
 
 
@@ -45,7 +45,12 @@ def changed_fields(before,after):
             from pilot.course_additions import verify_slot
             existing=dict(deepcopy(old),dates=new['dates'])
             for sid in sorted(set(new_slots)-set(old_slots)):
-                verify_slot(rid,new_slots[sid],existing)
+                try:verify_slot(rid,new_slots[sid],existing)
+                except ValueError:
+                    from pilot.catalog_patch import valid_km
+                    slot=new_slots[sid]
+                    if not isinstance(slot.get('sourceBinding'),dict) or set(slot)-{'id','km','name','date','legacyKeys','sourceBinding','audience','relay','disciplineCode'}:raise
+                    if sid!=max((s['id'] for s in [*existing['slots'],*existing.get('retiredSlots',[])]),default=0)+1 or not valid_km(slot.get('km')) or slot.get('audience','adult') not in ('adult','kids') or not new['dates'][0]<=slot.get('date',new['dates'][0])<=new['dates'][1]:raise
                 changes.append(dict(race_id=rid,slot_id=sid,field='course_addition',old=None,new=new_slots[sid]))
                 existing['slots'].append(new_slots[sid])
         pairs=[]
@@ -64,7 +69,9 @@ def changed_fields(before,after):
             if slot.get('end')!=target.get('end'):raise ValueError(f'{rid}/{sid}: изменение дня окончания требует отдельной проверки')
             for field,a,b in [('km',slot['km'],target['km']),('time_limit_min',slot.get('limit'),target.get('limit')),
                               ('slot_start',start(slot,old['dates'][0]),start(target,new['dates'][0]))]:
-                if a!=b:pairs.append((field,sid,a,b))
+                if a!=b:
+                    if field=='slot_start' and old['dates']!=new['dates'] and slot.get('time')==target.get('time'):continue
+                    pairs.append((field,sid,a,b))
         for field,sid,a,b in pairs:
             if b is None:raise ValueError(f'{rid}/{sid}: удаление {field} не подтверждается отсутствием ответа источника')
             if field=='km' and (type(b) not in (int,float) or not 0<b<=1000):raise ValueError('Invalid course length')
@@ -123,6 +130,9 @@ def validate(report,changes,baselines):
         race=byid.get(change['race_id']);field=change['field'];sid=change['slot_id']
         if not race:
             failures.append(dict(change,reason='Старт отсутствует в доверенной базе main'));continue
+        from pilot.autopilot_validation import confirms
+        if confirms(report,baselines,race['name'],field,change['new'],sid=sid):
+            evidence.append(dict(change,policy_version=2));continue
         if field=='course_addition':
             from pilot.course_additions import confirm
             try:
@@ -167,7 +177,11 @@ def validate(report,changes,baselines):
 
 def collect(changes,baselines):
     ids={c['race_id'] for c in changes};selected_bases={n:r for n,r in baselines.items() if r['id'] in ids}
-    selected=[s for s in configured_sources(baselines) if s.race in selected_bases]
+    from pilot.autopilot import source_rank
+    all_sources=list(configured_sources(baselines))
+    def needs_document(s):
+        return any(c['race_id']==selected_bases[s.race]['id'] and not any(other.race==s.race and source_rank(other.key,other.url,SOURCE_REGISTRY)==1 and claims(other,c,selected_bases[s.race]) for other in all_sources) for c in changes)
+    selected=[s for s in all_sources if s.race in selected_bases and (source_rank(s.key,s.url,SOURCE_REGISTRY)!=3 or needs_document(s))]
     groups={}
     for source in selected:groups.setdefault((source.url,source.media_type),[]).append(source)
     with ThreadPoolExecutor(max_workers=4) as pool:
@@ -181,7 +195,7 @@ def collect(changes,baselines):
     definitions=(*selected,*document_definitions(selected_bases))
     document_ids={c['race_id'] for c in changes if c['field']=='course_addition'}
     for name,race in selected_bases.items():
-        if any(s.race==name and s.key.startswith('regulation-') and claims(s,c,race)
+        if any(s.race==name and s.key.startswith('regulation-') and needs_document(s) and claims(s,c,race)
                for s in definitions for c in changes if c['race_id']==race['id'] and c['field']!='course_addition'):
             document_ids.add(race['id'])
     document_bases={n:r for n,r in selected_bases.items() if r['id'] in document_ids}
@@ -199,6 +213,9 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--head',default='FETCH_HEAD')
     parser.add_argument('--output',type=Path,default=Path('.pilot/pr-course-verification.json'));args=parser.parse_args()
     head=subprocess.check_output(['git','rev-parse','--verify','--end-of-options',f'{args.head}^{{commit}}'],text=True).strip()
+    from pilot.rollback import verify_head
+    if verify_head(head):
+        print('Подтверждён точный откат владельца');return
     base=subprocess.check_output(['git','merge-base','origin/main',head],text=True).strip()
     before,after=read_catalogue(base),read_catalogue(head)
     from pilot.race_additions import verify_structure,confirm as confirm_race

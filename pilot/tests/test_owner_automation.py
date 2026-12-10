@@ -22,9 +22,9 @@ class OwnerAutomationTests(unittest.TestCase):
 
     def test_date_and_price_reader_do_not_imply_auto_apply(self):
         d=self.data()
-        self.assertEqual(d['counts']['dates'],dict(auto=0,proposal=1,untracked=1))
-        self.assertEqual(d['counts']['prices']['auto'],0) # no tariff source
-        self.assertEqual(d['counts']['times']['auto'],0) # no reviewed document
+        self.assertEqual(d['counts']['dates'],dict(auto=1,proposal=0,untracked=1))
+        self.assertEqual(d['counts']['prices']['auto'],1) # one bound primary source now suffices
+        self.assertEqual(d['counts']['times']['auto'],1) # documents no longer block primary facts
         self.assertEqual(d['counts']['registration']['auto'],1)
         for row in d['counts'].values():self.assertEqual(sum(row.values()),2)
 
@@ -66,7 +66,7 @@ class OwnerAutomationTests(unittest.TestCase):
         profile={'1':dict(times=[dict(slot_id=1)])}
         self.assertFalse(auto_capable('times',[source],race,{},profile))
         profile['1']['times'].append(dict(slot_id=2))
-        self.assertTrue(auto_capable('times',[source],race,{},profile))
+        self.assertFalse(auto_capable('times',[source],race,{},profile)) # auxiliary documents alone do not publish
         # A PDF reader outside the verified-document route cannot auto-apply.
         source=Source('rules','Race','https://example.org/rules','application/pdf',None,('slot_start',))
         self.assertFalse(auto_capable('times',[source],race,{},profile))

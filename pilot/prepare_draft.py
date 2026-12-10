@@ -291,6 +291,14 @@ def main():
             + f"Подготовлено автоматических изменений: {len(plan['changes']) if plan else 0}. "
             + 'Применение — только отдельным PR бота после обязательных проверок.\n\n'
             + '\n\n'.join(table_cell(a) for a in preview['alerts']) + '\n\n')
+    if not args.queue_only and preview.get('policy_version') == 2:
+        managed={(c['race_id'],c['field']) for c in [*preview['automatic'],*preview.get('executor',[])]}
+        conflicts={(c['race_id'],c['field']) for c in preview.get('owner',[])}
+        queue['autopilot']=dict(policy_version=2,conflict_questions=preview.get('owner',[]),owner_conflicts=[list(c) for c in sorted(conflicts)],
+                               managed=[list(c) for c in sorted(managed)])
+        for row in queue['entries'].values():
+            if row['status']=='pending' and row.get('category')=='change' and (row['race_id'],row['field']) in managed-conflicts:
+                row['status']='resolved'; row['resolved_by']='autopilot-policy-v2'
     from pilot.queue_health import record
     preview_path=args.out_dir/'auto-preview.json'
     health_preview=json.loads(preview_path.read_text(encoding='utf-8')) if preview_path.exists() else {}

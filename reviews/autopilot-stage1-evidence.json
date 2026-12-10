@@ -1,0 +1,113 @@
+{
+  "summary": {
+    "day": "2026-12-10",
+    "input": "saved live response replay; no new network verification or publication",
+    "before": {
+      "automatic": 0,
+      "held_by_legacy_policy": 417
+    },
+    "passes": [
+      {
+        "number": 1,
+        "automatic": 59,
+        "questions": 0,
+        "executor": 181,
+        "fields": {
+          "source_notes": 16,
+          "tariff_schedule": 6,
+          "price_until": 6,
+          "slot_start": 28,
+          "registration": 3
+        },
+        "alerts": []
+      },
+      {
+        "number": 2,
+        "automatic": 57,
+        "questions": 0,
+        "executor": 124,
+        "fields": {
+          "slot_start": 30,
+          "registration": 5,
+          "source_notes": 13,
+          "tariff_schedule": 9
+        },
+        "alerts": []
+      },
+      {
+        "number": 3,
+        "automatic": 56,
+        "questions": 0,
+        "executor": 69,
+        "fields": {
+          "tariff_schedule": 6,
+          "price_until": 6,
+          "source_notes": 14,
+          "slot_start": 25,
+          "registration": 5
+        },
+        "alerts": []
+      },
+      {
+        "number": 4,
+        "automatic": 52,
+        "questions": 0,
+        "executor": 17,
+        "fields": {
+          "registration": 3,
+          "source_notes": 17,
+          "tariff_schedule": 8,
+          "price_until": 4,
+          "slot_start": 16,
+          "price_rub": 4
+        },
+        "alerts": []
+      },
+      {
+        "number": 5,
+        "automatic": 10,
+        "questions": 0,
+        "executor": 7,
+        "fields": {
+          "slot_start": 7,
+          "source_notes": 3
+        },
+        "alerts": []
+      },
+      {
+        "number": 6,
+        "automatic": 0,
+        "questions": 0,
+        "executor": 7,
+        "fields": {},
+        "alerts": []
+      }
+    ],
+    "applied_in_detached_copy": 234,
+    "fields": {
+      "source_notes": 63,
+      "tariff_schedule": 29,
+      "price_until": 16,
+      "slot_start": 106,
+      "registration": 16,
+      "price_rub": 4
+    },
+    "build_exit": 0,
+    "build_stdout": "{'records': 160, 'road': 63, 'city_trail': 18, 'mountain_trail': 37, 'trail': 42, 'regions': 53, 'map_regions': 83, 'mapped': 151, 'mapped_as_area': 42, 'known_distances': 149, 'distance_ids': 619, 'size': 88772}\n",
+    "build_stderr": ""
+  },
+  "history": {
+    "snapshots": 41,
+    "skipped": 21,
+    "first": "2026-12-05",
+    "last": "2026-12-08",
+    "maximum": 252,
+    "maximum_per_race": 13,
+    "median": 214
+  },
+  "queue_before": 369,
+  "queue_after": 361,
+  "ready_before": 4,
+  "ready_after": 0,
+  "report_sha256": "26a776c4b8e0ad86bbf54f7d1a22fadc55dfaf25054f06bc2d62294d4faba888"
+}

@@ -31,7 +31,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import os, re
-          matched = bool(re.match(r'^\s*(принять|отклонить)\s+', os.environ['COMMENT_BODY'], re.I))
+          matched = bool(re.match(r'^\s*(принять|отклонить|откатить)\s+', os.environ['COMMENT_BODY'], re.I))
           with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
               output.write('command=' + str(matched).lower() + '\n')
           PY
@@ -54,6 +54,7 @@ jobs:
           mkdir -p .pilot
           git fetch --no-tags origin refs/heads/pilot/review-state
           git show FETCH_HEAD:queue.json > .pilot/queue.json
+          git show FETCH_HEAD:auto-state.json > .pilot/auto-state.json
           if git cat-file -e FETCH_HEAD:daily-digests.json; then
             git show FETCH_HEAD:daily-digests.json > .pilot/daily-digests.json
           fi

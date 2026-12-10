@@ -20,7 +20,7 @@ from pilot.review_queue import table_cell
 
 FIELDS = {'dates':'Даты', 'registration':'Регистрация', 'prices':'Цены',
           'distances':'Дистанции', 'times':'Время старта', 'limits':'Лимиты времени'}
-KINDS = {'registration':'registration', 'prices':'price_rub', 'times':'slot_start', 'limits':'time_limit_min'}
+KINDS = {'dates':'date_range','distances':'course_inventory','registration':'registration', 'prices':'price_rub', 'times':'slot_start', 'limits':'time_limit_min'}
 PLATFORMS = {'events.run-rus.com':'RussiaRunning', 'reg.russiarunning.com':'RussiaRunning',
              'reg.topliga.ru':'RussiaRunning', 'myrace.info':'MyRace', 'toplist.run':'TopList',
              'racetime.online':'Limetime', 'reg.o-time.ru':'O-time'}
@@ -48,31 +48,10 @@ def priority_rows(rows, config):
 
 def auto_capable(field, sources, race, registry, schedules=None):
     """Configured policy route, not a promise that every future value is eligible."""
-    if KINDS.get(field) not in ALLOWED:
-        return False
-    registrations=[s for s in sources if role(s.key,registry)=='registration' and KINDS[field] in s.checks]
-    if field=='registration':
-        return bool(registrations)
-    if field=='prices':
-        tariffs=[s for s in sources if s.key.startswith('tariffs-') and 'price_rub' in s.checks]
-        return bool(registrations and tariffs and any(type(s.get('price')) is int and s['price']>0 for s in race['slots']))
-    from pilot.document_schedule import profiles
-    schedules=profiles() if schedules is None else schedules
-    key='time' if field=='times' else 'limit'
-    for source in sources:
-        facts=[]
-        if source.key.startswith('regulation-schedule-'):
-            profile=schedules.get(str(race['id']),{})
-            facts=(profile.get('times',[]) if field=='times' else
-                   [f for f in profile.get('course_facts',[]) if f['field']=='time_limit_min'])
-        elif source.key.startswith('regulation-'):
-            facts=[f for f in registry.get('regulations',{}).get(str(race['id']),{}).get('facts',[])
-                   if f['field']==KINDS[field] and f.get('slot_id') is not None]
-        for fact in facts:
-            matches=[s for s in race['slots'] if s.get('id')==fact.get('slot_id')]
-            if len(matches)==1 and not matches[0].get(key):
-                return True
-    return False
+    from pilot.autopilot import source_rank
+    if field not in FIELDS:return False
+    if field=='distances':return any(source_rank(source.key,source.url,registry)==1 and 'course_inventory' in source.checks for source in sources)
+    return any(source_rank(source.key,source.url,registry) in (1,2) for source in sources)
 
 
 def build(rows, baselines, sources, documents, config, *, day, enabled='unknown', queue=None, queue_sha='', coverage=None, auto_state=None):
@@ -127,16 +106,15 @@ def render(data):
     lines += [f'| Новые старты | 0 | {leads} | За пределами подключённых источников: число неизвестно |','',
         'Для новых стартов нет конечного числа всех возможных событий, поэтому доля от каталога не вычисляется. '
         'Точные числа находок приведены ниже по сохранённой очереди.','',
-        'Даты, замена/добавление дистанций и новые старты сейчас сами не публикуются. '
-        'Регистрация требует явного статуса площадки. Цена — прежней платной цены, роста не более 50%, '
-        'совпадения источников и действующего тарифа либо независимого подтверждения; '
-        'в текущем нормализаторе группа независимости не передаётся, поэтому здесь учитывается настроенный тариф. '
-        'Время и лимит автоматически заполняются только в пустое поле по проверенному положению. '
-        'В таблице для них учитываются только пустые дистанции с настроенной точной привязкой; '
-        'незаполненная детская дистанция не делает автоматически обновляемыми заполненные взрослые. '
-        'Связь с дистанцией, сезон и свежесть проверяются при каждом изменении. '
-        'При ошибке, конфликте или превышении 20 правок за прогон / 5 на старт применение блокируется. '
-        'Автоматический PR проходит четыре обязательные проверки.','',
+        'Первоисточник — площадка регистрации или официальный сайт — применяется автоматически при точной привязке. '
+        'Более свежий первоисточник побеждает при конфликте, на сайте остаётся пометка. '
+        'Агрегатор не блокирует первоисточник; сведения только агрегатора показываются с подписью. '
+        'В строке дистанций автоматический путь означает добавление точно связанной новой дистанции по полному составу площадки. '
+        'Положения вспомогательные и не блокируют обновление. Время и лимиты могут заменяться; '
+        'цена может снижаться или становиться бесплатной. Новая дистанция добавляется, если до старта больше 14 дней. '
+        'Исчезновение из источника даёт пометку, без удаления. Отмена требует прямого первичного указания. '
+        'Лимиты: 60 правок за прогон, 15 на старт; выключатель AUTO_APPLY и четыре обязательные проверки сохраняются. '
+        'Для фактически слитых правок в сводке есть номера и команда «откатить».','',
         f"**Чтение цен: {c['prices']['auto']+c['prices']['proposal']}/{total} "
         f"({100*(c['prices']['auto']+c['prices']['proposal'])/total:.1f}%).** Это настройка чтения, а не свежесть цен.",'']
     coverage=data.get('coverage')

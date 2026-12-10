@@ -44,7 +44,7 @@ class DraftCourseValidation(TestCase):
         race=self.r[26];source=Source('russiarunning-test',race['name'],'https://example.org/api','text/plain',None,('time_limit_min',))
         field=dict(make_field('time_limit_min',30,None,'platform','3 км'),slot_id=1,slot_km=3)
         r=dict(sources=[dict(source=source.key,race=source.race,url=source.url,checked_at='2026-12-08T12:00:00Z',fields=[field])])
-        with patch('pilot.validate_draft_courses.configured_sources',return_value=[source]):self.assertTrue(validate(r,[self.change()],self.b)[0])
+        with patch('pilot.validate_draft_courses.configured_sources',return_value=[source]):self.assertFalse(validate(r,[self.change()],self.b)[0])
     def test_stronger_document_wins_over_disagreeing_platform(self):
         race=self.r[26];source=Source('russiarunning-test',race['name'],'https://example.org/api','text/plain',None,('time_limit_min',))
         r=self.report(26);r['sources']=[dict(source=source.key,race=source.race,url=source.url,checked_at='2026-12-08T12:00:00Z',
@@ -126,11 +126,11 @@ class DraftCourseValidation(TestCase):
         with patch('pilot.validate_draft_courses.check_group',return_value=[]),\
              patch('pilot.validate_draft_courses.monitor_documents',return_value=failed) as monitor,\
              patch('pilot.pr_validation.time.sleep') as sleep:
-            with self.assertRaisesRegex(ValueError,'Источник не ответил после повторной попытки'):
-                collect_with_retry(lambda:collect([self.change()],self.b))
-        self.assertEqual(monitor.call_count,2)
+            result=collect_with_retry(lambda:collect([self.change()],self.b))
+            self.assertTrue(result['pr_documents'])
+        self.assertEqual(monitor.call_count,1)
         self.assertEqual({r['id'] for r in monitor.call_args.args[1].values()},{26})
-        sleep.assert_called_once_with(180)
+        sleep.assert_not_called()
     def test_old_browser_marks_cannot_lose_their_keys(self):
         before={1:dict(id=1,dates=['2027-01-01']*2,slots=[dict(id=1,km=5,legacyKeys=[[5,'']])])}
         after=deepcopy(before)

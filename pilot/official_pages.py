@@ -66,6 +66,10 @@ def parse_page(data, baseline, *, event):
         from pilot.document_links import page_links
         links={r['url']:r for node in page.select(selector) for r in page_links(str(node),event['url'])}
         fields.append(make_field('regulation_links',sorted(links.values(),key=lambda r:r['url']),None,'Положение в блоке конкретного этапа'))
+    if current_season:
+        statuses=[visible_text(node) for node in page.select('.event-status, .race-status, [data-event-status]')]
+        if any(re.fullmatch(r'(?:забег|старт|соревнование) отмен[её]н[оа]?\.?',text,re.I) for text in statuses):
+            fields.append(dict(make_field('cancellation',True,baseline.get('cancelled',False),'Прямое сообщение организатора об отмене старта'),explicit=True))
     return fields
 
 

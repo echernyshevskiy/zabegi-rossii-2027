@@ -128,14 +128,14 @@ class PatchTests(unittest.TestCase):
                    for name, race in sample['races'].items()}
         report = sample['report']
         state, preview, plan, files = live.prepare(report, sample['documents'], sample['races'], sample['registry'],
-            details, '# calendar\n', live.load_state(), BASE, DAY, 'on')
+            details, '# calendar\n', live.load_state(), BASE, DAY, 'on', policy_version=1)
         self.assertEqual(len(plan['changes']), 4)
         self.assertEqual(sum('день дистанции' in c['reason'] for c in preview['owner']), 2)
         self.assertEqual({c['field'] for c in plan['changes']}, {'slot_start'})
         self.assertEqual(state['current'], live.plan_id(plan))
         live.verify_patch(plan, details, '# calendar\n', files, DAY)
         state, _, plan, files = live.prepare(report, sample['documents'], sample['races'], sample['registry'],
-            details, '# calendar\n', state, BASE, DAY, 'off')
+            details, '# calendar\n', state, BASE, DAY, 'off', policy_version=1)
         self.assertIsNone(plan)
         self.assertEqual(files, {})
         self.assertEqual(state['current'], '')
@@ -154,7 +154,7 @@ class PatchTests(unittest.TestCase):
                  slot_id=3, tariff_verified=True, valid_from=DAY, valid_through='2026-12-31')])])
         races_context = {proof['race']: dict(details[proof['race']], id=1, dates=['2027-05-01']*2)}
         state, preview, plan, files = live.prepare(report, {}, races_context, {}, details, races,
-                                                 live.load_state(), BASE, DAY, 'on')
+                                                 live.load_state(), BASE, DAY, 'on', policy_version=1)
         self.assertEqual(len(plan['changes']), 1)
         slot = json.loads(files[live.FILES[0]])[proof['race']]['slots'][0]
         self.assertEqual((slot['price'], slot['priceUntil']), (1500, '2026-12-31'))
@@ -165,7 +165,7 @@ class PatchTests(unittest.TestCase):
         details = {name: {k: v for k, v in race.items() if k not in {'dates', 'id'}}
                    for name, race in sample['races'].items()}
         _, result, plan, files = live.prepare(sample['report'], sample['documents'], sample['races'],
-            sample['registry'], details, '# calendar\n', live.load_state(), BASE, DAY, 'on')
+            sample['registry'], details, '# calendar\n', live.load_state(), BASE, DAY, 'on', policy_version=1)
         self.assertTrue(result['alerts'])
         self.assertIsNone(plan)
         self.assertFalse(files)

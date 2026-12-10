@@ -76,7 +76,7 @@ class FieldFreshnessChecks(unittest.TestCase):
         self.assertEqual(reordered['history'], [])
         conflicting = dict(record, rank=3, last_confirmed=None,
                            last_observed={'value': [99], 'at': record['last_observed']['at']})
-        self.assertEqual(confirmations([record, conflicting], lengths), (None, True))
+        self.assertEqual(confirmations([record, conflicting], lengths), (date(2026,12,5), True))
 
     def test_ambiguous_slot_list_and_midnight_do_not_confirm_times(self):
         source = 'russiarunning-novgorod'
