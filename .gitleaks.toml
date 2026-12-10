@@ -1,0 +1,13 @@
+[extend]
+useDefault = true
+
+# These are source-registry IDs in comparisons, not credentials. Keep provider
+# rules and all other test content enabled; do not ignore whole test directories.
+[[rules]]
+id = "generic-api-key"
+[[rules.allowlists]]
+description = "Exact source ID comparisons in three reviewed tests"
+condition = "AND"
+paths = ['''(?:^|/)pilot/tests/test_(?:beshtau_spring_programme|course_identity|official_pages)\.py$''']
+regexTarget = "match"
+regexes = ['''^(?:s|source)\.key\s*==\s*['"](?:russiarunning-10|regulation-107|regulation-50)['"]$''']
