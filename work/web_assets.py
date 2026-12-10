@@ -39,5 +39,5 @@ def split_web_assets(html, directory):
     full_scripts = list(re.finditer(r'<script>.*?</script>', html, re.S))
     main = full_scripts[1]
     tag = (f'<script defer src="{script_url}" '
-           'onerror="document.getElementById(\'calendar-load-error\').hidden=false"></script>')
+           'onerror="document.getElementById(\'calendar-load-error\').hidden=false;document.getElementById(\'catalog-loading\').hidden=true"></script>')
     return html[:main.start()] + tag + html[main.end():]

@@ -19,7 +19,7 @@ function fixture(){
  return {get,calls,run:code=>vm.runInContext(code,context)};
 }
 test('map view never builds hidden list rows and list view never renders hidden map or month grid',()=>{
- const f=fixture();f.run('drawCatalog()');assert.deepEqual(f.calls,['row:1','row:2']);
+ const f=fixture();f.run('drawCatalog()');assert.deepEqual(f.calls,['row:1','row:2']);assert.equal(f.get('catalog-content').hidden,false);assert.equal(f.get('catalog-loading').hidden,true);
  f.calls.length=0;f.run("catalogMode='map';drawCatalog()");assert.deepEqual(f.calls,['map']);assert.equal(f.get('races').rows.length,0);
  f.calls.length=0;f.run("visible=[races[1]];catalogMode='list';drawCatalog()");assert.deepEqual(f.calls,['row:2']);assert.equal(f.get('catalog-map').hidden,true);
 });
