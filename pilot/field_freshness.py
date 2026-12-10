@@ -66,6 +66,8 @@ def report_facts(report, baselines, documents):
     configured = {source.key: source for source in configured_sources(baselines)}
     from pilot.document_schedule import definitions,observations
     configured.update({s.key:s for s in definitions(baselines)})
+    from pilot.document_facts import definitions as fact_definitions
+    configured.update({s.key:s for s in fact_definitions(report,baselines)})
     for result in observations(report):
         source = configured.get(result['source'])
         race = baselines.get(result.get('race'))

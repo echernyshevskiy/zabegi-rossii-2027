@@ -35,11 +35,12 @@ def source_rank(key,url,registry):
 
 
 def choose(evidence):
-    usable=[e for e in evidence if e.get('rank') in (1,2) and not any(e.get(k) for k in ('unavailable','suspicious','service'))
+    usable=[e for e in evidence if (e.get('rank') in (1,2) or e.get('rank')==3 and e.get('document_verified')) and not any(e.get(k) for k in ('unavailable','suspicious','service'))
             and e.get('decision')!='review' and trusted_url(e.get('url',''))]
     if not usable:return None,False
     rank=min(e['rank'] for e in usable)
     peers=[e for e in usable if e['rank']==rank]
+    if rank==3 and len({digest(e['value']) for e in peers})!=1:return None,False
     # Explicit source revision wins over transport time; stable ordering breaks exact ties.
     selected=max(peers,key=lambda e:(at(e.get('updated_at') or e['checked_at']),e['source'],e['url']))
     conflict=rank==1 and len({digest(e['value']) for e in peers})>1
@@ -62,10 +63,14 @@ def bind(field,race,result):
 
 def normalize(report,races,registry,documents=None,*,include_confirmed=False):
     groups={};inventory=[]
-    for result in [*report.get('sources',[]),*report.get('document_schedules',[])]:
+    for result in [*report.get('sources',[]),*report.get('document_schedules',[]),*report.get('document_facts',[])]:
         race=races.get(result.get('race'))
         if not race:continue
         rank=source_rank(result['source'],result['url'],registry)
+        auxiliary=False
+        if rank==3:
+            from pilot.document_facts import support
+            auxiliary=support(result,report,registry,race)
         for f in result.get('fields',[]):
             field=f['field']
             if field=='course_inventory' and rank in (1,2) and 'error' not in result and f.get('decision')!='review':
@@ -84,7 +89,7 @@ def normalize(report,races,registry,documents=None,*,include_confirmed=False):
                 decision=f.get('decision'),binding_verified=slot is not None,slot_km=f.get('slot_km'),
                 unavailable='error' in result,suspicious=bool(f.get('suspicious')),fragment=f.get('fragment') or f.get('evidence',''),
                 explicit=f.get('explicit',True),valid_from=f.get('valid_from'),valid_through=f.get('valid_through'),
-                tariff_verified=f.get('tariff_verified',False))
+                tariff_verified=f.get('tariff_verified',False),document_verified=auxiliary and field in ('slot_start','time_limit_min'))
             if field=='registration' and rank==1:
                 from pilot.auto_apply_replay import explicit_status
                 proof['explicit']=bool(f.get('explicit') or explicit_status(result,f) or result['source'].startswith('official-'))
@@ -281,6 +286,14 @@ def annotate(changes,report,races,state,day,tier_ids=()):
         chosen=max((c for c in checks if c[0]==rank),key=lambda c:c[1])
         if chosen[2]:notes[name].pop(key,None)
         else:notes[name][key]=dict(kind='missing',field='course',slot_id=sid,url=chosen[3])
+    unresolved={r['race_id']:r for r in report.get('executor_documents',[])}
+    checked=set(report.get('executor_documents_checked',[]))
+    for name,race in races.items():
+        key='executor:document'
+        if race['id'] in unresolved:
+            task=unresolved[race['id']]
+            if task.get('urls'):notes[name][key]=dict(kind='review',field='document',slot_id=None,url=task['urls'][0],observed=digest(task['subject']))
+        elif race['id'] in checked:notes[name].pop(key,None)
     for name,marks in notes.items():
         old=races[name].get('autopilotNotes',{})
         if marks==old:continue

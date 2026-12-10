@@ -1,0 +1,140 @@
+{
+  "method": "Control replay of run 48579392630, exact raw-document SHA matches for saved text; no catalogue/service writes and no claim of a fresh full scan.",
+  "base": "d8ced020be54a493f1c8904831888c084fc9c1df",
+  "captured_day": "2026-12-10",
+  "document_editions_replayed": [
+    "26",
+    "49",
+    "65",
+    "67",
+    "72",
+    "76",
+    "116"
+  ],
+  "pending_before": 40,
+  "pending_after": 8,
+  "documents_routed": 32,
+  "executor_tasks": 30,
+  "owner_questions": 0,
+  "automatic_fields": 59,
+  "price_readers": 113,
+  "races": 160,
+  "auxiliary_updates": [],
+  "executor_example": [
+    {
+      "race_id": 4,
+      "race": "Бештаугорский Крест — зимний",
+      "start": "2027-01-08",
+      "tier_a": true,
+      "subject": "Сезон отсутствует или противоречив; даты тарифов и имя файла не являются подтверждением",
+      "urls": [
+        "https://reg.russiarunning.com/file/f30a74e1-2204-4c99-ac56-6b6f459ac6ae/19.10.2026%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%91%D0%9A%D0%97%2027%20.pdf/download"
+      ],
+      "spent_seconds": 0,
+      "budget_seconds": 900,
+      "review_after": null,
+      "due": true,
+      "first_seen": "2026-12-10T15:23:28.669995+00:00"
+    },
+    {
+      "race_id": 114,
+      "race": "Сердце Горностая",
+      "start": "2027-01-10",
+      "tier_a": true,
+      "subject": "Сезон отсутствует или противоречив; даты тарифов и имя файла не являются подтверждением; Текущая ссылка положения требует сверки",
+      "urls": [
+        "https://docs.google.com/document/d/1_LhXX00BqH89_8-EV0dSYMLJ_HsURCRrvHs-AoOlu8U/edit?usp=sharing"
+      ],
+      "spent_seconds": 0,
+      "budget_seconds": 900,
+      "review_after": null,
+      "due": true,
+      "first_seen": "2026-12-10T15:23:28.669995+00:00"
+    },
+    {
+      "race_id": 115,
+      "race": "Три вершины",
+      "start": "2027-02-13",
+      "tier_a": true,
+      "subject": "В документе указан другой сезон",
+      "urls": [
+        "https://docs.google.com/document/d/1n17d3_T_ZK7e5L_6bxw-Go3U39ZtENxvi78sc7-59Ss/edit?usp=drive_link"
+      ],
+      "spent_seconds": 0,
+      "budget_seconds": 900,
+      "review_after": null,
+      "due": true,
+      "first_seen": "2026-12-10T15:23:28.669995+00:00"
+    },
+    {
+      "race_id": 117,
+      "race": "Горячий лёд Енисея",
+      "start": "2027-03-06",
+      "tier_a": true,
+      "subject": "В документе указан другой сезон",
+      "urls": [
+        "https://docs.google.com/document/d/1NJMOV9t5K1gFlpiC9DU8d2zxnj7ziiFwob_YJbh9wyo/edit?usp=drive_link"
+      ],
+      "spent_seconds": 0,
+      "budget_seconds": 900,
+      "review_after": null,
+      "due": true,
+      "first_seen": "2026-12-10T15:23:28.669995+00:00"
+    },
+    {
+      "race_id": 27,
+      "race": "ЗаБег.РФ · Ижевск",
+      "start": "2027-05-22",
+      "tier_a": true,
+      "subject": "Сезон отсутствует или противоречив; даты тарифов и имя файла не являются подтверждением",
+      "urls": [
+        "https://reg.russiarunning.com/file/9186af9f-eaab-4afc-bee1-a61a81b745b7/23_05_2026_g_Polozhenia_Zabeg_rf_1.docx/download"
+      ],
+      "spent_seconds": 0,
+      "budget_seconds": 900,
+      "review_after": null,
+      "due": true,
+      "first_seen": "2026-12-10T15:23:28.669995+00:00"
+    }
+  ],
+  "pipeline_pending_after": 8,
+  "automatic_before": 60,
+  "owner_questions_before": 0,
+  "live_check": {
+    "checked_at": "2026-12-10T17:39:36.717372+00:00",
+    "sources": [
+      {
+        "source": "russiarunning-26",
+        "error": null
+      },
+      {
+        "source": "official-67",
+        "error": null
+      }
+    ],
+    "documents": [
+      {
+        "race_id": "26",
+        "url": "https://disk.yandex.ru/i/nKaYZ6G0J-LfRQ",
+        "validation": "valid",
+        "error": null,
+        "sha256": "593447fbef5f57231d9118c3ac585745b146eb68636fea011c030b8b88f941df"
+      },
+      {
+        "race_id": "26",
+        "url": "https://reg.russiarunning.com/file/297a0634-25b3-4775-8534-ace8c56b73ab/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%9C%D1%8B%D1%88%D0%BA%D0%B8%D0%BD%20%20%D0%91%D0%97%D0%9A%202027.pdf/download",
+        "validation": "error",
+        "error": "The read operation timed out",
+        "sha256": null
+      },
+      {
+        "race_id": "67",
+        "url": "https://goldenultra.ru/files/regulations/zv_regulation_2027.pdf",
+        "validation": "valid",
+        "error": null,
+        "sha256": "559cd3b4a01dedb6bf9a722c1ba5465ffceb20e649b2a72f3040bd7abf12b30a"
+      }
+    ],
+    "executor_tasks": 1
+  }
+}

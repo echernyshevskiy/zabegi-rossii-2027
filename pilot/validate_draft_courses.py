@@ -133,6 +133,8 @@ def validate(report,changes,baselines):
         from pilot.autopilot_validation import confirms
         if confirms(report,baselines,race['name'],field,change['new'],sid=sid):
             evidence.append(dict(change,policy_version=2));continue
+        if field in ('slot_start','time_limit_min') and 'document_facts' in report:
+            failures.append(dict(change,reason='Нет свежего первичного или однозначного вспомогательного подтверждения по политике этапа 4'));continue
         if field=='course_addition':
             from pilot.course_additions import confirm
             try:
@@ -198,6 +200,13 @@ def collect(changes,baselines):
         if any(s.race==name and s.key.startswith('regulation-') and needs_document(s) and claims(s,c,race)
                for s in definitions for c in changes if c['race_id']==race['id'] and c['field']!='course_addition'):
             document_ids.add(race['id'])
+    from pilot.autopilot_validation import confirms
+    for c in changes:
+        if c['field'] in ('slot_start','time_limit_min'):
+            name=next(n for n,r in selected_bases.items() if r['id']==c['race_id'])
+            race=selected_bases[name]
+            linked=bool(race.get('regulation_url')) or any(f['field']=='regulation_links' and f.get('observed') for r in results if r.get('race')==name for f in r.get('fields',[]))
+            if linked and not confirms(report,selected_bases,name,c['field'],c['new'],sid=c['slot_id']):document_ids.add(c['race_id'])
     document_bases={n:r for n,r in selected_bases.items() if r['id'] in document_ids}
     documents=monitor_documents(report,document_bases,{}, {}) if document_bases else {}
     report['pr_documents']=list(documents.get('races',{}).values())
@@ -237,7 +246,7 @@ def main():
     changes += [{k:v for k,v in a.items() if k!='profile'} for a in additions]
     args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(json.dumps(dict(head=head,base=base,changes=changes,failures=failures,evidence=evidence,
-                                         document_schedules=report.get('document_schedules',[])),ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+                                         document_schedules=report.get('document_schedules',[]),document_facts=report.get('document_facts',[])),ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     if failures:raise ValueError('Даты и дистанции не подтверждены: '+'; '.join(f"{c['race_id']}/{c['slot_id']} {c['field']}: {c['reason']}" for c in failures)+'. '+RECHECK)
     print(f'Confirmed {len(evidence)} schedule/course changes against fresh trusted sources.')
 

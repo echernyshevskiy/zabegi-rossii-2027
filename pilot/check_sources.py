@@ -1749,7 +1749,7 @@ def snapshot_signature():
              'pilot/source_transport.py',
              'pilot/primary_platforms.py','pilot/commercial.py','pilot/commercial_sources.json','pilot/tier_monitor.py','pilot/organizer_priorities.json','work/organizers.json','pilot/new_race_sources.py','pilot/candidate_cards.py','pilot/new_race_rules.json',
              'pilot/course_matching.py', 'pilot/course_reviews.json', 'pilot/document_links.py', 'pilot/document_monitor.py',
-             'pilot/document_schedule.py','pilot/document_courses.py','pilot/document_schedules.json','requirements-pilot.txt')
+             'pilot/document_schedule.py','pilot/document_facts.py','pilot/executor_review.py','pilot/document_courses.py','pilot/document_schedules.json','requirements-pilot.txt')
     return hashlib.sha256(b''.join(hashlib.sha256((ROOT / path).read_bytes()).digest() for path in paths)).hexdigest()
 
 

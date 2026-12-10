@@ -1,7 +1,7 @@
 """Persist regulation links, editions and conservative event/season validation.
 
-This monitor never publishes facts or replaces catalogue data. It adds one
-revision-specific editorial question per race and gates superseded documents.
+This monitor never replaces catalogue data. It extracts bounded observations;
+publication policy and the weekly executor list handle the resulting facts.
 """
 
 import argparse
@@ -18,6 +18,8 @@ import re
 import shutil
 import subprocess
 import tempfile
+import time
+from threading import local
 from urllib.error import HTTPError
 from urllib.parse import quote, urlsplit, parse_qs, urlunsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -38,6 +40,16 @@ MAX_DOCUMENTS=120
 CLOUD_HOSTS={'disk.yandex.ru','disk.360.yandex.ru','downloader.disk.yandex.ru','cloud-api.yandex.net',
              'docs.google.com','drive.google.com','drive.usercontent.google.com','vk.com'}
 RR_HOSTS={'russiarunning.com','reg.russiarunning.com','events.run-rus.com'}
+
+
+READ_BUDGET=local()
+
+
+def remaining_seconds():
+    deadline=getattr(READ_BUDGET,'deadline',None)
+    remaining=20 if deadline is None else deadline-time.monotonic()
+    if remaining<=0:raise ValueError('Исчерпан 15-минутный бюджет разбора')
+    return min(20,remaining)
 
 
 class TemporaryDocumentError(ValueError):
@@ -82,7 +94,7 @@ def download(url,hosts):
     opener=build_opener(SafeRedirect(hosts))
     def read(target):
         target=allowed_url(target,hosts)
-        with TRANSPORT.request(target,temporary=is_temporary), opener.open(Request(target,headers={'User-Agent':'PowerOfRunningCalendarRegulations/1.0'}),timeout=20) as response:
+        with TRANSPORT.request(target,temporary=is_temporary), opener.open(Request(target,headers={'User-Agent':'PowerOfRunningCalendarRegulations/1.0'}),timeout=remaining_seconds()) as response:
             raw=response.read(MAX_BYTES+1)
             if not raw or len(raw)>MAX_BYTES:raise ValueError('Empty or oversized document')
             if response.headers.get('Content-Encoding')=='gzip':
@@ -104,7 +116,10 @@ def extract(data,mime,*,include_pages=False):
     if data.startswith(b'%PDF-'):
         pdf=PdfReader(BytesIO(data))
         if pdf.is_encrypted and not pdf.decrypt(''):raise ValueError('Password-protected regulation requires manual reading')
-        texts=[page.extract_text(extraction_mode='layout') or '' for page in pdf.pages[:MAX_PAGES]]
+        texts=[]
+        for page in pdf.pages[:MAX_PAGES]:
+            remaining_seconds()
+            texts.append(page.extract_text(extraction_mode='layout') or '')
         text='\n'.join(texts)
         extra=dict(format='pdf',pages=len(pdf.pages),extracted_pages=min(MAX_PAGES,len(pdf.pages)))
         if include_pages:
@@ -123,7 +138,7 @@ def extract(data,mime,*,include_pages=False):
         if not shutil.which('antiword'):raise ValueError('Legacy DOC reader is unavailable')
         with tempfile.TemporaryDirectory() as folder:
             path=Path(folder)/'rules.doc';path.write_bytes(data)
-            text=subprocess.run(['antiword','-m','UTF-8.txt',str(path)],capture_output=True,check=True,timeout=20).stdout.decode('utf-8')
+            text=subprocess.run(['antiword','-m','UTF-8.txt',str(path)],capture_output=True,check=True,timeout=remaining_seconds()).stdout.decode('utf-8')
         return text,dict(format='doc')
     if mime=='text/html' or data.lstrip().lower().startswith((b'<!doctype html',b'<html')):
         page=BeautifulSoup(data,'html.parser')
@@ -334,11 +349,24 @@ def update(report,baselines,previous,decisions,*,loader=download):
     hosts.update(urlsplit(s.url).hostname for s in definitions)
     hosts.update(SOURCE_REGISTRY.get('document_hosts',{}))
     hosts.update({'reg.russiarunning.com','myrace.info','toplist.run'})
-    batches=snapshots(report,baselines);jobs=[];outputs={};verified=set()
+    batches=snapshots(report,baselines);jobs=[];outputs={};verified=set();worked=set()
     now=report.get('document_checked_at') or max((r['checked_at'] for r in report['sources']),default=datetime.now(timezone.utc).isoformat())
+    report['document_checked_at']=now
+    run_started=time.monotonic()
+    from pilot.executor_review import due,new_cycle,charge,stamp
+    from pilot.tier_monitor import tier_ids
+    tiers=tier_ids(baselines)
+    deferred_races=set()
     for rid,batch in batches.items():
         if not batch['urls'] or batch['result'] is None:continue
         old=state['races'].get(rid,{})
+        review=old.get('executor',{})
+        if review and not due(review,stamp(now)):
+            deferred_races.add(rid)
+            for key,saved in old.get('latest',{}).items():
+                if key in batch['urls']:outputs[rid,key]=deepcopy(saved)
+            continue
+        new_cycle(review,stamp(now))
         for key,link in batch['urls'].items():
             saved=old.get('latest',{}).get(key)
             if (report.get('trigger')=='evening' and old.get('day')==report.get('day')
@@ -347,38 +375,62 @@ def update(report,baselines,previous,decisions,*,loader=download):
             jobs.append((rid,key,link['url'],aliases_for(batch['race'],baselines)))
     def work(job):
         rid,key,url,aliases=job
+        started=time.monotonic()
         try:
             profile=schedule_profiles.get(rid)
             schedule_document=profile and document_key(profile['url'])==key
             identity_rules=[r for r in SOURCE_REGISTRY.get('document_identity',{}).get(rid,{}).get('documents',[])
                             if document_key(r['url'])==key]
-            if schedule_document or identity_rules:
-                info=inspect(url,hosts,aliases,loader,include_text=True)
-                text=info.pop('_text',None);pages=info.pop('_page_starts',[])
-                if text and info['validation']=='identity_unconfirmed':
-                    pinned=[r for r in identity_rules if r['sha256']==info.get('sha256')]
-                    if len(pinned)==1:
-                        info.update(validate(text,[compact(pinned[0]['alias'])]))
-                        info['identity_reviewed']=info['validation']=='valid'
-                        if info['identity_reviewed']:info.pop('reason',None)
-                if schedule_document and text and info['validation']=='valid':
-                    info['schedule']=extract_schedule(text,batches[rid]['race'],profile,pages)
-                    info['schedule']['document_edition']=info['edition']
-            else:info=inspect(url,hosts,aliases,loader)
-            return rid,key,dict(info,checked_at=now)
+            info=inspect(url,hosts,aliases,loader,include_text=True)
+            text=info.pop('_text',None);pages=info.pop('_page_starts',[])
+            if text and info['validation']=='identity_unconfirmed':
+                pinned=[r for r in identity_rules if r['sha256']==info.get('sha256')]
+                if len(pinned)==1:
+                    info.update(validate(text,[compact(pinned[0]['alias'])]))
+                    info['identity_reviewed']=info['validation']=='valid'
+                    if info['identity_reviewed']:info.pop('reason',None)
+            if text and info['validation']=='valid':
+                from pilot.document_facts import extract as extract_facts
+                info['facts']=extract_facts(text,batches[rid]['race'])
+            if schedule_document and text and info['validation']=='valid':
+                info['schedule']=extract_schedule(text,batches[rid]['race'],profile,pages)
+                info['schedule']['document_edition']=info['edition']
+            return rid,key,dict(info,checked_at=now,work_seconds=round(time.monotonic()-started,3))
         except Exception as error:
             if isinstance(error,(KeyboardInterrupt,SystemExit)):raise
-            value=dict(url=url,validation='error',error=str(error)[:180],retryable=is_temporary(error) or isinstance(error,TemporaryDocumentError),checked_at=now)
+            value=dict(url=url,validation='error',error=str(error)[:180],retryable=is_temporary(error) or isinstance(error,TemporaryDocumentError),checked_at=now,work_seconds=round(time.monotonic()-started,3))
             if isinstance(error,HostCooldown):value.update(deferred=True,retry_after_seconds=error.retry_after_seconds)
             if isinstance(error,HTTPError):value['http_status']=error.code
             return rid,key,value
     # Bound work per run; deferred records retain the previous good snapshot.
-    jobs.sort(key=lambda j:state['races'].get(j[0],{}).get('latest',{}).get(j[1],{}).get('checked_at',''))
-    scheduled=transport_batches([[job] for job in jobs[:MAX_DOCUMENTS]],url_of=lambda group:group[0][2])
-    def work_batch(batch):return [work(job) for group in batch for job in group]
+    jobs.sort(key=lambda j:(int(j[0]) not in tiers,batches[j[0]]['race']['dates'][0],state['races'].get(j[0],{}).get('latest',{}).get(j[1],{}).get('checked_at','')))
+    groups={}
+    for job in jobs[:MAX_DOCUMENTS]:groups.setdefault(job[0],[]).append(job)
+    scheduled=transport_batches(list(groups.values()),url_of=lambda group:group[0][2])
+    reviews={}
+    def work_batch(batch):
+        output=[]
+        for group in batch:
+            rid=group[0][0];review=deepcopy(state['races'].get(rid,{}).get('executor',dict(spent_seconds=0)))
+            for job in group:
+                key=job[1];remaining=900-review.get('spent_seconds',0)
+                if remaining<=0:
+                    saved=state['races'].get(rid,{}).get('latest',{}).get(key)
+                    if saved:output.append((rid,key,deepcopy(saved),False))
+                    else:output.append((rid,key,dict(url=job[2],validation='deferred',reason='Исчерпан 15-минутный бюджет разбора',checked_at=now),False))
+                    continue
+                READ_BUDGET.deadline=time.monotonic()+remaining
+                try:race_id,key,value=work(job)
+                finally:READ_BUDGET.deadline=None
+                charge(review,value.get('work_seconds',0),stamp(now)+timedelta(seconds=time.monotonic()-run_started))
+                output.append((race_id,key,value,True))
+            reviews[rid]=review
+        return output
     with ThreadPoolExecutor(max_workers=6) as executor:
         for group in executor.map(work_batch,scheduled):
-            for rid,key,value in group:outputs[rid,key]=value;verified.add((rid,key))
+            for rid,key,value,attempted in group:
+                outputs[rid,key]=value
+                if attempted:verified.add((rid,key));worked.add((rid,key))
     for rid,key,_,_ in jobs[MAX_DOCUMENTS:]:
         if saved:=state['races'].get(rid,{}).get('latest',{}).get(key):outputs[rid,key]=deepcopy(saved)
     counts={};diagnostic_errors=0
@@ -484,7 +536,8 @@ def update(report,baselines,previous,decisions,*,loader=download):
             reference=deepcopy(current);changes={};field=make_field('regulation_changes',{}, {},'Проверенная редактором редакция','event')
         elif dismissed==signature:
             changes={};field=make_field('regulation_changes',{}, {},'Учтённое редактором наблюдение не изменилось','event')
-        entry=dict(race=batch['race']['name'],reference=reference,latest=current,last_good=good,origins=origins,changes=changes,
+        review=deepcopy(reviews.get(rid,old.get('executor',dict(spent_seconds=0))))
+        entry=dict(executor=review,fully_checked=all((rid,key) in worked for key in batch['urls']),race=batch['race']['name'],reference=reference,latest=current,last_good=good,origins=origins,changes=changes,
                    last_seen=max(info.get('checked_at',now) for info in current.values()),
                    day=report.get('day'),snapshot=report.get('snapshot'),dismissed=dismissed,
                    question=bool(field['observed']),informational=informational and bool(changes))
@@ -522,6 +575,15 @@ def update(report,baselines,previous,decisions,*,loader=download):
                           deferred=max(0,len(jobs)-MAX_DOCUMENTS))
     report['document_monitor']=state['summary']
     attach(report,state,baselines,verified)
+    from pilot.document_facts import attach as attach_facts
+    attach_facts(report,state,baselines,worked)
+    for result in report.get('document_schedules',[]):
+        rid=str(baselines[result['race']]['id'])
+        result['reused']=(rid,document_key(result['url'])) not in worked
+    from pilot.executor_review import tasks
+    tasks(report,state,baselines)
+    state['summary']['owner_questions']=0
+    state['summary']['executor_pending']=state['executor_summary']['pending']
     if counts.get('error',0)>diagnostic_errors and report.get('status')=='complete':report['status']='partial'
     return state
 
@@ -529,7 +591,7 @@ def update(report,baselines,previous,decisions,*,loader=download):
 def render(state):
     lines=['# Контроль положений','','Ссылка, прочитанный файл, название и сезон проверяются отдельно. '
            'Этот контроль не публикует даты, дистанции или цены. Ошибка сохраняет последний удачный снимок. '
-           'Скан без читаемого текста требует ручной проверки. Решения — по точной ревизии в очереди.',
+           'Неоднозначное и нечитаемое идёт в недельный список исполнителя без вопроса владельцу. На старт — 15 минут, затем отсрочка на 7 суток.',
            '',f'Сводка последнего прогона: `{json.dumps(state.get("summary",{}),ensure_ascii=False)}`','',
            '| Забег | Документ | Проверка | Последняя попытка | Последний удачный SHA-256 |', '|---|---|---|---|---|']
     for rid,row in sorted(state['races'].items(),key=lambda item:int(item[0])):
@@ -577,6 +639,8 @@ def main():
     args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(json.dumps(state,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     args.output.with_suffix('.md').write_text(render(state),encoding='utf-8')
+    from pilot.executor_review import render as render_executor
+    args.output.with_name('executor-documents.md').write_text(render_executor(report.get('executor_documents',[])),encoding='utf-8')
     args.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(state['summary'],ensure_ascii=False))
 

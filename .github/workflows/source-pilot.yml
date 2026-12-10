@@ -293,6 +293,10 @@ jobs:
             cp .pilot/documents.json .pilot/documents.md .
             git add -- documents.json documents.md
           fi
+          if [[ -f .pilot/executor-documents.md ]]; then
+            cp .pilot/executor-documents.md .
+            git add -- executor-documents.md
+          fi
           if [[ -f .pilot/tier-health.json ]]; then
             cp .pilot/tier-health.json .pilot/tier-health.md .
             git add -- tier-health.json tier-health.md

@@ -254,6 +254,11 @@ def main():
     before_inventory=json.loads(args.previous_inventory.read_text(encoding='utf-8')) if args.previous_inventory.exists() else {}
     inventory=update_inventory(report,baselines,before_inventory,decisions)
     queue, fresh = update_queue(report, baselines, previous, decisions)
+    from pilot.executor_review import route_queue
+    route_queue(queue,report,baselines)
+    from pilot.executor_review import render as render_executor
+    args.out_dir.mkdir(parents=True,exist_ok=True)
+    (args.out_dir/'executor-documents.md').write_text(render_executor(queue['executor_documents']),encoding='utf-8')
     before = json.loads(args.previous_freshness.read_text(encoding='utf-8')) if args.previous_freshness.exists() else {}
     freshness = update_freshness(report, baselines, before, queue['document_revisions'])
     from pilot.tier_monitor import update as update_tier,render as render_tier
@@ -278,7 +283,7 @@ def main():
             state = reconcile(state, os.environ['GITHUB_REPOSITORY'], base_sha)
         docs_path = args.out_dir / 'documents.json'
         documents = json.loads(docs_path.read_text(encoding='utf-8')) if docs_path.exists() else {}
-        race_context = {name: dict(id=b['id'], dates=b['dates'], **details.get(name, {})) for name, b in baselines.items()}
+        race_context = {name: dict(b, **details.get(name, {})) for name, b in baselines.items()}
         state, preview, plan, auto_files = prepare(report, documents, race_context, SOURCE_REGISTRY, details, races,
             state, base_sha, today.isoformat(), args.auto_apply, args.run_url)
         (args.out_dir / 'auto-state.json').write_text(json.dumps(state, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
