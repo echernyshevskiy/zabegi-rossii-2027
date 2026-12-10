@@ -1,0 +1,105 @@
+{
+  "observed_at": "2026-12-10T19:20:32.148106+00:00",
+  "base_sha": "f1ac1bcf5d53b44dc768b1b46902bab956bcc2fa",
+  "window_utc": {
+    "from": "2026-12-05T00:00:00Z",
+    "until_exclusive": "2026-12-10T00:00:00Z"
+  },
+  "scheduled_slots": 15,
+  "created_scheduled_runs": 9,
+  "success": 7,
+  "failure": 2,
+  "limitation": "Counts by creation time, not a mapping of delayed events to intended slots; no precise missed-slot rate. Manual starts excluded.",
+  "runs": [
+    {
+      "id": 48304684781,
+      "event": "schedule",
+      "head_branch": "main",
+      "head_sha": "95b32f8b5290f217d17b310d336620b3e2a7ab8f",
+      "created_at": "2026-12-09T12:44:13Z",
+      "run_started_at": "2026-12-09T12:44:13Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/48304684781"
+    },
+    {
+      "id": 48213920288,
+      "event": "schedule",
+      "head_branch": "main",
+      "head_sha": "16fc33faceb7d8b0e192138323577d45c0e92c99",
+      "created_at": "2026-12-09T02:32:31Z",
+      "run_started_at": "2026-12-09T02:32:31Z",
+      "conclusion": "failure",
+      "html_url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/48213920288"
+    },
+    {
+      "id": 48166663279,
+      "event": "schedule",
+      "head_branch": "main",
+      "head_sha": "16fc33faceb7d8b0e192138323577d45c0e92c99",
+      "created_at": "2026-12-08T21:34:07Z",
+      "run_started_at": "2026-12-08T21:34:07Z",
+      "conclusion": "failure",
+      "html_url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/48166663279"
+    },
+    {
+      "id": 48053706437,
+      "event": "schedule",
+      "head_branch": "main",
+      "head_sha": "e4462941a00b653895376ea0358cf4129dc0c9e3",
+      "created_at": "2026-12-08T11:50:51Z",
+      "run_started_at": "2026-12-08T11:50:51Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/48053706437"
+    },
+    {
+      "id": 47835480352,
+      "event": "schedule",
+      "head_branch": "main",
+      "head_sha": "8458d904dda639bd24a9f519b934ba775262cdca",
+      "created_at": "2026-12-07T13:53:17Z",
+      "run_started_at": "2026-12-07T13:53:17Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/47835480352"
+    },
+    {
+      "id": 47712506552,
+      "event": "schedule",
+      "head_branch": "main",
+      "head_sha": "475c3a8320edf81551822d6e6c5bab24cbb67f43",
+      "created_at": "2026-12-06T22:50:15Z",
+      "run_started_at": "2026-12-06T22:50:15Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/47712506552"
+    },
+    {
+      "id": 47648249729,
+      "event": "schedule",
+      "head_branch": "main",
+      "head_sha": "83b5c596f1f1a3962f83e67054305f3d56d25d75",
+      "created_at": "2026-12-06T12:15:41Z",
+      "run_started_at": "2026-12-06T12:15:41Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/47648249729"
+    },
+    {
+      "id": 47578533426,
+      "event": "schedule",
+      "head_branch": "main",
+      "head_sha": "83b5c596f1f1a3962f83e67054305f3d56d25d75",
+      "created_at": "2026-12-05T22:44:00Z",
+      "run_started_at": "2026-12-05T22:44:00Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/47578533426"
+    },
+    {
+      "id": 47518873396,
+      "event": "schedule",
+      "head_branch": "main",
+      "head_sha": "39451fb4bb80b38475975d94be7a30c79547cb6b",
+      "created_at": "2026-12-05T12:17:44Z",
+      "run_started_at": "2026-12-05T12:17:44Z",
+      "conclusion": "success",
+      "html_url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/47518873396"
+    }
+  ]
+}
