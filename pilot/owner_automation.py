@@ -59,7 +59,7 @@ def auto_capable(field, sources, race, registry, schedules=None):
     return any(source_rank(source.key,source.url,registry) in (1,2) for source in sources)
 
 
-def build(rows, baselines, sources, documents, config, *, day, enabled='unknown', queue=None, queue_sha='', coverage=None, auto_state=None,new_races=None):
+def build(rows, baselines, sources, documents, config, *, day, enabled='unknown', queue=None, queue_sha='', coverage=None, auto_state=None,new_races=None,tier_health=None):
     active=defaultdict(list)
     for source in sources:
         if source.race in baselines:
@@ -87,7 +87,7 @@ def build(rows, baselines, sources, documents, config, *, day, enabled='unknown'
                                   prices=checked('price_rub'),registration=checked('registration')))
     return dict(day=day,total=len(rows),enabled=enabled,counts=counts,organizers=organizers,
                 platforms=sorted(platform_rows,key=lambda r:(-r['count'],r['name'])),config=config,
-                active=active,queue=queue,queue_sha=queue_sha,coverage=coverage,auto_state=auto_state,new_races=new_races)
+                active=active,queue=queue,queue_sha=queue_sha,coverage=coverage,auto_state=auto_state,new_races=new_races,tier_health=tier_health)
 
 
 def render(data):
@@ -120,10 +120,13 @@ def render(data):
         'Положения вспомогательные и не блокируют обновление. Время и лимиты могут заменяться; '
         'цена может снижаться или становиться бесплатной. Новая дистанция добавляется, если до старта больше 14 дней. '
         'Исчезновение из источника даёт пометку, без удаления. Отмена требует прямого первичного указания. '
-        'Лимиты: 60 правок за прогон, 15 на старт; выключатель AUTO_APPLY и четыре обязательные проверки сохраняются. '
+        'Лимиты: 60 полей за прогон, 15 фактов на старт (цена, срок и расписание одной дистанции — один тариф); выключатель AUTO_APPLY и четыре обязательные проверки сохраняются. '
         'Для фактически слитых правок в сводке есть номера и команда «откатить».','',
         f"**Чтение цен: {c['prices']['auto']+c['prices']['proposal']}/{total} "
         f"({100*(c['prices']['auto']+c['prices']['proposal'])/total:.1f}%).** Это настройка чтения, а не свежесть цен.",'']
+    target=(7*total+9)//10
+    missing=max(0,target-c['prices']['auto']-c['prices']['proposal'])
+    lines += [f'Цель чтения цен — 70%: {target} стартов из {total}. До неё не хватает {missing}.','']
     coverage=data.get('coverage')
     if coverage:
         lines += [f"Последняя сохранённая проверка: **{coverage['day']}**; в её каталоге {coverage['races_count']} стартов. "
@@ -135,6 +138,9 @@ def render(data):
         date_conflicts=sum(r['field']=='date_range' and r.get('category')!='new' for r in pending)
         lines += [f"Открытая очередь: **{len(pending)}**; находки новых стартов: **{categories['new']}**; "
                   f"расхождения дат: **{date_conflicts}**.", '']
+    if data.get('tier_health'):
+        h=data['tier_health']
+        lines += [f"Уровень А: оба поля проверены не старше 3 суток у {h['fresh_prices_and_registration']}/{h['total_tier_a']} ({h['fresh_share']}%). Цель — 95%. Проверка части дистанций не считается полной.",f"Сбоев источников дольше 48 часов: {len(h.get('alerts',[]))}; это работа исполнителя, не вопрос владельцу.",'']
     if data.get('new_races'):
         counts=data['new_races'].get('counts',{})
         lines += [f"Новые находки: автоплан — {counts.get('automatic',0)}, недельный список — {counts.get('weekly',0)}, закрыто по правилам — {counts.get('closed',0)}. Автоплан ещё не означает слияние.",'[Найдено, не добавлено](https://github.com/echernyshevskiy/zabegi-rossii-2027/blob/pilot/review-state/new-races.md). Критерии: `pilot/new_race_rules.json`.','']
@@ -176,7 +182,7 @@ def generate(output, *, enabled='unknown', state_ref=None, day=None, saved=None)
     details=json.loads((ROOT/'work/race_details.json').read_text(encoding='utf-8-sig'))
     rows=[]
     for row in csv.reader((ROOT/'work/races.txt').read_text(encoding='utf-8-sig').splitlines(),delimiter='|',quoting=csv.QUOTE_NONE):
-        if row and not row[0].startswith('#'):
+        if row and not row[0].startswith('#') and not details.get(row[8],{}).get('retiredRace'):
             rows.append(dict(id=int(row[0]),name=row[8],organizer=details.get(row[8],{}).get('organizer',row[10]),reg_url=details.get(row[8],{}).get('regUrl')))
     baselines=load_baselines()
     config=json.loads((ROOT/'pilot/organizer_priorities.json').read_text(encoding='utf-8'))
@@ -184,7 +190,10 @@ def generate(output, *, enabled='unknown', state_ref=None, day=None, saved=None)
     saved=dict(saved or {});sha=''
     if state_ref:
         sha=command('git','rev-parse',state_ref)
-        saved={key:read_git_json(sha,path,{} if key=='new_races' else None) for key,path in [('queue','queue.json'),('coverage','coverage.json'),('auto_state','auto-state.json'),('new_races','new-races.json')]}
+        saved={key:read_git_json(sha,path,{} if key in ('new_races','tier_health') else None) for key,path in [('queue','queue.json'),('coverage','coverage.json'),('auto_state','auto-state.json'),('new_races','new-races.json'),('tier_health','tier-health.json')]}
+    if saved.get('tier_health'):
+        from pilot.tier_monitor import update as assess_tier
+        saved['tier_health']=assess_tier({},baselines,saved['tier_health'])
     data=build(rows,baselines,(*configured_sources(baselines),*definitions(baselines)),reviewed_regulations(),config,
                day=day or datetime.now(MOSCOW).date().isoformat(),enabled=enabled,queue_sha=sha,**saved)
     output.parent.mkdir(parents=True,exist_ok=True)

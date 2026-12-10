@@ -78,6 +78,9 @@ jobs:
           if [[ -n "$state" ]]; then
             git fetch --no-tags origin "$ref"
             git show FETCH_HEAD:queue.json > .pilot/previous-queue.json
+            if git cat-file -e FETCH_HEAD:tier-health.json; then
+              git show FETCH_HEAD:tier-health.json > .pilot/previous-tier-health.json
+            fi
             if git cat-file -e FETCH_HEAD:new-races.json; then
               git show FETCH_HEAD:new-races.json > .pilot/previous-new-races.json
             fi
@@ -193,6 +196,7 @@ jobs:
             !.pilot/previous-queue-health.json
             !.pilot/previous-discovery-primary.json
             !.pilot/previous-new-races.json
+            !.pilot/previous-tier-health.json
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 30
@@ -288,6 +292,10 @@ jobs:
           if [[ -f .pilot/documents.json && -f .pilot/documents.md ]]; then
             cp .pilot/documents.json .pilot/documents.md .
             git add -- documents.json documents.md
+          fi
+          if [[ -f .pilot/tier-health.json ]]; then
+            cp .pilot/tier-health.json .pilot/tier-health.md .
+            git add -- tier-health.json tier-health.md
           fi
           if [[ -f .pilot/new-races.json ]]; then
             cp .pilot/new-races.json .pilot/new-races.md .

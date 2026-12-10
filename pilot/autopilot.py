@@ -26,7 +26,7 @@ def source_rank(key,url,registry):
     host=(urlsplit(url).hostname or '').removeprefix('www.')
     if key.startswith('regulation-') or key=='rules':return 3
     if host in {'toplist.run','probeg.org','marathonec.ru'} or key.startswith(('toplist','probeg','marathonec')):return 2
-    if key.startswith(('tariffs-','new-race-')):return 1
+    if key.startswith(('tariffs-','new-race-','official-commerce-','limetime-commerce-')):return 1
     from pilot.auto_apply_replay import role
     kind=role(key,registry)
     if kind in ('registration','organizer') or key.startswith(('runningcommunity-','heroleague-','programme-','announcement-')):return 1
@@ -79,7 +79,7 @@ def normalize(report,races,registry,documents=None,*,include_confirmed=False):
             if field=='registration':old=race.get('state')
             if field=='date_range':old=race['dates']
             if field=='cancellation':old=race.get('cancelled',False)
-            proof=dict(source=result['source'],url=result['url'],rank=rank,role='primary' if rank==1 else 'aggregator' if rank==2 else 'document',
+            proof=dict(source=result['source'],url=(result.get('companion_url') or result['url']) if field in ('price_rub','price_until','tariff_schedule') else result['url'],rank=rank,role='primary' if rank==1 else 'aggregator' if rank==2 else 'document',
                 value=f['observed'],checked_at=result['checked_at'],updated_at=f.get('updated_at') or result.get('source_updated_at'),
                 decision=f.get('decision'),binding_verified=slot is not None,slot_km=f.get('slot_km'),
                 unavailable='error' in result,suspicious=bool(f.get('suspicious')),fragment=f.get('fragment') or f.get('evidence',''),
@@ -221,8 +221,10 @@ def classify(changes,*,day,auto_apply='off',history=()):
     selected=[]
     ordered=sorted(bundles.values(),key=lambda group:(not any(c['field']=='race_addition' for c in group),group[0]['race_id'] if any(c['field']=='race_addition' for c in group) else 0,not any(c.get('tier_a') for c in group),group[0]['start'],group[0]['race_id']))
     for group in ordered:
-        if len(group)>MAX_RACE:
-            why=f'Превышен лимит {MAX_RACE} правок на один старт'
+        # One course tariff is one business fact: schedule, amount and expiry travel atomically.
+        facts={(c.get('slot_id'), 'tariff' if c['field'] in ('price_rub','price_until','tariff_schedule') else c['field']) for c in group if c['field']!='source_notes'}
+        if len(facts)>MAX_RACE:
+            why=f'Превышен лимит {MAX_RACE} фактов на один старт'
             alerts.append(why);executor.extend(dict(c,reason=why) for c in group)
         elif len(selected)+len(group)>MAX_RUN:
             executor.extend(dict(c,reason=f'Следующая партия: лимит {MAX_RUN} правок за прогон') for c in group)

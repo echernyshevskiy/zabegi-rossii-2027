@@ -55,9 +55,13 @@ class OwnerAutomationTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             output=Path(folder)/'OWNER-AUTOMATION.md'
             d=generate(output,enabled='off',day='2026-12-10')
-            self.assertEqual(d['total'],160)
-            for row in d['counts'].values():self.assertEqual(sum(row.values()),160)
-            self.assertEqual(d['counts']['prices']['proposal'],32)
+            import json
+            from pilot.check_sources import ROOT
+            details=json.loads((ROOT/'work/race_details.json').read_text(encoding='utf-8-sig'))
+            expected=sum(bool(line and not line.startswith('#') and not details.get(line.split('|')[8],{}).get('retiredRace')) for line in (ROOT/'work/races.txt').read_text(encoding='utf-8-sig').splitlines())
+            self.assertEqual(d['total'],expected)
+            for row in d['counts'].values():self.assertEqual(sum(row.values()),expected)
+            self.assertGreaterEqual(d['counts']['prices']['proposal'],95) # per-course platform readers; no requirement that all current prices are published
             self.assertIn('Число находок неизвестно',output.read_text(encoding='utf-8'))
 
     def test_empty_unrelated_course_does_not_make_document_updates_automatic(self):

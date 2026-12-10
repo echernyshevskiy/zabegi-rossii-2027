@@ -26,7 +26,8 @@ def changed_price_dates(before, after):
 
 def supports_price_dates(race, baselines):
     rid = baselines[race]['id']
-    return str(rid) in SOURCE_REGISTRY.get('tariff_sources', {}) or rid in SOURCE_REGISTRY['toplist_price_events']
+    return (str(rid) in SOURCE_REGISTRY.get('tariff_sources', {}) or rid in SOURCE_REGISTRY['toplist_price_events']
+            or any(s.race==race and ('tariff_schedule' in s.checks or '-commerce-' in s.key and 'price_rub' in s.checks) for s in configured_sources(baselines)))
 
 
 def validate_price_dates(report, changes, baselines):
