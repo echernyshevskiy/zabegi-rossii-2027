@@ -47,7 +47,7 @@ __INTER_LICENSE__
   </div>
 </header>
 <main class="wrap">
-<div class="search-panel">
+<div class="search-panel" inert>
 <form class="filters" id="filters" aria-label="Фильтры календаря">
 <div class="filter-query"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="4.7"/><path d="m12 12 4.2 4.2"/></svg><input id="query" type="search" aria-label="Поиск забега или города" placeholder="Забег или город" autocomplete="off"></div>
 <select id="region" aria-label="Регион"><option value="">Регион</option></select>
@@ -93,7 +93,7 @@ __PROPOSAL_FORM__
 <section id="catalog" class="catalog" data-view="list" aria-labelledby="catalog-title">
 <div class="catalog-head">
   <div><h2 id="catalog-title" tabindex="-1">Календарь</h2><p id="result-count"></p></div>
-  <div class="catalog-view" role="group" aria-label="Вид календаря">
+  <div id="catalog-view-controls" class="catalog-view" inert role="group" aria-label="Вид календаря">
     <button type="button" id="catalog-view-list" aria-controls="catalog-list-panel" aria-pressed="true">Список</button>
     <button type="button" id="catalog-view-map" aria-controls="catalog-map" aria-pressed="false">Карта</button>
     <button type="button" id="catalog-view-month" aria-controls="catalog-list-panel" aria-pressed="false">По месяцам</button>
@@ -133,7 +133,8 @@ __PROPOSAL_FORM__
     <button type="button" id="restore-filter" class="plain-button">Отменить</button>
   </div>
 </div>
-<div class="catalog-content">
+<p id="catalog-loading" role="status">Загружаем календарь…</p>
+<div id="catalog-content" class="catalog-content" hidden>
 <div id="catalog-list-panel">
 <div id="calendar-month" hidden>
 <section class="month-panel" aria-labelledby="month-heading"><h2 id="month-heading">Старты по месяцам</h2><div class="months" id="months"></div><p id="months-note" class="months-note"></p></section>
@@ -163,7 +164,7 @@ __PROPOSAL_FORM__
   <div id="races"></div>
 </div>
 </div>
-<section id="catalog-map" class="map-section" aria-labelledby="map-title">
+<section id="catalog-map" class="map-section" hidden aria-labelledby="map-title">
 <div class="map-card"><div class="map-top"><h2 id="map-title" tabindex="-1">Карта стартов</h2><button type="button" id="toggle-summary" class="plain-button" aria-controls="map-summary" aria-expanded="false">Сводка <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 6 4 4-4 4"/></svg></button><div class="legend"><span><i class="dot"></i>Асфальт</span><span><i class="dot city"></i>Сититрейл</span><span><i class="dot mountain-trail"></i>Горный трейл</span><span><i class="dot general-trail"></i>Трейл</span><span id="map-area-legend" hidden><i class="dot area"></i>Ориентир</span></div></div>
 <p id="map-keyboard-help" class="sr-only">Стрелки переключают точки и регионы. Нажмите Enter для выбора. На увеличенной карте Shift и стрелки перемещают область просмотра.</p>
 <div class="map-body">
@@ -903,6 +904,8 @@ __TEAM_UI_JS__
 __PROPOSAL_UI_JS__
 __CONTACT_CLIENT_JS__
 __CONTACT_UI_JS__
+document.querySelector('.search-panel').removeAttribute('inert');
+get('catalog-view-controls').removeAttribute('inert');
 </script>
 </body>
 </html>

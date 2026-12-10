@@ -142,6 +142,8 @@ function drawMonthGrid(list) {
   table.replaceChildren(...rows);
 }
 function drawCatalog() {
+  // Reveal before measuring map geometry; synchronous rendering finishes before paint.
+  get('catalog-content').hidden=false;
   const monthly=catalogMode==='month';
   const monthFilter=Number(controls.month.value);
   if (monthFilter) calendarMonth=monthFilter;
@@ -173,6 +175,7 @@ function drawCatalog() {
   const content=catalogMode==='map'?[]:rows.map(raceRow);
   // The shared empty state and recovery actions live above all three views.
   get('races').replaceChildren(...content);
+  get('catalog-loading').hidden=true;
 }
 function showMonthRace(id,day) {
   const race=visible.find(candidate=>candidate.id===id);
