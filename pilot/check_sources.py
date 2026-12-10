@@ -154,6 +154,9 @@ def myrace_inventory(page,baseline,event):
     groups=defaultdict(list)
     expected=myrace_activity_lengths(baseline,event.get('price_slots',{}),event.get('activity_ids'))
     expected_labels={label.casefold():km for label,km in expected.items()}
+    for alias,canonical in event.get('activity_aliases',{}).items():
+        if canonical not in expected:raise SourceError('Unbound MyRace activity alias')
+        expected_labels[alias.casefold()]=expected[canonical]
     tracked=[s['id'] for s in baseline.get('slots',[]) if 'id' in s and s['km'] in expected.values() and s.get('audience')!='kids']
     for row in block.select('.event-details-amount'):
         cells=row.find_all('div',recursive=False)
@@ -347,7 +350,7 @@ def parse_myrace(data, baseline, *, event=None, today=None):
             fields.append(make_field('date_range', ranges, baseline['dates'], date_text))
     if 'price_slots' in event:
         try:
-            fields.extend(myrace_prices(page, baseline, event['price_slots'],event.get('activity_ids')))
+            fields.extend(myrace_prices(page, baseline, event['price_slots'],event.get('activity_ids'),event.get('activity_aliases')))
         except SourceError as error:
             fields.append(unavailable_field('price_rub', error))
     checkout = f"/checkout/start/{event['id']}"
@@ -388,7 +391,7 @@ def myrace_activity_lengths(baseline,expected,bindings=None):
     return result
 
 
-def myrace_prices(page, baseline, expected,bindings=None):
+def myrace_prices(page, baseline, expected,bindings=None,aliases=None):
     expected=myrace_activity_lengths(baseline,expected,bindings)
     distances = {label.casefold(): km for label, km in expected.items()}
     slots = Counter(slot['km'] for slot in baseline['slots'] if slot.get('audience') != 'kids')
@@ -406,7 +409,7 @@ def myrace_prices(page, baseline, expected,bindings=None):
             raise SourceError('MyRace activity row is empty')
         name, *amounts = cells
         label = visible_text(name)
-        key = label.casefold()
+        key = (aliases or {}).get(label,label).casefold()
         if key not in distances:
             continue
         if key in prices or len(amounts) != 1:
@@ -1670,6 +1673,7 @@ def fetch_remote(source, opener):
                 return data
         except (URLError, OSError, IncompleteRead) as error:
             if isinstance(error, HostCooldown):
+                if not attempt and TRANSPORT.recover(source.url):continue
                 raise
             if isinstance(error, HTTPError):
                 error.close()
@@ -1747,7 +1751,7 @@ def snapshot_signature():
              'pilot/discovery_groups.py','pilot/review_queue.py',
              'pilot/discovery_primary.py',
              'pilot/source_transport.py',
-             'pilot/primary_platforms.py','pilot/commercial.py','pilot/commercial_sources.json','pilot/tier_monitor.py','pilot/organizer_priorities.json','work/organizers.json','pilot/new_race_sources.py','pilot/candidate_cards.py','pilot/new_race_rules.json',
+             'pilot/primary_platforms.py','pilot/commercial.py','pilot/ironstar_prices.py','pilot/commercial_sources.json','pilot/tier_monitor.py','pilot/organizer_priorities.json','work/organizers.json','pilot/new_race_sources.py','pilot/candidate_cards.py','pilot/new_race_rules.json',
              'pilot/course_matching.py', 'pilot/course_reviews.json', 'pilot/document_links.py', 'pilot/document_monitor.py',
              'pilot/document_schedule.py','pilot/document_facts.py','pilot/executor_review.py','pilot/document_courses.py','pilot/document_schedules.json','requirements-pilot.txt')
     return hashlib.sha256(b''.join(hashlib.sha256((ROOT / path).read_bytes()).digest() for path in paths)).hexdigest()

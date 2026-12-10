@@ -29,6 +29,18 @@ class Transport:
         self.finished = None
         self.failures = {}
         self.blocked_until = {}
+        self.recovered_hosts = set()
+
+    def recover(self, url, *, max_wait=60):
+        """One bounded probe per host/run; never bypass a longer Retry-After."""
+        if family(url) is None:return False
+        host=urlsplit(url).hostname
+        with self.lock:
+            remaining=self.blocked_until.get(host,0)-self.clock()
+            if remaining<=0 or remaining>max_wait or host in self.recovered_hosts:return False
+            self.recovered_hosts.add(host)
+            self.sleep(remaining)
+            return True
 
     @contextmanager
     def request(self, url, *, temporary):

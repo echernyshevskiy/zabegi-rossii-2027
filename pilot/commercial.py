@@ -171,11 +171,12 @@ def parse_rr_api(data,baseline,*,event,companion,now=None):
     for record in inventories[0]:
         if record.get('mapping_changed') or record.get('exclude_from_catalogue') or record.get('km') is None:continue
         row=by_code.get(record['code'])
-        if row is None or KITS.search(row['name']) or row.get('isVirtualRace') is True:continue
+        if row is None or KITS.search(row['name']) or row.get('isVirtualRace') is True or row.get('disableRegistration') is True:continue
         price=by_id.get(row['id'])
         if price is None:continue
         slot=course(record['name'],record['km'],baseline,sid=record.get('catalog_id'))
         if slot is None:continue
+        if re.search(r'командн|эстафет|\bteam\b|\brelay\b',row['name'],re.I) and not is_relay_course(slot):continue
         # Personal discounts, user-dependent and arbitrary cart rules are not an anonymous public tariff.
         if price.get('PriceRuleType') not in (0,1,4,5):continue
         current=amount(price['Price']);periods=[]
@@ -299,6 +300,9 @@ def definitions(baselines):
         if len(found)==1:
             record=next(iter(found.values()));definitions[rid]=dict(provider='russiarunning',code=record['code'],course_map=SOURCE_REGISTRY['platform_events'].get(rid,{}).get('course_map',{}))
         if rid not in definitions:
+            urls={u.rstrip('/') for u in baseline.get('links',[]) if u and re.fullmatch(r'https://iron-star\.com/event/(?:manstar|ironlady)-[a-z0-9-]+-2027/?',u)}
+            if len(urls)==1:definitions[rid]=dict(provider='ironstar',url=urls.pop(),title=name)
+        if rid not in definitions:
             urls={u.rstrip('/') for u in baseline.get('links',[]) if u and re.fullmatch(r'https://(?:www\.)?toplist\.run/race/[A-Za-z0-9_-]+/?',u)}
             if len(urls)==1:definitions[rid]=dict(provider='toplist',url=urls.pop())
     names={str(r['id']):name for name,r in baselines.items()};result=[]
@@ -315,6 +319,9 @@ def definitions(baselines):
             result.append(Source(key_name,names[rid],event['url'],'text/html',partial(parse_toplist_public,event=event),('price_rub','registration','course_inventory'),timeout=25,connect_timeout=10))
         elif provider=='limetime':
             result.append(Source(key_name,names[rid],event['url'],'text/html',partial(parse_limetime,event=event),('price_rub','registration')+(('date_range',) if baselines[names[rid]]['dates'][0]==baselines[names[rid]]['dates'][1] else ()),timeout=25,connect_timeout=10))
+        elif provider=='ironstar':
+            from pilot.ironstar_prices import parse as parse_ironstar
+            result.append(Source(key_name,names[rid],event['url'],'text/html',partial(parse_ironstar,event=event),('price_rub','registration','date_range'),timeout=30,connect_timeout=10))
         elif provider=='golden':
             result.append(Source(key_name,names[rid],event['url'],'text/html',partial(parse_golden,event=event),('price_rub','registration'),timeout=60,connect_timeout=15))
         else:

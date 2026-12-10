@@ -78,6 +78,7 @@ class SourceTransportTests(TestCase):
 
     def test_deferred_source_reports_error_and_never_fabricates_fields(self):
         policy, clock = self.policy()
+        policy.cooldown = 120  # A long server pause must still defer without probing.
         opener = Mock()
         opener.open.side_effect = URLError(TimeoutError('connect'))
         source = Source('first', None, 'https://goldenultra.ru/a', 'text/html', lambda data, baseline: [], ())
