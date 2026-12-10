@@ -7,7 +7,7 @@ const plain=value=>JSON.parse(JSON.stringify(value));
 
 test('organizer: a public brand takes precedence over the accompanying legal person',()=>{
   const entries=plain(ctx.ux.organizers({org:'Беговой клуб DAGRUN / ИП Хаид Джафаров',name:'Зимний забег DAGRUN'}));
-  assert.deepEqual(entries,[{key:'беговой клуб dagrun',label:'Беговой клуб DAGRUN',byRace:false}]);
+  assert.deepEqual(entries,[{key:'беговой клуб dagrun',label:'Беговой клуб DAGRUN',byRace:false,aliases:['Беговой клуб DAGRUN']}]);
 });
 test('organizer: legal-only and personal organizers remain findable by the race name',()=>{
   for(const org of ['ИП Тульских Вадим Геннадьевич','Акимов Андрей Васильевич']){
@@ -21,6 +21,14 @@ test('organizer: legal-only and personal organizers remain findable by the race 
 test('organizer: joint brands remain separate choices; empty data does not invent a brand',()=>{
   assert.deepEqual(plain(ctx.ux.organizers({org:'Лига Героев / Красмарафон',name:'Старт'})).map(x=>x.label),['Лига Героев','Красмарафон']);
   assert.deepEqual(plain(ctx.ux.organizers({org:'',name:'Старт'})),[]);
+});
+test('organizer: canonical build identities keep aliases searchable without duplicate choices',()=>{
+  const race={org:'Altai Ultra-Trail',name:'Белый трейл',organizers:[
+    {id:'org:altai-ultra-trail',name:'Altai Ultra-Trail',aliases:['AUT','Taiga Trail Series']}]};
+  const entries=plain(ctx.ux.organizers(race));
+  assert.equal(entries.length,1);
+  assert.equal(entries[0].label,'Altai Ultra-Trail');
+  assert.deepEqual(entries[0].aliases,['AUT','Taiga Trail Series']);
 });
 const weeks=(races,first,last)=>plain(ctx.ux.monthWeeks(races,first,last));
 test('month spans: split at week boundaries and clip to month with continuation flags',()=>{
