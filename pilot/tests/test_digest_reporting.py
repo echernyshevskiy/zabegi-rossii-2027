@@ -17,7 +17,8 @@ class DigestReporting(unittest.TestCase):
             applied,_=daily.recent_changes('owner/repo',{},state,datetime(2026,12,9,3,tzinfo=timezone.utc))
         command.assert_not_called();self.assertEqual(len(applied),2);self.assertEqual({r['origin'] for r in applied},{'owner'})
         _,snapshot=daily.prepare(queue(),None,'2026-12-09',applied=applied)
-        automatic,owner=snapshot['body'].split('**Применено по вашему решению за сутки**')
+        from pilot.daily_news import full_document
+        automatic,owner=full_document(snapshot).split('## По решению владельца')
         self.assertNotIn('Altai Ultra-Trail',automatic)
         self.assertEqual(owner.count('Детский · 1 км'),1);self.assertEqual(owner.count('Детский · 2 км'),1)
     def test_true_duplicate_from_two_journals_prefers_owner_origin(self):
@@ -42,8 +43,9 @@ class DigestReporting(unittest.TestCase):
     def test_failed_last_schedule_is_explicit_and_linked(self):
         run=dict(event='schedule',head_branch='main',created_at='2026-12-09T02:32:31Z',status='completed',conclusion='failure',html_url='https://github.com/owner/repo/actions/runs/9')
         _,snapshot=daily.prepare(queue(),None,'2026-12-09',applied=[change()],last_scheduled=run)
-        self.assertIn('05:32 МСК — **завершился с ошибкой**',snapshot['body'])
-        self.assertIn('/actions/runs/9',snapshot['body']);self.assertEqual(snapshot['last_scheduled']['conclusion'],'failure')
+        self.assertNotIn('/actions/runs/9',snapshot['body'])
+        self.assertIn('05:32 МСК — **завершился с ошибкой**',daily.scheduled_line(snapshot['last_scheduled']))
+        self.assertEqual(snapshot['last_scheduled']['conclusion'],'failure')
     def test_manual_success_cannot_hide_a_later_failed_schedule(self):
         failed=dict(event='schedule',head_branch='main',created_at='2026-12-09T02:32:31Z',status='completed',conclusion='failure')
         old=dict(failed,created_at='2026-12-08T01:00:00Z',conclusion='success')

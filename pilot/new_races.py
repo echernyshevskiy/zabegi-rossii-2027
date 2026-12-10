@@ -159,6 +159,8 @@ def prepare():
     (folder/'review-queue.md').write_text(render_queue(queue),encoding='utf-8')
     from pilot.queue_health import record
     record(folder,load('report.json',{}),queue,preview)
+    from pilot.autopilot_metrics import record as record_metrics
+    record_metrics(folder,queue)
     from pilot.owner_automation import generate
     generate(folder/'OWNER-AUTOMATION.md',enabled=os.environ.get('AUTO_APPLY','unknown'),saved=dict(queue=queue,new_races=state,auto_state=auto,tier_health=load('tier-health.json',{})))
     if os.environ.get('GITHUB_OUTPUT'):

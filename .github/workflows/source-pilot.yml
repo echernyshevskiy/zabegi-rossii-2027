@@ -78,6 +78,9 @@ jobs:
           if [[ -n "$state" ]]; then
             git fetch --no-tags origin "$ref"
             git show FETCH_HEAD:queue.json > .pilot/previous-queue.json
+            if git cat-file -e FETCH_HEAD:autopilot-metrics.json; then
+              git show FETCH_HEAD:autopilot-metrics.json > .pilot/previous-autopilot-metrics.json
+            fi
             if git cat-file -e FETCH_HEAD:tier-health.json; then
               git show FETCH_HEAD:tier-health.json > .pilot/previous-tier-health.json
             fi
@@ -197,6 +200,7 @@ jobs:
             !.pilot/previous-discovery-primary.json
             !.pilot/previous-new-races.json
             !.pilot/previous-tier-health.json
+            !.pilot/previous-autopilot-metrics.json
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 30
@@ -297,6 +301,10 @@ jobs:
             cp .pilot/executor-documents.md .
             git add -- executor-documents.md
           fi
+          if [[ -f .pilot/autopilot-metrics.json ]]; then
+            cp .pilot/autopilot-metrics.json .
+            git add -- autopilot-metrics.json
+          fi
           if [[ -f .pilot/tier-health.json ]]; then
             cp .pilot/tier-health.json .pilot/tier-health.md .
             git add -- tier-health.json tier-health.md
@@ -313,6 +321,11 @@ jobs:
           git add -- queue.json README.md weekly-review.md freshness.json freshness.md coverage.json coverage.md course-inventory.json course-inventory.md quality-history.json quality-history.md
           git add -- auto-state.json
           git add -- queue-health.json queue-health.md
+          if [[ -d .pilot/daily-changes ]]; then
+            mkdir -p daily-changes
+            cp .pilot/daily-changes/*.md daily-changes/
+            git add -- daily-changes
+          fi
           if [[ -f .pilot/daily-digests.json ]]; then
             cp .pilot/daily-digests.json .
             git add -- daily-digests.json

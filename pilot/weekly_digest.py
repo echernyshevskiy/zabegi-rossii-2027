@@ -212,10 +212,13 @@ def render(snapshot):
         f"Очередь на {timestamp(snapshot['queue_as_of']).astimezone(MOSCOW):%d.%m.%Y %H:%M} МСК: "
         f"открыто {snapshot['pending']}, ждут дольше 7 дней — **{snapshot['older_than_7']}**. "
         f"Без подтверждённой даты появления — {snapshot['unknown_age']}.",'',
-        *snapshot.get('queue_health_lines',['Наблюдения за устойчивостью очереди ещё не записаны.']), '',
+        *(snapshot.get('queue_health_lines',['Наблюдения за устойчивостью очереди ещё не записаны.']) if not snapshot.get('autopilot_metrics') else []), '',
         '**Документы — для исполнителя, ответа владельца не требуют**','',
         'Это список на следующий разбор исполнителем, а не обещание автоматического разбора агентом. '
         'Владельцу выносятся только конкретные подтверждённые правки календаря.','']
+    if snapshot.get('autopilot_metrics'):
+        from pilot.autopilot_metrics import render as render_metrics
+        lines[4:4]=render_metrics(snapshot['autopilot_metrics'])
     if 'executor_documents' in snapshot:
         work=snapshot['executor_documents']
         lines += [f"Документы исполнителю: {len(work)}; отложено: {sum(bool(r.get('review_after')) and not r.get('due',True) for r in work)}. На старт — 15 минут, затем отсрочка на неделю. Это не вопросы владельцу.",'']
@@ -288,14 +291,14 @@ def collect(repo, now):
     auto = read_git_json(queue_sha,'auto-state.json',{'proposals':{}})
     owner = read_git_json(queue_sha,'owner-state.json',{'proposals':{}})
     start,end = period(now)
-    search = f'merged:{(start-timedelta(days=1)).date()}..{end.date()}'
+    search = f'merged:{(start-timedelta(days=8)).date()}..{end.date()}'
     prs = json.loads(command('gh','pr','list','--repo',repo,'--state','merged','--base','main',
         '--search',search,'--limit','1000','--json',
         'number,url,mergeCommit,mergedAt,headRefName,author,mergedBy'))
     if len(prs)>=1000:
         raise ValueError('Слишком большая история PR; неполный итог не публикуется')
     by_commit = {p['mergeCommit']['oid']:p for p in prs if p.get('mergeCommit')}
-    commits,initial_imports = [],[]
+    commits,previous_commits,initial_imports = [],[],[]
     legacy=read_git_json(main,'work/legacy_race_ids.json',{})
     def read(ref,path):
         return git('show',f'{ref}:{path}')
@@ -306,12 +309,12 @@ def collect(repo, now):
         sha,stamp,email = line.split('\t')
         pr = by_commit.get(sha)
         merged_at = pr['mergedAt'] if pr else stamp
-        if not start <= timestamp(merged_at) < end:
+        if not start-timedelta(days=7) <= timestamp(merged_at) < end:
             continue
         parents = git('rev-list','--parents','-n','1',sha).split()
         if len(parents)<2 or any(subprocess.run(['git','cat-file','-e',f'{parents[1]}:{path}'],
                 capture_output=True).returncode for path in DATA):
-            initial_imports.append(sha)
+            if timestamp(merged_at)>=start:initial_imports.append(sha)
             continue
         changes = differences(load(parents[1]),load(sha))
         if not changes:
@@ -319,10 +322,12 @@ def collect(repo, now):
         kind,hands_off = provenance(pr,auto,owner,lambda path:read(sha,path))
         if not pr and '[bot]' in email:
             kind='unknown'
-        commits.append(dict(sha=sha,merged_at=merged_at,pr=pr['url'] if pr else None,
+        target=commits if timestamp(merged_at)>=start else previous_commits
+        target.append(dict(sha=sha,merged_at=merged_at,pr=pr['url'] if pr else None,
                             kind=kind,hands_off=hands_off,changes=changes))
     health=read_git_json(queue_sha,'queue-health.json',{})
-    decisions=count_owner_decisions(owner,comments(repo),repo,start,end)
+    posted=comments(repo)
+    decisions=count_owner_decisions(owner,posted,repo,start,end)
     snapshot=prepare(repo,now,main,queue_sha,queue,commits,initial_imports,health,decisions)
     new=read_git_json(queue_sha,'new-races.json',{})
     snapshot.pop('signature',None)
@@ -340,6 +345,11 @@ def collect(repo, now):
     existing={d['race'] for d in snapshot['documents']}
     snapshot['documents'].extend(dict(race=r['race'],subject=r['subject']+((' · отложено до '+r['review_after']) if r.get('review_after') else ''),urls=r['urls']) for r in work if r['race'] not in existing)
     snapshot['new_races_count']=sum(e.get('disposition')=='weekly' for e in new.get('entries',{}).values())
+    from pilot.autopilot_metrics import sample,comparison
+    measured=sample(queue,baselines,tier,read_git_json(queue_sha,'documents.json',{}),now)
+    history_metrics=read_git_json(queue_sha,'autopilot-metrics.json',{})
+    digests=read_git_json(queue_sha,'daily-digests.json',{})
+    snapshot['autopilot_metrics']=comparison(measured,history_metrics,commits,previous_commits,digests,posted,start,end,now)
     snapshot['body']=render(snapshot);snapshot['signature']=digest(snapshot)
     return snapshot
 

@@ -32,6 +32,7 @@ def charge(entry, seconds, now):
 def settle(entry, now):
     if started := entry.pop('started_at',None):
         elapsed = max(0,(now-stamp(started)).total_seconds())
+        entry['last_manual_review']=dict(ended_at=now.isoformat(),seconds=entry.get('spent_seconds',0)+elapsed)
         remaining=max(0,BUDGET_SECONDS-entry.get('spent_seconds',0))
         # The deadline is based on the actual session, never a late collector.
         start = stamp(started)
