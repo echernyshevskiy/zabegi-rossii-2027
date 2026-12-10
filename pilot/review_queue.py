@@ -445,6 +445,23 @@ def update_queue(report, baselines, previous, decisions):
     for key,item in list(entries.items()):
         if item['field'] in ('regulation_link','regulation_revision') and item['race_id'] in consolidated:
             entries[key]=dict(item,status='resolved',resolved_by=consolidated[item['race_id']])
+    from pilot.course_reconciliation import binding_resolution
+    results={r['source']:r for r in report['sources']}
+    for key,item in list(entries.items()):
+        if key in fresh or item['field'] != 'course_binding' or item['status'] != 'pending' or key in decisions:
+            continue
+        for evidence in item['observations']:
+            source=configured.get(evidence['source'])
+            result=results.get(evidence['source'])
+            race=baselines.get(item['race'])
+            if (not source or not result or not race or source.race != item['race']
+                    or race['id'] != item['race_id'] or source.url != result['url']
+                    or result.get('race') != item['race']):
+                continue
+            resolution=binding_resolution(item,result,race)
+            if resolution:
+                entries[key]=dict(item,**resolution)
+                fresh.add(key)
     # Editorial decisions remain possible during an outage. They do not make
     # an old observation fresh, so the draft still needs a new source response.
     for key, item in list(entries.items()):

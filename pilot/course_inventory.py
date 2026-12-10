@@ -6,6 +6,7 @@ from pilot.check_sources import make_field, configured_sources
 from pilot.review_queue import classify_field, fingerprint, safe_link, table_cell
 from pilot.field_freshness import timestamp
 from pilot.course_matching import validated, compare, catalogue_gaps
+from pilot.course_reconciliation import accepted_measurements
 
 
 def update_inventory(report,baselines,previous,decisions):
@@ -58,6 +59,9 @@ def update_inventory(report,baselines,previous,decisions):
             gap={}
         changes=compare(reference,records)
         if gap:changes['catalogue_gaps']=gap
+        confirmed = deepcopy(changes) if accepted_measurements(changes,reference,records,race,decisions) else None
+        if confirmed:
+            changes={}
         field=make_field('course_changes',changes,{},'Изменения состава и вариантов площадки',subject)
         target=classify_field(field,race['id'])[0]
         revision=fingerprint([{},[fingerprint(changes)]])
@@ -67,6 +71,8 @@ def update_inventory(report,baselines,previous,decisions):
                    reference=reference,latest=records,changes=changes,
                    first_seen=original['first_seen'] if original else result['checked_at'],
                    last_seen=result['checked_at'],last_error=None)
+        if confirmed:
+            entry['catalogue_confirmed_changes']=confirmed
         if migrated:
             entry['previous_schema_reference']=migrated['reference']
         elif original and 'previous_schema_reference' in original:
