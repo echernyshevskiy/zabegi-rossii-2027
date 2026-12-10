@@ -6,7 +6,7 @@ const agendaDateFormat=new Intl.DateTimeFormat('ru-RU',{
 const monthLocations=['в январе','в феврале','в марте','в апреле','в мае','в июне',
   'в июле','в августе','в сентябре','в октябре','в ноябре','в декабре'];
 const monthPreviewLimit=2;
-let catalogMode=location.hash==='#calendar-month'?'month':'list';
+let catalogMode=location.hash==='#calendar-month'?'month':location.hash==='#map-title'?'map':'list';
 let calendarMonth=calendarToday.getFullYear()===calendarYear?calendarToday.getMonth()+1:1;
 let agendaDay='';
 
@@ -118,8 +118,10 @@ function drawCatalog() {
   const monthly=catalogMode==='month';
   const monthFilter=Number(controls.month.value);
   if (monthFilter) calendarMonth=monthFilter;
-  get('catalog-view-list').setAttribute('aria-pressed',String(!monthly));
-  get('catalog-view-month').setAttribute('aria-pressed',String(monthly));
+  get('catalog').dataset.view=catalogMode;
+  for (const mode of ['list','map','month']) get('catalog-view-'+mode).setAttribute('aria-pressed',String(catalogMode===mode));
+  get('catalog-list-panel').hidden=catalogMode==='map';
+  get('catalog-map').hidden=monthly;
   get('calendar-month').hidden=!monthly;
   let scope=visible;
   let rows=visible;
@@ -140,10 +142,7 @@ function drawCatalog() {
     monthly?raceCount(scope.length)+' '+monthLocations[calendarMonth-1]:
     'Показано '+scope.length+' из '+races.length;
   const content=rows.map(raceRow);
-  if (!monthly&&!rows.length) {
-    content.push(make('p',{class:'empty'},filterEmptyMessage()||
-      'В этой выборке нет забегов. Попробуйте изменить или сбросить фильтры.'));
-  }
+  // The shared empty state and recovery actions live above all three views.
   get('races').replaceChildren(...content);
 }
 function showMonthRace(id,day) {
@@ -176,6 +175,7 @@ function stepCalendarMonth(delta) {
   if (previousFocus.disabled) get(delta<0?'month-next':'month-prev').focus({preventScroll:true});
 }
 get('catalog-view-list').onclick=()=>setCatalogMode('list');
+get('catalog-view-map').onclick=()=>setCatalogMode('map');
 get('catalog-view-month').onclick=()=>setCatalogMode('month');
 get('month-prev').onclick=()=>stepCalendarMonth(-1);
 get('month-next').onclick=()=>stepCalendarMonth(1);
@@ -185,9 +185,16 @@ get('month-agenda-back').onclick=()=>{
   drawCatalog();
   controlForDay(day)?.focus();
 };
-window.addEventListener('hashchange',()=>{
-  if (location.hash==='#calendar-month') {
-    setCatalogMode('month');
-    get('calendar-month').scrollIntoView({block:'start'});
-  }
+function openCatalogHash() {
+  const mode=location.hash==='#map-title'?'map':location.hash==='#calendar-month'?'month':location.hash==='#catalog'?'list':null;
+  if (!mode) return;
+  setCatalogMode(mode);
+  const target=get(mode==='map'?'map-title':mode==='month'?'month-view-heading':'catalog-title');
+  target.focus({preventScroll:true});
+  target.scrollIntoView({block:'start'});
+}
+window.addEventListener('hashchange',openCatalogHash);
+// Also reveal a hidden view when its existing hash is clicked again.
+for (const link of document.querySelectorAll('.mast nav a')) link.addEventListener('click',event=>{
+  if (link.hash===location.hash) {event.preventDefault();openCatalogHash();}
 });

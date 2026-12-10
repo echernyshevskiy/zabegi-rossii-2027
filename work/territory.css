@@ -326,13 +326,41 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 .bar .city { background: var(--city); }
 .bar .road { background: var(--road); }
 
-.catalog { margin-top: 29px; }
+.catalog { margin-top: 20px; }
 .catalog-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 12px; padding-bottom: 11px; border-bottom: 2px solid var(--ink); }
 .catalog p { color: var(--muted); font-size: .86rem; }
 .catalog-view { display: inline-flex; min-width: 0; padding: 3px; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); }
 .catalog-view button { min-height: 38px; border: 0; border-radius: 5px; padding: 4px 12px; background: transparent; font-size: .84rem; font-weight: 650; }
 .catalog-view button:not([aria-pressed=true]):hover { background: var(--white); }
 .catalog-view button[aria-pressed=true] { background: var(--brand); }
+
+/* The catalogue is the next task after filtering. The map supports the list
+   only where both have enough space; each view remains full width on mobile. */
+.catalog-content, #catalog-list-panel { min-width: 0; }
+.catalog-content { margin-top: 12px; }
+.catalog-filterbar:has(.active-filters[hidden]) { display: none; }
+.catalog .map-section { margin-top: 0; }
+.catalog .shortlist { margin-top: 8px; }
+.catalog[data-view=list] .map-section { display: none; }
+.filter-recovery { margin-top: 16px; padding-block: 12px; border-block: 1px solid var(--line); }
+.filter-recovery > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.filter-recovery > div + div:not([hidden]) { margin-top: 8px; }
+.filter-recovery p { flex: 1 1 26rem; }
+.filter-recovery button { min-height: 44px; }
+.catalog-view button { min-height: 44px; }
+.catalog .month-panel { margin-top: 0; margin-bottom: 16px; }
+
+@media (min-width: 1200px) {
+  .catalog[data-view=list] .catalog-content { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: start; gap: 24px; }
+  .catalog[data-view=list] .map-section { display: grid; }
+  .catalog[data-view=list] .map-section.summary-open { grid-template-columns: minmax(0, 1fr); }
+  .catalog[data-view=list] .map-top { grid-template-columns: minmax(0, 1fr) auto; }
+  .catalog[data-view=list] #toggle-summary { grid-column: 2; }
+  .catalog[data-view=list] .legend { grid-column: 1 / -1; grid-row: 2; justify-content: start; }
+  .catalog[data-view=list] .map-bottom { flex-wrap: wrap; }
+  .catalog[data-view=list] .race-main, .catalog[data-view=list] .table-head { grid-template-columns: 82px minmax(0, 1.4fr) minmax(0, 1fr) 88px 44px; gap: 8px; }
+  .catalog[data-view=list] .race-detail { padding-inline: 12px; }
+}
 
 #calendar-month { margin-top: 14px; scroll-margin-top: 100px; }
 .month-view-toolbar, .month-agenda { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 14px; }

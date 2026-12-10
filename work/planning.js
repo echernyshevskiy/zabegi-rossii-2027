@@ -165,7 +165,17 @@ function crossIcon() {
   icon.append(svg('path',{d:'M4 4l8 8M12 4l-8 8'}));
   return icon;
 }
+let filterUndo=null;
+function filterSignature() {
+  return JSON.stringify([Object.values(controls).map(control=>control.value),[...quickFilters].sort(),
+    pointFilter?[pointFilter.label,[...pointFilter.ids].sort()]:null]);
+}
+function captureFilters() {
+  return {values:Object.fromEntries(Object.entries(controls).map(([key,control])=>[key,control.value])),
+    quick:[...quickFilters],point:pointFilter,selected:[...selected],order:[...filterOrder]};
+}
 function drawFilterChips() {
+  if (filterUndo&&filterUndo.after!==filterSignature()) filterUndo=null;
   const entries=new Map();
   for (const [key,control] of Object.entries(controls)) {
     if (!control.value) continue;
@@ -225,14 +235,39 @@ function drawFilterResults(count,otherMonths) {
   const text=!count?empty:count===races.length?found:found+' из '+races.length;
   const status=get('filter-results');
   if (status.textContent!==text) status.textContent=text;
-  get('show-results').hidden=!count&&!otherMonths;
-  get('undo-filter').hidden=!!count||otherMonths||!filterOrder.length;
+  get('show-results').disabled=!count&&!otherMonths;
+  const noResults=!count&&!otherMonths;
+  get('filter-recovery').hidden=!noResults&&!filterUndo;
+  get('catalog-empty').hidden=!noResults;
+  get('catalog-empty-message').textContent=empty;
+  get('undo-filter').hidden=!noResults||!filterOrder.length;
+  get('filter-undo-notice').hidden=!filterUndo;
+  get('filter-undo-message').textContent=filterUndo?'Снят фильтр «'+filterUndo.label+'».':'';
 }
 get('undo-filter').onclick=()=>{
   const entry=activeFilters.get(filterOrder.at(-1));
-  if (entry) removeFilter(entry);
+  if (!entry) return;
+  const before=captureFilters();
+  entry.remove();
+  filterUndo={before,label:entry.label,after:filterSignature()};
+  refresh();
+  get('restore-filter').focus({preventScroll:true});
+};
+get('restore-filter').onclick=()=>{
+  if (!filterUndo) return;
+  const {before}=filterUndo;
+  for (const [key,value] of Object.entries(before.values)) controls[key].value=value;
+  quickFilters.clear();
+  for (const key of before.quick) quickFilters.add(key);
+  pointFilter=before.point;
+  selected=before.selected;
+  filterOrder=before.order;
+  filterUndo=null;
+  refresh();
+  (get('undo-filter').hidden?get('catalog-title'):get('undo-filter')).focus({preventScroll:true});
 };
 function goToCatalog() {
+  if (catalogMode==='map') setCatalogMode('list');
   get('catalog-title').focus({preventScroll:true});
   get('catalog').scrollIntoView({block:'start'});
 }
