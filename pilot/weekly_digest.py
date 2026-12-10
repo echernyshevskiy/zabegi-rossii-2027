@@ -329,8 +329,8 @@ def collect(repo, now):
         from pilot.check_sources import load_baselines
         tier=assess_tier({},load_baselines(),tier,now=now)
     from pilot.check_sources import load_baselines,configured_sources
-    catalogue=load_baselines();covered=len({s.race for s in configured_sources(catalogue) if 'price_rub' in s.checks})
-    snapshot['price_readers']=dict(covered=covered,total=len(catalogue),percent=round(100*covered/len(catalogue),1))
+    baselines=load_baselines();covered=len({s.race for s in configured_sources(baselines) if 'price_rub' in s.checks})
+    snapshot['price_readers']=dict(covered=covered,total=len(baselines),percent=round(100*covered/len(baselines),1))
     snapshot['tier_health']=tier
     snapshot['new_races_count']=sum(e.get('disposition')=='weekly' for e in new.get('entries',{}).values())
     snapshot['body']=render(snapshot);snapshot['signature']=digest(snapshot)
