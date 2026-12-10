@@ -672,7 +672,7 @@ function raceRow(race) {
     const external=svg('svg',{viewBox:'0 0 16 16','aria-hidden':'true'});
     external.append(svg('path',{d:'M9 2h5v5M14 2 7 9m0-5H3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V9'}));
     site.append(external);
-    name.append(site);
+    name.insertBefore(site,name.querySelector('.race-team-mark'));
   }
   title.append(name,make('span',{class:'race-org'},race.org||'Организатор уточняется'));
   if (hasSupportPoint(race)) title.append(supportBadge('race-support-point'));
