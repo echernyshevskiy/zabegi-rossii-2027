@@ -1,0 +1,85 @@
+"""Report regressions: configured checks must not overstate automatic publication."""
+from copy import deepcopy
+from pathlib import Path
+import tempfile
+import unittest
+
+from pilot.check_sources import Source
+from pilot.owner_automation import build, render, priority_rows, generate, auto_capable
+
+
+class OwnerAutomationTests(unittest.TestCase):
+    def data(self,enabled='on'):
+        rows=[dict(id=1,name='Race',organizer='Org',reg_url='https://events.run-rus.com/event/x'),
+              dict(id=2,name='Other',organizer='Alias',reg_url=None)]
+        baselines={r['name']:dict(id=r['id'],slots=[dict(id=r['id'],km=10,price=1000)]) for r in rows}
+        sources=[Source('russiarunning','Race','https://reg.russiarunning.com/api/x','application/json',None,
+                        ('date_range','registration','price_rub','slot_start'))]
+        config=dict(aliases={'Alias':'Org'},minimum_races=2,include=[],exclude=[],rule='По числу стартов',notes={})
+        return build(rows,baselines,sources,{},config,day='2026-12-10',enabled=enabled,
+                     queue=dict(entries={'new':dict(status='pending',category='new',field='date_range'),
+                                         'date':dict(status='pending',category='review',field='date_range')}))
+
+    def test_date_and_price_reader_do_not_imply_auto_apply(self):
+        d=self.data()
+        self.assertEqual(d['counts']['dates'],dict(auto=0,proposal=1,untracked=1))
+        self.assertEqual(d['counts']['prices']['auto'],0) # no tariff source
+        self.assertEqual(d['counts']['times']['auto'],0) # no reviewed document
+        self.assertEqual(d['counts']['registration']['auto'],1)
+        for row in d['counts'].values():self.assertEqual(sum(row.values()),2)
+
+    def test_switch_off_or_unknown_does_not_claim_automatic_updates(self):
+        for value in ('off','unknown',''):
+            self.assertTrue(all(r['auto']==0 for r in self.data(value)['counts'].values()))
+
+    def test_shared_platform_domains_and_organizer_aliases_are_not_double_counted(self):
+        d=self.data();p=next(r for r in d['platforms'] if r['name']=='RussiaRunning')
+        self.assertEqual((p['count'],p['read'],p['registration']),(1,1,1))
+        self.assertEqual(len(d['organizers']),1)
+        self.assertTrue(d['organizers'][0]['tier'])
+        self.assertEqual(sum(p['count'] for p in d['platforms']),d['total'])
+
+    def test_discovery_dates_are_not_reported_as_existing_event_date_changes(self):
+        text=render(self.data())
+        self.assertIn('находки новых стартов: **1**; расхождения дат: **1**',text)
+        self.assertIn('| Новые старты | 0 | 1 находок |',text)
+
+    def test_explicit_exclusion_and_unknown_priority(self):
+        d=self.data();rows=[r for g in d['organizers'] for r in g['races']]
+        config=deepcopy(d['config']);config['exclude']=['Org']
+        self.assertFalse(priority_rows(rows,config)[0]['tier'])
+        config['include']=['Missing']
+        with self.assertRaises(ValueError):priority_rows(rows,config)
+
+    def test_real_catalogue_generation_is_offline_and_covers_all_races(self):
+        with tempfile.TemporaryDirectory() as folder:
+            output=Path(folder)/'OWNER-AUTOMATION.md'
+            d=generate(output,enabled='off',day='2026-12-10')
+            self.assertEqual(d['total'],160)
+            for row in d['counts'].values():self.assertEqual(sum(row.values()),160)
+            self.assertEqual(d['counts']['prices']['proposal'],32)
+            self.assertIn('Число находок неизвестно',output.read_text(encoding='utf-8'))
+
+    def test_empty_unrelated_course_does_not_make_document_updates_automatic(self):
+        source=Source('regulation-schedule-1','Race','https://example.org/rules','text/plain',None,('slot_start',))
+        race=dict(id=1,slots=[dict(id=1,time='10:00'),dict(id=2)])
+        profile={'1':dict(times=[dict(slot_id=1)])}
+        self.assertFalse(auto_capable('times',[source],race,{},profile))
+        profile['1']['times'].append(dict(slot_id=2))
+        self.assertTrue(auto_capable('times',[source],race,{},profile))
+        # A PDF reader outside the verified-document route cannot auto-apply.
+        source=Source('rules','Race','https://example.org/rules','application/pdf',None,('slot_start',))
+        self.assertFalse(auto_capable('times',[source],race,{},profile))
+
+    def test_weekly_report_pr_cannot_merge_or_modify_catalogue(self):
+        workflow=(Path(__file__).parents[2]/'.github/workflows/owner-automation-report.yml').read_text(encoding='utf-8')
+        self.assertIn('workflows: [Weekly calendar review]',workflow)
+        self.assertIn('ref: main',workflow)
+        self.assertIn('git add -- OWNER-AUTOMATION.md',workflow)
+        self.assertNotIn('gh pr merge',workflow)
+        self.assertNotIn('issues: write',workflow)
+        self.assertNotIn('permission-actions:',workflow)
+        self.assertIn('permission-pull-requests: write',workflow)
+
+
+if __name__=='__main__':unittest.main()

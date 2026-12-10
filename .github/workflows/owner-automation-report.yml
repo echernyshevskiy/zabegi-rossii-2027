@@ -1,0 +1,75 @@
+name: Update owner automation report
+
+on:
+  workflow_run:
+    workflows: [Weekly calendar review]
+    branches: [main]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: owner-automation-report
+  cancel-in-progress: false
+
+jobs:
+  report:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-pilot.txt
+      - name: Read saved observations as data
+        run: git fetch --no-tags origin refs/heads/pilot/review-state:refs/remotes/origin/pilot/review-state
+      - name: Generate only the owner report
+        env:
+          AUTO_APPLY: ${{ vars.AUTO_APPLY }}
+        run: python -m pilot.owner_automation --state-ref refs/remotes/origin/pilot/review-state --output OWNER-AUTOMATION.md
+      - uses: actions/create-github-app-token@v3
+        id: app-token
+        with:
+          app-id: ${{ secrets.ZABEGI_APP_ID }}
+          private-key: ${{ secrets.ZABEGI_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - name: Open an immutable report-only PR for the owner
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+        run: |
+          python -m pilot.bot_identity
+          if git diff --quiet -- OWNER-AUTOMATION.md; then exit 0; fi
+          key="$(sha256sum OWNER-AUTOMATION.md | cut -d' ' -f1)"
+          branch="pilot/automation-report-$key"
+          prior="$(gh pr list --base main --head "$branch" --state all --json url --jq '.[0].url // empty')"
+          if [[ -n "$prior" ]]; then printf '%s\n' "$prior" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          main="$(git rev-parse HEAD)"
+          if [[ "$(git ls-remote --heads origin refs/heads/main | cut -f1)" != "$main" ]]; then
+            echo 'Main обновилась; отчёт будет пересчитан в следующем запуске.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git add -- OWNER-AUTOMATION.md
+          git diff --cached --check
+          git commit -m 'Обновить отчёт об автоматизации календаря'
+          actual="$(git ls-remote --heads origin "refs/heads/$branch" | cut -f1)"
+          if [[ -n "$actual" ]]; then
+            git fetch --no-tags origin "$actual"
+            git show FETCH_HEAD:OWNER-AUTOMATION.md | cmp - OWNER-AUTOMATION.md
+            [[ "$(git diff --name-only "$main" FETCH_HEAD)" == OWNER-AUTOMATION.md ]]
+          else
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          mkdir -p .pilot
+          cat > .pilot/report-pr-body.md <<'BODY'
+          Обновлена страница «Что в календаре обновляется само» по текущему каталогу, настройкам чтения и сохранённой очереди. Ссылки на исходный снимок находятся в отчёте. Данные каталога и политика применения не меняются. Слияние выполняет владелец.
+          BODY
+          gh pr create --base main --head "$branch" --title 'Обновить отчёт об автоматизации календаря' --body-file .pilot/report-pr-body.md >> "$GITHUB_STEP_SUMMARY"

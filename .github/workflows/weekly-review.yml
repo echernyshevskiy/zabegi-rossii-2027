@@ -44,6 +44,7 @@ jobs:
       - name: Prepare actual changes and executor documents
         env:
           GH_TOKEN: ${{ github.token }}
+          AUTO_APPLY: ${{ vars.AUTO_APPLY }}
         run: python -m pilot.weekly_digest prepare >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@v6
         with:

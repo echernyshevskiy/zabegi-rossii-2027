@@ -319,6 +319,9 @@ def main():
     (args.out_dir / 'course-inventory.md').write_text(render_inventory(inventory),encoding='utf-8')
     (args.out_dir / 'coverage.json').write_text(json.dumps(coverage, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (args.out_dir / 'coverage.md').write_text(render_coverage(coverage), encoding='utf-8')
+    from pilot.owner_automation import generate
+    generate(args.out_dir / 'OWNER-AUTOMATION.md', enabled=args.auto_apply, day=today.isoformat(),
+             saved=dict(queue=queue, coverage=coverage))
     (args.out_dir / 'quality-history.json').write_text(json.dumps(quality, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (args.out_dir / 'quality-history.md').write_text(render_history(quality), encoding='utf-8')
     (args.out_dir / 'summary.md').write_text(auto_summary + render_summary(report, proposed, args.run_url, queue=queue, blocked=blocked)
