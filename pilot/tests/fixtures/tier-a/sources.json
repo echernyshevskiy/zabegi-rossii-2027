@@ -1,0 +1,53 @@
+{
+  "checked_on": "2026-12-11",
+  "sources": [
+    {
+      "file": "myrace-2206.source",
+      "url": "https://myrace.info/events/2206",
+      "sha256": "3e8238b7e15fd3552585be74c233eb651c1565c57ec4e26aa0acd16fd53be5e0",
+      "scope": "Header, status and named public activity prices only"
+    },
+    {
+      "file": "myrace-1900.source",
+      "url": "https://myrace.info/events/1900",
+      "sha256": "9b625c45a504850fbe2904786045096ab9c47fac14ea390ce64771d9c0a35e9a",
+      "scope": "Header, status and named public activity prices only"
+    },
+    {
+      "file": "myrace-2062.source",
+      "url": "https://myrace.info/events/2062",
+      "sha256": "ccf03c0449569af2466fc786a40c505ddb982005cf0db7caed6e4b9152133ea7",
+      "scope": "Header, status and named public activity prices only"
+    },
+    {
+      "file": "myrace-2255.source",
+      "url": "https://myrace.info/events/2255",
+      "sha256": "ef632e68cd297ea05919ee6fbc66c0df0fb71ac1f196fd623051c2c07539feb4",
+      "scope": "Header, status and named public activity prices only"
+    },
+    {
+      "file": "myrace-2144.source",
+      "url": "https://myrace.info/events/2144",
+      "sha256": "3965feacfa268ddeaa61cf28f08c85a444b991008c758e909406b88c2a84894e",
+      "scope": "Header, status and named public activity prices only"
+    },
+    {
+      "file": "golden-bud.source",
+      "url": "https://goldenultra.ru/bud/",
+      "sha256": "2166469b6eb77f3416114cc5f2468157e155ab8b85635c403225f23caf1b97ad",
+      "scope": "Identity, event date, registration notice and current individual tariff paragraph"
+    },
+    {
+      "file": "golden-wbu.source",
+      "url": "https://goldenultra.ru/wbu/",
+      "sha256": "2d6e7c98c78a993f4b3c46a608c370f4d904b20c74878c7781a0c2162aabe121",
+      "scope": "Identity, event date, registration notice and current individual tariff paragraph"
+    },
+    {
+      "file": "ironlady.source",
+      "url": "https://iron-star.com/event/ironlady-nizhniy-novgorod-2027",
+      "sha256": "d3f4826a8ffbaeaa10666bedfb4e163a4f9b3688464fbf9944f58f7df341f36c",
+      "scope": "Event identity, one individual offer, visible full price; unrelated state and scripts omitted"
+    }
+  ]
+}

@@ -1,0 +1,964 @@
+{
+  "checked_at": "2026-12-10T21:57:41.672549+00:00",
+  "base_commit": "46ceddd6fd0e28d563c512671080d0386bd54b4d",
+  "comparison": "Main and PR parsers against the same freshly captured anonymous public pages; no service journal publication",
+  "tier_a_total": 93,
+  "before_fresh": 41,
+  "before_percent": 44.1,
+  "after_fresh": 55,
+  "after_percent": 59.1,
+  "target_percent": 95,
+  "target_required": 89,
+  "target_achieved": false,
+  "configured_price_coverage": {
+    "races": 125,
+    "total": 167,
+    "percent": 74.9
+  },
+  "tier_sources_attempted": 126,
+  "tier_sources_returned": 126,
+  "tier_source_errors": 0,
+  "gained_race_ids": [
+    7,
+    11,
+    15,
+    19,
+    22,
+    27,
+    64,
+    77,
+    151,
+    152,
+    153,
+    161,
+    162,
+    163
+  ],
+  "missing_adult_catalogue_ids": [
+    21,
+    28,
+    30,
+    54,
+    60,
+    62,
+    150
+  ],
+  "gaps": [
+    {
+      "race_id": 13,
+      "race": "Московский полумарафон",
+      "missing": [
+        "prices_checked_at",
+        "registration_checked_at"
+      ],
+      "adult_ids": [
+        1,
+        2
+      ],
+      "price_reader": false,
+      "registration_reader": false,
+      "missing_price_ids": [
+        1,
+        2
+      ],
+      "urls": [
+        "https://runc.run/",
+        "https://moscowhalf.runc.run/",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 17,
+      "race": "СберПрайм Казанский марафон",
+      "missing": [
+        "prices_checked_at"
+      ],
+      "adult_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "price_reader": true,
+      "registration_reader": true,
+      "missing_price_ids": [
+        1,
+        2,
+        3
+      ],
+      "urls": [
+        "https://events.run-rus.com/event/kazanmarathon2027",
+        "https://events.run-rus.com/event/kazanmarathon2027",
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 20,
+      "race": "HARD TRAIL MUD",
+      "missing": [
+        "prices_checked_at",
+        "registration_checked_at"
+      ],
+      "adult_ids": [
+        1,
+        2
+      ],
+      "price_reader": false,
+      "registration_reader": false,
+      "missing_price_ids": [
+        1,
+        2
+      ],
+      "urls": [
+        "https://hardadventure.ru/hardtrail2027",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 21,
+      "race": "Кросс «Лисья гора» · весна",
+      "missing": [
+        "prices_checked_at",
+        "registration_checked_at"
+      ],
+      "adult_ids": [],
+      "price_reader": false,
+      "registration_reader": false,
+      "missing_price_ids": [],
+      "urls": [
+        "https://runc.run/",
+        "https://foxhillxc.runc.run/ru/",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 24,
+      "race": "Эстафета по Садовому кольцу",
+      "missing": [
+        "prices_checked_at",
+        "registration_checked_at"
+      ],
+      "adult_ids": [
+        1,
+        2
+      ],
+      "price_reader": false,
+      "registration_reader": false,
+      "missing_price_ids": [
+        1,
+        2
+      ],
+      "urls": [
+        "https://gardenring.runc.run/",
+        "https://runc.run/race/247/",
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 28,
+      "race": "ЗаБег.РФ · Зеленоградск",
+      "missing": [
+        "prices_checked_at",
+        "registration_checked_at"
+      ],
+      "adult_ids": [],
+      "price_reader": false,
+      "registration_reader": false,
+      "missing_price_ids": [],
+      "urls": [
+        "https://amberman.net/events/run/580-zabeg-rf.html",
+        "https://забег.рф/Зеленоградск",
+        "https://забег.рф/Зеленоградск",
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 30,
+      "race": "HARD TRAIL ROCK",
+      "missing": [
+        "prices_checked_at",
+        "registration_checked_at"
+      ],
+      "adult_ids": [],
+      "price_reader": false,
+      "registration_reader": false,
+      "missing_price_ids": [],
+      "urls": [
+        "https://hardadventure.ru/hardtrail2027",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 31,
+      "race": "Красочный забег",
+      "missing": [
+        "prices_checked_at",
+        "registration_checked_at"
+      ],
+      "adult_ids": [
+        1
+      ],
+      "price_reader": false,
+      "registration_reader": false,
+      "missing_price_ids": [
+        1
+      ],
+      "urls": [
+        "https://runc.run/",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 34,
+      "race": "Ночной забег",
+      "missing": [
+        "prices_checked_at",
+        "registration_checked_at"
+      ],
+      "adult_ids": [
+        1
+      ],
+      "price_reader": false,
+      "registration_reader": false,
+      "missing_price_ids": [
+        1
+      ],
+      "urls": [
+        "https://runc.run/",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 40,
+      "race": "Марафон «Белые ночи»",
+      "missing": [
+        "prices_checked_at",
+        "registration_checked_at"
+      ],
+      "adult_ids": [
+        1,
+        2
+      ],
+      "price_reader": false,
+      "registration_reader": false,
+      "missing_price_ids": [
+        1,
+        2
+      ],
+      "urls": [
+        "https://runc.run/",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 44,
+      "race": "Golden Ring Ultra Trail 100",
+      "missing": [
+        "prices_checked_at"
+      ],
+      "adult_ids": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "price_reader": false,
+      "registration_reader": true,
+      "missing_price_ids": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "urls": [
+        "https://goldenultra.ru/files/regulations/grut_regulation.pdf",
+        "https://goldenultra.ru/grut/ru",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 46,
+      "race": "Полумарафон «Северная столица»",
+      "missing": [
+        "prices_checked_at",
+        "registration_checked_at"
+      ],
+      "adult_ids": [
+        1,
+        2
+      ],
+      "price_reader": false,
+      "registration_reader": false,
+      "missing_price_ids": [
+        1,
+        2
+      ],
+      "urls": [
+        "https://runc.run/",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 53,
+      "race": "Большой фестиваль бега",
+      "missing": [
+        "prices_checked_at",
+        "registration_checked_at"
+      ],
+      "adult_ids": [
+        1,
+        2
+      ],
+      "price_reader": false,
+      "registration_reader": false,
+      "missing_price_ids": [
+        1,
+        2
+      ],
+      "urls": [
+        "https://runc.run/",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 54,
+      "race": "HARD TRAIL SWAMP",
+      "missing": [
+        "prices_checked_at",
+        "registration_checked_at"
+      ],
+      "adult_ids": [],
+      "price_reader": false,
+      "registration_reader": false,
+      "missing_price_ids": [],
+      "urls": [
+        "https://hardadventure.ru/hardtrail2027",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 55,
+      "race": "Rosa Wild Fest",
+      "missing": [
+        "prices_checked_at"
+      ],
+      "adult_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "price_reader": true,
+      "registration_reader": true,
+      "missing_price_ids": [
+        11
+      ],
+      "urls": [
+        "https://wildtrail.ru/rwt",
+        "https://myrace.info/events/2144",
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 59,
+      "race": "СберПрайм Московский марафон",
+      "missing": [
+        "prices_checked_at",
+        "registration_checked_at"
+      ],
+      "adult_ids": [
+        1,
+        2
+      ],
+      "price_reader": false,
+      "registration_reader": true,
+      "missing_price_ids": [
+        1,
+        2
+      ],
+      "urls": [
+        "https://runc.run/",
+        "https://moscowmarathon.runc.run/",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 60,
+      "race": "HARD TRAIL SAND",
+      "missing": [
+        "prices_checked_at",
+        "registration_checked_at"
+      ],
+      "adult_ids": [],
+      "price_reader": false,
+      "registration_reader": false,
+      "missing_price_ids": [],
+      "urls": [
+        "https://hardadventure.ru/hardtrail2027",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 62,
+      "race": "Кросс «Лисья гора» · осень",
+      "missing": [
+        "prices_checked_at",
+        "registration_checked_at"
+      ],
+      "adult_ids": [],
+      "price_reader": false,
+      "registration_reader": false,
+      "missing_price_ids": [],
+      "urls": [
+        "https://runc.run/",
+        "https://foxhillxc.runc.run/ru/",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 63,
+      "race": "HARD TRAIL NIGHT",
+      "missing": [
+        "prices_checked_at",
+        "registration_checked_at"
+      ],
+      "adult_ids": [
+        1,
+        2
+      ],
+      "price_reader": false,
+      "registration_reader": false,
+      "missing_price_ids": [
+        1,
+        2
+      ],
+      "urls": [
+        "https://hardadventure.ru/hardtrail2027",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 67,
+      "race": "Зимний вальс. Чаепитие в Коломне",
+      "missing": [
+        "registration_checked_at"
+      ],
+      "adult_ids": [
+        1,
+        2,
+        3
+      ],
+      "price_reader": true,
+      "registration_reader": true,
+      "missing_price_ids": [],
+      "urls": [
+        "https://goldenultra.ru/waltz/",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 68,
+      "race": "Кросс «Московский Дрифт» · весна",
+      "missing": [
+        "prices_checked_at",
+        "registration_checked_at"
+      ],
+      "adult_ids": [
+        3,
+        4
+      ],
+      "price_reader": false,
+      "registration_reader": false,
+      "missing_price_ids": [
+        3,
+        4
+      ],
+      "urls": [
+        "https://goldenultra.ru/mdc/mdc_regulation_spring_2027.pdf",
+        "https://ultras.goldenultra.ru/",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 69,
+      "race": "Апрельский забег",
+      "missing": [
+        "prices_checked_at",
+        "registration_checked_at"
+      ],
+      "adult_ids": [
+        1
+      ],
+      "price_reader": false,
+      "registration_reader": false,
+      "missing_price_ids": [
+        1
+      ],
+      "urls": [
+        "https://runc.run/",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 71,
+      "race": "Манжерок трейл",
+      "missing": [
+        "prices_checked_at",
+        "registration_checked_at"
+      ],
+      "adult_ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "price_reader": false,
+      "registration_reader": false,
+      "missing_price_ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "urls": [
+        "https://taigatrail.run/",
+        "https://taigatrail.run/detail.php?start=41",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 78,
+      "race": "Октобер Трейл",
+      "missing": [
+        "prices_checked_at",
+        "registration_checked_at"
+      ],
+      "adult_ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "price_reader": false,
+      "registration_reader": false,
+      "missing_price_ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "urls": [
+        "https://taigatrail.run/",
+        "https://taigatrail.run/detail.php?start=43",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 88,
+      "race": "Зимний марафон «Дорога жизни»",
+      "missing": [
+        "prices_checked_at",
+        "registration_checked_at"
+      ],
+      "adult_ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "price_reader": false,
+      "registration_reader": false,
+      "missing_price_ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "urls": [
+        "https://heroleague.ru/doroga",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 93,
+      "race": "Ночной забег с фонариками · Красмарафон",
+      "missing": [
+        "prices_checked_at",
+        "registration_checked_at"
+      ],
+      "adult_ids": [
+        1,
+        2
+      ],
+      "price_reader": false,
+      "registration_reader": false,
+      "missing_price_ids": [
+        1,
+        2
+      ],
+      "urls": [
+        "https://www.krasmarafon.ru/nightrun",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 99,
+      "race": "ЗаБег.РФ · Красноярск",
+      "missing": [
+        "prices_checked_at",
+        "registration_checked_at"
+      ],
+      "adult_ids": [
+        2,
+        3,
+        4
+      ],
+      "price_reader": false,
+      "registration_reader": false,
+      "missing_price_ids": [
+        2,
+        3,
+        4
+      ],
+      "urls": [
+        "https://www.krasmarafon.ru/zabeg",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 100,
+      "race": "Красочный забег · Красноярск",
+      "missing": [
+        "prices_checked_at",
+        "registration_checked_at"
+      ],
+      "adult_ids": [
+        1,
+        2
+      ],
+      "price_reader": false,
+      "registration_reader": false,
+      "missing_price_ids": [
+        1,
+        2
+      ],
+      "urls": [
+        "https://krasmarafon.ru/colorrun",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 102,
+      "race": "Красмарафон «Женская семёрка»",
+      "missing": [
+        "prices_checked_at",
+        "registration_checked_at"
+      ],
+      "adult_ids": [
+        1,
+        2
+      ],
+      "price_reader": false,
+      "registration_reader": false,
+      "missing_price_ids": [
+        1,
+        2
+      ],
+      "urls": [
+        "https://krasmarafon.ru/girlseven",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 108,
+      "race": "Красмарафон «Жара»",
+      "missing": [
+        "prices_checked_at",
+        "registration_checked_at"
+      ],
+      "adult_ids": [
+        1,
+        2,
+        3
+      ],
+      "price_reader": false,
+      "registration_reader": false,
+      "missing_price_ids": [
+        1,
+        2,
+        3
+      ],
+      "urls": [
+        "https://www.krasmarafon.ru/zhara",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 110,
+      "race": "Красмарафон «Х Трейл»",
+      "missing": [
+        "prices_checked_at",
+        "registration_checked_at"
+      ],
+      "adult_ids": [
+        1,
+        2
+      ],
+      "price_reader": false,
+      "registration_reader": false,
+      "missing_price_ids": [
+        1,
+        2
+      ],
+      "urls": [
+        "https://www.krasmarafon.ru/xtrailrun",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 114,
+      "race": "Сердце Горностая",
+      "missing": [
+        "prices_checked_at"
+      ],
+      "adult_ids": [
+        1,
+        2
+      ],
+      "price_reader": true,
+      "registration_reader": true,
+      "missing_price_ids": [
+        1,
+        2
+      ],
+      "urls": [
+        "https://toplist.run/race/blagotvoritelnyi-zabeg-serdtse-gornostaya-2027",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 115,
+      "race": "Три вершины",
+      "missing": [
+        "prices_checked_at",
+        "registration_checked_at"
+      ],
+      "adult_ids": [
+        1,
+        2,
+        3
+      ],
+      "price_reader": true,
+      "registration_reader": true,
+      "missing_price_ids": [
+        1,
+        2,
+        3
+      ],
+      "urls": [
+        "https://toplist.run/race/3vershiny-2027",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 117,
+      "race": "Горячий лёд Енисея",
+      "missing": [
+        "prices_checked_at",
+        "registration_checked_at"
+      ],
+      "adult_ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "price_reader": true,
+      "registration_reader": true,
+      "missing_price_ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "urls": [
+        "https://toplist.run/race/ledovyi-marafon-goryachii-led-eniseya-2027",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 126,
+      "race": "Энгри Бёрдс Трейл",
+      "missing": [
+        "prices_checked_at",
+        "registration_checked_at"
+      ],
+      "adult_ids": [
+        2,
+        3
+      ],
+      "price_reader": true,
+      "registration_reader": true,
+      "missing_price_ids": [
+        2,
+        3
+      ],
+      "urls": [
+        "https://toplist.run/race/engri-berds-treil-2027",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 132,
+      "race": "Закатная миля",
+      "missing": [
+        "prices_checked_at",
+        "registration_checked_at"
+      ],
+      "adult_ids": [
+        1
+      ],
+      "price_reader": true,
+      "registration_reader": true,
+      "missing_price_ids": [
+        1
+      ],
+      "urls": [
+        "https://toplist.run/race/zakatnaya-milya-2027",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 136,
+      "race": "Охота на Койского мамонта",
+      "missing": [
+        "prices_checked_at",
+        "registration_checked_at"
+      ],
+      "adult_ids": [
+        1
+      ],
+      "price_reader": true,
+      "registration_reader": true,
+      "missing_price_ids": [
+        1
+      ],
+      "urls": [
+        "https://toplist.run/race/okhota-na-koiskogo-mamonta-2027-2026",
+        null,
+        null,
+        null
+      ]
+    },
+    {
+      "race_id": 150,
+      "race": "ROSA RUN",
+      "missing": [
+        "prices_checked_at",
+        "registration_checked_at"
+      ],
+      "adult_ids": [],
+      "price_reader": false,
+      "registration_reader": false,
+      "missing_price_ids": [],
+      "urls": [
+        "https://t.me/ironstar_official/10741",
+        "https://rosarun.ru/",
+        null,
+        null,
+        null
+      ]
+    }
+  ]
+}

@@ -60,7 +60,13 @@
     "7": {
       "id": 2206,
       "title": "Nikola-Lenivets Winter Wild Trail 2027",
-      "date_scope": "programme"
+      "date_scope": "programme",
+      "price_slots": {
+        "TRAIL 11": 10.3,
+        "TRAIL 25": 21.4,
+        "TRAIL 35": 33,
+        "TRAIL 55": 52
+      }
     },
     "11": {
       "id": 2062,
@@ -73,6 +79,9 @@
         "RUGUJA 55": 52,
         "AMUARIB 75": 73,
         "UNKIDA 100": 99
+      },
+      "activity_aliases": {
+        "RUGUDZHA 55": "RUGUJA 55"
       }
     },
     "15": {
@@ -81,13 +90,22 @@
       "price_slots": {
         "5 км": 5,
         "10 км": 10,
-        "21,1 км": 21.1
+        "21,1 км": 21.1,
+        "3 км": 3
       }
     },
     "19": {
       "id": 1900,
       "title": "Grand Kislovodsk 2027",
-      "date_scope": "programme"
+      "date_scope": "programme",
+      "price_slots": {
+        "BERMAMYT 105": 106,
+        "KICHI-BALYK 60": 57.9,
+        "KABARDINKA 30": 30.6,
+        "MALOE SEDLO 17": 16.8,
+        "TROPA KOSYGINA 11": 11.3,
+        "PARK 5": 4.7
+      }
     },
     "25": {
       "id": 2208,
@@ -239,7 +257,8 @@
         "BZERPI 40": 40.7,
         "MENDELIKHA 45": 43,
         "ACHISHKHO 80": 78,
-        "RING 115": 110.7
+        "RING 115": 110.7,
+        "FUN NIGHT RUN": 2.5
       }
     },
     "70": {

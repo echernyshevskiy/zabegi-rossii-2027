@@ -27,7 +27,7 @@ def update(report,baselines,previous=None,*,now=None):
     from pilot.check_sources import MOSCOW
     today=now.astimezone(MOSCOW).date().isoformat()
     tiers=tier_ids(baselines);definitions={s.key:s for s in configured_sources(baselines)};alerts=[]
-    valid_prices={};valid_status=set();attempted=set(report.get('attempted_sources',[]))
+    valid_prices={};valid_status={};attempted=set(report.get('attempted_sources',[]))
     for result in report.get('sources',[]) if report.get('input')=='live' else []:
         name=result.get('race');source=definitions.get(result.get('source'))
         if name not in baselines or baselines[name]['id'] not in tiers or not source or not {'price_rub','registration'}&set(source.checks):continue
@@ -50,24 +50,39 @@ def update(report,baselines,previous=None,*,now=None):
         else:
             entry['last_success']=checked.isoformat();entry.pop('failure_since',None);entry.pop('error',None)
             for f in usable:
-                if f['field']=='registration' and f['observed'] in ('open','closed','soldout','planned'):valid_status.add(name)
+                if f['field']=='registration' and f['observed'] in ('open','closed','soldout','planned'):
+                    valid_status[name]=max(valid_status.get(name,checked),checked)
                 if f['field']=='price_rub' and type(f.get('observed')) is int and f['observed']>=0:
                     if f.get('valid_from') and f['valid_from']>today or f.get('valid_through') and f['valid_through']<today:continue
                     slots=[s for s in baselines[name]['slots'] if s['id']==f.get('slot_id') or f.get('slot_id') is None and s['km']==f.get('slot_km')]
-                    if len(slots)==1:valid_prices.setdefault(name,set()).add(slots[0]['id'])
+                    if len(slots)==1:
+                        prices=valid_prices.setdefault(name,{})
+                        prices[slots[0]['id']]=max(prices.get(slots[0]['id'],checked),checked)
     for name,race in baselines.items():
         if race['id'] not in tiers:continue
         entry=state['races'].setdefault(str(race['id']),dict(name=name))
         adult={s['id'] for s in race['slots'] if s.get('audience')!='kids'}
-        if adult and adult<=valid_prices.get(name,set()):entry['prices_checked_at']=now.isoformat()
-        if name in valid_status:entry['registration_checked_at']=now.isoformat()
+        if adult and adult<=valid_prices.get(name,{}).keys():entry['prices_checked_at']=min(valid_prices[name][sid] for sid in adult).isoformat()
+        if name in valid_status:entry['registration_checked_at']=valid_status[name].isoformat()
     active={s.key+'|'+s.url for s in definitions.values() if s.race in baselines and baselines[s.race]['id'] in tiers}
     for identity,entry in state['sources'].items():
         if identity in active and entry.get('failure_since') and now-timestamp(entry['failure_since'])>timedelta(hours=48):alerts.append(dict(entry,hours=int((now-timestamp(entry['failure_since'])).total_seconds()/3600)))
     alerts=list({(a['race_id'],a['url']):a for a in sorted(alerts,key=lambda a:a['hours'])}.values())
     fresh=sum(all(e.get(k) and timedelta()<=now-timestamp(e[k])<=timedelta(days=3) for k in ('prices_checked_at','registration_checked_at')) for rid,e in state['races'].items() if int(rid) in tiers)
+    gaps=[]
+    for name,race in baselines.items():
+        if race['id'] not in tiers:continue
+        entry=state['races'][str(race['id'])]
+        missing=[k for k in ('prices_checked_at','registration_checked_at') if not entry.get(k) or not timedelta()<=now-timestamp(entry[k])<=timedelta(days=3)]
+        if not missing:continue
+        readers=[s for s in definitions.values() if s.race==name]
+        adult=sorted(s['id'] for s in race['slots'] if s.get('audience')!='kids')
+        gaps.append(dict(race_id=race['id'],race=name,missing=missing,adult_ids=adult,
+                         price_reader=any('price_rub' in s.checks for s in readers),
+                         registration_reader=any('registration' in s.checks for s in readers),
+                         missing_price_ids=sorted(set(adult)-set(valid_prices.get(name,{})))))
     state.update(checked_at=now.isoformat(),alerts=alerts,total_tier_a=len(tiers),fresh_prices_and_registration=fresh,
-                 fresh_share=round(100*fresh/len(tiers),1) if tiers else None)
+                 fresh_share=round(100*fresh/len(tiers),1) if tiers else None,gaps=sorted(gaps,key=lambda g:g['race_id']))
     report['tier_a']=dict(total=len(tiers),fresh=fresh,percent=state['fresh_share'],alerts=alerts)
     return state
 
@@ -75,4 +90,16 @@ def render(state):
     from pilot.review_queue import table_cell
     lines=['# Цены и регистрация крупных организаторов','',f"Оба поля проверены не старше 3 суток: {state['fresh_prices_and_registration']}/{state['total_tier_a']} ({state['fresh_share']}%). Цель — 95%. Частичная проверка дистанций не считается полной.",'','Сбои больше 48 часов — исполнителю, без вопроса владельцу.','']
     for a in state['alerts']:lines.append(f"- {table_cell(a['race'])}: {a['hours']} ч · [источник]({a['url']}) · {table_cell(a['error'])}")
+    if state.get('gaps'):
+        lines += ['', '## Что мешает цели 95%', '', '| Старт | Неподтверждённые поля | Причина / непокрытые ID дистанций |', '|---|---|---|']
+        for gap in state['gaps']:
+            fields=', '.join('цены' if k=='prices_checked_at' else 'регистрация' for k in gap['missing'])
+            reasons=[]
+            if not gap['adult_ids']:reasons.append('Нет точного состава взрослых дистанций')
+            if not gap['price_reader']:reasons.append('Нет читателя цен')
+            if not gap['registration_reader']:reasons.append('Нет читателя регистрации')
+            if gap['price_reader'] and 'prices_checked_at' in gap['missing'] and gap['missing_price_ids']:
+                reasons.append('Не подтверждены цены ID '+', '.join(map(str,gap['missing_price_ids'])))
+            if not reasons:reasons.append('Нет свежего однозначного подтверждения источника')
+            lines.append('| '+table_cell(gap['race'])+' | '+fields+' | '+table_cell('; '.join(reasons))+' |')
     return '\n'.join(lines)+'\n'

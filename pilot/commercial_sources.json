@@ -492,6 +492,11 @@
           "id": 7,
           "km": 99,
           "name": null
+        },
+        "RUGUDZHA 55": {
+          "id": 5,
+          "km": 52,
+          "name": null
         }
       }
     },
@@ -513,6 +518,11 @@
         "21,1 км": {
           "id": 3,
           "km": 21.1,
+          "name": null
+        },
+        "3 км": {
+          "id": 4,
+          "km": 3,
           "name": null
         }
       }
@@ -879,6 +889,11 @@
           "id": 10,
           "km": 110.7,
           "name": "RING 115 · 110,7 км"
+        },
+        "FUN NIGHT RUN": {
+          "id": 1,
+          "km": 2.5,
+          "name": "FUN NIGHT RUN · 2,5 км"
         }
       }
     },
@@ -1412,19 +1427,19 @@
       "url": "https://goldenultra.ru/bud/",
       "bindings": [
         {
-          "pattern": "Волга\\ трейл",
+          "pattern": "(?:Волга\\ трейл|Волга трейл 3К \\(Volga Coast Trail 3К\\))",
           "id": 1,
           "km": 3,
           "name": "Волга трейл · 3 км"
         },
         {
-          "pattern": "Забег\\ Гекконов",
+          "pattern": "(?:Забег\\ Гекконов|Забег Гекконов \\(Gekko Race 3К\\))",
           "id": 2,
           "km": 3,
           "name": "Забег Гекконов · 3 км"
         },
         {
-          "pattern": "Забег\\ Сусликов",
+          "pattern": "(?:Забег\\ Сусликов|Забег Сусликов \\(Gopher Fun Race\\))",
           "id": 3,
           "km": 1,
           "name": "Забег Сусликов · 1 км"
@@ -1568,31 +1583,31 @@
       "url": "https://goldenultra.ru/wbu/",
       "bindings": [
         {
-          "pattern": "Забег\\ на\\ Олимп",
+          "pattern": "(?:Забег\\ на\\ Олимп|Забег на Олимп \\(Olympus Race\\))",
           "id": 1,
           "km": 4.2,
           "name": "Забег на Олимп · 4,2 км"
         },
         {
-          "pattern": "Закат\\ у\\ Рио",
+          "pattern": "(?:Закат\\ у\\ Рио|Закат у Рио \\(Sunset Highway to Rio\\))",
           "id": 2,
           "km": 16,
           "name": "Закат у Рио · 16 км"
         },
         {
-          "pattern": "Свадебный\\ забег",
+          "pattern": "(?:Свадебный\\ забег|Свадебный забег \\(Wedding Race\\))",
           "id": 3,
           "km": 2,
           "name": "Свадебный забег · 2 км"
         },
         {
-          "pattern": "Забег\\ Енотов",
+          "pattern": "(?:Забег\\ Енотов|Забег Енотов 3К \\(Raccoon 3K\\))",
           "id": 4,
           "km": 3,
           "name": "Забег Енотов · 3 км"
         },
         {
-          "pattern": "SUN\\ FUN\\ RUN",
+          "pattern": "(?:SUN\\ FUN\\ RUN|Солнечный веселый забег \\(SUN FUN RUN\\))",
           "id": 5,
           "km": 1,
           "name": "SUN FUN RUN · 1 км (детский)"
@@ -1700,6 +1715,70 @@
       "provider": "limetime",
       "url": "https://racetime.online/Rutropa/Tropa2027",
       "title": "Русская тропа 2027"
+    },
+    "7": {
+      "provider": "myrace",
+      "url": "https://myrace.info/events/2206",
+      "title": "Nikola-Lenivets Winter Wild Trail 2027",
+      "bindings": {
+        "TRAIL 11": {
+          "id": 1,
+          "km": 10.3,
+          "name": null
+        },
+        "TRAIL 25": {
+          "id": 2,
+          "km": 21.4,
+          "name": null
+        },
+        "TRAIL 35": {
+          "id": 3,
+          "km": 33,
+          "name": null
+        },
+        "TRAIL 55": {
+          "id": 4,
+          "km": 52,
+          "name": null
+        }
+      }
+    },
+    "19": {
+      "provider": "myrace",
+      "url": "https://myrace.info/events/1900",
+      "title": "Grand Kislovodsk 2027",
+      "bindings": {
+        "BERMAMYT 105": {
+          "id": 6,
+          "km": 106,
+          "name": null
+        },
+        "KICHI-BALYK 60": {
+          "id": 5,
+          "km": 57.9,
+          "name": null
+        },
+        "KABARDINKA 30": {
+          "id": 4,
+          "km": 30.6,
+          "name": null
+        },
+        "MALOE SEDLO 17": {
+          "id": 3,
+          "km": 16.8,
+          "name": null
+        },
+        "TROPA KOSYGINA 11": {
+          "id": 2,
+          "km": 11.3,
+          "name": null
+        },
+        "PARK 5": {
+          "id": 1,
+          "km": 4.7,
+          "name": null
+        }
+      }
     }
   }
 }
