@@ -419,11 +419,12 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
   z-index: 2;
   display: grid;
   flex: none;
-  place-items: start center;
+  place-items: start start;
   min-width: 44px;
   min-height: 44px;
   margin-block: -8px -11px;
   padding-top: 11px;
+  padding-inline-start: 2px;
   border-radius: 5px;
 }
 .race-site:hover { background: var(--brand); }
