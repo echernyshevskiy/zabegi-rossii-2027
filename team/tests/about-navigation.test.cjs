@@ -11,7 +11,7 @@ function setup(hash='') {
   const context={location,history:{pushState:(_state,_title,url)=>{calls.push(['history',url]);location.hash=url;}},
     document:{querySelector:()=>({addEventListener:(_name,handler)=>{click=handler;}})},
     get:id=>({focus:options=>calls.push(['focus',id,options]),scrollIntoView:options=>calls.push(['scroll',id,options])})};
-  vm.runInNewContext(script,context);
+  vm.runInNewContext(fs.readFileSync(path.join(__dirname,'../../work/team_diagnostics.js'),'utf8')+'\n'+script,context);
   return {calls,click:(extra={})=>click({button:0,preventDefault:()=>calls.push(['preventDefault']),...extra})};
 }
 test('About jumps to footer immediately and moves keyboard focus',()=>{
@@ -29,4 +29,9 @@ test('Modified clicks retain native link behavior',()=>{
   for(const extra of [{ctrlKey:true},{metaKey:true},{shiftKey:true},{altKey:true},{button:1}]){
     const {calls,click}=setup();click(extra);assert.deepEqual(calls,[]);
   }
+});
+
+test('About preserves diagnostic controls without carrying personal fragments',()=>{
+ const {calls,click}=setup('#diag&nowake&lateentry&key=SECRET&join=SECRET');click();
+ assert.deepEqual(calls.find(call=>call[0]==='history'),['history','#about&diag&nowake&lateentry']);
 });

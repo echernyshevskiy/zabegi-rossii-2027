@@ -12,7 +12,7 @@ function fixture({early=true,hold=false,guest=false,pending=false,invitation=fal
  const location={hash:invitation?'#join='+'a'.repeat(64)+'&diag':guest?'#diag':'#key='+key+'&diag',pathname:'/',search:''};
  const nav={startTime:0,requestStart:100,responseStart:200,responseEnd:300,domContentLoadedEventEnd:900,type:'reload',name:'https://private.example/#SECRET'};
  const startup=startupApi.create({endpoint:'https://script.google.com/macros/s/test/exec',storage,location,
-  history:{replaceState(_,__,url){location.hash=url.includes('#')?'#'+url.split('#')[1]:'';}},early,diagnostics:diag,
+  history:{replaceState(_,__,url){location.hash=url.includes('#')?'#'+url.split('#')[1]:'';}},early,diagnostics:diag,view:()=>2,
   clock:()=>time,now:()=>h.state.now,navigation:()=>nav,onState:s=>states.push(s),onPendingMarks:m=>{pendingMarks.push(...m);return true;},
   fetch:async(url,init)=>{
    const call={url,init};calls.push(call);
@@ -26,7 +26,7 @@ test('запрос начинается до отрисовки и не дубл
  const f=fixture({hold:true});const request=f.startup.start();assert.equal(f.calls.length,1);
  f.startup.renderStart();f.advance(400);f.startup.renderEnd();f.startup.attach(()=>f.advance(7));
  assert.equal(f.startup.start(),request);assert.equal(f.calls.length,1);f.calls[0].release();await request;
- const row=plain(f.diag.state()).rows[0];assert.equal(row.earlyRead,1);assert.equal(row.preRequestMs,1000);
+ const row=plain(f.diag.state()).rows[0];assert.equal(row.earlyRead,1);assert.equal(row.catalogView,2);assert.equal(row.preRequestMs,1000);
  assert.equal(row.initialRenderMs,400);assert.equal(row.parseMs,50);assert.equal(row.renderMs,7);assert.equal(row.uiWaitMs,0);
  assert.equal(row.readyAtMs,row.ms);assert.equal(row.documentMs,300);assert.equal(row.documentWaitMs,100);assert.equal(row.navigationType,1);
 });
@@ -94,4 +94,13 @@ test('размеры документа — только числовые бай
  assert.equal(zero.documentTransferBytes,0);
  const unknown=plain(startupApi.navigationNumbers({...base,transferSize:'secret',encodedBodySize:NaN,decodedBodySize:-2}));
  assert.equal(unknown.documentTransferBytes,-1);assert.equal(unknown.documentEncodedBytes,-1);assert.equal(unknown.documentDecodedBytes,-1);
+});
+
+test('view anchors compose with diagnostic flags without exporting keys or invitations',()=>{
+ assert.equal(diagApi.anchor('#diag&calendar-month&nowake'),'calendar-month');
+ assert.equal(diagApi.anchor('#map-title&diag'),'map-title');
+ assert.equal(diagApi.anchor('#key=SECRET&diag'),'');
+ assert.equal(diagApi.withAnchor('#diag&nowake&diag&join=SECRET','about'),'#about&diag&nowake');
+ assert.equal(diagApi.mode(diagApi.withAnchor('#diag&nowake&lateentry','about')),7);
+ assert.equal(diagApi.withAnchor('#nowake&key=SECRET','about'),'#about');
 });
