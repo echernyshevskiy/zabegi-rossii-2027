@@ -1,0 +1,50 @@
+"""Scan the tracked snapshot AND every commit of a PR, without printing secrets."""
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import tarfile
+import tempfile
+
+
+def scan(kind, target, report, *extra):
+    result = subprocess.run(['gitleaks', kind, str(target), '--no-banner', '--redact=100',
+                             '--report-format=json', f'--report-path={report}', *extra],
+                            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    if result.returncode not in (0, 1):
+        raise RuntimeError('Gitleaks failed; scan is not considered successful')
+    findings = json.loads(report.read_text(encoding='utf-8'))
+    # Publish counts only. Neither matched lines nor secret values reach logs/artifacts.
+    print(f'{kind}: {len(findings)} secret findings')
+    return result.returncode, findings
+
+
+def main():
+    with tempfile.TemporaryDirectory() as directory:
+        temporary = Path(directory)
+        probe = temporary / 'probe'
+        probe.mkdir()
+        (probe / 'example.txt').write_text('token = "' + 'ghp_' + 'A' * 36 + '"', encoding='utf-8')
+        result, findings = scan('dir', probe, temporary / 'probe.json')
+        if result != 1 or not findings:
+            raise RuntimeError('Secret scanner negative control was not detected')
+        snapshot = temporary / 'snapshot'
+        snapshot.mkdir()
+        archive = temporary / 'snapshot.tar'
+        subprocess.run(['git', 'archive', '--format=tar', f'--output={archive}', 'HEAD'], check=True)
+        with tarfile.open(archive) as source:
+            source.extractall(snapshot, filter='data')
+        failed, _ = scan('dir', snapshot, temporary / 'snapshot.json')
+        base, head = os.environ.get('PR_BASE_SHA', ''), os.environ.get('PR_HEAD_SHA', '')
+        if base or head:
+            if not all(re.fullmatch('[a-f0-9]{40}', value) for value in (base, head)):
+                raise ValueError('Invalid PR commit range')
+            result, _ = scan('git', '.', temporary / 'commits.json', f'--log-opts={base}..{head}')
+            failed = failed or result
+        if failed:
+            raise SystemExit('Secret scan failed. Review findings locally with redaction enabled.')
+
+
+if __name__ == '__main__':
+    main()

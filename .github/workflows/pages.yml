@@ -23,7 +23,7 @@ jobs:
     outputs:
       publish: ${{ steps.verification.outputs.publish }}
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
           fetch-depth: 0
@@ -44,7 +44,7 @@ jobs:
           if [[ "$GITHUB_EVENT_NAME" != workflow_run || ( -n "$date" && "$verified_run" == "$TRIGGER_RUN" ) ]]; then
             printf 'publish=true\ndate=%s\n' "$date" >> "$GITHUB_OUTPUT"
           fi
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         if: steps.verification.outputs.publish == 'true'
         with:
           python-version: '3.12'
@@ -57,7 +57,7 @@ jobs:
           args=(--web-assets --output dist/index.html --previous-ref "$PREVIOUS_REF" --freshness .pilot/site-freshness.json)
           if [[ -n "$VERIFIED_ON" ]]; then args+=(--verified-on "$VERIFIED_ON"); fi
           python work/build_report.py "${args[@]}"
-      - uses: actions/upload-pages-artifact@v4
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b # v4
         if: steps.verification.outputs.publish == 'true'
         with:
           path: dist
@@ -75,4 +75,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4

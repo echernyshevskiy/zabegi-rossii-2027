@@ -19,11 +19,11 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 6
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           ref: main
           persist-credentials: false
-      - uses: actions/setup-python@v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
         with:
           python-version: '3.12'
       - if: inputs.document_ids == ''
@@ -44,13 +44,13 @@ jobs:
           [[ "$DOCUMENT_IDS" =~ ^[0-9\ ]+$ ]]
           read -ra ids <<< "$DOCUMENT_IDS"
           python -m pilot.inspect_regulations --race-id "${ids[@]}"
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: inputs.document_ids == ''
         with:
           name: grut-network
           path: grut-network.json
           retention-days: 30
-      - uses: actions/upload-artifact@v6
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
         if: inputs.document_ids != ''
         with:
           name: regulation-inspection
@@ -66,7 +66,7 @@ jobs:
       # No checkout: this diagnostic never executes code from a proposed branch.
       - name: Create a repository-scoped app token
         id: app-token
-        uses: actions/create-github-app-token@v3
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
         with:
           app-id: ${{ secrets.ZABEGI_APP_ID }}
           private-key: ${{ secrets.ZABEGI_APP_PRIVATE_KEY }}
