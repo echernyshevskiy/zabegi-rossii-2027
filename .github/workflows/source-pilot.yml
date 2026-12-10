@@ -263,6 +263,8 @@ jobs:
           cp .pilot/weekly-review.md .
           cp .pilot/freshness.json .pilot/freshness.md .
           cp .pilot/coverage.json .pilot/coverage.md .
+          cp .pilot/OWNER-AUTOMATION.md .
+          git add -- OWNER-AUTOMATION.md
           cp .pilot/course-inventory.json .pilot/course-inventory.md .
           cp .pilot/quality-history.json .pilot/quality-history.md .
           cp .pilot/queue-health.json .pilot/queue-health.md .

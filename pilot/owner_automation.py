@@ -1,0 +1,216 @@
+"""Generate an owner report from trusted configuration and saved collector data.
+
+This module never changes catalogue data, policy, variables or repository settings.
+"""
+import argparse
+from collections import Counter, defaultdict
+import csv
+from datetime import datetime
+import json
+import os
+from pathlib import Path
+from urllib.parse import urlsplit
+
+from pilot.auto_apply import MOSCOW, ALLOWED
+from pilot.auto_apply_replay import role
+from pilot.check_sources import ROOT, SOURCE_REGISTRY, configured_sources, load_baselines, reviewed_regulations
+from pilot.document_schedule import definitions
+from pilot.field_coverage import capabilities
+from pilot.review_queue import table_cell
+
+FIELDS = {'dates':'Даты', 'registration':'Регистрация', 'prices':'Цены',
+          'distances':'Дистанции', 'times':'Время старта', 'limits':'Лимиты времени'}
+KINDS = {'registration':'registration', 'prices':'price_rub', 'times':'slot_start', 'limits':'time_limit_min'}
+PLATFORMS = {'events.run-rus.com':'RussiaRunning', 'reg.russiarunning.com':'RussiaRunning',
+             'reg.topliga.ru':'RussiaRunning', 'myrace.info':'MyRace', 'toplist.run':'TopList',
+             'racetime.online':'Limetime', 'reg.o-time.ru':'O-time'}
+
+
+def platform(url):
+    host=(urlsplit(url or '').hostname or '').lower().removeprefix('www.')
+    return PLATFORMS.get(host,host)
+
+
+def priority_rows(rows, config):
+    groups=defaultdict(list)
+    for row in rows:
+        name=row['organizer'] or 'Не указан'
+        groups[config['aliases'].get(name,name)].append(row)
+    unknown=(set(config['include']) | set(config['exclude']))-groups.keys()
+    if unknown:
+        raise ValueError('Приоритет ссылается на отсутствующего организатора: '+', '.join(sorted(unknown)))
+    result=[]
+    for name, races in groups.items():
+        tier=(len(races)>=config['minimum_races'] or name in config['include']) and name not in config['exclude'] and name!='Не указан'
+        result.append(dict(name=name,races=races,tier=tier))
+    return sorted(result,key=lambda r:(-len(r['races']),r['name']))
+
+
+def auto_capable(field, sources, race, registry, schedules=None):
+    """Configured policy route, not a promise that every future value is eligible."""
+    if KINDS.get(field) not in ALLOWED:
+        return False
+    registrations=[s for s in sources if role(s.key,registry)=='registration' and KINDS[field] in s.checks]
+    if field=='registration':
+        return bool(registrations)
+    if field=='prices':
+        tariffs=[s for s in sources if s.key.startswith('tariffs-') and 'price_rub' in s.checks]
+        return bool(registrations and tariffs and any(type(s.get('price')) is int and s['price']>0 for s in race['slots']))
+    from pilot.document_schedule import profiles
+    schedules=profiles() if schedules is None else schedules
+    key='time' if field=='times' else 'limit'
+    for source in sources:
+        facts=[]
+        if source.key.startswith('regulation-schedule-'):
+            profile=schedules.get(str(race['id']),{})
+            facts=(profile.get('times',[]) if field=='times' else
+                   [f for f in profile.get('course_facts',[]) if f['field']=='time_limit_min'])
+        elif source.key.startswith('regulation-'):
+            facts=[f for f in registry.get('regulations',{}).get(str(race['id']),{}).get('facts',[])
+                   if f['field']==KINDS[field] and f.get('slot_id') is not None]
+        for fact in facts:
+            matches=[s for s in race['slots'] if s.get('id')==fact.get('slot_id')]
+            if len(matches)==1 and not matches[0].get(key):
+                return True
+    return False
+
+
+def build(rows, baselines, sources, documents, config, *, day, enabled='unknown', queue=None, queue_sha='', coverage=None, auto_state=None):
+    active=defaultdict(list)
+    for source in sources:
+        if source.race in baselines:
+            active[source.race].append(source)
+    counts={}
+    for field in FIELDS:
+        buckets=Counter(auto=0,proposal=0,untracked=0)
+        for name,race in baselines.items():
+            checks=[s for s in active[name] if field in capabilities(s,documents)]
+            bucket=('auto' if enabled=='on' and auto_capable(field,checks,race,SOURCE_REGISTRY)
+                    else 'proposal' if checks else 'untracked')
+            buckets[bucket]+=1
+        counts[field]=dict(buckets)
+    organizers=priority_rows(rows,config)
+    platforms=defaultdict(list)
+    for row in rows:
+        platforms[platform(row['reg_url']) or 'Ссылка регистрации не указана'].append(row)
+    platform_rows=[]
+    tier_ids={r['id'] for g in organizers if g['tier'] for r in g['races']}
+    for name,races in platforms.items():
+        matched={r['id']:[s for s in active[r['name']] if name==platform(s.url)] for r in races if r['reg_url']}
+        checked=lambda field:sum(any(field in s.checks for s in matched.get(r['id'],[])) for r in races)
+        platform_rows.append(dict(name=name,count=len(races),tier=sum(r['id'] in tier_ids for r in races),
+                                  read=sum(bool(matched.get(r['id'])) for r in races),
+                                  prices=checked('price_rub'),registration=checked('registration')))
+    return dict(day=day,total=len(rows),enabled=enabled,counts=counts,organizers=organizers,
+                platforms=sorted(platform_rows,key=lambda r:(-r['count'],r['name'])),config=config,
+                active=active,queue=queue,queue_sha=queue_sha,coverage=coverage,auto_state=auto_state)
+
+
+def render(data):
+    c=data['counts'];total=data['total'];config=data['config']
+    pending=[r for r in (data.get('queue') or {}).get('entries',{}).values() if r['status']=='pending']
+    categories=Counter(r.get('category') for r in pending)
+    lines=['# Что в календаре обновляется само','',
+        f"Срез на **{data['day']} МСК**. В календаре **{total} стартов**. `AUTO_APPLY`: **{data['enabled']}**.",
+        'Страница создаётся сборщиком; еженедельный итог готовит её новую версию в отдельном PR. '
+        'Версия в main меняется после слияния владельцем. Политика и данные календаря этим отчётом не меняются.','',
+        '## Обновление по полям','',
+        'Числа — старты, каждый учитывается в одном столбце. «Обновляется само» означает, что настроен путь '
+        'автоматического применения при соблюдении текущих правил; это не число уже внесённых правок '
+        'и не гарантия для любой дистанции. «Только предлагается» — чтение настроено, автоматический путь '
+        'для поля не подключён либо выключен. «Не отслеживается» — чтение этого поля не настроено.','',
+        '| Поле | Обновляется само, условно | Только предлагается | Не отслеживается |',
+        '|---|---:|---:|---:|']
+    for key,title in FIELDS.items():
+        n=c[key];lines.append(f"| {title} | {n['auto']} | {n['proposal']} | {n['untracked']} |")
+    leads=str(categories['new'])+' находок' if data.get('queue') is not None else 'Число находок неизвестно'
+    lines += [f'| Новые старты | 0 | {leads} | За пределами подключённых источников: число неизвестно |','',
+        'Для новых стартов нет конечного числа всех возможных событий, поэтому доля от каталога не вычисляется. '
+        'Точные числа находок приведены ниже по сохранённой очереди.','',
+        'Даты, замена/добавление дистанций и новые старты сейчас сами не публикуются. '
+        'Регистрация требует явного статуса площадки. Цена — прежней платной цены, роста не более 50%, '
+        'совпадения источников и действующего тарифа либо независимого подтверждения; '
+        'в текущем нормализаторе группа независимости не передаётся, поэтому здесь учитывается настроенный тариф. '
+        'Время и лимит автоматически заполняются только в пустое поле по проверенному положению. '
+        'В таблице для них учитываются только пустые дистанции с настроенной точной привязкой; '
+        'незаполненная детская дистанция не делает автоматически обновляемыми заполненные взрослые. '
+        'Связь с дистанцией, сезон и свежесть проверяются при каждом изменении. '
+        'При ошибке, конфликте или превышении 20 правок за прогон / 5 на старт применение блокируется. '
+        'Автоматический PR проходит четыре обязательные проверки.','',
+        f"**Чтение цен: {c['prices']['auto']+c['prices']['proposal']}/{total} "
+        f"({100*(c['prices']['auto']+c['prices']['proposal'])/total:.1f}%).** Это настройка чтения, а не свежесть цен.",'']
+    coverage=data.get('coverage')
+    if coverage:
+        lines += [f"Последняя сохранённая проверка: **{coverage['day']}**; в её каталоге {coverage['races_count']} стартов. "
+                  'Она может отставать от текущей main. Настройка источника не доказывает успешное чтение.', '']
+    queue=data.get('queue')
+    if queue is not None:
+        pending=[r for r in queue['entries'].values() if r['status']=='pending']
+        categories=Counter(r.get('category') for r in pending)
+        date_conflicts=sum(r['field']=='date_range' and r.get('category')!='new' for r in pending)
+        lines += [f"Открытая очередь: **{len(pending)}**; находки новых стартов: **{categories['new']}**; "
+                  f"расхождения дат: **{date_conflicts}**.", '']
+    auto=data.get('auto_state')
+    if auto is not None:
+        merged=[p for p in auto['proposals'].values() if p.get('outcome')=='merged']
+        lines += [f"В журнале подтверждено автоматически слитых правок: **{sum(len(p['changes']) for p in merged)}** "
+                  f"в {len(merged)} PR за всю сохранённую историю. Подготовленные предложения сюда не входят.", '']
+    if data['queue_sha']:
+        base='https://github.com/echernyshevskiy/zabegi-rossii-2027'
+        lines += [f"[Снимок очереди и проверки]({base}/tree/{data['queue_sha']}) · "
+                  f"[Подробное покрытие]({base}/blob/{data['queue_sha']}/coverage.md)", '']
+    lines += ['## Организаторы и предлагаемый уровень А','',config['rule'],
+        'Статус списка: **предложение**. Настройки и пояснения: [organizer_priorities.json](pilot/organizer_priorities.json). '
+        'Порог, варианты названий, включения и исключения редактируются без изменения кода. '
+        'В таблице показано настроенное чтение хотя бы одного поля; это не охват всех полей.', '',
+        '| Организатор | Стартов | Читается автоматически | Уровень А | Пояснение |', '|---|---:|---:|---|---|']
+    for group in data['organizers']:
+        name=group['name'];races=group['races'];read=sum(bool(data['active'][r['name']]) for r in races)
+        lines.append(f"| {table_cell(name)} | {len(races)} | {read}/{len(races)} | "
+                     f"{'предложен' if group['tier'] else '—'} | {table_cell(config['notes'].get(name,''))} |")
+    lines += ['', '## Площадки регистрации','',
+        'Группировка по явной ссылке регистрации в карточке, один старт — одна площадка. '
+        'RussiaRunning объединяет events.run-rus.com, reg.russiarunning.com и reg.topliga.ru. '
+        'Домен иной страницы не считается площадкой регистрации без ссылки в карточке. '
+        'Чтение календаря площадки для поиска новых стартов не засчитывается как чтение карточки.', '',
+        '| Площадка | Стартов | Из них уровень А | Читается автоматически | Цены | Статус регистрации |',
+        '|---|---:|---:|---:|---:|---:|']
+    for r in data['platforms']:
+        lines.append(f"| {table_cell(r['name'])} | {r['count']} | {r['tier']} | {r['read']}/{r['count']} | {r['prices']} | {r['registration']} |")
+    lines += ['', 'Источник подсчёта: work/races.txt, work/race_details.json, pilot/source_registry.json, '
+        'профили положений и текущая политика pilot/auto_apply.py. Новые адаптеры и новая политика в этапе 0 не включаются.', '']
+    return '\n'.join(lines)
+
+
+def generate(output, *, enabled='unknown', state_ref=None, day=None, saved=None):
+    from pilot.review_transport import read_git_json, command
+    details=json.loads((ROOT/'work/race_details.json').read_text(encoding='utf-8-sig'))
+    rows=[]
+    for row in csv.reader((ROOT/'work/races.txt').read_text(encoding='utf-8-sig').splitlines(),delimiter='|',quoting=csv.QUOTE_NONE):
+        if row and not row[0].startswith('#'):
+            rows.append(dict(id=int(row[0]),name=row[8],organizer=row[10],reg_url=details.get(row[8],{}).get('regUrl')))
+    baselines=load_baselines()
+    config=json.loads((ROOT/'pilot/organizer_priorities.json').read_text(encoding='utf-8'))
+    enabled=enabled if enabled in ('on','off') else 'unknown'
+    saved=dict(saved or {});sha=''
+    if state_ref:
+        sha=command('git','rev-parse',state_ref)
+        saved={key:read_git_json(sha,path) for key,path in [('queue','queue.json'),('coverage','coverage.json'),('auto_state','auto-state.json')]}
+    data=build(rows,baselines,(*configured_sources(baselines),*definitions(baselines)),reviewed_regulations(),config,
+               day=day or datetime.now(MOSCOW).date().isoformat(),enabled=enabled,queue_sha=sha,**saved)
+    output.parent.mkdir(parents=True,exist_ok=True)
+    output.write_text(render(data),encoding='utf-8')
+    return data
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output',type=Path,default=Path('.pilot/OWNER-AUTOMATION.md'))
+    parser.add_argument('--auto-apply',default=os.environ.get('AUTO_APPLY','unknown'))
+    parser.add_argument('--state-ref')
+    args=parser.parse_args()
+    generate(args.output,enabled=args.auto_apply,state_ref=args.state_ref)
+
+
+if __name__=='__main__':
+    main()
