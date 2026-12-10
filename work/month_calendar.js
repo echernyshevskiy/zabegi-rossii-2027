@@ -121,7 +121,7 @@ function drawCatalog() {
   get('catalog').dataset.view=catalogMode;
   for (const mode of ['list','map','month']) get('catalog-view-'+mode).setAttribute('aria-pressed',String(catalogMode===mode));
   get('catalog-list-panel').hidden=catalogMode==='map';
-  get('catalog-map').hidden=monthly;
+  get('catalog-map').hidden=catalogMode!=='map';
   get('calendar-month').hidden=!monthly;
   let scope=visible;
   let rows=visible;
