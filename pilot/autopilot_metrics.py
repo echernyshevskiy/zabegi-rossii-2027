@@ -16,8 +16,9 @@ def at(value):
 def executor_count(queue):
     """Deferred work still counts; a document is one task per race."""
     cases={('document',r['race_id']) for r in queue.get('executor_documents',[])}
+    owner_cases={tuple(pair) for pair in queue.get('autopilot',{}).get('owner_conflicts',[])}
     for row in queue.get('entries',{}).values():
-        if row.get('status')!='pending':continue
+        if row.get('status')!='pending' or (row.get('race_id'),row.get('field')) in owner_cases:continue
         evidence=row.get('observations',[])
         document=row.get('field') in ('regulation_changes','regulation_link','regulation_revision','schedule_review')
         document |= bool(evidence) and all(o.get('source','').startswith('regulation-') or o.get('source')=='rules' for o in evidence)

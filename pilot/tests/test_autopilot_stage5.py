@@ -157,6 +157,12 @@ class Progress(unittest.TestCase):
             'b':dict(id='b',race_id=2,status='pending',field='km')})
         self.assertEqual(metrics.executor_count(q),2)
 
+    def test_explicit_owner_conflict_is_not_counted_as_executor_work(self):
+        q=dict(autopilot=dict(owner_conflicts=[[1,'date_range']]),entries={
+            'owner':dict(id='owner',race_id=1,field='date_range',status='pending'),
+            'executor':dict(id='executor',race_id=2,field='km',status='pending')})
+        self.assertEqual(metrics.executor_count(q),1)
+
     def test_out_of_order_samples_and_missing_last_week_are_not_fabricated(self):
         s=dict(day=DAY,checked_at=NOW.isoformat(),executor_pending=38)
         history=metrics.update({},s)
