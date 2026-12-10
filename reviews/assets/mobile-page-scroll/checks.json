@@ -1,0 +1,120 @@
+{
+  "results": [
+    {
+      "width": 320,
+      "height": 740,
+      "mobile": true,
+      "scrolled": {
+        "scroll": 650,
+        "containerScroll": 0,
+        "overflow": "visible",
+        "bodyOverflow": "visible",
+        "buttonPosition": "fixed",
+        "buttonHidden": false,
+        "buttonWidth": 44,
+        "buttonHeight": 44,
+        "documentWidth": 320,
+        "width": 320,
+        "active": ""
+      },
+      "about": {
+        "top": 29.34375,
+        "active": "about-title"
+      },
+      "footer": {
+        "overlap": false,
+        "buttonBottom": 724,
+        "height": 740
+      },
+      "monthRaceTop": 302.40625,
+      "filtersTop": 11.78125
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "mobile": true,
+      "scrolled": {
+        "scroll": 650,
+        "containerScroll": 0,
+        "overflow": "visible",
+        "bodyOverflow": "visible",
+        "buttonPosition": "fixed",
+        "buttonHidden": false,
+        "buttonWidth": 44,
+        "buttonHeight": 44,
+        "documentWidth": 390,
+        "width": 390,
+        "active": ""
+      },
+      "about": {
+        "top": 78.328125,
+        "active": "about-title"
+      },
+      "footer": {
+        "overlap": false,
+        "buttonBottom": 828,
+        "height": 844
+      },
+      "monthRaceTop": 392.859375,
+      "filtersTop": 12.421875
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "mobile": true,
+      "scrolled": {
+        "scroll": 650,
+        "containerScroll": 0,
+        "overflow": "visible",
+        "bodyOverflow": "visible",
+        "buttonPosition": "fixed",
+        "buttonHidden": false,
+        "buttonWidth": 44,
+        "buttonHeight": 44,
+        "documentWidth": 844,
+        "width": 844,
+        "active": ""
+      },
+      "about": {
+        "top": 29.109375,
+        "active": "about-title"
+      },
+      "footer": {
+        "overlap": false,
+        "buttonBottom": 374,
+        "height": 390
+      },
+      "monthRaceTop": 175.625,
+      "filtersTop": 12.140625
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "mobile": false,
+      "scrolled": {
+        "scroll": 650,
+        "containerScroll": 0,
+        "overflow": "visible",
+        "bodyOverflow": "visible",
+        "buttonPosition": "fixed",
+        "buttonHidden": false,
+        "buttonWidth": 44,
+        "buttonHeight": 44,
+        "documentWidth": 1425,
+        "width": 1440,
+        "active": ""
+      },
+      "about": {
+        "top": 544.515625,
+        "active": "about-title"
+      },
+      "footer": {
+        "overlap": false,
+        "buttonBottom": 884,
+        "height": 900
+      }
+    }
+  ],
+  "reducedMotion": true,
+  "errors": []
+}
