@@ -101,6 +101,20 @@ class News(unittest.TestCase):
         with patch('pilot.daily_news.change_line',return_value='future formatting'):
             self.assertEqual(full_document(s),saved)
 
+    def test_frozen_snapshot_cannot_change_the_output_day_or_escape_its_directory(self):
+        from pilot import owner_decisions
+        text='Saved full list'
+        bad=dict(format_version=3,day='../../unexpected',body='Frozen body',items={},applied=[],
+                 full_changes_path='daily-changes/../../unexpected.md',full_changes_text=text,full_changes_digest=digest(text))
+        previous=dict(version=1,next_number=1,numbers={},days={DAY:bad})
+        with tempfile.TemporaryDirectory() as tmp:
+            folder=Path(tmp)
+            (folder/'report.json').write_text(json.dumps(dict(day=DAY,sources=[])),encoding='utf-8')
+            (folder/'previous-digests.json').write_text(json.dumps(previous),encoding='utf-8')
+            (folder/'review-state.json').write_text(json.dumps(queue()),encoding='utf-8')
+            with patch.object(owner_decisions,'base_data',return_value=inputs()),patch.object(daily,'comments',return_value=[]),patch.object(daily,'recent_changes',return_value=([],[])),patch.object(daily,'last_scheduled_run',return_value=None),patch('sys.argv',['daily_digest','prepare','--repo','owner/repo','--out-dir',tmp]):
+                with self.assertRaisesRegex(ValueError,'Неверный путь'):daily.main()
+
     def test_full_list_is_verified_before_publication(self):
         from pilot.daily_news import verify_full_changes
         _,s=daily.prepare(queue(),None,DAY,applied=[applied()])

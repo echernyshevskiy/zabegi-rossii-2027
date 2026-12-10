@@ -537,8 +537,10 @@ def main():
             from pilot.daily_news import full_document
             full=full_document(snapshot)
             if digest(full)!=snapshot['full_changes_digest']:raise ValueError('Полный список правок изменился')
-            if snapshot['full_changes_path']!='daily-changes/'+snapshot['day']+'.md':raise ValueError('Неверный путь полного списка')
-            path=folder/snapshot['full_changes_path'];path.parent.mkdir(parents=True,exist_ok=True)
+            from datetime import date
+            day_name=date.fromisoformat(report['day']).isoformat()
+            if snapshot['day']!=day_name or snapshot['full_changes_path']!='daily-changes/'+day_name+'.md':raise ValueError('Неверный путь полного списка')
+            path=folder/'daily-changes'/(day_name+'.md');path.parent.mkdir(parents=True,exist_ok=True)
             path.write_text(full,encoding='utf-8')
     elif args.mode == 'publish':
         state = read('daily-digests.json', {})
