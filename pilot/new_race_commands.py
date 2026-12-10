@@ -33,7 +33,7 @@ def fresh(entries,files,*,fetch=None,now=None):
             route=dict(provider='probeg',url=urls[0]['url'],name=urls[0]['name'],place=urls[0]['place'])
         card=extract((fetch or request)(route['url']),route,rules(),now)
         if card['dates'][0]!=row['start']:raise ValueError('Дата изменилась после недельного списка')
-        if card['name'] in names or any(equivalent(card,r) for r in catalog):raise ValueError('Этот старт уже есть в календаре или выбран дважды')
+        if card['name'] in names or any(equivalent(card,r,details.get(r[8],{})) for r in catalog):raise ValueError('Этот старт уже есть в календаре или выбран дважды')
         names.add(card['name']);rid+=1;c=change(card,rid,day,route,stamp,owner=True)
         c.update(id='new-race:'+str(entry['number']),revision=digest([entry['revision'],card]),category='new',current=None,proposed=c['new'],observations=c['evidence'],proposal_evidence=c['evidence'][0],list_sha=entry['list_sha'])
         selected.append(c)
