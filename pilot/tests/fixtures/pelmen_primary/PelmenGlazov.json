@@ -1,0 +1,53 @@
+{
+  "code": "PelmenGlazov",
+  "title": "Новогодний многодневный забег «Пельменный Кубок» - 1 этап город Глазов",
+  "place": "город Глазов",
+  "beginDate": "2027-01-03T14:00:00",
+  "endDate": "2027-01-03T18:30:00",
+  "disciplineCode": "run",
+  "organizerName": "ОПЕРАТОР СПОРТИВНЫХ СТАРТОВ УДМУРТИИ АНО",
+  "termsFileCode": "79882c2b-906c-4c6c-9de9-cf417ea52cd7",
+  "termsFilePath": "пельменный кубок 2027.docx",
+  "races": [
+    {
+      "code": "bc333951-12a1-456b-839b-2cb66c481656",
+      "name": "Командный зачет 3 по 5 км",
+      "distance": 0,
+      "disciplineCode": "run-relay",
+      "isVirtualRace": false,
+      "raceDate": "2027-01-03T14:00:00"
+    },
+    {
+      "code": "6d70dc23-5512-40f2-872c-4589bae7bebb",
+      "name": "Забег 15 км (18+)",
+      "distance": 15,
+      "disciplineCode": "run",
+      "isVirtualRace": false,
+      "raceDate": "2027-01-03T14:00:00"
+    },
+    {
+      "code": "d438a43a-bdc2-42f3-8671-91efec46a27b",
+      "name": "Забег 5 км (16+)",
+      "distance": 5,
+      "disciplineCode": "run",
+      "isVirtualRace": false,
+      "raceDate": "2027-01-03T14:00:00"
+    },
+    {
+      "code": "95189173-469c-407e-90eb-a94a1d3ae566",
+      "name": "Детский забег 800 метров (13-15 лет)",
+      "distance": 0.8,
+      "disciplineCode": "run",
+      "isVirtualRace": false,
+      "raceDate": "2027-01-03T14:00:00"
+    },
+    {
+      "code": "9fb9e4a7-444d-4306-ad7f-e0acc305ec3e",
+      "name": "Детский забег 400 метров (0-9; 10-12 лет)",
+      "distance": 0.4,
+      "disciplineCode": "run",
+      "isVirtualRace": false,
+      "raceDate": "2027-01-03T14:00:00"
+    }
+  ]
+}

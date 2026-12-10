@@ -1,0 +1,53 @@
+{
+  "code": "PelmenVotkinsk",
+  "title": "Новогодний многодневный забег «Пельменный Кубок»-2 этап город Воткинск",
+  "place": "город Воткинск",
+  "beginDate": "2027-01-05T14:00:00",
+  "endDate": "2027-01-05T17:30:00",
+  "disciplineCode": "run",
+  "organizerName": "ОПЕРАТОР СПОРТИВНЫХ СТАРТОВ УДМУРТИИ АНО",
+  "termsFileCode": "72e14fbd-8d06-4631-a89b-aec6065d84e7",
+  "termsFilePath": "пельменный кубок 2027.docx",
+  "races": [
+    {
+      "code": "e7686387-6ff7-444f-8798-7406e94230c8",
+      "name": "Забег 3 км (16+)",
+      "distance": 3,
+      "disciplineCode": "run",
+      "isVirtualRace": false,
+      "raceDate": "2027-01-05T14:00:00"
+    },
+    {
+      "code": "438c3bee-bb60-456d-b15c-77296773702d",
+      "name": "Детский забег 400 метров (0-9 лет; 10-12 лет)",
+      "distance": 0.4,
+      "disciplineCode": "run",
+      "isVirtualRace": false,
+      "raceDate": "2027-01-05T14:00:00"
+    },
+    {
+      "code": "98a56939-900d-4aec-8c64-7cda94ff4f50",
+      "name": "Забег 8 км (18+)",
+      "distance": 8,
+      "disciplineCode": "run",
+      "isVirtualRace": false,
+      "raceDate": "2027-01-05T14:00:00"
+    },
+    {
+      "code": "62060d0c-fc18-4f9c-892a-9c9d428da4db",
+      "name": "Детский забег 800 метров (13-15 лет)",
+      "distance": 0.8,
+      "disciplineCode": "run",
+      "isVirtualRace": false,
+      "raceDate": "2027-01-05T14:00:00"
+    },
+    {
+      "code": "79b1506c-4ab9-4745-97c3-dd84bdad5432",
+      "name": "Командный зачет 3 по 3 км",
+      "distance": 0,
+      "disciplineCode": "run-relay",
+      "isVirtualRace": false,
+      "raceDate": "2027-01-05T14:00:00"
+    }
+  ]
+}
