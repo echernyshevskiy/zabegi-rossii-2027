@@ -1064,10 +1064,12 @@ def parse_toplist(data, baseline, *, url, today=None):
     else:
         fields.extend(amounts)
     try:
-        embedded=read_toplist_event(page,url,event)
+        embedded=read_toplist_event(page,url,event,nonrunning_options=
+            SOURCE_REGISTRY.get('toplist_nonrunning_options',{}).get(str(baseline.get('id')),()))
         if embedded:
             states=[]
             for course in embedded['distances']:
+                if course.get('nonrunning'):continue
                 limit,count=course['slotNumber'],course['registrationsCount']
                 flag=course['isRegistrationOpen'];global_flag=embedded['isRegistrationOpen']
                 valid_flags=type(flag) in (int,bool) and flag in (0,1) and type(global_flag) in (int,bool) and global_flag in (0,1)
@@ -1088,6 +1090,7 @@ def parse_toplist(data, baseline, *, url, today=None):
                 raise SourceError('TopList course cards do not match embedded identities')
             inventory=[]
             for course,card in zip(embedded['distances'],cards):
+                if course.get('nonrunning'):continue
                 label=visible_text(card.select_one('.race-distance-card__title'))
                 length=re.match(r'^(\d+(?:[.,]\d+)?)\s*км\b',label,re.I)
                 if not length or float(length[1].replace(',','.'))!=course['length']:
@@ -1095,7 +1098,11 @@ def parse_toplist(data, baseline, *, url, today=None):
                 inventory.append(dict(code=str(course['id']),name=label,km=course['length'],date=course['distanceDate'],
                                       relay=bool(re.search(r'эстафет|relay',label,re.I)),audience=course_audience(label),
                                       catalog_id=None,variants=[dict(code=str(course['id']),name=label)]))
-            fields.extend(inventory_fields(inventory_field(inventory,tracked_ids=[s['id'] for s in baseline['slots'] if 'id' in s]),baseline))
+            snapshot=inventory_field(inventory,tracked_ids=[s['id'] for s in baseline['slots'] if 'id' in s])
+            excluded=[dict(code=str(c['id']),name=c['nonrunning_label'],reason='donation_without_participation')
+                      for c in embedded['distances'] if c.get('nonrunning')]
+            if excluded:snapshot['excluded_nonrunning']=excluded
+            fields.extend(inventory_fields(snapshot,baseline))
     except (ValueError,KeyError,TypeError) as error:
         fields.append(unavailable_field('registration',error))
     from pilot.price_periods import price_deadline_fields
