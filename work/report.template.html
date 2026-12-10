@@ -243,16 +243,17 @@ const nf=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:3});
 const get=id=>document.getElementById(id);
 const controls=Object.fromEntries(['query','region','kind','organizer','month','distance'].map(id=>[id,get(id)]));
 const raceOrganizers=new Map(races.map(race=>[race.id,CatalogUX.organizers(race).map(entry=>entry.key)]));
-const organizerLabels=new Map(),organizerKinds=new Map();
+const organizerLabels=new Map(),organizerKinds=new Map(),organizerAliases=new Map();
 const organizerOrder=new Intl.Collator('ru',{caseFirst:'upper'});
 for (const entry of races.flatMap(CatalogUX.organizers).sort((a,b)=>organizerOrder.compare(a.label,b.label))) {
+  organizerAliases.set(entry.key,[...new Set([...(organizerAliases.get(entry.key)||[]),...(entry.aliases||[])])]);
   if (!organizerLabels.has(entry.key)) {
     organizerLabels.set(entry.key,entry.label);
     organizerKinds.set(entry.key,entry.byRace);
   }
 }
 const organizerSearchTerms=new Map([...organizerLabels].map(([key,label])=>[key,
-  normal([label,...races.filter(race=>raceOrganizers.get(race.id).includes(key)).map(race=>race.name)].join(' '))]));
+  normal([label,...(organizerAliases.get(key)||[]),...races.filter(race=>raceOrganizers.get(race.id).includes(key)).map(race=>race.name)].join(' '))]));
 const map=get('map'), markers=get('markers');
 const regionPaths=new Map(), byId=new Map(races.map(race=>[race.id,race])), opened=new Set();
 let mapBuilt=false;
@@ -769,7 +770,7 @@ function refresh() {
   matchingWithoutMonth=races.filter(race=>(!pointFilter||pointFilter.ids.has(race.id))&&(!region.value||race.region===region.value)&&
     (!kind.value||race.kind===kind.value)&&(!organizer.value||raceOrganizers.get(race.id).includes(organizer.value))&&quickMatches(race)&&
     distanceMatch(race)&&
-    words.every(word=>normal([race.name,race.place,race.org,names[race.region]].join(' ')).includes(word)));
+    words.every(word=>normal([race.name,race.place,race.org,...(race.orgAliases||[]),names[race.region]].join(' ')).includes(word)));
   visible=matchingWithoutMonth.filter(race=>!month.value||inMonth(race,Number(month.value)));
   counts=new Map();
   for (const race of visible) {

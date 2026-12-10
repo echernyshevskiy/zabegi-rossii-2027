@@ -11,6 +11,7 @@ from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from course_data import catalog_distances
+from organizer_data import OrganizerRegistry, statistics as organizer_statistics
 from distance_data import validate_distances, previous_registry, race_catalog
 from team_config import load_team_config
 from web_assets import split_web_assets
@@ -170,6 +171,7 @@ details = json.loads((WORK/'race_details.json').read_text(encoding='utf-8-sig'))
 legacy_ids = json.loads((WORK/'legacy_race_ids.json').read_text(encoding='utf-8-sig'))
 terrain_kinds = {'plain':'T', 'mountain':'M'}
 records=[]
+organizer_registry=OrganizerRegistry.load(WORK/'organizers.json')
 with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
     for fields in csv.reader(source, delimiter='|', quoting=csv.QUOTE_NONE):
         if not fields or fields[0].startswith('#'):
@@ -238,6 +240,7 @@ with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
             assert not detail.get('opensMonth') or date.fromisoformat(detail['opensMonth']+'-01') <= date.fromisoformat(from_date), name
             record['detail'] = detail
             record['org'] = detail.get('organizer',record['org'])
+        organizer_registry.apply(record)
         records.append(record)
 assert details.keys() <= {r['name'] for r in records}, details.keys() - {r['name'] for r in records}
 assert len({r['id'] for r in records}) == len(records), 'Duplicate race IDs'
@@ -319,6 +322,7 @@ if args.web_assets:
     text=split_web_assets(text,output.parent)
 output.write_text(text,encoding='utf-8')
 (output.parent/'races.json').write_text(json.dumps(catalog, ensure_ascii=False, separators=(',', ':'))+'\n', encoding='utf-8')
+(output.parent/'organizer-statistics.json').write_text(json.dumps(organizer_statistics(records),ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 (output.parent/proposal_publications_filename).write_text(json.dumps(proposal_publications(WORK.parent,{r['id'] for r in records}),ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
 print({ 'records': len(records), 'road': sum(r['kind']=='A' for r in records), 'city_trail':sum(r['kind']=='C' for r in records),
         'mountain_trail':sum(r['kind']=='M' for r in records), 'trail':sum(r['kind']=='T' for r in records),

@@ -3,11 +3,13 @@ const CatalogUX=(()=>{
   const legal=/^(?:ИП|ООО|АНО|АНСО)\s+/u;
   const key=name=>name.toLocaleLowerCase('ru').replaceAll('ё','е').trim();
   function organizers(race) {
-    const parts=(race.org||'').split(/\s+\/\s+/).map(name=>name.trim()).filter(Boolean);
+    const canonical=Array.isArray(race.organizers)?race.organizers:null;
+    const parts=canonical?canonical.map(entry=>entry.name):(race.org||'').split(/\s+\/\s+/).map(name=>name.trim()).filter(Boolean);
     const brands=parts.filter(name=>!legal.test(name)&&!people.has(name));
     return (brands.length?brands:parts).map(name=>{
       const byRace=/^ИП\s/u.test(name)||people.has(name);
-      return {key:key(name),label:byRace?race.name:name.replace(legal,'').replace(/^«(.*)»$/u,'$1'),byRace};
+      const aliases=canonical?.find(entry=>entry.name===name)?.aliases||[name];
+      return {key:key(name),label:byRace?race.name:name.replace(legal,'').replace(/^«(.*)»$/u,'$1'),byRace,aliases};
     });
   }
   function monthWeeks(list,firstDay,lastDay) {

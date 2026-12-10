@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "organizers": [
+    {
+      "id": "altai-ultra-trail",
+      "name": "Altai Ultra-Trail",
+      "aliases": ["AUT", "Команда Altai Ultra-Trail", "Altai Ultra Trail", "Taiga Trail Series", "AUT TEAM"],
+      "sources": ["https://www.altai-trail.ru/", "https://taigatrail.run/", "https://springrun.ru/"]
+    },
+    {
+      "id": "city-run",
+      "name": "CITY RUN",
+      "aliases": ["Беговой проект CITY RUN", "«А побегать?»", "А ПОБЕГАТЬ?"],
+      "sources": ["https://events.run-rus.com/event/ROZhDESTVENSKIYZABEG2027"]
+    },
+    {
+      "id": "ironstar",
+      "name": "IRONSTAR",
+      "aliases": ["ООО «Архитектура спорта»"],
+      "sources": ["https://iron-star.com/about"]
+    },
+    {
+      "id": "mari-forest-run",
+      "name": "Марий Форест RUN",
+      "aliases": ["Команда «Марий Форест»", "Команда МАРИЙ ФОРЕСТ RUN", "МАРИЙ ФОРЕСТ RUN"],
+      "sources": ["https://myrace.info/events/2028", "https://myrace.info/events/2143"]
+    },
+    {
+      "id": "dagrun",
+      "name": "DAGRUN",
+      "aliases": ["Беговой клуб DAGRUN", "ИП Хаид Джафаров", "ИП Джафаров Хаид Иразханович"],
+      "sources": ["https://events.run-rus.com/event/ZimniyzabegDAGRUN2027"]
+    },
+    {
+      "id": "pnzrun",
+      "name": "Pnzrun",
+      "aliases": ["Сурские спортивные истории", "АНО «Сурские спортивные истории»"],
+      "sources": ["https://myrace.info/events/2216"]
+    },
+    {
+      "id": "poma",
+      "name": "PŌMA",
+      "aliases": ["ООО «Помаделла»", "Помаделла"],
+      "sources": ["https://probeg.org/series/10040/", "https://reg.russiarunning.com/event/POMARUNCUP2027"]
+    },
+    {
+      "id": "trailsamara",
+      "name": "TrailSamara",
+      "aliases": ["АНО «Джи-Трасса»", "Джи-Трасса АНО", "GTrail"],
+      "sources": ["https://toplist.run/race/zolotye-peski-gtrail-2026", "https://base.probeg.org/series/11026/"]
+    }
+  ]
+}
