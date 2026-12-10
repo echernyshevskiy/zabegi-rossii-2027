@@ -20,17 +20,18 @@ function harness() {
   const quickButton = get('quick-run');
   quickButton.dataset = { filter: 'teamRun' };
   const context = vm.createContext({ get, document: { querySelectorAll: () => [quickButton] },
-    make: () => ({ append() {} }), crossIcon() {}, focused: null });
+    make: (_tag,attrs={},label='') => ({...attrs,textContent:label,append() {}}), crossIcon() {}, focused: null });
   vm.runInContext(`
     const controls={query:{value:''},region:{value:'',selectedOptions:[{textContent:'Регион'}]}};
     const quickFilters=new Set(),quickLabels={teamRun:'Бегут наши атлеты'};
     let pointFilter=null,selected=[],filterOrder=[],activeFilters=new Map();
     const races=[{}];
+    const organizerLabels=new Map([['brand','Brand']]);
     const raceCount=n=>n+' забегов';
     const filterEmptyMessage=()=>'';
     function refresh() {
       drawFilterChips();
-      drawFilterResults(controls.query.value||quickFilters.size||pointFilter?0:1,false);
+      drawFilterResults(controls.query.value||controls.organizer?.value||quickFilters.size||pointFilter?0:1,false);
     }
   ` + source.slice(source.indexOf('let filterUndo='), source.indexOf("get('toggle-filters').onclick")) +
     source.slice(source.indexOf('function drawFilterResults('), source.indexOf('function goToCatalog(')), context);
@@ -87,4 +88,16 @@ test('F3: a month with other matches keeps navigation enabled', () => {
   assert.equal(h.get('show-results').disabled, false);
   assert.equal(h.get('catalog-empty').hidden, true);
   assert.equal(h.get('undo-filter').hidden, true);
+});
+
+test('F3: undo restores an organizer even after its option was removed by dropdown search',()=>{
+  const h=harness();
+  h.run(`controls.organizer={value:'brand',options:[{value:'brand',textContent:'Brand'}],
+    get selectedOptions(){return this.options.filter(option=>option.value===this.value)},
+    append(option){this.options.push(option)}};refresh()`);
+  h.get('undo-filter').onclick();
+  h.run(`controls.organizer.options=[{value:'',textContent:'Все организаторы'}];refresh()`);
+  h.get('restore-filter').onclick();
+  assert.equal(h.run('controls.organizer.value'),'brand');
+  assert.equal(h.run('controls.organizer.selectedOptions[0].textContent'),'Brand');
 });

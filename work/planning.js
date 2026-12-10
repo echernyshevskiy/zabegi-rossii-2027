@@ -127,6 +127,9 @@ function filterEmptyMessage() {
     if (want) return 'В этой выборке нет ваших отметок «Хочу пробежать».';
     if (run) return 'В этой выборке нет ваших отметок «Купил слот».';
   }
+  if (controls.month.value&&!races.some(race=>inMonth(race,Number(controls.month.value)))) {
+    return 'Старты в этом месяце ещё собираем.';
+  }
   return quickFilters.has('supportPoint')?supportPointEmptyMessage():'';
 }
 function updateRegistrationClock() {
@@ -220,6 +223,7 @@ function removeFilter(entry,inCatalog=false) {
 get('toggle-filters').onclick=()=>{
   const toggle=get('toggle-filters');
   const expanded=get('filters').classList.toggle('expanded-filters');
+  if (!expanded) get('organizer-filter').open=false;
   toggle.setAttribute('aria-expanded',String(expanded));
   toggle.textContent=expanded?'Скрыть фильтры':'Ещё фильтры';
 };
@@ -256,7 +260,12 @@ get('undo-filter').onclick=()=>{
 get('restore-filter').onclick=()=>{
   if (!filterUndo) return;
   const {before}=filterUndo;
-  for (const [key,value] of Object.entries(before.values)) controls[key].value=value;
+  for (const [key,value] of Object.entries(before.values)) {
+    if (key==='organizer'&&value&&![...controls.organizer.options].some(option=>option.value===value)) {
+      controls.organizer.append(make('option',{value},organizerLabels.get(value)));
+    }
+    controls[key].value=value;
+  }
   quickFilters.clear();
   for (const key of before.quick) quickFilters.add(key);
   pointFilter=before.point;

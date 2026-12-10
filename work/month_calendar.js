@@ -17,7 +17,7 @@ function dayLabel(day) {
   return agendaDateFormat.format(new Date(day));
 }
 function racesOnDay(list,day) {
-  return list.filter(race=>race.start<=day&&day<=race.end);
+  return CatalogUX.entriesOnDay(list,day,dayKey(calendarMonth,1));
 }
 function controlForDay(day) {
   return get('month-view-days').querySelector('[data-month-day="'+day+'"]');
@@ -45,10 +45,12 @@ function monthDayCell(day,list) {
   cell.append(dayButton);
   const events=make('ul',{class:'month-day-events',role:'list'});
   for (const race of list.slice(0,monthPreviewLimit)) {
+    const period=race.end>date?(race.start<date?'Продолжается до ':'До ')+dateLabel(race.end):'';
     const item=make('li');
     const event=make('button',{type:'button',class:'month-race type '+colors[race.kind],
-      'aria-label':[race.name,dayLabel(date),kinds[race.kind]].join(' · ')},
+      'aria-label':[race.name,dayLabel(date),period,kinds[race.kind]].filter(Boolean).join(' · ')},
     race.name);
+    if (period) event.append(make('span',{class:'month-race-period'},period));
     event.onclick=()=>showRace(race.id,date);
     item.append(event);
     events.append(item);
@@ -99,7 +101,8 @@ function drawMonthGrid(list) {
   get('month-next').disabled=calendarMonth===12;
   const empty=get('month-view-empty');
   empty.hidden=Boolean(list.length);
-  empty.textContent=(!matchingWithoutMonth.length&&filterEmptyMessage())||
+  empty.textContent=(!races.some(race=>inMonth(race,calendarMonth))&&'Старты в этом месяце ещё собираем.')||
+    (!matchingWithoutMonth.length&&filterEmptyMessage())||
     'В этом месяце нет забегов по выбранным фильтрам.';
   get('month-view-hint').hidden=!list.length||Boolean(agendaDay);
   const rows=[];
@@ -108,7 +111,7 @@ function drawMonthGrid(list) {
     for (let weekday=0;weekday<7;weekday++) {
       const day=week*7+weekday-offset+1;
       row.append(day<1||day>days?make('td',{class:'month-day-outside','aria-hidden':'true'}):
-        monthDayCell(day,racesOnDay(list,dayKey(calendarMonth,day))));
+        monthDayCell(day,CatalogUX.entriesOnDay(list,dayKey(calendarMonth,day),dayKey(calendarMonth,1))));
     }
     rows.push(row);
   }
@@ -123,6 +126,7 @@ function drawCatalog() {
   get('catalog-list-panel').hidden=catalogMode==='map';
   get('catalog-map').hidden=catalogMode!=='map';
   get('calendar-month').hidden=!monthly;
+  drawMonths(matchingWithoutMonth);
   let scope=visible;
   let rows=visible;
   let otherMonths=false;
@@ -162,10 +166,8 @@ function setCatalogMode(mode) {
 function selectCalendarMonth(next) {
   calendarMonth=next;
   agendaDay='';
-  if (controls.month.value) {
-    controls.month.value=String(next);
-    refresh();
-  } else drawCatalog();
+  controls.month.value=String(next);
+  refresh();
 }
 function stepCalendarMonth(delta) {
   const next=calendarMonth+delta;
