@@ -7,7 +7,7 @@ from security.check_action_pins import check
 
 class ActionPins(TestCase):
     def test_quoted_and_multiline_floating_refs_are_rejected(self):
-        for reference in ('"actions/checkout@v7"', '>\n        actions/checkout@v7'):
+        for reference in ('"actions/checkout@v7"', '>\n          actions/checkout@v7'):
             with self.subTest(reference=reference), TemporaryDirectory() as directory:
                 root = Path(directory)
                 (root / 'test.yml').write_text('jobs:\n  build:\n    steps:\n      - uses: ' + reference + '\n')
