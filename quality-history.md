@@ -5,6 +5,7 @@
 
 | День | Режим | Результат | Охват стартов | Ошибки источников | Очередь | Новых | Закрыто | Отклонено | Возраст старейшего, дни |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| [2026-12-10](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/48527019382) | manual / workflow_dispatch | partial | 160 / 160 | 8 / 208 | 372 | 10 | 11 | 10 | 3 |
 | [2026-12-10](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/48511477855) | manual / workflow_dispatch | partial | 160 / 160 | 0 / 208 | 373 | 0 | 1 | 10 | 6 |
 | [2026-12-10](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/48490426305) | scheduled / schedule | partial | 160 / 160 | 9 / 208 | 374 | 0 | 1 | 10 | 6 |
 | [2026-12-10](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/48438967132) | scheduled / schedule | partial | 160 / 160 | 0 / 208 | 375 | 3 | 0 | 10 | 6 |
@@ -44,40 +45,38 @@
 | [2026-12-07](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/47820288259) | manual / workflow_dispatch | complete | 123 / 149 | 0 / 149 | 0 | 0 | 0 | 9 | 0 |
 | [2026-12-07](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/47818715461) | manual / workflow_dispatch | complete | 123 / 149 | 0 / 149 | 0 | 0 | 0 | 9 | 0 |
 | [2026-12-07](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/47818041509) | manual / workflow_dispatch | complete | 123 / 149 | 0 / 149 | 0 | 0 | 1 | 9 | 0 |
-| [2026-12-07](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/47816962505) | manual / workflow_dispatch | partial | 123 / 149 | 2 / 149 | 2 | 1 | 10 | 9 | 2 |
 
 ## Текущая очередь по полям
 
 | Поле | Вопросов |
 |---|---:|
 | course_binding | 3 |
-| course_changes | 7 |
+| course_changes | 8 |
 | date_range | 321 |
-| km | 6 |
-| lineup | 1 |
-| regulation_changes | 26 |
-| slot_start | 8 |
+| km | 3 |
+| regulation_changes | 27 |
+| slot_start | 9 |
 | time_limit_min | 1 |
 
 ## Повторяющиеся ошибки источников
 
 | Источник | Прогонов с ошибкой | Проверок |
 |---|---:|---:|
-| grut | 29 | 60 |
-| rules | 29 | 60 |
-| regulation-68 | 14 | 28 |
-| official-22 | 14 | 28 |
-| official-67 | 14 | 28 |
-| official-72 | 14 | 28 |
-| official-76 | 14 | 28 |
-| official-77 | 14 | 28 |
-| myrace-index | 6 | 58 |
-| toplist-114 | 5 | 43 |
-| tariffs-35 | 1 | 44 |
-| programme-79 | 1 | 42 |
-| watch-zelrun | 1 | 43 |
-| official-6 | 1 | 28 |
-| official-102 | 1 | 28 |
-| document-page-6 | 1 | 27 |
-| document-page-36 | 1 | 24 |
-| official-93 | 1 | 28 |
+| grut | 30 | 61 |
+| rules | 30 | 61 |
+| regulation-68 | 15 | 29 |
+| official-22 | 15 | 29 |
+| official-67 | 15 | 29 |
+| official-72 | 15 | 29 |
+| official-76 | 15 | 29 |
+| official-77 | 15 | 29 |
+| myrace-index | 6 | 59 |
+| toplist-114 | 5 | 44 |
+| tariffs-35 | 1 | 45 |
+| programme-79 | 1 | 43 |
+| watch-zelrun | 1 | 44 |
+| official-6 | 1 | 29 |
+| official-102 | 1 | 29 |
+| document-page-6 | 1 | 28 |
+| document-page-36 | 1 | 25 |
+| official-93 | 1 | 29 |
