@@ -143,7 +143,7 @@ __PROPOSAL_FORM__
 <div id="calendar-month" hidden>
 <section class="month-panel" aria-labelledby="month-heading"><h2 id="month-heading">Старты по месяцам</h2><div class="months" id="months"></div><p id="months-note" class="months-note"></p></section>
 
-  <p class="month-view-message">Многодневные забеги показаны один раз — в день начала, переходящие с прошлого месяца — в первый день месяца. В карточке указаны все даты.</p>
+  <p class="month-view-message">Полоса показывает все дни забега и продолжается на следующей неделе. Выберите полосу для карточки или день для списка стартов.</p>
   <div class="month-view-toolbar">
     <h3 id="month-view-heading" tabindex="-1" aria-live="polite"></h3>
     <div class="month-view-nav" role="group" aria-label="Переключение месяцев">
@@ -634,7 +634,7 @@ function drawRaceTeamMark(race,button) {
   const existing=button.parentElement.querySelector('.race-team-mark');
   const badge=existing||make('span',{class:'race-team-mark',id:'race-team-'+race.id});
   if (teamConfig) badge.classList.add('race-team-count');
-  if (!existing) button.before(badge);
+  if (!existing) button.after(badge);
   const team=teamLabel(race);
   badge.classList.toggle('is-empty',!team);
   if (!team) {

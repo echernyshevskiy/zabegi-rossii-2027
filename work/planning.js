@@ -637,7 +637,7 @@ function courseDetails(race,slots) {
     const match=filtered&&matches(option);
     const row=make('tr',{role:'row',class:match?'course-match':''});
     const favorite=make('td',{role:'cell',class:'course-favorite'});
-    favorite.append(makeSaveButton(race,option));
+    favorite.append(make('span',{class:'course-favorite-label','aria-hidden':'true'},'Купил слот'),makeSaveButton(race,option));
     const name=make('th',{scope:'row',role:'rowheader'},optionLabel(option));
     if (match) name.prepend(make('span',{class:'sr-only'},'По фильтру: '));
     if (option.audience==='kids') name.append(make('span',{class:'course-audience'},'Детская дистанция'));

@@ -5,7 +5,7 @@ const agendaDateFormat=new Intl.DateTimeFormat('ru-RU',{
 });
 const monthLocations=['в январе','в феврале','в марте','в апреле','в мае','в июне',
   'в июле','в августе','в сентябре','в октябре','в ноябре','в декабре'];
-const monthPreviewLimit=2;
+const monthPreviewLanes=3;
 let catalogMode=location.hash==='#calendar-month'?'month':location.hash==='#map-title'?'map':'list';
 let calendarMonth=calendarToday.getFullYear()===calendarYear?calendarToday.getMonth()+1:1;
 let agendaDay='';
@@ -17,7 +17,7 @@ function dayLabel(day) {
   return agendaDateFormat.format(new Date(day));
 }
 function racesOnDay(list,day) {
-  return CatalogUX.entriesOnDay(list,day,dayKey(calendarMonth,1));
+  return list.filter(race=>race.start<=day&&day<=race.end);
 }
 function controlForDay(day) {
   return get('month-view-days').querySelector('[data-month-day="'+day+'"]');
@@ -43,30 +43,53 @@ function monthDayCell(day,list) {
     make('span',{class:'month-day-count','aria-hidden':'true'},String(list.length)));
   dayButton.onclick=()=>openMonthDay(date);
   cell.append(dayButton);
-  const events=make('ul',{class:'month-day-events',role:'list'});
-  for (const race of list.slice(0,monthPreviewLimit)) {
-    const period=race.end>date?(race.start<date?'Продолжается до ':'До ')+dateLabel(race.end):'';
-    const item=make('li');
-    const event=make('button',{type:'button',class:'month-race type '+colors[race.kind],
-      'aria-label':[race.name,dayLabel(date),period,kinds[race.kind]].filter(Boolean).join(' · ')},
-    race.name);
-    if (period) event.append(make('span',{class:'month-race-period'},period));
-    event.onclick=()=>showRace(race.id,date);
-    item.append(event);
-    events.append(item);
-  }
-  const more=list.length-monthPreviewLimit;
-  if (more>0) {
-    const item=make('li');
-    const button=make('button',{type:'button',class:'month-day-more',
-      'aria-label':dayLabel(date)+' · показать все забеги ('+list.length+')'},'Ещё '+more);
-    button.onclick=()=>openMonthDay(date);
-    item.append(button);
-    events.append(item);
-  }
-  cell.append(events);
   return cell;
 }
+function continuationIcon(before) {
+  const icon=svg('svg',{viewBox:'0 0 12 12','aria-hidden':'true'});
+  icon.append(svg('path',{d:before?'M8 2 4 6l4 4':'M4 2l4 4-4 4'}));
+  return icon;
+}
+function monthWeekEvents(week) {
+  const row=make('tr',{class:'month-events-row'});
+  const cell=make('td',{colspan:7});
+  const dates=week.days.filter(Boolean);
+  const panel=make('div',{class:'month-week-events',role:'group',
+    'aria-label':'Забеги недели '+dateLabel(dates[0])+' — '+dateLabel(dates.at(-1))});
+  const rows=Math.max(1,Math.min(week.laneCount,monthPreviewLanes)+(week.laneCount>monthPreviewLanes?1:0));
+  for (const [index,day] of week.days.entries()) panel.append(make('div',{
+    class:'month-week-column'+(index>4?' weekend':'')+(!day?' outside':''),
+    style:'grid-column:'+(index+1)+';grid-row:1 / '+(rows+1),'aria-hidden':'true'}));
+  for (const segment of week.segments.filter(segment=>segment.lane<monthPreviewLanes)) {
+    const {race,startColumn,endColumn,lane,continuesBefore,continuesAfter}=segment;
+    const label=[race.name,dateText(race),kinds[race.kind],
+      continuesBefore?'Продолжается с предыдущей недели или месяца':'',
+      continuesAfter?'Продолжится на следующей неделе или в следующем месяце':''].filter(Boolean).join(' · ');
+    const event=make('button',{type:'button',class:'month-span type '+colors[race.kind]+
+      (continuesBefore?' continues-before':'')+(continuesAfter?' continues-after':''),
+      style:'grid-column:'+startColumn+' / '+(endColumn+1)+';grid-row:'+(lane+1),
+      'aria-label':label,title:label,'data-month-race':race.id});
+    if (continuesBefore) event.append(continuationIcon(true));
+    event.append(make('span',{class:'month-span-name'},race.name));
+    if (continuesAfter) event.append(continuationIcon(false));
+    event.onclick=()=>showRace(race.id,segment.startDate);
+    panel.append(event);
+  }
+  for (const [index,day] of week.days.entries()) {
+    if (!day) continue;
+    const hidden=week.segments.filter(segment=>segment.lane>=monthPreviewLanes&&
+      segment.startColumn<=index+1&&segment.endColumn>=index+1).length;
+    if (!hidden) continue;
+    const more=make('button',{type:'button',class:'month-week-more',
+      style:'grid-column:'+(index+1)+';grid-row:'+(monthPreviewLanes+1),
+      'aria-label':dayLabel(day)+' · показать все забеги, скрыто '+hidden},'Ещё '+hidden);
+    more.onclick=()=>openMonthDay(day);
+    panel.append(more);
+  }
+  cell.append(panel);row.append(cell);
+  return row;
+}
+
 function drawMonthMatches(list) {
   const panel=get('month-view-matches');
   const buttons=[];
@@ -90,10 +113,8 @@ function drawMonthMatches(list) {
   return buttons.length>0;
 }
 function drawMonthGrid(list) {
-  const first=new Date(dayKey(calendarMonth,1));
-  const offset=(first.getUTCDay()+6)%7;
   const days=new Date(Date.UTC(calendarYear,calendarMonth,0)).getUTCDate();
-  const weeks=Math.ceil((offset+days)/7);
+  const weeks=CatalogUX.monthWeeks(list,dayKey(calendarMonth,1),dayKey(calendarMonth,days));
   const table=get('month-view-days');
   const heading=months[calendarMonth-1]+' '+calendarYear;
   if (get('month-view-heading').textContent!==heading) get('month-view-heading').textContent=heading;
@@ -106,14 +127,13 @@ function drawMonthGrid(list) {
     'В этом месяце нет забегов по выбранным фильтрам.';
   get('month-view-hint').hidden=!list.length||Boolean(agendaDay);
   const rows=[];
-  for (let week=0;week<weeks;week++) {
-    const row=make('tr');
-    for (let weekday=0;weekday<7;weekday++) {
-      const day=week*7+weekday-offset+1;
-      row.append(day<1||day>days?make('td',{class:'month-day-outside','aria-hidden':'true'}):
-        monthDayCell(day,CatalogUX.entriesOnDay(list,dayKey(calendarMonth,day),dayKey(calendarMonth,1))));
+  for (const week of weeks) {
+    const row=make('tr',{class:'month-dates-row'});
+    for (const day of week.days) {
+      row.append(day?monthDayCell(Number(day.slice(8)),racesOnDay(list,day)):
+        make('td',{class:'month-day-outside','aria-hidden':'true'}));
     }
-    rows.push(row);
+    rows.push(row,monthWeekEvents(week));
   }
   table.replaceChildren(...rows);
 }
