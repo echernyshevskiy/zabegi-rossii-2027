@@ -13,6 +13,23 @@ WORK = Path(__file__).resolve().parents[1]
 
 
 class WebBuildTests(unittest.TestCase):
+    def test_html_tag_case_does_not_hide_an_extra_script_or_leave_main_inline(self):
+        sys.path.insert(0, str(WORK))
+        from web_assets import split_web_assets
+        template='<SCRIPT>early()</sCrIpT><STYLE>url("data:font/woff2;base64,Zm9udA==")</style><img src="data:image/png;base64,aW1hZ2U="><ScRiPt>main()</SCRIPT>'
+        with tempfile.TemporaryDirectory() as directory:
+            folder=Path(directory)
+            html=split_web_assets(template,folder)
+            self.assertIn('<SCRIPT>early()</sCrIpT>',html)
+            self.assertNotIn('main()',html)
+            script=re.search(r'defer src="([^"]+)"',html)[1]
+            self.assertEqual((folder/script).read_text(encoding='utf-8'),'main()')
+            self.assertIn('rel="stylesheet"',html)
+            self.assertIsNone(re.search('<style>',html,re.I))
+            for extra in ('<SCRIPT>extra()</SCRIPT>','<script>extra()</script>'):
+                with self.subTest(extra=extra), self.assertRaises(ValueError):
+                    split_web_assets(template+extra,folder)
+
     def test_web_build_is_small_complete_and_keeps_early_read_before_styles_and_data(self):
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory) / 'nested' / 'index.html'
