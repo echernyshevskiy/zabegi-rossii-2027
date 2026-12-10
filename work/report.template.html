@@ -56,11 +56,20 @@ __INTER_LICENSE__
 <form class="filters" id="filters" aria-label="Фильтры календаря">
 <div class="filter-query"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="4.7"/><path d="m12 12 4.2 4.2"/></svg><input id="query" type="search" aria-label="Поиск забега или города" placeholder="Забег или город" autocomplete="off"></div>
 <select id="region" aria-label="Регион"><option value="">Регион</option></select>
-<select id="kind" aria-label="Тип забега"><option value="">Тип забега</option><option value="A">Асфальт</option><option value="C">Сититрейл</option><option value="M">Горный трейл</option><option value="T">Трейл</option></select>
-<button type="button" class="plain-button" id="toggle-filters" aria-controls="organizer month distance quick-registration-upcoming quick-weekend quick-support-point" aria-expanded="false">Ещё фильтры</button>
-<select class="filter-extra" id="organizer" aria-label="Организатор"><option value="">Организатор</option></select>
-<select class="filter-extra" id="month" aria-label="Месяц"><option value="">Месяц</option></select>
-<select class="filter-extra" id="distance" aria-label="Дистанция"><option value="">Дистанция</option><option value="short">До 5 км</option><option value="five">5–9,99 км</option><option value="ten">10–19,99 км</option><option value="half">20–29,99 км</option><option value="long">30–42,99 км</option><option value="ultra">От 43 км</option><option value="unknown">Нет точного списка</option></select>
+<select class="filter-extra" id="kind" aria-label="Тип забега"><option value="">Тип забега</option><option value="A">Асфальт</option><option value="C">Сититрейл</option><option value="M">Горный трейл</option><option value="T">Трейл</option></select>
+<button type="button" class="plain-button" id="toggle-filters" aria-controls="organizer-filter kind quick-registration-upcoming quick-weekend quick-support-point" aria-expanded="false">Ещё фильтры</button>
+<details id="organizer-filter" class="organizer-filter filter-extra">
+  <summary id="organizer-toggle">Организатор</summary>
+  <div class="organizer-popover">
+    <label for="organizer-search">Найти организатора</label>
+    <input id="organizer-search" type="search" placeholder="Бренд или название забега" autocomplete="off" aria-controls="organizer">
+    <select id="organizer" aria-label="Организатор" size="6"><option value="">Все организаторы</option></select>
+    <p id="organizer-matches" role="status"></p>
+    <p>Если бренд не указан, организатор доступен по названию забега.</p>
+  </div>
+</details>
+<select id="month" aria-label="Месяц"><option value="">Месяц</option></select>
+<select id="distance" aria-label="Дистанция"><option value="">Дистанция</option><option value="short">До 5 км</option><option value="five">5–9,99 км</option><option value="ten">10–19,99 км</option><option value="half">20–29,99 км</option><option value="long">30–42,99 км</option><option value="ultra">От 43 км</option><option value="unknown">Нет точного списка</option></select>
 <button type="reset" class="plain-button" id="reset">Сбросить</button>
 </form>
 <div class="planning-toolbar" aria-label="Быстрый подбор забегов">
@@ -132,8 +141,9 @@ __PROPOSAL_FORM__
 <div class="catalog-content">
 <div id="catalog-list-panel">
 <div id="calendar-month" hidden>
-<section class="month-panel" aria-labelledby="month-heading"><h2 id="month-heading">Старты по месяцам</h2><div class="months" id="months"></div></section>
+<section class="month-panel" aria-labelledby="month-heading"><h2 id="month-heading">Старты по месяцам</h2><div class="months" id="months"></div><p id="months-note" class="months-note"></p></section>
 
+  <p class="month-view-message">Многодневные забеги показаны один раз — в день начала, переходящие с прошлого месяца — в первый день месяца. В карточке указаны все даты.</p>
   <div class="month-view-toolbar">
     <h3 id="month-view-heading" tabindex="-1" aria-live="polite"></h3>
     <div class="month-view-nav" role="group" aria-label="Переключение месяцев">
@@ -210,6 +220,7 @@ __CONTACT_FORM__
 <script>
 
 'use strict';
+__CATALOG_HELPERS_JS__
 const races=__RECORDS__;
 const legacyRaceIds=__LEGACY_RACE_IDS__;
 const names=__REGIONS__;
@@ -227,13 +238,17 @@ const ranges={short:[0,5],five:[5,10],ten:[10,20],half:[20,30],long:[30,43],ultr
 const nf=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:3});
 const get=id=>document.getElementById(id);
 const controls=Object.fromEntries(['query','region','kind','organizer','month','distance'].map(id=>[id,get(id)]));
-const raceOrganizers=new Map(races.map(race=>[race.id,(race.org||'').split(/\s+\/\s+/).map(name=>name.trim()).filter(Boolean)]));
-const organizerLabels=new Map();
+const raceOrganizers=new Map(races.map(race=>[race.id,CatalogUX.organizers(race).map(entry=>entry.key)]));
+const organizerLabels=new Map(),organizerKinds=new Map();
 const organizerOrder=new Intl.Collator('ru',{caseFirst:'upper'});
-for (const name of [...raceOrganizers.values()].flat().sort(organizerOrder.compare)) {
-  const key=organizerKey(name);
-  if (!organizerLabels.has(key)) organizerLabels.set(key,name);
+for (const entry of races.flatMap(CatalogUX.organizers).sort((a,b)=>organizerOrder.compare(a.label,b.label))) {
+  if (!organizerLabels.has(entry.key)) {
+    organizerLabels.set(entry.key,entry.label);
+    organizerKinds.set(entry.key,entry.byRace);
+  }
 }
+const organizerSearchTerms=new Map([...organizerLabels].map(([key,label])=>[key,
+  normal([label,...races.filter(race=>raceOrganizers.get(race.id).includes(key)).map(race=>race.name)].join(' '))]));
 const map=get('map'), markers=get('markers');
 const regionPaths=new Map(), byId=new Map(races.map(race=>[race.id,race])), opened=new Set();
 let visible=races, matchingWithoutMonth=races, counts=new Map(), selected=[], peekCode='';
@@ -250,7 +265,7 @@ function make(tag,attrs={},label='',isSvg=false) {
 }
 function svg(tag,attrs={},label='') {return make(tag,attrs,label,true);}
 function normal(text) {return text.toLocaleLowerCase('ru').replaceAll('ё','е').trim();}
-function organizerKey(name) {return name.toLocaleLowerCase('ru');}
+function organizerKey(name) {return normal(name);}
 function raceCount(n) {
   const name=n%100>=11 && n%100<=14 ? 'забегов' : n%10===1 ? 'забег' : [2,3,4].includes(n%10) ? 'забега' : 'забегов';
   return n+' '+name;
@@ -617,14 +632,17 @@ function drawStats() {
 }
 function drawRaceTeamMark(race,button) {
   const existing=button.parentElement.querySelector('.race-team-mark');
+  const badge=existing||make('span',{class:'race-team-mark',id:'race-team-'+race.id});
+  if (teamConfig) badge.classList.add('race-team-count');
+  if (!existing) button.before(badge);
   const team=teamLabel(race);
+  badge.classList.toggle('is-empty',!team);
   if (!team) {
-    existing?.remove();
+    badge.replaceChildren();
     button.removeAttribute('aria-describedby');
     button.removeAttribute('title');
     return;
   }
-  const badge=existing||make('span',{class:'race-team-mark',id:'race-team-'+race.id});
   const icon=svg('svg',{viewBox:'0 0 31 46','aria-hidden':'true'});
   icon.append(svg('use',{href:'#territory-mark'}));
   badge.replaceChildren(icon,make('span',{class:'sr-only'},team));
@@ -633,7 +651,6 @@ function drawRaceTeamMark(race,button) {
     badge.classList.add('race-team-count');
     badge.append(make('span',{'aria-hidden':'true'},String((marks.want||0)+(marks.run||0))));
   }
-  if (!existing) button.before(badge);
   button.setAttribute('aria-describedby',badge.id);
   button.title=team;
 }
@@ -707,24 +724,28 @@ function drawMonths(base) {
   const peak=Math.max(1,...stats.map(summary=>summary.n));
   get('months').replaceChildren(...stats.map((summary,i)=>{
     const key=String(i+1);
-    const description=[months[i],raceCount(summary.n),describeKinds(summary)].filter(Boolean).join('. ');
-    const button=make('button',{type:'button',class:'month','aria-pressed':controls.month.value===key,'aria-label':description});
+    const collecting=!races.some(race=>inMonth(race,i+1));
+    const description=collecting?months[i]+'. Старты ещё собираем.':[months[i],raceCount(summary.n),describeKinds(summary)].filter(Boolean).join('. ');
+    const button=make('button',{type:'button',class:'month','aria-pressed':catalogMode==='month'?calendarMonth===i+1:controls.month.value===key,'aria-label':description,title:description});
     const bar=make('span',{class:'bar','aria-hidden':'true'});
     bar.append(...[...kindCodes].reverse().map(code=>make('span',{class:colors[code],style:'height:'+100*summary[code]/peak+'%'})));
-    button.append(make('strong',{},String(summary.n)),bar,make('span',{},shortMonths[i]));
+    button.append(make('strong',{},collecting?'—':String(summary.n)),bar,make('span',{},shortMonths[i]));
     button.onclick=()=>{
-      controls.month.value=controls.month.value===key?'':key;
-      refresh();
+      selectCalendarMonth(i+1);
       get('months').children[i].focus({preventScroll:true});
     };
     return button;
   }));
+  const collecting=months.filter((_,i)=>!races.some(race=>inMonth(race,i+1)));
+  get('months-note').textContent=[collecting.length?collecting.join(', ')+': старты ещё собираем.':'',
+    stats.some((summary,i)=>!summary.n&&races.some(race=>inMonth(race,i+1)))?'0 — нет совпадений по выбранным фильтрам.':''].filter(Boolean).join(' ');
 }
 function refresh() {
+  syncOrganizerLabel();
   const {query,region,kind,organizer,month}=controls;
   const words=normal(query.value).split(/\s+/).filter(Boolean);
   matchingWithoutMonth=races.filter(race=>(!pointFilter||pointFilter.ids.has(race.id))&&(!region.value||race.region===region.value)&&
-    (!kind.value||race.kind===kind.value)&&(!organizer.value||raceOrganizers.get(race.id).some(name=>organizerKey(name)===organizer.value))&&quickMatches(race)&&
+    (!kind.value||race.kind===kind.value)&&(!organizer.value||raceOrganizers.get(race.id).includes(organizer.value))&&quickMatches(race)&&
     distanceMatch(race)&&
     words.every(word=>normal([race.name,race.place,race.org,names[race.region]].join(' ')).includes(word)));
   visible=matchingWithoutMonth.filter(race=>!month.value||inMonth(race,Number(month.value)));
@@ -751,13 +772,67 @@ function refresh() {
   peek(peekCode);
   drawMarkers();
   drawSelection();
-  drawMonths(matchingWithoutMonth);
   drawFilterChips();
   drawCatalog();
 }
 for (const [i,month] of months.entries()) controls.month.append(make('option',{value:i+1},month));
 for (const [code,label] of Object.entries(names).sort((a,b)=>a[1].localeCompare(b[1],'ru'))) controls.region.append(make('option',{value:code},label));
-for (const [key,label] of organizerLabels) controls.organizer.append(make('option',{value:key},label));
+function drawOrganizerOptions() {
+  const selected=controls.organizer.value,query=normal(get('organizer-search').value);
+  const all=[...organizerLabels],matches=all.filter(([key])=>organizerSearchTerms.get(key).includes(query));
+  const fragment=[make('option',{value:''},'Все организаторы')];
+  if (selected&&!matches.some(([key])=>key===selected)) {
+    const group=make('optgroup',{label:'Выбрано'});
+    group.append(make('option',{value:selected},organizerLabels.get(selected)));
+    fragment.push(group);
+  }
+  for (const [byRace,label] of [[false,'Организаторы'],[true,'По названию забега']]) {
+    const entries=matches.filter(([key])=>organizerKinds.get(key)===byRace);
+    if (!entries.length) continue;
+    const group=make('optgroup',{label});
+    group.append(...entries.map(([value,label])=>make('option',{value},label)));
+    fragment.push(group);
+  }
+  controls.organizer.replaceChildren(...fragment);
+  controls.organizer.value=selected;
+  get('organizer-matches').textContent=matches.length?'Найдено: '+matches.length:'Совпадений нет. Попробуйте другое название.';
+}
+function syncOrganizerLabel() {
+  const label=organizerLabels.get(controls.organizer.value)||'Организатор';
+  get('organizer-toggle').textContent=label;
+  get('organizer-toggle').title=label;
+}
+drawOrganizerOptions();
+get('organizer-search').addEventListener('input',drawOrganizerOptions);
+get('organizer-filter').addEventListener('toggle',()=>{
+  if (get('organizer-filter').open) {
+    get('organizer-search').value='';
+    drawOrganizerOptions();
+    const summary=get('organizer-toggle').getBoundingClientRect();
+    const panel=get('organizer-filter').querySelector('.organizer-popover');
+    const above=summary.top,below=innerHeight-summary.bottom;
+    const upwards=below<panel.scrollHeight&&above>below;
+    get('organizer-filter').classList.toggle('opens-up',upwards);
+    panel.style.maxHeight=Math.max(160,(upwards?above:below)-12)+'px';
+    get('organizer-search').focus();
+  }
+});
+function closeOrganizer() {
+  get('organizer-filter').open=false;
+  get('organizer-toggle').focus({preventScroll:true});
+}
+controls.organizer.addEventListener('click',closeOrganizer);
+controls.organizer.addEventListener('keydown',event=>{
+  if (event.key==='Enter') {event.preventDefault();closeOrganizer();}
+});
+get('organizer-filter').addEventListener('keydown',event=>{
+  if (event.key==='Escape') {
+    event.preventDefault();get('organizer-filter').open=false;get('organizer-toggle').focus();
+  }
+});
+document.addEventListener('click',event=>{
+  if (!get('organizer-filter').contains(event.target)) get('organizer-filter').open=false;
+});
 get('filters').addEventListener('submit',event=>event.preventDefault());
 get('filters').addEventListener('reset',event=>{
   event.preventDefault();
