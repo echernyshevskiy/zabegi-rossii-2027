@@ -49,9 +49,11 @@ def revision():
 
 
 def unavailable(report):
-    rows = list(report.get('sources', []))
-    for document in report.get('pr_documents', []):
-        rows.extend(document.get('latest', {}).values())
+    from pilot.autopilot import source_rank
+    from pilot.check_sources import SOURCE_REGISTRY
+    rows = [row for row in report.get('sources', []) if source_rank(row.get('source',''),row.get('url',''),SOURCE_REGISTRY)!=3]
+    successful={row.get('race') for row in rows if row.get('race') and 'error' not in row and source_rank(row.get('source',''),row.get('url',''),SOURCE_REGISTRY)==1 and any(f.get('decision') in ('candidate','unchanged','observed_only') for f in row.get('fields',[]))}
+    rows=[row for row in rows if row.get('race') not in successful or 'error' not in row]
     return [row for row in rows if 'error' in row and (
         row.get('error_phase') == 'download' or row.get('validation') == 'error')]
 

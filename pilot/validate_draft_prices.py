@@ -34,6 +34,8 @@ def validate_price_dates(report, changes, baselines):
     failures = []
     for race, sid, km, price, until in changes:
         price_day(until)
+        from pilot.autopilot_validation import confirms
+        if confirms(report,baselines,race,'price_until',until,sid=sid):continue
         if not supports_price_dates(race, baselines) or until < report['day']:
             continue  # Manual source review / an already expired historical price.
         fields = [f for _,f in observed.get((race, km), []) if f.get('slot_id') == sid
@@ -60,6 +62,8 @@ def validate(report, changes, baselines):
     observed = price_observations(report, baselines)
     failures = []
     for race, km, expected in changes:
+        from pilot.autopilot_validation import confirms
+        if confirms(report,baselines,race,'price_rub',expected,km=km):continue
         fields = [field for _, field in observed.get((race, km), [])]
         if (len(fields) != 1 or fields[0]['decision'] not in ('candidate', 'unchanged', 'observed_only')
                 or fields[0]['observed'] != expected
@@ -73,17 +77,22 @@ def main():
     parser.add_argument('--head', default='FETCH_HEAD')
     args = parser.parse_args()
     head = subprocess.check_output(['git', 'rev-parse', '--verify', f'{args.head}^{{commit}}'], text=True).strip()
+    from pilot.rollback import verify_head
+    if verify_head(head):
+        print('Подтверждён точный откат владельца');return
     base = subprocess.check_output(['git', 'merge-base', 'origin/main', head], text=True).strip()
     def details(ref):
         return json.loads(subprocess.check_output(['git', 'show', f'{ref}:work/race_details.json']))
     before, after = details(base), details(head)
     changes = changed_prices(before, after)
+    schedules=[(name,s['id'],s.get('tariffs',[])) for name,d in after.items() for s in d.get('slots',[]) if s.get('tariffs',[])!=next((x.get('tariffs',[]) for x in before.get(name,{}).get('slots',[]) if x['id']==s['id']),[])]
     dates = changed_price_dates(before, after)
-    if not changes and not dates:
+    if not changes and not dates and not schedules:
         print('No existing course prices or price dates were changed.')
         return
     baselines = load_baselines()
     names = {race for race, _, _ in changes}
+    names.update(name for name,_,_ in schedules)
     names.update(race for race, _, _, _, until in dates if supports_price_dates(race, baselines)
                  and until >= datetime.now(MOSCOW).date().isoformat())
     selected = [source for source in configured_sources(baselines)
@@ -94,6 +103,8 @@ def main():
         return {'day': datetime.now(MOSCOW).date().isoformat(), 'sources': results}
     report = collect_with_retry(collect)
     failures = validate(report, changes, baselines) + validate_price_dates(report, dates, baselines)
+    from pilot.autopilot_validation import confirms
+    failures += [f'{name}/{sid}: тарифы' for name,sid,periods in schedules if not confirms(report,baselines,name,'tariff_schedule',periods,sid=sid)]
     if failures:
         raise ValueError('Цены не подтверждены свежими данными: ' + '; '.join(failures) + '. ' + RECHECK)
     print(f'Confirmed current prices for {len(changes)} courses.')

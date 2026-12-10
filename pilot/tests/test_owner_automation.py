@@ -22,9 +22,9 @@ class OwnerAutomationTests(unittest.TestCase):
 
     def test_date_and_price_reader_do_not_imply_auto_apply(self):
         d=self.data()
-        self.assertEqual(d['counts']['dates'],dict(auto=0,proposal=1,untracked=1))
-        self.assertEqual(d['counts']['prices']['auto'],0) # no tariff source
-        self.assertEqual(d['counts']['times']['auto'],0) # no reviewed document
+        self.assertEqual(d['counts']['dates'],dict(auto=1,proposal=0,untracked=1))
+        self.assertEqual(d['counts']['prices']['auto'],1) # one bound primary source now suffices
+        self.assertEqual(d['counts']['times']['auto'],1) # documents no longer block primary facts
         self.assertEqual(d['counts']['registration']['auto'],1)
         for row in d['counts'].values():self.assertEqual(sum(row.values()),2)
 
@@ -66,10 +66,42 @@ class OwnerAutomationTests(unittest.TestCase):
         profile={'1':dict(times=[dict(slot_id=1)])}
         self.assertFalse(auto_capable('times',[source],race,{},profile))
         profile['1']['times'].append(dict(slot_id=2))
-        self.assertTrue(auto_capable('times',[source],race,{},profile))
+        self.assertFalse(auto_capable('times',[source],race,{},profile)) # auxiliary documents alone do not publish
         # A PDF reader outside the verified-document route cannot auto-apply.
         source=Source('rules','Race','https://example.org/rules','application/pdf',None,('slot_start',))
         self.assertFalse(auto_capable('times',[source],race,{},profile))
+
+    def test_shared_registry_keeps_real_coorganizers_and_deduplicates_brand_legal_aliases(self):
+        rows=[dict(id=1,name='One',organizer='Лига Героев / Красмарафон'),
+              dict(id=2,name='Two',organizer='Красмарафон'),
+              dict(id=3,name='Three',organizer='IRONSTAR / ООО «Архитектура спорта»')]
+        config=dict(aliases={},minimum_races=2,include=[],exclude=[],notes={})
+        groups={r['name']:r for r in priority_rows(rows,config)}
+        self.assertEqual([r['id'] for r in groups['Красмарафон']['races']],[1,2])
+        self.assertEqual(len(groups['Лига Героев']['races']),1)
+        self.assertEqual(len(groups['IRONSTAR']['races']),1)
+        tiers={r['id'] for group in groups.values() if group['tier'] for r in group['races']}
+        self.assertEqual(tiers,{1,2})
+
+    def test_owner_organizer_counts_match_the_site_registry_and_detail_overrides(self):
+        import csv,json
+        from work.organizer_data import OrganizerRegistry,statistics
+        root=Path(__file__).parents[2]
+        details=json.loads((root/'work/race_details.json').read_text(encoding='utf-8-sig'))
+        rows=[];registry=OrganizerRegistry.load()
+        for row in csv.reader((root/'work/races.txt').read_text(encoding='utf-8-sig').splitlines(),delimiter='|'):
+            if row and not row[0].startswith('#'):
+                record=dict(id=int(row[0]),name=row[8],org=details.get(row[8],{}).get('organizer',row[10]))
+                registry.apply(record);rows.append(record)
+        expected=statistics(rows)
+        with tempfile.TemporaryDirectory() as folder:
+            report=generate(Path(folder)/'OWNER-AUTOMATION.md',enabled='on')
+        actual={g['name']:sorted(r['id'] for r in g['races']) for g in report['organizers'] if g['name']!='Не указан'}
+        self.assertEqual(actual,{r['name']:r['race_ids'] for r in expected['organizers']})
+        self.assertEqual(len(actual),76)
+        missing=next(g for g in report['organizers'] if g['name']=='Не указан')
+        self.assertEqual(len(missing['races']),3)
+        self.assertFalse(missing['tier'])
 
     def test_weekly_report_pr_cannot_merge_or_modify_catalogue(self):
         workflow=(Path(__file__).parents[2]/'.github/workflows/owner-automation-report.yml').read_text(encoding='utf-8')

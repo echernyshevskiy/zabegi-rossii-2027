@@ -154,7 +154,15 @@ def update_freshness(report, baselines, previous, revisions):
                                | {'before': before['value'], 'after': seen['value'], 'at': seen['at']})
             fact['last_confirmed'] = fact['last_confirmed'] or old['last_confirmed']
         entries[key] = fact
-    return {'version': 1, 'fields': entries, 'history': history}
+    from pilot.autopilot import source_rank
+    from pilot.check_sources import SOURCE_REGISTRY
+    for fact in entries.values():
+        if fact['source']=='manual':continue
+        trust=source_rank(fact['source'],fact['url'],SOURCE_REGISTRY)
+        if trust in (1,2,3):
+            fact['trust_rank']=trust
+            fact['rank']=4-trust # existing ledger readers use larger priority values
+    return {'version': 1, 'policy_version':2, 'fields': entries, 'history': history}
 
 
 def confirmations(entries, expected):

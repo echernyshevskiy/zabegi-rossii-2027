@@ -99,7 +99,7 @@ class ReviewedProgrammeTests(TestCase):
         before={70:dict(self.r['70'],slots=old['slots'])}
         after={70:dict(self.r['70'],dates=['2027-04-18']*2,slots=detail['slots'])}
         changes=changed_fields(before,after)
-        self.assertEqual({c['field'] for c in changes},{'date_range','slot_start'})
+        self.assertEqual({c['field'] for c in changes},{'date_range'})
         self.assertEqual(validate(dict(day='2026-12-08',sources=[r]),changes,self.b)[0],[])
         old_style=deepcopy(row);old_style['proposal_evidence'].pop('move_single_day_courses')
         self.assertFalse(apply_field(old_style,columns,deepcopy(old),self.r['70']))

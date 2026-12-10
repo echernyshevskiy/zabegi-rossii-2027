@@ -15,7 +15,9 @@ from pilot.review_transport import ISSUE, api, command, comments, owner_comment,
 
 FILES = ('pilot/review_decisions.json', 'work/race_details.json', 'work/races.txt', 'work/distance_ids.json')
 POLICY = ('pilot/source_registry.json', 'pilot/document_schedules.json', 'pilot/check_sources.py',
-          'pilot/catalog_patch.py', 'pilot/review_commands.py', 'pilot/owner_decisions.py', 'pilot/course_additions.py')
+          'pilot/catalog_patch.py', 'pilot/review_commands.py', 'pilot/owner_decisions.py', 'pilot/course_additions.py',
+          'pilot/autopilot.py','pilot/autopilot_data.py','pilot/rollback.py',
+          'work/organizer_data.py','work/organizers.json','pilot/organizer_priorities.json')
 
 
 def git(*args):
@@ -39,7 +41,10 @@ def base_data(ref):
     return files, baselines
 
 
-def select(queue, text, digests, posted, created_at):
+def select(queue, text, digests, posted, created_at, auto_state=None):
+    if re.match(r'^\s*откатить\s+',text,re.I):
+        from pilot.rollback import select as rollback_select
+        return rollback_select(text,digests,posted,created_at,auto_state or {})
     from pilot.daily_digest import resolve_numbers, timestamp
     from pilot.review_commands import select_entries
     resolved = resolve_numbers(queue, text, digests, posted, created_at)
@@ -92,6 +97,9 @@ def confirm_revision(selected, queue, report, baselines):
 
 
 def build_patch(selected, action, files, baselines, url):
+    if action == 'откатить':
+        from pilot.rollback import build
+        return build(selected,files,baselines)
     from pilot.review_commands import apply_comment
     from pilot.catalog_patch import apply_field, PATCHABLE
     decisions = json.loads(files[FILES[0]].lstrip('\ufeff'))
@@ -177,7 +185,7 @@ def verify_plan(plan, files, baselines, head_files):
 def verify_consent_shape(key, plan):
     expected = digest([plan['comment_id'], plan['comment_body'],
                        [(r['id'], r['revision']) for r in plan['selected']]])
-    action = re.match(r'^\s*(принять|отклонить)\s+', plan['comment_body'], re.I)
+    action = re.match(r'^\s*(принять|отклонить|откатить)\s+', plan['comment_body'], re.I)
     if (key != expected or plan['branch'] != f"pilot/owner-{plan['comment_id']}-{expected}"
             or not action or action[1].lower() != plan['action']):
         raise ValueError('Набор или действие не совпадают с точным комментарием владельца')
@@ -313,11 +321,12 @@ def render_body(plan):
     for row in plan['selected']:
         proof = row.get('proposal_evidence') or row['observations'][0]
         label = table_cell(subject(row)).replace('@', '@\u200b')
-        result = change_value(row,True) if plan['action'] == 'принять' else 'оставить как есть'
+        result = change_value(row,True) if plan['action'] in ('принять','откатить') else 'оставить как есть'
         if plan['action'] == 'принять' and proof.get('move_single_day_courses'):
             result += '; даты дистанций переносятся, часы и постоянные ID сохраняются'
         lines += [f"| {label} | {FIELD_NAMES[row['field']]} | {change_value(row)} → {result} | [Источник]({safe_link(proof['url'])}) |"]
-    lines += ['', 'Источники перепроверены после ответа. При четырёх зелёных проверках и AUTO_APPLY=on '
+    verification='Проверены исходный автоматический PR, точный номер и текущее значение; источник не объявляется подтверждающим старое значение.' if plan['action']=='откатить' else 'Источники перепроверены после ответа.'
+    lines += ['', verification+' При четырёх зелёных проверках и AUTO_APPLY=on '
               'приложение примет этот PR. Постоянная задача решений остаётся открытой.', '']
     return '\n'.join(lines)
 
@@ -340,10 +349,25 @@ def main():
         try:
             comment = owner_comment(repo, number, event['comment']['body'])
             queue = load('.pilot/queue.json', {})
-            action, selected = select(queue, comment['body'], load('.pilot/daily-digests.json', {}), comments(repo), comment['created_at'])
-            report, baselines = collect_fresh(selected, load('.pilot/previous-documents.json', {}),
+            action, selected = select(queue, comment['body'], load('.pilot/daily-digests.json', {}), comments(repo), comment['created_at'],load('.pilot/auto-state.json',{}))
+            if action == 'откатить':
+                base_sha=git('rev-parse','HEAD');files,baselines=base_data(base_sha)
+                for row in selected:
+                    original_plan=load('.pilot/auto-state.json',{})['proposals'][row['auto_key']]
+                    original_files,_=base_data(original_plan['base_sha'])
+                    original_details=json.loads(original_files['work/race_details.json'].lstrip('\ufeff')).get(row['race'],{})
+                    inverse=row['source_change']
+                    if row['field']=='registration':inverse['old_registration_check']=original_details.get('registrationCheck')
+                    if row['field'] in ('price_rub','price_until'):
+                        old_slot=next(s for s in original_details.get('slots',[]) if s['id']==row['slot_id'])
+                        inverse['old_tariff']={k:old_slot[k] for k in ('priceUntil','priceSource') if k in old_slot}
+                    prs=api(f"repos/{repo}/pulls?state=closed&head={repo.split('/')[0]}:pilot/auto-{row['auto_key']}&per_page=100")
+                    if len(prs)!=1 or not prs[0].get('merged_at'):
+                        raise ValueError('Исходный автоматический PR не слит')
+            else:
+                report, baselines = collect_fresh(selected, load('.pilot/previous-documents.json', {}),
                                                load('.pilot/previous-inventory.json', {}))
-            selected = confirm_revision(selected, queue, report, baselines)
+                selected = confirm_revision(selected, queue, report, baselines)
             base_sha = git('rev-parse', 'HEAD')
             files, _ = base_data(base_sha)
             key, plan, output = make_plan(selected, action, files, baselines, comment, base_sha, policy_signature(base_sha))

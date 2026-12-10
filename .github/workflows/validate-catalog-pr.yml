@@ -15,6 +15,7 @@ jobs:
   prices:
     permissions:
       contents: read
+      issues: read # Re-read exact owner consent for numbered rollback PRs.
       statuses: write
     runs-on: ubuntu-latest
     timeout-minutes: 20

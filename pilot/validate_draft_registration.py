@@ -25,6 +25,8 @@ def validate(report,changes,baselines):
     definitions={s.key:s for s in configured_sources(baselines) if 'registration' in s.checks}
     failures=[]
     for name,expected in changes:
+        from pilot.autopilot_validation import confirms
+        if confirms(report,baselines,name,'registration',expected):continue
         eligible=[s for s in definitions.values() if s.race==name]
         rank=max((role_rank('registration',s.key) for s in eligible),default=-1)
         states=[]
@@ -46,6 +48,9 @@ def validate(report,changes,baselines):
 def main():
     parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--head',default='FETCH_HEAD');args=parser.parse_args()
     head=subprocess.check_output(['git','rev-parse','--verify',f'{args.head}^{{commit}}'],text=True).strip()
+    from pilot.rollback import verify_head
+    if verify_head(head):
+        print('Подтверждён точный откат владельца');return
     base=subprocess.check_output(['git','merge-base','origin/main',head],text=True).strip()
     def read(ref):return json.loads(subprocess.check_output(['git','show',f'{ref}:work/race_details.json']))
     changes=changed_states(read(base),read(head))

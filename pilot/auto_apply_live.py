@@ -33,7 +33,10 @@ def git(*args):
     return command('git', *args)
 
 
-def field_value(details, change):
+def field_value(details, change, races=None):
+    if change.get('policy_version') == 2:
+        from pilot.autopilot_data import value
+        return value(details, change, races)
     race = details.get(change['race'], {})
     if change['field'] == 'registration':
         return race.get('state')
@@ -68,10 +71,10 @@ def inspect_history(state, head):
         change, since = tracked['change'], tracked['since']
         subprocess.run(['git', 'merge-base', '--is-ancestor', since, head], check=True,
                        capture_output=True)
-        commits = git('rev-list', '--first-parent', '--reverse', f'{since}..{head}', '--', FILES[0]).splitlines()
+        commits = git('rev-list', '--first-parent', '--reverse', f'{since}..{head}', '--', *FILES).splitlines()
         for sha in commits:
             details = json.loads(git('show', f'{sha}:{FILES[0]}'))
-            if field_value(details, change) != change['new']:
+            if field_value(details, change, git('show', f'{sha}:work/races.txt') if change.get('policy_version')==2 else None) != change['new']:
                 state['history'].append(dict(change, kind='rollback', commit=sha))
                 del state['tracked'][target]
                 break
@@ -103,7 +106,7 @@ def reconcile(state, repo, head):
             continue
         merged = pr['merge_commit_sha']
         merged_details = json.loads(git('show', f'{merged}:work/race_details.json'))
-        if not all(field_value(merged_details, c) == c['new'] for c in plan['changes']):
+        if not all(field_value(merged_details, c, git('show', f'{merged}:work/races.txt')) == c['new'] for c in plan['changes']):
             raise ValueError('Слитый PR не совпадает с записанным предложением')
         plan.update(outcome='merged', merge_sha=merged, url=pr['html_url'], merged_at=pr['merged_at'])
         for change in plan['changes']:
@@ -121,6 +124,10 @@ def source_history(state, observations, day):
     if not blocked:
         return state
     for change in observations:
+        if change.get('policy_version') == 2:
+            if reason(change,day=day,blocked=set()) is None and value_key(change) not in blocked and any(json.loads(k)[0]==identity(change) for k in blocked):
+                state['history'].append(dict(change,kind='source_observed'))
+            continue
         evidence = [e for e in change['evidence'] if not e.get('service')]
         if (not evidence or any(e.get('unavailable') or e.get('suspicious')
                                 or e.get('decision') == 'review' or e['value'] != change['new']
@@ -135,7 +142,12 @@ def source_history(state, observations, day):
     return state
 
 
-def patch_data(changes, details, races):
+def patch_data(changes, details, races, registry=None):
+    if changes and all(c.get('policy_version') == 2 for c in changes):
+        from pilot.autopilot_data import patch
+        if registry is None and any(c['field']=='course_addition' for c in changes):
+            registry=json.loads(Path('work/distance_ids.json').read_text(encoding='utf-8-sig'))
+        return patch(changes, details, races, registry)
     """Apply all or none to detached copies. Never mutate published inputs."""
     details = deepcopy(details)
     for change in changes:
@@ -193,32 +205,62 @@ def render_body(plan, run_url):
         subject = c['race'] + ((' · ' + c['subject']) if c['subject'] != 'event' else '')
         links = ' · '.join(f'[источник {i+1}]({safe_link(url)})' for i, url in
                            enumerate(sorted({e['url'] for e in c['evidence']})))
-        value = display(c['new']) + (f"; цена действует до {c['price_until']}" if c.get('price_until') else '')
-        lines.append(f"| {table_cell(subject)} | {FIELD_NAMES[c['field']]} | {display(c['old'])} → {value} | {links} |")
+        value = ('⚠ резкое изменение цены; ' if c.get('sharp_price') else '') + display(c['new']) + (f"; цена действует до {c['price_until']}" if c.get('price_until') else '')
+        lines.append(f"| {table_cell(subject)} | {FIELD_NAMES.get(c['field'],c['field'])} | {display(c['old'])} → {value} | {links} |")
     lines.extend(['', f'[Доказательства и ручные находки этого прогона]({safe_link(run_url)})', '',
                   'Красная, пропущенная или неизвестная обязательная проверка блокирует слияние. '
                   'Чтобы выключить автопринятие, установите AUTO_APPLY=off.', ''])
     return '\n'.join(lines)
 
 
-def prepare(report, documents, races_context, registry, details, races, state, base_sha, day, enabled, run_url=''):
-    from pilot.auto_apply_replay import normalize
-    changes, _ = normalize(report, races_context, registry, documents)
+def prepare_current(report, documents, races_context, registry, details, races, state, base_sha, day, enabled, run_url=''):
+    from pilot.autopilot import normalize, annotate
+    import csv
+    priority=json.loads(Path('pilot/organizer_priorities.json').read_text(encoding='utf-8'))
+    rows=[dict(id=int(r[0]),name=r[8],organizer=r[10]) for r in csv.reader(races.splitlines(),delimiter='|',quoting=csv.QUOTE_NONE) if r and not r[0].startswith('#')]
+    from pilot.owner_automation import priority_rows
+    for row in rows:row['organizer']=details.get(row['name'],{}).get('organizer',row['organizer'])
+    tiers={r['id'] for group in priority_rows(rows,priority,strict=False) if group['tier'] for r in group['races']}
+    changes, _ = normalize(report, races_context, registry, documents, include_confirmed=True)
+    changes, conflicts = annotate(changes, report, races_context, state, day, tiers)
     # Include unchanged source facts solely for releasing a previous rollback veto.
     all_observations, _ = normalize(report, races_context, registry, documents, include_confirmed=True)
     state = source_history(state, all_observations, day)
     preview = classify(changes, day=day, auto_apply=enabled, history=state['history'])
+    preview['policy_version']=2
+    preview['owner']=conflicts
+    for c in preview['automatic']:
+        if c['field']=='registration':c['old_registration_check']=details.get(c['race'],{}).get('registrationCheck')
+        if c['field'] in ('price_rub','price_until'):
+            s=next(s for s in details[c['race']]['slots'] if s['id']==c['slot_id'])
+            c['old_tariff']={k:s[k] for k in ('priceUntil','priceSource') if k in s}
     if report.get('input') != 'live' or report.get('status') in ('failed', 'skipped'):
         preview['automatic'] = []
     patchable = []
+    deferred_notes={}
     for change in preview['automatic']:
         try:
-            patch_data([change], details, races)
+            patch_data([*patchable,change] if change.get('policy_version')==2 else [change], details, races)
         except ValueError as error:
-            preview['owner'].append(dict(change, reason=str(error)))
+            preview.setdefault('executor',[]).append(dict(change, reason=str(error)))
+            deferred_notes.setdefault(change['race'],[]).append(change)
         else:
             patchable.append(change)
-    preview['automatic'] = patchable
+    for name,problems in deferred_notes.items():
+        existing=next((c for c in patchable if c['race']==name and c['field']=='source_notes'),None)
+        notes=dict(existing['new'] if existing else details.get(name,{}).get('autopilotNotes',{}))
+        for c in problems:
+            proof=c.get('selected') or c['evidence'][0]
+            notes[c['field']+':'+str(c.get('slot_id') or 'event')]=dict(kind='review',field=c['field'],slot_id=c.get('slot_id'),url=proof['url'],observed=digest(c['new']))
+        if existing:
+            existing['new']=notes;existing['evidence'][0]['value']=notes;existing['selected']=existing['evidence'][0]
+        else:
+            c=problems[0]
+            proof=dict(source='derived-notes',rank=1,url='https://github.com/echernyshevskiy/zabegi-rossii-2027',value=notes,checked_at=day+'T12:00:00+03:00',decision='candidate')
+            patchable.append(dict(policy_version=2,race=name,race_id=c['race_id'],field='source_notes',old=details.get(name,{}).get('autopilotNotes',{}),new=notes,start=c['start'],end=c['end'],slot_id=None,subject='event',evidence=[proof],tier_a=c.get('tier_a',False)))
+    final=classify(patchable,day=day,auto_apply=enabled,history=state['history'])
+    preview['automatic'] = final['automatic']
+    preview.setdefault('executor',[]).extend(final.get('executor',[]))
     plan, files = None, {}
     state['current'] = ''
     if preview['automatic']:
@@ -267,9 +309,9 @@ def read_plan_patch(plan, head):
     if git('merge-base', base, head) != base:
         raise ValueError('Ветка предложения не основана на записанной main')
     paths = set(git('diff', '--name-only', base, head).splitlines())
-    if not paths or not paths <= set(FILES):
+    if not paths or not paths <= {*FILES,'work/distance_ids.json'}:
         raise ValueError('Автоматический PR может менять только файлы календаря')
-    head_files = {p: git('show', f'{head}:{p}') + '\n' for p in FILES}
+    head_files = {p: git('show', f'{head}:{p}') + '\n' for p in plan['files']}
     # git helper strips trailing newlines; semantic files use one final newline.
     verify_patch(plan, json.loads(git('show', f'{base}:{FILES[0]}')),
                  git('show', f'{base}:{FILES[1]}') + '\n', head_files,
@@ -340,7 +382,7 @@ def publish(repo, slug, directory, state, key, enabled):
     if main != plan['base_sha']:
         print('Main обновилась; автоматический PR подготовит следующий прогон.')
         return
-    files = {p: (directory / Path(p).name).read_text(encoding='utf-8') for p in FILES}
+    files = {p: (directory / Path(p).name).read_text(encoding='utf-8') for p in plan['files']}
     verify_patch(plan, json.loads(git('show', f'{main}:{FILES[0]}')),
                  git('show', f'{main}:{FILES[1]}') + '\n', files,
                  moscow_day(datetime.now(timezone.utc).isoformat()).isoformat())
@@ -363,9 +405,9 @@ def publish(repo, slug, directory, state, key, enabled):
             raise ValueError('Рабочая копия не совпадает с проверенной main')
         for path, text in files.items():
             Path(path).write_text(text, encoding='utf-8')
-        subprocess.run(['git', 'diff', '--check', '--', *FILES], check=True)
+        subprocess.run(['git', 'diff', '--check', '--', *files], check=True)
         subprocess.run(['python', 'work/build_report.py', '--output', '.pilot/auto-validated.html'], check=True)
-        subprocess.run(['git', 'add', '--', *FILES], check=True)
+        subprocess.run(['git', 'add', '--', *files], check=True)
         subprocess.run(['git', 'commit', '-m', 'Автообновление календаря'], check=True)
         subprocess.run(['git', 'push', 'origin', 'HEAD:refs/heads/' + branch], check=True)
     url = command('gh', 'pr', 'create', '--repo', repo, '--base', 'main', '--head', branch,
@@ -387,6 +429,44 @@ def main():
     else:
         publish(**params, directory=Path('.pilot/auto'), key=args.key)
 
+
+
+
+def prepare_legacy(report, documents, races_context, registry, details, races, state, base_sha, day, enabled, run_url=''):
+    from pilot.auto_apply_replay import normalize
+    changes, _ = normalize(report, races_context, registry, documents)
+    # Include unchanged source facts solely for releasing a previous rollback veto.
+    all_observations, _ = normalize(report, races_context, registry, documents, include_confirmed=True)
+    state = source_history(state, all_observations, day)
+    preview = classify(changes, day=day, auto_apply=enabled, history=state['history'])
+    if report.get('input') != 'live' or report.get('status') in ('failed', 'skipped'):
+        preview['automatic'] = []
+    patchable = []
+    for change in preview['automatic']:
+        try:
+            patch_data([change], details, races)
+        except ValueError as error:
+            preview['owner'].append(dict(change, reason=str(error)))
+        else:
+            patchable.append(change)
+    preview['automatic'] = patchable
+    plan, files = None, {}
+    state['current'] = ''
+    if preview['automatic']:
+        files = patch_data(preview['automatic'], details, races)
+        plan = dict(base_sha=base_sha, changes=preview['automatic'], files={p: digest(t) for p, t in files.items()})
+        key = plan_id(plan)
+        # A rejected/closed proposal is never silently reopened.
+        if state['proposals'].get(key, {}).get('outcome') in ('closed', 'merged'):
+            plan, files = None, {}
+        else:
+            state['proposals'][key] = plan
+            state['current'] = key
+    return state, preview, plan, files
+
+
+def prepare(*args,policy_version=2,**kwargs):
+    return (prepare_legacy if policy_version==1 else prepare_current)(*args,**kwargs)
 
 if __name__ == '__main__':
     main()

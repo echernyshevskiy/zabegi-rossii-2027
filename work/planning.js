@@ -53,6 +53,7 @@ function openingLabel(info,reference) {
 }
 function registrationPresentation(race,now=registrationNow) {
   const info=race.detail||{};
+  if (info.cancelled===true) return {state:'closed',upcoming:false,className:'',label:'Старт отменён',scheduleNote:'Отмена опубликована организатором',reminderDate:'',check:null};
   const offset=raceUtcOffsets[race.region]||'+03:00';
   const minutes=Number(offset.slice(1,3))*60+Number(offset.slice(4));
   const local=new Date(now.valueOf()+(offset[0]==='-'?-1:1)*minutes*60000).toISOString();
@@ -708,12 +709,18 @@ function racePlanning(race,slots) {
     registration.append(make('span',{class:'as-of'},deadline));
   }
   wrapper.append(registration);
+  const sourceLabels={review:'Уточните у организатора: изменения ещё проверяются.',conflict:'Уточните у организатора: первоисточники расходятся.',aggregator:'По данным агрегатора.',missing:'Нет в источнике, уточните у организатора.'};
+  const sourceNotes=Object.values(info.autopilotNotes||{});
+  if (info.cancelled===true) wrapper.append(make('p',{class:'subtle'},'Старт отменён организатором.'));
+  for (const kind of [...new Set(sourceNotes.map(note=>note.kind))]) {
+    if (sourceLabels[kind]) wrapper.append(make('p',{class:'subtle'},sourceLabels[kind]));
+  }
   if (raceHasSupportPoint(race)) wrapper.append(supportBadge('course-support-point','Наша точка поддержки для всего забега'));
   const support=supportDetails(race);
   if (support) wrapper.append(support);
   if (info.registrationNote) wrapper.append(make('p',{class:'subtle'},info.registrationNote));
   const actions=make('div',{class:'race-actions'});
-  if (info.regUrl&&(state==='open'||info.regUrl!==race.site)) {
+  if (info.regUrl&&info.cancelled!==true&&(state==='open'||info.regUrl!==race.site)) {
     const registration=link(info.regUrl,state==='open'?'Зарегистрироваться':'Страница регистрации');
     registration.className='cta';
     const primary=make('div',{class:'registration-action'});

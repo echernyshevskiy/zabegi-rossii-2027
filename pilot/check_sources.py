@@ -714,6 +714,8 @@ def parse_russiarunning_api(data, baseline, *, code, course_map=None, now=None):
     if any(not day.startswith('2027-') for day in dates) or dates[0] > dates[1]:
         raise SourceError('RussiaRunning event dates are inconsistent with the season')
     fields = [make_field('date_range', dates, baseline['dates'], f'{code}: beginDate / endDate')]
+    if payload.get('isCancelled') is True or payload.get('isCanceled') is True:
+        fields.append(dict(make_field('cancellation',True,baseline.get('cancelled',False),'Явная отмена события в API площадки'),explicit=True))
     from pilot.document_links import rr_link
     fields.append(make_field('regulation_links',rr_link(payload),None,'Ссылки на положения в ответе площадки'))
     document = reviewed_regulations().get(str(baseline.get('id')), {})
@@ -1515,7 +1517,7 @@ def load_baselines():
             result[name] = {'id': int(race_id), 'dates': ['2027-' + start, '2027-' + (end or start)], 'slots': slots,
                             'distances': catalog_distances(distances, slots),
                             'prices': {slot['km']: slot['price'] for slot in slots if 'price' in slot},
-                            'state': detail.get('state'), 'place': place, 'registration_check': detail.get('registrationCheck'),
+                            'state': detail.get('state'), 'cancelled': detail.get('cancelled',False), 'autopilotNotes': detail.get('autopilotNotes',{}), 'place': place, 'registration_check': detail.get('registrationCheck'),
                             'regulation_url': detail.get('regulationUrl'),
                             'links': [evidence, *site, detail.get('regUrl'), detail.get('dataUrl'), detail.get('profile')]}
     return result

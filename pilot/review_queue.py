@@ -15,6 +15,7 @@ from pilot.check_sources import (
 
 
 FIELD_NAMES = {
+    'tariff_schedule':'Опубликованные тарифы', 'source_notes':'Пометки источников', 'cancellation':'Отмена старта',
     'price_rub': 'Взнос, ₽', 'date_range': 'Даты забега', 'distances_km': 'Дистанции, км',
     'registration': 'Статус регистрации', 'slot_start': 'Время старта', 'km': 'Длина дистанции',
     'ascent_m': 'Набор высоты, м', 'lineup': 'Состав дистанций', 'regulation_revision': 'Редакция положения',

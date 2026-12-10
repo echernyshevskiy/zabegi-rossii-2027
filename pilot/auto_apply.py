@@ -55,6 +55,9 @@ def active(evidence, day):
 
 
 def reason(change, *, day, blocked):
+    if change.get('policy_version') == 2:
+        from pilot.autopilot import reason as current_reason
+        return current_reason(change, day=day, blocked=blocked)
     field, old, new = change['field'], change['old'], change['new']
     evidence = change.get('evidence', [])
     if change.get('suspicious') or any(e.get('suspicious') for e in evidence):
@@ -142,6 +145,11 @@ def reason(change, *, day, blocked):
 
 def classify(changes, *, day, auto_apply='off', history=()):
     """Classify one run atomically; preview with on still never applies anything."""
+    if any(c.get('policy_version') == 2 for c in changes):
+        if not all(c.get('policy_version') == 2 for c in changes):
+            raise ValueError('Нельзя смешивать версии политики в одном наборе')
+        from pilot.autopilot import classify as current_classify
+        return current_classify(changes, day=day, auto_apply=auto_apply, history=history)
     if isinstance(day, str):
         day = date.fromisoformat(day)
     blocked = rollback_blocks(history)

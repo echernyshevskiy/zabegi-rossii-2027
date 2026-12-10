@@ -119,6 +119,7 @@ jobs:
           fi
       - name: Check regulation links, editions and event identity
         id: documents
+        continue-on-error: true
         if: steps.saved_queue.outcome == 'success' && !cancelled()
         timeout-minutes: 10
         run: |
@@ -126,7 +127,7 @@ jobs:
           cat .pilot/documents.md >> "$GITHUB_STEP_SUMMARY"
       - name: Prepare the review and a catalog patch
         id: prepare
-        if: steps.saved_queue.outcome == 'success' && steps.documents.outcome == 'success' && !cancelled()
+        if: steps.saved_queue.outcome == 'success' && !cancelled()
         env:
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           AUTO_APPLY: ${{ vars.AUTO_APPLY }}
@@ -268,13 +269,16 @@ jobs:
           cp .pilot/course-inventory.json .pilot/course-inventory.md .
           cp .pilot/quality-history.json .pilot/quality-history.md .
           cp .pilot/queue-health.json .pilot/queue-health.md .
-          cp .pilot/documents.json .pilot/documents.md .
+          if [[ -f .pilot/documents.json && -f .pilot/documents.md ]]; then
+            cp .pilot/documents.json .pilot/documents.md .
+            git add -- documents.json documents.md
+          fi
           cp .pilot/auto-state.json .
           if [[ -f .pilot/discovery-primary.json && -f .pilot/discovery-primary.md ]]; then
             cp .pilot/discovery-primary.json .pilot/discovery-primary.md .
             git add -- discovery-primary.json discovery-primary.md
           fi
-          git add -- queue.json README.md weekly-review.md freshness.json freshness.md coverage.json coverage.md course-inventory.json course-inventory.md quality-history.json quality-history.md documents.json documents.md
+          git add -- queue.json README.md weekly-review.md freshness.json freshness.md coverage.json coverage.md course-inventory.json course-inventory.md quality-history.json quality-history.md
           git add -- auto-state.json
           git add -- queue-health.json queue-health.md
           if [[ -f .pilot/daily-digests.json ]]; then
