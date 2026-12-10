@@ -1,0 +1,1705 @@
+{
+  "version": 1,
+  "notes": [
+    "Публичная цена физического лица без входа; юридические лица, персональные льготы и комплекты не смешиваются.",
+    "RussiaRunning: ответ цен читается вместе со свежим описанием события и постоянными кодами билетов.",
+    "MyRace: явные связи названий активностей с постоянными ID. Номинальные числа не округляются до длины трассы.",
+    "Цена и срок тарифа — разные факты; не опубликованный период не выдумывается."
+  ],
+  "events": {
+    "3": {
+      "provider": "russiarunning",
+      "code": "ICE2027"
+    },
+    "4": {
+      "provider": "russiarunning",
+      "code": "BeshtaugorskiyKrestZimniy2027",
+      "course_map": {
+        "1": {
+          "id": 2,
+          "name": "Крест",
+          "reported_km": 17,
+          "km": 16.5,
+          "source": "https://k-run.ru/beshtaugorskyi-krest-zimniy"
+        }
+      }
+    },
+    "5": {
+      "provider": "russiarunning",
+      "code": "snow2027",
+      "course_map": {
+        "snow2027": {
+          "id": 4,
+          "name": "Т-7",
+          "reported_km": 7
+        },
+        "snow2027dog": {
+          "id": 2,
+          "name": "Догтрейл 7км",
+          "reported_km": 7
+        },
+        "snow2027_1": {
+          "id": 3,
+          "name": "1км",
+          "reported_km": 1
+        },
+        "3c4a7b55-235b-44f7-ac12-97bc9d89280f": {
+          "id": 1,
+          "name": "500м",
+          "reported_km": 0.5
+        }
+      }
+    },
+    "8": {
+      "provider": "russiarunning",
+      "code": "storm2027",
+      "course_map": {
+        "storm2027t20": {
+          "id": 5,
+          "name": "Т-20",
+          "reported_km": 20
+        },
+        "storm2027t12": {
+          "id": 6,
+          "name": "Т-12",
+          "reported_km": 12
+        },
+        "storm2027t6": {
+          "id": 7,
+          "name": "Т-7",
+          "reported_km": 7
+        },
+        "storm20271km": {
+          "id": 3,
+          "name": "1км",
+          "reported_km": 1
+        },
+        "storm2027500m": {
+          "id": 2,
+          "name": "500м",
+          "reported_km": 0.5
+        },
+        "strom2027dt": {
+          "id": 4,
+          "name": "Догтрейл 7км",
+          "reported_km": 7
+        },
+        "storm2027morj": {
+          "id": 1,
+          "name": "Забег Моржей",
+          "reported_km": 1
+        }
+      }
+    },
+    "9": {
+      "provider": "russiarunning",
+      "code": "SiriusAutodrom2027",
+      "course_map": {
+        "kids_mile": {
+          "id": 6,
+          "name": "Детская миля с футболкой",
+          "reported_km": 1.2,
+          "source": "https://reg.russiarunning.com/event/SiriusAutodrom2027"
+        },
+        "mile_f": {
+          "id": 6,
+          "name": "Детская миля",
+          "reported_km": 1.2,
+          "source": "https://reg.russiarunning.com/event/SiriusAutodrom2027"
+        }
+      }
+    },
+    "10": {
+      "provider": "russiarunning",
+      "code": "BeshtaugorskiyKrest2027"
+    },
+    "12": {
+      "provider": "russiarunning",
+      "code": "ArenaPolumarafon2027"
+    },
+    "16": {
+      "provider": "russiarunning",
+      "code": "ZABEGMAYSKAYaGROZA202725042027"
+    },
+    "18": {
+      "provider": "russiarunning",
+      "code": "BZK_Tutaev_27"
+    },
+    "23": {
+      "provider": "russiarunning",
+      "code": "TsarskoselskiyMarafon2027"
+    },
+    "26": {
+      "provider": "russiarunning",
+      "code": "BZK_Myshkin_27"
+    },
+    "27": {
+      "provider": "russiarunning",
+      "code": "POLUMARAFONZABEGRF",
+      "course_map": {
+        "3d41d91d-94e6-4d6b-8ed4-08bead940eb6": {
+          "id": 2,
+          "name": "Детский забег 1км (10-13, 14-17 лет)",
+          "reported_km": 1,
+          "source": "https://reg.russiarunning.com/event/POLUMARAFONZABEGRF"
+        },
+        "3c5fa0c6-2a0c-43b2-9f68-ff68c34c1c37": {
+          "id": 3,
+          "name": "Дистанция 1 км (18+)",
+          "reported_km": 1,
+          "source": "https://reg.russiarunning.com/event/POLUMARAFONZABEGRF"
+        }
+      }
+    },
+    "32": {
+      "provider": "russiarunning",
+      "code": "BZK_Kostroma_27"
+    },
+    "37": {
+      "provider": "russiarunning",
+      "code": "NochnoypolumarafonSERYENOChI2027"
+    },
+    "38": {
+      "provider": "russiarunning",
+      "code": "BaltiyskiytreylBelyenochi2027"
+    },
+    "39": {
+      "provider": "russiarunning",
+      "code": "BZK_Uglich_27"
+    },
+    "41": {
+      "provider": "russiarunning",
+      "code": "BZK_SPosad_27"
+    },
+    "42": {
+      "provider": "russiarunning",
+      "code": "TreylShigirskiyidol2027"
+    },
+    "49": {
+      "provider": "russiarunning",
+      "code": "BZK_Rybinsk_27"
+    },
+    "52": {
+      "provider": "russiarunning",
+      "code": "BZK_Rostov_27"
+    },
+    "56": {
+      "provider": "russiarunning",
+      "code": "100yPeterburgskiyMarafonPushkinPeterburg",
+      "course_map": {
+        "42km": {
+          "id": 4,
+          "name": "42,2 км",
+          "reported_km": 42.2,
+          "source": "https://reg.russiarunning.com/event/100yPeterburgskiyMarafonPushkinPeterburg"
+        },
+        "42_elite": {
+          "id": 5,
+          "name": "ЭЛИТА 42,195",
+          "reported_km": 42.2,
+          "source": "https://reg.russiarunning.com/event/100yPeterburgskiyMarafonPushkinPeterburg"
+        }
+      }
+    },
+    "57": {
+      "provider": "russiarunning",
+      "code": "BZK_Yaroslavl_27"
+    },
+    "58": {
+      "provider": "russiarunning",
+      "code": "NochnoyzabegLaserNightRun2027",
+      "course_map": {
+        "LaserNightRun3": {
+          "id": 1,
+          "name": "3 км",
+          "reported_km": 5,
+          "km": 3,
+          "source": "https://reg.russiarunning.com/file/10ce2b0c-d817-46a5-b3ce-c1c45d5a9d90/3_Polozhenie_Nochnoi_zabeg_Evropa-Aziya_2027.pdf/download"
+        }
+      }
+    },
+    "61": {
+      "provider": "russiarunning",
+      "code": "BZK_Moscow_27"
+    },
+    "64": {
+      "provider": "russiarunning",
+      "code": "ArenaMarafon2027"
+    },
+    "74": {
+      "provider": "russiarunning",
+      "code": "ArcticMarathon_2027"
+    },
+    "75": {
+      "provider": "russiarunning",
+      "code": "Nochnoyzabeg2027"
+    },
+    "79": {
+      "provider": "russiarunning",
+      "code": "OsenniyPavlovskiyzabeg2027"
+    },
+    "89": {
+      "provider": "russiarunning",
+      "code": "ICERUN27",
+      "course_map": {
+        "21km": {
+          "id": 4,
+          "name": "21,1 км",
+          "reported_km": 21.1,
+          "source": "https://reg.russiarunning.com/event/ICERUN27"
+        }
+      }
+    },
+    "96": {
+      "provider": "russiarunning",
+      "code": "FernFlower"
+    },
+    "103": {
+      "provider": "russiarunning",
+      "code": "ultratrailvosmerka2027"
+    },
+    "107": {
+      "provider": "russiarunning",
+      "code": "Chelyabinskiymarafon2027",
+      "course_map": {
+        "1km": {
+          "id": 1,
+          "name": "1 км.",
+          "reported_km": 1,
+          "source": "https://reg.russiarunning.com/event/Chelyabinskiymarafon2027"
+        },
+        "kids": {
+          "id": 6,
+          "name": "Детский забег",
+          "reported_km": 1,
+          "source": "https://reg.russiarunning.com/event/Chelyabinskiymarafon2027"
+        }
+      }
+    },
+    "111": {
+      "provider": "russiarunning",
+      "code": "cwut27"
+    },
+    "112": {
+      "provider": "russiarunning",
+      "code": "TWT2027"
+    },
+    "113": {
+      "provider": "russiarunning",
+      "code": "ZimniyzabegDAGRUN2027",
+      "course_map": {
+        "zima2025": {
+          "id": 1,
+          "name": "12km",
+          "reported_km": 11.5,
+          "source": "https://reg.russiarunning.com/event/ZimniyzabegDAGRUN2027"
+        },
+        "c71fb255-7cf7-42e2-96c1-e3a675c56db0": {
+          "id": 2,
+          "name": "ЭСТАФЕТА",
+          "reported_km": 11.5,
+          "source": "https://reg.russiarunning.com/event/ZimniyzabegDAGRUN2027"
+        }
+      }
+    },
+    "119": {
+      "provider": "russiarunning",
+      "code": "SCARLETSAILS2027",
+      "course_map": {
+        "a98f79d5-00ec-453b-bcdf-7aab8ece4356": {
+          "id": 2,
+          "name": "5,275 БЕГ",
+          "reported_km": 5,
+          "km": 5.275,
+          "source": "https://reg.russiarunning.com/event/SCARLETSAILS2027"
+        },
+        "5ba5eda0-c5bf-4d1a-a894-4ea41d787337": {
+          "id": 3,
+          "name": "10,55 км БЕГ",
+          "reported_km": 10,
+          "km": 10.55,
+          "source": "https://reg.russiarunning.com/event/SCARLETSAILS2027"
+        },
+        "37bc2d1c-f5a4-4d42-a582-ac1b8954aa59": {
+          "id": 4,
+          "name": "21,1 км БЕГ",
+          "reported_km": 21,
+          "km": 21.1,
+          "source": "https://reg.russiarunning.com/event/SCARLETSAILS2027"
+        },
+        "c70c9f58-fbf6-4429-b562-0abde9261b9b": {
+          "id": 5,
+          "name": "42,2 КМ БЕГ",
+          "reported_km": 42,
+          "km": 42.2,
+          "source": "https://reg.russiarunning.com/event/SCARLETSAILS2027"
+        },
+        "21cc7252-6787-4870-b237-ca4ee99363a2": {
+          "id": 6,
+          "name": "63, 3 км БЕГ",
+          "reported_km": 63,
+          "km": 63.3,
+          "source": "https://reg.russiarunning.com/event/SCARLETSAILS2027"
+        },
+        "3316e53a-ed26-429d-89c0-957a2097074c": {
+          "id": 1,
+          "name": "1 км для взрослых \"Бегом за мечтой\"",
+          "reported_km": 1,
+          "source": "https://reg.russiarunning.com/event/SCARLETSAILS2027"
+        },
+        "f3a6070f-27c4-4fbf-b599-6d488771f27b": {
+          "id": 7,
+          "name": "Детский старт 1 км бег",
+          "reported_km": 1,
+          "source": "https://reg.russiarunning.com/event/SCARLETSAILS2027"
+        },
+        "89c5eb83-794b-481a-93b0-01fd8de28faa": {
+          "id": 8,
+          "name": "FUN старты 1 км КОТОкросс, КАНИкросс, ТАКСОход, БЭБИстарт",
+          "reported_km": 1,
+          "source": "https://reg.russiarunning.com/event/SCARLETSAILS2027"
+        }
+      }
+    },
+    "120": {
+      "provider": "russiarunning",
+      "code": "POMARUNCUP2027",
+      "course_map": {
+        "40db8341-d978-4f6d-88f4-2a48915e176c": {
+          "id": 2,
+          "name": "Вечерняя \"Звёздочка\"",
+          "reported_km": 10,
+          "source": "https://reg.russiarunning.com/event/POMARUNCUP2027"
+        },
+        "2571f733-549b-4ab2-b90b-0c6db6722f47": {
+          "id": 3,
+          "name": "Пепин Шафранный HARD",
+          "reported_km": 10,
+          "source": "https://reg.russiarunning.com/event/POMARUNCUP2027"
+        }
+      }
+    },
+    "121": {
+      "provider": "russiarunning",
+      "code": "WOLFTRAIL2027",
+      "course_map": {
+        "WTBU2027": {
+          "id": 1,
+          "name": "Основной забег Wolf Trail Backyard Ultra «Волчьими Тропами»",
+          "reported_km": 6.706,
+          "source": "https://reg.russiarunning.com/event/WOLFTRAIL2027"
+        },
+        "SPUTNIK": {
+          "id": 2,
+          "name": "Wolf Trail дневной забег СПУТНИК «Волчьими тропами» 6.706м",
+          "reported_km": 6.706,
+          "source": "https://reg.russiarunning.com/event/WOLFTRAIL2027"
+        }
+      }
+    },
+    "123": {
+      "provider": "russiarunning",
+      "code": "KislovodskiymarafonKAVKAZRUN2027",
+      "course_map": {
+        "teamsrun": {
+          "id": 9,
+          "name": "Эстафета 4*10",
+          "reported_km": 42.2,
+          "source": "https://reg.russiarunning.com/event/KislovodskiymarafonKAVKAZRUN2027"
+        },
+        "42km": {
+          "id": 6,
+          "name": "Марафон",
+          "reported_km": 42.2,
+          "source": "https://reg.russiarunning.com/event/KislovodskiymarafonKAVKAZRUN2027"
+        }
+      }
+    },
+    "128": {
+      "provider": "russiarunning",
+      "code": "Permskiymarafon2027",
+      "course_map": {
+        "relay": {
+          "id": 7,
+          "name": "Экиден (Эстафета Бег по шоссе 42,195 км)",
+          "reported_km": 42.2,
+          "source": "https://reg.russiarunning.com/event/Permskiymarafon2027"
+        },
+        "42km": {
+          "id": 6,
+          "name": "Бег по шоссе 42,195 км",
+          "reported_km": 42.195,
+          "source": "https://reg.russiarunning.com/event/Permskiymarafon2027"
+        }
+      }
+    },
+    "154": {
+      "provider": "russiarunning",
+      "code": "88ProbegMarafonPokrovskiePrudyRozhdestvo202706012027"
+    },
+    "155": {
+      "provider": "russiarunning",
+      "code": "ROZhDESTVENSKIYZABEG2027"
+    },
+    "156": {
+      "provider": "russiarunning",
+      "code": "181ProbegMarafonBittsevskayaPryamayaRozhdestvo202710012027"
+    },
+    "157": {
+      "provider": "russiarunning",
+      "code": "GODKOZY"
+    },
+    "158": {
+      "provider": "russiarunning",
+      "code": "DENSVYaTOGOVALENTINA2027"
+    },
+    "11": {
+      "provider": "myrace",
+      "title": "Dagestan Wild Trail 2027",
+      "url": "https://myrace.info/events/2062",
+      "bindings": {
+        "НЕ EXTREME": {
+          "id": 1,
+          "km": 8.3,
+          "name": "НЕ EXTREME · 8,3 км"
+        },
+        "GUNIB 12": {
+          "id": 2,
+          "km": 12.5,
+          "name": null
+        },
+        "MAYAK 19": {
+          "id": 3,
+          "km": 19,
+          "name": null
+        },
+        "KARADAKH 30": {
+          "id": 4,
+          "km": 30.5,
+          "name": null
+        },
+        "RUGUJA 55": {
+          "id": 5,
+          "km": 52,
+          "name": null
+        },
+        "AMUARIB 75": {
+          "id": 6,
+          "km": 73,
+          "name": null
+        },
+        "UNKIDA 100": {
+          "id": 7,
+          "km": 99,
+          "name": null
+        }
+      }
+    },
+    "15": {
+      "provider": "myrace",
+      "title": "XII Новосибирский весенний полумарафон",
+      "url": "https://myrace.info/events/2255",
+      "bindings": {
+        "5 км": {
+          "id": 1,
+          "km": 5,
+          "name": null
+        },
+        "10 км": {
+          "id": 2,
+          "km": 10,
+          "name": null
+        },
+        "21,1 км": {
+          "id": 3,
+          "km": 21.1,
+          "name": null
+        }
+      }
+    },
+    "25": {
+      "provider": "myrace",
+      "title": "Галичское Заозерье Городской полумарафон Совкомбанк 2027",
+      "url": "https://myrace.info/events/2208",
+      "bindings": {
+        "5 км": {
+          "id": 1,
+          "km": 5,
+          "name": null
+        },
+        "10 км": {
+          "id": 2,
+          "km": 10,
+          "name": null
+        },
+        "Полумарафон 21,1 км": {
+          "id": 3,
+          "km": 21.1,
+          "name": null
+        }
+      }
+    },
+    "33": {
+      "provider": "myrace",
+      "title": "УЛЬТРАМАРАФОН \"ТАГАНАЙ-ТУРГОЯК\" 2027",
+      "url": "https://myrace.info/events/2173",
+      "bindings": {
+        "УЛЬТРА 80К": {
+          "id": 5,
+          "km": 80,
+          "name": null
+        },
+        "УЛЬТРА 68К": {
+          "id": 4,
+          "km": 68,
+          "name": null
+        },
+        "Заозёрный 42К": {
+          "id": 3,
+          "km": 42,
+          "name": null
+        },
+        "Тургояк Лайт 3К": {
+          "id": 6,
+          "km": 3,
+          "name": null
+        }
+      }
+    },
+    "35": {
+      "provider": "myrace",
+      "title": "ALTAI ULTRA-TRAIL 2027",
+      "url": "https://myrace.info/events/2246",
+      "bindings": {
+        "AUT-XS": {
+          "id": 1,
+          "km": 10,
+          "name": "AUT-XS · 10 км"
+        },
+        "AUT-S": {
+          "id": 2,
+          "km": 25,
+          "name": "AUT-S · 25 км"
+        },
+        "AUT-M": {
+          "id": 3,
+          "km": 43,
+          "name": "AUT-M · 43 км"
+        },
+        "AUT-L": {
+          "id": 4,
+          "km": 70,
+          "name": "AUT-L · 70 км"
+        },
+        "AUT-XL": {
+          "id": 5,
+          "km": 107,
+          "name": "AUT-XL · 107 км"
+        },
+        "AUT-XXL": {
+          "id": 6,
+          "km": 165,
+          "name": "AUT-XXL · 165 км"
+        }
+      }
+    },
+    "36": {
+      "provider": "myrace",
+      "title": "Arkhyz Wild Trail 2027",
+      "url": "https://myrace.info/events/2018",
+      "bindings": {
+        "ARKHYZ 15": {
+          "id": 1,
+          "km": 14,
+          "name": "ARKHYZ 15 · от 14 км"
+        },
+        "SMIRNOVA 19": {
+          "id": 2,
+          "km": 18,
+          "name": "SMIRNOVA 19 · от 18 км"
+        },
+        "GABULCHAT 30": {
+          "id": 3,
+          "km": 30,
+          "name": "GABULUCHAT 30 · от 30 км"
+        },
+        "ABISHIRA 40": {
+          "id": 4,
+          "km": 39,
+          "name": "ABISHIRA 40 · от 39 км"
+        },
+        "AYULU 50": {
+          "id": 5,
+          "km": 47,
+          "name": "AYULU 50 · от 47 км"
+        },
+        "ZAGEDAN 65": {
+          "id": 6,
+          "km": 63,
+          "name": "ZAGEDAN 65 · от 63 км"
+        },
+        "ROMANTIC 34 (19+15)": {
+          "id": 7,
+          "km": 34,
+          "name": "ROMANTIC 34 · два этапа"
+        },
+        "PEAK 70 (30+40)": {
+          "id": 8,
+          "km": 70,
+          "name": "PEAK 70 · два этапа"
+        },
+        "LAKE 115 (50+65)": {
+          "id": 9,
+          "km": 115,
+          "name": "LAKE 115 · два этапа"
+        }
+      }
+    },
+    "43": {
+      "provider": "myrace",
+      "title": "трейл \"Золотая Чукотка Ультра\"",
+      "url": "https://myrace.info/events/2161",
+      "bindings": {
+        "40 км для участников, приезжающих из других регионов, 18 лет и старше, при двухместном размещении,18.07.2027": {
+          "id": 3,
+          "km": 40,
+          "name": null
+        },
+        "40 км для участников, приезжающих из других регионов, 18 лет и старше, при одноместном размещении,18.07.2027": {
+          "id": 3,
+          "km": 40,
+          "name": null
+        },
+        "13 км для участников, приезжающих из других регионов, 18 лет и старше, при двухместном размещении,18.07.2027": {
+          "id": 1,
+          "km": 13,
+          "name": null
+        },
+        "13 км для участников, приезжающих из других регионов, 18 лет и старше, при одноместном размещении,18.07.2027": {
+          "id": 1,
+          "km": 13,
+          "name": null
+        }
+      }
+    },
+    "45": {
+      "provider": "myrace",
+      "title": "Elbrus Wild Trail 2027",
+      "url": "https://myrace.info/events/2088",
+      "bindings": {
+        "VERTICAL KM": {
+          "id": 1,
+          "km": 4.7,
+          "name": "VERTICAL KM · 4,7 км"
+        },
+        "BAKSAN 11": {
+          "id": 2,
+          "km": 10.9,
+          "name": "BAKSAN 11 · 10,9 км"
+        },
+        "OBSERVATORIA 20": {
+          "id": 3,
+          "km": 20.5,
+          "name": "OBSERVATORIA 20 · 20,5 км"
+        },
+        "CHEGET 25": {
+          "id": 4,
+          "km": 21.2,
+          "name": "CHEGET 25 · 21,2 км"
+        },
+        "KAKHIANI LARGE 35": {
+          "id": 5,
+          "km": 32.1,
+          "name": "KAKHIANI LARGE 35 · 32,1 км"
+        },
+        "DONGUZ-ORUN 35": {
+          "id": 6,
+          "km": 34.8,
+          "name": "DONGUZ-ORUN 35 · 34,8 км"
+        },
+        "SHKHELDA 60": {
+          "id": 7,
+          "km": 60.2,
+          "name": "SHKHELDA 60 · 60,2 км"
+        },
+        "DZHANTUGAN 130": {
+          "id": 8,
+          "km": 128.3,
+          "name": "DZHANTUGAN 130 · 128,3 км"
+        }
+      }
+    },
+    "47": {
+      "provider": "myrace",
+      "title": "Riekkalansaari Ultra Trail 2027",
+      "url": "https://myrace.info/events/2149",
+      "bindings": {
+        "RKT-12": {
+          "id": 3,
+          "km": 12,
+          "name": null
+        },
+        "RKT-25": {
+          "id": 4,
+          "km": 25,
+          "name": null
+        },
+        "RKT-35": {
+          "id": 5,
+          "km": 35,
+          "name": null
+        },
+        "RKT-55": {
+          "id": 6,
+          "km": 55,
+          "name": null
+        },
+        "RKT-80": {
+          "id": 7,
+          "km": 80,
+          "name": null
+        }
+      }
+    },
+    "48": {
+      "provider": "myrace",
+      "title": "Malidak 2027",
+      "url": "https://myrace.info/events/2187",
+      "bindings": {
+        "Ultra Legend 160км": {
+          "id": 8,
+          "km": 160,
+          "name": null
+        },
+        "Ultra Hard 110км": {
+          "id": 7,
+          "km": 110,
+          "name": null
+        },
+        "Hard Return 50км": {
+          "id": 6,
+          "km": 50,
+          "name": null
+        },
+        "Nena Hard 36км": {
+          "id": 5,
+          "km": 36,
+          "name": null
+        },
+        "Малиновый удар 22км": {
+          "id": 4,
+          "km": 22,
+          "name": null
+        },
+        "Кирель Вертикаль 7км": {
+          "id": 1,
+          "km": 7,
+          "name": null
+        },
+        "Велогонка 35-50км": {
+          "id": 6,
+          "km": 50,
+          "name": null
+        }
+      }
+    },
+    "51": {
+      "provider": "myrace",
+      "title": "Норильск. Горный старт 2027",
+      "url": "https://myrace.info/events/2064",
+      "bindings": {
+        "Росомаха Т70": {
+          "id": 5,
+          "km": 70,
+          "name": null
+        },
+        "Белый медведь Т50": {
+          "id": 4,
+          "km": 50,
+          "name": null
+        },
+        "Сапсан Т30": {
+          "id": 3,
+          "km": 30,
+          "name": null
+        },
+        "Северный олень Т17": {
+          "id": 2,
+          "km": 17,
+          "name": null
+        }
+      }
+    },
+    "55": {
+      "provider": "myrace",
+      "title": "Rosa Wild Fest 2027",
+      "url": "https://myrace.info/events/2144",
+      "bindings": {
+        "VERTICAL KM": {
+          "id": 2,
+          "km": 6.3,
+          "name": "VERTICAL KM · 6,3 км"
+        },
+        "DAPHNE 12": {
+          "id": 3,
+          "km": 11.7,
+          "name": "DAPHNE 12 · 11,7 км"
+        },
+        "MZYMTA 13": {
+          "id": 4,
+          "km": 12.6,
+          "name": "MZYMTA 13 · 12,6 км"
+        },
+        "KAMENNY STOLB 20": {
+          "id": 5,
+          "km": 19.8,
+          "name": "KAMENNY STOLB 20 · 19,8 км"
+        },
+        "AIBGA 35": {
+          "id": 6,
+          "km": 32.6,
+          "name": "AIBGA 35 · 32,6 км"
+        },
+        "BZERPI 40": {
+          "id": 7,
+          "km": 40.7,
+          "name": "BZERPI 40 · 40,7 км"
+        },
+        "MENDELIKHA 45": {
+          "id": 8,
+          "km": 43,
+          "name": "MENDELIKHA 45 · 43 км"
+        },
+        "ACHISHKHO 80": {
+          "id": 9,
+          "km": 78,
+          "name": "ACHISHKHO 80 · 78 км"
+        },
+        "RING 115": {
+          "id": 10,
+          "km": 110.7,
+          "name": "RING 115 · 110,7 км"
+        }
+      }
+    },
+    "70": {
+      "provider": "myrace",
+      "title": "Шоколадный трейл",
+      "url": "https://myrace.info/events/2262",
+      "bindings": {
+        "Бег мужчины 12 км": {
+          "id": 1,
+          "km": 12,
+          "name": null
+        },
+        "Бег женщины 12 км": {
+          "id": 1,
+          "km": 12,
+          "name": null
+        }
+      }
+    },
+    "73": {
+      "provider": "myrace",
+      "title": "WILD PEAK",
+      "url": "https://myrace.info/events/2027",
+      "bindings": {
+        "Wild Peak 7": {
+          "id": 1,
+          "km": 7,
+          "name": null
+        },
+        "Wild Peak 15": {
+          "id": 2,
+          "km": 15,
+          "name": null
+        },
+        "Wild Peak 35": {
+          "id": 3,
+          "km": 35,
+          "name": null
+        },
+        "Wild Peak 66": {
+          "id": 4,
+          "km": 66,
+          "name": null
+        }
+      }
+    },
+    "80": {
+      "provider": "myrace",
+      "title": "City Trail 1 Izmailovo",
+      "url": "https://myrace.info/events/2234",
+      "bindings": {
+        "Basic": {
+          "id": 1,
+          "km": 5.8,
+          "name": null
+        },
+        "Medium": {
+          "id": 2,
+          "km": 10.6,
+          "name": null
+        },
+        "Hard": {
+          "id": 3,
+          "km": 20.1,
+          "name": null
+        },
+        "Boss": {
+          "id": 4,
+          "km": 30.5,
+          "name": null
+        }
+      }
+    },
+    "81": {
+      "provider": "myrace",
+      "title": "City Trail 2 Volen",
+      "url": "https://myrace.info/events/2236",
+      "bindings": {
+        "Basic": {
+          "id": 1,
+          "km": 4.8,
+          "name": null
+        },
+        "Medium": {
+          "id": 2,
+          "km": 12,
+          "name": null
+        },
+        "Hard": {
+          "id": 3,
+          "km": 19.8,
+          "name": null
+        },
+        "Boss": {
+          "id": 4,
+          "km": 32,
+          "name": null
+        }
+      }
+    },
+    "82": {
+      "provider": "myrace",
+      "title": "City Trail 3 Bitsa",
+      "url": "https://myrace.info/events/2237",
+      "bindings": {
+        "Basic": {
+          "id": 1,
+          "km": 4.5,
+          "name": null
+        },
+        "Medium": {
+          "id": 2,
+          "km": 9.3,
+          "name": null
+        },
+        "Hard": {
+          "id": 3,
+          "km": 20.1,
+          "name": null
+        },
+        "Boss": {
+          "id": 4,
+          "km": 28.2,
+          "name": null
+        }
+      }
+    },
+    "83": {
+      "provider": "myrace",
+      "title": "City Trail 4 Losiny ostrov",
+      "url": "https://myrace.info/events/2238",
+      "bindings": {
+        "Basic": {
+          "id": 1,
+          "km": 4.9,
+          "name": null
+        },
+        "Medium": {
+          "id": 2,
+          "km": 11.2,
+          "name": null
+        },
+        "Hard": {
+          "id": 3,
+          "km": 19.4,
+          "name": null
+        },
+        "Boss": {
+          "id": 4,
+          "km": 29.2,
+          "name": null
+        }
+      }
+    },
+    "84": {
+      "provider": "myrace",
+      "title": "City Trail 5 Butovo",
+      "url": "https://myrace.info/events/2239",
+      "bindings": {
+        "Basic": {
+          "id": 1,
+          "km": 5.2,
+          "name": null
+        },
+        "Medium": {
+          "id": 2,
+          "km": 10.9,
+          "name": null
+        },
+        "Hard": {
+          "id": 3,
+          "km": 19.1,
+          "name": null
+        },
+        "Boss": {
+          "id": 4,
+          "km": 29.4,
+          "name": null
+        }
+      }
+    },
+    "85": {
+      "provider": "myrace",
+      "title": "City Trail 6 X-Race",
+      "url": "https://myrace.info/events/2241",
+      "bindings": {
+        "Basic": {
+          "id": 1,
+          "km": 5.2,
+          "name": null
+        },
+        "Medium": {
+          "id": 2,
+          "km": 12,
+          "name": null
+        },
+        "Hard": {
+          "id": 3,
+          "km": 20.9,
+          "name": null
+        },
+        "Boss": {
+          "id": 4,
+          "km": 33.8,
+          "name": null
+        }
+      }
+    },
+    "86": {
+      "provider": "myrace",
+      "title": "Трейловый забег «Lake Ice Race - Гонка по льду озера»",
+      "url": "https://myrace.info/events/1698",
+      "bindings": {
+        "10 км": {
+          "id": 2,
+          "km": 10,
+          "name": null
+        },
+        "22 км": {
+          "id": 3,
+          "km": 22,
+          "name": null
+        },
+        "Ночной забег 3 км": {
+          "id": 1,
+          "km": 3,
+          "name": null
+        }
+      }
+    },
+    "87": {
+      "provider": "myrace",
+      "title": "Глинтвейновый забег",
+      "url": "https://myrace.info/events/2156",
+      "bindings": {
+        "Глинтвейн 8 км": {
+          "id": 2,
+          "km": 8,
+          "name": null
+        },
+        "Корица - 1.6 км": {
+          "id": 1,
+          "km": 1.6,
+          "name": null
+        }
+      }
+    },
+    "90": {
+      "provider": "myrace",
+      "title": "Ladoga Winter Trail 2027",
+      "url": "https://myrace.info/events/2167",
+      "bindings": {
+        "Ладожский марафон - 42км": {
+          "id": 4,
+          "km": 42,
+          "name": null
+        },
+        "Сквозь снег и лед - 22км": {
+          "id": 3,
+          "km": 22,
+          "name": null
+        },
+        "Зимний спринт - 5км": {
+          "id": 1,
+          "km": 5,
+          "name": null
+        }
+      }
+    },
+    "94": {
+      "provider": "myrace",
+      "title": "ИРӘМӘЛ ЯРЫШ 2027",
+      "url": "https://myrace.info/events/2130",
+      "bindings": {
+        "Большой Иремель 27 км": {
+          "id": 3,
+          "km": 27,
+          "name": null
+        },
+        "Хребет Зигальга 27 км": {
+          "id": 3,
+          "km": 27,
+          "name": null
+        },
+        "Предгорья Иремеля 10 км": {
+          "id": 2,
+          "km": 10,
+          "name": null
+        },
+        "Ларкино ущелье 5 км": {
+          "id": 1,
+          "km": 5,
+          "name": null
+        },
+        "Поход с собакой 5 км": {
+          "id": 1,
+          "km": 5,
+          "name": null
+        },
+        "Поход в Ларкино ущелье 5 км": {
+          "id": 1,
+          "km": 5,
+          "name": null
+        }
+      }
+    },
+    "104": {
+      "provider": "myrace",
+      "title": "МАРАФОН.КАРАБАШ",
+      "url": "https://myrace.info/events/2178",
+      "bindings": {
+        "21.1 км": {
+          "id": 4,
+          "km": 21.1,
+          "name": null
+        },
+        "10 км": {
+          "id": 3,
+          "km": 10,
+          "name": null
+        },
+        "5 км": {
+          "id": 2,
+          "km": 5,
+          "name": null
+        },
+        "1 миля (1609 м)": {
+          "id": 1,
+          "km": 1.609,
+          "name": null
+        }
+      }
+    },
+    "105": {
+      "provider": "myrace",
+      "title": "МАРАФОН.КАРАБАШ",
+      "url": "https://myrace.info/events/2178",
+      "bindings": {
+        "15 км трейл": {
+          "id": 1,
+          "km": 15,
+          "name": null
+        },
+        "25 км трейл": {
+          "id": 2,
+          "km": 25,
+          "name": null
+        },
+        "45 км трейл": {
+          "id": 3,
+          "km": 45,
+          "name": null
+        }
+      }
+    },
+    "142": {
+      "provider": "myrace",
+      "title": "Вядь трейл. Горячее сердце зимы",
+      "url": "https://myrace.info/events/2216",
+      "bindings": {
+        "Т5 – Первая встреча": {
+          "id": 1,
+          "km": 5,
+          "name": "Т5 · около 5 км"
+        },
+        "Т10 – Признание": {
+          "id": 2,
+          "km": 10,
+          "name": "Т10 · около 10 км"
+        },
+        "T15 – История любви": {
+          "id": 3,
+          "km": 15,
+          "name": "Т15 · около 15 км"
+        }
+      }
+    },
+    "144": {
+      "provider": "myrace",
+      "title": "VII горный трейл \"Ромашка\"",
+      "url": "https://myrace.info/events/2174",
+      "bindings": {
+        "2 вершины ТУРИЗМ": {
+          "id": 1,
+          "km": 3.6,
+          "name": "2 вершины · Туризм"
+        },
+        "3 вершины СПОРТ": {
+          "id": 2,
+          "km": 8.5,
+          "name": "3 вершины · Спорт"
+        },
+        "5 вершин PRO": {
+          "id": 3,
+          "km": 19,
+          "name": "5 вершин · PRO"
+        }
+      }
+    },
+    "146": {
+      "provider": "myrace",
+      "title": "VI Метеоритный GRUT «Путь к Олимпу» /Grand Race Universe Trail/",
+      "url": "https://myrace.info/events/2106",
+      "bindings": {
+        "V6 — Венера": {
+          "id": 4,
+          "km": 6,
+          "name": "V6 · Венера"
+        },
+        "S11 — Сатурн": {
+          "id": 5,
+          "km": 11,
+          "name": "S11 · Сатурн"
+        },
+        "Y20 — Юпитер": {
+          "id": 6,
+          "km": 20,
+          "name": "Y20 · Юпитер"
+        },
+        "N30 — Нептун": {
+          "id": 7,
+          "km": 30,
+          "name": "N30 · Нептун"
+        },
+        "S0.150 — Спутник": {
+          "id": 1,
+          "km": 0.15,
+          "name": "S0.150 · Спутник"
+        },
+        "L0.5 — Луна": {
+          "id": 2,
+          "km": 0.5,
+          "name": "L0.5 · Луна"
+        },
+        "M1 — Меркурий": {
+          "id": 3,
+          "km": 1,
+          "name": "M1 · Меркурий"
+        }
+      }
+    },
+    "147": {
+      "provider": "myrace",
+      "title": "Вышний Волочёк Race 2027",
+      "url": "https://myrace.info/events/2085",
+      "bindings": {
+        "SERDYUKOV": {
+          "id": 1,
+          "km": 82,
+          "name": "SERDYUKOV · 50 miles"
+        }
+      }
+    },
+    "148": {
+      "provider": "myrace",
+      "title": "Беговой фестиваль \"Путь к Роднику\"",
+      "url": "https://myrace.info/events/2175",
+      "bindings": {
+        "Марафон 42км": {
+          "id": 1,
+          "km": 42.2,
+          "name": "Марафон"
+        },
+        "Полумарафон 21км": {
+          "id": 2,
+          "km": 21.1,
+          "name": "Полумарафон"
+        },
+        "Четыре пятерки 5,555 км": {
+          "id": 3,
+          "km": 5.555,
+          "name": "Четыре пятёрки"
+        },
+        "Пять единиц 11,111км": {
+          "id": 4,
+          "km": 11.111,
+          "name": "Пять единиц"
+        },
+        "Слюдяной серпантин 3км": {
+          "id": 5,
+          "km": 3,
+          "name": "Слюдяной серпантин"
+        },
+        "Лесная миля 1,6км": {
+          "id": 7,
+          "km": 1.6,
+          "name": "Лесная миля"
+        },
+        "Лесной километр": {
+          "id": 6,
+          "km": 1,
+          "name": "Лесной километр"
+        }
+      }
+    },
+    "149": {
+      "provider": "myrace",
+      "title": "Каменск Урбан Трейл",
+      "url": "https://myrace.info/events/2256",
+      "bindings": {
+        "3км": {
+          "id": 1,
+          "km": 3,
+          "name": null
+        },
+        "10км": {
+          "id": 2,
+          "km": 10,
+          "name": null
+        },
+        "14км": {
+          "id": 3,
+          "km": 14,
+          "name": null
+        },
+        "20 км": {
+          "id": 4,
+          "km": 20,
+          "name": null
+        },
+        "30км": {
+          "id": 5,
+          "km": 30,
+          "name": null
+        }
+      }
+    },
+    "22": {
+      "provider": "golden",
+      "url": "https://goldenultra.ru/bud/",
+      "bindings": [
+        {
+          "pattern": "Волга\\ трейл",
+          "id": 1,
+          "km": 3,
+          "name": "Волга трейл · 3 км"
+        },
+        {
+          "pattern": "Забег\\ Гекконов",
+          "id": 2,
+          "km": 3,
+          "name": "Забег Гекконов · 3 км"
+        },
+        {
+          "pattern": "Забег\\ Сусликов",
+          "id": 3,
+          "km": 1,
+          "name": "Забег Сусликов · 1 км"
+        },
+        {
+          "pattern": "S15",
+          "id": 4,
+          "km": 16.8,
+          "name": "S15 · 16,8 км"
+        },
+        {
+          "pattern": "S30",
+          "id": 5,
+          "km": 32.5,
+          "name": "S30 · 32,5 км"
+        },
+        {
+          "pattern": "S50",
+          "id": 6,
+          "km": 54.8,
+          "name": "S50 · 54,8 км"
+        },
+        {
+          "pattern": "S70",
+          "id": 7,
+          "km": 71.5,
+          "name": "S70 · 71,5 км"
+        }
+      ]
+    },
+    "67": {
+      "provider": "golden",
+      "url": "https://goldenultra.ru/waltz/",
+      "bindings": [
+        {
+          "pattern": "10\\s*km",
+          "id": 1,
+          "km": 10,
+          "name": null
+        },
+        {
+          "pattern": "20\\s*km",
+          "id": 2,
+          "km": 20,
+          "name": null
+        },
+        {
+          "pattern": "30\\s*km",
+          "id": 3,
+          "km": 30,
+          "name": null
+        }
+      ]
+    },
+    "72": {
+      "provider": "golden",
+      "url": "https://goldenultra.ru/crazyowl/",
+      "bindings": [
+        {
+          "pattern": "(?<!\\w)Полет ласточки 3[КK]",
+          "id": 1,
+          "km": 3,
+          "name": null
+        },
+        {
+          "pattern": "(?<!\\w)20[КK]",
+          "id": 2,
+          "km": 26.3,
+          "name": null
+        },
+        {
+          "pattern": "(?<!\\w)50[КK]",
+          "id": 3,
+          "km": 57.1,
+          "name": null
+        }
+      ]
+    },
+    "76": {
+      "provider": "golden",
+      "url": "https://goldenultra.ru/vmr/",
+      "bindings": [
+        {
+          "pattern": "Karelia\\ Fun\\ Run",
+          "id": 1,
+          "km": 1,
+          "name": "Karelia Fun Run · 1 км"
+        },
+        {
+          "pattern": "Карелия Веселый забег \\(Karelia Fun Run\\)",
+          "id": 1,
+          "km": 1,
+          "name": "Karelia Fun Run · 1 км"
+        },
+        {
+          "pattern": "Карелия спринт \\(Karelia Sprint\\)",
+          "id": 2,
+          "km": 3,
+          "name": null
+        },
+        {
+          "pattern": "14 км",
+          "id": 3,
+          "km": 13.2,
+          "name": null
+        },
+        {
+          "pattern": "Воттозеро Экстремальный Прорыв \\(Votto Lake Extreme Breakout\\)",
+          "id": 4,
+          "km": 44.5,
+          "name": null
+        },
+        {
+          "pattern": "55 км",
+          "id": 5,
+          "km": 51.4,
+          "name": null
+        },
+        {
+          "pattern": "Тишина Воттоваары \\(Vottovaara Mountain Race Silence\\)",
+          "id": 6,
+          "km": 64.5,
+          "name": null
+        },
+        {
+          "pattern": "50 миль",
+          "id": 7,
+          "km": 78,
+          "name": null
+        },
+        {
+          "pattern": "Воттоваара Ультра 100 миль \\(Vottovaara Mountain Race 100 miles\\)",
+          "id": 8,
+          "km": 158,
+          "name": null
+        }
+      ]
+    },
+    "77": {
+      "provider": "golden",
+      "url": "https://goldenultra.ru/wbu/",
+      "bindings": [
+        {
+          "pattern": "Забег\\ на\\ Олимп",
+          "id": 1,
+          "km": 4.2,
+          "name": "Забег на Олимп · 4,2 км"
+        },
+        {
+          "pattern": "Закат\\ у\\ Рио",
+          "id": 2,
+          "km": 16,
+          "name": "Закат у Рио · 16 км"
+        },
+        {
+          "pattern": "Свадебный\\ забег",
+          "id": 3,
+          "km": 2,
+          "name": "Свадебный забег · 2 км"
+        },
+        {
+          "pattern": "Забег\\ Енотов",
+          "id": 4,
+          "km": 3,
+          "name": "Забег Енотов · 3 км"
+        },
+        {
+          "pattern": "SUN\\ FUN\\ RUN",
+          "id": 5,
+          "km": 1,
+          "name": "SUN FUN RUN · 1 км (детский)"
+        },
+        {
+          "pattern": "L120",
+          "id": 6,
+          "km": 120.5,
+          "name": "L120 · 120,5 км"
+        },
+        {
+          "pattern": "M70",
+          "id": 7,
+          "km": 74.3,
+          "name": "M70 · 74,3 км"
+        },
+        {
+          "pattern": "E50",
+          "id": 8,
+          "km": 56.3,
+          "name": "E50 · 56,3 км"
+        },
+        {
+          "pattern": "S30",
+          "id": 9,
+          "km": 29.3,
+          "name": "S30 · 29,3 км"
+        },
+        {
+          "pattern": "C15",
+          "id": 10,
+          "km": 17.5,
+          "name": "C15 · 17,5 км"
+        }
+      ]
+    },
+    "17": {
+      "provider": "russiarunning_html",
+      "url": "https://events.run-rus.com/event/kazanmarathon2027",
+      "title": "СберПрайм Казанский марафон 2027",
+      "code": "kazanmarathon2027",
+      "registration_hosts": [
+        "timerman.org"
+      ]
+    },
+    "29": {
+      "provider": "russiarunning",
+      "code": "BZK_Pereslavl_27"
+    },
+    "118": {
+      "provider": "russiarunning",
+      "code": "argamak2027"
+    },
+    "141": {
+      "provider": "myrace",
+      "title": "SNOWY LYNX 2027",
+      "url": "https://myrace.info/events/2284",
+      "bindings": {
+        "К5 - Женщины 18 и старше": {
+          "id": 1,
+          "km": 5,
+          "name": "К5"
+        },
+        "К5 - мужчины 18 лет и старше": {
+          "id": 1,
+          "km": 5,
+          "name": "К5"
+        },
+        "К15 - Женщины": {
+          "id": 2,
+          "km": 15,
+          "name": "К15"
+        },
+        "К15 - Мужчины": {
+          "id": 2,
+          "km": 15,
+          "name": "К15"
+        }
+      }
+    },
+    "91": {
+      "provider": "myrace",
+      "title": "МАРИЙ ФОРЕСТ SNOWRUN",
+      "url": "https://myrace.info/events/2028",
+      "bindings": {
+        "Backyard Ultra": {
+          "id": 1,
+          "km": 6.7,
+          "name": null
+        }
+      },
+      "required_course_text": "Дистанция одного круга:\\s*6,7\\s*км"
+    },
+    "14": {
+      "provider": "limetime",
+      "url": "https://racetime.online/orenburg/OPM2027-fine",
+      "title": "Полумарафон Оренбург 2027",
+      "aliases": {
+        "Половинка": 21.1,
+        "Десятка": 10,
+        "Трёшка": 3
+      }
+    },
+    "101": {
+      "provider": "limetime",
+      "url": "https://racetime.online/Rutropa/Tropa2027",
+      "title": "Русская тропа 2027"
+    }
+  }
+}

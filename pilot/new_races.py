@@ -160,7 +160,7 @@ def prepare():
     from pilot.queue_health import record
     record(folder,load('report.json',{}),queue,preview)
     from pilot.owner_automation import generate
-    generate(folder/'OWNER-AUTOMATION.md',enabled=os.environ.get('AUTO_APPLY','unknown'),saved=dict(queue=queue,new_races=state,auto_state=auto))
+    generate(folder/'OWNER-AUTOMATION.md',enabled=os.environ.get('AUTO_APPLY','unknown'),saved=dict(queue=queue,new_races=state,auto_state=auto,tier_health=load('tier-health.json',{})))
     if os.environ.get('GITHUB_OUTPUT'):
         with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as out:out.write('auto_id='+auto['current']+'\n')
 

@@ -1021,7 +1021,7 @@ def parse_toplist(data, baseline, *, url, today=None):
     if dates[0] > dates[1] or any(not value.startswith('2027-') for value in dates):
         raise SourceError('TopList event belongs to another season or has invalid dates')
     fields = [make_field('date_range', dates, baseline['dates'], f"TopList {event['name']}")]
-    amounts = []
+    amounts = [];future_tariffs=[]
     for card in page.select('.race-distance-card'):
         label = visible_text(card.select_one('.race-distance-card__title'))
         match = re.match(r'^(\d+(?:[.,]\d+)?)\s*км\b', label, re.I)
@@ -1043,7 +1043,7 @@ def parse_toplist(data, baseline, *, url, today=None):
             amounts.append(field)
             continue
         try:
-            future_dates = []
+            future_dates = [];future_amounts=[]
             for notice in card.select('.distance-price-notice__item'):
                 notice_text = visible_text(notice)
                 next_price = re.fullmatch(r'С (\d{1,2})\.(\d{1,2})(?:\.(\d{4}))?\s*[—–-]\s*(\d[\d ]*) ₽', notice_text)
@@ -1055,16 +1055,22 @@ def parse_toplist(data, baseline, *, url, today=None):
                 changes_on = date(year, int(month), int(day))
                 if changes_on <= today or changes_on > event_day:
                     raise SourceError('Displayed current price conflicts with its tariff change date')
-                future_dates.append(changes_on)
+                future_dates.append(changes_on);future_amounts.append((changes_on,int(price.replace(' ',''))))
             if future_dates:
                 field['valid_through'] = (min(future_dates) - timedelta(days=1)).isoformat()
+                if len(set(future_dates))!=len(future_dates):raise SourceError('Repeated future tariff date')
+                future_amounts.sort()
+                for i,(on,amount) in enumerate(future_amounts):
+                    period=dict(valid_from=on.isoformat(),tariff_verified=True,slot_id=known[0]['id'],slot_km=km)
+                    if i+1<len(future_amounts):period['valid_through']=(future_amounts[i+1][0]-timedelta(days=1)).isoformat()
+                    future_tariffs.append(dict(make_field('price_rub',amount,known[0].get('price'),f'Объявленный тариф TopList с {on.isoformat()}',label),**period))
         except (SourceError, ValueError) as error:
             field.update(decision='review', evidence=normalize(str(error)))
         amounts.append(field)
     if len({field['slot_km'] for field in amounts}) != len(amounts):
         fields.append(unavailable_field('price_rub', 'TopList has duplicate distances with different purchase options'))
     else:
-        fields.extend(amounts)
+        fields.extend(amounts);fields.extend(future_tariffs)
     try:
         embedded=read_toplist_event(page,url,event,nonrunning_options=
             SOURCE_REGISTRY.get('toplist_nonrunning_options',{}).get(str(baseline.get('id')),()))
@@ -1418,6 +1424,7 @@ class Source:
     timeout: int = 20
     fallback: 'Source | None' = None
     connect_timeout: int | None = None
+    companion: 'Source | Callable[[bytes], Source] | None' = None
 
 
 def parse_registration_page(data, baseline, *, identity):
@@ -1513,6 +1520,7 @@ def load_baselines():
                 continue
             race_id, start, end, _, _, _, _, _, name, place, _, distances, _, evidence, *site = row
             detail = details.get(name, {})
+            if detail.get('retiredRace'):continue
             slots = detail.get('slots', [])
             result[name] = {'id': int(race_id), 'dates': ['2027-' + start, '2027-' + (end or start)], 'slots': slots,
                             'distances': catalog_distances(distances, slots),
@@ -1613,12 +1621,13 @@ def configured_sources(baselines):
     )
     from pilot.race_additions import definitions as announcement_definitions
     from pilot.new_race_sources import definitions as new_definitions
+    from pilot.commercial import definitions as commercial_definitions
     calendars = (Source(key, None, url, 'application/json' if key == 'zabeg-index' else 'text/html',
                         partial(parse_calendar, key=key), (), timeout=60, connect_timeout=15)
                  for key, url in CALENDAR_URLS.items())
     return (*SOURCES, *calendars, *russiarunning, *regulations, *myrace, *community, *hero_cities, *tariffs, *programmes,
             *api_programmes, *toplist, *hard_calendar, *watches, *official, *hero_api, *document_pages,
-            *announcement_definitions(baselines),*new_definitions(baselines))
+            *announcement_definitions(baselines),*new_definitions(baselines),*commercial_definitions(baselines))
 
 
 from pilot.source_transport import HostCooldown, Transport, batches as transport_batches
@@ -1738,7 +1747,7 @@ def snapshot_signature():
              'pilot/discovery_groups.py','pilot/review_queue.py',
              'pilot/discovery_primary.py',
              'pilot/source_transport.py',
-             'pilot/primary_platforms.py','pilot/new_race_sources.py','pilot/candidate_cards.py','pilot/new_race_rules.json',
+             'pilot/primary_platforms.py','pilot/commercial.py','pilot/commercial_sources.json','pilot/tier_monitor.py','pilot/organizer_priorities.json','work/organizers.json','pilot/new_race_sources.py','pilot/candidate_cards.py','pilot/new_race_rules.json',
              'pilot/course_matching.py', 'pilot/course_reviews.json', 'pilot/document_links.py', 'pilot/document_monitor.py',
              'pilot/document_schedule.py','pilot/document_courses.py','pilot/document_schedules.json','requirements-pilot.txt')
     return hashlib.sha256(b''.join(hashlib.sha256((ROOT / path).read_bytes()).digest() for path in paths)).hexdigest()
@@ -1776,7 +1785,16 @@ def check_source(source, baseline, fixture_dir, *, shared=None):
         result['download_seconds'] = round(time.monotonic() - started, 3)
         result['sha256'] = hashlib.sha256(data).hexdigest()
         stage = 'parse'
-        result['fields'] = source.parse(data, baseline)
+        if source.companion:
+            stage='companion'
+            paired=source.companion(data) if callable(source.companion) else source.companion
+            result['companion_url']=paired.url
+            companion=fetch(paired,source_opener(paired),fixture_dir)
+            result['companion']=dict(url=paired.url,sha256=hashlib.sha256(companion).hexdigest())
+            stage='parse'
+            result['fields']=source.parse(data,baseline,companion=companion)
+        else:
+            result['fields'] = source.parse(data, baseline)
         if (any(f['field'] == 'course_addition' for f in result['fields'])
                 or (source.key.startswith('regulation-') and any(f['field']=='regulation_revision' for f in result['fields']))):
             result['document_edition'] = result['sha256']
@@ -1842,7 +1860,8 @@ def invalidate_superseded_documents(results, baselines, sources):
 
 def run(fixture_dir=None, *, previous=None, trigger='manual'):
     baselines = load_baselines()
-    sources = configured_sources(baselines)
+    from pilot.tier_monitor import prioritize
+    sources = prioritize(configured_sources(baselines),baselines)
     day = datetime.now(MOSCOW).date().isoformat()
     snapshot = snapshot_signature()
     input_kind = 'fixtures' if fixture_dir else 'live'

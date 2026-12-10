@@ -17,6 +17,7 @@ FILES = ('pilot/review_decisions.json', 'work/race_details.json', 'work/races.tx
 POLICY = ('pilot/source_registry.json', 'pilot/document_schedules.json', 'pilot/check_sources.py',
           'pilot/catalog_patch.py', 'pilot/review_commands.py', 'pilot/owner_decisions.py', 'pilot/course_additions.py',
           'pilot/autopilot.py','pilot/autopilot_data.py','pilot/rollback.py',
+          'pilot/commercial.py','pilot/commercial_sources.json','pilot/tier_monitor.py',
           'pilot/new_races.py','pilot/candidate_cards.py','pilot/new_race_commands.py','pilot/new_race_rules.json',
           'work/organizer_data.py','work/organizers.json','pilot/organizer_priorities.json')
 

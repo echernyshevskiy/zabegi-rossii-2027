@@ -89,7 +89,7 @@ def units_for(field, race, facts, manual, today):
         day = slot.get('date', race['dates'][0])
         if field == 'prices':
             candidates = [s for s in slots if s['km'] == km]
-            matching = [f for f in select('price_rub') if f['slot_km'] == km] if len(candidates) == 1 else []
+            matching = [f for f in select('price_rub') if (f.get('slot_id')==slot.get('id') if f.get('slot_id') is not None else len(candidates)==1 and f.get('slot_km')==km)]
             expected = comparable('price_rub', slot.get('price'))
         elif field=='limits':
             expected=comparable('time_limit_min',slot.get('limit'))

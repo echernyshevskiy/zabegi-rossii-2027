@@ -267,11 +267,17 @@ def prepare(queue, before, day, *, applied=(), attention=(), failures=(), last_s
     # owner's decision inbox. No message if there is no decision or applied news.
     conflict_questions=queue.get('autopilot',{}).get('conflict_questions',[])[:3]
     if queue.get('autopilot',{}).get('policy_version')==2:questions=[]
-    news = bool(questions or applied or conflict_questions)
+    source_alerts=[a for a in attention if isinstance(a,dict) and a.get('source_outage')]
+    attention=[a for a in attention if a not in source_alerts]
+    news = bool(questions or applied or conflict_questions or source_alerts)
     snapshot = dict(day=day, items={}, automatic_items=automatic_items, applied=list(applied), failures=sorted(failures),last_scheduled=deepcopy(last_scheduled),
                     executor_items=executor_items, ready_count=len(all_questions), deferred_items=deferred, body='')
     if news:
         lines = [f'Календарь: сводка за {day}', '']+applied_lines(applied)
+        if source_alerts:
+            lines += ['**Сбои источников уровня А — исполнителю**','']
+            for a in source_alerts:lines += [f"- {table_cell(a['race'])}: источник не читается {a['hours']} ч. [Источник]({safe_link(a['url'])})."]
+            lines += ['']
         if automatic_items:lines += ['Откат: `откатить 3, 5` — укажите номера автоматических правок. Бот создаст PR обратных изменений; повторное применение того же значения источника блокируется.','']
         if questions:lines += ['', '**Ждёт вашего решения**', '']
         if conflict_questions:
@@ -456,6 +462,7 @@ def main():
         else:reported=set()
         applied, attention = recent_changes(args.repo, read('auto-state.json', {}), owner_state, now,reported=reported)
         (folder / 'owner-state.json').write_text(json.dumps(owner_state, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+        attention += [dict(a,source_outage=True) for a in read('tier-health.json',{}).get('alerts',[])]
         last_run=last_scheduled_run(args.repo)
         from pilot.owner_decisions import base_data
         files, baselines = base_data('HEAD')

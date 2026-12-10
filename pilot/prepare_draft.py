@@ -256,6 +256,13 @@ def main():
     queue, fresh = update_queue(report, baselines, previous, decisions)
     before = json.loads(args.previous_freshness.read_text(encoding='utf-8')) if args.previous_freshness.exists() else {}
     freshness = update_freshness(report, baselines, before, queue['document_revisions'])
+    from pilot.tier_monitor import update as update_tier,render as render_tier
+    tier_path=args.out_dir/'previous-tier-health.json'
+    tier=update_tier(report,baselines,json.loads(tier_path.read_text(encoding='utf-8')) if tier_path.exists() else {})
+    args.out_dir.mkdir(parents=True,exist_ok=True)
+    (args.out_dir/'tier-health.json').write_text(json.dumps(tier,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    (args.out_dir/'tier-health.md').write_text(render_tier(tier),encoding='utf-8')
+    args.report.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     today = date.fromisoformat(report['day']) if report.get('day') else datetime.now(MOSCOW).date()
     details = json.loads((ROOT / 'work/race_details.json').read_text(encoding='utf-8-sig'))
     races = (ROOT / 'work/races.txt').read_text(encoding='utf-8-sig')
@@ -329,7 +336,7 @@ def main():
     (args.out_dir / 'coverage.md').write_text(render_coverage(coverage), encoding='utf-8')
     from pilot.owner_automation import generate
     generate(args.out_dir / 'OWNER-AUTOMATION.md', enabled=args.auto_apply, day=today.isoformat(),
-             saved=dict(queue=queue, coverage=coverage))
+             saved=dict(queue=queue, coverage=coverage,tier_health=tier))
     (args.out_dir / 'quality-history.json').write_text(json.dumps(quality, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (args.out_dir / 'quality-history.md').write_text(render_history(quality), encoding='utf-8')
     (args.out_dir / 'summary.md').write_text(auto_summary + render_summary(report, proposed, args.run_url, queue=queue, blocked=blocked)

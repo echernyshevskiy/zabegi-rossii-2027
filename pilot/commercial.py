@@ -1,0 +1,322 @@
+"""Public course prices: exact identity, stable IDs and explicit tariff periods."""
+from collections import defaultdict
+from datetime import date,datetime
+from functools import partial
+import json,re
+from pathlib import Path
+from urllib.parse import urlsplit,unquote
+from bs4 import BeautifulSoup
+
+CONFIG=Path(__file__).with_name('commercial_sources.json')
+def config():return json.loads(CONFIG.read_text(encoding='utf-8'))
+def text(node):return ' '.join(node.get_text(' ',strip=True).split()) if node else ''
+def key(value):
+    from pilot.check_sources import race_name_key
+    return race_name_key(value)
+
+def course(label,km,baseline,*,sid=None):
+    from work.course_data import is_relay_course
+    slots=[s for s in baseline['slots'] if sid is None or s['id']==sid]
+    if sid is None:
+        exact=[s for s in slots if key(s.get('name',''))==key(label)]
+        slots=exact if exact else [s for s in slots if km is not None and s['km']==km]
+    if len(slots)!=1:return None
+    slot=slots[0]
+    if km is not None and slot['km']!=km:return None
+    if is_relay_course(slot) and not re.search(r'за команду|за эстафету|per team',label,re.I):return None
+    if re.search(r'детск|\bkids?\b',label,re.I) and slot.get('audience')!='kids':return None
+    return slot
+
+def periods(value):
+    """Only fully specified dates. Never infer a year from a price or month."""
+    found=re.findall(r'\b(?:20\d{2}-\d{2}-\d{2}|\d{1,2}[./]\d{1,2}[./]20\d{2})\b',value)
+    if len(found)!=2:raise ValueError('Tariff needs two explicit dates')
+    def day(raw):return date.fromisoformat(raw) if '-' in raw else datetime.strptime(raw.replace('/','.'),'%d.%m.%Y').date()
+    first,last=map(day,found)
+    if first>last:raise ValueError('Inverted tariff period')
+    return first.isoformat(),last.isoformat()
+
+def matrix(page,baseline):
+    """Dated price matrices with individually named course columns."""
+    from pilot.check_sources import price_value
+    observations=[]
+    for table in page.select('table'):
+        rows=table.select('tr')
+        if len(rows)<2:continue
+        headers=[text(n) for n in rows[0].find_all(['th','td'],recursive=False)]
+        mapped=[course(h,None,baseline) for h in headers[1:]]
+        if not mapped or any(s is None for s in mapped):continue
+        if len({s['id'] for s in mapped})!=len(mapped):continue
+        seen=[]
+        for row in rows[1:]:
+            cells=[text(n) for n in row.find_all(['td','th'],recursive=False)]
+            if len(cells)!=len(headers):raise ValueError('Incomplete dated tariff matrix')
+            first,last=periods(cells[0])
+            if last>baseline['dates'][1] or any(first<=end and start<=last for start,end in seen):raise ValueError('Overlapping or out-of-season tariffs')
+            seen.append((first,last))
+            for slot,amount in zip(mapped,cells[1:]):observations.append((slot,price_value(amount),dict(valid_from=first,valid_through=last)))
+    return observations
+
+def price_fields(observations,baseline,*,proof,today=None):
+    from pilot.check_sources import make_field,unavailable_field
+    groups=defaultdict(list)
+    for slot,amount,period in observations:groups[slot['id']].append((slot,amount,period))
+    result=[]
+    for sid,rows in groups.items():
+        current=[row for row in rows if not row[2]]
+        if len({amount for _,amount,_ in current})>1:
+            result.append(dict(unavailable_field('price_rub','Несколько цен для одного ID; вариант комплекта не выбран'),slot_id=sid));continue
+        unique={}
+        for slot,amount,period in rows:unique[(amount,json.dumps(period,sort_keys=True))]=(slot,amount,period)
+        for slot,amount,period in unique.values():
+            result.append(dict(make_field('price_rub',amount,slot.get('price'),proof,slot.get('name') or str(slot['km'])+' км'),slot_id=sid,slot_km=slot['km'],explicit=True,tariff_verified=bool(period),**period))
+    from pilot.price_periods import price_deadline_fields
+    from pilot.check_sources import MOSCOW
+    result=price_deadline_fields(result,baseline,today or datetime.now(MOSCOW).date())
+    return result or [dict(unavailable_field('price_rub','Нет опубликованных однозначных цен дистанций'),not_published=True)]
+
+def parse_rr(data,baseline,*,event):
+    from pilot.check_sources import price_value,show_date,ROAD_LENGTHS
+    page=BeautifulSoup(data,'html.parser')
+    if key(text(page.select_one('#sub-header h1')))!=key(event['title']):raise ValueError('Registration title changed')
+    date_field=show_date(text(page.select_one('.event-date')),baseline)
+    observations=[];states=[]
+    for row in page.select('.distance-registration table.registration tr.info'):
+        label=text(row.select_one('.event-name'));heading=text(row.select_one('td.text-left h4'))
+        if not re.search(r'Бег|Трейл|Run|Trail',heading,re.I) or re.search(r'виртуальн|онлайн|online|пожертв',label,re.I):continue
+        m=re.search(r'(\d+(?:[.,]\d+)?)\s*(км|km|м)\b',heading,re.I)
+        km=float(m[1].replace(',','.'))/(1000 if m[2]=='м' else 1) if m else None
+        km=ROAD_LENGTHS.get(km,km)
+        anchor=row.select_one('.action-button a[href]');code=None
+        if anchor:
+            url=urlsplit(anchor['href']);parts=url.path.strip('/').split('/')
+            if url.hostname not in ('russiarunning.com','reg.russiarunning.com',*event.get('registration_hosts',[])) or url.scheme!='https' or url.username or url.password or len(parts)!=3 or parts[0]!=event['code'] or parts[2].lower()!='register':raise ValueError('Course action belongs to another event')
+            code=unquote(parts[1])
+        rule=event.get('course_map',{}).get(code,{})
+        if rule:
+            if rule['reported_km']!=km or key(rule['name'])!=key(label):continue
+            km=rule.get('km',km)
+        slot=course(label,km,baseline,sid=rule.get('id'))
+        if slot is None:continue
+        cells=row.select('td.text-center');prices=[n for cell in cells if re.search(r'Стоимость|Cost|Price',text(cell.select_one('h4')),re.I) for n in cell.select('span.main-color')]
+        if len(prices)==1:
+            amount=text(prices[0])
+            try:amount=0 if amount.casefold()=='бесплатно' else price_value(amount)
+            except ValueError:continue
+            observations.append((slot,amount,{}))
+        availability=' '.join(text(cell) for cell in cells if re.search(r'Свободных мест|Available',text(cell.select_one('h4')),re.I)).casefold()
+        if anchor and re.search(r'есть места|[1-9]\d*\s*мест',availability):states.append('open')
+    observations+=matrix(page,baseline)
+    fields=price_fields(observations,baseline,proof='Опубликованная стоимость конкретного билета RussiaRunning')
+    # The API remains the primary status reader. HTML only confirms explicit controls.
+    if states:
+        from pilot.check_sources import make_field
+        fields.append(dict(make_field('registration','open',baseline.get('state'),'Есть места и действующая ссылка регистрации дистанции'),explicit=True))
+    return [date_field,*fields]
+
+def parse_myrace(data,baseline,*,event,today=None):
+    from pilot.check_sources import myrace_dates,price_value,make_field
+    from pilot.registration_status import text_status
+    page=BeautifulSoup(data,'html.parser');header=page.select_one('.event-header');titles=header.select('.heading-huge,.heading-medium') if header else []
+    if len(titles)!=1 or key(text(titles[0]))!=key(event['title']):raise ValueError('MyRace identity changed')
+    dates=myrace_dates(text(header.select_one('a.text-large')))
+    if event.get('required_course_text') and not re.search(event['required_course_text'],text(page),re.I):raise ValueError('Explicit course-length binding disappeared')
+    heading=next((h for h in page.select('.event-details__title') if text(h) in ('Активности','Activities')),None)
+    block=heading.find_next_sibling('div') if heading else None
+    if block is None:raise ValueError('Activity table missing')
+    observations=[]
+    for row in block.select('.event-details-amount'):
+        cells=row.find_all('div',recursive=False)
+        if len(cells)!=2:raise ValueError('Malformed activity amount row')
+        label=text(cells[0]);rule=event.get('bindings',{}).get(label)
+        if rule is None:continue
+        slot=course(label,rule['km'],baseline,sid=rule['id'])
+        if slot is None or slot.get('name')!=rule['name']:raise ValueError('Bound course identity changed')
+        try:amount=price_value(text(cells[1]))
+        except ValueError:continue
+        observations.append((slot,amount,{}))
+    observations+=matrix(page,baseline)
+    fields=price_fields(observations,baseline,proof='Именная активность и её опубликованный взнос MyRace')
+    states={text_status(text(n)) for n in page.select('a.push-right,span.push-right,.event-header .badge,.event-status')} - {None}
+    if len(states)==1:
+        from pilot.check_sources import MOSCOW,unavailable_field
+        today=today or datetime.now(MOSCOW).date();state=states.pop()
+        if today.isoformat()>dates[1]:state='closed'
+        if state=='open' and baseline.get('deadline') and today.isoformat()>baseline['deadline']:fields.append(unavailable_field('registration','Открытая регистрация противоречит опубликованному сроку календаря'))
+        else:fields.append(dict(make_field('registration',state,baseline.get('state'),'Явный статус MyRace'),explicit=True))
+    return fields
+
+def parse_rr_api(data,baseline,*,event,companion,now=None):
+    from pilot.check_sources import parse_russiarunning_api,KITS,make_field,unavailable_field
+    from work.course_data import is_relay_course
+    metadata=json.loads(companion)
+    if metadata.get('id')!=event['event_id'] or metadata.get('code')!=event['code']:raise ValueError('Price event identity changed')
+    # This call validates every observed day, course code and reviewed override.
+    api_fields=parse_russiarunning_api(companion,baseline,code=event['code'],course_map=event.get('course_map'),now=now)
+    inventories=[f['observed'] for f in api_fields if f['field']=='course_inventory' and isinstance(f['observed'],list)]
+    if len(inventories)!=1:raise ValueError('Fresh course identity is unavailable')
+    payload=json.loads(data)
+    if not isinstance(payload,list):raise ValueError('Invalid public price response')
+    if any(not isinstance(b,dict) for b in payload):raise ValueError('Malformed price batch')
+    batches=[b for b in payload if b.get('EventId')==metadata['id']]
+    if len(batches)!=1:raise ValueError('Missing or repeated price event')
+    prices=batches[0].get('RacePrices')
+    if not isinstance(prices,list) or any(not isinstance(p,dict) or not isinstance(p.get('RaceId'),str) for p in prices) or len({p.get('RaceId') for p in prices})!=len(prices):raise ValueError('Missing or repeated price course')
+    if any(type(p.get('PriceRuleType')) is not int or p['PriceRuleType'] not in range(8) for p in prices):raise ValueError('Public price rule schema changed')
+    by_id={p['RaceId']:p for p in prices};by_code={r['code']:r for r in metadata['races']}
+    observations=[]
+    def amount(value):
+        if type(value) not in (float,int) or not 0<=value<=100_000_000 or not float(value).is_integer():raise ValueError('Unsupported ruble amount')
+        return int(value)
+    for record in inventories[0]:
+        if record.get('mapping_changed') or record.get('exclude_from_catalogue') or record.get('km') is None:continue
+        row=by_code.get(record['code'])
+        if row is None or KITS.search(row['name']) or row.get('isVirtualRace') is True:continue
+        price=by_id.get(row['id'])
+        if price is None:continue
+        slot=course(record['name'],record['km'],baseline,sid=record.get('catalog_id'))
+        if slot is None:continue
+        # Personal discounts, user-dependent and arbitrary cart rules are not an anonymous public tariff.
+        if price.get('PriceRuleType') not in (0,1,4,5):continue
+        current=amount(price['Price']);periods=[]
+        for period in price.get('PricePeriods') or []:
+            if period.get('RuleType')!=4:continue
+            first,last=(datetime.fromisoformat(period[k].replace('Z','+00:00')) for k in ('FromDate','ToDate'))
+            # Source UI prints inclusive calendar dates. Do not claim a whole day at a midday boundary.
+            if first.time().replace(tzinfo=None)!=datetime.min.time() or last.strftime('%H:%M')!='23:59':continue
+            first,last=first.date().isoformat(),last.date().isoformat()
+            if first>last or last>baseline['dates'][1] or any(first<=p['valid_through'] and p['valid_from']<=last for _,_,p in periods):raise ValueError('Invalid or overlapping dated tariffs')
+            periods.append((slot,amount(period['Price']),dict(valid_from=first,valid_through=last)))
+        if periods:
+            from pilot.check_sources import MOSCOW
+            today=(now or datetime.now(MOSCOW)).astimezone(MOSCOW).date().isoformat()
+            active=[a for _,a,p in periods if p['valid_from']<=today<=p['valid_through']]
+            if active and active!=[current]:raise ValueError('Current price conflicts with dated tariff')
+            observations.extend(periods)
+            if not active:observations.append((slot,current,{}))
+        else:observations.append((slot,current,{}))
+    return [*api_fields,*price_fields(observations,baseline,proof='Публичная цена физлица RussiaRunning; UUID билета проверен свежим описанием события')]
+
+
+def parse_golden(data,baseline,*,event,today=None):
+    from pilot.check_sources import make_field,unavailable_field,MONTHS,MOSCOW
+    from pilot.official_pages import parse_page
+    from pilot.check_sources import SOURCE_REGISTRY
+    from datetime import timedelta
+    fields=parse_page(data,baseline,event=SOURCE_REGISTRY['official_events'][str(baseline['id'])])
+    if not any(f['field']=='date_range' and f.get('decision')!='review' for f in fields):raise ValueError('Organizer season is not confirmed')
+    page=BeautifulSoup(data,'html.parser');body=text(page)
+    parts=re.split(r'Размер регистрационного взноса составляет\s*:',body,maxsplit=1,flags=re.I)
+    if len(parts)!=2:return [*fields,dict(unavailable_field('price_rub','Организатор ещё не опубликовал взносы'),not_published=True)]
+    preceding=parts[0][-700:]
+    dates=re.findall(r'(\d{1,2})\s+('+'|'.join(MONTHS)+r')\s+(20\d{2})',preceding,re.I)
+    if len(dates)<2:raise ValueError('Explicit registration-price window missing')
+    def day(value):return date(int(value[2]),MONTHS.index(value[1].lower())+1,int(value[0]))
+    first,last=day(dates[-2]),day(dates[-1]);today=today or datetime.now(MOSCOW).date()
+    if first>last or last.isoformat()>baseline['dates'][1]:raise ValueError('Registration tariff window conflicts with event')
+    if not first<today<last:return [*fields,dict(unavailable_field('price_rub','Нет действующего опубликованного тарифа на полный день'),not_published=True)]
+    block=re.split(r'При регистрации на Экспо|При наличии свободных|Размер регистрационного взноса для|Заявки на участие',parts[1],maxsplit=1,flags=re.I)[0]
+    observations=[]
+    for match in re.finditer(r'(.+?)\s*[-–—]\s*(\d[\d ]*)\s*руб\.?',block,re.I):
+        label=match[1].strip();amount=int(match[2].replace(' ',''));matches=[rule for rule in event['bindings'] if re.fullmatch(rule['pattern'],label,re.I)]
+        if len(matches)!=1:continue
+        rule=matches[0];slot=course(label,rule['km'],baseline,sid=rule['id'])
+        if slot is None or slot.get('name')!=rule['name']:raise ValueError('Organizer course binding changed')
+        observations.append((slot,amount,dict(valid_from=(first+timedelta(days=1)).isoformat(),valid_through=(last-timedelta(days=1)).isoformat())))
+    fields+=price_fields(observations,baseline,proof='Опубликованный индивидуальный взнос организатора; корпоративный и Экспо-тарифы исключены')
+    if re.search(r'регистрация\s+открыта',body,re.I) and not any(re.search(r'20(?!27)\d{2}',a['href']) for a in page.select('a[href*="register-slot"]')):
+        fields.append(dict(make_field('registration','open',baseline.get('state'),'Явное открытие регистрации организатором в текущем периоде'),explicit=True))
+    return fields
+
+
+def parse_limetime(data,baseline,*,event):
+    from pilot.check_sources import make_field,price_value,ROAD_LENGTHS
+    page=BeautifulSoup(data,'html.parser');blocks=[]
+    for script in page.select('script[type="application/ld+json"]'):
+        value=json.loads(script.get_text())
+        if isinstance(value,dict) and value.get('@type')=='SportsEvent':blocks.append(value)
+    if len(blocks)!=1:raise ValueError('Ambiguous Limetime event')
+    obj=blocks[0]
+    if obj.get('url')!=event['url'] or key(obj.get('name',''))!=key(event['title']) or key(text(page.select_one('h1')))!=key(event['title']):raise ValueError('Limetime identity changed')
+    first=datetime.fromisoformat(obj['startDate']).date()
+    if first.year!=2027 or obj.get('location',{}).get('address',{}).get('addressCountry')!='RU':raise ValueError('Limetime season or place changed')
+    if obj.get('eventAttendanceMode')!='https://schema.org/OfflineEventAttendanceMode' or obj.get('eventStatus')!='https://schema.org/EventScheduled':raise ValueError('Event is no longer scheduled in person')
+    dates=None
+    if obj.get('endDate'):dates=[first.isoformat(),datetime.fromisoformat(obj['endDate']).date().isoformat()]
+    elif baseline['dates'][0]==baseline['dates'][1]:dates=[first.isoformat()]*2
+    observations=[]
+    for node in page.select('li'):
+        label=text(node)
+        if re.search(r'эстафет|сап\b|роллер|ходьба|проживан|пожертв|трансфер',label,re.I):continue
+        match=re.fullmatch(r'(.+?)\s+[—–-]\s+(\d[\d ]*)\s*₽',label)
+        if not match:continue
+        label=match[1];alias=event.get('aliases',{}).get(label)
+        m=re.search(r'(?<!\d)(\d+(?:[.,]\d+)?)\s*(км|м|метров)\b',label,re.I)
+        km=float(m[1].replace(',','.'))/(1000 if m[2]!='км' else 1) if m else None
+        km=alias if alias is not None else ROAD_LENGTHS.get(km,km)
+        slot=course(label,km,baseline)
+        if slot:observations.append((slot,int(match[2].replace(' ','')),{}))
+    observations+=matrix(page,baseline)
+    fields=price_fields(observations,baseline,proof='Именная строка регистрации Limetime; минимум AggregateOffer не распределяется по дистанциям')
+    offer=obj.get('offers',{});state={'https://schema.org/InStock':'open','https://schema.org/SoldOut':'soldout','https://schema.org/OutOfStock':'closed','https://schema.org/PreOrder':'planned'}.get(offer.get('availability'))
+    if state:fields.append(dict(make_field('registration',state,baseline.get('state'),'Явная доступность регистрации конкретного события Limetime'),explicit=True))
+    if dates:fields.append(make_field('date_range',dates,baseline['dates'],'Явная дата конкретного события Limetime'))
+    return fields
+
+
+def parse_toplist_public(data,baseline,*,event):
+    from pilot.check_sources import parse_toplist,unavailable_field
+    fields=parse_toplist(data,baseline,url=event['url'])
+    for field in fields:
+        if field['field']=='price_rub' and type(field.get('observed')) is int and field['observed']>=0 and 'изменение более чем вдвое или смена бесплатного взноса' in field.get('evidence',''):
+            field['decision']='candidate'
+        if field['field']=='price_rub' and field.get('slot_id') is None:
+            matching=[s for s in baseline['slots'] if s['km']==field.get('slot_km')]
+            if len(matching)==1:field['slot_id']=matching[0]['id']
+    if not any(f['field']=='price_rub' for f in fields):fields.append(dict(unavailable_field('price_rub','Площадка ещё не опубликовала однозначные цены для дистанций календаря'),not_published=True))
+    return fields
+
+
+def rr_prices(data,*,event,key,race):
+    from pilot.check_sources import Source
+    payload=json.loads(data);identifier=payload.get('id','')
+    if payload.get('code')!=event['code'] or not re.fullmatch(r'[0-9a-fA-F]{8}-(?:[0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}',identifier):raise ValueError('Invalid price-event identity')
+    return Source(key+'-prices',race,'https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds='+identifier,'application/json',lambda data,baseline:[],(),timeout=25,connect_timeout=10)
+
+def parse_rr_fresh(data,baseline,*,event,companion,now=None):
+    metadata=json.loads(data)
+    return parse_rr_api(companion,baseline,event=dict(event,event_id=metadata['id']),companion=data,now=now)
+
+def definitions(baselines):
+    from pilot.check_sources import Source,SOURCE_REGISTRY
+    from pilot.primary_platforms import route
+    definitions=dict(config()['events'])
+    # Newly admitted platform cards join the same reader without another code PR.
+    for name,baseline in baselines.items():
+        rid=str(baseline['id'])
+        if rid in definitions and definitions[rid]['provider'].startswith('russiarunning'):continue
+        found={r['code']:r for u in baseline.get('links',[]) if u and (r:=route(u)) and r['provider']=='russiarunning'}
+        if len(found)==1:
+            record=next(iter(found.values()));definitions[rid]=dict(provider='russiarunning',code=record['code'],course_map=SOURCE_REGISTRY['platform_events'].get(rid,{}).get('course_map',{}))
+        if rid not in definitions:
+            urls={u.rstrip('/') for u in baseline.get('links',[]) if u and re.fullmatch(r'https://(?:www\.)?toplist\.run/race/[A-Za-z0-9_-]+/?',u)}
+            if len(urls)==1:definitions[rid]=dict(provider='toplist',url=urls.pop())
+    names={str(r['id']):name for name,r in baselines.items()};result=[]
+    for rid,event in definitions.items():
+        if rid not in names:continue
+        provider=event['provider'];key_name=('russiarunning' if provider.startswith('russiarunning') else 'myrace' if provider=='myrace' else 'limetime' if provider=='limetime' else 'toplist' if provider=='toplist' else 'official')+'-commerce-'+rid
+        if provider=='russiarunning':
+            url='https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode='+event['code']
+            paired=partial(rr_prices,event=event,key=key_name,race=names[rid])
+            result.append(Source(key_name,names[rid],url,'application/json',partial(parse_rr_fresh,event=event),('price_rub','registration','course_inventory'),timeout=25,connect_timeout=10,companion=paired))
+        elif provider=='russiarunning_html':
+            result.append(Source(key_name,names[rid],event['url'],'text/html',partial(parse_rr,event=event),('price_rub','registration'),timeout=25,connect_timeout=10))
+        elif provider=='toplist':
+            result.append(Source(key_name,names[rid],event['url'],'text/html',partial(parse_toplist_public,event=event),('price_rub','registration','course_inventory'),timeout=25,connect_timeout=10))
+        elif provider=='limetime':
+            result.append(Source(key_name,names[rid],event['url'],'text/html',partial(parse_limetime,event=event),('price_rub','registration')+(('date_range',) if baselines[names[rid]]['dates'][0]==baselines[names[rid]]['dates'][1] else ()),timeout=25,connect_timeout=10))
+        elif provider=='golden':
+            result.append(Source(key_name,names[rid],event['url'],'text/html',partial(parse_golden,event=event),('price_rub','registration'),timeout=60,connect_timeout=15))
+        else:
+            result.append(Source(key_name,names[rid],event['url'],'text/html',partial(parse_myrace,event=event),('price_rub','registration'),timeout=25,connect_timeout=10))
+    return result

@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><title>Химкинский Лес 2027 “Юбилей”: регистрация и результаты | Toplist</title><style id="vuetify-theme-stylesheet">:root {
+      --v-theme-background: 245,247,248;
+      --v-theme-background-overlay-multiplier: 1;
+      --v-theme-surface: 255,255,255;
+      --v-theme-surface-overlay-multiplier: 1;
+      --v-theme-surface-bright: 255,255,255;
+      --v-theme-surface-bright-overlay-multiplier: 1;
+      --v-theme-surface-light: 238,238,238;
+      --v-theme-surface-light-overlay-multiplier: 1;
+      --v-theme-surface-variant: 66,66,66;
+      --v-theme-surface-variant-overlay-multiplier: 2;
+      --v-theme-on-surface-variant: 238,238,238;
+      --v-theme-primary: 53,94,145;
+      --v-theme-primary-overlay-multiplier: 2;
+      --v-theme-primary-darken-1: 31,85,146;
+      --v-theme-primary-darken-1-overlay-multiplier: 2;
+      --v-theme-secondary: 66,66,66;
+      --v-theme-secondary-overlay-multiplier: 2;
+      --v-theme-secondary-darken-1: 1,135,134;
+      --v-theme-secondary-darken-1-overlay-multiplier: 1;
+      --v-theme-error: 255,82,82;
+      --v-theme-error-overlay-multiplier: 1;
+      --v-theme-info: 33,150,243;
+      --v-theme-info-overlay-multiplier: 1;
+      --v-theme-success: 76,175,80;
+      --v-theme-success-overlay-multiplier: 1;
+      --v-theme-warning: 251,140,0;
+      --v-theme-warning-overlay-multiplier: 1;
+      --v-theme-tlPurple: 181,72,227;
+      --v-theme-tlPurple-overlay-multiplier: 1;
+      --v-theme-typeface: 26,26,26;
+      --v-theme-typeface-overlay-multiplier: 2;
+      --v-theme-secondary-lighten-3: 108,117,125;
+      --v-theme-secondary-lighten-3-overlay-multiplier: 2;
+      --v-theme-secondary-lighten-4: 173,181,189;
+      --v-theme-secondary-lighten-4-overlay-multiplier: 1;
+      --v-theme-on-background: 0,0,0;
+      --v-theme-on-surface: 0,0,0;
+      --v-theme-on-surface-bright: 0,0,0;
+      --v-theme-on-surface-light: 0,0,0;
+      --v-theme-on-primary: 255,255,255;
+      --v-theme-on-primary-darken-1: 255,255,255;
+      --v-theme-on-secondary: 255,255,255;
+      --v-theme-on-secondary-darken-1: 255,255,255;
+      --v-theme-on-error: 255,255,255;
+      --v-theme-on-info: 255,255,255;
+      --v-theme-on-success: 255,255,255;
+      --v-theme-on-warning: 255,255,255;
+      --v-theme-on-tlPurple: 255,255,255;
+      --v-theme-on-typeface: 255,255,255;
+      --v-theme-on-secondary-lighten-3: 255,255,255;
+      --v-theme-on-secondary-lighten-4: 0,0,0;
+      --v-border-color: 0, 0, 0;
+      --v-border-opacity: 0.12;
+      --v-high-emphasis-opacity: 0.87;
+      --v-medium-emphasis-opacity: 0.6;
+      --v-disabled-opacity: 0.6;
+      --v-idle-opacity: 0.04;
+      --v-hover-opacity: 0.04;
+      --v-focus-opacity: 0.12;
+      --v-selected-opacity: 0.08;
+      --v-activated-opacity: 0.12;
+      --v-pressed-opacity: 0.12;
+      --v-dragged-opacity: 0.08;
+      --v-theme-kbd: 238, 238, 238;
+      --v-theme-on-kbd: 0, 0, 0;
+      --v-theme-code: 245, 245, 245;
+      --v-theme-on-code: 0, 0, 0;
+    }
+    .v-theme--light {
+      color-scheme: normal;
+      --v-theme-background: 255,255,255;
+      --v-theme-background-overlay-multiplier: 1;
+      --v-theme-surface: 255,255,255;
+      --v-theme-surface-overlay-multiplier: 1;
+      --v-theme-surface-bright: 255,255,255;
+      --v-theme-surface-bright-overlay-multiplier: 1;
+      --v-theme-surface-light: 238,238,238;
+      --v-theme-surface-light-overlay-multiplier: 1;
+      --v-theme-surface-variant: 66,66,66;
+      --v-theme-surface-variant-overlay-multiplier: 2;
+      --v-theme-on-surface-variant: 238,238,238;
+      --v-theme-primary: 24,103,192;
+      --v-theme-primary-overlay-multiplier: 2;
+      --v-theme-primary-darken-1: 31,85,146;
+      --v-theme-primary-darken-1-overlay-multiplier: 2;
+      --v-theme-secondary: 72,169,166;
+      --v-theme-secondary-overlay-multiplier: 1;
+      --v-theme-secondary-darken-1: 1,135,134;
+      --v-theme-secondary-darken-1-overlay-multiplier: 1;
+      --v-theme-error: 176,0,32;
+      --v-theme-error-overlay-multiplier: 2;
+      --v-theme-info: 33,150,243;
+      --v-theme-info-overlay-multiplier: 1;
+      --v-theme-success: 76,175,80;
+      --v-theme-success-overlay-multiplier: 1;
+      --v-theme-warning: 251,140,0;
+      --v-theme-warning-overlay-multiplier: 1;
+      --v-theme-on-background: 0,0,0;
+      --v-theme-on-surface: 0,0,0;
+      --v-theme-on-surface-bright: 0,0,0;
+      --v-theme-on-surface-light: 0,0,0;
+      --v-theme-on-primary: 255,255,255;
+      --v-theme-on-primary-darken-1: 255,255,255;
+      --v-theme-on-secondary: 255,255,255;
+      --v-theme-on-secondary-darken-1: 255,255,255;
+      --v-theme-on-error: 255,255,255;
+      --v-theme-on-info: 255,255,255;
+      --v-theme-on-success: 255,255,255;
+      --v-theme-on-warning: 255,255,255;
+      --v-border-color: 0, 0, 0;
+      --v-border-opacity: 0.12;
+      --v-high-emphasis-opacity: 0.87;
+      --v-medium-emphasis-opacity: 0.6;
+      --v-disabled-opacity: 0.38;
+      --v-idle-opacity: 0.04;
+      --v-hover-opacity: 0.04;
+      --v-focus-opacity: 0.12;
+      --v-selected-opacity: 0.08;
+      --v-activated-opacity: 0.12;
+      --v-pressed-opacity: 0.12;
+      --v-dragged-opacity: 0.08;
+      --v-theme-kbd: 238, 238, 238;
+      --v-theme-on-kbd: 0, 0, 0;
+      --v-theme-code: 245, 245, 245;
+      --v-theme-on-code: 0, 0, 0;
+    }
+    .v-theme--dark {
+      color-scheme: dark;
+      --v-theme-background: 18,18,18;
+      --v-theme-background-overlay-multiplier: 1;
+      --v-theme-surface: 33,33,33;
+      --v-theme-surface-overlay-multiplier: 1;
+      --v-theme-surface-bright: 204,191,214;
+      --v-theme-surface-bright-overlay-multiplier: 2;
+      --v-theme-surface-light: 66,66,66;
+      --v-theme-surface-light-overlay-multiplier: 1;
+      --v-theme-surface-variant: 200,200,200;
+      --v-theme-surface-variant-overlay-multiplier: 2;
+      --v-theme-on-surface-variant: 0,0,0;
+      --v-theme-primary: 33,150,243;
+      --v-theme-primary-overlay-multiplier: 2;
+      --v-theme-primary-darken-1: 39,124,193;
+      --v-theme-primary-darken-1-overlay-multiplier: 2;
+      --v-theme-secondary: 84,182,178;
+      --v-theme-secondary-overlay-multiplier: 2;
+      --v-theme-secondary-darken-1: 72,169,166;
+      --v-theme-secondary-darken-1-overlay-multiplier: 2;
+      --v-theme-error: 207,102,121;
+      --v-theme-error-overlay-multiplier: 2;
+      --v-theme-info: 33,150,243;
+      --v-theme-info-overlay-multiplier: 2;
+      --v-theme-success: 76,175,80;
+      --v-theme-success-overlay-multiplier: 2;
+      --v-theme-warning: 251,140,0;
+      --v-theme-warning-overlay-multiplier: 2;
+      --v-theme-on-background: 255,255,255;
+      --v-theme-on-surface: 255,255,255;
+      --v-theme-on-surface-bright: 0,0,0;
+      --v-theme-on-surface-light: 255,255,255;
+      --v-theme-on-primary: 255,255,255;
+      --v-theme-on-primary-darken-1: 255,255,255;
+      --v-theme-on-secondary: 255,255,255;
+      --v-theme-on-secondary-darken-1: 255,255,255;
+      --v-theme-on-error: 255,255,255;
+      --v-theme-on-info: 255,255,255;
+      --v-theme-on-success: 255,255,255;
+      --v-theme-on-warning: 255,255,255;
+      --v-border-color: 255, 255, 255;
+      --v-border-opacity: 0.12;
+      --v-high-emphasis-opacity: 1;
+      --v-medium-emphasis-opacity: 0.7;
+      --v-disabled-opacity: 0.5;
+      --v-idle-opacity: 0.1;
+      --v-hover-opacity: 0.04;
+      --v-focus-opacity: 0.12;
+      --v-selected-opacity: 0.08;
+      --v-activated-opacity: 0.12;
+      --v-pressed-opacity: 0.16;
+      --v-dragged-opacity: 0.08;
+      --v-theme-kbd: 66, 66, 66;
+      --v-theme-on-kbd: 255, 255, 255;
+      --v-theme-code: 52, 52, 52;
+      --v-theme-on-code: 204, 204, 204;
+    }
+    .v-theme--toplistTheme {
+      color-scheme: normal;
+      --v-theme-background: 245,247,248;
+      --v-theme-background-overlay-multiplier: 1;
+      --v-theme-surface: 255,255,255;
+      --v-theme-surface-overlay-multiplier: 1;
+      --v-theme-surface-bright: 255,255,255;
+      --v-theme-surface-bright-overlay-multiplier: 1;
+      --v-theme-surface-light: 238,238,238;
+      --v-theme-surface-light-overlay-multiplier: 1;
+      --v-theme-surface-variant: 66,66,66;
+      --v-theme-surface-variant-overlay-multiplier: 2;
+      --v-theme-on-surface-variant: 238,238,238;
+      --v-theme-primary: 53,94,145;
+      --v-theme-primary-overlay-multiplier: 2;
+      --v-theme-primary-darken-1: 31,85,146;
+      --v-theme-primary-darken-1-overlay-multiplier: 2;
+      --v-theme-secondary: 66,66,66;
+      --v-theme-secondary-overlay-multiplier: 2;
+      --v-theme-secondary-darken-1: 1,135,134;
+      --v-theme-secondary-darken-1-overlay-multiplier: 1;
+      --v-theme-error: 255,82,82;
+      --v-theme-error-overlay-multiplier: 1;
+      --v-theme-info: 33,150,243;
+      --v-theme-info-overlay-multiplier: 1;
+      --v-theme-success: 76,175,80;
+      --v-theme-success-overlay-multiplier: 1;
+      --v-theme-warning: 251,140,0;
+      --v-theme-warning-overlay-multiplier: 1;
+      --v-theme-tlPurple: 181,72,227;
+      --v-theme-tlPurple-overlay-multiplier: 1;
+      --v-theme-typeface: 26,26,26;
+      --v-theme-typeface-overlay-multiplier: 2;
+      --v-theme-secondary-lighten-3: 108,117,125;
+      --v-theme-secondary-lighten-3-overlay-multiplier: 2;
+      --v-theme-secondary-lighten-4: 173,181,189;
+      --v-theme-secondary-lighten-4-overlay-multiplier: 1;
+      --v-theme-on-background: 0,0,0;
+      --v-theme-on-surface: 0,0,0;
+      --v-theme-on-surface-bright: 0,0,0;
+      --v-theme-on-surface-light: 0,0,0;
+      --v-theme-on-primary: 255,255,255;
+      --v-theme-on-primary-darken-1: 255,255,255;
+      --v-theme-on-secondary: 255,255,255;
+      --v-theme-on-secondary-darken-1: 255,255,255;
+      --v-theme-on-error: 255,255,255;
+      --v-theme-on-info: 255,255,255;
+      --v-theme-on-success: 255,255,255;
+      --v-theme-on-warning: 255,255,255;
+      --v-theme-on-tlPurple: 255,255,255;
+      --v-theme-on-typeface: 255,255,255;
+      --v-theme-on-secondary-lighten-3: 255,255,255;
+      --v-theme-on-secondary-lighten-4: 0,0,0;
+      --v-border-color: 0, 0, 0;
+      --v-border-opacity: 0.12;
+      --v-high-emphasis-opacity: 0.87;
+      --v-medium-emphasis-opacity: 0.6;
+      --v-disabled-opacity: 0.6;
+      --v-idle-opacity: 0.04;
+      --v-hover-opacity: 0.04;
+      --v-focus-opacity: 0.12;
+      --v-selected-opacity: 0.08;
+      --v-activated-opacity: 0.12;
+      --v-pressed-opacity: 0.12;
+      --v-dragged-opacity: 0.08;
+      --v-theme-kbd: 238, 238, 238;
+      --v-theme-on-kbd: 0, 0, 0;
+      --v-theme-code: 245, 245, 245;
+      --v-theme-on-code: 0, 0, 0;
+    }
+    .bg-background {
+      --v-theme-overlay-multiplier: var(--v-theme-background-overlay-multiplier);
+      background-color: rgb(var(--v-theme-background)) !important;
+      color: rgb(var(--v-theme-on-background)) !important;
+    }
+    .bg-surface {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface)) !important;
+      color: rgb(var(--v-theme-on-surface)) !important;
+    }
+    .bg-surface-bright {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-bright-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface-bright)) !important;
+      color: rgb(var(--v-theme-on-surface-bright)) !important;
+    }
+    .bg-surface-light {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-light-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface-light)) !important;
+      color: rgb(var(--v-theme-on-surface-light)) !important;
+    }
+    .bg-surface-variant {
+      --v-theme-overlay-multiplier: var(--v-theme-surface-variant-overlay-multiplier);
+      background-color: rgb(var(--v-theme-surface-variant)) !important;
+      color: rgb(var(--v-theme-on-surface-variant)) !important;
+    }
+    .bg-primary {
+      --v-theme-overlay-multiplier: var(--v-theme-primary-overlay-multiplier);
+      background-color: rgb(var(--v-theme-primary)) !important;
+      color: rgb(var(--v-theme-on-primary)) !important;
+    }
+    .bg-primary-darken-1 {
+      --v-theme-overlay-multiplier: var(--v-theme-primary-darken-1-overlay-multiplier);
+      background-color: rgb(var(--v-theme-primary-darken-1)) !important;
+      color: rgb(var(--v-theme-on-primary-darken-1)) !important;
+    }
+    .bg-secondary {
+      --v-theme-overlay-multiplier: var(--v-theme-secondary-overlay-multiplier);
+      background-color: rgb(var(--v-theme-secondary)) !important;
+      color: rgb(var(--v-theme-on-secondary)) !important;
+    }
+    .bg-secondary-darken-1 {
+      --v-theme-overlay-multiplier: var(--v-theme-secondary-darken-1-overlay-multiplier);
+      background-color: rgb(var(--v-theme-secondary-darken-1)) !important;
+      color: rgb(var(--v-theme-on-secondary-darken-1)) !important;
+    }
+    .bg-error {
+      --v-theme-overlay-multiplier: var(--v-theme-error-overlay-multiplier);
+      background-color: rgb(var(--v-theme-error)) !important;
+      color: rgb(var(--v-theme-on-error)) !important;
+    }
+    .bg-info {
+      --v-theme-overlay-multiplier: var(--v-theme-info-overlay-multiplier);
+      background-color: rgb(var(--v-theme-info)) !important;
+      color: rgb(var(--v-theme-on-info)) !important;
+    }
+    .bg-success {
+      --v-theme-overlay-multiplier: var(--v-theme-success-overlay-multiplier);
+      background-color: rgb(var(--v-theme-success)) !important;
+      color: rgb(var(--v-theme-on-success)) !important;
+    }
+    .bg-warning {
+      --v-theme-overlay-multiplier: var(--v-theme-warning-overlay-multiplier);
+      background-color: rgb(var(--v-theme-warning)) !important;
+      color: rgb(var(--v-theme-on-warning)) !important;
+    }
+    .bg-tlPurple {
+      --v-theme-overlay-multiplier: var(--v-theme-tlPurple-overlay-multiplier);
+      background-color: rgb(var(--v-theme-tlPurple)) !important;
+      color: rgb(var(--v-theme-on-tlPurple)) !important;
+    }
+    .bg-typeface {
+      --v-theme-overlay-multiplier: var(--v-theme-typeface-overlay-multiplier);
+      background-color: rgb(var(--v-theme-typeface)) !important;
+      color: rgb(var(--v-theme-on-typeface)) !important;
+    }
+    .bg-secondary-lighten-3 {
+      --v-theme-overlay-multiplier: var(--v-theme-secondary-lighten-3-overlay-multiplier);
+      background-color: rgb(var(--v-theme-secondary-lighten-3)) !important;
+      color: rgb(var(--v-theme-on-secondary-lighten-3)) !important;
+    }
+    .bg-secondary-lighten-4 {
+      --v-theme-overlay-multiplier: var(--v-theme-secondary-lighten-4-overlay-multiplier);
+      background-color: rgb(var(--v-theme-secondary-lighten-4)) !important;
+      color: rgb(var(--v-theme-on-secondary-lighten-4)) !important;
+    }
+    .text-background {
+      color: rgb(var(--v-theme-background)) !important;
+    }
+    .border-background {
+      --v-border-color: var(--v-theme-background);
+    }
+    .text-surface {
+      color: rgb(var(--v-theme-surface)) !important;
+    }
+    .border-surface {
+      --v-border-color: var(--v-theme-surface);
+    }
+    .text-surface-bright {
+      color: rgb(var(--v-theme-surface-bright)) !important;
+    }
+    .border-surface-bright {
+      --v-border-color: var(--v-theme-surface-bright);
+    }
+    .text-surface-light {
+      color: rgb(var(--v-theme-surface-light)) !important;
+    }
+    .border-surface-light {
+      --v-border-color: var(--v-theme-surface-light);
+    }
+    .text-surface-variant {
+      color: rgb(var(--v-theme-surface-variant)) !important;
+    }
+    .border-surface-variant {
+      --v-border-color: var(--v-theme-surface-variant);
+    }
+    .on-surface-variant {
+      color: rgb(var(--v-theme-on-surface-variant)) !important;
+    }
+    .text-primary {
+      color: rgb(var(--v-theme-primary)) !important;
+    }
+    .border-primary {
+      --v-border-color: var(--v-theme-primary);
+    }
+    .text-primary-darken-1 {
+      color: rgb(var(--v-theme-primary-darken-1)) !important;
+    }
+    .border-primary-darken-1 {
+      --v-border-color: var(--v-theme-primary-darken-1);
+    }
+    .text-secondary {
+      color: rgb(var(--v-theme-secondary)) !important;
+    }
+    .border-secondary {
+      --v-border-color: var(--v-theme-secondary);
+    }
+    .text-secondary-darken-1 {
+      color: rgb(var(--v-theme-secondary-darken-1)) !important;
+    }
+    .border-secondary-darken-1 {
+      --v-border-color: var(--v-theme-secondary-darken-1);
+    }
+    .text-error {
+      color: rgb(var(--v-theme-error)) !important;
+    }
+    .border-error {
+      --v-border-color: var(--v-theme-error);
+    }
+    .text-info {
+      color: rgb(var(--v-theme-info)) !important;
+    }
+    .border-info {
+      --v-border-color: var(--v-theme-info);
+    }
+    .text-success {
+      color: rgb(var(--v-theme-success)) !important;
+    }
+    .border-success {
+      --v-border-color: var(--v-theme-success);
+    }
+    .text-warning {
+      color: rgb(var(--v-theme-warning)) !important;
+    }
+    .border-warning {
+      --v-border-color: var(--v-theme-warning);
+    }
+    .on-background {
+      color: rgb(var(--v-theme-on-background)) !important;
+    }
+    .on-surface {
+      color: rgb(var(--v-theme-on-surface)) !important;
+    }
+    .on-surface-bright {
+      color: rgb(var(--v-theme-on-surface-bright)) !important;
+    }
+    .on-surface-light {
+      color: rgb(var(--v-theme-on-surface-light)) !important;
+    }
+    .on-primary {
+      color: rgb(var(--v-theme-on-primary)) !important;
+    }
+    .on-primary-darken-1 {
+      color: rgb(var(--v-theme-on-primary-darken-1)) !important;
+    }
+    .on-secondary {
+      color: rgb(var(--v-theme-on-secondary)) !important;
+    }
+    .on-secondary-darken-1 {
+      color: rgb(var(--v-theme-on-secondary-darken-1)) !important;
+    }
+    .on-error {
+      color: rgb(var(--v-theme-on-error)) !important;
+    }
+    .on-info {
+      color: rgb(var(--v-theme-on-info)) !important;
+    }
+    .on-success {
+      color: rgb(var(--v-theme-on-success)) !important;
+    }
+    .on-warning {
+      color: rgb(var(--v-theme-on-warning)) !important;
+    }
+    .text-tlPurple {
+      color: rgb(var(--v-theme-tlPurple)) !important;
+    }
+    .border-tlPurple {
+      --v-border-color: var(--v-theme-tlPurple);
+    }
+    .text-typeface {
+      color: rgb(var(--v-theme-typeface)) !important;
+    }
+    .border-typeface {
+      --v-border-color: var(--v-theme-typeface);
+    }
+    .text-secondary-lighten-3 {
+      color: rgb(var(--v-theme-secondary-lighten-3)) !important;
+    }
+    .border-secondary-lighten-3 {
+      --v-border-color: var(--v-theme-secondary-lighten-3);
+    }
+    .text-secondary-lighten-4 {
+      color: rgb(var(--v-theme-secondary-lighten-4)) !important;
+    }
+    .border-secondary-lighten-4 {
+      --v-border-color: var(--v-theme-secondary-lighten-4);
+    }
+    .on-tlPurple {
+      color: rgb(var(--v-theme-on-tlPurple)) !important;
+    }
+    .on-typeface {
+      color: rgb(var(--v-theme-on-typeface)) !important;
+    }
+    .on-secondary-lighten-3 {
+      color: rgb(var(--v-theme-on-secondary-lighten-3)) !important;
+    }
+    .on-secondary-lighten-4 {
+      color: rgb(var(--v-theme-on-secondary-lighten-4)) !important;
+    }
+</style><link crossorigin="" href="/_nuxt/entry.glnS4RdR.css" rel="stylesheet"/><link crossorigin="" href="/_nuxt/vendor-vuetify.tSFm9pEi.css" rel="stylesheet"/><link crossorigin="" href="/_nuxt/default.MQzAgJ2-.css" rel="stylesheet"/><link crossorigin="" href="/_nuxt/TheDonateForm.CwGUviXs.css" rel="stylesheet"/><link crossorigin="" href="/_nuxt/TheAuthorizationForm.DObpAHNd.css" rel="stylesheet"/><link crossorigin="" href="/_nuxt/DataPickerGender.HTYSUX-Z.css" rel="stylesheet"/><link crossorigin="" href="/_nuxt/DataPickerCommon.6BxMgJJd.css" rel="stylesheet"/><link crossorigin="" href="/_nuxt/AppDatePicker.DN5VJ4uQ.css" rel="stylesheet"/><link crossorigin="" href="/_nuxt/index.Cv_0Sndq.css" rel="stylesheet"/><link crossorigin="" href="/_nuxt/InstanceCard.BmQ8D72t.css" rel="stylesheet"/><link crossorigin="" href="/_nuxt/RaceCard.C7uPJIRn.css" rel="stylesheet"/><link crossorigin="" href="/_nuxt/SlotTransferDialog.CCmz_kfW.css" rel="stylesheet"/><link crossorigin="" href="/_nuxt/PremiumStateCard.CoYgkpKP.css" rel="stylesheet"/><link crossorigin="" href="/_nuxt/vendor-maps.DhsZbnDo.css" rel="stylesheet"/><link as="script" crossorigin="" href="/_nuxt/CsGI3BzJ.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/DpnX4Stz.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/B4JEnwX8.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/BUDjiXlV.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/DKxq4i-U.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/BltVytBo.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/BdESDnCJ.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/LOsA8F9G.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/rqzR_qqa.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/D7BshBiD.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/ByG8OGXO.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/5GRPLafI.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/NfY7UuGl.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/DhMkuL1Z.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/DeitTMz1.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/BANtTGJV.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/Cxu9XpxJ.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/BDx6lZXm.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/C30yMIJw.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/DCPc2JRc.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/moA-6ZqD.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/CQ6Z1A3z.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/BjDX1nV0.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/De-aFbFn.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/Cmu4UWAf.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/Dxy6vGJh.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/BgMW4dMB.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/CesGI1Rw.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/D6-x2Ojb.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/DRvDvCPz.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/WREuKjvK.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/CBz24VGp.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/CI4SBWfK.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/D1AxH2IY.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/BsABD8qR.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/CPFYJN94.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/DHRUhv__.js" rel="modulepreload"/><link as="script" crossorigin="" href="/_nuxt/aHp676z8.js" rel="modulepreload"/><link as="image" href="/_nuxt/logo.BP-4sGD-.svg" rel="prefetch" type="image/svg+xml"/><link as="image" href="/_nuxt/no-avatar.hpDJL1VH.png" rel="prefetch" type="image/png"/><link as="image" href="/_nuxt/item-default.BTSokftG.jpg" rel="prefetch" type="image/jpeg"/><link href="/manifest.webmanifest" rel="manifest"/><link href="/img/icons/apple-touch-icon.png" rel="apple-touch-icon"/><link href="/img/icons/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/><link href="/img/icons/favicon-16x16.png" rel="icon" sizes="16x16" type="image/png"/><link color="#B548E3" href="/img/icons/safari-pinned-tab.svg" rel="mask-icon"/><meta content="#B548E3" name="theme-color"/><meta content="yes" name="apple-mobile-web-app-capable"/><meta content="yes" name="mobile-web-app-capable"/><meta content="black-translucent" name="apple-mobile-web-app-status-bar-style"/><meta content="Трейлраннинг старт в Химки 11 апреля 2027 г.. дистанция 1.1 км, набор 10 м. Регистрация, участники и результаты." name="description"/><meta content="Toplist" property="og:site_name"/><meta content="website" property="og:type"/><meta content="Химкинский Лес 2027 “Юбилей”: регистрация и результаты" property="og:title"/><meta content="Трейлраннинг старт в Химки 11 апреля 2027 г.. дистанция 1.1 км, набор 10 м. Регистрация, участники и результаты." property="og:description"/><meta content="https://toplist.run/api/race/image/6f195813620174da00dba1aad283af8b.jpeg" property="og:image"/><meta content="summary_large_image" name="twitter:card"/><meta content="Химкинский Лес 2027 “Юбилей”: регистрация и результаты" name="twitter:title"/><meta content="Трейлраннинг старт в Химки 11 апреля 2027 г.. дистанция 1.1 км, набор 10 м. Регистрация, участники и результаты." name="twitter:description"/><meta content="https://toplist.run/api/race/image/6f195813620174da00dba1aad283af8b.jpeg" name="twitter:image"/><meta content="index, follow" name="robots"/><meta content="https://toplist.run/race/khimkinskii-les-2027-yubilei-2027" property="og:url"/><link href="https://toplist.run/race/khimkinskii-les-2027-yubilei-2027" rel="canonical"/><script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"Химкинский Лес 2027 “Юбилей”","description":"Трейлраннинг старт в Химки 11 апреля 2027 г.. дистанция 1.1 км, набор 10 м. Регистрация, участники и результаты.","startDate":"2027-04-11","endDate":"2027-04-11","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","eventStatus":"https://schema.org/EventScheduled","image":["https://toplist.run/api/race/image/6f195813620174da00dba1aad283af8b.jpeg"],"location":{"@type":"Place","name":"г. Химки Химки, Московская область, Новосходненское шоссе, вл. 1  (микрорайон Планерное)  \r\nКоординаты: 55.922003, 37.365410","address":"г. Химки Химки, Московская область, Новосходненское шоссе, вл. 1  (микрорайон Планерное)  \r\nКоординаты: 55.922003, 37.365410"},"organizer":{"@type":"Organization","name":"Dream trail"},"url":"https://toplist.run/race/khimkinskii-les-2027-yubilei-2027"}</script></head><body><noscript data-hid="yandex-metrika-noscript"><div><img alt="" src="https://mc.yandex.ru/watch/43997684" style="position:absolute; left:-9999px;"/></div></noscript><div id="__nuxt"><div class="v-application v-theme--toplistTheme v-layout v-layout--full-height v-locale--is-ltr" data-v-ab29b3eb="" style=""><div class="v-application__wrap"><!--[--><div data-v-ab29b3eb="" id="top"></div><!-- --><!-- --><main class="v-main app__main app__main--mobile-nav-offset" data-v-ab29b3eb="" style="--v-layout-left:0px;--v-layout-right:0px;--v-layout-top:0px;--v-layout-bottom:0px;transition:none !important;"><!--[--><div class="app__content" data-v-ab29b3eb=""><!--[--><!--[--><div class="tl-page race-page" data-v-4d41cf26="" data-v-f6c981f6=""><div class="v-container v-locale--is-ltr tl-page__container" data-v-f6c981f6="" style=""><span data-v-f6c981f6=""></span><!-- --><!--[--><!--]--><!--[--><!--[--><div class="v-card v-theme--toplistTheme v-card--density-default v-card--variant-elevated app-card app-card_with-footer app-race-card app-race-card_race-page app-race-card_with-cover" data-v-5573ff0e="" data-v-80faa081="" style=""><!-- --><div class="v-card__loader"><div aria-hidden="true" aria-valuemax="100" aria-valuemin="0" class="v-progress-linear v-theme--toplistTheme v-locale--is-ltr" role="progressbar" style="top:0;height:0;--v-progress-linear-height:2px;"><!-- --><div class="v-progress-linear__background" style="opacity:NaN;"></div><div class="v-progress-linear__buffer" style="opacity:NaN;width:0%;"></div><div class="v-progress-linear__indeterminate"><!--[--><div class="v-progress-linear__indeterminate long" style=""></div><div class="v-progress-linear__indeterminate short" style=""></div><!--]--></div><!-- --></div></div><!-- --><!-- --><!--[--><!-- --><!--[--><div class="app-card__header" data-v-80faa081=""><!--[--><div class="app-race-card__hero" data-v-5573ff0e=""><div class="v-responsive v-img v-img--booting" data-v-5573ff0e="" style="min-height:127px;"><div class="v-responsive__sizer" style="padding-bottom:37.13450292397661%;"></div><!--[--><!--[--><!-- --><!-- --><!-- --><!-- --><!-- --><!--]--><!--]--><!-- --></div><!-- --></div><!--]--></div><div class="app-card__primary" data-v-80faa081=""><!-- --><!--[--><!--[--><div class="app-race-card__grid app-race-card__grid_has-buttons app-race-card__grid_button-pair" data-v-5573ff0e=""><div class="app-race-card__primary__header" data-v-5573ff0e=""><div class="app-race-card__primary__header__title" data-v-5573ff0e=""><div data-v-5573ff0e=""><a aria-current="page" class="app-race-card__title-link_active router-link-exact-active app-race-card__title-link" data-v-5573ff0e="" href="/race/khimkinskii-les-2027-yubilei-2027">Химкинский Лес 2027 “Юбилей”</a><div data-v-5573ff0e=""><!-- --></div></div></div><div class="app-race-card__trophy" data-v-5573ff0e=""><!-- --><!--[--><!--[--><div aria-describedby="v-tooltip-v-0-0-0" class="v-responsive v-img v-img--booting" data-v-5573ff0e="" style="width:28px;height:28px;"><div class="v-responsive__sizer" style=""></div><!--[--><!--[--><!-- --><!-- --><!-- --><!-- --><!-- --><!--]--><!--]--><!-- --></div><!--]--><!-- --><!--]--><!-- --></div></div><div class="app-race-card__primary__logo" data-v-5573ff0e=""><div class="v-responsive v-img v-img--booting" data-v-5573ff0e="" style="background-position:left top;"><div class="v-responsive__sizer" style=""></div><!--[--><!--[--><!-- --><!-- --><!-- --><!-- --><!-- --><!--]--><!--]--><!-- --></div></div><div class="v-col app-race-card__primary__content__column" data-v-5573ff0e="" style=""><div class="app-race-card__primary__content__meta-row" data-v-5573ff0e=""><div class="app-race-card__date-stack" data-v-5573ff0e=""><div class="app-race-card__date-row" data-v-5573ff0e=""><div class="app-race-card__secondary__date" data-v-5573ff0e=""><div class="app-race-card__secondary__date__day" data-v-5573ff0e="">11</div><div class="app-race-card__secondary__date__month-year" data-v-5573ff0e=""><div data-v-5573ff0e=""> апреля</div><div data-v-5573ff0e="">2027</div></div></div><!-- --></div><!-- --></div><div class="app-race-card__primary__content__meta-column" data-v-5573ff0e=""><div class="app-race-card__primary__content__place" data-v-5573ff0e="">Химки</div><div class="app-race-card__primary__content__sport" data-v-5573ff0e="">трейлраннинг</div></div></div><!-- --></div><div class="app-race-card__protocols" data-v-5573ff0e=""><div class="app-race-card__secondary__distances" data-v-5573ff0e=""><!--[--><div class="c-pointer app-race-card__secondary__distances__item__registration app-race-card__secondary__distances__item c-pointer" data-v-5573ff0e=""><div class="app-race-card__secondary__distances__item__top" data-v-5573ff0e=""> km </div><div class="app-race-card__secondary__distances__item__bottom" data-v-5573ff0e="">1.1</div></div><div class="c-pointer app-race-card__secondary__distances__item__registration app-race-card__secondary__distances__item c-pointer" data-v-5573ff0e=""><div class="app-race-card__secondary__distances__item__top" data-v-5573ff0e=""> km </div><div class="app-race-card__secondary__distances__item__bottom" data-v-5573ff0e="">7.8</div></div><div class="c-pointer app-race-card__secondary__distances__item__registration app-race-card__secondary__distances__item c-pointer" data-v-5573ff0e=""><div class="app-race-card__secondary__distances__item__top" data-v-5573ff0e=""> km </div><div class="app-race-card__secondary__distances__item__bottom" data-v-5573ff0e="">13</div></div><div class="c-pointer app-race-card__secondary__distances__item__registration app-race-card__secondary__distances__item c-pointer" data-v-5573ff0e=""><div class="app-race-card__secondary__distances__item__top" data-v-5573ff0e=""> km </div><div class="app-race-card__secondary__distances__item__bottom" data-v-5573ff0e="">27</div></div><!--]--></div></div><!-- --><div class="app-race-card__primary__buttons app-race-card__primary__buttons_pair" data-v-5573ff0e=""><a class="v-btn v-theme--toplistTheme text-primary v-btn--density-default v-btn--size-default v-btn--variant-outlined app-race-card__button app-race-card__button_outline app-race-card__participant-list" data-v-5573ff0e="" href="/race/13932/registered" style=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!-- --><span class="v-btn__content" data-no-activator=""><!--[--><!--[--> Список участников <!--]--><!--]--></span><!-- --><!-- --></a><a class="v-btn v-theme--toplistTheme bg-primary v-btn--density-default v-btn--size-default v-btn--variant-flat app-race-card__button app-race-card__button_primary" data-v-5573ff0e="" href="/registration/13932" style=""><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!-- --><span class="v-btn__content" data-no-activator=""><!--[--><!--[--> Регистрация <!--]--><!--]--></span><!-- --><!-- --></a></div></div><!--]--><!--]--></div><div class="app-card__secondary app-card__secondary_divided" data-v-80faa081=""><div class="app-rate-card__secondary__summary" data-v-80faa081=""><!--[--><div class="app-race-card__footer-actions" data-v-5573ff0e=""><!--[--><!--[--><button aria-describedby="v-tooltip-v-0-0-3" aria-label="В план" aria-pressed="false" class="v-btn v-btn--icon v-theme--toplistTheme text-secondary-lighten-3 v-btn--density-default v-btn--size-default v-btn--variant-text app-race-card__plan-action" data-v-5573ff0e="" style="height:30px;width:30px;" type="button"><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!-- --><span class="v-btn__content" data-no-activator=""><!--[--><!--[--><i aria-hidden="true" class="mdi-bookmark-outline mdi v-icon notranslate v-theme--toplistTheme" data-v-5573ff0e="" style="font-size:18px;height:18px;width:18px;"></i><!--]--><!--]--></span><!-- --><!-- --></button><!--]--><!-- --><!--]--><!-- --></div><!--]--><div class="app-card-social-group" data-v-80faa081=""><div class="app-social-count-item type__likes ml-2" data-v-80faa081="" data-v-cd0649b5=""><!--[--><!--[--><div class="app-social-count-item__inner d-flex align-center" data-v-cd0649b5=""><div class="app-social-count-item__icon c-pointer" data-v-cd0649b5=""><span class="app-social-count-item__icon-svg" data-v-cd0649b5="" style="--icon-url:url(&quot;data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23000'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3e%3cpath%20d='M19.5%2012.572l-7.5%207.428l-7.5%20-7.428a5%205%200%201%201%207.5%20-6.566a5%205%200%201%201%207.5%206.572'/%3e%3c/svg%3e&quot;);"></span></div><!--[--><div aria-controls="v-menu-v-0-0-5" aria-expanded="false" aria-haspopup="menu" class="app-social-count-item__number c-pointer" data-v-cd0649b5="">2</div><!--]--></div><!--]--><!-- --><!--]--></div><div class="app-social-count-item ml-2" data-v-73af63cd="" data-v-80faa081=""><div class="app-social-count-item__inner" data-v-73af63cd=""><div class="app-social-count-item__icon" data-v-73af63cd=""><span class="app-social-count-item__icon-svg" data-v-73af63cd="" style="--icon-url:url(&quot;data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23000'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3e%3cpath%20d='M3%2020l1.3%20-3.9a9%208%200%201%201%203.4%202.9l-4.7%201'/%3e%3c/svg%3e&quot;);"></span></div><div class="app-social-count-item__number" data-v-73af63cd="">0</div></div></div><div class="app-social-count-item app-social-count-item_views ml-2" data-v-7436b682="" data-v-80faa081=""><div class="app-social-count-item__inner" data-v-7436b682=""><div class="app-social-count-item__icon" data-v-7436b682=""><span class="app-social-count-item__icon-svg" data-v-7436b682="" style="--icon-url:url(&quot;data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23000'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3e%3cpath%20d='M10%2012a2%202%200%201%200%204%200a2%202%200%200%200%20-4%200'/%3e%3cpath%20d='M21%2012c-2.4%204%20-5.4%206%20-9%206c-3.6%200%20-6.6%20-2%20-9%20-6c2.4%20-4%205.4%20-6%209%20-6c3.6%200%206.6%202%209%206'/%3e%3c/svg%3e&quot;);"></span></div><div class="app-social-count-item__number pr-0" data-v-7436b682="">5,5к</div></div></div><!--[--><!-- --><button aria-label="Поделиться мероприятием" class="app-social-count-item app-race-card__share-action" data-v-5573ff0e="" type="button"><span class="app-social-count-item__inner" data-v-5573ff0e=""><span class="app-social-count-item__icon" data-v-5573ff0e=""><span class="app-social-count-item__icon-svg" data-v-5573ff0e="" style="--icon-url:url(&quot;data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%20fill='none'%20stroke='%23000'%20stroke-width='2'%20stroke-linecap='round'%20stroke-linejoin='round'%3e%3cpath%20d='M8%209h-1a2%202%200%200%200%20-2%202v8a2%202%200%200%200%202%202h10a2%202%200%200%200%202%20-2v-8a2%202%200%200%200%20-2%20-2h-1'/%3e%3cpath%20d='M12%2014v-11'/%3e%3cpath%20d='M9%206l3%20-3l3%203'/%3e%3c/svg%3e&quot;);"></span></span></span></button><!--]--></div></div><!--[--><!--]--></div><!-- --><!--]--><!--]--><!-- --><!--[--><!-- --><span class="v-card__underlay"></span><!--]--></div><!--[--><!-- --><!-- --><!--]--><!--]--><!-- --><div class="race-info-section" data-v-4d41cf26="" id="info"><div class="v-card v-theme--toplistTheme v-card--density-default v-card--variant-elevated race-card" data-v-4d41cf26="" style=""><!-- --><div class="v-card__loader"><div aria-hidden="true" aria-valuemax="100" aria-valuemin="0" class="v-progress-linear v-theme--toplistTheme v-locale--is-ltr" role="progressbar" style="top:0;height:0;--v-progress-linear-height:2px;"><!-- --><div class="v-progress-linear__background" style="opacity:NaN;"></div><div class="v-progress-linear__buffer" style="opacity:NaN;width:0%;"></div><div class="v-progress-linear__indeterminate"><!--[--><div class="v-progress-linear__indeterminate long" style=""></div><div class="v-progress-linear__indeterminate short" style=""></div><!--]--></div><!-- --></div></div><!-- --><!-- --><!--[--><div class="v-card-title" data-v-4d41cf26="" style=""> Общая информация </div><div class="v-card-text" data-v-4d41cf26="" style=""><div class="race--info" data-v-4d41cf26=""><div data-v-4d41cf26=""><p>DREAM TRAIL трейл-кросс ХИМКИНСКИЙ ЛЕС<br/>Десятый ВЕСЕННИЙ Химкинский трейл-кросс.</p>
+<p>Просим обратить внимание!
+10.04.2026 в 20:00 выложены обновленные (актуальные) треки дистанций!</p>
+</div></div><div class="race-card__fields" data-v-4d41cf26=""><div class="race-card__field" data-v-4d41cf26=""><div class="race-card__label" data-v-4d41cf26=""> Где </div><button class="race-card__value race-card__link race-card__venue-toggle" data-v-4d41cf26="" type="button">Химки, Московская область, Новосходненское шоссе, вл. 1  (микрорайон Планерное)
+Координаты: 55.922003, 37.365410</button><!-- --></div><div class="race-card__field" data-v-4d41cf26=""><div class="race-card__label" data-v-4d41cf26=""> Когда </div><div class="race-card__value" data-v-4d41cf26="">11 апреля 2027</div></div><div class="race-card__field" data-v-4d41cf26=""><div class="race-card__label" data-v-4d41cf26=""> Организатор </div><div class="race-card__value race-card__link" data-v-4d41cf26="">Dream trail</div></div></div></div><!--]--><!-- --><!--[--><!-- --><span class="v-card__underlay"></span><!--]--></div><div class="v-card v-theme--toplistTheme v-card--density-default v-card--variant-elevated race-card" data-v-4d41cf26="" style=""><!-- --><div class="v-card__loader"><div aria-hidden="true" aria-valuemax="100" aria-valuemin="0" class="v-progress-linear v-theme--toplistTheme v-locale--is-ltr" role="progressbar" style="top:0;height:0;--v-progress-linear-height:2px;"><!-- --><div class="v-progress-linear__background" style="opacity:NaN;"></div><div class="v-progress-linear__buffer" style="opacity:NaN;width:0%;"></div><div class="v-progress-linear__indeterminate"><!--[--><div class="v-progress-linear__indeterminate long" style=""></div><div class="v-progress-linear__indeterminate short" style=""></div><!--]--></div><!-- --></div></div><!-- --><!-- --><!--[--><div class="v-card-title" data-v-4d41cf26="" style=""> Документы </div><div class="v-card-text" data-v-4d41cf26="" style=""><div class="text-justify d-flex" data-v-4d41cf26=""><div data-v-4d41cf26=""><i aria-hidden="true" class="mdi-file-document-outline mdi v-icon notranslate v-theme--toplistTheme v-icon--size-default pr-2" data-v-4d41cf26="" style=""></i><a data-v-4d41cf26="" href="https://disk.yandex.ru/i/BGo_dWHuBcAGjQ" target="_blank">Положение о мероприятии</a></div></div></div><!--]--><!-- --><!--[--><!-- --><span class="v-card__underlay"></span><!--]--></div><div class="v-card v-theme--toplistTheme v-card--density-default v-card--variant-elevated race-card" data-v-4d41cf26="" style=""><!-- --><div class="v-card__loader"><div aria-hidden="true" aria-valuemax="100" aria-valuemin="0" class="v-progress-linear v-theme--toplistTheme v-locale--is-ltr" role="progressbar" style="top:0;height:0;--v-progress-linear-height:2px;"><!-- --><div class="v-progress-linear__background" style="opacity:NaN;"></div><div class="v-progress-linear__buffer" style="opacity:NaN;width:0%;"></div><div class="v-progress-linear__indeterminate"><!--[--><div class="v-progress-linear__indeterminate long" style=""></div><div class="v-progress-linear__indeterminate short" style=""></div><!--]--></div><!-- --></div></div><!-- --><!-- --><!--[--><div class="v-card-title" data-v-4d41cf26="" style=""> Программа соревнований </div><div class="v-card-text" data-v-4d41cf26="" style=""><div class="race-program-content" data-v-4d41cf26=""><p><strong>11 апреля, воскресенье</strong> </p>
+<ul>
+<li>09:00-11:00 Выдача стартовых номеров </li>
+<li>10:50 Детская разминка</li>
+<li>11:00 Старт детского забега</li>
+<li>11:20 Награждение детского забега</li>
+<li>11:30 Разминка для общего старта</li>
+<li>12:00 Открытие соревнований и дистанций </li>
+<li>≈14:00 Награждение дистанции XS</li>
+<li>≈15:00 Награждение дистанции S</li>
+<li>≈16-00 Награждение дистанции М</li>
+<li>17-30 Закрытие соревнований</li>
+</ul>
+<div class="race--program--video"><iframe allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen="" frameborder="0" height="315" src="https://www.youtube.com/embed/TQirowf3FMg?si=9j505jFeL7Wev4Yk&amp;controls=0" title="YouTube video player" width="100%"></iframe></div></div></div><!--]--><!-- --><!--[--><!-- --><span class="v-card__underlay"></span><!--]--></div><!-- --></div><div class="race-distances-section" data-v-4d41cf26="" id="distances"><h2 class="race-section-title" data-v-4d41cf26=""> Дистанции </h2><div class="race-distances-section__list" data-v-4d41cf26=""><!--[--><div class="v-card v-theme--toplistTheme v-card--density-default v-card--variant-elevated race-card race-distance-card" data-v-4d41cf26="" style=""><!-- --><div class="v-card__loader"><div aria-hidden="true" aria-valuemax="100" aria-valuemin="0" class="v-progress-linear v-theme--toplistTheme v-locale--is-ltr" role="progressbar" style="top:0;height:0;--v-progress-linear-height:2px;"><!-- --><div class="v-progress-linear__background" style="opacity:NaN;"></div><div class="v-progress-linear__buffer" style="opacity:NaN;width:0%;"></div><div class="v-progress-linear__indeterminate"><!--[--><div class="v-progress-linear__indeterminate long" style=""></div><div class="v-progress-linear__indeterminate short" style=""></div><!--]--></div><!-- --></div></div><!-- --><!-- --><!--[--><div class="race-distance-card__heading race-distance-card__heading--with-icon" data-v-4d41cf26=""><span aria-hidden="true" class="race-distance-card__title-icon" data-v-4d41cf26=""><svg class="icon icon-tabler icons-tabler-outline icon-tabler-run" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 0h24v24H0z" fill="none" stroke="none"></path>
+<path d="M11.007 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path>
+<path d="M4 17l5 1l.75 -1.5"></path>
+<path d="M15 21v-4l-4 -3l1 -6"></path>
+<path d="M7 12v-3l5 -1l3 3l3 1"></path>
+</svg>
+</span><div class="race-distance-card__heading-content" data-v-4d41cf26=""><div class="v-card-title race-distance-card__title" data-v-4d41cf26="" style=""><span data-v-4d41cf26="">1.1 км / +10 м</span></div><div class="v-card-subtitle race-distance-card__meta" data-v-4d41cf26="" style=""><span data-v-4d41cf26="">11 апреля 2027</span><span class="race-distance-card__meta-separator" data-v-4d41cf26="">·</span><span data-v-4d41cf26="">трейлраннинг</span></div></div></div><div class="distance-name-cost" data-v-4d41cf26=""><div class="distance-registration-card" data-v-4d41cf26=""><div class="race-distance-slots-progress-block race-distance-slots-progress-block--active race-distance-card__slots-progress" data-v-4bac4de6="" data-v-4d41cf26=""><div class="race-distance-slots-progress-block__caption" data-v-4bac4de6=""> Доступно мест </div><div class="race-distance-slots-progress-row" data-v-4bac4de6=""><div class="race-distance-slots-progress-row__progress" data-v-4bac4de6=""><div class="race-distance-slots-progress" data-v-4bac4de6=""><div aria-hidden="false" aria-label="Места есть" aria-valuemax="100" aria-valuemin="0" aria-valuenow="84" class="v-progress-linear v-progress-linear--rounded v-progress-linear--rounded v-theme--toplistTheme v-locale--is-ltr" data-v-4bac4de6="" role="img" style="top:0;height:24px;--v-progress-linear-height:24px;"><!-- --><div class="v-progress-linear__background" style="opacity:NaN;"></div><div class="v-progress-linear__buffer" style="opacity:NaN;width:0%;"></div><div class="v-progress-linear__determinate" style="width:84%;"></div><!-- --></div><div class="race-distance-slots-progress__content" data-v-4bac4de6=""><div class="race-distance-slots-progress__status" data-v-4bac4de6="">Места есть</div></div></div></div><!--[--><!--]--></div></div><div class="distance-registration-card__header" data-v-4d41cf26=""><div class="distance-registration-card__info" data-v-4d41cf26=""><div class="distance-registration-card__label" data-v-4d41cf26=""> Стоимость участия </div><div class="distance-registration-card__price" data-v-4d41cf26="">1500 ₽</div><div class="distance-price-notice" data-v-4d41cf26=""><div class="distance-price-notice__item" data-v-4d41cf26=""> С 15.03 — <span data-v-4d41cf26="">2000 ₽</span></div><!-- --></div><div class="distance-registration-card__availability distance-registration-card__availability--hidden" data-v-4d41cf26=""><i aria-hidden="true" class="mdi-check mdi v-icon notranslate v-theme--toplistTheme" data-v-4d41cf26="" style="font-size:14px;height:14px;width:14px;"></i> места есть</div></div><div aria-hidden="true" class="distance-registration-card__divider" data-v-4d41cf26=""></div><button class="v-btn v-btn--elevated v-theme--toplistTheme bg-tlPurple v-btn--density-default v-btn--size-default v-btn--variant-elevated distance-registration-card__button" data-v-4d41cf26="" style="" type="button"><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!-- --><span class="v-btn__content" data-no-activator=""><!--[--><!--[--> Регистрация <!--]--><!--]--></span><!-- --><!-- --></button></div></div></div><!-- --><!-- --><!--]--><!-- --><!--[--><!-- --><span class="v-card__underlay"></span><!--]--></div><div class="v-card v-theme--toplistTheme v-card--density-default v-card--variant-elevated race-card race-distance-card" data-v-4d41cf26="" style=""><!-- --><div class="v-card__loader"><div aria-hidden="true" aria-valuemax="100" aria-valuemin="0" class="v-progress-linear v-theme--toplistTheme v-locale--is-ltr" role="progressbar" style="top:0;height:0;--v-progress-linear-height:2px;"><!-- --><div class="v-progress-linear__background" style="opacity:NaN;"></div><div class="v-progress-linear__buffer" style="opacity:NaN;width:0%;"></div><div class="v-progress-linear__indeterminate"><!--[--><div class="v-progress-linear__indeterminate long" style=""></div><div class="v-progress-linear__indeterminate short" style=""></div><!--]--></div><!-- --></div></div><!-- --><!-- --><!--[--><div class="race-distance-card__heading race-distance-card__heading--with-icon" data-v-4d41cf26=""><span aria-hidden="true" class="race-distance-card__title-icon" data-v-4d41cf26=""><svg class="icon icon-tabler icons-tabler-outline icon-tabler-run" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 0h24v24H0z" fill="none" stroke="none"></path>
+<path d="M11.007 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path>
+<path d="M4 17l5 1l.75 -1.5"></path>
+<path d="M15 21v-4l-4 -3l1 -6"></path>
+<path d="M7 12v-3l5 -1l3 3l3 1"></path>
+</svg>
+</span><div class="race-distance-card__heading-content" data-v-4d41cf26=""><div class="v-card-title race-distance-card__title" data-v-4d41cf26="" style=""><span data-v-4d41cf26="">7.8 км / +145 м</span></div><div class="v-card-subtitle race-distance-card__meta" data-v-4d41cf26="" style=""><span data-v-4d41cf26="">11 апреля 2027</span><span class="race-distance-card__meta-separator" data-v-4d41cf26="">·</span><span data-v-4d41cf26="">трейлраннинг</span></div></div></div><div class="distance-name-cost" data-v-4d41cf26=""><div class="distance-registration-card" data-v-4d41cf26=""><div class="race-distance-slots-progress-block race-distance-slots-progress-block--active race-distance-card__slots-progress" data-v-4bac4de6="" data-v-4d41cf26=""><div class="race-distance-slots-progress-block__caption" data-v-4bac4de6=""> Доступно мест </div><div class="race-distance-slots-progress-row" data-v-4bac4de6=""><div class="race-distance-slots-progress-row__progress" data-v-4bac4de6=""><div class="race-distance-slots-progress" data-v-4bac4de6=""><div aria-hidden="false" aria-label="Места есть" aria-valuemax="100" aria-valuemin="0" aria-valuenow="84" class="v-progress-linear v-progress-linear--rounded v-progress-linear--rounded v-theme--toplistTheme v-locale--is-ltr" data-v-4bac4de6="" role="img" style="top:0;height:24px;--v-progress-linear-height:24px;"><!-- --><div class="v-progress-linear__background" style="opacity:NaN;"></div><div class="v-progress-linear__buffer" style="opacity:NaN;width:0%;"></div><div class="v-progress-linear__determinate" style="width:84%;"></div><!-- --></div><div class="race-distance-slots-progress__content" data-v-4bac4de6=""><div class="race-distance-slots-progress__status" data-v-4bac4de6="">Места есть</div></div></div></div><!--[--><!--]--></div></div><div class="distance-registration-card__header" data-v-4d41cf26=""><div class="distance-registration-card__info" data-v-4d41cf26=""><div class="distance-registration-card__label" data-v-4d41cf26=""> Стоимость участия </div><div class="distance-registration-card__price" data-v-4d41cf26="">3000 ₽</div><div class="distance-price-notice" data-v-4d41cf26=""><div class="distance-price-notice__item" data-v-4d41cf26=""> С 15.03 — <span data-v-4d41cf26="">4000 ₽</span></div><!-- --></div><div class="distance-registration-card__availability distance-registration-card__availability--hidden" data-v-4d41cf26=""><i aria-hidden="true" class="mdi-check mdi v-icon notranslate v-theme--toplistTheme" data-v-4d41cf26="" style="font-size:14px;height:14px;width:14px;"></i> места есть</div></div><div aria-hidden="true" class="distance-registration-card__divider" data-v-4d41cf26=""></div><button class="v-btn v-btn--elevated v-theme--toplistTheme bg-tlPurple v-btn--density-default v-btn--size-default v-btn--variant-elevated distance-registration-card__button" data-v-4d41cf26="" style="" type="button"><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!-- --><span class="v-btn__content" data-no-activator=""><!--[--><!--[--> Регистрация <!--]--><!--]--></span><!-- --><!-- --></button></div></div></div><div class="v-card-text race-distance-card__map" data-v-4d41cf26="" style=""><div aria-label="Режим карты маршрута" class="race-distance-card__map-mode-tabs" data-v-4d41cf26="" role="tablist"><button aria-selected="true" class="race-distance-card__map-mode-tab race-distance-card__map-mode-tab_active" data-v-4d41cf26="" role="tab" type="button"> Карта </button><button aria-selected="false" class="race-distance-card__map-mode-tab race-distance-card__map-mode-tab_3d race-distance-card__map-mode-tab_locked" data-v-4d41cf26="" role="tab" type="button"><i aria-hidden="true" class="mdi-lock-outline mdi v-icon notranslate v-theme--toplistTheme" data-v-4d41cf26="" style="font-size:12px;height:12px;width:12px;"></i> 3D </button></div><div class="race-distance-card__map-shell" data-v-4d41cf26=""><iframe class="nakarte" data-v-4d41cf26="" title="nakarte.me"></iframe></div></div><!-- --><!--]--><!-- --><!--[--><!-- --><span class="v-card__underlay"></span><!--]--></div><div class="v-card v-theme--toplistTheme v-card--density-default v-card--variant-elevated race-card race-distance-card" data-v-4d41cf26="" style=""><!-- --><div class="v-card__loader"><div aria-hidden="true" aria-valuemax="100" aria-valuemin="0" class="v-progress-linear v-theme--toplistTheme v-locale--is-ltr" role="progressbar" style="top:0;height:0;--v-progress-linear-height:2px;"><!-- --><div class="v-progress-linear__background" style="opacity:NaN;"></div><div class="v-progress-linear__buffer" style="opacity:NaN;width:0%;"></div><div class="v-progress-linear__indeterminate"><!--[--><div class="v-progress-linear__indeterminate long" style=""></div><div class="v-progress-linear__indeterminate short" style=""></div><!--]--></div><!-- --></div></div><!-- --><!-- --><!--[--><div class="race-distance-card__heading race-distance-card__heading--with-icon" data-v-4d41cf26=""><span aria-hidden="true" class="race-distance-card__title-icon" data-v-4d41cf26=""><svg class="icon icon-tabler icons-tabler-outline icon-tabler-run" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 0h24v24H0z" fill="none" stroke="none"></path>
+<path d="M11.007 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path>
+<path d="M4 17l5 1l.75 -1.5"></path>
+<path d="M15 21v-4l-4 -3l1 -6"></path>
+<path d="M7 12v-3l5 -1l3 3l3 1"></path>
+</svg>
+</span><div class="race-distance-card__heading-content" data-v-4d41cf26=""><div class="v-card-title race-distance-card__title" data-v-4d41cf26="" style=""><span data-v-4d41cf26="">13.1 км / +280 м</span></div><div class="v-card-subtitle race-distance-card__meta" data-v-4d41cf26="" style=""><span data-v-4d41cf26="">11 апреля 2027</span><span class="race-distance-card__meta-separator" data-v-4d41cf26="">·</span><span data-v-4d41cf26="">трейлраннинг</span></div></div></div><div class="distance-name-cost" data-v-4d41cf26=""><div class="distance-registration-card" data-v-4d41cf26=""><div class="race-distance-slots-progress-block race-distance-slots-progress-block--active race-distance-card__slots-progress" data-v-4bac4de6="" data-v-4d41cf26=""><div class="race-distance-slots-progress-block__caption" data-v-4bac4de6=""> Доступно мест </div><div class="race-distance-slots-progress-row" data-v-4bac4de6=""><div class="race-distance-slots-progress-row__progress" data-v-4bac4de6=""><div class="race-distance-slots-progress" data-v-4bac4de6=""><div aria-hidden="false" aria-label="Места есть" aria-valuemax="100" aria-valuemin="0" aria-valuenow="84" class="v-progress-linear v-progress-linear--rounded v-progress-linear--rounded v-theme--toplistTheme v-locale--is-ltr" data-v-4bac4de6="" role="img" style="top:0;height:24px;--v-progress-linear-height:24px;"><!-- --><div class="v-progress-linear__background" style="opacity:NaN;"></div><div class="v-progress-linear__buffer" style="opacity:NaN;width:0%;"></div><div class="v-progress-linear__determinate" style="width:84%;"></div><!-- --></div><div class="race-distance-slots-progress__content" data-v-4bac4de6=""><div class="race-distance-slots-progress__status" data-v-4bac4de6="">Места есть</div></div></div></div><!--[--><!--]--></div></div><div class="distance-registration-card__header" data-v-4d41cf26=""><div class="distance-registration-card__info" data-v-4d41cf26=""><div class="distance-registration-card__label" data-v-4d41cf26=""> Стоимость участия </div><div class="distance-registration-card__price" data-v-4d41cf26="">3800 ₽</div><div class="distance-price-notice" data-v-4d41cf26=""><div class="distance-price-notice__item" data-v-4d41cf26=""> С 15.03 — <span data-v-4d41cf26="">4500 ₽</span></div><!-- --></div><div class="distance-registration-card__availability distance-registration-card__availability--hidden" data-v-4d41cf26=""><i aria-hidden="true" class="mdi-check mdi v-icon notranslate v-theme--toplistTheme" data-v-4d41cf26="" style="font-size:14px;height:14px;width:14px;"></i> места есть</div></div><div aria-hidden="true" class="distance-registration-card__divider" data-v-4d41cf26=""></div><button class="v-btn v-btn--elevated v-theme--toplistTheme bg-tlPurple v-btn--density-default v-btn--size-default v-btn--variant-elevated distance-registration-card__button" data-v-4d41cf26="" style="" type="button"><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!-- --><span class="v-btn__content" data-no-activator=""><!--[--><!--[--> Регистрация <!--]--><!--]--></span><!-- --><!-- --></button></div></div></div><div class="v-card-text race-distance-card__map" data-v-4d41cf26="" style=""><div aria-label="Режим карты маршрута" class="race-distance-card__map-mode-tabs" data-v-4d41cf26="" role="tablist"><button aria-selected="true" class="race-distance-card__map-mode-tab race-distance-card__map-mode-tab_active" data-v-4d41cf26="" role="tab" type="button"> Карта </button><button aria-selected="false" class="race-distance-card__map-mode-tab race-distance-card__map-mode-tab_3d race-distance-card__map-mode-tab_locked" data-v-4d41cf26="" role="tab" type="button"><i aria-hidden="true" class="mdi-lock-outline mdi v-icon notranslate v-theme--toplistTheme" data-v-4d41cf26="" style="font-size:12px;height:12px;width:12px;"></i> 3D </button></div><div class="race-distance-card__map-shell" data-v-4d41cf26=""><iframe class="nakarte" data-v-4d41cf26="" title="nakarte.me"></iframe></div></div><!-- --><!--]--><!-- --><!--[--><!-- --><span class="v-card__underlay"></span><!--]--></div><div class="v-card v-theme--toplistTheme v-card--density-default v-card--variant-elevated race-card race-distance-card" data-v-4d41cf26="" style=""><!-- --><div class="v-card__loader"><div aria-hidden="true" aria-valuemax="100" aria-valuemin="0" class="v-progress-linear v-theme--toplistTheme v-locale--is-ltr" role="progressbar" style="top:0;height:0;--v-progress-linear-height:2px;"><!-- --><div class="v-progress-linear__background" style="opacity:NaN;"></div><div class="v-progress-linear__buffer" style="opacity:NaN;width:0%;"></div><div class="v-progress-linear__indeterminate"><!--[--><div class="v-progress-linear__indeterminate long" style=""></div><div class="v-progress-linear__indeterminate short" style=""></div><!--]--></div><!-- --></div></div><!-- --><!-- --><!--[--><div class="race-distance-card__heading race-distance-card__heading--with-icon" data-v-4d41cf26=""><span aria-hidden="true" class="race-distance-card__title-icon" data-v-4d41cf26=""><svg class="icon icon-tabler icons-tabler-outline icon-tabler-run" fill="none" height="24" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M0 0h24v24H0z" fill="none" stroke="none"></path>
+<path d="M11.007 5a2 2 0 1 0 4 0a2 2 0 1 0 -4 0"></path>
+<path d="M4 17l5 1l.75 -1.5"></path>
+<path d="M15 21v-4l-4 -3l1 -6"></path>
+<path d="M7 12v-3l5 -1l3 3l3 1"></path>
+</svg>
+</span><div class="race-distance-card__heading-content" data-v-4d41cf26=""><div class="v-card-title race-distance-card__title" data-v-4d41cf26="" style=""><span data-v-4d41cf26="">27.2 км / +430 м</span></div><div class="v-card-subtitle race-distance-card__meta" data-v-4d41cf26="" style=""><span data-v-4d41cf26="">11 апреля 2027</span><span class="race-distance-card__meta-separator" data-v-4d41cf26="">·</span><span data-v-4d41cf26="">трейлраннинг</span></div></div></div><div class="distance-name-cost" data-v-4d41cf26=""><div class="distance-registration-card" data-v-4d41cf26=""><div class="race-distance-slots-progress-block race-distance-slots-progress-block--active race-distance-card__slots-progress" data-v-4bac4de6="" data-v-4d41cf26=""><div class="race-distance-slots-progress-block__caption" data-v-4bac4de6=""> Доступно мест </div><div class="race-distance-slots-progress-row" data-v-4bac4de6=""><div class="race-distance-slots-progress-row__progress" data-v-4bac4de6=""><div class="race-distance-slots-progress" data-v-4bac4de6=""><div aria-hidden="false" aria-label="Места есть" aria-valuemax="100" aria-valuemin="0" aria-valuenow="84" class="v-progress-linear v-progress-linear--rounded v-progress-linear--rounded v-theme--toplistTheme v-locale--is-ltr" data-v-4bac4de6="" role="img" style="top:0;height:24px;--v-progress-linear-height:24px;"><!-- --><div class="v-progress-linear__background" style="opacity:NaN;"></div><div class="v-progress-linear__buffer" style="opacity:NaN;width:0%;"></div><div class="v-progress-linear__determinate" style="width:84%;"></div><!-- --></div><div class="race-distance-slots-progress__content" data-v-4bac4de6=""><div class="race-distance-slots-progress__status" data-v-4bac4de6="">Места есть</div></div></div></div><!--[--><!--]--></div></div><div class="distance-registration-card__header" data-v-4d41cf26=""><div class="distance-registration-card__info" data-v-4d41cf26=""><div class="distance-registration-card__label" data-v-4d41cf26=""> Стоимость участия </div><div class="distance-registration-card__price" data-v-4d41cf26="">4500 ₽</div><div class="distance-price-notice" data-v-4d41cf26=""><div class="distance-price-notice__item" data-v-4d41cf26=""> С 15.03 — <span data-v-4d41cf26="">5500 ₽</span></div><!-- --></div><div class="distance-registration-card__availability distance-registration-card__availability--hidden" data-v-4d41cf26=""><i aria-hidden="true" class="mdi-check mdi v-icon notranslate v-theme--toplistTheme" data-v-4d41cf26="" style="font-size:14px;height:14px;width:14px;"></i> места есть</div></div><div aria-hidden="true" class="distance-registration-card__divider" data-v-4d41cf26=""></div><button class="v-btn v-btn--elevated v-theme--toplistTheme bg-tlPurple v-btn--density-default v-btn--size-default v-btn--variant-elevated distance-registration-card__button" data-v-4d41cf26="" style="" type="button"><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!-- --><span class="v-btn__content" data-no-activator=""><!--[--><!--[--> Регистрация <!--]--><!--]--></span><!-- --><!-- --></button></div></div></div><div class="v-card-text race-distance-card__map" data-v-4d41cf26="" style=""><div aria-label="Режим карты маршрута" class="race-distance-card__map-mode-tabs" data-v-4d41cf26="" role="tablist"><button aria-selected="true" class="race-distance-card__map-mode-tab race-distance-card__map-mode-tab_active" data-v-4d41cf26="" role="tab" type="button"> Карта </button><button aria-selected="false" class="race-distance-card__map-mode-tab race-distance-card__map-mode-tab_3d race-distance-card__map-mode-tab_locked" data-v-4d41cf26="" role="tab" type="button"><i aria-hidden="true" class="mdi-lock-outline mdi v-icon notranslate v-theme--toplistTheme" data-v-4d41cf26="" style="font-size:12px;height:12px;width:12px;"></i> 3D </button></div><div class="race-distance-card__map-shell" data-v-4d41cf26=""><iframe class="nakarte" data-v-4d41cf26="" title="nakarte.me"></iframe></div></div><!-- --><!--]--><!-- --><!--[--><!-- --><span class="v-card__underlay"></span><!--]--></div><!--]--></div></div><div class="v-card v-theme--toplistTheme v-card--density-default v-card--variant-elevated race-card" data-v-4d41cf26="" style=""><!-- --><div class="v-card__loader"><div aria-hidden="true" aria-valuemax="100" aria-valuemin="0" class="v-progress-linear v-theme--toplistTheme v-locale--is-ltr" role="progressbar" style="top:0;height:0;--v-progress-linear-height:2px;"><!-- --><div class="v-progress-linear__background" style="opacity:NaN;"></div><div class="v-progress-linear__buffer" style="opacity:NaN;width:0%;"></div><div class="v-progress-linear__indeterminate"><!--[--><div class="v-progress-linear__indeterminate long" style=""></div><div class="v-progress-linear__indeterminate short" style=""></div><!--]--></div><!-- --></div></div><!-- --><!-- --><!--[--><div class="v-card-title" data-v-4d41cf26="" style=""> Контакты </div><div class="v-card-text" data-v-4d41cf26="" style=""><div class="d-flex flex-column" data-v-4d41cf26=""><div class="d-flex flex-row" data-v-4d41cf26=""><div class="mr-2" data-v-4d41cf26=""><i aria-hidden="true" class="mdi-account-outline mdi v-icon notranslate v-theme--toplistTheme" data-v-4d41cf26="" style="font-size:20px;height:20px;width:20px;"></i></div><div data-v-4d41cf26=""><a class="race-card__link" data-v-4d41cf26="">Dream trail</a><div data-v-4d41cf26=""><span data-v-4d41cf26="">Андрей </span><!-- --><span data-v-4d41cf26="">Груничев</span></div><div data-v-4d41cf26=""><span data-v-4d41cf26="">Москва <span data-v-4d41cf26="">/</span></span><span data-v-4d41cf26="">Москва <span data-v-4d41cf26="">/</span></span><span data-v-4d41cf26="">Россия</span></div></div></div><a class="race-contacts-toggle" data-v-4d41cf26="" href="#"> Открыть контакты <i aria-hidden="true" class="mdi-chevron-down mdi v-icon notranslate v-theme--toplistTheme ml-1" data-v-4d41cf26="" style="font-size:18px;height:18px;width:18px;"></i></a></div></div><!--]--><!-- --><!--[--><!-- --><span class="v-card__underlay"></span><!--]--></div><!--]--></div></div><!--]--><!--]--></div><footer class="v-footer v-theme--toplistTheme the-footer app__footer" data-v-9a17c1ec="" data-v-ab29b3eb="" style="height:auto;"><div class="the-footer__wrap" data-v-9a17c1ec=""><div class="the-footer__col" data-v-9a17c1ec=""><div class="the-footer__links the-footer__links_top" data-v-9a17c1ec=""><div data-v-9a17c1ec=""><div class="the-footer__link" data-v-9a17c1ec=""><a data-v-9a17c1ec="" href="tel:+79233542979"><span data-v-9a17c1ec="">Поддержка сайта</span></a></div><div class="the-footer__link" data-v-9a17c1ec=""><a data-v-9a17c1ec="" href="mailto:info@toplist.run" target="_blank"><span data-v-9a17c1ec="">info@toplist.run</span></a></div></div><div class="the-footer__link the-footer__link-cover-logo" data-v-9a17c1ec=""><div class="the-footer__link" data-v-9a17c1ec=""><a data-v-9a17c1ec="" href="https://t.me/+O3-7LgT5Sws3NmRi" target="_blank"><img alt="Telegram" class="the-footer__social-icon" data-v-9a17c1ec="" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%3e%3cg%20fill='none'%20fill-rule='evenodd'%3e%3cpath%20d='M24%200v24H0V0h24ZM12.593%2023.258l-.011.002l-.071.035l-.02.004l-.014-.004l-.071-.035c-.01-.004-.019-.001-.024.005l-.004.01l-.017.428l.005.02l.01.013l.104.074l.015.004l.012-.004l.104-.074l.012-.016l.004-.017l-.017-.427c-.002-.01-.009-.017-.017-.018Zm.265-.113l-.013.002l-.185.093l-.01.01l-.003.011l.018.43l.005.012l.008.007l.201.093c.012.004.023%200%20.029-.008l.004-.014l-.034-.614c-.003-.012-.01-.02-.02-.022Zm-.715.002a.023.023%200%200%200-.027.006l-.006.014l-.034.614c0%20.012.007.02.017.024l.015-.002l.201-.093l.01-.008l.004-.011l.017-.43l-.003-.012l-.01-.01l-.184-.092Z'/%3e%3cpath%20fill='rgba(0,%200,%200,%200.5411764705882353)'%20d='M19.777%204.43a1.5%201.5%200%200%201%202.062%201.626l-2.268%2013.757c-.22%201.327-1.676%202.088-2.893%201.427c-1.018-.553-2.53-1.405-3.89-2.294c-.68-.445-2.763-1.87-2.507-2.884c.22-.867%203.72-4.125%205.72-6.062c.785-.761.427-1.2-.5-.5c-2.303%201.738-5.998%204.381-7.22%205.125c-1.078.656-1.64.768-2.312.656c-1.226-.204-2.363-.52-3.291-.905c-1.254-.52-1.193-2.244-.001-2.746l17.1-7.2Z'/%3e%3c/g%3e%3c/svg%3e"/><span data-v-9a17c1ec="">Telegram</span></a></div><div class="the-footer__link" data-v-9a17c1ec=""><a data-v-9a17c1ec="" href="https://vk.com/toplist_run" target="_blank"><img alt="Vkontakte" data-v-9a17c1ec="" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%3e%3cpath%20fill='rgba(0,%200,%200,%200.5411764705882353)'%20fill-rule='evenodd'%20d='M23.45%205.948c.166-.546%200-.948-.795-.948H20.03c-.668%200-.976.347-1.143.73c0%200-1.335%203.196-3.226%205.272c-.612.602-.89.793-1.224.793c-.167%200-.418-.191-.418-.738V5.948c0-.656-.184-.948-.74-.948H9.151c-.417%200-.668.304-.668.593c0%20.621.946.765%201.043%202.513v3.798c0%20.833-.153.984-.487.984c-.89%200-3.055-3.211-4.34-6.885C4.45%205.288%204.198%205%203.527%205H.9c-.75%200-.9.347-.9.73c0%20.682.89%204.07%204.145%208.551C6.315%2017.341%209.37%2019%2012.153%2019c1.669%200%201.875-.368%201.875-1.003v-2.313c0-.737.158-.884.687-.884c.39%200%201.057.192%202.615%201.667C19.11%2018.216%2019.403%2019%2020.405%2019h2.625c.75%200%201.126-.368.91-1.096c-.238-.724-1.088-1.775-2.215-3.022c-.612-.71-1.53-1.475-1.809-1.858c-.389-.491-.278-.71%200-1.147c0%200%203.2-4.426%203.533-5.929Z'%20clip-rule='evenodd'/%3e%3c/svg%3e"/><span data-v-9a17c1ec="">Vkontakte</span></a></div><div class="the-footer__link" data-v-9a17c1ec=""><a data-v-9a17c1ec="" href="https://youtube.com/@toplistrun1128" target="_blank"><img alt="Youtube" data-v-9a17c1ec="" src="data:image/svg+xml,%3csvg%20xmlns='http://www.w3.org/2000/svg'%20width='24'%20height='24'%20viewBox='0%200%2024%2024'%3e%3cpath%20fill='rgba(0,%200,%200,%200.5411764705882353)'%20d='m10%2015l5.19-3L10%209v6m11.56-7.83c.13.47.22%201.1.28%201.9c.07.8.1%201.49.1%202.09L22%2012c0%202.19-.16%203.8-.44%204.83c-.25.9-.83%201.48-1.73%201.73c-.47.13-1.33.22-2.65.28c-1.3.07-2.49.1-3.59.1L12%2019c-4.19%200-6.8-.16-7.83-.44c-.9-.25-1.48-.83-1.73-1.73c-.13-.47-.22-1.1-.28-1.9c-.07-.8-.1-1.49-.1-2.09L2%2012c0-2.19.16-3.8.44-4.83c.25-.9.83-1.48%201.73-1.73c.47-.13%201.33-.22%202.65-.28c1.3-.07%202.49-.1%203.59-.1L12%205c4.19%200%206.8.16%207.83.44c.9.25%201.48.83%201.73%201.73Z'/%3e%3c/svg%3e"/><span data-v-9a17c1ec="">Youtube</span></a></div></div></div></div><hr aria-orientation="horizontal" class="v-divider v-theme--toplistTheme the-footer__divider_horizontal" data-v-9a17c1ec="" role="separator" style=""/><hr aria-orientation="vertical" class="v-divider v-divider--vertical v-theme--toplistTheme the-footer__divider_vertical" data-v-9a17c1ec="" role="separator" style=""/><div class="the-footer__col" data-v-9a17c1ec=""><div class="the-footer__links" data-v-9a17c1ec=""><!--[--><div class="the-footer__link" data-v-9a17c1ec=""><a class="" data-v-9a17c1ec="" href="/info/about">О проекте</a></div><div class="the-footer__link" data-v-9a17c1ec=""><a class="" data-v-9a17c1ec="" href="/info/donate">Помочь проекту</a></div><div class="the-footer__link" data-v-9a17c1ec=""><a class="" data-v-9a17c1ec="" href="/info/application">Приложение</a></div><div class="the-footer__link" data-v-9a17c1ec=""><a class="" data-v-9a17c1ec="" href="/info/calculate">Как мы считаем рейтинг</a></div><div class="the-footer__link" data-v-9a17c1ec=""><a class="" data-v-9a17c1ec="" href="/legal-documents">Юридические документы</a></div><!--]--><!-- --></div></div><hr aria-orientation="horizontal" class="v-divider v-theme--toplistTheme the-footer__divider_horizontal" data-v-9a17c1ec="" role="separator" style=""/><hr aria-orientation="vertical" class="v-divider v-divider--vertical v-theme--toplistTheme the-footer__divider_vertical" data-v-9a17c1ec="" role="separator" style=""/><div class="the-footer__col_last the-footer__col" data-v-9a17c1ec=""><div class="app-donate pr-md-3 pr-lg-6" data-v-9a17c1ec="" data-v-bf670f01=""><div class="mb-3" data-v-bf670f01=""> Поддержать TopList </div><form class="v-form" data-v-bf670f01="" novalidate="" style=""><!--[--><div class="mb-1" data-v-bf670f01=""><!--[--><button class="v-btn v-theme--toplistTheme v-btn--density-default rounded-0 v-btn--size-default v-btn--variant-tonal app-donate__form__button-active app-donate__form__button" data-v-bf670f01="" style="" type="button"><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!-- --><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->100 ₽<!--]--><!--]--></span><!-- --><!-- --></button><button class="v-btn v-theme--toplistTheme v-btn--density-default rounded-0 v-btn--size-default v-btn--variant-tonal app-donate__form__button" data-v-bf670f01="" style="" type="button"><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!-- --><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->200 ₽<!--]--><!--]--></span><!-- --><!-- --></button><button class="v-btn v-theme--toplistTheme v-btn--density-default rounded-0 v-btn--size-default v-btn--variant-tonal app-donate__form__button" data-v-bf670f01="" style="" type="button"><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!-- --><span class="v-btn__content" data-no-activator=""><!--[--><!--[-->300 ₽<!--]--><!--]--></span><!-- --><!-- --></button><!--]--></div><div class="v-input v-input--horizontal v-input--density-compact v-theme--toplistTheme v-locale--is-ltr v-text-field v-text-field--suffixed v-input--plain-underlined" data-v-bf670f01="" style=""><!-- --><div class="v-input__control"><!--[--><div class="v-field v-field--no-label v-field--variant-underlined v-theme--toplistTheme v-locale--is-ltr" style=""><div class="v-field__overlay"></div><div class="v-field__loader"><div aria-hidden="true" aria-valuemax="100" aria-valuemin="0" class="v-progress-linear v-theme--toplistTheme v-locale--is-ltr" role="progressbar" style="top:0;height:0;--v-progress-linear-height:2px;"><!-- --><div class="v-progress-linear__background" style="opacity:NaN;"></div><div class="v-progress-linear__buffer" style="opacity:NaN;width:0%;"></div><div class="v-progress-linear__indeterminate"><!--[--><div class="v-progress-linear__indeterminate long" style=""></div><div class="v-progress-linear__indeterminate short" style=""></div><!--]--></div><!-- --></div></div><!-- --><div class="v-field__field" data-no-activator=""><!-- --><!-- --><!--[--><!--[--><!-- --><input class="v-field__input" id="input-v-0-4" placeholder="Своя сумма" size="1" type="number"/><span class="v-text-field__suffix"><span class="v-text-field__suffix__text">₽</span></span><!--]--><!--]--></div><!-- --><!-- --><div class="v-field__outline" style=""><!-- --><!-- --></div></div><!--]--></div><!-- --><!-- --></div><div class="v-input v-input--horizontal v-input--density-compact v-theme--toplistTheme v-locale--is-ltr v-text-field v-input--plain-underlined mb-4" data-v-bf670f01="" style=""><!-- --><div class="v-input__control"><!--[--><div class="v-field v-field--no-label v-field--variant-underlined v-theme--toplistTheme v-locale--is-ltr" style=""><div class="v-field__overlay"></div><div class="v-field__loader"><div aria-hidden="true" aria-valuemax="100" aria-valuemin="0" class="v-progress-linear v-theme--toplistTheme v-locale--is-ltr" role="progressbar" style="top:0;height:0;--v-progress-linear-height:2px;"><!-- --><div class="v-progress-linear__background" style="opacity:NaN;"></div><div class="v-progress-linear__buffer" style="opacity:NaN;width:0%;"></div><div class="v-progress-linear__indeterminate"><!--[--><div class="v-progress-linear__indeterminate long" style=""></div><div class="v-progress-linear__indeterminate short" style=""></div><!--]--></div><!-- --></div></div><!-- --><div class="v-field__field" data-no-activator=""><!-- --><!-- --><!--[--><!--[--><!-- --><input class="v-field__input" id="input-v-0-7" placeholder="Имя (не обязательно)" size="1" type="text" value=""/><!-- --><!--]--><!--]--></div><!-- --><!-- --><div class="v-field__outline" style=""><!-- --><!-- --></div></div><!--]--></div><!-- --><!-- --></div><!--]--></form><button class="v-btn v-theme--toplistTheme v-btn--density-default v-btn--size-default v-btn--variant-flat fill-width donate-btn" data-v-bf670f01="" style="" type="button"><!--[--><span class="v-btn__overlay"></span><span class="v-btn__underlay"></span><!--]--><!-- --><span class="v-btn__content" data-no-activator=""><!--[--><!--[--> Поддержать <!--]--><!--]--></span><!-- --><!-- --></button></div><hr aria-orientation="horizontal" class="v-divider v-theme--toplistTheme the-footer__divider_horizontal" data-v-9a17c1ec="" role="separator" style=""/></div></div></footer><!--]--></main><!--[--><!-- --><!-- --><!--]--><!-- --><!--[--><!-- --><!-- --><!--]--><!--[--><!-- --><!-- --><!--]--><!--[--><!-- --><!-- --><!--]--><!--]--></div></div></div><div id="teleports"></div><script data-nuxt-data="nuxt-app" data-ssr="true" id="__NUXT_DATA__" type="application/json">[["ShallowReactive",1],{"data":2,"state":167,"once":169,"_errors":170,"serverRendered":91,"path":172},["ShallowReactive",3],{"race-page-khimkinskii-les-2027-yubilei-2027":4},{"race":5,"raceId":59,"topStart":27,"topFinish":27,"loadError":165},{"kindOfSport":6,"imageFileName":9,"headerImageFileName":10,"medalFileName":11,"medalShape":12,"website":13,"regulationsUrl":14,"venue":15,"championshipType":16,"eventOrganizer":19,"city":47,"isRegistrationOpen":12,"isTeamsAllowed":56,"teamChangeDeadline":57,"isCustomPayment":56,"name":58,"id":59,"resultsCount":56,"registrationsCount":60,"distances":61,"products":158,"ageGroups":159,"description":160,"details":161,"beginDate":57,"endDate":57,"socialNetworkInfo":162,"slug":164,"latitude":27,"longitude":27,"feedbackRatingOverall":27,"isUserFeedbackAllowed":165,"feedbacksCount":56,"slotCombos":166},{"id":7,"name":8},10,"трейлраннинг","371f89757880b7b20ff7443c464e8727.jpeg","6f195813620174da00dba1aad283af8b.jpeg","35b21433fec86308edeaef7173db8050.jpeg",1,"https://dtrail.ru/","https://disk.yandex.ru/i/BGo_dWHuBcAGjQ","Химки, Московская область, Новосходненское шоссе, вл. 1  (микрорайон Планерное)  \r\nКоординаты: 55.922003, 37.365410",{"id":17,"name":18},6,"Чемпионат города",{"id":20,"name":21,"contacts":22,"chairmanSurname":23,"chairmanName":24,"chairmanSecondName":25,"phone":25,"email":26,"imageFileName":27,"website":28,"postalAddress":25,"comments":25,"city":29,"socialNetworkProfiles":40},88,"Dream trail","Dream trail\r\nГруничев Андрей\r\nМосква / Москва / Россия\r\ninfo@ruaist.ru\r\nhttps://dtrail.ru\r\n\r\nhttps://t.me/dtrailru\r\nhttps://t.me/trail_run","Груничев","Андрей","","info@ruaist.ru",null,"https://dtrail.ru",{"id":30,"name":31,"settlementType":32,"region":35,"country":39},35,"Москва",{"id":12,"name":33,"shortName":34},"город","г.",{"id":36,"name":31,"country":37},166,{"id":12,"name":38},"Россия",{"id":12,"name":38},[41,45],{"id":42,"name":43,"url":44},2,"Telegram","https://t.me/dtrailru",{"id":42,"name":43,"url":46},"https://t.me/trail_run",{"id":48,"name":49,"settlementType":50,"region":51,"country":55},57,"Химки",{"id":12,"name":33,"shortName":34},{"id":52,"name":53,"country":54},141,"Московская область",{"id":12,"name":38},{"id":12,"name":38},0,"2027-04-11","Химкинский Лес 2027 “Юбилей”",13932,33,[62,92,114,136],{"sortOrder":56,"description":25,"resultsCount":56,"registrationsCount":63,"difficulty":64,"difficultyCorrection":56,"surfaceCorrection":56,"weatherCorrection":56,"totalDifficulty":65,"weight":66,"weightedDifficulty":56,"distanceDate":57,"mapWidgetCode":67,"slotPrice":68,"slotPriceScenario":69,"minimumArbitrarySlotPrice":12,"slotNumber":86,"isRegistrationOpen":12,"isArbitrarySlotPrice":56,"id":87,"length":88,"climb":7,"descent":7,"allowedGender":89,"medalFileName":27,"medalShape":12,"slug":90,"isShowRegistered":91},4,1.15,1.2,100,"khimles-1-2-km-1-d042be1",1500,{"type":70,"scenarios":71},"date",[72,75,77,80,83],{"price":73,"trigger":74,"isCurrent":56},2000,"2027-03-15",{"price":68,"trigger":76,"isCurrent":12},"2026-12-02",{"price":78,"trigger":79,"isCurrent":56},1300,"2026-09-02",{"price":81,"trigger":82,"isCurrent":56},1000,"2026-06-01",{"price":84,"trigger":85,"isCurrent":56},850,"2026-05-03",60,44176,1.1,{"id":27,"name":27,"shortName":27},"1-km",true,{"sortOrder":56,"description":25,"resultsCount":56,"registrationsCount":17,"difficulty":93,"difficultyCorrection":56,"surfaceCorrection":12,"weatherCorrection":56,"totalDifficulty":94,"weight":66,"weightedDifficulty":95,"distanceDate":57,"mapWidgetCode":96,"slotPrice":97,"slotPriceScenario":98,"minimumArbitrarySlotPrice":12,"slotNumber":66,"isRegistrationOpen":12,"isArbitrarySlotPrice":56,"id":109,"length":110,"climb":111,"descent":111,"allowedGender":112,"medalFileName":27,"medalShape":12,"slug":113,"isShowRegistered":91},9.57,9.25,29.3,"https://nakarte.me/#m=15/55.91457/37.35399&l=Co&min=1/1/1/1&nktl=7E6uFP53zUguXx66BgoCkw",3000,{"type":70,"scenarios":99},[100,102,103,105,107],{"price":101,"trigger":74,"isCurrent":56},4000,{"price":97,"trigger":76,"isCurrent":12},{"price":104,"trigger":79,"isCurrent":56},2600,{"price":106,"trigger":82,"isCurrent":56},2300,{"price":108,"trigger":85,"isCurrent":56},1900,44177,7.8,145,{"id":27,"name":27,"shortName":27},"8-km",{"sortOrder":56,"description":25,"resultsCount":56,"registrationsCount":7,"difficulty":115,"difficultyCorrection":56,"surfaceCorrection":12,"weatherCorrection":56,"totalDifficulty":116,"weight":66,"weightedDifficulty":117,"distanceDate":57,"mapWidgetCode":118,"slotPrice":119,"slotPriceScenario":120,"minimumArbitrarySlotPrice":12,"slotNumber":130,"isRegistrationOpen":12,"isArbitrarySlotPrice":56,"id":131,"length":132,"climb":133,"descent":133,"allowedGender":134,"medalFileName":27,"medalShape":12,"slug":135,"isShowRegistered":91},15.58,15.9,62,"https://nakarte.me/#m=14/55.92091/37.34257&l=Co&min=1/1/1/1&nktl=I4_JqacUQyFQ_CyiLfJPig",3800,{"type":70,"scenarios":121},[122,124,125,127,129],{"price":123,"trigger":74,"isCurrent":56},4500,{"price":119,"trigger":76,"isCurrent":12},{"price":126,"trigger":79,"isCurrent":56},3300,{"price":128,"trigger":82,"isCurrent":56},2900,{"price":106,"trigger":85,"isCurrent":56},200,44178,13.1,280,{"id":27,"name":27,"shortName":27},"13-km",{"sortOrder":56,"description":25,"resultsCount":56,"registrationsCount":137,"difficulty":138,"difficultyCorrection":56,"surfaceCorrection":12,"weatherCorrection":56,"totalDifficulty":139,"weight":66,"weightedDifficulty":140,"distanceDate":57,"mapWidgetCode":141,"slotPrice":123,"slotPriceScenario":142,"minimumArbitrarySlotPrice":12,"slotNumber":152,"isRegistrationOpen":12,"isArbitrarySlotPrice":56,"id":153,"length":154,"climb":155,"descent":155,"allowedGender":156,"medalFileName":27,"medalShape":12,"slug":157,"isShowRegistered":91},13,30.47,31.5,108,"https://nakarte.me/#m=13/55.91809/37.31343&l=Co&min=1/1/1/1&nktl=SMMq6LR2RiKUSxqz9aBIyQ",{"type":70,"scenarios":143},[144,146,147,149,150],{"price":145,"trigger":74,"isCurrent":56},5500,{"price":123,"trigger":76,"isCurrent":12},{"price":148,"trigger":79,"isCurrent":56},3500,{"price":126,"trigger":82,"isCurrent":56},{"price":151,"trigger":85,"isCurrent":56},2800,150,44179,27.2,430,{"id":27,"name":27,"shortName":27},"27-km",[],[],"DREAM TRAIL трейл-кросс ХИМКИНСКИЙ ЛЕС  \r\nДесятый ВЕСЕННИЙ Химкинский трейл-кросс.\r\n\r\nПросим обратить внимание!\r\n10.04.2026 в 20:00 выложены обновленные (актуальные) треки дистанций!","**11 апреля, воскресенье**  \r\n* 09:00-11:00 Выдача стартовых номеров \r\n* 10:50 Детская разминка\r\n* 11:00 Старт детского забега\r\n* 11:20 Награждение детского забега\r\n* 11:30 Разминка для общего старта\r\n* 12:00 Открытие соревнований и дистанций \r\n* ≈14:00 Награждение дистанции XS\r\n* ≈15:00 Награждение дистанции S\r\n* ≈16-00 Награждение дистанции М\r\n* 17-30 Закрытие соревнований \r\n  \r\n\u003Ciframe width=\"100%\" height=\"315\" src=\"https://www.youtube.com/embed/TQirowf3FMg?si=9j505jFeL7Wev4Yk&amp;controls=0\" title=\"YouTube video player\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share\" allowfullscreen>\u003C/iframe>",{"views":163,"comments":56,"likes":42,"isLiked":27,"dislikes":56},5451,"khimkinskii-les-2027-yubilei-2027",false,[],["Reactive",168],{},["Set"],["ShallowReactive",171],{"race-page-khimkinskii-les-2027-yubilei-2027":-1},"/race/khimkinskii-les-2027-yubilei-2027"]</script></body></html>

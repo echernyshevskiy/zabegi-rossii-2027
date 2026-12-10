@@ -36,7 +36,12 @@ def patch(changes,details,races,registry=None,*,rollback=False):
     details=deepcopy(details);lines=races.splitlines();registered=False
     registry=deepcopy(registry)
     for c in changes:
-        if value(original_details,c,races)!=c['old']:raise ValueError('Календарь изменился после подготовки правки')
+        retiring=rollback and c['field']=='race_addition' and c['new'] is None
+        if retiring:
+            current=original_details.get(c['race'],{});origin=(c['old'] or {}).get('detail',{}).get('newRaceSource')
+            row=next((line for line in lines if line.startswith(str(c['race_id'])+'|')),None)
+            if not origin or current.get('newRaceSource')!=origin or current.get('retiredRace') or row is None or row.split('|')[8]!=c['race']:raise ValueError('Не подтверждён первоначальный автоматический старт')
+        elif value(original_details,c,races)!=c['old']:raise ValueError('Календарь изменился после подготовки правки')
         d=details.setdefault(c['race'],{});field=c['field'];new=c['new'];proof=c.get('selected') or c['evidence'][0]
         if field=='race_addition':
             if new is None and rollback:

@@ -216,6 +216,12 @@ def render(snapshot):
         '**Документы — для исполнителя, ответа владельца не требуют**','',
         'Это список на следующий разбор исполнителем, а не обещание автоматического разбора агентом. '
         'Владельцу выносятся только конкретные подтверждённые правки календаря.','']
+    if snapshot.get('price_readers'):
+        p=snapshot['price_readers']
+        lines += [f"Настроенное чтение цен: **{p['covered']}/{p['total']} ({p['percent']}%)**; цель — 70%. Это наличие читателя, не число свежих подтверждённых цен.",'']
+    if snapshot.get('tier_health'):
+        h=snapshot['tier_health']
+        lines += [f"Крупные организаторы: цены всех взрослых дистанций и регистрация проверены не старше 3 суток у **{h['fresh_prices_and_registration']}/{h['total_tier_a']} ({h['fresh_share']}%)**. Цель — 95%. Сбоев источников дольше 48 часов: {len(h.get('alerts',[]))}.",'']
     if 'new_races_count' in snapshot:
         lines += [f"<!-- new-races-list:{snapshot['queue_sha']} -->",f"**Найдено, не добавлено: {snapshot['new_races_count']}** · [Таблица с номерами](https://github.com/{snapshot['repo']}/blob/{snapshot['queue_sha']}/new-races.md).",'Можно ответить `добавить 4, 7`; карточки проверяются заново.','']
     if snapshot['documents']:
@@ -317,6 +323,15 @@ def collect(repo, now):
     snapshot=prepare(repo,now,main,queue_sha,queue,commits,initial_imports,health,decisions)
     new=read_git_json(queue_sha,'new-races.json',{})
     snapshot.pop('signature',None)
+    tier=read_git_json(queue_sha,'tier-health.json',{})
+    if tier:
+        from pilot.tier_monitor import update as assess_tier
+        from pilot.check_sources import load_baselines
+        tier=assess_tier({},load_baselines(),tier,now=now)
+    from pilot.check_sources import load_baselines,configured_sources
+    catalogue=load_baselines();covered=len({s.race for s in configured_sources(catalogue) if 'price_rub' in s.checks})
+    snapshot['price_readers']=dict(covered=covered,total=len(catalogue),percent=round(100*covered/len(catalogue),1))
+    snapshot['tier_health']=tier
     snapshot['new_races_count']=sum(e.get('disposition')=='weekly' for e in new.get('entries',{}).values())
     snapshot['body']=render(snapshot);snapshot['signature']=digest(snapshot)
     return snapshot
