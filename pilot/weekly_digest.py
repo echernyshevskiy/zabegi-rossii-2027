@@ -227,7 +227,9 @@ def render(snapshot):
             lines.append(line)
     else:
         lines.append('Открытых вопросов о документах нет.')
-    lines += ['', f"[Полная очередь на момент итога](https://github.com/{snapshot['repo']}/blob/{snapshot['queue_sha']}/README.md).",
+    lines += ['', f"[Что обновляется само](https://github.com/{snapshot['repo']}/blob/main/OWNER-AUTOMATION.md).",
+              'Обновлённая страница сохраняется в артефакте этого итога; отдельный отчётный PR обновляет main после слияния владельцем.',
+              '', f"[Полная очередь на момент итога](https://github.com/{snapshot['repo']}/blob/{snapshot['queue_sha']}/README.md).",
               f"[История календаря](https://github.com/{snapshot['repo']}/commits/{snapshot['main_sha']}/work).",
               'Подробные изменения и исходные SHA сохранены в артефакте запуска еженедельного итога.','']
     return '\n'.join(lines)
@@ -345,6 +347,9 @@ def main():
     path=args.out_dir/'snapshot.json'
     if args.mode=='prepare':
         snapshot=collect(args.repo,now)
+        from pilot.owner_automation import generate
+        generate(args.out_dir/'OWNER-AUTOMATION.md', enabled=os.environ.get('AUTO_APPLY','unknown'),
+                 state_ref='refs/remotes/origin/pilot/review-state')
         path.write_text(json.dumps(snapshot,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
         (args.out_dir/'weekly-digest.md').write_text(snapshot['body'],encoding='utf-8')
         print(snapshot['body'])
