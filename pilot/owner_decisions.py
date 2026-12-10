@@ -16,7 +16,8 @@ from pilot.review_transport import ISSUE, api, command, comments, owner_comment,
 FILES = ('pilot/review_decisions.json', 'work/race_details.json', 'work/races.txt', 'work/distance_ids.json')
 POLICY = ('pilot/source_registry.json', 'pilot/document_schedules.json', 'pilot/check_sources.py',
           'pilot/catalog_patch.py', 'pilot/review_commands.py', 'pilot/owner_decisions.py', 'pilot/course_additions.py',
-          'pilot/autopilot.py','pilot/autopilot_data.py','pilot/rollback.py')
+          'pilot/autopilot.py','pilot/autopilot_data.py','pilot/rollback.py',
+          'work/organizer_data.py','work/organizers.json','pilot/organizer_priorities.json')
 
 
 def git(*args):

@@ -218,11 +218,9 @@ def prepare_current(report, documents, races_context, registry, details, races, 
     import csv
     priority=json.loads(Path('pilot/organizer_priorities.json').read_text(encoding='utf-8'))
     rows=[dict(id=int(r[0]),name=r[8],organizer=r[10]) for r in csv.reader(races.splitlines(),delimiter='|',quoting=csv.QUOTE_NONE) if r and not r[0].startswith('#')]
-    groups={}
-    for row in rows:
-        name=priority['aliases'].get(row['organizer'],row['organizer'])
-        groups.setdefault(name,[]).append(row)
-    tiers={r['id'] for name,group in groups.items() if name not in priority['exclude'] and (len(group)>=priority['minimum_races'] or name in priority['include']) for r in group}
+    from pilot.owner_automation import priority_rows
+    for row in rows:row['organizer']=details.get(row['name'],{}).get('organizer',row['organizer'])
+    tiers={r['id'] for group in priority_rows(rows,priority,strict=False) if group['tier'] for r in group['races']}
     changes, _ = normalize(report, races_context, registry, documents, include_confirmed=True)
     changes, conflicts = annotate(changes, report, races_context, state, day, tiers)
     # Include unchanged source facts solely for releasing a previous rollback veto.

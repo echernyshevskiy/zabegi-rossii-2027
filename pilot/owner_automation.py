@@ -31,13 +31,18 @@ def platform(url):
     return PLATFORMS.get(host,host)
 
 
-def priority_rows(rows, config):
-    groups=defaultdict(list)
+def priority_rows(rows, config, *, strict=True):
+    from work.organizer_data import OrganizerRegistry
+    registry=OrganizerRegistry.load()
+    groups=defaultdict(dict)
     for row in rows:
-        name=row['organizer'] or 'Не указан'
-        groups[config['aliases'].get(name,name)].append(row)
+        entries=registry.resolve(row['organizer']) or [dict(name='Не указан')]
+        for entry in entries:
+            name=config.get('aliases',{}).get(entry['name'],entry['name'])
+            groups[name][row['id']]=row
+    groups={name:list(races.values()) for name,races in groups.items()}
     unknown=(set(config['include']) | set(config['exclude']))-groups.keys()
-    if unknown:
+    if strict and unknown:
         raise ValueError('Приоритет ссылается на отсутствующего организатора: '+', '.join(sorted(unknown)))
     result=[]
     for name, races in groups.items():
@@ -140,6 +145,7 @@ def render(data):
     lines += ['## Организаторы и предлагаемый уровень А','',config['rule'],
         'Статус списка: **предложение**. Настройки и пояснения: [organizer_priorities.json](pilot/organizer_priorities.json). '
         'Порог, варианты названий, включения и исключения редактируются без изменения кода. '
+        'Названия берутся из единого реестра work/organizers.json, как на сайте. Настоящие соорганизаторы учитываются отдельно; один старт может входить в несколько строк. '
         'В таблице показано настроенное чтение хотя бы одного поля; это не охват всех полей.', '',
         '| Организатор | Стартов | Читается автоматически | Уровень А | Пояснение |', '|---|---:|---:|---|---|']
     for group in data['organizers']:
@@ -166,7 +172,7 @@ def generate(output, *, enabled='unknown', state_ref=None, day=None, saved=None)
     rows=[]
     for row in csv.reader((ROOT/'work/races.txt').read_text(encoding='utf-8-sig').splitlines(),delimiter='|',quoting=csv.QUOTE_NONE):
         if row and not row[0].startswith('#'):
-            rows.append(dict(id=int(row[0]),name=row[8],organizer=row[10],reg_url=details.get(row[8],{}).get('regUrl')))
+            rows.append(dict(id=int(row[0]),name=row[8],organizer=details.get(row[8],{}).get('organizer',row[10]),reg_url=details.get(row[8],{}).get('regUrl')))
     baselines=load_baselines()
     config=json.loads((ROOT/'pilot/organizer_priorities.json').read_text(encoding='utf-8'))
     enabled=enabled if enabled in ('on','off') else 'unknown'
