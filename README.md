@@ -1,17 +1,16 @@
 # Очередь проверки календаря
 
-Требуют решения — **375**. Готово принять — **8**. Проверить документ — **27**. Расхождение источников — **340**.
+Требуют решения — **374**. Готово принять — **7**. Проверить документ — **27**. Расхождение источников — **340**.
 
 В ежедневной очереди — **344**. Ещё **23** документов находятся в [еженедельной сводке](weekly-review.md).
 
 Внутри групп старты отсортированы по дате. Детские старты показаны отдельно с низким приоритетом.
 
-## Готово принять · 8
+## Готово принять · 7
 
 | Старт | Поле | Сейчас | Источники | Сверка | ID |
 |---|---|---|---|---|---|
 | 2027-04-02 · Сириус Автодром | Время старта · 10 км | — | 2027-04-04 08:40 ([regulation-9](https://events.run-rus.com/file/093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download)) · Сверено по программе положения 2027 года | 2026-12-10 | 9:slot_start:10km |
-| 2027-04-02 · Сириус Автодром | Время старта · 21.1 км | — | 2027-04-04 08:00 ([regulation-9](https://events.run-rus.com/file/093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download)) · Сверено по программе положения 2027 года | 2026-12-10 | 9:slot_start:21km |
 | 2027-04-02 · Сириус Автодром | Время старта · 42.2 км | — | 2027-04-04 08:00 ([regulation-9](https://events.run-rus.com/file/093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download)) · Сверено по программе положения 2027 года | 2026-12-10 | 9:slot_start:42km |
 | 2027-04-02 · Сириус Автодром | Время старта · 5 км | — | 2027-04-03 12:00 ([regulation-9](https://events.run-rus.com/file/093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download)) · Сверено по программе положения 2027 года | 2026-12-10 | 9:slot_start:5km |
 | 2027-04-03 · Бештаугорский Крест | Время старта · 17 км | — | 2027-04-03 10:00 ([regulation-10](https://russiarunning.com/file/2748e982-2a32-40d3-aed3-b0106ae7e346/10.04.2026%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%91%D0%B5%D1%88%D1%82%D0%B0%D1%83%20%D0%9A%D1%80%D0%B5%D1%81%D1%82%2027%20.pdf/download)) · Сверено по программе положения 2027 года | 2026-12-10 | 10:slot_start:крест |
@@ -393,7 +392,7 @@
 | 2027-08-16 · Большой Енисейский трейл | Даты забега | 2027-08-14 / 2027-08-15 | 2027-08-16 ([marathonec](https://marathonec.ru/bolshoj-enisejskij-trejl-2/)) · Красноярск · 101 км , 167 км , 22 км , 39 км , 4.8 км , 73 км · Большой Енисейский трейл<br>Положение редакции 30.11.2026: беговая программа 14–15 августа 2027, начало фестиваля/экспо 12 августа. 16 августа у агрегатора не подтверждается. · [Сверка](https://docs.google.com/document/d/1D2DBsU-jDdD7HR6DGEScQcIEq0qV97DBnkTa7XQK02k/edit) | 2026-12-10 | discovery:922c7954216ccfe7a61d |
 | 2027-10-10 · Dilijan Trail Run 2027 | Даты забега | — | 2027-10-10 ([myrace-index](https://myrace.info/events/2264)) · Dilijan<br>Дилижан, Армения: событие вне географии календаря «Забеги России». · [Сверка](https://myrace.info/events/2264) | 2026-12-10 | discovery:c0ae39b1fdbda82b5c5b |
 
-## Сверено с календарём · 247
+## Сверено с календарём · 248
 
 | Старт | Поле | Сейчас | Источники | Сверка | ID |
 |---|---|---|---|---|---|
@@ -466,6 +465,7 @@
 | 2027-04-02 · Сириус Автодром | Изменения дистанций и вариантов · inventory:russiarunning-9:s3:f927971828ec | Без изменений | Без изменений ([russiarunning-9](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SiriusAutodrom2027)) · Снимок пересобран после уточнения правил вариантов | 2026-12-09 | 9:course_changes:inventory russiarunning 9 s3 f927971828ec |
 | 2027-04-02 · Сириус Автодром | Состав дистанций | Слоты календаря найдены на площадке | Слоты календаря найдены на площадке ([russiarunning-9](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SiriusAutodrom2027)) · Слоты календаря найдены на площадке | 2026-12-10 | 9:lineup:event |
 | 2027-04-02 · Сириус Автодром | Изменения и проверка положений | Без изменений | Без изменений ([regulation-9](https://events.run-rus.com/file/093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download)) · Контроль ссылок, редакций, названия и сезона положения | 2026-12-09 | 9:regulation_changes:event |
+| 2027-04-02 · Сириус Автодром | Время старта · 21.1 км | 2027-04-04 08:00 | 2027-04-04 08:00 ([regulation-9](https://events.run-rus.com/file/093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download)) · Сверено по программе положения 2027 года | 2026-12-10 | 9:slot_start:21km |
 | 2027-04-02 · Сириус Автодром | Время старта · Детская миля · 11–14 лет | 2027-04-03 14:10 | 2027-04-03 14:10 ([programme-9](https://events.run-rus.com/event/SiriusAutodrom2027)) · 14:10 – Старт забега Детская Миля для участников 11-14 лет | 2026-12-10 | 9:slot_start:kids_mile |
 | 2027-04-02 · Сириус Автодром | Время старта · Детская миля | 2027-04-03 14:10 | 2027-04-03 10:30 ([russiarunning-9](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SiriusAutodrom2027)) · mile_f: 1.2 км, raceDate=2027-04-03T10:30:00<br>2027-04-03 14:10 ([programme-9](https://events.run-rus.com/event/SiriusAutodrom2027)) · 14:10 – Старт забега Детская Миля для участников 11-14 лет | 2026-12-10 | 9:slot_start:mile_f |
 | 2027-04-02 · Сириус Автодром | Время старта · Детская миля | 2027-04-03 14:10 | 2027-04-03 10:20 ([russiarunning-9](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SiriusAutodrom2027)) · kids_mile: 1.2 км, raceDate=2027-04-03T10:20:00<br>2027-04-03 14:10 ([regulation-9](https://events.run-rus.com/file/093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download)) · Сверено по программе положения 2027 года | 2026-12-10 | 9:slot_start:детская миля |
