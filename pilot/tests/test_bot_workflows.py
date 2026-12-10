@@ -57,7 +57,7 @@ class BotWorkflowContractTests(TestCase):
     def test_pr_writers_use_app_and_never_dispatch_or_create_drafts(self):
         for name in ('review-decisions.yml', 'source-pilot.yml'):
             source = self.sources[name]
-            self.assertIn('actions/create-github-app-token@v3', source)
+            self.assertRegex(source, r'uses:\s*actions/create-github-app-token@[a-f0-9]{40}\b')
             self.assertIn('app-id: ${{ secrets.ZABEGI_APP_ID }}', source)
             self.assertIn('private-key: ${{ secrets.ZABEGI_APP_PRIVATE_KEY }}', source)
             self.assertNotIn('actions: write', source)
@@ -65,7 +65,9 @@ class BotWorkflowContractTests(TestCase):
             self.assertNotIn('--draft', source)
             self.assertNotIn('skip-token-revoke: true', source)
             self.assertNotIn('contents: write', source.replace('permission-contents: write', ''))
-            for checkout in source.split('uses: actions/checkout@v7')[1:]:
+            checkouts = re.split(r'uses:\s*actions/checkout@[a-f0-9]{40}\b', source)[1:]
+            self.assertTrue(checkouts, name)
+            for checkout in checkouts:
                 settings = checkout.split('      - ', 1)[0]
                 self.assertIn('ref: main', settings)
                 self.assertIn('persist-credentials: false', settings)
@@ -73,7 +75,9 @@ class BotWorkflowContractTests(TestCase):
     def test_app_scope_is_explicit_and_limited_to_current_repository(self):
         for name in ('review-decisions.yml', 'source-pilot.yml'):
             source = self.sources[name]
-            for block in source.split('uses: actions/create-github-app-token@v3')[1:]:
+            tokens = re.split(r'uses:\s*actions/create-github-app-token@[a-f0-9]{40}\b', source)[1:]
+            self.assertTrue(tokens, name)
+            for block in tokens:
                 settings = block.split('      - ', 1)[0]
                 # Without owner/repositories inputs the action targets only this repo.
                 self.assertNotIn('owner:', settings)
