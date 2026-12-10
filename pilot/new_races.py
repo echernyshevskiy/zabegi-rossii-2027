@@ -16,9 +16,38 @@ def rules():
 
 def rows(text):return [r for r in csv.reader(text.lstrip('\ufeff').splitlines(),delimiter='|',quoting=csv.QUOTE_NONE) if r and not r[0].startswith('#')]
 
-def equivalent(card,row):
+def event_identity(url):
+    """Only event-specific platform URLs can establish identity without a title."""
+    from urllib.parse import urlsplit,parse_qs
+    from pilot.primary_platforms import route,reviewed_url
+    if not isinstance(url,str) or not url:return None
+    found=route(url)
+    if found:
+        return ('russiarunning',found['code'].casefold()) if found['provider']=='russiarunning' else (found['provider'],found['url'])
+    parsed=urlsplit(url)
+    if parsed.hostname=='reg.russiarunning.com' and parsed.path=='/api/events/detailedEvent' and reviewed_url(url):
+        return ('russiarunning',parse_qs(parsed.query)['EventCode'][0].casefold())
+    if (parsed.scheme=='https' and parsed.netloc=='iron-star.com' and not parsed.query and not parsed.fragment
+            and re.fullmatch(r'/event/(?:manstar|ironlady)-[a-z0-9-]+-2027/?',parsed.path)):
+        return ('ironstar',parsed.path.rstrip('/'))
+    return None
+
+
+def equivalent(card,row,detail=None):
     from pilot.check_sources import race_name_key,location_key
-    return race_name_key(card['name'])==race_name_key(row[8]) and location_key(card['place'])==location_key(row[9])
+    detail=detail or {}
+    card_keys={event_identity(card.get(k)) for k in ('source_url','regUrl','site')}-{None}
+    urls=[*row[13:],detail.get('regUrl'),detail.get('newRaceSource',{}).get('route',{}).get('url')]
+    existing_keys={event_identity(url) for url in urls}-{None}
+    return bool(card_keys & existing_keys) or (race_name_key(card['name'])==race_name_key(row[8]) and location_key(card['place'])==location_key(row[9]))
+
+
+def ensure_new(new,races,details):
+    row=rows(new['row'])[0]
+    card=dict(name=row[8],place=row[9],source_url=row[13],site=row[14] if len(row)>14 else '',regUrl=new['detail'].get('regUrl'))
+    if any(equivalent(card,r,details.get(r[8],{})) for r in rows(races)):
+        raise ValueError('Старт уже есть в календаре: совпал первоисточник или название и место')
+
 
 def allowed(card,config):
     if card['provider'] not in config['automatic_providers']+config['tier_a_providers']:return False
@@ -99,9 +128,9 @@ def update(queue,previous,races,details,*,fetch=request,now=None):
         entry=state['entries'][key];entry.update(last_attempt=stamp,route=routes[key])
         if error:entry.update(disposition='weekly',reason=error);entry.pop('card',None);continue
         entry['card']=card
-        matches=[r for r in existing if equivalent(card,r) or details.get(r[8],{}).get('newRaceSource',{}).get('route',{}).get('url')==routes[key]['url'] and equivalent(card,r)]
+        matches=[r for r in existing if equivalent(card,r,details.get(r[8],{}))]
         if matches:entry.update(disposition='closed',reason='Старт уже есть в календаре');continue
-        if any(c['race']==card['name'] for c in changes):entry.update(disposition='closed',reason='Повтор той же карточки');continue
+        if any(equivalent(card,rows(c['new']['row'])[0],c['new']['detail']) for c in changes):entry.update(disposition='closed',reason='Повтор той же карточки');continue
         if card['name'] in details:entry.update(disposition='weekly',reason='Название занято: нужна точная привязка');continue
         if allowed(card,config) and len(changes)<config['max_additions_per_run']:
             try:proposed=change(card,rid+1,day,routes[key],stamp)

@@ -30,6 +30,9 @@ def verify_structure(base,head,before,after):
         if details.get(after[rid]['name'],{}).get('newRaceSource'):
             new=dict(row=rows[rid],detail=details[after[rid]['name']],distance_ids=registry.get('races',{}).get(str(rid)))
             if rid!=max(before,default=0)+offset or after[rid]['name'] in base_details or str(rid) in maps:raise ValueError('Неверный ID или привязка нового старта')
+            from pilot.new_races import ensure_new
+            earlier='\n'.join(a['profile']['card']['row'] for a in result if a['profile'].get('provider')=='autopilot')
+            ensure_new(new,read(base,'work/races.txt')+'\n'+earlier,{**details,**base_details})
             result.append(dict(race_id=rid,slot_id=None,field='race_addition',old=None,new=after[rid],profile=dict(provider='autopilot',url=new['detail']['newRaceSource']['route']['url'],card=new)))
             continue
         if not profile or rid!=max(before,default=0)+offset:raise ValueError('Нет точного проверенного профиля нового старта в доверенном коде')
