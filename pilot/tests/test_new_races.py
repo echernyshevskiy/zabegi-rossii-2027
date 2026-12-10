@@ -102,6 +102,16 @@ class Queue(unittest.TestCase):
         n.verify(changes[0]['new'],2,fetch=lambda _:raw(),owner=True)
 
 class SavedPages(unittest.TestCase):
+    def test_source_fixtures_do_not_copy_provider_credentials(self):
+        import re
+        patterns = [rb'AIza[0-9A-Za-z_-]{35}', rb'gh[pousr]_[A-Za-z0-9]{36,255}',
+                    rb'github_pat_[A-Za-z0-9_]{70,255}', rb'-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----']
+        for path in (Path(__file__).parent/'fixtures').rglob('*.source'):
+            data=path.read_bytes()
+            for pattern in patterns:
+                # Report the file only, never a matched credential.
+                self.assertIsNone(re.search(pattern,data),str(path))
+
     def test_real_complete_cards_and_published_distances(self):
         folder=Path(__file__).parent/'fixtures/new-races'
         for provider in ('russiarunning','racetime','ironstar','probeg'):
