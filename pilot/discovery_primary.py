@@ -82,7 +82,10 @@ def request(url):
     parsed, address = public_target(url)
     connection = http.client.HTTPSConnection(parsed.hostname, timeout=25)
     try:
-        connection.sock = ssl.create_default_context().wrap_socket(
+        context = ssl.create_default_context()
+        if context.minimum_version < ssl.TLSVersion.TLSv1_2:
+            context.minimum_version = ssl.TLSVersion.TLSv1_2
+        connection.sock = context.wrap_socket(
             socket.create_connection((address, 443), timeout=15), server_hostname=parsed.hostname)
         connection.sock.settimeout(25)
         json_resource = url == HERO_URL or parsed.path == '/api/events/detailedEvent'

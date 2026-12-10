@@ -68,7 +68,10 @@ def request_page(url):
     p,address=public_target(url)
     connection=http.client.HTTPSConnection(p.hostname,timeout=15)
     try:
-        connection.sock=ssl.create_default_context().wrap_socket(socket.create_connection((address,443),timeout=15),server_hostname=p.hostname)
+        context=ssl.create_default_context()
+        if context.minimum_version<ssl.TLSVersion.TLSv1_2:
+            context.minimum_version=ssl.TLSVersion.TLSv1_2
+        connection.sock=context.wrap_socket(socket.create_connection((address,443),timeout=15),server_hostname=p.hostname)
         connection.request('GET',urlunsplit(('','',p.path or '/',p.query,'')),headers={'User-Agent':'RunningCalendarProposalCheck/1.0','Accept':'text/html,application/pdf;q=0.8'})
         response=connection.getresponse()
         return response.status,dict(response.getheaders()),response.read(1_000_001)

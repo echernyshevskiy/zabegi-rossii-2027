@@ -112,7 +112,8 @@ test('only published receipt AND trusted completion of the exact issue mark the 
   s.setComments([{user:{login:'github-actions[bot]'},body:'<!-- proposal-publication:'+JSON.stringify(receipt)+' -->'}]);
   s.h.ctx.syncTeamProposalIssues();s.h.ctx.syncTeamProposalIssues();
   const row=s.h.sheets.get('Предложения забегов').cells[1];
-  assert.equal(row[10],'Добавлено');assert.match(row[11],/https:\/\/owner.github.io\/calendar\//);
+  assert.equal(row[10],'Добавлено');
+  assert.equal(row[11].replace(/^'/,'').split('\n').at(-1),'Опубликовано: https://owner.github.io/calendar/ · https://github.com/owner/calendar/pull/76');
   assert.equal((row[11].match(/Опубликовано:/g)||[]).length,1);
   assert.equal(s.h.sheets.get('GitHub заявок').cells[1][4],'Опубликовано');assert.equal(s.issues.length,1);
 });
@@ -131,7 +132,7 @@ test('forged comments and mismatched request digest do not mark added',()=>{
 });
 test('publication failure preserves status and owner rejection is never overwritten',()=>{
   const s=setup();s.h.ctx.syncTeamProposalIssues();const old=s.h.state.fetch;
-  s.h.state.fetch=(url,options)=>{if(url.includes('.github.io'))throw Error('private-secret');return old(url,options);};
+  s.h.state.fetch=(url,options)=>{if(new URL(url).origin==='https://owner.github.io')throw Error('private-secret');return old(url,options);};
   s.h.ctx.syncTeamProposalIssues();assert.equal(s.h.sheets.get('Предложения забегов').cells[1][10],'На проверке');
   assert.ok(!s.h.sheets.get('GitHub заявок').cells[1][6].includes('private-secret'));
   s.h.sheets.get('Предложения забегов').cells[1][10]='Отклонено';s.h.ctx.syncTeamProposalIssues();
