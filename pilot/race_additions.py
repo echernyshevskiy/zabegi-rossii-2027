@@ -27,6 +27,11 @@ def verify_structure(base,head,before,after):
     rows={int(line.split('|')[0]):line for line in read(head,'work/races.txt').splitlines() if line and not line.startswith('#')}
     for offset,rid in enumerate(added,1):
         profile=known.get(str(rid))
+        if details.get(after[rid]['name'],{}).get('newRaceSource'):
+            new=dict(row=rows[rid],detail=details[after[rid]['name']],distance_ids=registry.get('races',{}).get(str(rid)))
+            if rid!=max(before,default=0)+offset or after[rid]['name'] in base_details or str(rid) in maps:raise ValueError('Неверный ID или привязка нового старта')
+            result.append(dict(race_id=rid,slot_id=None,field='race_addition',old=None,new=after[rid],profile=dict(provider='autopilot',url=new['detail']['newRaceSource']['route']['url'],card=new)))
+            continue
         if not profile or rid!=max(before,default=0)+offset:raise ValueError('Нет точного проверенного профиля нового старта в доверенном коде')
         name=after[rid]['name']
         if (rows[rid]!=profile['row'] or name in base_details or details.get(name)!=profile['detail']
@@ -64,6 +69,11 @@ def extract(html,profile):
 
 def confirm(addition,fetch=None):
     profile=addition['profile'];url=profile['url']
+    if profile.get('provider')=='autopilot':
+        from pilot.new_races import verify
+        card=profile['card']
+        if card['detail']['newRaceSource']['owner']:raise ValueError('Owner addition needs exact consent validation')
+        return verify(card,addition['race_id'],**({'fetch':fetch} if fetch else {}))
     if profile.get('provider')=='reviewed_html':
         from pilot.late_season_sources import confirm as confirm_html
         return dict(race_id=addition['race_id'],field='race_addition',url=url,

@@ -8,6 +8,11 @@ from pilot.auto_apply import moscow_day
 
 def value(details,change,races=None):
     d=details.get(change['race'],{});field=change['field']
+    if field=='race_addition':
+        if not d or d.get('retiredRace'):return None
+        line=next((line for line in (races or '').splitlines() if line.startswith(str(change['race_id'])+'|')),None)
+        if line is None:return None
+        return dict(row=line,detail=d,distance_ids=[s['id'] for s in [*d.get('slots',[]),*d.get('retiredSlots',[])]])
     if field=='registration':return d.get('state')
     if field=='source_notes':return d.get('autopilotNotes',{})
     if field=='cancellation':return d.get('cancelled',False)
@@ -33,6 +38,14 @@ def patch(changes,details,races,registry=None,*,rollback=False):
     for c in changes:
         if value(original_details,c,races)!=c['old']:raise ValueError('Календарь изменился после подготовки правки')
         d=details.setdefault(c['race'],{});field=c['field'];new=c['new'];proof=c.get('selected') or c['evidence'][0]
+        if field=='race_addition':
+            if new is None and rollback:
+                d['retiredRace']=True;continue
+            if c['race'] in original_details or any(line.startswith(str(c['race_id'])+'|') for line in lines):raise ValueError('Старт или постоянный ID уже есть')
+            if registry is None:raise ValueError('Не прочитан реестр номеров')
+            if c['race_id']!=max((int(line.split('|')[0]) for line in lines if line and not line.startswith('#')),default=0)+1:raise ValueError('Новый ID должен продолжать реестр')
+            if new['row'].split('|')[8]!=c['race'] or new['distance_ids']!=[s['id'] for s in new['detail']['slots']]:raise ValueError('Карточка не совпадает с реестром')
+            lines.append(new['row']);details[c['race']]=deepcopy(new['detail']);registry['races'][str(c['race_id'])]=new['distance_ids'];registered=True;continue
         if field=='source_notes':d['autopilotNotes']=deepcopy(new);continue
         if field=='cancellation':d['cancelled']=new;continue
         if field=='registration':

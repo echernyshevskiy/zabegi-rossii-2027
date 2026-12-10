@@ -573,3 +573,6 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
   *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; }
 }
 
+
+.type.unknown-surface{background:var(--soft);color:var(--ink)}
+.new-race{display:inline-block;margin-inline-start:.5em;color:var(--ink);font-size:.75rem;font-weight:600}

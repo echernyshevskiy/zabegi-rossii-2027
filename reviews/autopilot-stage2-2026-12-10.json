@@ -1,0 +1,1469 @@
+{
+  "checked_at": "2026-12-10T13:21:31.581461+00:00",
+  "queue_before": 369,
+  "queue_after": 48,
+  "counts": {
+    "closed": 5,
+    "weekly": 304,
+    "automatic": 12
+  },
+  "automatic": 12,
+  "rules": {
+    "version": 1,
+    "season": 2027,
+    "max_requests": 40,
+    "max_additions_per_run": 12,
+    "new_label_days": 14,
+    "automatic_providers": [
+      "russiarunning",
+      "racetime",
+      "myrace"
+    ],
+    "tier_a_providers": [
+      "ironstar",
+      "zabeg"
+    ],
+    "minimum_general_adult_km": 5,
+    "exclude_patterns": [
+      "\\bстадион\\w*",
+      "\\bманеж\\w*",
+      "\\bвиртуальн\\w*",
+      "\\bonline\\b",
+      "\\bонлайн\\b",
+      "\\btrack\\s+race\\b"
+    ],
+    "notes": [
+      "Автоматически: площадка регистрации или официальный организатор уровня А; дата сезона, место и хотя бы одна взрослая дистанция обязательны.",
+      "Общая дистанция от 5 км без детского/максимального возрастного ограничения считается допускающей взрослых; явно взрослая категория может быть короче.",
+      "Часовой бег не превращается в километры; нулевые пожертвования, услуги и командный зачёт без собственной длины не создают дистанцию.",
+      "Нет опубликованной цены или явного статуса — сохраняем неизвестное значение, без подстановки 0 или открытой регистрации.",
+      "Агрегатор: только недельная таблица; добавить НОМЕРА разрешает конкретную свежепроверенную карточку, но не отменяет фильтры формата.",
+      "Координаты и покрытие не угадываем. Неустановленный регион/покрытие явно обозначаются в календаре."
+    ]
+  },
+  "source_urls": [
+    "https://myrace.info/events/2174",
+    "https://racetime.online/Kaluga_beg/losi2027",
+    "https://racetime.online/mstera/ZabegRFMstera2026",
+    "https://racetime.online/orenburg/OPM2027-fine",
+    "https://racetime.online/orenburg/StepeVolk2027",
+    "https://racetime.online/orenburg/energiavesny2027",
+    "https://racetime.online/ti/ChristmasRace2027",
+    "https://racetime.online/ti/GeorgPM2027",
+    "https://racetime.online/ti/Morozy2027",
+    "https://racetime.online/ti/Oficermarathon2027",
+    "https://racetime.online/ti/PMgandicap2027",
+    "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
+    "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=181ProbegMarafonBittsevskayaPryamayaRozhdestvo202710012027",
+    "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=38VOLGOGRADMARAFON2027",
+    "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=56ylegkoatleticheskiyprobegPulkovoPushkin",
+    "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=88ProbegMarafonPokrovskiePrudyRozhdestvo202706012027",
+    "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BSTUltraTreyl2027",
+    "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BegushchiyNalchik16052027",
+    "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BlagotvoritelnyymarafonBEGIGEROY2027",
+    "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DENSVYaTOGOVALENTINA2027",
+    "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKIBEGUT2027",
+    "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKISNOVABEGUT2027",
+    "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=GODKOZY",
+    "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IVAKTIChESKIYZABEG",
+    "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027",
+    "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027",
+    "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenGlazov",
+    "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenIzhevsk",
+    "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenVotkinsk",
+    "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG2027",
+    "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Simferopolskiypolumarafon2027",
+    "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST",
+    "https://xn--80acghh.xn--p1ai/cities.json"
+  ],
+  "cards": [
+    {
+      "id": 161,
+      "name": "Новогодний многодневный забег «Пельменный Кубок» - 1 этап город Глазов",
+      "new": {
+        "row": "161|01-03||RU|||U|C|Новогодний многодневный забег «Пельменный Кубок» - 1 этап город Глазов|город Глазов|ОПЕРАТОР СПОРТИВНЫХ СТАРТОВ УДМУРТИИ АНО||Покрытие и точка старта уточняются у организатора.|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenGlazov|https://reg.russiarunning.com/event/PelmenGlazov",
+        "detail": {
+          "slots": [
+            {
+              "km": 15,
+              "name": "Забег 15 км (18+)",
+              "date": "2027-01-03",
+              "time": "14:00",
+              "id": 1,
+              "legacyKeys": [
+                [
+                  15,
+                  "Забег 15 км (18+)"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-161",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenGlazov",
+                "code": "6d70dc23-5512-40f2-872c-4589bae7bebb"
+              }
+            },
+            {
+              "km": 0.8,
+              "name": "Детский забег 800 метров (13-15 лет)",
+              "date": "2027-01-03",
+              "time": "14:00",
+              "id": 2,
+              "legacyKeys": [
+                [
+                  0.8,
+                  "Детский забег 800 метров (13-15 лет)"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-161",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenGlazov",
+                "code": "95189173-469c-407e-90eb-a94a1d3ae566"
+              },
+              "audience": "kids"
+            },
+            {
+              "km": 0.4,
+              "name": "Детский забег 400 метров (0-9; 10-12 лет)",
+              "date": "2027-01-03",
+              "time": "14:00",
+              "id": 3,
+              "legacyKeys": [
+                [
+                  0.4,
+                  "Детский забег 400 метров (0-9; 10-12 лет)"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-161",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenGlazov",
+                "code": "9fb9e4a7-444d-4306-ad7f-e0acc305ec3e"
+              },
+              "audience": "kids"
+            },
+            {
+              "km": 5,
+              "name": "Забег 5 км (16+)",
+              "date": "2027-01-03",
+              "time": "14:00",
+              "id": 4,
+              "legacyKeys": [
+                [
+                  5,
+                  "Забег 5 км (16+)"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-161",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenGlazov",
+                "code": "d438a43a-bdc2-42f3-8671-91efec46a27b"
+              }
+            }
+          ],
+          "state": "open",
+          "regUrl": "https://reg.russiarunning.com/event/PelmenGlazov",
+          "addedOn": "2026-12-10",
+          "newUntil": "2026-12-24",
+          "newRaceSource": {
+            "route": {
+              "provider": "russiarunning",
+              "code": "PelmenGlazov",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenGlazov",
+              "name": "Новогодний многодневный забег «Пельменный Кубок» - 1 этап город Глазов",
+              "place": "Глазов · Удмуртия"
+            },
+            "card_digest": "71cce3b148408efbcfaaf1d43ae5956dbf35d9b776ebbf639f98218efbed9568",
+            "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+            "owner": false
+          },
+          "useSlotDistances": true,
+          "regulationUrl": "https://reg.russiarunning.com/file/79882c2b-906c-4c6c-9de9-cf417ea52cd7/%D0%BF%D0%B5%D0%BB%D1%8C%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D0%B1%D0%BE%D0%BA%202027.docx/download",
+          "registrationCheck": {
+            "on": "2026-12-10",
+            "state": "open",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenGlazov"
+          }
+        },
+        "distance_ids": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": 162,
+      "name": "Новогодний забег 2027",
+      "new": {
+        "row": "162|01-03||RU|||U|C|Новогодний забег 2027|Республика Башкортостан, г. Нефтекамск|ИП Гарифулин Олег Сабитович||Покрытие и точка старта уточняются у организатора.|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301|https://reg.russiarunning.com/event/0301",
+        "detail": {
+          "slots": [
+            {
+              "km": 0.5,
+              "name": "500 метров, мальчики",
+              "date": "2027-01-03",
+              "time": "10:00",
+              "id": 1,
+              "legacyKeys": [
+                [
+                  0.5,
+                  "500 метров, мальчики"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-162",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
+                "code": "030102"
+              },
+              "audience": "kids"
+            },
+            {
+              "km": 0.5,
+              "name": "500 метров, девочки",
+              "date": "2027-01-03",
+              "time": "10:00",
+              "id": 2,
+              "legacyKeys": [
+                [
+                  0.5,
+                  "500 метров, девочки"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-162",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
+                "code": "030103"
+              },
+              "audience": "kids"
+            },
+            {
+              "km": 10,
+              "name": "10 километров",
+              "date": "2027-01-03",
+              "time": "10:00",
+              "id": 3,
+              "legacyKeys": [
+                [
+                  10,
+                  "10 километров"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-162",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
+                "code": "030110"
+              }
+            },
+            {
+              "km": 21,
+              "name": "21 километр",
+              "date": "2027-01-03",
+              "time": "10:00",
+              "id": 4,
+              "legacyKeys": [
+                [
+                  21,
+                  "21 километр"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-162",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
+                "code": "030112"
+              }
+            }
+          ],
+          "state": "open",
+          "regUrl": "https://reg.russiarunning.com/event/0301",
+          "addedOn": "2026-12-10",
+          "newUntil": "2026-12-24",
+          "newRaceSource": {
+            "route": {
+              "provider": "russiarunning",
+              "code": "0301",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
+              "name": "Новогодний забег",
+              "place": "Нефтекамск · Башкортостан"
+            },
+            "card_digest": "bf25e5eef1b7c04d33f7efbba8affe2027fc2b7b239cee64c692a931f86a869d",
+            "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+            "owner": false
+          },
+          "useSlotDistances": true,
+          "regulationUrl": "https://reg.russiarunning.com/file/9023a322-f42d-4f3c-844a-44e6ca868152/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%97%D0%B0%D0%B1%D0%B5%D0%B3%202027.doc/download",
+          "registrationCheck": {
+            "on": "2026-12-10",
+            "state": "open",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301"
+          }
+        },
+        "distance_ids": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": 163,
+      "name": "НОВОГОДНИЙ ЗАБЕГ",
+      "new": {
+        "row": "163|01-03||RU|||U|C|НОВОГОДНИЙ ЗАБЕГ|Москва, Перовский сквер|Родниковский Дмитрий Андреевич||Покрытие и точка старта уточняются у организатора.|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027|https://reg.russiarunning.com/event/NOVOGODNIYZABEG2027",
+        "detail": {
+          "slots": [
+            {
+              "km": 10,
+              "name": "10 км (с 16 лет)",
+              "date": "2027-01-03",
+              "time": "10:00",
+              "id": 1,
+              "legacyKeys": [
+                [
+                  10,
+                  "10 км (с 16 лет)"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-163",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027",
+                "code": "10km"
+              }
+            },
+            {
+              "km": 21.1,
+              "name": "Полумарафон (с 18 лет)",
+              "date": "2027-01-03",
+              "time": "10:00",
+              "id": 2,
+              "legacyKeys": [
+                [
+                  21.1,
+                  "Полумарафон (с 18 лет)"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-163",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027",
+                "code": "21"
+              }
+            },
+            {
+              "km": 5,
+              "name": "5 км (с 12 лет)",
+              "date": "2027-01-03",
+              "time": "10:00",
+              "id": 3,
+              "legacyKeys": [
+                [
+                  5,
+                  "5 км (с 12 лет)"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-163",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027",
+                "code": "5"
+              }
+            }
+          ],
+          "state": "open",
+          "regUrl": "https://reg.russiarunning.com/event/NOVOGODNIYZABEG2027",
+          "addedOn": "2026-12-10",
+          "newUntil": "2026-12-24",
+          "newRaceSource": {
+            "route": {
+              "provider": "russiarunning",
+              "code": "NOVOGODNIYZABEG2027",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027",
+              "name": "Пробег «А побегать?» — «Новогодний»",
+              "place": "Москва"
+            },
+            "card_digest": "7f544bfac7187486e30e2b7beb128a0768ae9da6d572aba31b8ed1d775f01d0e",
+            "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+            "owner": false
+          },
+          "useSlotDistances": true,
+          "regulationUrl": "https://reg.russiarunning.com/file/88267b25-545f-4994-8598-1c4bc662e769/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_75%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_3%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%9D%D0%9E%D0%92%D0%9E%D0%93%D0%9E%D0%94%D0%9D%D0%98%D0%99.doc/download",
+          "registrationCheck": {
+            "on": "2026-12-10",
+            "state": "open",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027"
+          }
+        },
+        "distance_ids": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": 164,
+      "name": "Новогодний многодневный забег «Пельменный Кубок»-2 этап город Воткинск",
+      "new": {
+        "row": "164|01-05||RU|||U|C|Новогодний многодневный забег «Пельменный Кубок»-2 этап город Воткинск|город Воткинск|ОПЕРАТОР СПОРТИВНЫХ СТАРТОВ УДМУРТИИ АНО||Покрытие и точка старта уточняются у организатора.|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenVotkinsk|https://reg.russiarunning.com/event/PelmenVotkinsk",
+        "detail": {
+          "slots": [
+            {
+              "km": 0.4,
+              "name": "Детский забег 400 метров (0-9 лет; 10-12 лет)",
+              "date": "2027-01-05",
+              "time": "14:00",
+              "id": 1,
+              "legacyKeys": [
+                [
+                  0.4,
+                  "Детский забег 400 метров (0-9 лет; 10-12 лет)"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-164",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenVotkinsk",
+                "code": "438c3bee-bb60-456d-b15c-77296773702d"
+              },
+              "audience": "kids"
+            },
+            {
+              "km": 0.8,
+              "name": "Детский забег 800 метров (13-15 лет)",
+              "date": "2027-01-05",
+              "time": "14:00",
+              "id": 2,
+              "legacyKeys": [
+                [
+                  0.8,
+                  "Детский забег 800 метров (13-15 лет)"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-164",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenVotkinsk",
+                "code": "62060d0c-fc18-4f9c-892a-9c9d428da4db"
+              },
+              "audience": "kids"
+            },
+            {
+              "km": 8,
+              "name": "Забег 8 км (18+)",
+              "date": "2027-01-05",
+              "time": "14:00",
+              "id": 3,
+              "legacyKeys": [
+                [
+                  8,
+                  "Забег 8 км (18+)"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-164",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenVotkinsk",
+                "code": "98a56939-900d-4aec-8c64-7cda94ff4f50"
+              }
+            }
+          ],
+          "state": "open",
+          "regUrl": "https://reg.russiarunning.com/event/PelmenVotkinsk",
+          "addedOn": "2026-12-10",
+          "newUntil": "2026-12-24",
+          "newRaceSource": {
+            "route": {
+              "provider": "russiarunning",
+              "code": "PelmenVotkinsk",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenVotkinsk",
+              "name": "Новогодний многодневный забег «Пельменный Кубок»-2 этап город Воткинск",
+              "place": "Воткинск · Удмуртия"
+            },
+            "card_digest": "f9cfe19ef0a0a7ce8551fc1e48b6000d22803c0d57f96ecf9b1762f743b3dd00",
+            "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+            "owner": false
+          },
+          "useSlotDistances": true,
+          "regulationUrl": "https://reg.russiarunning.com/file/72e14fbd-8d06-4631-a89b-aec6065d84e7/%D0%BF%D0%B5%D0%BB%D1%8C%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D0%B1%D0%BE%D0%BA%202027.docx/download",
+          "registrationCheck": {
+            "on": "2026-12-10",
+            "state": "open",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenVotkinsk"
+          }
+        },
+        "distance_ids": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": 165,
+      "name": "88 Пробег-Марафон \"Покровские Пруды - Рождество 2027\" 06.01.2027",
+      "new": {
+        "row": "165|01-06||RU|||U|C|88 Пробег-Марафон \"Покровские Пруды - Рождество 2027\" 06.01.2027|г. Москва, Ленинградское шоссе дом 25 а стр 24|Скоблина Елена Витальевна||Покрытие и точка старта уточняются у организатора.|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=88ProbegMarafonPokrovskiePrudyRozhdestvo202706012027|https://reg.russiarunning.com/event/88ProbegMarafonPokrovskiePrudyRozhdestvo202706012027",
+        "detail": {
+          "slots": [
+            {
+              "km": 42.2,
+              "name": "42,2 км",
+              "date": "2027-01-06",
+              "time": "10:00",
+              "id": 1,
+              "legacyKeys": [
+                [
+                  42.2,
+                  "42,2 км"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-165",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=88ProbegMarafonPokrovskiePrudyRozhdestvo202706012027",
+                "code": "04c36284-dc07-47a5-8dda-aadb901f1da1"
+              }
+            },
+            {
+              "km": 30,
+              "name": "30 км",
+              "date": "2027-01-06",
+              "time": "10:00",
+              "id": 2,
+              "legacyKeys": [
+                [
+                  30,
+                  "30 км"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-165",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=88ProbegMarafonPokrovskiePrudyRozhdestvo202706012027",
+                "code": "10a0f7a3-62c7-43e6-a2a0-40db2f2519f4"
+              }
+            },
+            {
+              "km": 6,
+              "name": "6 часов нон стоп",
+              "date": "2027-01-06",
+              "time": "10:00",
+              "id": 3,
+              "legacyKeys": [
+                [
+                  6,
+                  "6 часов нон стоп"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-165",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=88ProbegMarafonPokrovskiePrudyRozhdestvo202706012027",
+                "code": "2198c515-484c-48aa-bfa3-8831d1d22404"
+              }
+            },
+            {
+              "km": 5,
+              "name": "5 км",
+              "date": "2027-01-06",
+              "time": "10:00",
+              "id": 4,
+              "legacyKeys": [
+                [
+                  5,
+                  "5 км"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-165",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=88ProbegMarafonPokrovskiePrudyRozhdestvo202706012027",
+                "code": "221d90ff-665e-4a8f-98c5-56ee0da816dc"
+              }
+            },
+            {
+              "km": 15,
+              "name": "15 км",
+              "date": "2027-01-06",
+              "time": "10:00",
+              "id": 5,
+              "legacyKeys": [
+                [
+                  15,
+                  "15 км"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-165",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=88ProbegMarafonPokrovskiePrudyRozhdestvo202706012027",
+                "code": "6277bf70-93bf-484a-8dfe-380ce75e1d39"
+              }
+            },
+            {
+              "km": 50,
+              "name": "50 км",
+              "date": "2027-01-06",
+              "time": "10:00",
+              "id": 6,
+              "legacyKeys": [
+                [
+                  50,
+                  "50 км"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-165",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=88ProbegMarafonPokrovskiePrudyRozhdestvo202706012027",
+                "code": "671681de-280f-4c30-8793-071e38500fd9"
+              }
+            },
+            {
+              "km": 21.1,
+              "name": "21,1 км",
+              "date": "2027-01-06",
+              "time": "10:00",
+              "id": 7,
+              "legacyKeys": [
+                [
+                  21.1,
+                  "21,1 км"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-165",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=88ProbegMarafonPokrovskiePrudyRozhdestvo202706012027",
+                "code": "97cb70ef-6fde-45b5-af3b-d3e0d771c7cf"
+              }
+            },
+            {
+              "km": 10,
+              "name": "10 км",
+              "date": "2027-01-06",
+              "time": "10:00",
+              "id": 8,
+              "legacyKeys": [
+                [
+                  10,
+                  "10 км"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-165",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=88ProbegMarafonPokrovskiePrudyRozhdestvo202706012027",
+                "code": "d2a55bc7-c034-4790-ab3b-46d47a5575ff"
+              }
+            }
+          ],
+          "state": "open",
+          "regUrl": "https://reg.russiarunning.com/event/88ProbegMarafonPokrovskiePrudyRozhdestvo202706012027",
+          "addedOn": "2026-12-10",
+          "newUntil": "2026-12-24",
+          "newRaceSource": {
+            "route": {
+              "provider": "russiarunning",
+              "code": "88ProbegMarafonPokrovskiePrudyRozhdestvo202706012027",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=88ProbegMarafonPokrovskiePrudyRozhdestvo202706012027",
+              "name": "88 Пробег-Марафон «Покровские Пруды — Рождество 2027»",
+              "place": "Москва"
+            },
+            "card_digest": "2862a2c2b73da70911e3a45129eb82f86cc4f42734accc2a125530efb95321c2",
+            "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+            "owner": false
+          },
+          "useSlotDistances": true,
+          "regulationUrl": "https://reg.russiarunning.com/file/51b0be32-3184-4920-94d8-7c7c57983ed5/88%20%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B5%20%D0%9F%D1%80%D1%83%D0%B4%D1%8B%2006.01.2027%20rr.pdf/download",
+          "registrationCheck": {
+            "on": "2026-12-10",
+            "state": "open",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=88ProbegMarafonPokrovskiePrudyRozhdestvo202706012027"
+          }
+        },
+        "distance_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "id": 166,
+      "name": "Рождественский забег-2027",
+      "new": {
+        "row": "166|01-07||RU|||U|C|Рождественский забег-2027|Ростов-на-Дону|Техно-Инновация||Покрытие и точка старта уточняются у организатора.|https://racetime.online/ti/ChristmasRace2027|https://racetime.online/ti/ChristmasRace2027",
+        "detail": {
+          "slots": [
+            {
+              "km": 6.0,
+              "name": "6 км",
+              "date": "2027-01-07",
+              "id": 1,
+              "legacyKeys": [
+                [
+                  6.0,
+                  "6 км"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-166",
+                "url": "https://racetime.online/ti/ChristmasRace2027",
+                "code": "distance:6.0"
+              }
+            }
+          ],
+          "state": "open",
+          "regUrl": "https://racetime.online/ti/ChristmasRace2027",
+          "addedOn": "2026-12-10",
+          "newUntil": "2026-12-24",
+          "newRaceSource": {
+            "route": {
+              "provider": "racetime",
+              "url": "https://racetime.online/ti/ChristmasRace2027",
+              "name": "Рождественский забег",
+              "place": "Ростов-на-Дону · Ростовская"
+            },
+            "card_digest": "2fc6092261468aeac5647d415ad573f9bf3fc61dec87ddb8a888c3d1d743c381",
+            "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+            "owner": false
+          },
+          "useSlotDistances": true,
+          "registrationCheck": {
+            "on": "2026-12-10",
+            "state": "open",
+            "url": "https://racetime.online/ti/ChristmasRace2027"
+          }
+        },
+        "distance_ids": [
+          1
+        ]
+      }
+    },
+    {
+      "id": 167,
+      "name": "Новогодний многодневный забег «Пельменный Кубок» -3 этап город Ижевск",
+      "new": {
+        "row": "167|01-07||RU|||U|C|Новогодний многодневный забег «Пельменный Кубок» -3 этап город Ижевск|город Ижевск|ОПЕРАТОР СПОРТИВНЫХ СТАРТОВ УДМУРТИИ АНО||Покрытие и точка старта уточняются у организатора.|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenIzhevsk|https://reg.russiarunning.com/event/PelmenIzhevsk",
+        "detail": {
+          "slots": [
+            {
+              "km": 0.8,
+              "name": "Детский забег 800 метров (13-15 лет)",
+              "date": "2027-01-07",
+              "time": "14:00",
+              "id": 1,
+              "legacyKeys": [
+                [
+                  0.8,
+                  "Детский забег 800 метров (13-15 лет)"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-167",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenIzhevsk",
+                "code": "23e257bb-f845-4b86-b1e7-012dc3d05b46"
+              },
+              "audience": "kids"
+            },
+            {
+              "km": 0.4,
+              "name": "Детский забег 400 метров (0-9; 10-12 лет)",
+              "date": "2027-01-07",
+              "time": "14:00",
+              "id": 2,
+              "legacyKeys": [
+                [
+                  0.4,
+                  "Детский забег 400 метров (0-9; 10-12 лет)"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-167",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenIzhevsk",
+                "code": "4bbdbba9-bb2e-4c93-845b-1be6fe33034e"
+              },
+              "audience": "kids"
+            },
+            {
+              "km": 5,
+              "name": "Забег 5 км (16+)",
+              "date": "2027-01-07",
+              "time": "14:00",
+              "id": 3,
+              "legacyKeys": [
+                [
+                  5,
+                  "Забег 5 км (16+)"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-167",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenIzhevsk",
+                "code": "67db891b-8d7c-4c06-839d-a19df15b1111"
+              }
+            },
+            {
+              "km": 10,
+              "name": "Забег 10 км (18+)",
+              "date": "2027-01-07",
+              "time": "14:00",
+              "id": 4,
+              "legacyKeys": [
+                [
+                  10,
+                  "Забег 10 км (18+)"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-167",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenIzhevsk",
+                "code": "d4b103c1-5d28-47ee-b2e3-478158fb4e96"
+              }
+            }
+          ],
+          "state": "open",
+          "regUrl": "https://reg.russiarunning.com/event/PelmenIzhevsk",
+          "addedOn": "2026-12-10",
+          "newUntil": "2026-12-24",
+          "newRaceSource": {
+            "route": {
+              "provider": "russiarunning",
+              "code": "PelmenIzhevsk",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenIzhevsk",
+              "name": "Новогодний многодневный забег «Пельменный Кубок» -3 этап город Ижевск",
+              "place": "Ижевск · Удмуртия"
+            },
+            "card_digest": "1ffdff0dd3cdfea87ee6e2f6440b08adcddebfd830f95bf19662720453c946fe",
+            "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+            "owner": false
+          },
+          "useSlotDistances": true,
+          "regulationUrl": "https://reg.russiarunning.com/file/30f1d2d1-a5ee-438c-af38-ae1b78bff359/%D0%BF%D0%B5%D0%BB%D1%8C%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D0%B1%D0%BE%D0%BA%202027.docx/download",
+          "registrationCheck": {
+            "on": "2026-12-10",
+            "state": "open",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenIzhevsk"
+          }
+        },
+        "distance_ids": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": 168,
+      "name": "РОЖДЕСТВЕНСКИЙ ЗАБЕГ",
+      "new": {
+        "row": "168|01-07||RU|||U|C|РОЖДЕСТВЕНСКИЙ ЗАБЕГ|Москва, Перовский сквер|Родниковский Дмитрий Андреевич||Покрытие и точка старта уточняются у организатора.|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG2027|https://reg.russiarunning.com/event/ROZhDESTVENSKIYZABEG2027",
+        "detail": {
+          "slots": [
+            {
+              "km": 10,
+              "name": "10 км (с 16 лет)",
+              "date": "2027-01-07",
+              "time": "10:00",
+              "id": 1,
+              "legacyKeys": [
+                [
+                  10,
+                  "10 км (с 16 лет)"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-168",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG2027",
+                "code": "10km"
+              }
+            },
+            {
+              "km": 21.1,
+              "name": "Полумарафон (с 18 лет)",
+              "date": "2027-01-07",
+              "time": "10:00",
+              "id": 2,
+              "legacyKeys": [
+                [
+                  21.1,
+                  "Полумарафон (с 18 лет)"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-168",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG2027",
+                "code": "21"
+              }
+            },
+            {
+              "km": 5,
+              "name": "5 км (с 12 лет)",
+              "date": "2027-01-07",
+              "time": "10:00",
+              "id": 3,
+              "legacyKeys": [
+                [
+                  5,
+                  "5 км (с 12 лет)"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-168",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG2027",
+                "code": "5"
+              }
+            }
+          ],
+          "state": "open",
+          "regUrl": "https://reg.russiarunning.com/event/ROZhDESTVENSKIYZABEG2027",
+          "addedOn": "2026-12-10",
+          "newUntil": "2026-12-24",
+          "newRaceSource": {
+            "route": {
+              "provider": "russiarunning",
+              "code": "ROZhDESTVENSKIYZABEG2027",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG2027",
+              "name": "Пробег «А побегать?» — «Рождественский»",
+              "place": "Москва"
+            },
+            "card_digest": "c535fec4c14f603b000bbee3a56adc1c1c8d1f2c2bb00a69f8f449c49a6b73e9",
+            "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+            "owner": false
+          },
+          "useSlotDistances": true,
+          "regulationUrl": "https://reg.russiarunning.com/file/56a34daf-7754-4a74-9cf5-89751ead808f/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_86%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_7%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%A0%D0%9E%D0%96%D0%94%D0%95%D0%A1%D0%A2%D0%92%D0%95%D0%9D%D0%A1%D0%9A%D0%98%D0%99.doc/download",
+          "registrationCheck": {
+            "on": "2026-12-10",
+            "state": "open",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG2027"
+          }
+        },
+        "distance_ids": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": 169,
+      "name": "181 Пробег-Марафон \"Битцевская Прямая - Рождество 2027\" 10.01.2027",
+      "new": {
+        "row": "169|01-10||RU|||U|C|181 Пробег-Марафон \"Битцевская Прямая - Рождество 2027\" 10.01.2027|г. Москва, Миклухо-Маклая, дом 44, Островитянова 53|Скоблина Елена Витальевна||Покрытие и точка старта уточняются у организатора.|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=181ProbegMarafonBittsevskayaPryamayaRozhdestvo202710012027|https://reg.russiarunning.com/event/181ProbegMarafonBittsevskayaPryamayaRozhdestvo202710012027",
+        "detail": {
+          "slots": [
+            {
+              "km": 42.2,
+              "name": "42,2 км",
+              "date": "2027-01-10",
+              "time": "10:00",
+              "id": 1,
+              "legacyKeys": [
+                [
+                  42.2,
+                  "42,2 км"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-169",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=181ProbegMarafonBittsevskayaPryamayaRozhdestvo202710012027",
+                "code": "2a396d96-0a2e-4557-af7e-042655944db3"
+              }
+            },
+            {
+              "km": 21.1,
+              "name": "21,1 км",
+              "date": "2027-01-10",
+              "time": "10:00",
+              "id": 2,
+              "legacyKeys": [
+                [
+                  21.1,
+                  "21,1 км"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-169",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=181ProbegMarafonBittsevskayaPryamayaRozhdestvo202710012027",
+                "code": "41e12682-d0e6-424f-82ee-8dea00dfab7f"
+              }
+            },
+            {
+              "km": 10,
+              "name": "10 км",
+              "date": "2027-01-10",
+              "time": "10:00",
+              "id": 3,
+              "legacyKeys": [
+                [
+                  10,
+                  "10 км"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-169",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=181ProbegMarafonBittsevskayaPryamayaRozhdestvo202710012027",
+                "code": "4fa8b629-d577-43ad-87ea-63a1f904f2db"
+              }
+            },
+            {
+              "km": 5,
+              "name": "5 км",
+              "date": "2027-01-10",
+              "time": "10:00",
+              "id": 4,
+              "legacyKeys": [
+                [
+                  5,
+                  "5 км"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-169",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=181ProbegMarafonBittsevskayaPryamayaRozhdestvo202710012027",
+                "code": "63c81e37-34fd-41eb-aec9-5938f752127d"
+              }
+            },
+            {
+              "km": 30,
+              "name": "30 км",
+              "date": "2027-01-10",
+              "time": "10:00",
+              "id": 5,
+              "legacyKeys": [
+                [
+                  30,
+                  "30 км"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-169",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=181ProbegMarafonBittsevskayaPryamayaRozhdestvo202710012027",
+                "code": "6581c41b-9444-4bdf-af84-3c3d6f7c10c4"
+              }
+            },
+            {
+              "km": 15,
+              "name": "15 км",
+              "date": "2027-01-10",
+              "time": "10:00",
+              "id": 6,
+              "legacyKeys": [
+                [
+                  15,
+                  "15 км"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-169",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=181ProbegMarafonBittsevskayaPryamayaRozhdestvo202710012027",
+                "code": "7efce5ef-1ad8-4d90-b065-8a3cc8c64f1e"
+              }
+            },
+            {
+              "km": 50,
+              "name": "50 км",
+              "date": "2027-01-10",
+              "time": "10:00",
+              "id": 7,
+              "legacyKeys": [
+                [
+                  50,
+                  "50 км"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-169",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=181ProbegMarafonBittsevskayaPryamayaRozhdestvo202710012027",
+                "code": "99acc1be-f28d-4fc6-af79-8944a301e5d2"
+              }
+            },
+            {
+              "km": 6,
+              "name": "6 часов нон стоп",
+              "date": "2027-01-10",
+              "time": "10:00",
+              "id": 8,
+              "legacyKeys": [
+                [
+                  6,
+                  "6 часов нон стоп"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-169",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=181ProbegMarafonBittsevskayaPryamayaRozhdestvo202710012027",
+                "code": "a534acc3-8c04-4624-877f-ab4429ff7a58"
+              }
+            }
+          ],
+          "state": "open",
+          "regUrl": "https://reg.russiarunning.com/event/181ProbegMarafonBittsevskayaPryamayaRozhdestvo202710012027",
+          "addedOn": "2026-12-10",
+          "newUntil": "2026-12-24",
+          "newRaceSource": {
+            "route": {
+              "provider": "russiarunning",
+              "code": "181ProbegMarafonBittsevskayaPryamayaRozhdestvo202710012027",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=181ProbegMarafonBittsevskayaPryamayaRozhdestvo202710012027",
+              "name": "181 Пробег-Марафон «Битцевская прямая — Рождество 2027»",
+              "place": "Москва"
+            },
+            "card_digest": "36a0621ac0815d5113090b21b4c7175c04d6568cd8662fa54b73b533377d0983",
+            "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+            "owner": false
+          },
+          "useSlotDistances": true,
+          "regulationUrl": "https://reg.russiarunning.com/file/ba324824-e588-4805-b4cd-7bcef704ef88/181%20%D0%B1%D0%B8%D1%82%D1%86%D0%B5%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BF%D1%80%D1%8F%D0%BC%D0%B0%D1%8F%2010.01.2027%20rr.pdf/download",
+          "registrationCheck": {
+            "on": "2026-12-10",
+            "state": "open",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=181ProbegMarafonBittsevskayaPryamayaRozhdestvo202710012027"
+          }
+        },
+        "distance_ids": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8
+        ]
+      }
+    },
+    {
+      "id": 170,
+      "name": "ДЕНЬ СВЯТОГО ВАЛЕНТИНА",
+      "new": {
+        "row": "170|02-14||RU|||U|C|ДЕНЬ СВЯТОГО ВАЛЕНТИНА|Москва, Перовский сквер|Родниковский Дмитрий Андреевич||Покрытие и точка старта уточняются у организатора.|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DENSVYaTOGOVALENTINA2027|https://reg.russiarunning.com/event/DENSVYaTOGOVALENTINA2027",
+        "detail": {
+          "slots": [
+            {
+              "km": 10,
+              "name": "10 км (с 16 лет)",
+              "date": "2027-02-14",
+              "time": "10:00",
+              "id": 1,
+              "legacyKeys": [
+                [
+                  10,
+                  "10 км (с 16 лет)"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-170",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DENSVYaTOGOVALENTINA2027",
+                "code": "10km"
+              }
+            },
+            {
+              "km": 21.1,
+              "name": "Полумарафон (с 18 лет)",
+              "date": "2027-02-14",
+              "time": "10:00",
+              "id": 2,
+              "legacyKeys": [
+                [
+                  21.1,
+                  "Полумарафон (с 18 лет)"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-170",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DENSVYaTOGOVALENTINA2027",
+                "code": "21"
+              }
+            },
+            {
+              "km": 5,
+              "name": "5 км (с 12 лет)",
+              "date": "2027-02-14",
+              "time": "10:00",
+              "id": 3,
+              "legacyKeys": [
+                [
+                  5,
+                  "5 км (с 12 лет)"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-170",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DENSVYaTOGOVALENTINA2027",
+                "code": "5"
+              }
+            }
+          ],
+          "state": "open",
+          "regUrl": "https://reg.russiarunning.com/event/DENSVYaTOGOVALENTINA2027",
+          "addedOn": "2026-12-10",
+          "newUntil": "2026-12-24",
+          "newRaceSource": {
+            "route": {
+              "provider": "russiarunning",
+              "code": "DENSVYaTOGOVALENTINA2027",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DENSVYaTOGOVALENTINA2027",
+              "name": "Пробег «А побегать?» — «День святого Валентина»",
+              "place": "Москва"
+            },
+            "card_digest": "e4510c118dd0e1bec923a9ab6b7f1f2a7519c8859b39e8c3dc1bec1029b56e68",
+            "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+            "owner": false
+          },
+          "useSlotDistances": true,
+          "regulationUrl": "https://reg.russiarunning.com/file/beb5208a-acfb-4286-a519-e6ea43aae443/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_142%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_14%20%D1%84%D0%B5%D0%B2%D1%80%D0%B0%D0%BB%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%94%D0%B5%D0%BD%D1%8C%20%D0%A1%D0%B2%D1%8F%D1%82%D0%BE%D0%B3%D0%BE%20%D0%92%D0%B0%D0%BB%D0%B5%D0%BD%D1%82%D0%B8%D0%BD%D0%B0.doc/download",
+          "registrationCheck": {
+            "on": "2026-12-10",
+            "state": "open",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DENSVYaTOGOVALENTINA2027"
+          }
+        },
+        "distance_ids": [
+          1,
+          2,
+          3
+        ]
+      }
+    },
+    {
+      "id": 171,
+      "name": "О-трейл ЭСТАФЕТА ПОКОЛЕНИЙ 2027",
+      "new": {
+        "row": "171|02-20||RU|||T|C|О-трейл ЭСТАФЕТА ПОКОЛЕНИЙ 2027|г. Лермонтов|ФСО СК||Покрытие и точка старта уточняются у организатора.|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027|https://reg.russiarunning.com/event/OtreylESTAFETAPOKOLENIY2027",
+        "detail": {
+          "slots": [
+            {
+              "km": 7,
+              "name": "Индивидуальная гонка 7 км + футболка",
+              "date": "2027-02-20",
+              "time": "08:00",
+              "id": 1,
+              "legacyKeys": [
+                [
+                  7,
+                  "Индивидуальная гонка 7 км + футболка"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-171",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027",
+                "code": "375c22d3-dd4e-4392-8855-6a21c36d76ab"
+              }
+            },
+            {
+              "km": 15,
+              "name": "Эстафета одного участника OMR + ФУТБОЛКА",
+              "date": "2027-02-20",
+              "time": "08:00",
+              "id": 2,
+              "legacyKeys": [
+                [
+                  15,
+                  "Эстафета одного участника OMR + ФУТБОЛКА"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-171",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027",
+                "code": "74c9712b-1a59-452a-b9ad-60bdefb0fb72"
+              }
+            },
+            {
+              "km": 7,
+              "name": "Индивидуальная гонка 7 км",
+              "date": "2027-02-20",
+              "time": "08:00",
+              "id": 3,
+              "legacyKeys": [
+                [
+                  7,
+                  "Индивидуальная гонка 7 км"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-171",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027",
+                "code": "804d299c-cf36-48fb-ab61-a717b816c2c3"
+              }
+            },
+            {
+              "km": 15,
+              "name": "Эстафета одного участника OMR",
+              "date": "2027-02-20",
+              "time": "08:00",
+              "id": 4,
+              "legacyKeys": [
+                [
+                  15,
+                  "Эстафета одного участника OMR"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-171",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027",
+                "code": "fbe84123-b826-4fcd-9b31-fd13afb8c733"
+              }
+            }
+          ],
+          "state": "open",
+          "regUrl": "https://reg.russiarunning.com/event/OtreylESTAFETAPOKOLENIY2027",
+          "addedOn": "2026-12-10",
+          "newUntil": "2026-12-24",
+          "newRaceSource": {
+            "route": {
+              "provider": "russiarunning",
+              "code": "OtreylESTAFETAPOKOLENIY2027",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027",
+              "name": "Забег «O-TRAIL. Эстафета поколений»",
+              "place": "Лермонтов · Ставропольский край"
+            },
+            "card_digest": "2399d4c359bb4dafa82eaac9b17978a966ec1b7f0329c160484182b98eb6e6b8",
+            "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+            "owner": false
+          },
+          "useSlotDistances": true,
+          "regulationUrl": "https://reg.russiarunning.com/file/c769c470-87db-46dd-b2ec-1968884598d7/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%AD%D1%81%D1%82%D0%B0%D1%84%D0%B5%D1%82%D0%B0%20%D0%BF%D0%BE%D0%BA%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D0%B9%202027.pdf/download",
+          "registrationCheck": {
+            "on": "2026-12-10",
+            "state": "open",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027"
+          }
+        },
+        "distance_ids": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "id": 172,
+      "name": " АРКТИЧЕСКИЙ МАРАФОН",
+      "new": {
+        "row": "172|02-27||RU|||U|C| АРКТИЧЕСКИЙ МАРАФОН|г. Архангельск, Набережная Северной Двины|ИП ЗУБКОВА ОЛЬГА АНДРЕЕВНА||Покрытие и точка старта уточняются у организатора.|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IVAKTIChESKIYZABEG|https://reg.russiarunning.com/event/IVAKTIChESKIYZABEG",
+        "detail": {
+          "slots": [
+            {
+              "km": 21.1,
+              "name": "АЙСБЕРГ",
+              "date": "2027-02-27",
+              "time": "10:20",
+              "id": 1,
+              "legacyKeys": [
+                [
+                  21.1,
+                  "АЙСБЕРГ"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-172",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IVAKTIChESKIYZABEG",
+                "code": "0321"
+              }
+            },
+            {
+              "km": 10,
+              "name": "ЛЬДИНА",
+              "date": "2027-02-27",
+              "time": "11:30",
+              "id": 2,
+              "legacyKeys": [
+                [
+                  10,
+                  "ЛЬДИНА"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-172",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IVAKTIChESKIYZABEG",
+                "code": "0322"
+              }
+            },
+            {
+              "km": 5,
+              "name": "СУГРОБ",
+              "date": "2027-02-27",
+              "time": "11:30",
+              "id": 3,
+              "legacyKeys": [
+                [
+                  5,
+                  "СУГРОБ"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-172",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IVAKTIChESKIYZABEG",
+                "code": "0323"
+              }
+            },
+            {
+              "km": 42.2,
+              "name": "ЭЛЬБРУС",
+              "date": "2027-02-27",
+              "time": "09:30",
+              "id": 4,
+              "legacyKeys": [
+                [
+                  42.2,
+                  "ЭЛЬБРУС"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-172",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IVAKTIChESKIYZABEG",
+                "code": "270227"
+              }
+            },
+            {
+              "km": 42,
+              "name": "СТАЯ 42.2 км (жен.+жен.+муж.+муж.)",
+              "date": "2027-02-27",
+              "disciplineCode": "run-relay",
+              "time": "09:30",
+              "id": 5,
+              "legacyKeys": [
+                [
+                  42,
+                  "СТАЯ 42.2 км (жен.+жен.+муж.+муж.)"
+                ]
+              ],
+              "sourceBinding": {
+                "source": "new-race-172",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IVAKTIChESKIYZABEG",
+                "code": "424444"
+              }
+            }
+          ],
+          "state": "open",
+          "regUrl": "https://reg.russiarunning.com/event/IVAKTIChESKIYZABEG",
+          "addedOn": "2026-12-10",
+          "newUntil": "2026-12-24",
+          "newRaceSource": {
+            "route": {
+              "provider": "russiarunning",
+              "code": "IVAKTIChESKIYZABEG",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IVAKTIChESKIYZABEG",
+              "name": "IV Арктический забег «По следам кудесника»",
+              "place": "Архангельск · Архангельская"
+            },
+            "card_digest": "3765a9ec1219d6294cb5ed625649334a65e9af622a510042cde508211df29e7c",
+            "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+            "owner": false
+          },
+          "useSlotDistances": true,
+          "regulationUrl": "https://reg.russiarunning.com/file/eafda08c-636b-4e37-b05f-e9b24d70dc66/%D0%90%D1%80%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%202027.docx/download",
+          "registrationCheck": {
+            "on": "2026-12-10",
+            "state": "open",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IVAKTIChESKIYZABEG"
+          }
+        },
+        "distance_ids": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    }
+  ]
+}

@@ -31,7 +31,7 @@ jobs:
         run: |
           python3 - <<'PY'
           import os, re
-          matched = bool(re.match(r'^\s*(принять|отклонить|откатить)\s+', os.environ['COMMENT_BODY'], re.I))
+          matched = bool(re.match(r'^\s*(принять|отклонить|откатить|добавить)\s+', os.environ['COMMENT_BODY'], re.I))
           with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as output:
               output.write('command=' + str(matched).lower() + '\n')
           PY

@@ -23,6 +23,8 @@ def route(url):
             code = match[1]
             return dict(provider='russiarunning', code=code,
                         url='https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=' + quote(code, safe=''))
+    if p.hostname == 'myrace.info' and re.fullmatch(r'/events/[1-9][0-9]*/?',p.path):
+        return dict(provider='myrace',url='https://myrace.info'+p.path.rstrip('/'))
     if p.hostname == 'racetime.online' and re.fullmatch(r'/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/?', p.path):
         return dict(provider='racetime', url='https://racetime.online' + p.path.rstrip('/'))
     return None
@@ -34,6 +36,8 @@ def reviewed_url(url):
         return False
     if url in ('https://volgogradmarathon.ru/', 'https://reg.o-time.ru/race/27050'):
         return True
+    if p.hostname=='myrace.info':return not p.query and bool(re.fullmatch(r'/events/[1-9][0-9]*',p.path))
+    if p.hostname=='probeg.org':return not p.query and bool(re.fullmatch(r'/event/[1-9][0-9]*/',p.path))
     if p.hostname == 'racetime.online':
         return not p.query and bool(re.fullmatch(r'/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', p.path))
     if p.hostname == 'reg.russiarunning.com' and p.path == '/api/events/detailedEvent':

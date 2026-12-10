@@ -1,0 +1,167 @@
+"""Bounded discovery, durable weekly numbers and reproducible complete additions."""
+from copy import deepcopy
+from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime,timezone,timedelta,date
+import csv,json,re,os
+from pathlib import Path
+from pilot.auto_apply import digest,moscow_day
+from pilot.discovery_primary import target,request
+from pilot.candidate_cards import extract
+
+RULES=Path(__file__).with_name('new_race_rules.json')
+def rules():
+    value=json.loads(RULES.read_text(encoding='utf-8'))
+    if value.get('version')!=1 or not 1<=value['max_additions_per_run']<=60 or not 1<=value['max_requests']<=100:raise ValueError('Invalid new-race rules')
+    return value
+
+def rows(text):return [r for r in csv.reader(text.lstrip('\ufeff').splitlines(),delimiter='|',quoting=csv.QUOTE_NONE) if r and not r[0].startswith('#')]
+
+def equivalent(card,row):
+    from pilot.check_sources import race_name_key,location_key
+    return race_name_key(card['name'])==race_name_key(row[8]) and location_key(card['place'])==location_key(row[9])
+
+def allowed(card,config):
+    if card['provider'] not in config['automatic_providers']+config['tier_a_providers']:return False
+    if card['provider'] in config['tier_a_providers']:
+        from pilot.owner_automation import priority_rows
+        priority=json.loads(Path('pilot/organizer_priorities.json').read_text(encoding='utf-8'))
+        existing=[dict(id=int(r[0]),name=r[8],organizer=r[10]) for r in rows(Path('work/races.txt').read_text(encoding='utf-8-sig'))]
+        probe=dict(id=max(r['id'] for r in existing)+1,name=card['name'],organizer=card.get('organizer',''))
+        return any(g['tier'] and any(r['id']==probe['id'] for r in g['races']) for g in priority_rows([*existing,probe],priority,strict=False))
+    return card.get('source_rank')==1
+
+def materialize(card,rid,day,route,*,owner=False):
+    config=rules()
+    if not owner and not allowed(card,config):raise ValueError('Source is not eligible for automatic addition')
+    if not any(s.get('audience')=='adult' and 0<s['km']<=1000 for s in card['slots']):raise ValueError('Adult running course missing')
+    if any(re.search(p,card['name']+' '+card['place'],re.I) for p in config['exclude_patterns']):raise ValueError('Excluded format')
+    first,last=card['dates']
+    if not first<=last or any(date.fromisoformat(d).year!=config['season'] for d in (first,last)):raise ValueError('Wrong event season')
+    def cell(value):
+        value=str(value)
+        if any(c in value for c in '|\r\n'):raise ValueError('Unsafe catalogue cell')
+        return value
+    from work.organizer_data import OrganizerRegistry
+    org=' / '.join(e['name'] for e in OrganizerRegistry.load().resolve(card.get('organizer','')))
+    columns=[str(rid),first[5:],last[5:] if first!=last else '', 'RU','','',card['kind'],'C',card['name'],card['place'],org,'',
+             'Покрытие и точка старта уточняются у организатора.',card['source_url'],card['site']]
+    slots=[]
+    for sid,source in enumerate(card['slots'],1):
+        slot={k:deepcopy(v) for k,v in source.items() if k not in ('code','audience')}
+        slot.update(id=sid,legacyKeys=[[slot['km'],slot['name']]],sourceBinding=dict(source='new-race-'+str(rid),url=card['source_url'],code=source['code']))
+        if source['audience']=='kids':slot['audience']='kids'
+        slots.append(slot)
+    if len({(s['km'],s['name']) for s in slots})!=len(slots):raise ValueError('Ambiguous legacy course identity')
+    detail=dict(slots=slots,state=card['state'],regUrl=card['regUrl'],addedOn=day,newUntil=(date.fromisoformat(day)+timedelta(days=config['new_label_days'])).isoformat(),
+        newRaceSource=dict(route=route,card_digest=digest(card),rules_digest=digest(config),owner=owner),useSlotDistances=True)
+    if card['source_rank']==2:detail['autopilotNotes']={'new-race':dict(kind='aggregator',field='event',slot_id=None,url=card['source_url'])}
+    if card.get('regulation_links'):detail['regulationUrl']=card['regulation_links'][0]
+    if detail['state']!='unknown':detail['registrationCheck']=dict(on=day,state=detail['state'],url=card['source_url'])
+    return dict(row='|'.join(cell(c) for c in columns),detail=detail,distance_ids=list(range(1,len(slots)+1)))
+
+def change(card,rid,day,route,checked_at,*,owner=False):
+    new=materialize(card,rid,day,route,owner=owner)
+    proof=dict(source='new-race-'+str(rid),rank=card['source_rank'],url=card['source_url'],checked_at=checked_at,value=new,decision='candidate')
+    return dict(policy_version=2,race=card['name'],race_id=rid,slot_id=None,subject='event',field='race_addition',old=None,new=new,
+                start=card['dates'][0],end=card['dates'][1],evidence=[proof],selected=proof,tier_a=card['provider'] in rules()['tier_a_providers'])
+
+def verify(new,rid,*,fetch=request,owner=False):
+    detail=new['detail'];meta=detail['newRaceSource'];config=rules()
+    if meta['rules_digest']!=digest(config) or meta['owner']!=owner:raise ValueError('Rules or owner consent changed')
+    card=extract(fetch(meta['route']['url']),meta['route'],config)
+    if digest(card)!=meta['card_digest'] or materialize(card,rid,detail['addedOn'],meta['route'],owner=owner)!=new:raise ValueError('Complete source card changed')
+    return card
+
+def update(queue,previous,races,details,*,fetch=request,now=None):
+    now=now or datetime.now(timezone.utc);stamp=now.isoformat();day=moscow_day(stamp).isoformat();config=rules()
+    state=deepcopy(previous or dict(version=1,next_number=1,entries={}))
+    existing=rows(races);rid=max((int(r[0]) for r in existing),default=0);changes=[]
+    candidates=[r for r in queue['entries'].values() if r.get('category') in ('new','ambiguous') and r.get('field')=='date_range' and (r.get('status')=='pending' or r['id'] in state['entries'])]
+    for row in candidates:
+        entry=state['entries'].setdefault(row['id'],dict(number=state['next_number'],id=row['id']))
+        if entry['number']==state['next_number']:state['next_number']+=1
+        entry.update(revision=row['revision'],race=row['race'],start=row['start'],place=row.get('discovery_members',[{}])[0].get('place',''),row=deepcopy(row))
+    selected=sorted(candidates,key=lambda r:(state['entries'][r['id']].get('last_attempt',''),r['start'],r['id']))
+    routes={};keys=[]
+    for row in selected:
+        route=target(row);entry=state['entries'][row['id']]
+        if route and route['provider']=='children':entry.update(disposition='closed',reason='Только детский старт');continue
+        if route and route['provider'] in config['automatic_providers']+config['tier_a_providers'] and len(routes)<config['max_requests']:
+            routes[row['id']]=route;keys.append(row['id'])
+        elif entry.get('disposition') not in ('automatic','closed','added'):entry.update(disposition='weekly',reason='Полная карточка первоисточника пока не подтверждена')
+    def read(key):
+        route=routes[key]
+        try:return key,extract(fetch(route['url']),route,config,now),None
+        except Exception as error:return key,None,str(error)
+    with ThreadPoolExecutor(max_workers=3) as pool:results=list(pool.map(read,keys))
+    results.sort(key=lambda item:(not (item[1] and item[1]['provider'] in config['tier_a_providers']),state['entries'][item[0]]['start'],item[0]))
+    for key,card,error in results:
+        entry=state['entries'][key];entry.update(last_attempt=stamp,route=routes[key])
+        if error:entry.update(disposition='weekly',reason=error);entry.pop('card',None);continue
+        entry['card']=card
+        matches=[r for r in existing if equivalent(card,r) or details.get(r[8],{}).get('newRaceSource',{}).get('route',{}).get('url')==routes[key]['url'] and equivalent(card,r)]
+        if matches:entry.update(disposition='closed',reason='Старт уже есть в календаре');continue
+        if any(c['race']==card['name'] for c in changes):entry.update(disposition='closed',reason='Повтор той же карточки');continue
+        if card['name'] in details:entry.update(disposition='weekly',reason='Название занято: нужна точная привязка');continue
+        if allowed(card,config) and len(changes)<config['max_additions_per_run']:
+            try:proposed=change(card,rid+1,day,routes[key],stamp)
+            except ValueError as error:
+                entry.update(disposition='weekly',reason=str(error));continue
+            rid+=1;changes.append(proposed);entry.update(disposition='automatic',reason='Полная карточка ранга 1')
+        else:entry.update(disposition='weekly',reason='Следующая партия или источник вне автоматических критериев')
+    for row in candidates:
+        entry=state['entries'][row['id']]
+        if row.get('race_id') is not None and not entry.get('card'):
+            entry.update(disposition='weekly',reason='Неоднозначное сопоставление с существующим стартом; автоперенос без первоисточника запрещён')
+        row.update(status='resolved',resolved_by='new-races-v1',new_race_disposition=entry.get('disposition','weekly'))
+    from collections import Counter
+    state.update(checked_at=stamp,counts=dict(Counter(e.get('disposition','weekly') for e in state['entries'].values())))
+    return state,changes
+
+def render(state):
+    from pilot.review_queue import table_cell,safe_link
+    entries=sorted((e for e in state.get('entries',{}).values() if e.get('disposition')=='weekly'),key=lambda e:e['number'])
+    lines=['# Найдено, не добавлено: '+str(len(entries)),'','Ответ в #41: `добавить 4, 7`. Номера постоянные; перед PR карточка проверяется заново.','','| № | Дата | Старт · место | Источник | Причина |','|---:|---|---|---|---|']
+    for e in entries:
+        urls=sorted({m['url'] for m in e['row'].get('discovery_members',[])})
+        links=' · '.join('[источник]('+safe_link(u)+')' for u in urls)
+        lines.append('| '+str(e['number'])+' | '+table_cell(e['start'])+' | '+table_cell(e['race']+' · '+e['place'])+' | '+links+' | '+table_cell(e['reason'])+' |')
+    return '\n'.join(lines)+'\n'
+
+def prepare():
+    from pilot.auto_apply_live import patch_data,plan_id,render_body,git
+    from pilot.autopilot import classify
+    folder=Path('.pilot')
+    def load(name,default):
+        p=folder/name;return json.loads(p.read_text(encoding='utf-8')) if p.exists() else default
+    queue=load('review-state.json',{});details=json.loads(Path('work/race_details.json').read_text(encoding='utf-8-sig'));races=Path('work/races.txt').read_text(encoding='utf-8-sig')
+    state,additions=update(queue,load('previous-new-races.json',{}),races,details)
+    auto=load('auto-state.json',{});old=auto.get('current');plan=auto.get('proposals',{}).get(old,{})
+    preview=classify([*plan.get('changes',[]),*additions],day=moscow_day(state['checked_at']),auto_apply=os.environ.get('AUTO_APPLY','off'),history=auto.get('history',[]))
+    selected={c['race'] for c in preview['automatic'] if c['field']=='race_addition'}
+    for entry in state['entries'].values():
+        if entry.get('disposition')=='automatic' and entry.get('card',{}).get('name') not in selected:entry.update(disposition='weekly',reason='Автоприменение выключено или партия отложена')
+    from collections import Counter
+    state['counts']=dict(Counter(e['disposition'] for e in state['entries'].values()))
+    auto['current']='';(folder/'auto-key.txt').unlink(missing_ok=True)
+    if preview['automatic']:
+        files=patch_data(preview['automatic'],details,races)
+        plan=dict(base_sha=git('rev-parse','HEAD'),changes=preview['automatic'],files={p:digest(t) for p,t in files.items()})
+        key=plan_id(plan)
+        if not auto.get('proposals',{}).get(key,{}).get('outcome'):
+            auto.setdefault('proposals',{})[key]=plan;auto['current']=key
+            output=folder/'auto';output.mkdir(exist_ok=True)
+            for p,t in files.items():(output/Path(p).name).write_text(t,encoding='utf-8')
+            (output/'body.md').write_text(render_body(plan,os.environ.get('RUN_URL','')),encoding='utf-8');(folder/'auto-key.txt').write_text(key+'\n',encoding='ascii')
+    for name,value in [('new-races.json',state),('review-state.json',queue),('auto-state.json',auto),('auto-preview.json',preview)]: (folder/name).write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    (folder/'new-races.md').write_text(render(state),encoding='utf-8')
+    from pilot.review_queue import render_queue
+    (folder/'review-queue.md').write_text(render_queue(queue),encoding='utf-8')
+    from pilot.queue_health import record
+    record(folder,load('report.json',{}),queue,preview)
+    from pilot.owner_automation import generate
+    generate(folder/'OWNER-AUTOMATION.md',enabled=os.environ.get('AUTO_APPLY','unknown'),saved=dict(queue=queue,new_races=state,auto_state=auto))
+    if os.environ.get('GITHUB_OUTPUT'):
+        with open(os.environ['GITHUB_OUTPUT'],'a',encoding='utf-8') as out:out.write('auto_id='+auto['current']+'\n')
+
+if __name__=='__main__':prepare()

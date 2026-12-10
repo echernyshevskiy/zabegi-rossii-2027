@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- иконки: в выдаче Google/Яндекса — квадрат кратный 48 px, на iOS — apple-touch-icon 180 px -->
+    <link rel="icon" type="image/png" sizes="48x48" href="/icon-48.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#ffffff" />
+    <!-- до всего: класс js прячет SEO-снимок (.seo-snapshot) у людей — его видят только роботы без JS, а у людей он моргал перед приложением -->
+    <script>document.documentElement.classList.add('js')</script>
+    <!-- шрифты со своего домена (public/fonts, OFL; вариативные Manrope 200–800 и Montserrat 800–900): основные начертания
+         качаются вместе с HTML, первая отрисовка сразу в нужном шрифте, без скачка с системного. Google Fonts в РФ нестабилен -->
+    <link rel="preload" href="/fonts/manrope-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/manrope-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/montserrat-normal-cyrillic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/montserrat-normal-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <style>@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-normal-cyrillic-ext.woff2)format("woff2");unicode-range:U+460-52F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-normal-cyrillic.woff2)format("woff2");unicode-range:U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-normal-latin-ext.woff2)format("woff2");unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Manrope;font-style:normal;font-weight:200 800;font-display:swap;src:url(/fonts/manrope-normal-latin.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Montserrat;font-style:italic;font-weight:800 900;font-display:swap;src:url(/fonts/montserrat-italic-cyrillic-ext.woff2)format("woff2");unicode-range:U+460-52F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:Montserrat;font-style:italic;font-weight:800 900;font-display:swap;src:url(/fonts/montserrat-italic-cyrillic.woff2)format("woff2");unicode-range:U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}@font-face{font-family:Montserrat;font-style:italic;font-weight:800 900;font-display:swap;src:url(/fonts/montserrat-italic-latin-ext.woff2)format("woff2");unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Montserrat;font-style:italic;font-weight:800 900;font-display:swap;src:url(/fonts/montserrat-italic-latin.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:Montserrat;font-style:normal;font-weight:800 900;font-display:swap;src:url(/fonts/montserrat-normal-cyrillic-ext.woff2)format("woff2");unicode-range:U+460-52F,U+1C80-1C8A,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F}@font-face{font-family:Montserrat;font-style:normal;font-weight:800 900;font-display:swap;src:url(/fonts/montserrat-normal-cyrillic.woff2)format("woff2");unicode-range:U+301,U+400-45F,U+490-491,U+4B0-4B1,U+2116}@font-face{font-family:Montserrat;font-style:normal;font-weight:800 900;font-display:swap;src:url(/fonts/montserrat-normal-latin-ext.woff2)format("woff2");unicode-range:U+100-2BA,U+2BD-2C5,U+2C7-2CC,U+2CE-2D7,U+2DD-2FF,U+304,U+308,U+329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}@font-face{font-family:Montserrat;font-style:normal;font-weight:800 900;font-display:swap;src:url(/fonts/montserrat-normal-latin.woff2)format("woff2");unicode-range:U+??,U+131,U+152-153,U+2BB-2BC,U+2C6,U+2DA,U+2DC,U+304,U+308,U+329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}</style>
+    <title>Рождественский забег-2027, 7 января 2027, Ростов-на-Дону — регистрация | Limetime</title>
+    <!-- рантайм-конфиг (window.APP_CONFIG) из env контейнера, см. Program.cs; должен идти раньше бандла -->
+    <script src="/config.js"></script>
+    <script>
+      // на афише главное — список стартов: начинаем качать его раньше, чем код страницы
+      if (/^\/events(\/|$)/.test(location.pathname)) {
+        // адрес API — из рантайм-конфига (config.ts apiBase): тот же домен (/api) или свой домен API
+        var api = ((window.APP_CONFIG && window.APP_CONFIG.apiUrl) || '/api').replace(/\/+$/, '')
+        var preload = document.createElement('link')
+        preload.rel = 'preload'
+        preload.as = 'fetch'
+        preload.crossOrigin = /^https?:/.test(api) && api.indexOf(location.origin) !== 0 ? 'use-credentials' : 'anonymous'
+        preload.href = api + '/afisha/races?type=Upcoming'
+        document.head.appendChild(preload)
+      }
+    </script>
+    <script type="module" crossorigin src="/assets/index-CEB4AfkS.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/jsx-runtime-Dk72oS4N.js">
+    <link rel="modulepreload" crossorigin href="/assets/config-DLoPxi1f.js">
+    <link rel="modulepreload" crossorigin href="/assets/client-ssOpsyTG.js">
+    <link rel="modulepreload" crossorigin href="/assets/endpoints-8HR2saFz.js">
+    <link rel="modulepreload" crossorigin href="/assets/createLucideIcon-DVb4bZh4.js">
+    <link rel="stylesheet" crossorigin href="/assets/index-DwOAU9s7.css">
+  <meta property="og:title" content="Рождественский забег-2027, 7 января 2027, Ростов-на-Дону — регистрация | Limetime" />
+<meta name="description" content="7 января 2027, Ростов-на-Дону, Бег. Дистанции: 3,2 км, 6,4 км, 9,6 км. Регистрация от 1500 ₽. Этот старт будет уже вторым по счету. Традиция отмечать рождество была нами заложена в прошлом году. Старт проводится на…" />
+<meta property="og:description" content="7 января 2027, Ростов-на-Дону, Бег. Дистанции: 3,2 км, 6,4 км, 9,6 км. Регистрация от 1500 ₽. Этот старт будет уже вторым по счету. Традиция отмечать рождество была нами заложена в прошлом году. Старт проводится на…" />
+<link rel="canonical" href="https://racetime.online/ti/ChristmasRace2027" />
+<meta property="og:url" content="https://racetime.online/ti/ChristmasRace2027" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Limetime" />
+<meta property="og:locale" content="ru_RU" />
+<meta property="og:image" content="https://racetime.online/og-default.jpg" />
+<meta property="og:image:alt" content="Рождественский забег-2027, 7 января 2027, Ростов-на-Дону — регистрация | Limetime" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://racetime.online/og-default.jpg" />
+<meta name="twitter:title" content="Рождественский забег-2027, 7 января 2027, Ростов-на-Дону — регистрация | Limetime" />
+<meta name="twitter:description" content="7 января 2027, Ростов-на-Дону, Бег. Дистанции: 3,2 км, 6,4 км, 9,6 км. Регистрация от 1500 ₽. Этот старт будет уже вторым по счету. Традиция отмечать рождество была нами заложена в прошлом году. Старт проводится на…" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SportsEvent","name":"\u0420\u043E\u0436\u0434\u0435\u0441\u0442\u0432\u0435\u043D\u0441\u043A\u0438\u0439 \u0437\u0430\u0431\u0435\u0433-2027","url":"https://racetime.online/ti/ChristmasRace2027","startDate":"2027-01-07T10:00\u002B03:00","eventStatus":"https://schema.org/EventScheduled","eventAttendanceMode":"https://schema.org/OfflineEventAttendanceMode","location":{"@type":"Place","name":"\u0420\u043E\u0441\u0442\u043E\u0432-\u043D\u0430-\u0414\u043E\u043D\u0443","address":{"@type":"PostalAddress","addressLocality":"\u0420\u043E\u0441\u0442\u043E\u0432-\u043D\u0430-\u0414\u043E\u043D\u0443","addressRegion":"\u0420\u043E\u0441\u0442\u043E\u0432\u0441\u043A\u0430\u044F","addressCountry":"RU"}},"description":"7 \u044F\u043D\u0432\u0430\u0440\u044F 2027, \u0420\u043E\u0441\u0442\u043E\u0432-\u043D\u0430-\u0414\u043E\u043D\u0443, \u0411\u0435\u0433. \u0414\u0438\u0441\u0442\u0430\u043D\u0446\u0438\u0438: 3,2 \u043A\u043C, 6,4 \u043A\u043C, 9,6 \u043A\u043C. \u0420\u0435\u0433\u0438\u0441\u0442\u0440\u0430\u0446\u0438\u044F \u043E\u0442 1500 \u20BD. \u042D\u0442\u043E\u0442 \u0441\u0442\u0430\u0440\u0442 \u0431\u0443\u0434\u0435\u0442 \u0443\u0436\u0435 \u0432\u0442\u043E\u0440\u044B\u043C \u043F\u043E \u0441\u0447\u0435\u0442\u0443. \u0422\u0440\u0430\u0434\u0438\u0446\u0438\u044F \u043E\u0442\u043C\u0435\u0447\u0430\u0442\u044C \u0440\u043E\u0436\u0434\u0435\u0441\u0442\u0432\u043E \u0431\u044B\u043B\u0430 \u043D\u0430\u043C\u0438 \u0437\u0430\u043B\u043E\u0436\u0435\u043D\u0430 \u0432 \u043F\u0440\u043E\u0448\u043B\u043E\u043C \u0433\u043E\u0434\u0443. \u0421\u0442\u0430\u0440\u0442 \u043F\u0440\u043E\u0432\u043E\u0434\u0438\u0442\u0441\u044F \u043D\u0430\u2026","organizer":{"@type":"Organization","name":"\u0422\u0435\u0445\u043D\u043E-\u0418\u043D\u043D\u043E\u0432\u0430\u0446\u0438\u044F","url":"https://racetime.online/ti"},"offers":{"@type":"AggregateOffer","lowPrice":1500.0000,"highPrice":1500.0000,"priceCurrency":"RUB","offerCount":1,"availability":"https://schema.org/InStock","url":"https://racetime.online/ti/ChristmasRace2027"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Limetime","item":"https://racetime.online/"},{"@type":"ListItem","position":2,"name":"\u0422\u0435\u0445\u043D\u043E-\u0418\u043D\u043D\u043E\u0432\u0430\u0446\u0438\u044F","item":"https://racetime.online/ti"},{"@type":"ListItem","position":3,"name":"\u0420\u043E\u0436\u0434\u0435\u0441\u0442\u0432\u0435\u043D\u0441\u043A\u0438\u0439 \u0437\u0430\u0431\u0435\u0433-2027","item":"https://racetime.online/ti/ChristmasRace2027"}]}</script>
+<style>.js .seo-snapshot{display:none}.seo-snapshot{max-width:960px;margin:0 auto;padding:96px 16px 48px;font-family:Manrope,system-ui,sans-serif;color:#1b2033;line-height:1.5}.seo-snapshot h1{font-size:32px;margin:0 0 12px}.seo-snapshot h2{font-size:20px;margin:24px 0 8px}.seo-snapshot a{color:inherit}.seo-snapshot ul{padding-left:20px}</style>
+<link rel="modulepreload" crossorigin href="/assets/RaceSitePage-tpVelIWT.js">
+</head>
+  <body>
+    <div id="root"><div class="seo-snapshot"><nav><a href="/ti">Техно-Инновация</a></nav><h1>Рождественский забег-2027</h1><p>7 января 2027, Ростов-на-Дону, Бег</p><h2>Дистанции</h2><ul><li>3,2 км</li><li>6,4 км</li><li>9,6 км</li></ul><h2>Регистрация</h2><ul><li>Рождественский забег-2026 — 1500 ₽</li></ul><p>Регистрация</p><p>Серия</p><p>Участники</p><p>Место</p><p>Каждое 7 января — в Парке им. Октября.</p><p>Этот старт будет уже вторым по счету. Традиция отмечать рождество была нами заложена в прошлом году. Старт проводится на аллеях двух парков- парка им. Октября и Экопарка &quot;Первая миля&quot;. На выбор три дистанции-3.2 км, 6,4 км. 9,6 км. Каждому участнику на финише— праздничная шапка и медаль волшебная! Наш Рождественский забег синхронизирован с таким же стартом, проводимым замечательной профессиональной командой Волгоградского марафона- нашими партнерами!</p><p>Календарь стартов организатора</p><p>Волгоградский марафон в ВК</p><p>Рождественский забег</p><p>Регистрация онлайн на racetime.online. После оплаты вы появитесь в стартовом списке.</p><h2>Старт</h2><p>7 января 2027, 10:00.</p><p>Парк им. Октября.</p><h2>Дистанции</h2><p>3,2 км, 6,4 км, 9,6 км.</p><h2>старт 10:00</h2><p>Список из системы регистрации racetime.online.</p><p>Протоколы по дистанциям и категориям. Нажмите на фамилию — откроется личная страница результата.</p><h2>Парк им. Октября</h2><p>Парк им. Октября. Открыть на Яндекс Картах.</p><h2>Все старты организатора</h2><p>Календарь, регистрация и результаты — racetime.online/ti.</p><h2>Рождественский забег 2027</h2><p>racetime.online/ti</p><p>Мои регистрации</p></div></div>
+  </body>
+</html>

@@ -1612,12 +1612,13 @@ def configured_sources(baselines):
         for key,event in SOURCE_REGISTRY.get('document_pages',{}).items() if int(key) in names
     )
     from pilot.race_additions import definitions as announcement_definitions
+    from pilot.new_race_sources import definitions as new_definitions
     calendars = (Source(key, None, url, 'application/json' if key == 'zabeg-index' else 'text/html',
                         partial(parse_calendar, key=key), (), timeout=60, connect_timeout=15)
                  for key, url in CALENDAR_URLS.items())
     return (*SOURCES, *calendars, *russiarunning, *regulations, *myrace, *community, *hero_cities, *tariffs, *programmes,
             *api_programmes, *toplist, *hard_calendar, *watches, *official, *hero_api, *document_pages,
-            *announcement_definitions(baselines))
+            *announcement_definitions(baselines),*new_definitions(baselines))
 
 
 from pilot.source_transport import HostCooldown, Transport, batches as transport_batches
@@ -1737,7 +1738,7 @@ def snapshot_signature():
              'pilot/discovery_groups.py','pilot/review_queue.py',
              'pilot/discovery_primary.py',
              'pilot/source_transport.py',
-             'pilot/primary_platforms.py',
+             'pilot/primary_platforms.py','pilot/new_race_sources.py','pilot/candidate_cards.py','pilot/new_race_rules.json',
              'pilot/course_matching.py', 'pilot/course_reviews.json', 'pilot/document_links.py', 'pilot/document_monitor.py',
              'pilot/document_schedule.py','pilot/document_courses.py','pilot/document_schedules.json','requirements-pilot.txt')
     return hashlib.sha256(b''.join(hashlib.sha256((ROOT / path).read_bytes()).digest() for path in paths)).hexdigest()
