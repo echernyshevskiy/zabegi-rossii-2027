@@ -151,7 +151,17 @@
           ]
         ],
         "date": "2027-02-27",
-        "time": "12:00"
+        "time": "12:00",
+        "tariffs": [
+          {
+            "price": 3000,
+            "url": "https://goldenultra.ru/waltz/",
+            "from": "2026-11-11",
+            "through": "2027-01-30"
+          }
+        ],
+        "priceUntil": "2027-01-30",
+        "priceSource": "https://goldenultra.ru/waltz/"
       },
       {
         "km": 20,
@@ -164,7 +174,17 @@
           ]
         ],
         "date": "2027-02-27",
-        "time": "11:45"
+        "time": "11:45",
+        "tariffs": [
+          {
+            "price": 4000,
+            "url": "https://goldenultra.ru/waltz/",
+            "from": "2026-11-11",
+            "through": "2027-01-30"
+          }
+        ],
+        "priceUntil": "2027-01-30",
+        "priceSource": "https://goldenultra.ru/waltz/"
       },
       {
         "km": 30,
@@ -177,7 +197,17 @@
           ]
         ],
         "date": "2027-02-27",
-        "time": "11:15"
+        "time": "11:15",
+        "tariffs": [
+          {
+            "price": 5000,
+            "url": "https://goldenultra.ru/waltz/",
+            "from": "2026-11-11",
+            "through": "2027-01-30"
+          }
+        ],
+        "priceUntil": "2027-01-30",
+        "priceSource": "https://goldenultra.ru/waltz/"
       }
     ],
     "opensOn": "2026-11-10",
@@ -185,15 +215,7 @@
       "kind": "plain",
       "source": "https://goldenultra.ru/files/regulations/zv_regulation_2027.pdf"
     },
-    "autopilotNotes": {
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://goldenultra.ru/files/regulations/zv_regulation_2027.pdf",
-        "observed": "b659adb97e660e56114aa31f23bef04b1b6e031c8c43d326d523b399052e02ac"
-      }
-    }
+    "autopilotNotes": {}
   },
   "Ночной забег «Европа — Азия»": {
     "state": "open",
@@ -595,7 +617,8 @@
             3,
             ""
           ]
-        ]
+        ],
+        "price": 1650
       }
     ],
     "opensMonth": "2026-12",
@@ -985,7 +1008,8 @@
             4.7,
             ""
           ]
-        ]
+        ],
+        "price": 6000
       },
       {
         "km": 11.3,
@@ -997,7 +1021,8 @@
             11.3,
             ""
           ]
-        ]
+        ],
+        "price": 8000
       },
       {
         "km": 16.8,
@@ -1009,7 +1034,8 @@
             16.8,
             ""
           ]
-        ]
+        ],
+        "price": 8500
       },
       {
         "km": 30.6,
@@ -1021,7 +1047,8 @@
             30.6,
             ""
           ]
-        ]
+        ],
+        "price": 11000
       },
       {
         "km": 57.9,
@@ -1033,7 +1060,8 @@
             57.9,
             ""
           ]
-        ]
+        ],
+        "price": 14000
       },
       {
         "km": 106,
@@ -1045,7 +1073,8 @@
             106,
             ""
           ]
-        ]
+        ],
+        "price": 17000
       }
     ],
     "bib": "1 мая с 10:00 до 21:00, поляна «Красные грибы» в Кисловодском национальном парке.",
@@ -1580,7 +1609,8 @@
             10.3,
             ""
           ]
-        ]
+        ],
+        "price": 6000
       },
       {
         "km": 21.4,
@@ -1592,7 +1622,8 @@
             21.4,
             ""
           ]
-        ]
+        ],
+        "price": 6500
       },
       {
         "km": 33,
@@ -1604,7 +1635,8 @@
             33,
             ""
           ]
-        ]
+        ],
+        "price": 7000
       },
       {
         "km": 52,
@@ -1616,7 +1648,8 @@
             52,
             ""
           ]
-        ]
+        ],
+        "price": 8500
       }
     ],
     "startPoint": "Арт-парк Никола-Ленивец.",
@@ -3092,7 +3125,10 @@
             5,
             ""
           ]
-        ]
+        ],
+        "date": "2027-04-11",
+        "time": "09:00",
+        "price": 2600
       },
       {
         "km": 10,
@@ -3102,7 +3138,10 @@
             10,
             ""
           ]
-        ]
+        ],
+        "date": "2027-04-11",
+        "time": "09:00",
+        "price": 2750
       },
       {
         "km": 21.1,
@@ -3112,9 +3151,32 @@
             21.1,
             ""
           ]
-        ]
+        ],
+        "date": "2027-04-11",
+        "time": "09:00",
+        "price": 3500
       }
-    ]
+    ],
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ArenaPolumarafon2027"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ArenaPolumarafon2027"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ArenaPolumarafon2027"
+      }
+    }
   },
   "Петербургский марафон «Пушкин — Петербург»": {
     "state": "open",
@@ -3258,7 +3320,7 @@
       {
         "km": 3,
         "date": "2027-05-10",
-        "time": "11:30",
+        "time": "08:30",
         "price": 2000,
         "limit": 60,
         "id": 1,
@@ -3274,7 +3336,7 @@
       {
         "km": 11,
         "date": "2027-05-10",
-        "time": "11:30",
+        "time": "08:30",
         "price": 3200,
         "limit": 105,
         "id": 2,
@@ -3321,7 +3383,33 @@
       }
     ],
     "startPoint": "Петербургское шоссе, перекрёсток с Детскосельским бульваром.",
-    "regulationUrl": "https://reg.russiarunning.com/file/3585e9bf-d630-49dd-8db6-76178cbef866/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%A6%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D1%81%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027.pdf/download"
+    "regulationUrl": "https://reg.russiarunning.com/file/3585e9bf-d630-49dd-8db6-76178cbef866/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%A6%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D1%81%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027.pdf/download",
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TsarskoselskiyMarafon2027"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TsarskoselskiyMarafon2027"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TsarskoselskiyMarafon2027"
+      },
+      "missing:4": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 4,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TsarskoselskiyMarafon2027"
+      }
+    }
   },
   "Балтийский трейл «Белые ночи»": {
     "state": "open",
@@ -4664,15 +4752,7 @@
       "kind": "plain",
       "source": "https://ultras.goldenultra.ru/"
     },
-    "autopilotNotes": {
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://goldenultra.ru/mdc/mdc_regulation_spring_2027.pdf",
-        "observed": "1db59ec69c514c4d108a66f871c32153a64ceb483a591b583a368594e90ddbca"
-      }
-    }
+    "autopilotNotes": {}
   },
   "Осенний Павловский забег": {
     "registrationNote": "Время старта указано по предварительной программе.",
@@ -5353,7 +5433,10 @@
             3,
             ""
           ]
-        ]
+        ],
+        "date": "2027-05-01",
+        "time": "07:00",
+        "price": 1400
       },
       {
         "km": 5,
@@ -5363,7 +5446,10 @@
             5,
             ""
           ]
-        ]
+        ],
+        "date": "2027-05-01",
+        "time": "07:00",
+        "price": 2200
       },
       {
         "km": 10,
@@ -5373,7 +5459,10 @@
             10,
             ""
           ]
-        ]
+        ],
+        "date": "2027-05-01",
+        "time": "07:00",
+        "price": 2500
       },
       {
         "km": 21.1,
@@ -5383,9 +5472,51 @@
             21.1,
             ""
           ]
-        ]
+        ],
+        "date": "2027-05-01",
+        "time": "07:00",
+        "price": 2900
       }
-    ]
+    ],
+    "state": "open",
+    "registrationCheck": {
+      "on": "2026-12-11",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Tutaev_27"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Tutaev_27"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Tutaev_27"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Tutaev_27"
+      },
+      "missing:4": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 4,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Tutaev_27"
+      },
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://disk.yandex.ru/i/y14Q8NM7BaBmbA",
+        "observed": "2a89c6b703c5ed52c03a3e600cfc00f7185b5c73961f56a9c208fd07ac787fe5"
+      }
+    }
   },
   "Мышкинский полумарафон «По шести холмам»": {
     "regUrl": "https://reg.russiarunning.com/event/BZK_Myshkin_27",
@@ -7884,7 +8015,23 @@
       }
     ],
     "startPoint": "Кафе «Дом у озера», остров Татышев, 1Б/2, съезд с Вантового моста.",
-    "terrain": "Тропы Татышев-парка, на трассе есть броды."
+    "terrain": "Тропы Татышев-парка, на трассе есть броды.",
+    "autopilotNotes": {
+      "date_range:event": {
+        "kind": "aggregator",
+        "field": "date_range",
+        "slot_id": null,
+        "url": "https://toplist.run/race/engri-berds-treil-2027",
+        "observed": "4c3b8632d8c5c3e7c2dc25e4f5b094ab6d0c309849d3d82446d23d1c33998cd4"
+      },
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://docs.google.com/document/d/1er7C34SH61eOv2oQba26boLaAC8zLP4iBOaRJA4Go4Y/edit?usp=sharing",
+        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
+      }
+    }
   },
   "Большой Енисейский трейл": {
     "state": "open",
@@ -8324,7 +8471,23 @@
         ]
       }
     ],
-    "regulationUrl": "https://disk.yandex.ru/d/DUy42CMU4POTag"
+    "regulationUrl": "https://disk.yandex.ru/d/DUy42CMU4POTag",
+    "autopilotNotes": {
+      "date_range:event": {
+        "kind": "aggregator",
+        "field": "date_range",
+        "slot_id": null,
+        "url": "https://toplist.run/race/zakatnaya-milya-2027",
+        "observed": "c8262549cc7a8e2cfaf3c9b26031705ff4bdb94b1e522a4270d9f040eeffe52e"
+      },
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://disk.yandex.ru/d/DUy42CMU4POTag",
+        "observed": "a0048c07eb1ca336a79966b7b1d8fa83140f88fd8dff55282f6563c424e42209"
+      }
+    }
   },
   "Тагил ультра трейл": {
     "slots": [
@@ -9564,9 +9727,19 @@
             5,
             "5 км"
           ]
-        ]
+        ],
+        "price": 2500
       }
-    ]
+    ],
+    "autopilotNotes": {
+      "registration:event": {
+        "kind": "review",
+        "field": "registration",
+        "slot_id": null,
+        "url": "https://iron-star.com/event/manstar-voronezh-2027",
+        "observed": "35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5"
+      }
+    }
   },
   "IRONLADY Воронеж 2027": {
     "state": "unknown",
@@ -10623,6 +10796,1108 @@
       "on": "2026-12-10",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Kolyvantreyl2027"
+    }
+  },
+  "Новогодний многодневный забег «Пельменный Кубок» - 1 этап город Глазов": {
+    "slots": [
+      {
+        "km": 15,
+        "name": "Забег 15 км (18+)",
+        "date": "2027-01-03",
+        "time": "14:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            15,
+            "Забег 15 км (18+)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-168",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenGlazov",
+          "code": "6d70dc23-5512-40f2-872c-4589bae7bebb"
+        }
+      },
+      {
+        "km": 0.8,
+        "name": "Детский забег 800 метров (13-15 лет)",
+        "date": "2027-01-03",
+        "time": "14:00",
+        "id": 2,
+        "legacyKeys": [
+          [
+            0.8,
+            "Детский забег 800 метров (13-15 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-168",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenGlazov",
+          "code": "95189173-469c-407e-90eb-a94a1d3ae566"
+        },
+        "audience": "kids"
+      },
+      {
+        "km": 0.4,
+        "name": "Детский забег 400 метров (0-9; 10-12 лет)",
+        "date": "2027-01-03",
+        "time": "14:00",
+        "id": 3,
+        "legacyKeys": [
+          [
+            0.4,
+            "Детский забег 400 метров (0-9; 10-12 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-168",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenGlazov",
+          "code": "9fb9e4a7-444d-4306-ad7f-e0acc305ec3e"
+        },
+        "audience": "kids"
+      },
+      {
+        "km": 5,
+        "name": "Забег 5 км (16+)",
+        "date": "2027-01-03",
+        "time": "14:00",
+        "id": 4,
+        "legacyKeys": [
+          [
+            5,
+            "Забег 5 км (16+)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-168",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenGlazov",
+          "code": "d438a43a-bdc2-42f3-8671-91efec46a27b"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/PelmenGlazov",
+    "addedOn": "2026-12-11",
+    "newUntil": "2026-12-25",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "PelmenGlazov",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenGlazov",
+        "name": "Новогодний многодневный забег «Пельменный Кубок» - 1 этап город Глазов",
+        "place": "Глазов · Удмуртия"
+      },
+      "card_digest": "71cce3b148408efbcfaaf1d43ae5956dbf35d9b776ebbf639f98218efbed9568",
+      "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+      "owner": false
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/79882c2b-906c-4c6c-9de9-cf417ea52cd7/%D0%BF%D0%B5%D0%BB%D1%8C%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D0%B1%D0%BE%D0%BA%202027.docx/download",
+    "registrationCheck": {
+      "on": "2026-12-11",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenGlazov"
+    }
+  },
+  "Новогодний забег 2027": {
+    "slots": [
+      {
+        "km": 0.5,
+        "name": "500 метров, мальчики",
+        "date": "2027-01-03",
+        "time": "10:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            0.5,
+            "500 метров, мальчики"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-169",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
+          "code": "030102"
+        },
+        "audience": "kids"
+      },
+      {
+        "km": 0.5,
+        "name": "500 метров, девочки",
+        "date": "2027-01-03",
+        "time": "10:00",
+        "id": 2,
+        "legacyKeys": [
+          [
+            0.5,
+            "500 метров, девочки"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-169",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
+          "code": "030103"
+        },
+        "audience": "kids"
+      },
+      {
+        "km": 10,
+        "name": "10 километров",
+        "date": "2027-01-03",
+        "time": "10:00",
+        "id": 3,
+        "legacyKeys": [
+          [
+            10,
+            "10 километров"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-169",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
+          "code": "030110"
+        }
+      },
+      {
+        "km": 21,
+        "name": "21 километр",
+        "date": "2027-01-03",
+        "time": "10:00",
+        "id": 4,
+        "legacyKeys": [
+          [
+            21,
+            "21 километр"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-169",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
+          "code": "030112"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/0301",
+    "addedOn": "2026-12-11",
+    "newUntil": "2026-12-25",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "0301",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
+        "name": "Новогодний забег",
+        "place": "Нефтекамск · Башкортостан"
+      },
+      "card_digest": "bf25e5eef1b7c04d33f7efbba8affe2027fc2b7b239cee64c692a931f86a869d",
+      "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+      "owner": false
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/9023a322-f42d-4f3c-844a-44e6ca868152/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%97%D0%B0%D0%B1%D0%B5%D0%B3%202027.doc/download",
+    "registrationCheck": {
+      "on": "2026-12-11",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301"
+    }
+  },
+  "НОВОГОДНИЙ ЗАБЕГ": {
+    "slots": [
+      {
+        "km": 10,
+        "name": "10 км (с 16 лет)",
+        "date": "2027-01-03",
+        "time": "10:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            10,
+            "10 км (с 16 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-170",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027",
+          "code": "10km"
+        }
+      },
+      {
+        "km": 21.1,
+        "name": "Полумарафон (с 18 лет)",
+        "date": "2027-01-03",
+        "time": "10:00",
+        "id": 2,
+        "legacyKeys": [
+          [
+            21.1,
+            "Полумарафон (с 18 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-170",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027",
+          "code": "21"
+        }
+      },
+      {
+        "km": 5,
+        "name": "5 км (с 12 лет)",
+        "date": "2027-01-03",
+        "time": "10:00",
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "5 км (с 12 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-170",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027",
+          "code": "5"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/NOVOGODNIYZABEG2027",
+    "addedOn": "2026-12-11",
+    "newUntil": "2026-12-25",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "NOVOGODNIYZABEG2027",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027",
+        "name": "Пробег «А побегать?» — «Новогодний»",
+        "place": "Москва"
+      },
+      "card_digest": "7f544bfac7187486e30e2b7beb128a0768ae9da6d572aba31b8ed1d775f01d0e",
+      "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+      "owner": false
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/88267b25-545f-4994-8598-1c4bc662e769/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_75%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_3%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%9D%D0%9E%D0%92%D0%9E%D0%93%D0%9E%D0%94%D0%9D%D0%98%D0%99.doc/download",
+    "registrationCheck": {
+      "on": "2026-12-11",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027"
+    }
+  },
+  "Новогодний многодневный забег «Пельменный Кубок»-2 этап город Воткинск": {
+    "slots": [
+      {
+        "km": 0.4,
+        "name": "Детский забег 400 метров (0-9 лет; 10-12 лет)",
+        "date": "2027-01-05",
+        "time": "14:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            0.4,
+            "Детский забег 400 метров (0-9 лет; 10-12 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-171",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenVotkinsk",
+          "code": "438c3bee-bb60-456d-b15c-77296773702d"
+        },
+        "audience": "kids"
+      },
+      {
+        "km": 0.8,
+        "name": "Детский забег 800 метров (13-15 лет)",
+        "date": "2027-01-05",
+        "time": "14:00",
+        "id": 2,
+        "legacyKeys": [
+          [
+            0.8,
+            "Детский забег 800 метров (13-15 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-171",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenVotkinsk",
+          "code": "62060d0c-fc18-4f9c-892a-9c9d428da4db"
+        },
+        "audience": "kids"
+      },
+      {
+        "km": 8,
+        "name": "Забег 8 км (18+)",
+        "date": "2027-01-05",
+        "time": "14:00",
+        "id": 3,
+        "legacyKeys": [
+          [
+            8,
+            "Забег 8 км (18+)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-171",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenVotkinsk",
+          "code": "98a56939-900d-4aec-8c64-7cda94ff4f50"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/PelmenVotkinsk",
+    "addedOn": "2026-12-11",
+    "newUntil": "2026-12-25",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "PelmenVotkinsk",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenVotkinsk",
+        "name": "Новогодний многодневный забег «Пельменный Кубок»-2 этап город Воткинск",
+        "place": "Воткинск · Удмуртия"
+      },
+      "card_digest": "f9cfe19ef0a0a7ce8551fc1e48b6000d22803c0d57f96ecf9b1762f743b3dd00",
+      "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+      "owner": false
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/72e14fbd-8d06-4631-a89b-aec6065d84e7/%D0%BF%D0%B5%D0%BB%D1%8C%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D0%B1%D0%BE%D0%BA%202027.docx/download",
+    "registrationCheck": {
+      "on": "2026-12-11",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenVotkinsk"
+    }
+  },
+  "Рождественский забег-2027": {
+    "slots": [
+      {
+        "km": 6.0,
+        "name": "6 км",
+        "date": "2027-01-07",
+        "id": 1,
+        "legacyKeys": [
+          [
+            6.0,
+            "6 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-172",
+          "url": "https://racetime.online/ti/ChristmasRace2027",
+          "code": "distance:6.0"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://racetime.online/ti/ChristmasRace2027",
+    "addedOn": "2026-12-11",
+    "newUntil": "2026-12-25",
+    "newRaceSource": {
+      "route": {
+        "provider": "racetime",
+        "url": "https://racetime.online/ti/ChristmasRace2027",
+        "name": "Рождественский забег",
+        "place": "Ростов-на-Дону · Ростовская"
+      },
+      "card_digest": "2fc6092261468aeac5647d415ad573f9bf3fc61dec87ddb8a888c3d1d743c381",
+      "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+      "owner": false
+    },
+    "useSlotDistances": true,
+    "registrationCheck": {
+      "on": "2026-12-11",
+      "state": "open",
+      "url": "https://racetime.online/ti/ChristmasRace2027"
+    }
+  },
+  "Новогодний многодневный забег «Пельменный Кубок» -3 этап город Ижевск": {
+    "slots": [
+      {
+        "km": 0.8,
+        "name": "Детский забег 800 метров (13-15 лет)",
+        "date": "2027-01-07",
+        "time": "14:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            0.8,
+            "Детский забег 800 метров (13-15 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-173",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenIzhevsk",
+          "code": "23e257bb-f845-4b86-b1e7-012dc3d05b46"
+        },
+        "audience": "kids"
+      },
+      {
+        "km": 0.4,
+        "name": "Детский забег 400 метров (0-9; 10-12 лет)",
+        "date": "2027-01-07",
+        "time": "14:00",
+        "id": 2,
+        "legacyKeys": [
+          [
+            0.4,
+            "Детский забег 400 метров (0-9; 10-12 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-173",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenIzhevsk",
+          "code": "4bbdbba9-bb2e-4c93-845b-1be6fe33034e"
+        },
+        "audience": "kids"
+      },
+      {
+        "km": 5,
+        "name": "Забег 5 км (16+)",
+        "date": "2027-01-07",
+        "time": "14:00",
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "Забег 5 км (16+)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-173",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenIzhevsk",
+          "code": "67db891b-8d7c-4c06-839d-a19df15b1111"
+        }
+      },
+      {
+        "km": 10,
+        "name": "Забег 10 км (18+)",
+        "date": "2027-01-07",
+        "time": "14:00",
+        "id": 4,
+        "legacyKeys": [
+          [
+            10,
+            "Забег 10 км (18+)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-173",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenIzhevsk",
+          "code": "d4b103c1-5d28-47ee-b2e3-478158fb4e96"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/PelmenIzhevsk",
+    "addedOn": "2026-12-11",
+    "newUntil": "2026-12-25",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "PelmenIzhevsk",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenIzhevsk",
+        "name": "Новогодний многодневный забег «Пельменный Кубок» -3 этап город Ижевск",
+        "place": "Ижевск · Удмуртия"
+      },
+      "card_digest": "1ffdff0dd3cdfea87ee6e2f6440b08adcddebfd830f95bf19662720453c946fe",
+      "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+      "owner": false
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/30f1d2d1-a5ee-438c-af38-ae1b78bff359/%D0%BF%D0%B5%D0%BB%D1%8C%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D0%B1%D0%BE%D0%BA%202027.docx/download",
+    "registrationCheck": {
+      "on": "2026-12-11",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenIzhevsk"
+    }
+  },
+  "О-трейл ЭСТАФЕТА ПОКОЛЕНИЙ 2027": {
+    "slots": [
+      {
+        "km": 7,
+        "name": "Индивидуальная гонка 7 км + футболка",
+        "date": "2027-02-20",
+        "time": "08:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            7,
+            "Индивидуальная гонка 7 км + футболка"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-174",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027",
+          "code": "375c22d3-dd4e-4392-8855-6a21c36d76ab"
+        }
+      },
+      {
+        "km": 15,
+        "name": "Эстафета одного участника OMR + ФУТБОЛКА",
+        "date": "2027-02-20",
+        "time": "08:00",
+        "id": 2,
+        "legacyKeys": [
+          [
+            15,
+            "Эстафета одного участника OMR + ФУТБОЛКА"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-174",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027",
+          "code": "74c9712b-1a59-452a-b9ad-60bdefb0fb72"
+        }
+      },
+      {
+        "km": 7,
+        "name": "Индивидуальная гонка 7 км",
+        "date": "2027-02-20",
+        "time": "08:00",
+        "id": 3,
+        "legacyKeys": [
+          [
+            7,
+            "Индивидуальная гонка 7 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-174",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027",
+          "code": "804d299c-cf36-48fb-ab61-a717b816c2c3"
+        }
+      },
+      {
+        "km": 15,
+        "name": "Эстафета одного участника OMR",
+        "date": "2027-02-20",
+        "time": "08:00",
+        "id": 4,
+        "legacyKeys": [
+          [
+            15,
+            "Эстафета одного участника OMR"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-174",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027",
+          "code": "fbe84123-b826-4fcd-9b31-fd13afb8c733"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/OtreylESTAFETAPOKOLENIY2027",
+    "addedOn": "2026-12-11",
+    "newUntil": "2026-12-25",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "OtreylESTAFETAPOKOLENIY2027",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027",
+        "name": "Забег «O-TRAIL. Эстафета поколений»",
+        "place": "Лермонтов · Ставропольский край"
+      },
+      "card_digest": "2399d4c359bb4dafa82eaac9b17978a966ec1b7f0329c160484182b98eb6e6b8",
+      "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+      "owner": false
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/c769c470-87db-46dd-b2ec-1968884598d7/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%AD%D1%81%D1%82%D0%B0%D1%84%D0%B5%D1%82%D0%B0%20%D0%BF%D0%BE%D0%BA%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D0%B9%202027.pdf/download",
+    "registrationCheck": {
+      "on": "2026-12-11",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027"
+    }
+  },
+  " АРКТИЧЕСКИЙ МАРАФОН": {
+    "slots": [
+      {
+        "km": 21.1,
+        "name": "АЙСБЕРГ",
+        "date": "2027-02-27",
+        "time": "10:20",
+        "id": 1,
+        "legacyKeys": [
+          [
+            21.1,
+            "АЙСБЕРГ"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-175",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IVAKTIChESKIYZABEG",
+          "code": "0321"
+        }
+      },
+      {
+        "km": 10,
+        "name": "ЛЬДИНА",
+        "date": "2027-02-27",
+        "time": "11:30",
+        "id": 2,
+        "legacyKeys": [
+          [
+            10,
+            "ЛЬДИНА"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-175",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IVAKTIChESKIYZABEG",
+          "code": "0322"
+        }
+      },
+      {
+        "km": 5,
+        "name": "СУГРОБ",
+        "date": "2027-02-27",
+        "time": "11:30",
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "СУГРОБ"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-175",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IVAKTIChESKIYZABEG",
+          "code": "0323"
+        }
+      },
+      {
+        "km": 42.2,
+        "name": "ЭЛЬБРУС",
+        "date": "2027-02-27",
+        "time": "09:30",
+        "id": 4,
+        "legacyKeys": [
+          [
+            42.2,
+            "ЭЛЬБРУС"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-175",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IVAKTIChESKIYZABEG",
+          "code": "270227"
+        }
+      },
+      {
+        "km": 42,
+        "name": "СТАЯ 42.2 км (жен.+жен.+муж.+муж.)",
+        "date": "2027-02-27",
+        "disciplineCode": "run-relay",
+        "time": "09:30",
+        "id": 5,
+        "legacyKeys": [
+          [
+            42,
+            "СТАЯ 42.2 км (жен.+жен.+муж.+муж.)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-175",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IVAKTIChESKIYZABEG",
+          "code": "424444"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/IVAKTIChESKIYZABEG",
+    "addedOn": "2026-12-11",
+    "newUntil": "2026-12-25",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "IVAKTIChESKIYZABEG",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IVAKTIChESKIYZABEG",
+        "name": "IV Арктический забег «По следам кудесника»",
+        "place": "Архангельск · Архангельская"
+      },
+      "card_digest": "3765a9ec1219d6294cb5ed625649334a65e9af622a510042cde508211df29e7c",
+      "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+      "owner": false
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/eafda08c-636b-4e37-b05f-e9b24d70dc66/%D0%90%D1%80%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%202027.docx/download",
+    "registrationCheck": {
+      "on": "2026-12-11",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IVAKTIChESKIYZABEG"
+    }
+  },
+  "ДЕВОЧКИ БЕГУТ": {
+    "slots": [
+      {
+        "km": 10,
+        "name": "10 км (с 16 лет)",
+        "date": "2027-03-07",
+        "time": "10:30",
+        "id": 1,
+        "legacyKeys": [
+          [
+            10,
+            "10 км (с 16 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-176",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKIBEGUT2027",
+          "code": "10km"
+        }
+      },
+      {
+        "km": 21.1,
+        "name": "Полумарафон (с 18 лет)",
+        "date": "2027-03-07",
+        "time": "10:30",
+        "id": 2,
+        "legacyKeys": [
+          [
+            21.1,
+            "Полумарафон (с 18 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-176",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKIBEGUT2027",
+          "code": "21"
+        }
+      },
+      {
+        "km": 5,
+        "name": "5 км (с 12 лет)",
+        "date": "2027-03-07",
+        "time": "10:30",
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "5 км (с 12 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-176",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKIBEGUT2027",
+          "code": "5"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/DEVOChKIBEGUT2027",
+    "addedOn": "2026-12-11",
+    "newUntil": "2026-12-25",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "DEVOChKIBEGUT2027",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKIBEGUT2027",
+        "name": "Пробег «А побегать?» — «Девочки бегут»",
+        "place": "Москва"
+      },
+      "card_digest": "9693f99d1f299f573804aba25847c4b6a40304cc790515867b2ded6d7b2da9df",
+      "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+      "owner": false
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/c43bf9bf-b9f9-49b0-adf8-194e2af52c9f/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_143%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_7%20%D0%BC%D0%B0%D1%80%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%94%D0%95%D0%92%D0%9E%D0%A7%D0%9A%D0%98%20%D0%91%D0%95%D0%93%D0%A3%D0%A2.doc/download",
+    "registrationCheck": {
+      "on": "2026-12-11",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKIBEGUT2027"
+    }
+  },
+  "ДЕВОЧКИ СНОВА БЕГУТ": {
+    "slots": [
+      {
+        "km": 10,
+        "name": "10 км (с 16 лет)",
+        "date": "2027-03-08",
+        "time": "10:30",
+        "id": 1,
+        "legacyKeys": [
+          [
+            10,
+            "10 км (с 16 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-177",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKISNOVABEGUT2027",
+          "code": "10km"
+        }
+      },
+      {
+        "km": 21.1,
+        "name": "Полумарафон (с 18 лет)",
+        "date": "2027-03-08",
+        "time": "10:30",
+        "id": 2,
+        "legacyKeys": [
+          [
+            21.1,
+            "Полумарафон (с 18 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-177",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKISNOVABEGUT2027",
+          "code": "21"
+        }
+      },
+      {
+        "km": 5,
+        "name": "5 км (с 12 лет)",
+        "date": "2027-03-08",
+        "time": "10:30",
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "5 км (с 12 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-177",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKISNOVABEGUT2027",
+          "code": "5"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/DEVOChKISNOVABEGUT2027",
+    "addedOn": "2026-12-11",
+    "newUntil": "2026-12-25",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "DEVOChKISNOVABEGUT2027",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKISNOVABEGUT2027",
+        "name": "Пробег «А побегать?» — «Девочки снова бегут»",
+        "place": "Москва"
+      },
+      "card_digest": "17f1dc2497f640344759ee4d142cae08120e88c6427d5394969ec69e8bffde23",
+      "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+      "owner": false
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/9da59b12-41bd-4040-92a1-308264a09373/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_144%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_8%20%D0%BC%D0%B0%D1%80%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%94%D0%B5%D0%B2%D0%BE%D1%87%D0%BA%D0%B8%20%D1%81%D0%BD%D0%BE%D0%B2%D0%B0%20%D0%B1%D0%B5%D0%B3%D1%83%D1%82.doc/download",
+    "registrationCheck": {
+      "on": "2026-12-11",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKISNOVABEGUT2027"
+    }
+  },
+  "3-й Ростовский полумарафон-гандикап": {
+    "slots": [
+      {
+        "km": 5.0,
+        "name": "5 км",
+        "date": "2027-03-14",
+        "id": 1,
+        "legacyKeys": [
+          [
+            5.0,
+            "5 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-178",
+          "url": "https://racetime.online/ti/PMgandicap2027",
+          "code": "distance:5.0"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://racetime.online/ti/PMgandicap2027",
+    "addedOn": "2026-12-11",
+    "newUntil": "2026-12-25",
+    "newRaceSource": {
+      "route": {
+        "provider": "racetime",
+        "url": "https://racetime.online/ti/PMgandicap2027",
+        "name": "3-й Ростовский полумарафон-гандикап",
+        "place": "Ростов-на-Дону · Ростовская"
+      },
+      "card_digest": "e9eb16e9460a3d1d750428f13caf58559867c2c649f93686674f49cab58d6b94",
+      "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+      "owner": false
+    },
+    "useSlotDistances": true,
+    "registrationCheck": {
+      "on": "2026-12-11",
+      "state": "open",
+      "url": "https://racetime.online/ti/PMgandicap2027"
+    }
+  },
+  "ТРЕЙЛФЕСТ ЮЖНЫЙ СЛОН 2027": {
+    "slots": [
+      {
+        "km": 6,
+        "name": "Встреча рассвета на г. Железной",
+        "date": "2027-03-27",
+        "time": "10:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            6,
+            "Встреча рассвета на г. Железной"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-179",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST",
+          "code": "236d5f91-c24f-4349-b522-d1b7da4521c2"
+        }
+      },
+      {
+        "km": 50,
+        "name": "Шелковый путь",
+        "date": "2027-03-28",
+        "time": "08:00",
+        "id": 2,
+        "legacyKeys": [
+          [
+            50,
+            "Шелковый путь"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-179",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST",
+          "code": "455fe306-51a2-4a12-a2cf-b4752f29d23a"
+        }
+      },
+      {
+        "km": 0.5,
+        "name": "Детский трейл",
+        "date": "2027-03-28",
+        "time": "05:00",
+        "id": 3,
+        "legacyKeys": [
+          [
+            0.5,
+            "Детский трейл"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-179",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST",
+          "code": "73a07304-b6e7-46ec-92db-e0f4f8c321df"
+        },
+        "audience": "kids"
+      },
+      {
+        "km": 25,
+        "name": "Лермонтовский",
+        "date": "2027-03-28",
+        "time": "09:00",
+        "id": 4,
+        "legacyKeys": [
+          [
+            25,
+            "Лермонтовский"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-179",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST",
+          "code": "779c1209-d868-4928-8fb6-86b478a564b2"
+        }
+      },
+      {
+        "km": 9,
+        "name": "Арабский скакун + футболка",
+        "date": "2027-03-28",
+        "time": "05:00",
+        "id": 5,
+        "legacyKeys": [
+          [
+            9,
+            "Арабский скакун + футболка"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-179",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST",
+          "code": "9c944767-0dae-49bb-8725-1369c6942970"
+        }
+      },
+      {
+        "km": 9,
+        "name": "Арабский скакун",
+        "date": "2027-03-28",
+        "time": "05:00",
+        "id": 6,
+        "legacyKeys": [
+          [
+            9,
+            "Арабский скакун"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-179",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST",
+          "code": "9f80534e-f35f-47f7-a8e7-56f44f4ecd7c"
+        }
+      },
+      {
+        "km": 25,
+        "name": "Лермонтовский + футболка",
+        "date": "2027-03-28",
+        "time": "08:00",
+        "id": 7,
+        "legacyKeys": [
+          [
+            25,
+            "Лермонтовский + футболка"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-179",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST",
+          "code": "b2024371-ec86-4d24-9444-d98e1adc1e65"
+        }
+      },
+      {
+        "km": 50,
+        "name": "Шелковый путь 50 км + футболка",
+        "date": "2027-03-28",
+        "time": "08:00",
+        "id": 8,
+        "legacyKeys": [
+          [
+            50,
+            "Шелковый путь 50 км + футболка"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-179",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST",
+          "code": "db85882d-ede9-44a2-be99-15db475a7f4d"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/YuZhNYYSLONFEST",
+    "addedOn": "2026-12-11",
+    "newUntil": "2026-12-25",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "YuZhNYYSLONFEST",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST",
+        "name": "Трейлфест «Южный слон»",
+        "place": "Железноводск · Ставропольский край"
+      },
+      "card_digest": "6eb1d1c4a5a033170d6167ee026a2fcd378d6363ef17d3156ab294699a8af62f",
+      "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+      "owner": false
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/7511c571-3b56-4ac6-81c0-739863e17c72/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%AE%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%A1%D0%BB%D0%BE%D0%BD%20%D0%A4%D0%B5%D1%81%D1%82%202027.pdf/download",
+    "registrationCheck": {
+      "on": "2026-12-11",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST"
     }
   }
 }
