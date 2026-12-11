@@ -316,17 +316,12 @@
     ],
     "regulationUrl": "https://reg.russiarunning.com/file/e0b1da04-0be3-4e41-b7c9-8f72b0603324/1_Polozhenie_Maiskaya_groza_2027.pdf/download",
     "autopilotNotes": {
-      "missing:1": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 1,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZABEGMAYSKAYaGROZA202725042027"
-      },
-      "missing:2": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 2,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZABEGMAYSKAYaGROZA202725042027"
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://reg.russiarunning.com/file/e0b1da04-0be3-4e41-b7c9-8f72b0603324/1_Polozhenie_Maiskaya_groza_2027.pdf/download",
+        "observed": "6baa81b15fb158f7fe0381544ecb81bed8bead6908bb3fa39bba7a86f787dfac"
       }
     }
   },
@@ -344,7 +339,9 @@
             10,
             ""
           ]
-        ]
+        ],
+        "date": "2027-06-26",
+        "time": "21:00"
       },
       {
         "km": 21.1,
@@ -356,7 +353,9 @@
             21.1,
             ""
           ]
-        ]
+        ],
+        "date": "2027-06-26",
+        "time": "21:00"
       },
       {
         "id": 3,
@@ -364,7 +363,7 @@
         "name": "Детский забег · 0–12 лет",
         "audience": "kids",
         "date": "2027-06-26",
-        "time": "21:30",
+        "time": "21:00",
         "legacyKeys": [
           [
             0.8,
@@ -375,7 +374,16 @@
         "priceUntil": "2026-12-31",
         "priceSource": "https://reg.russiarunning.com/file/5663f5dd-a302-4764-98ff-43bd30f27e30/5_Polozhenie_Seryye_nochi_2027.pdf/download"
       }
-    ]
+    ],
+    "autopilotNotes": {
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://reg.russiarunning.com/file/5663f5dd-a302-4764-98ff-43bd30f27e30/5_Polozhenie_Seryye_nochi_2027.pdf/download",
+        "observed": "6baa81b15fb158f7fe0381544ecb81bed8bead6908bb3fa39bba7a86f787dfac"
+      }
+    }
   },
   "Трейл «Шигирский идол»": {
     "state": "open",
@@ -626,6 +634,15 @@
       "on": "2026-12-07",
       "state": "open",
       "url": "https://myrace.info/events/2255"
+    },
+    "autopilotNotes": {
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://springrun.ru/upload/uf/66b/Polozhenie-Vesenniy-2027-draft.pdf",
+        "observed": "6baa81b15fb158f7fe0381544ecb81bed8bead6908bb3fa39bba7a86f787dfac"
+      }
     }
   },
   "Галичское Заозерье · городской полумарафон": {
@@ -1823,6 +1840,15 @@
     "trailTerrain": {
       "kind": "plain",
       "source": "https://goldenultra.ru/crazyowl/"
+    },
+    "autopilotNotes": {
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://goldenultra.ru/files/regulations/owl27_regulation.pdf",
+        "observed": "b659adb97e660e56114aa31f23bef04b1b6e031c8c43d326d523b399052e02ac"
+      }
     }
   },
   "Воттоваара Ультра · Vottovaara Mountain Race": {
@@ -2022,30 +2048,6 @@
         "slot_id": 5,
         "url": "https://k-run.ru/beshtaugorskyi-krest",
         "observed": "79ac8da20b2550958c60078e43f97c31583cb26ddf2a3e4ed23048f6e65db7bc"
-      },
-      "missing:1": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 1,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BeshtaugorskiyKrest2027"
-      },
-      "missing:2": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 2,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BeshtaugorskiyKrest2027"
-      },
-      "missing:3": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 3,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BeshtaugorskiyKrest2027"
-      },
-      "missing:4": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 4,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BeshtaugorskiyKrest2027"
       }
     }
   },
@@ -3158,23 +3160,12 @@
       }
     ],
     "autopilotNotes": {
-      "missing:1": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 1,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ArenaPolumarafon2027"
-      },
-      "missing:2": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 2,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ArenaPolumarafon2027"
-      },
-      "missing:3": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 3,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ArenaPolumarafon2027"
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://reg.russiarunning.com/file/33377053-6c78-4ffa-b264-01181acbff50/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%90%D1%80%D0%B5%D0%BD%D0%B0%20%D0%9F%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027.pdf/download",
+        "observed": "6baa81b15fb158f7fe0381544ecb81bed8bead6908bb3fa39bba7a86f787dfac"
       }
     }
   },
@@ -3385,29 +3376,12 @@
     "startPoint": "Петербургское шоссе, перекрёсток с Детскосельским бульваром.",
     "regulationUrl": "https://reg.russiarunning.com/file/3585e9bf-d630-49dd-8db6-76178cbef866/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%A6%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D1%81%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027.pdf/download",
     "autopilotNotes": {
-      "missing:1": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 1,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TsarskoselskiyMarafon2027"
-      },
-      "missing:2": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 2,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TsarskoselskiyMarafon2027"
-      },
-      "missing:3": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 3,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TsarskoselskiyMarafon2027"
-      },
-      "missing:4": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 4,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TsarskoselskiyMarafon2027"
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://reg.russiarunning.com/file/3585e9bf-d630-49dd-8db6-76178cbef866/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%A6%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D1%81%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027.pdf/download",
+        "observed": "2a89c6b703c5ed52c03a3e600cfc00f7185b5c73961f56a9c208fd07ac787fe5"
       }
     }
   },
@@ -3787,12 +3761,6 @@
     },
     "regulationUrl": "https://reg.russiarunning.com/file/f30a74e1-2204-4c99-ac56-6b6f459ac6ae/19.10.2026%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%91%D0%9A%D0%97%2027%20.pdf/download",
     "autopilotNotes": {
-      "missing:1": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 1,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BeshtaugorskiyKrestZimniy2027"
-      },
       "executor:document": {
         "kind": "review",
         "field": "document",
@@ -4192,6 +4160,15 @@
     "trailTerrain": {
       "kind": "plain",
       "source": "https://goldenultra.ru/files/regulations/grut_regulation.pdf"
+    },
+    "autopilotNotes": {
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://goldenultra.ru/files/regulations/grut_regulation.pdf",
+        "observed": "616c0ca8de042849ba557b0dd2083eb9950cf872367468e7babc2bd35088d925"
+      }
     }
   },
   "Baskunchak Ultra Discovery": {
@@ -4552,7 +4529,7 @@
         "name": "Забег моржей · 1 км",
         "km": 1,
         "date": "2027-03-06",
-        "time": "10:40",
+        "time": "10:30",
         "price": 1900,
         "id": 1,
         "legacyKeys": [
@@ -4619,7 +4596,8 @@
             "from": "2027-01-07",
             "through": "2027-02-21"
           }
-        ]
+        ],
+        "time": "11:00"
       },
       {
         "name": "Догтрейл · 7 км",
@@ -4738,26 +4716,12 @@
         "url": "https://hardadventure.ru/storm2027",
         "observed": "714f9cad42ee4f5fa3a69014ae8dd1580bbe49ca682d5010ddd545181eea1775"
       },
-      "slot_start:3": {
-        "kind": "conflict",
-        "field": "slot_start",
-        "slot_id": 3,
-        "url": "https://hardadventure.ru/storm2027",
-        "observed": "c55b4de07e902a2d5c085e04e05ca5f362ac6a48a5753f1f2db11adb2c5d41c7"
-      },
       "slot_start:2": {
         "kind": "conflict",
         "field": "slot_start",
         "slot_id": 2,
         "url": "https://hardadventure.ru/storm2027",
         "observed": "74c7286103405082f8318753fdbea8eef1e540a351085e32a6a5e68f9427fa6a"
-      },
-      "slot_start:1": {
-        "kind": "conflict",
-        "field": "slot_start",
-        "slot_id": 1,
-        "url": "https://hardadventure.ru/storm2027",
-        "observed": "0fa970f8896712992371b3c84eb5b168df4789080aee5bb61c2f3a9f507c2421"
       }
     }
   },
@@ -4931,7 +4895,16 @@
         ]
       }
     ],
-    "startPoint": "Старт на Крымском мосту, финиш на улице Крымский Вал."
+    "startPoint": "Старт на Крымском мосту, финиш на улице Крымский Вал.",
+    "autopilotNotes": {
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://runc.run/uploads/page_section_card_files/30112026_GardenRing_2027_Regulations.pdf",
+        "observed": "6baa81b15fb158f7fe0381544ecb81bed8bead6908bb3fa39bba7a86f787dfac"
+      }
+    }
   },
   "Белый трейл": {
     "regUrl": "https://toplist.run/race/belyi-treil-2027",
@@ -5259,30 +5232,6 @@
         "slot_id": 4,
         "url": "https://toplist.run/race/belyi-treil-2027",
         "observed": "7bf6d2e4c96f1e2ce80259d834c6a94f855f14ac85a7a9ed4005c2abe71194c7"
-      },
-      "missing:1": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 1,
-        "url": "https://toplist.run/race/belyi-treil-2027"
-      },
-      "missing:2": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 2,
-        "url": "https://toplist.run/race/belyi-treil-2027"
-      },
-      "missing:3": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 3,
-        "url": "https://toplist.run/race/belyi-treil-2027"
-      },
-      "missing:4": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 4,
-        "url": "https://toplist.run/race/belyi-treil-2027"
       }
     }
   },
@@ -5566,30 +5515,6 @@
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Tutaev_27"
     },
     "autopilotNotes": {
-      "missing:1": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 1,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Tutaev_27"
-      },
-      "missing:2": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 2,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Tutaev_27"
-      },
-      "missing:3": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 3,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Tutaev_27"
-      },
-      "missing:4": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 4,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Tutaev_27"
-      },
       "executor:document": {
         "kind": "review",
         "field": "document",
@@ -5669,30 +5594,6 @@
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Myshkin_27"
     },
     "autopilotNotes": {
-      "missing:1": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 1,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Myshkin_27"
-      },
-      "missing:2": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 2,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Myshkin_27"
-      },
-      "missing:3": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 3,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Myshkin_27"
-      },
-      "missing:4": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 4,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Myshkin_27"
-      },
       "executor:document": {
         "kind": "review",
         "field": "document",
@@ -5780,36 +5681,6 @@
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Pereslavl_27"
     },
     "autopilotNotes": {
-      "missing:1": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 1,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Pereslavl_27"
-      },
-      "missing:2": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 2,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Pereslavl_27"
-      },
-      "missing:3": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 3,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Pereslavl_27"
-      },
-      "missing:4": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 4,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Pereslavl_27"
-      },
-      "missing:5": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 5,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Pereslavl_27"
-      },
       "executor:document": {
         "kind": "review",
         "field": "document",
@@ -5833,7 +5704,10 @@
             3,
             ""
           ]
-        ]
+        ],
+        "date": "2027-06-12",
+        "time": "07:00",
+        "price": 1500
       },
       {
         "km": 5,
@@ -5843,7 +5717,10 @@
             5,
             ""
           ]
-        ]
+        ],
+        "date": "2027-06-12",
+        "time": "07:00",
+        "price": 2300
       },
       {
         "km": 10,
@@ -5853,7 +5730,10 @@
             10,
             ""
           ]
-        ]
+        ],
+        "date": "2027-06-12",
+        "time": "07:00",
+        "price": 2900
       },
       {
         "km": 21.1,
@@ -5863,9 +5743,27 @@
             21.1,
             ""
           ]
-        ]
+        ],
+        "date": "2027-06-12",
+        "time": "07:00",
+        "price": 3200
       }
-    ]
+    ],
+    "state": "open",
+    "registrationCheck": {
+      "on": "2026-12-11",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Kostroma_27"
+    },
+    "autopilotNotes": {
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://disk.yandex.ru/i/QckyyISDN63lGg",
+        "observed": "2a89c6b703c5ed52c03a3e600cfc00f7185b5c73961f56a9c208fd07ac787fe5"
+      }
+    }
   },
   "Угличский полумарафон «Волжский берег»": {
     "regUrl": "https://reg.russiarunning.com/event/BZK_Uglich_27",
@@ -7936,6 +7834,13 @@
       }
     ],
     "autopilotNotes": {
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://docs.google.com/document/d/1_LhXX00BqH89_8-EV0dSYMLJ_HsURCRrvHs-AoOlu8U/edit?usp=sharing",
+        "observed": "451fd9073bb15e5e3394425b92aeca4b78ab53a52027efff2c9dba80f60fdddf"
+      },
       "date_range:event": {
         "kind": "aggregator",
         "field": "date_range",
@@ -7949,25 +7854,6 @@
         "slot_id": null,
         "url": "https://toplist.run/race/blagotvoritelnyi-zabeg-serdtse-gornostaya-2027",
         "observed": "35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5"
-      },
-      "missing:1": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 1,
-        "url": "https://toplist.run/race/blagotvoritelnyi-zabeg-serdtse-gornostaya-2027"
-      },
-      "missing:2": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 2,
-        "url": "https://toplist.run/race/blagotvoritelnyi-zabeg-serdtse-gornostaya-2027"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://docs.google.com/document/d/1_LhXX00BqH89_8-EV0dSYMLJ_HsURCRrvHs-AoOlu8U/edit?usp=sharing",
-        "observed": "451fd9073bb15e5e3394425b92aeca4b78ab53a52027efff2c9dba80f60fdddf"
       }
     }
   },
@@ -8022,37 +7908,19 @@
       "source": "https://toplist.run/race/3vershiny-2027"
     },
     "autopilotNotes": {
-      "date_range:event": {
-        "kind": "aggregator",
-        "field": "date_range",
-        "slot_id": null,
-        "url": "https://toplist.run/race/3vershiny-2027",
-        "observed": "55386ea586c89bcdb6b98be8c46fb99720d624defe8cdc5b8038f5df2b889e8c"
-      },
-      "missing:1": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 1,
-        "url": "https://toplist.run/race/3vershiny-2027"
-      },
-      "missing:2": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 2,
-        "url": "https://toplist.run/race/3vershiny-2027"
-      },
-      "missing:3": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 3,
-        "url": "https://toplist.run/race/3vershiny-2027"
-      },
       "executor:document": {
         "kind": "review",
         "field": "document",
         "slot_id": null,
         "url": "https://docs.google.com/document/d/1n17d3_T_ZK7e5L_6bxw-Go3U39ZtENxvi78sc7-59Ss/edit?usp=drive_link",
         "observed": "a0048c07eb1ca336a79966b7b1d8fa83140f88fd8dff55282f6563c424e42209"
+      },
+      "date_range:event": {
+        "kind": "aggregator",
+        "field": "date_range",
+        "slot_id": null,
+        "url": "https://toplist.run/race/3vershiny-2027",
+        "observed": "55386ea586c89bcdb6b98be8c46fb99720d624defe8cdc5b8038f5df2b889e8c"
       }
     }
   },
@@ -8446,43 +8314,19 @@
       "source": "https://toplist.run/race/ledovyi-marafon-goryachii-led-eniseya-2027"
     },
     "autopilotNotes": {
-      "date_range:event": {
-        "kind": "aggregator",
-        "field": "date_range",
-        "slot_id": null,
-        "url": "https://toplist.run/race/ledovyi-marafon-goryachii-led-eniseya-2027",
-        "observed": "51ee533a4545b3d51982f27c11c61baae9cea6e4313836b26b7f83a16f20e91b"
-      },
-      "missing:1": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 1,
-        "url": "https://toplist.run/race/ledovyi-marafon-goryachii-led-eniseya-2027"
-      },
-      "missing:2": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 2,
-        "url": "https://toplist.run/race/ledovyi-marafon-goryachii-led-eniseya-2027"
-      },
-      "missing:3": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 3,
-        "url": "https://toplist.run/race/ledovyi-marafon-goryachii-led-eniseya-2027"
-      },
-      "missing:4": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 4,
-        "url": "https://toplist.run/race/ledovyi-marafon-goryachii-led-eniseya-2027"
-      },
       "executor:document": {
         "kind": "review",
         "field": "document",
         "slot_id": null,
         "url": "https://docs.google.com/document/d/1NJMOV9t5K1gFlpiC9DU8d2zxnj7ziiFwob_YJbh9wyo/edit?usp=drive_link",
         "observed": "a0048c07eb1ca336a79966b7b1d8fa83140f88fd8dff55282f6563c424e42209"
+      },
+      "date_range:event": {
+        "kind": "aggregator",
+        "field": "date_range",
+        "slot_id": null,
+        "url": "https://toplist.run/race/ledovyi-marafon-goryachii-led-eniseya-2027",
+        "observed": "51ee533a4545b3d51982f27c11c61baae9cea6e4313836b26b7f83a16f20e91b"
       }
     }
   },
@@ -9945,9 +9789,19 @@
             5,
             "5 км"
           ]
-        ]
+        ],
+        "price": 2500
       }
-    ]
+    ],
+    "autopilotNotes": {
+      "registration:event": {
+        "kind": "review",
+        "field": "registration",
+        "slot_id": null,
+        "url": "https://iron-star.com/event/ironlady-voronezh-2027",
+        "observed": "35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5"
+      }
+    }
   },
   "MANSTAR Нижний Новгород 2027": {
     "state": "unknown",
@@ -11271,6 +11125,33 @@
       "on": "2026-12-11",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027"
+      },
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://reg.russiarunning.com/file/88267b25-545f-4994-8598-1c4bc662e769/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_75%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_3%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%9D%D0%9E%D0%92%D0%9E%D0%93%D0%9E%D0%94%D0%9D%D0%98%D0%99.doc/download",
+        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
+      }
     }
   },
   "Новогодний многодневный забег «Пельменный Кубок»-2 этап город Воткинск": {
@@ -11795,6 +11676,26 @@
       "on": "2026-12-11",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKIBEGUT2027"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKIBEGUT2027"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKIBEGUT2027"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKIBEGUT2027"
+      }
     }
   },
   "ДЕВОЧКИ СНОВА БЕГУТ": {
@@ -11876,6 +11777,26 @@
       "on": "2026-12-11",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKISNOVABEGUT2027"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKISNOVABEGUT2027"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKISNOVABEGUT2027"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKISNOVABEGUT2027"
+      }
     }
   },
   "3-й Ростовский полумарафон-гандикап": {
@@ -12245,6 +12166,33 @@
       "on": "2026-12-11",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SILINOMARAFONZELENOGRAD2027"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SILINOMARAFONZELENOGRAD2027"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SILINOMARAFONZELENOGRAD2027"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SILINOMARAFONZELENOGRAD2027"
+      },
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://reg.russiarunning.com/file/d696007d-eb22-4e84-afad-e1c8c4ee1c29/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_154%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%A1%D0%B8%D0%BB%D0%B8%D0%BD%D0%BE_27%20%D0%BC%D0%B0%D1%80%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_3%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.doc/download",
+        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
+      }
     }
   },
   "ВОСТОЧНЫЙ МАРАФОН": {
@@ -12326,6 +12274,33 @@
       "on": "2026-12-11",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VOSTOChNYYMARAFON2027"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VOSTOChNYYMARAFON2027"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VOSTOChNYYMARAFON2027"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VOSTOChNYYMARAFON2027"
+      },
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://reg.russiarunning.com/file/c0f57e40-9bda-4000-87de-a175873634e5/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_170%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%92%D0%BE%D1%81%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B9_28%20%D0%BC%D0%B0%D1%80%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_2%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.doc/download",
+        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
+      }
     }
   },
   "КРЮКОВО МАРАФОН (ЗЕЛЕНОГРАД)": {
@@ -12407,6 +12382,33 @@
       "on": "2026-12-11",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KRYuKOVOMARAFONZELENOGRAD2027"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KRYuKOVOMARAFONZELENOGRAD2027"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KRYuKOVOMARAFONZELENOGRAD2027"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KRYuKOVOMARAFONZELENOGRAD2027"
+      },
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://reg.russiarunning.com/file/8a08f4ac-6d7c-4597-951b-2bf3e53ed3f3/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_150%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%9A%D1%80%D1%8E%D0%BA%D0%BE%D0%B2%D0%BE_3%20%D0%B0%D0%BF%D1%80%D0%B5%D0%BB%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_3%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.doc/download",
+        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
+      }
     }
   },
   "МАТУШКИНО МАРАФОН (ЗЕЛЕНОГРАД)": {
@@ -12488,6 +12490,33 @@
       "on": "2026-12-11",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MATUShKINOMARAFONZELENOGRAD2027"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MATUShKINOMARAFONZELENOGRAD2027"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MATUShKINOMARAFONZELENOGRAD2027"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MATUShKINOMARAFONZELENOGRAD2027"
+      },
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://reg.russiarunning.com/file/5a5932d2-81e8-48bd-9a49-8cff8b259f40/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_151%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%9C%D0%B0%D1%82%D1%83%D1%88%D0%BA%D0%B8%D0%BD%D0%BE_4%20%D0%B0%D0%BF%D1%80%D0%B5%D0%BB%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_3%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.doc/download",
+        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
+      }
     }
   },
   "САВЁЛКИ МАРАФОН (ЗЕЛЕНОГРАД)": {
@@ -12569,6 +12598,33 @@
       "on": "2026-12-11",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SAVYoLKIMARAFONZELENOGRAD2027"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SAVYoLKIMARAFONZELENOGRAD2027"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SAVYoLKIMARAFONZELENOGRAD2027"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SAVYoLKIMARAFONZELENOGRAD2027"
+      },
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://reg.russiarunning.com/file/a6b54590-b601-44ed-a4eb-e823e1ee6f80/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_152%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%A1%D0%B0%D0%B2%D1%91%D0%BB%D0%BA%D0%B8_10%20%D0%B0%D0%BF%D1%80%D0%B5%D0%BB%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_3%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.doc/download",
+        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
+      }
     }
   },
   "СТАРОЕ КРЮКОВО МАРАФОН (ЗЕЛЕНОГРАД)": {
@@ -12650,6 +12706,33 @@
       "on": "2026-12-11",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=STAROEKRYuKOVOMARAFONZELENOGRAD2027"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=STAROEKRYuKOVOMARAFONZELENOGRAD2027"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=STAROEKRYuKOVOMARAFONZELENOGRAD2027"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=STAROEKRYuKOVOMARAFONZELENOGRAD2027"
+      },
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://reg.russiarunning.com/file/9442242e-ecfd-4c26-8b06-b9f710c53c87/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_153%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%A1%D1%82%D0%B0%D1%80%D0%BE%D0%B5%20%D0%9A%D1%80%D1%8E%D0%BA%D0%BE%D0%B2%D0%BE_11%20%D0%B0%D0%BF%D1%80%D0%B5%D0%BB%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_3%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.doc/download",
+        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
+      }
     }
   },
   "КРЫЛАТСКОЕ МАРАФОН": {
@@ -12731,6 +12814,33 @@
       "on": "2026-12-11",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KRYLATSKOEMARAFON6zabeg"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KRYLATSKOEMARAFON6zabeg"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KRYLATSKOEMARAFON6zabeg"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KRYLATSKOEMARAFON6zabeg"
+      },
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://reg.russiarunning.com/file/8e66ac33-89be-4d00-8f63-c3db07e33048/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_155%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%9A%D1%80%D1%8B%D0%BB%D0%B0%D1%82%D1%81%D0%BA%D0%BE%D0%B5_6%20%D0%BC%D0%B0%D1%8F%202026%20%D0%B3%D0%BE%D0%B4%D0%B0_6%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.doc/download",
+        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
+      }
     }
   },
   "АЭРОПОРТ МАРАФОН": {
@@ -12812,6 +12922,33 @@
       "on": "2026-12-11",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=AEROPORTMARAFON2zabeg"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=AEROPORTMARAFON2zabeg"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=AEROPORTMARAFON2zabeg"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=AEROPORTMARAFON2zabeg"
+      },
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://reg.russiarunning.com/file/294aad9d-1f39-4b50-b62c-4b2893af5985/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_156%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%90%D1%8D%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%82_13%20%D0%BC%D0%B0%D1%8F%202026%20%D0%B3%D0%BE%D0%B4%D0%B0_2%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.doc/download",
+        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
+      }
     }
   },
   "ФИЛЁВСКИЙ ПАРК МАРАФОН": {
@@ -12893,6 +13030,33 @@
       "on": "2026-12-11",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=FILYoVSKIYPARKMARAFON"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=FILYoVSKIYPARKMARAFON"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=FILYoVSKIYPARKMARAFON"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=FILYoVSKIYPARKMARAFON"
+      },
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://reg.russiarunning.com/file/96759477-8aef-4216-9c31-faddbf320b4c/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_107%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%A4%D0%B8%D0%BB%D1%91%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D0%9F%D0%B0%D1%80%D0%BA_25%20%D0%BC%D0%B0%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0.doc/download",
+        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
+      }
     }
   },
   "АЛЕКСЕЕВСКИЙ МАРАФОН": {
@@ -12974,6 +13138,1017 @@
       "on": "2026-12-11",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ALEKSEEVSKIYMARAFON2027"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ALEKSEEVSKIYMARAFON2027"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ALEKSEEVSKIYMARAFON2027"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ALEKSEEVSKIYMARAFON2027"
+      },
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://reg.russiarunning.com/file/5724bac2-10ca-4e9e-a049-baaf20de0259/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_159%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_27%20%D0%BC%D0%B0%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_2%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.doc/download",
+        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
+      }
+    }
+  },
+  "БИБИРЕВО МАРАФОН": {
+    "slots": [
+      {
+        "km": 10,
+        "name": "10 км (с 16 лет)",
+        "date": "2027-07-15",
+        "time": "15:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            10,
+            "10 км (с 16 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-192",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BIBIREVOMARAFON2027",
+          "code": "10"
+        }
+      },
+      {
+        "km": 21.1,
+        "name": "Полумарафон (с 18 лет)",
+        "date": "2027-07-15",
+        "time": "15:00",
+        "id": 2,
+        "legacyKeys": [
+          [
+            21.1,
+            "Полумарафон (с 18 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-192",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BIBIREVOMARAFON2027",
+          "code": "21"
+        }
+      },
+      {
+        "km": 5,
+        "name": "5 км (с 12 лет)",
+        "date": "2027-07-15",
+        "time": "15:00",
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "5 км (с 12 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-192",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BIBIREVOMARAFON2027",
+          "code": "5"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/BIBIREVOMARAFON2027",
+    "addedOn": "2026-12-11",
+    "newUntil": "2026-12-25",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "BIBIREVOMARAFON2027",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BIBIREVOMARAFON2027",
+        "name": "Пробег «125 районов-марафонов — Бибирево марафон» _ 2 забег",
+        "place": "Москва"
+      },
+      "card_digest": "0ae5d26c70d10ab3bb59dd8089f69e4e2edbb07058ff8c340636bfb845d8147e",
+      "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/5440fea8-fca3-4e36-8864-0b69e4008257/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_166%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%91%D0%B8%D0%B1%D0%B8%D1%80%D0%B5%D0%B2%D0%BE_15%20%D0%B8%D1%8E%D0%BB%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_2%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.doc/download",
+    "registrationCheck": {
+      "on": "2026-12-11",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BIBIREVOMARAFON2027"
+    }
+  },
+  "ЧЕРТАНОВО СЕВЕРНОЕ МАРАФОН": {
+    "slots": [
+      {
+        "km": 10,
+        "name": "10 км (с 16 лет)",
+        "date": "2027-07-20",
+        "time": "15:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            10,
+            "10 км (с 16 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-193",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ChERTANOVOSEVERNOEMARAFON",
+          "code": "10"
+        }
+      },
+      {
+        "km": 21.1,
+        "name": "Полумарафон (с 18 лет)",
+        "date": "2027-07-20",
+        "time": "15:00",
+        "id": 2,
+        "legacyKeys": [
+          [
+            21.1,
+            "Полумарафон (с 18 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-193",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ChERTANOVOSEVERNOEMARAFON",
+          "code": "21"
+        }
+      },
+      {
+        "km": 5,
+        "name": "5 км (с 12 лет)",
+        "date": "2027-07-20",
+        "time": "15:00",
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "5 км (с 12 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-193",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ChERTANOVOSEVERNOEMARAFON",
+          "code": "5"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/ChERTANOVOSEVERNOEMARAFON",
+    "addedOn": "2026-12-11",
+    "newUntil": "2026-12-25",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "ChERTANOVOSEVERNOEMARAFON",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ChERTANOVOSEVERNOEMARAFON",
+        "name": "Пробег «125 районов-марафонов — Чертаново Северное марафон»",
+        "place": "Москва"
+      },
+      "card_digest": "1cf441348ccb837d5ecc5dbc72621ddb7abd157c9045cf7f7d2c3a0b5580d992",
+      "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/049b8855-8ac9-43d4-9acc-676f549f51fe/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_115%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%A7%D0%B5%D1%80%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BE%20%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D0%BD%D0%BE%D0%B5_20%20%D0%B8%D1%8E%D0%BB%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0.doc/download",
+    "registrationCheck": {
+      "on": "2026-12-11",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ChERTANOVOSEVERNOEMARAFON"
+    }
+  },
+  "БРАТЕЕВО МАРАФОН": {
+    "slots": [
+      {
+        "km": 10,
+        "name": "10 км (с 16 лет)",
+        "date": "2027-07-22",
+        "time": "15:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            10,
+            "10 км (с 16 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-194",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BRATEEVOMARAFON2027",
+          "code": "10"
+        }
+      },
+      {
+        "km": 21.1,
+        "name": "Полумарафон (с 18 лет)",
+        "date": "2027-07-22",
+        "time": "15:00",
+        "id": 2,
+        "legacyKeys": [
+          [
+            21.1,
+            "Полумарафон (с 18 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-194",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BRATEEVOMARAFON2027",
+          "code": "21"
+        }
+      },
+      {
+        "km": 5,
+        "name": "5 км (с 12 лет)",
+        "date": "2027-07-22",
+        "time": "15:00",
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "5 км (с 12 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-194",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BRATEEVOMARAFON2027",
+          "code": "5"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/BRATEEVOMARAFON2027",
+    "addedOn": "2026-12-11",
+    "newUntil": "2026-12-25",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "BRATEEVOMARAFON2027",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BRATEEVOMARAFON2027",
+        "name": "Пробег «125 районов-марафонов — Братеево марафон» _ 2 забег",
+        "place": "Москва"
+      },
+      "card_digest": "1df498d9757b08097d0d968e7a987820dd98b6d72e990c76946b2191b76ca0e1",
+      "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/d51323d3-df3c-4e67-b0d2-f04306147695/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_167%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%91%D1%80%D0%B0%D1%82%D0%B5%D0%B5%D0%B2%D0%BE_22%20%D0%B8%D1%8E%D0%BB%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_2%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.doc/download",
+    "registrationCheck": {
+      "on": "2026-12-11",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BRATEEVOMARAFON2027"
+    }
+  },
+  "ЧЕРТАНОВО ЦЕНТРАЛЬНОЕ МАРАФОН": {
+    "slots": [
+      {
+        "km": 10,
+        "name": "10 км (с 16 лет)",
+        "date": "2027-07-27",
+        "time": "15:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            10,
+            "10 км (с 16 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-195",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ChERTANOVOTsENTRALNOEMARAFON",
+          "code": "10"
+        }
+      },
+      {
+        "km": 21.1,
+        "name": "Полумарафон (с 18 лет)",
+        "date": "2027-07-27",
+        "time": "15:00",
+        "id": 2,
+        "legacyKeys": [
+          [
+            21.1,
+            "Полумарафон (с 18 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-195",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ChERTANOVOTsENTRALNOEMARAFON",
+          "code": "21"
+        }
+      },
+      {
+        "km": 5,
+        "name": "5 км (с 12 лет)",
+        "date": "2027-07-27",
+        "time": "15:00",
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "5 км (с 12 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-195",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ChERTANOVOTsENTRALNOEMARAFON",
+          "code": "5"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/ChERTANOVOTsENTRALNOEMARAFON",
+    "addedOn": "2026-12-11",
+    "newUntil": "2026-12-25",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "ChERTANOVOTsENTRALNOEMARAFON",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ChERTANOVOTsENTRALNOEMARAFON",
+        "name": "Пробег «125 районов-марафонов — Чертаново Центральное марафон»",
+        "place": "Москва"
+      },
+      "card_digest": "7a0b15e4ea6afe08b44de64522d19ec8efd5998655502f0e0e80e27e678b1a26",
+      "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/0fb61aa8-7642-4647-a668-eb40a47963e3/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_116%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%A7%D0%B5%D1%80%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BE%20%D0%A6%D0%B5%D0%BD%D1%82%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_27%20%D0%B8%D1%8E%D0%BB%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0.doc/download",
+    "registrationCheck": {
+      "on": "2026-12-11",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ChERTANOVOTsENTRALNOEMARAFON"
+    }
+  },
+  "СТРОГИНО МАРАФОН": {
+    "slots": [
+      {
+        "km": 10,
+        "name": "10 км (с 16 лет)",
+        "date": "2027-07-29",
+        "time": "15:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            10,
+            "10 км (с 16 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-196",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MARINOMARAFON2027",
+          "code": "10"
+        }
+      },
+      {
+        "km": 21.1,
+        "name": "Полумарафон (с 18 лет)",
+        "date": "2027-07-29",
+        "time": "15:00",
+        "id": 2,
+        "legacyKeys": [
+          [
+            21.1,
+            "Полумарафон (с 18 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-196",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MARINOMARAFON2027",
+          "code": "21"
+        }
+      },
+      {
+        "km": 5,
+        "name": "5 км (с 12 лет)",
+        "date": "2027-07-29",
+        "time": "15:00",
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "5 км (с 12 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-196",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MARINOMARAFON2027",
+          "code": "5"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/MARINOMARAFON2027",
+    "addedOn": "2026-12-11",
+    "newUntil": "2026-12-25",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "MARINOMARAFON2027",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MARINOMARAFON2027",
+        "name": "Пробег «125 районов-марафонов — Строгино марафон»",
+        "place": "Москва"
+      },
+      "card_digest": "4fe673174d967277bc1f3748281949c2f13130acd26e1d2a7cb53bbd9b7d352e",
+      "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/8bf3fb08-dfac-483a-b949-abf783371e84/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_100%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%A1%D1%82%D1%80%D0%BE%D0%B3%D0%B8%D0%BD%D0%BE_27%20%D0%B8%D1%8E%D0%BB%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0.doc/download",
+    "registrationCheck": {
+      "on": "2026-12-11",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MARINOMARAFON2027"
+    }
+  },
+  "ЧЕРТАНОВО ЮЖНОЕ МАРАФОН": {
+    "slots": [
+      {
+        "km": 10,
+        "name": "10 км (с 16 лет)",
+        "date": "2027-08-03",
+        "time": "15:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            10,
+            "10 км (с 16 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-197",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ChERTANOVOYuZhNOEMARAFON",
+          "code": "10"
+        }
+      },
+      {
+        "km": 21.1,
+        "name": "Полумарафон (с 18 лет)",
+        "date": "2027-08-03",
+        "time": "15:00",
+        "id": 2,
+        "legacyKeys": [
+          [
+            21.1,
+            "Полумарафон (с 18 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-197",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ChERTANOVOYuZhNOEMARAFON",
+          "code": "21"
+        }
+      },
+      {
+        "km": 5,
+        "name": "5 км (с 12 лет)",
+        "date": "2027-08-03",
+        "time": "15:00",
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "5 км (с 12 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-197",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ChERTANOVOYuZhNOEMARAFON",
+          "code": "5"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/ChERTANOVOYuZhNOEMARAFON",
+    "addedOn": "2026-12-11",
+    "newUntil": "2026-12-25",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "ChERTANOVOYuZhNOEMARAFON",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ChERTANOVOYuZhNOEMARAFON",
+        "name": "Пробег «125 районов-марафонов — Чертаново Южное марафон»",
+        "place": "Москва"
+      },
+      "card_digest": "b2e376beef4cbf294dc82aeb4354b3e7793136937f03ba27505e36e216475bc8",
+      "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/c367b293-cb66-49dd-9332-77fc5995ddc5/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_117%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%A7%D0%B5%D1%80%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BE%20%D0%AE%D0%B6%D0%BD%D0%BE%D0%B5_3%20%D0%B0%D0%B2%D0%B3%D1%83%D1%81%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0.doc/download",
+    "registrationCheck": {
+      "on": "2026-12-11",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ChERTANOVOYuZhNOEMARAFON"
+    }
+  },
+  "ИЗМАЙЛОВО МАРАФОН": {
+    "slots": [
+      {
+        "km": 10,
+        "name": "10 км (с 16 лет)",
+        "date": "2027-08-05",
+        "time": "15:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            10,
+            "10 км (с 16 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-198",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IZMAYLOVOMARAFON2027",
+          "code": "10"
+        }
+      },
+      {
+        "km": 21.1,
+        "name": "Полумарафон (с 18 лет)",
+        "date": "2027-08-05",
+        "time": "15:00",
+        "id": 2,
+        "legacyKeys": [
+          [
+            21.1,
+            "Полумарафон (с 18 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-198",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IZMAYLOVOMARAFON2027",
+          "code": "21"
+        }
+      },
+      {
+        "km": 5,
+        "name": "5 км (с 12 лет)",
+        "date": "2027-08-05",
+        "time": "15:00",
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "5 км (с 12 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-198",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IZMAYLOVOMARAFON2027",
+          "code": "5"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/IZMAYLOVOMARAFON2027",
+    "addedOn": "2026-12-11",
+    "newUntil": "2026-12-25",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "IZMAYLOVOMARAFON2027",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IZMAYLOVOMARAFON2027",
+        "name": "Пробег «125 районов-марафонов — Измайлово марафон» _ 3 забег",
+        "place": "Москва"
+      },
+      "card_digest": "f2686906af45ab09f761209452a22620b4d930b78443d6ad6e0bb9e2baac39f7",
+      "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/de0397f2-184e-498d-84f7-0f1c768f67cf/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_168%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%98%D0%B7%D0%BC%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%BE_7%20%D0%B0%D0%B2%D0%B3%D1%83%D1%81%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_3%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.doc/download",
+    "registrationCheck": {
+      "on": "2026-12-11",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IZMAYLOVOMARAFON2027"
+    }
+  },
+  "ЩУКИНО МАРАФОН": {
+    "slots": [
+      {
+        "km": 10,
+        "name": "10 км (с 16 лет)",
+        "date": "2027-08-10",
+        "time": "15:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            10,
+            "10 км (с 16 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-199",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ShchUKINOMARAFON",
+          "code": "10"
+        }
+      },
+      {
+        "km": 21.1,
+        "name": "Полумарафон (с 18 лет)",
+        "date": "2027-08-10",
+        "time": "15:00",
+        "id": 2,
+        "legacyKeys": [
+          [
+            21.1,
+            "Полумарафон (с 18 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-199",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ShchUKINOMARAFON",
+          "code": "21"
+        }
+      },
+      {
+        "km": 5,
+        "name": "5 км (с 12 лет)",
+        "date": "2027-08-10",
+        "time": "15:00",
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "5 км (с 12 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-199",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ShchUKINOMARAFON",
+          "code": "5"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/ShchUKINOMARAFON",
+    "addedOn": "2026-12-11",
+    "newUntil": "2026-12-25",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "ShchUKINOMARAFON",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ShchUKINOMARAFON",
+        "name": "Пробег «125 районов-марафонов — Щукино марафон»",
+        "place": "Москва"
+      },
+      "card_digest": "9a073161627e689f56281544851bc262937c04ec1d9817bb7c9a4dc0e06d2469",
+      "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/99ec1c0d-fb79-4441-85e3-08c60e112084/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_118%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%A9%D1%83%D0%BA%D0%B8%D0%BD%D0%BE_10%20%D0%B0%D0%B2%D0%B3%D1%83%D1%81%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0.doc/download",
+    "registrationCheck": {
+      "on": "2026-12-11",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ShchUKINOMARAFON"
+    }
+  },
+  "МЕТРОГОРОДОК МАРАФОН": {
+    "slots": [
+      {
+        "km": 10,
+        "name": "10 км (с 16 лет)",
+        "date": "2027-08-12",
+        "time": "15:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            10,
+            "10 км (с 16 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-200",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=METROGORODOKMARAFON2027",
+          "code": "10"
+        }
+      },
+      {
+        "km": 21.1,
+        "name": "Полумарафон (с 18 лет)",
+        "date": "2027-08-12",
+        "time": "15:00",
+        "id": 2,
+        "legacyKeys": [
+          [
+            21.1,
+            "Полумарафон (с 18 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-200",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=METROGORODOKMARAFON2027",
+          "code": "21"
+        }
+      },
+      {
+        "km": 5,
+        "name": "5 км (с 12 лет)",
+        "date": "2027-08-12",
+        "time": "15:00",
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "5 км (с 12 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-200",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=METROGORODOKMARAFON2027",
+          "code": "5"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/METROGORODOKMARAFON2027",
+    "addedOn": "2026-12-11",
+    "newUntil": "2026-12-25",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "METROGORODOKMARAFON2027",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=METROGORODOKMARAFON2027",
+        "name": "Пробег «125 районов-марафонов — Метрогородок марафон» _ 2 забег",
+        "place": "Москва"
+      },
+      "card_digest": "3eddb0184468a9baaf7917ffca36ffeb4c9d43932e656e749a583a244d2b4923",
+      "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/230ba4c5-3c1c-4cfc-962e-d180fa6d9067/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_169%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%9C%D0%B5%D1%82%D1%80%D0%BE%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%BE%D0%BA_12%20%D0%B0%D0%B2%D0%B3%D1%83%D1%81%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_2%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.doc/download",
+    "registrationCheck": {
+      "on": "2026-12-11",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=METROGORODOKMARAFON2027"
+    }
+  },
+  "ЮЖНОЕ МЕДВЕДКОВО МАРАФОН": {
+    "slots": [
+      {
+        "km": 10,
+        "name": "10 км (с 16 лет)",
+        "date": "2027-08-24",
+        "time": "15:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            10,
+            "10 км (с 16 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-201",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOEMEDVEDKOVOMARAFON",
+          "code": "10"
+        }
+      },
+      {
+        "km": 21.1,
+        "name": "Полумарафон (с 18 лет)",
+        "date": "2027-08-24",
+        "time": "15:00",
+        "id": 2,
+        "legacyKeys": [
+          [
+            21.1,
+            "Полумарафон (с 18 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-201",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOEMEDVEDKOVOMARAFON",
+          "code": "21"
+        }
+      },
+      {
+        "km": 5,
+        "name": "5 км (с 12 лет)",
+        "date": "2027-08-24",
+        "time": "15:00",
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "5 км (с 12 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-201",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOEMEDVEDKOVOMARAFON",
+          "code": "5"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/YuZhNOEMEDVEDKOVOMARAFON",
+    "addedOn": "2026-12-11",
+    "newUntil": "2026-12-25",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "YuZhNOEMEDVEDKOVOMARAFON",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOEMEDVEDKOVOMARAFON",
+        "name": "Пробег «125 районов-марафонов — Южное Медведково марафон»",
+        "place": "Москва"
+      },
+      "card_digest": "5c86ed5563e6062839dd8d784dcfd2f73a0a56545695ea0294bd3410d12d361b",
+      "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/6d521a46-cdbd-4759-aad9-3dbf77a54279/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_120%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%AE%D0%B6%D0%BD%D0%BE%D0%B5%20%D0%9C%D0%B5%D0%B4%D0%B2%D0%B5%D0%B4%D0%BA%D0%BE%D0%B2%D0%BE_24%20%D0%B0%D0%B2%D0%B3%D1%83%D1%81%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0.doc/download",
+    "registrationCheck": {
+      "on": "2026-12-11",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOEMEDVEDKOVOMARAFON"
+    }
+  },
+  "МОЖАЙСКИЙ МАРАФОН": {
+    "slots": [
+      {
+        "km": 10,
+        "name": "10 км (с 16 лет)",
+        "date": "2027-08-26",
+        "time": "15:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            10,
+            "10 км (с 16 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-202",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MOZhAYSKIYMARAFON2027",
+          "code": "10"
+        }
+      },
+      {
+        "km": 21.1,
+        "name": "Полумарафон (с 18 лет)",
+        "date": "2027-08-26",
+        "time": "15:00",
+        "id": 2,
+        "legacyKeys": [
+          [
+            21.1,
+            "Полумарафон (с 18 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-202",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MOZhAYSKIYMARAFON2027",
+          "code": "21"
+        }
+      },
+      {
+        "km": 5,
+        "name": "5 км (с 12 лет)",
+        "date": "2027-08-26",
+        "time": "15:00",
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "5 км (с 12 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-202",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MOZhAYSKIYMARAFON2027",
+          "code": "5"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/MOZhAYSKIYMARAFON2027",
+    "addedOn": "2026-12-11",
+    "newUntil": "2026-12-25",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "MOZhAYSKIYMARAFON2027",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MOZhAYSKIYMARAFON2027",
+        "name": "Пробег «125 районов-марафонов — Можайский марафон»",
+        "place": "Москва"
+      },
+      "card_digest": "345eab8eef3006ecf45488e0765208da5aacf35e92c60de818759733215344a2",
+      "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/56884b17-588d-4173-904a-2abdbd52c607/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_60%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%9C%D0%BE%D0%B6%D0%B0%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_26%20%D0%B0%D0%B2%D0%B3%D1%83%D1%81%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0.doc/download",
+    "registrationCheck": {
+      "on": "2026-12-11",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MOZhAYSKIYMARAFON2027"
+    }
+  },
+  "ОРЕХОВО-БОРИСОВО ЮЖНОЕ МАРАФОН": {
+    "slots": [
+      {
+        "km": 10,
+        "name": "10 км (с 16 лет)",
+        "date": "2027-08-31",
+        "time": "15:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            10,
+            "10 км (с 16 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-203",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOETUShINOMARAFON",
+          "code": "10"
+        }
+      },
+      {
+        "km": 21.1,
+        "name": "Полумарафон (с 18 лет)",
+        "date": "2027-08-31",
+        "time": "15:00",
+        "id": 2,
+        "legacyKeys": [
+          [
+            21.1,
+            "Полумарафон (с 18 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-203",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOETUShINOMARAFON",
+          "code": "21"
+        }
+      },
+      {
+        "km": 5,
+        "name": "5 км (с 12 лет)",
+        "date": "2027-08-31",
+        "time": "15:00",
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "5 км (с 12 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-203",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOETUShINOMARAFON",
+          "code": "5"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/YuZhNOETUShINOMARAFON",
+    "addedOn": "2026-12-11",
+    "newUntil": "2026-12-25",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "YuZhNOETUShINOMARAFON",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOETUShINOMARAFON",
+        "name": "Пробег «125 районов-марафонов — Орехово-Борисово Южное марафон» _ 2 забег",
+        "place": "Москва"
+      },
+      "card_digest": "c75ebff07e9365c816924b16a971bf2779970456960340bbd75b47f60dd5ff07",
+      "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/ecf7af82-3f1a-4c1c-979c-f7343906bcc3/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_171%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%9E%D1%80%D0%B5%D1%85%D0%BE%D0%B2%D0%BE_%D0%91%D0%BE%D1%80%D0%B8%D1%81%D0%BE%D0%B2%D0%BE%20%D0%AE%D0%B6%D0%BD%D0%BE%D0%B5_31%20%D0%B0%D0%B2%D0%B3%D1%83%D1%81%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_2%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.doc/download",
+    "registrationCheck": {
+      "on": "2026-12-11",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOETUShINOMARAFON"
     }
   }
 }
