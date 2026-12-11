@@ -384,7 +384,7 @@ def update_queue(report, baselines, previous, decisions):
         historical=entries.get(alias,{})
         ids={o.get('slot_id') for o in historical.get('observations',[]) if o.get('decision')!='ignored'}
         sid=(historical.get('proposal_evidence') or {}).get('slot_id')
-        if target!=alias and target not in decisions and sid is not None and ids=={sid} and target.endswith(':course-'+str(sid)):decisions[target]=decision
+        if target!=alias and target not in decisions and (decision.get('outcome')=='dismiss' or sid is not None and ids=={sid} and target.endswith(':course-'+str(sid))):decisions[target]=decision
     configured = {source.key: source for source in configured_sources(baselines)}
     from pilot.document_schedule import definitions,observations
     configured.update({s.key:s for s in definitions(baselines)})

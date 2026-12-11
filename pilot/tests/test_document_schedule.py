@@ -80,7 +80,7 @@ class ScheduleTests(TestCase):
         r=self.report('116');race=self.byid['116']
         source=Source('russiarunning-test',race['name'],'https://example.org/event','text/plain',None,('slot_start',))
         old='2027-02-14 10:30'
-        field=dict(make_field('slot_start','2027-02-14 10:00',old,'platform','21К'),slot_km=21,slot_code='21km')
+        field=dict(make_field('slot_start','2027-02-14 10:00',old,'platform','21К'),slot_km=21,slot_code='21km',slot_id=4)
         r['sources']=[dict(source=source.key,race=source.race,url=source.url,fields=[field],checked_at='2026-12-08T08:00:00Z')]
         with patch('pilot.review_queue.configured_sources',return_value=[source]):q,_=update_queue(r,self.baselines,{}, {})
         self.assertEqual(q['entries']['116:slot_start:course-4']['status'],'resolved')
