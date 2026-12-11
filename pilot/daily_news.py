@@ -58,7 +58,8 @@ def news_lines(rows):
         if row['new'] is None or row.get('currently_unavailable'):continue
         new=row['new'];columns=new['row'].split('|')
         distances=', '.join(text(s['km'])+' км' for s in new['detail']['slots']) or 'Дистанции уточняются'
-        output.append(f"- **Новый старт:** {text(row['race'])} · {text(row.get('start') or columns[1])} · {text(columns[9])}. "+
+        from pilot.new_race_cleanup import addition_summary
+        output.append(f"- **Новый старт:** {text(row['race'])} · {text(row.get('start') or columns[1])} · {text(columns[9])} · {text(addition_summary(new['row']))}. "+
             distances+f". [Регистрация и подробности]({safe_link(row.get('public_url') or row['url'])}).")
     for row in last_by_race(rows,'registration'):
         if row['new']=='open' and row['old']!='open' and not row.get('currently_unavailable'):output.append(f"- **Открылась регистрация:** {text(row['race'])}. [Регистрация]({safe_link(row.get('public_url') or row['url'])}).")

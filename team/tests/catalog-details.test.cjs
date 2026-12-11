@@ -10,8 +10,8 @@ test('organizer: a public brand takes precedence over the accompanying legal per
   assert.deepEqual(entries,[{key:'беговой клуб dagrun',label:'Беговой клуб DAGRUN',byRace:false,aliases:['Беговой клуб DAGRUN']}]);
 });
 test('organizer: legal-only and personal organizers remain findable by the race name',()=>{
-  for(const org of ['ИП Тульских Вадим Геннадьевич','Акимов Андрей Васильевич']){
-    const [entry]=ctx.ux.organizers({org,name:'Вышний Волочёк Race 2027'});
+  for(const race of [{org:'ИП Тульских Вадим Геннадьевич'},{org:'',organizers:[],orgPrivate:true}]){
+    const [entry]=ctx.ux.organizers({...race,name:'Вышний Волочёк Race 2027'});
     assert.equal(entry.label,'Вышний Волочёк Race 2027');
     assert.equal(entry.byRace,true);
     assert.ok(entry.key);

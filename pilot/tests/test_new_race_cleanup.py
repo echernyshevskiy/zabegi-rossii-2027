@@ -2,7 +2,7 @@ import csv
 import unittest
 from pathlib import Path
 
-from pilot.new_race_cleanup import course_fields, course_label, organizer_name, race_name, region_code
+from pilot.new_race_cleanup import addition_summary, place_name, course_fields, course_label, organizer_name, race_name, region_code
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -113,6 +113,39 @@ class CourseAgeTest(unittest.TestCase):
     def test_no_age_no_fields(self):
         for name in ('5 км', 'Летняя эстафета · 34,2 км на команду', 'Индивидуальная гонка 7 км + футболка'):
             self.assertEqual(course_fields(name, 5), {})
+
+
+class PlaceAndCheckTest(unittest.TestCase):
+    def test_place_is_short(self):
+        cases = {
+            'город Глазов': 'Глазов',
+            'Республика Башкортостан, г. Нефтекамск': 'Нефтекамск',
+            'г. Москва, Ленинградское шоссе дом 25 а стр 24': 'Москва',
+            'Ставропольский край, г. Железноводск': 'Железноводск',
+            'Алтайский край Курьинском районе поселок 8 Марта, Приозёрная улица, 26А (Дали-Видали)': 'Курьинском районе поселок 8 Марта, «Дали-Видали»',
+            'Москва, Чапаевский парк _ аллея Авиаторов': 'Москва, Чапаевский парк, аллея Авиаторов',
+            'Ростов-на-Дону · Ростовская': 'Ростов-на-Дону',
+            'Москва, парк 70-летия Победы': 'Москва, парк 70-летия Победы',
+            'Сириус (Сочи)': 'Сириус (Сочи)',
+        }
+        for raw, short in cases.items():
+            self.assertEqual(place_name(raw), short, raw)
+            self.assertEqual(place_name(short), short, short)
+
+    def test_incomplete_card_is_not_added(self):
+        from pilot.new_races import card_problems
+        card = dict(dates=['2027-05-01', '2027-05-01'], place='Оренбург', source_url='https://racetime.online/x',
+                    slots=[dict(km=10, audience='adult')])
+        self.assertEqual(card_problems(card), [])
+        self.assertEqual(card_problems(dict(card, place='Локация уточняется')), ['регион не определён по месту'])
+        self.assertEqual(card_problems(dict(card, slots=[dict(km=1, audience='kids')])), ['нет взрослой дистанции'])
+        self.assertEqual(card_problems(dict(card, source_url='')), ['нет ссылки на источник'])
+
+    def test_summary_names_region_and_hides_person(self):
+        self.assertEqual(addition_summary('1|05-01||NIZ|||U|C|Старт|Нижний Новгород|Рейтинг спорт||||'),
+                         'Нижегородская область · организатор: Рейтинг спорт')
+        self.assertEqual(addition_summary('1|05-01||ALT|||U|C|Старт|Барнаул|Логинов Артем Максимович||||'),
+                         'Алтайский край · организатор: частное лицо, на сайте не показывается')
 
 
 if __name__ == '__main__':

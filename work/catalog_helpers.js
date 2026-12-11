@@ -1,13 +1,15 @@
 const CatalogUX=(()=>{
-  const people=new Set(['Акимов Андрей Васильевич','Артём Панкратов','Григорий Красавин']);
+  // Имена частных лиц сборка на страницу не отдаёт: вместо них приходит orgPrivate, и такой
+  // старт ищется в фильтре организаторов по названию забега.
   const legal=/^(?:ИП|ООО|АНО|АНСО)\s+/u;
   const key=name=>name.toLocaleLowerCase('ru').replaceAll('ё','е').trim();
   function organizers(race) {
     const canonical=Array.isArray(race.organizers)?race.organizers:null;
+    if (canonical&&!canonical.length&&race.orgPrivate) return [{key:'race:'+key(race.name),label:race.name,byRace:true,aliases:[]}];
     const parts=canonical?canonical.map(entry=>entry.name):(race.org||'').split(/\s+\/\s+/).map(name=>name.trim()).filter(Boolean);
-    const brands=parts.filter(name=>!legal.test(name)&&!people.has(name));
+    const brands=parts.filter(name=>!legal.test(name));
     return (brands.length?brands:parts).map(name=>{
-      const byRace=/^ИП\s/u.test(name)||people.has(name);
+      const byRace=/^ИП\s/u.test(name);
       const aliases=canonical?.find(entry=>entry.name===name)?.aliases||[name];
       return {key:key(name),label:byRace?race.name:name.replace(legal,'').replace(/^«(.*)»$/u,'$1'),byRace,aliases};
     });

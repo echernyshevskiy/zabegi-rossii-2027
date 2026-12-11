@@ -52,6 +52,60 @@ def region_code(place):
     return min(found)[2] if found else UNKNOWN_REGION
 
 
+_STREET = re.compile(r'(?:\bул(?:ица)?\.?\s|\bулица\b|\bшоссе\b|\bпроспект\b|\bпр-т\b|\bпереулок\b|\bпер\.\s|'
+                     r'\bбульвар\b(?=.*\d)|\bдом\b|\bд\.\s*\d|\bстр\.?\s*\d|\bкорп|\d+\s*[а-яa-z]?$|^\d{6}$)', re.I)
+
+
+def place_name(place):
+    """Место для карточки: населённый пункт и короткое уточнение, без «г.», индекса, улицы и дома.
+
+    Регион сайт дописывает сам, поэтому отдельная часть с названием субъекта убирается.
+    «Республика Башкортостан, г. Нефтекамск» → «Нефтекамск»;
+    «г. Москва, Ленинградское шоссе дом 25 а стр 24» → «Москва».
+    """
+    text = ' '.join(str(place or '').replace('_', ',').split())
+    text = re.sub(r'"([^"]+)"', r'«\1»', text).replace(' - ', ' — ')
+    regions = {_fold(n) for names in _place_rules()['regions'].values() for n in names}
+    if ' · ' in text and any(r.startswith(_fold(text.rsplit(' · ', 1)[1])) for r in regions):
+        text = text.rsplit(' · ', 1)[0]  # «Ростов-на-Дону · Ростовская»
+    kept, notes = [], []
+    for part in (p.strip() for p in text.split(',')):
+        if not part:
+            continue
+        bare = re.sub(r'\s*\([^()]*\)', '', part).strip()
+        if _STREET.search(bare):
+            notes += re.findall(r'\(([^()]+)\)', part)  # «26А (Дали-Видали)» → «Дали-Видали»
+            continue
+        part = re.sub(r'^(?:г\.|город)\s*', '', part, flags=re.I).strip()
+        lead = next((r for r in regions if _fold(part).startswith(r + ' ')), None)
+        if lead:
+            part = part[len(lead):].strip()  # «Алтайский край Курьинском районе…» без запятой
+        if _fold(part) in regions:
+            continue
+        kept.append(part)
+    result = ', '.join(kept + ['«' + n + '»' for n in notes if n not in ' '.join(kept)])
+    return result or ' '.join(str(place or '').split())
+
+
+def addition_summary(row):
+    """«Нижегородская область · организатор: Рейтинг спорт» — для текста автоматического PR и новостей.
+
+    Владелец одним взглядом видит странную карточку и может ответить «откатить N».
+    """
+    from work.organizer_data import OrganizerRegistry
+    columns = row.split('|')
+    names = _place_rules()['regions'].get(columns[3]) or _place_rules()['cities'].get(columns[3])
+    region = names[0] if names else 'регион не определён'
+    registry = OrganizerRegistry.load()
+    parts = [p for p in re.split(r'\s+/\s+', columns[10]) if p.strip()]
+    shown = [e['name'] for e in registry.resolve(columns[10])]
+    if not shown:
+        org = 'частное лицо, на сайте не показывается' if any(registry.private(p) for p in parts) else 'не указан'
+    else:
+        org = ' / '.join(shown)
+    return f'{region} · организатор: {org}'
+
+
 def _proper_nouns(place):
     """Слова, которые пишутся с заглавной: города, регионы одним словом и их падежные формы."""
     rules = _place_rules()

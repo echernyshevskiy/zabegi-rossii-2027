@@ -1,7 +1,7 @@
 from copy import deepcopy
 import unittest
 
-from work.organizer_data import OrganizerRegistry, statistics
+from work.organizer_data import OrganizerRegistry, is_person, statistics
 
 
 class OrganizerTests(unittest.TestCase):
@@ -88,3 +88,45 @@ class OrganizerTests(unittest.TestCase):
 
     def test_statistics_reject_duplicate_races(self):
         with self.assertRaises(ValueError):statistics([dict(id=1,name='One'),dict(id=1,name='One')])
+
+
+class PrivatePersonTests(unittest.TestCase):
+    """Имена частных лиц с площадок регистрации на сайт не попадают."""
+
+    def test_person_detection(self):
+        for name in ('ИП Логинов Артем Максимович', 'Родниковский Дмитрий Андреевич', 'ИП ЗУБКОВА ОЛЬГА АНДРЕЕВНА', 'ИП Хаид Джафаров'):
+            self.assertTrue(is_person(name), name)
+        for name in ('CITY RUN', 'Бюро событий', 'Оператор спортивных стартов Удмуртии', 'Клуб Ивана Петровича', 'ФСО СК'):
+            self.assertFalse(is_person(name), name)
+
+    def test_person_is_hidden_but_brand_alias_still_matches(self):
+        registry = OrganizerRegistry(dict(version=1, private_people=['Григорий Красавин'], organizers=[
+            dict(id='city-run', name='CITY RUN', aliases=['Родниковский Дмитрий Андреевич'])]))
+        brand = {'org': 'Родниковский Дмитрий Андреевич'}
+        registry.apply(brand)
+        self.assertEqual(brand['org'], 'CITY RUN')
+        self.assertNotIn('Родниковский', repr(brand))
+        for org in ('Логинов Артем Максимович', 'Григорий Красавин'):
+            record = {'org': org}
+            registry.apply(record)
+            self.assertEqual((record['org'], record['organizers'], record['orgPrivate']), ('', [], True))
+            self.assertNotIn(org.split()[0], repr(record))
+        joint = {'org': 'Беговой клуб DAGRUN / ИП Хаид Джафаров'}
+        registry.apply(joint)
+        self.assertNotIn('Джафаров', repr(joint))
+        self.assertNotIn('orgPrivate', joint)
+
+    def test_built_page_has_no_private_names(self):
+        import csv, json, re
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[2]
+        registry = OrganizerRegistry.load(root / 'work/organizers.json')
+        rows = [r for r in csv.reader((root / 'work/races.txt').read_text(encoding='utf-8-sig').splitlines(),
+                                      delimiter='|', quoting=csv.QUOTE_NONE) if r and not r[0].startswith('#')]
+        for row in rows:
+            record = {'org': row[10]}
+            registry.apply(record)
+            for part in re.split(r'\s+/\s+', row[10]):
+                if part and registry.private(part):
+                    self.assertNotIn(part, json.dumps(record, ensure_ascii=False), row[0])
+
