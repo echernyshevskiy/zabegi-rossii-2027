@@ -132,13 +132,13 @@ test('ожидание сохраняет локальный режим при �
 });
 test('форма явно просит Ник ТГ, ловушка исключена из клавиатуры и доступного дерева',()=>{
  const html=fs.readFileSync(path.join(root,'work/team_join_form.html'),'utf8');
- assert.match(html,/<label for="team-join-nick">Ник ТГ<\/label>/);assert.match(html,/ваш ник в Telegram/);
+ assert.match(html,/<label for="team-join-nick">Ник в Telegram<\/label>/);assert.match(html,/ваш ник в Telegram/);
  assert.match(html,/<div hidden inert aria-hidden="true">/);assert.match(html,/id="team-join-website"[^>]*tabindex="-1"[^>]*autocomplete="off"/);
  assert.ok(!html.includes('innerHTML'));assert.match(html,/readonly autocomplete="off"/);
 });
 test('неправильный Ник ТГ отклоняется до запроса, формулы и управляющие символы не проходят',async()=>{
  const f=fixture();for(const nick of ['', ' ', 'a'.repeat(41), '=1+1', '@runner\n', "'runner"]){
-  assert.equal(await f.client.join(nick),false);assert.match(f.client.state().join.message,/Ник ТГ/);
+  assert.equal(await f.client.join(nick),false);assert.match(f.client.state().join.message,/ник в Telegram/);
  }
  assert.equal(f.calls.length,0);
 });

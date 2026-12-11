@@ -17,6 +17,9 @@ function renderProposalState(state) {
 if (teamConfig) {
   const form=get('proposal-form'),open=get('proposal-open'),panel=get('proposal-panel');
   open.onclick=()=>{
+    const state=teamReadState;
+    const member=state.hasKey&&state.memberId!==null&&state.memberId!==undefined&&!state.awaiting;
+    if (!member&&panel.hidden) {get('proposal-access').querySelector('[data-contact-type]')?.click();return;}
     panel.hidden=!panel.hidden;open.setAttribute('aria-expanded',String(!panel.hidden));
     if (!panel.hidden) {get('proposal-title').focus({preventScroll:true});panel.scrollIntoView({block:'nearest'});}
   };

@@ -39,8 +39,10 @@ __INTER_LICENSE__
   </div>
   <div class="wrap cover">
     <div class="cover-heading">
-      <h1 id="page-title" tabindex="-1">Забеги России <span>2027</span></h1>
-      <p class="cover-subtitle">Планируйте сезон и бегите вместе с нами</p>
+      <h1 id="page-title" tabindex="-1">Планируем сезон и бежим вместе</h1>
+      <p class="cover-subtitle">Мы собрали в одну базу забеги по России на 2027 год: смотрите их на карте, в календаре и списком. Отмечайте те, на которые хотите попасть или уже купили слот, добавляйте свои, в том числе зарубежные, и смотрите, куда бегут наши атлеты. Вдруг нам по пути<svg class="inline-heart" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5l-1.1-1C6.7 15.8 4 13.3 4 9.9a4.4 4.4 0 0 1 8-2.6 4.4 4.4 0 0 1 8 2.6c0 3.4-2.7 5.9-6.9 9.6z"/></svg></p>
+      __GUEST_LOGIN_HINT__
+
     </div>
     <p class="stamp">Актуальность: <time id="report-date" datetime="__DATA_DATE__">__DATA_DATE_LABEL__</time></p>
     __TEAM_ACCOUNT_HTML__
@@ -49,10 +51,16 @@ __INTER_LICENSE__
 <main class="wrap">
 <div class="search-panel" inert>
 <form class="filters" id="filters" aria-label="Фильтры календаря">
+<span class="sr-only" id="team-activity-note">Показывает ваши отметки в этом браузере.</span>
+<span class="sr-only" id="registration-check">Дата проверки указана в карточке забега, если она известна.</span>
+<button class="plain-button quick-filter quick-mine" type="button" data-filter="mine" aria-pressed="false" aria-label="Мои забеги: хочу или купил слот" title="Мои забеги: хочу или купил слот"><svg class="heart-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5l-1.1-1C6.7 15.8 4 13.3 4 9.9a4.4 4.4 0 0 1 8-2.6 4.4 4.4 0 0 1 8 2.6c0 3.4-2.7 5.9-6.9 9.6z"/></svg><span class="quick-mine-label">Мои забеги</span></button>
+<button class="plain-button quick-filter quick-team" type="button" id="quick-team-want" data-filter="teamWant" aria-describedby="team-activity-note" aria-pressed="false"><svg class="st-mark" viewBox="0 0 31 46" aria-hidden="true"><use href="#territory-mark"/></svg>Хотят наши атлеты</button>
+<button class="plain-button quick-filter quick-team filter-extra" type="button" id="quick-team-run" data-filter="teamRun" aria-describedby="team-activity-note" aria-pressed="false"><svg class="st-mark" viewBox="0 0 31 46" aria-hidden="true"><use href="#territory-mark"/></svg>Бегут наши атлеты</button>
+<button class="plain-button quick-filter quick-team filter-extra" type="button" id="quick-support-point" data-filter="supportPoint" aria-pressed="false"><svg class="st-mark" viewBox="0 0 31 46" aria-hidden="true"><use href="#territory-mark"/></svg>Есть наша точка поддержки</button>
+<span class="filter-break" aria-hidden="true"></span>
 <div class="filter-query"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="4.7"/><path d="m12 12 4.2 4.2"/></svg><input id="query" type="search" aria-label="Поиск забега или города" placeholder="Забег или город" autocomplete="off"></div>
 <select id="region" aria-label="Регион"><option value="">Регион</option></select>
 <select class="filter-extra" id="kind" aria-label="Тип забега"><option value="">Тип забега</option><option value="A">Асфальт</option><option value="C">Сититрейл</option><option value="M">Горный трейл</option><option value="T">Трейл</option><option value="U">Покрытие уточняется</option></select>
-<button type="button" class="plain-button" id="toggle-filters" aria-controls="organizer-filter kind quick-registration-upcoming quick-weekend quick-support-point" aria-expanded="false">Ещё фильтры</button>
 <details id="organizer-filter" class="organizer-filter filter-extra">
   <summary id="organizer-toggle">Организатор</summary>
   <div class="organizer-popover">
@@ -65,38 +73,27 @@ __INTER_LICENSE__
 </details>
 <select id="month" aria-label="Месяц"><option value="">Месяц</option></select>
 <select id="distance" aria-label="Дистанция"><option value="">Дистанция</option><option value="short">До 5 км</option><option value="five">5–9,99 км</option><option value="ten">10–19,99 км</option><option value="half">20–29,99 км</option><option value="long">30–42,99 км</option><option value="ultra">От 43 км</option><option value="unknown">Нет точного списка</option></select>
+<button type="button" class="plain-button" id="toggle-filters" aria-controls="kind organizer-filter quick-registration quick-weekend quick-support-point quick-team-run" aria-expanded="false">Ещё фильтры</button>
 <button type="reset" class="plain-button" id="reset">Сбросить</button>
+<span class="filter-break" aria-hidden="true"></span>
+<button class="plain-button quick-filter filter-extra" type="button" id="quick-registration" data-filter="registration" aria-describedby="registration-check" aria-pressed="false">Регистрация открыта</button>
+<button class="plain-button quick-filter filter-extra" type="button" id="quick-weekend" data-filter="weekend" aria-pressed="false">В выходные</button>
 </form>
-<div class="planning-toolbar" aria-label="Быстрый подбор забегов">
-  <div class="quick-filters" aria-label="Быстрые фильтры">
-    <span class="sr-only" id="registration-check">Дата проверки указана в карточке забега, если она известна.</span>
-    <button class="plain-button quick-filter" type="button" data-filter="registration" aria-describedby="registration-check" aria-pressed="false">Регистрация открыта</button>
-    <button class="plain-button quick-filter filter-extra" type="button" id="quick-registration-upcoming" data-filter="registrationUpcoming" aria-pressed="false">Регистрация скоро откроется</button>
-    <button class="plain-button quick-filter filter-extra" type="button" id="quick-weekend" data-filter="weekend" aria-pressed="false">В выходные</button>
-    <button class="plain-button quick-filter filter-extra" type="button" id="quick-support-point" data-filter="supportPoint" aria-pressed="false">Есть наша точка поддержки</button>
-    <div class="team-filters" role="group" aria-label="Наши атлеты">
-      <span class="sr-only" id="team-activity-note">Показывает ваши отметки в этом браузере.</span>
-      <button class="plain-button quick-filter" type="button" data-filter="teamWant" aria-describedby="team-activity-note" aria-pressed="false">Хотят наши атлеты</button>
-      <button class="plain-button quick-filter" type="button" data-filter="teamRun" aria-describedby="team-activity-note" aria-pressed="false">Бегут наши атлеты</button>
-    </div>
-  </div>
-</div>
-<div id="active-filters" class="active-filters" aria-label="Выбранные фильтры" hidden></div>
 <div class="result-bar">
-  <p id="filter-results" role="status"></p>
+  <p id="filter-results" class="sr-only" role="status"></p>
+  <span class="proposal-label">Моего забега нет в списке</span>
   __PROPOSAL_BUTTON__
-  <button type="button" id="show-results" class="plain-button" aria-controls="catalog">Показать забеги</button>
 </div>
 __PROPOSAL_FORM__
 </div>
 <noscript><p>Для карты, статистики и фильтров включите JavaScript в браузере.</p></noscript>
 <section id="catalog" class="catalog" data-view="list" aria-labelledby="catalog-title">
 <div class="catalog-head">
-  <div><h2 id="catalog-title" tabindex="-1">Календарь</h2><p id="result-count"></p></div>
+  <div><h2 id="catalog-title" tabindex="-1">Старты 2027</h2><p id="result-count"></p></div>
   <div id="catalog-view-controls" class="catalog-view" inert role="group" aria-label="Вид календаря">
     <button type="button" id="catalog-view-list" aria-controls="catalog-list-panel" aria-pressed="true">Список</button>
     <button type="button" id="catalog-view-map" aria-controls="catalog-map" aria-pressed="false">Карта</button>
-    <button type="button" id="catalog-view-month" aria-controls="catalog-list-panel" aria-pressed="false">По месяцам</button>
+    <button type="button" id="catalog-view-month" aria-controls="catalog-list-panel" aria-pressed="false">Календарь</button>
   </div>
 </div>
 <div class="catalog-filterbar">
@@ -105,24 +102,6 @@ __PROPOSAL_FORM__
     <a href="#filters" id="back-to-filters">К фильтрам</a>
   </div>
 </div>
-<section id="shortlist" class="shortlist" aria-labelledby="shortlist-title">
-  <h2 id="shortlist-title" tabindex="-1"><button type="button" id="open-shortlist" class="shortlist-trigger" aria-controls="shortlist-panel" aria-expanded="false">Избранное <span id="saved-count"></span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 8 4 4 4-4"/></svg></button></h2>
-  <div id="shortlist-panel" hidden>
-    __TEAM_SHORTLIST_NOTE__
-    __TEAM_PARTICIPANT_HELP__
-    <div class="shortlist-groups">
-      <section aria-labelledby="want-title"><h3 id="want-title">Хочу пробежать</h3><p id="empty-want">Нажмите на сердечко в строке забега.</p><ul id="saved-want" class="saved-races"></ul></section>
-      <section aria-labelledby="bought-title"><h3 id="bought-title">Купил слот</h3><p id="empty-bought">Нажмите на корзину рядом с дистанцией в карточке.</p><ul id="saved-bought" class="saved-races"></ul></section>
-    </div>
-    <div class="shortlist-actions">
-      <button type="button" id="download-shortlist" class="plain-button">Всё в календарь</button>
-      <button type="button" id="copy-shortlist" class="plain-button">Скопировать список</button>
-      <button type="button" id="close-shortlist" class="plain-button">Свернуть избранное</button>
-    </div>
-    <label id="copy-fallback" hidden>Текст для пересылки<textarea id="shortlist-text" rows="6" readonly></textarea></label>
-    <p class="small-status" id="copy-status" role="status"></p>
-  </div>
-</section>
 <div id="filter-recovery" class="filter-recovery" hidden>
   <div id="catalog-empty" hidden>
     <p id="catalog-empty-message" role="status"></p>
@@ -160,7 +139,6 @@ __PROPOSAL_FORM__
     <h3 id="month-agenda-heading" tabindex="-1"></h3>
     <button type="button" class="plain-button" id="month-agenda-back">К сетке месяца</button>
   </div>
-  <div class="table-head" aria-hidden="true"><span>Дата</span><span>Забег / организатор</span><span>Локация</span><span>Дистанции</span><span></span></div>
   <div id="races"></div>
 </div>
 </div>
@@ -198,14 +176,14 @@ __PROPOSAL_FORM__
       <h2 id="about-title" tabindex="-1">О нас</h2>
       <p>Мы — беговое сообщество Power of Running для людей, влюблённых в активный образ жизни, бег и путешествия.</p>
       <p>Участие в марафонах и забегах, в том числе за пределами России, — одна из целей, ради которых было создано сообщество, но не главная. Бег для нас больше, чем просто физическая нагрузка. Это ключ к свободе, новым знакомствам, впечатлениям и бесконечным возможностям тревел-спорта.</p>
-      <a class="site-footer-join" href="https://t.me/power_of_running" target="_blank" rel="noopener noreferrer">Вступить в Telegram<span class="sr-only"> (новая вкладка)</span></a>
+      <p class="site-footer-join">Анонсы пробежек и общение в <a href="https://t.me/power_of_running" target="_blank" rel="noopener noreferrer">Telegram<svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#link-mark"/></svg><span class="sr-only"> (новая вкладка)</span></a></p>
     </div>
     <div class="site-footer-reading">
-      <p>Почитать о нас:</p>
+      <p>Заметки о сообществе в дневнике Силы Территории:</p>
       <ul class="site-footer-links" role="list">
-        <li><a href="https://powerofterritory.ru/diary/power-of-running" target="_blank" rel="noopener noreferrer">Как и зачем мы появились<span class="sr-only"> (новая вкладка)</span></a></li>
-        <li><a href="https://powerofterritory.ru/diary/kickoff-running-season-power-of-running" target="_blank" rel="noopener noreferrer">О нашем первом годе<span class="sr-only"> (новая вкладка)</span></a></li>
-        <li><a href="https://powerofterritory.ru/diary/mayor-system-in-power-of-running" target="_blank" rel="noopener noreferrer">Наша система мэрства<span class="sr-only"> (новая вкладка)</span></a></li>
+        <li><a href="https://powerofterritory.ru/diary/power-of-running" target="_blank" rel="noopener noreferrer">Power of Running: бег, расширяющий границы путешествий<span class="sr-only"> (новая вкладка)</span></a></li>
+        <li><a href="https://powerofterritory.ru/diary/kickoff-running-season-power-of-running" target="_blank" rel="noopener noreferrer">Открытие бегового сезона: год с Power of Running<span class="sr-only"> (новая вкладка)</span></a></li>
+        <li><a href="https://powerofterritory.ru/diary/mayor-system-in-power-of-running" target="_blank" rel="noopener noreferrer">Игра в города: система мэрства в Power of Running<span class="sr-only"> (новая вкладка)</span></a></li>
       </ul>
     </div>
     __CONTACT_ROW__
@@ -218,6 +196,7 @@ __CONTACT_FORM__
   <defs>
     <path id="territory-mark-shape" d="m19.442 4.416-.059.029c-.944.38-4.278 1.842-7.847 3.919C5.192 12.136 1.652 15.967.738 20.119c-.708 3.247.206 6.493 2.625 9.066.295.292.59.585.885.848L0 46l10.945-4.445h.03c.944-.38 4.278-1.813 7.848-3.919 6.372-3.743 9.913-7.603 10.827-11.756.708-3.245-.206-6.492-2.625-9.065-.295-.292-.59-.585-.885-.848L30.388 0 19.442 4.416Z"/>
     <clipPath id="territory-mark-clip"><use href="#territory-mark-shape"/></clipPath>
+    <symbol id="link-mark" viewBox="0 0 24 24"><g transform="rotate(-45 12 12)" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M9.5 7.5H7.5a4.5 4.5 0 0 0 0 9h2M14.5 7.5h2a4.5 4.5 0 0 1 0 9h-2M8.8 12h6.4"/></g></symbol>
     <symbol id="territory-mark" viewBox="0 0 31 46"><use href="#territory-mark-shape" fill="none" stroke="currentColor" stroke-width="8" clip-path="url(#territory-mark-clip)"/></symbol>
   </defs>
 </svg>
@@ -650,11 +629,10 @@ function drawStats() {
     return wrapper;
   }));
 }
-function drawRaceTeamMark(race,button) {
-  const existing=button.parentElement.querySelector('.race-team-mark');
-  const badge=existing||make('span',{class:'race-team-mark',id:'race-team-'+race.id});
+function drawRaceTeamMark(race,button,cell=null) {
+  const badge=cell||document.getElementById('race-team-'+race.id);
+  if (!badge) return;
   if (teamConfig) badge.classList.add('race-team-count');
-  if (!existing) button.after(badge);
   const team=teamLabel(race);
   badge.classList.toggle('is-empty',!team);
   if (!team) {
@@ -674,39 +652,50 @@ function drawRaceTeamMark(race,button) {
   button.setAttribute('aria-describedby',badge.id);
   button.title=team;
 }
+function placeLabel(race) {
+  const place=race.place||'',region=names[race.region]||'';
+  const lower=place.toLocaleLowerCase('ru');
+  if (!region||/уточняется/i.test(region)||lower.includes(region.toLocaleLowerCase('ru'))) return place||region;
+  return place?place+', '+region:region;
+}
+function isBackyard(race) {return /backyard|бэкъярд|бекъярд/i.test(race.name);}
 function raceRow(race) {
   const item=make('article',{class:'race'});
   const detailId='race-detail-'+race.id;
   const row=make('div',{class:'race-main'});
   const button=make('button',{type:'button',id:'race-button-'+race.id,class:'race-toggle',
-    'aria-expanded':opened.has(race.id),'aria-controls':detailId},race.name);
+    'aria-expanded':opened.has(race.id),'aria-controls':detailId});
+  button.append(make('span',{class:'sr-only'},race.name));
   const title=make('span',{class:'cell-race'});
   const name=make('span',{class:'race-name'});
+  // Видимое название — обычный текст: переносится по словам, а последнее слово держится вместе с иконкой ссылки.
+  // Кнопка без видимого текста накрывает всю строку и читается полным названием.
   name.append(button);
-  drawRaceTeamMark(race,button);
+  const teamCell=make('span',{class:'race-team-mark cell-team',id:'race-team-'+race.id});
+  drawRaceTeamMark(race,button,teamCell);
   if (race.site) {
     const site=link(race.site,'');
     site.className='race-site';
     site.setAttribute('aria-label','Сайт забега «'+race.name+'» (новая вкладка)');
     site.title='Сайт забега';
-    const external=svg('svg',{viewBox:'0 0 16 16','aria-hidden':'true'});
-    external.append(svg('path',{d:'M9 2h5v5M14 2 7 9m0-5H3a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V9'}));
-    site.append(external);
-    name.insertBefore(site,name.querySelector('.race-team-mark'));
-  }
+    const icon=svg('svg',{viewBox:'0 0 24 24','aria-hidden':'true'});
+    icon.append(svg('use',{href:'#link-mark'}));
+    site.append(icon);
+    const words=race.name.trimEnd().split(' '),last=words.pop();
+    if (words.length) name.append(make('span',{'aria-hidden':'true'},words.join(' ')+' '));
+    const tail=make('span',{class:'race-tail'});
+    tail.append(make('span',{'aria-hidden':'true'},last),site);
+    name.append(tail);
+  } else name.append(make('span',{'aria-hidden':'true'},race.name));
   title.append(name,make('span',{class:'race-org'},race.org||'Организатор уточняется'));
-  const sourceKinds=Object.values(race.detail?.autopilotNotes||{}).map(note=>note.kind);
-  const sourceLabel=race.detail?.cancelled?'Старт отменён':sourceKinds.includes('missing')?'Нет в источнике, уточните у организатора':(sourceKinds.includes('conflict')||sourceKinds.includes('review'))?'Уточните у организатора':sourceKinds.includes('aggregator')?'По данным агрегатора':'';
-  const added=race.detail?.addedOn,until=race.detail?.newUntil,today=new Date().toLocaleDateString('sv-SE',{timeZone:'Europe/Moscow'});
-  if (added && until && added<=today && today<until) title.append(make('span',{class:'new-race'},'Новый'));
-  if (sourceLabel) title.append(make('span',{class:'as-of'},sourceLabel));
+  if (race.detail?.cancelled) title.append(make('span',{class:'as-of race-cancelled'},'Старт отменён'));
   if (hasSupportPoint(race)) title.append(supportBadge('race-support-point'));
-  const place=make('span',{class:'cell-place'},race.place);
-  if (race.place!==names[race.region]) place.append(make('span',{class:'cell-region'},names[race.region]));
+  const place=make('span',{class:'cell-place'},placeLabel(race));
   const km=make('div',{class:'cell-distance'});
   km.append(make('span',{class:'type '+colors[race.kind]},kinds[race.kind]));
   const options=raceOptions(race);
-  if (race.km.length) {
+  if (isBackyard(race)) km.append(make('span',{class:'race-format'},'Бэкъярд'));
+  else if (race.km.length) {
     const list=make('ul',{class:'race-distances',role:'list'});
     const matches=distanceIsFiltered()?new Set(options.filter(option=>matchesSelectedCourse(race,option)).map(option=>option.km)):null;
     const displayedDistances=matches?.size?race.km.filter(distance=>matches.has(distance)):race.km;
@@ -726,7 +715,7 @@ function raceRow(race) {
     range.append(make('span',{class:'sr-only'},'Диапазон дистанций '),
       race.detail.distanceRangeKm.map(value=>nf.format(value)).join('–')+'\u00a0км');
     km.append(range);
-  } else km.append(make('em',{},'См. описание'));
+  }
   const detail=make('div',{class:'race-detail',id:detailId});
   detail.hidden=!opened.has(race.id);
   if (race.note) detail.append(make('p',{},race.note));
@@ -739,7 +728,7 @@ function raceRow(race) {
     button.setAttribute('aria-expanded',String(expanded));
   }
   button.onclick=()=>setDetailsOpen(detail.hidden);
-  row.append(make('span',{class:'cell-date'},dateText(race)),title,place,km,favorite);
+  row.append(make('span',{class:'cell-date'},dateText(race)),title,place,km,teamCell,favorite);
   item.append(row,detail);
   if (teamConfig&&teamReadState.hasKey) item.insertBefore(teamWriteFeedback(race.id),detail);
   return item;
@@ -898,7 +887,6 @@ topObserver.observe(get('page-top'));
 setInterval(updateRegistrationClock,15000);
 document.addEventListener('visibilitychange',()=>{if (!document.hidden) updateRegistrationClock();});
 teamStartup?.renderStart();
-drawShortlist();
 setView(0,0,width,false);
 refresh();
 teamStartup?.renderEnd();

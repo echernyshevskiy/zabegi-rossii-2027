@@ -54,7 +54,7 @@ function renderTeamTransfer() {
     transferMember=id;
     teamTransfer=TeamTransfer.create({storage:teamStorage,memberId:id,records:savedRaces,races,client:teamReader,
       persist:records=>{try {return ShortlistStorage.write(localStorage,records);} catch {return false;}},
-      onChange:()=>{renderTeamTransfer();drawShortlist();}});
+      onChange:()=>{renderTeamTransfer();refresh();}});
   }
   const state=teamTransfer?.state();
   panel.hidden=!state||(!state.items.length&&!state.unknown.length)||state.decision==='declined';
@@ -118,11 +118,13 @@ function renderTeamState(state) {
   teamActivity=Object.fromEntries(Object.entries(state.snapshot?.races||{}).map(([id,race])=>
     [id,{want:race.want.count,run:race.run.count}]));
   const identity=get('team-identity'),status=get('team-status');
-  identity.textContent=state.hasKey&&state.memberId===null&&state.phase==='loading'?'Вход…':state.me?'Вы: '+state.me.nick+(state.me.status==='pending'?' · ожидает одобрения':''):state.hasKey?'Вход по личной ссылке':'';
+  identity.textContent=state.hasKey&&state.memberId===null&&state.phase==='loading'?'Вход…':state.me?'Привет, '+(state.me.nick.startsWith('@')?'':'@')+state.me.nick+'!'+(state.me.status==='pending'?' Ожидаем одобрения владельца.':''):state.hasKey?'Вход по персональной ссылке':'';
+  get('guest-login-hint')&&(get('guest-login-hint').hidden=state.hasKey||Boolean(state.join?.found));
   get('team-account-line').hidden=!state.hasKey;
-  get('team-shortlist-note').hidden=state.hasKey&&!state.awaiting;
-  get('team-shortlist-note').textContent=state.awaiting?'Пока вы ожидаете одобрения, отметки сохраняются на этом устройстве. После одобрения можно перенести их в команду.':'Войдите по личной ссылке, чтобы сохранять отметки между устройствами.';
+  get('team-shortlist-note').hidden=!state.awaiting;
+  get('team-shortlist-note').textContent=state.awaiting?'Пока вы ожидаете одобрения, отметки сохраняются на этом устройстве. После одобрения можно перенести их в команду.':'';
   get('team-logout').hidden=!state.hasKey;
+  for (const help of document.querySelectorAll('#team-account .team-help')) help.hidden=!state.hasKey;
   get('team-privacy').hidden=!state.intro;
   const message=state.cached?'Общие отметки обновляются…':state.phase==='unavailable'?'Общие отметки временно недоступны':'';
   status.textContent=[state.accessError,state.syncError,message,!state.persistent&&state.hasKey?
@@ -138,7 +140,6 @@ function renderTeamState(state) {
     id:previous.id,race:previous.dataset.savedRace,option:previous.dataset.option
   }:null;
   refresh();
-  drawShortlist();
   renderTeamTransfer();
   renderProposalState(state);
   if (restore&&!previous.isConnected) {
@@ -152,7 +153,8 @@ let teamTransfer=null,transferMember=null;
 if (teamConfig) {
   teamReader=teamStartup.client;
   get('team-logout').onclick=()=>teamReader.logout();
-  get('team-my-link').onclick=()=>showTeamPersonalLink();
+  get('team-my-link').onclick=()=>get('team-personal-link').hidden?showTeamPersonalLink():hideTeamPersonalLink({focus:true});
+
   get('team-link-close').onclick=()=>hideTeamPersonalLink({focus:true});
   get('team-link-copy').onclick=async()=>{
     const field=get('team-link-value'),link=field.value;

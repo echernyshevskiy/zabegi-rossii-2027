@@ -484,7 +484,7 @@ const TeamRead=(()=>{
       const originalNick=nick;
       nick=typeof nick==='string'?nick.trim():'';
       if (!nick||[...nick].length>40||/[\x00-\x1f\x7f\u200b-\u200f\u202a-\u202e\u2060-\u206f]/.test(originalNick)||/^[=']/.test(nick)) {
-        joinState={...joinState,status:'error',message:'Введите Ник ТГ от 1 до 40 знаков без служебных символов.'};notify();return false;
+        joinState={...joinState,status:'error',message:'Введите ник в Telegram от 1 до 40 знаков без служебных символов.'};notify();return false;
       }
       const id=++generation;controller?.abort();pending=null;
       const activeController=new Controller();controller=activeController;
@@ -500,7 +500,7 @@ const TeamRead=(()=>{
         if (id!==generation) return false;
         if (data?.protocol==='team-marks-v1'&&data.ok===false) {
           const messages={nick_taken:'Этот ник уже занят. Если это вы и вы потеряли ссылку — напишите владельцу в Telegram',
-            invalid_nick:'Введите Ник ТГ от 1 до 40 знаков без служебных символов.',
+            invalid_nick:'Введите ник в Telegram от 1 до 40 знаков без служебных символов.',
             invalid_invitation:'Приглашение недействительно или закрыто. Попросите владельца прислать новое.',
             join_rate_limit:'Достигнут лимит: 30 вступлений за час. Повторите позже или напишите владельцу.',
             join_invitation_limit:'По этому приглашению уже вступили 30 человек. Попросите владельца создать новое.',
