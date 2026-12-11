@@ -46,7 +46,7 @@ class FieldFreshnessChecks(unittest.TestCase):
         race = self.baselines[self.sources[source].race]
         km, original_price = next(iter(race['prices'].items()))
         def price(value):
-            return dict(make_field('price_rub', value, original_price, 'fee', subject=f'{km} км'), slot_km=km)
+            return dict(make_field('price_rub', value, original_price, 'fee', subject=f'{km} км'), slot_km=km,slot_id=next(s['id'] for s in race['slots'] if s['km']==km))
 
         original = self.update(self.result(source, 4, price(original_price)))
         newer = self.update(self.result(source, 5, price(original_price + 100)), previous=original)
@@ -96,11 +96,11 @@ class FieldFreshnessChecks(unittest.TestCase):
         value = '2027-01-07 09:00'
         legacy = dict(make_field('slot_start', value, value, 'timing', '12 км'), slot_km=12)
         relay = dict(make_field('slot_start', value, value, 'timing', 'Эстафета'),
-                     slot_km=12, slot_relay=True)
+                     slot_km=12,slot_id=2, slot_relay=True)
         state = self.update(self.result(source, 4, legacy, relay))
         facts = self.entries(state, source)
         self.assertEqual(race_cells(race, facts, date(2026, 12, 5))[1], '04.12.2026 · 1 из 2')
-        individual = dict(legacy, slot_relay=False)
+        individual = dict(legacy,slot_id=1, slot_relay=False)
         latest = self.update(self.result(source, 5, individual), previous=state)
         self.assertEqual(race_cells(race, self.entries(latest, source), date(2026, 12, 5))[1], '04.12.2026')
 
@@ -112,11 +112,11 @@ class FieldFreshnessChecks(unittest.TestCase):
         def timing(time, code, audience=None):
             value = f'2027-08-22 {time}'
             return dict(make_field('slot_start', value, value, 'PDF'), slot_km=1, slot_code=code,
-                        slot_audience=audience)
+                        slot_audience=audience,slot_id=(1 if audience=='adult' else 6 if audience=='kids' else None))
 
         adult = timing('12:30', '1km', 'adult')
         child = timing('13:00', 'kids', 'kids')
-        unknown = timing('13:00', 'kids')
+        unknown = timing('13:00', 'unreviewed')
         partial = self.update(self.result(source, 4, adult, unknown))
         self.assertEqual(race_cells(race, self.entries(partial, source), date(2026, 12, 5))[1],
                          '04.12.2026 · 1 из 2')

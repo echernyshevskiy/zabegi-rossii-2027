@@ -79,7 +79,7 @@ class Review23Tests(unittest.TestCase):
                             checked_at='2026-12-08T18:00:00Z', fields=fields)
             platform = result('russiarunning-'+str(rid), [lower])
             before, _ = update_queue(dict(sources=[platform]), self.baselines, {}, {})
-            key = f'{rid}:slot_start:{code}'
+            key = f'{rid}:slot_start:course-3'
             self.assertEqual(before['entries'][key]['status'], 'pending')
             revision = make_field('regulation_revision', doc['sha256'], doc['sha256'], 'SHA-256 положения')
             upper = dict(make_field('slot_start', old, old, 'Программа положения 2027', '0.8 км'),
@@ -98,6 +98,8 @@ class Review23Tests(unittest.TestCase):
         state, fresh = update_queue(fixture['report'], self.baselines, before, {})
         self.assertEqual(before, fixture['before'])
         for key, expected in fixture['expected'].items():
+            from pilot.course_identity import canonical_key
+            key=canonical_key(key,self.baselines)
             self.assertIn(key, fresh)
             self.assertEqual(state['entries'][key]['status'], expected)
             self.assertEqual(state['entries'][key]['decision_note'], '')

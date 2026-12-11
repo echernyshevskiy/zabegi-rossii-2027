@@ -26,6 +26,8 @@ def price_observations(report, baselines):
         source = price_sources.get(result['source'])
         if source is None or 'error' in result or result['race'] != source.race or result['url'] != source.url:
             continue
+        from pilot.course_identity import bind_result
+        result=bind_result(result,baselines[result['race']])
         fields = result.get('fields', [])
         dates = [field for field in fields if field['field'] == 'date_range']
         verified_tariff = source.key.startswith('tariffs-') and 'tariff_rub' in source.checks
@@ -45,7 +47,9 @@ def price_observations(report, baselines):
             if (field.get('valid_through') and day > field['valid_through']) or (
                     field.get('valid_from') and day < field['valid_from']):
                 continue
-            grouped[(source.race, km)].append((result, field))
+            from pilot.course_identity import field_slot
+            slot=field_slot(field,baselines[source.race])
+            if slot is not None:grouped[(source.race,slot['id'])].append((result,field))
     for key, observations in grouped.items():
         periods = [(result, field) for result, field in observations if field.get('tariff_verified')]
         if periods and len({field['observed'] for _, field in observations}) == 1:
@@ -56,7 +60,7 @@ def price_observations(report, baselines):
     return grouped
 
 
-def tariff_allows_price(report, race, km, price, baselines):
+def tariff_allows_price(report, race, sid, price, baselines):
     race_id = str(baselines[race]['id'])
     url = SOURCE_REGISTRY.get('tariff_sources', {}).get(race_id)
     if not url:
@@ -67,7 +71,7 @@ def tariff_allows_price(report, race, km, price, baselines):
         return False
     day = report.get('day') or datetime.fromisoformat(sources[0]['checked_at']).astimezone(MOSCOW).date().isoformat()
     prices = [field for field in sources[0].get('fields', ()) if field['field'] == 'tariff_rub'
-              and field.get('slot_km') == km and field['decision'] == 'observed_only']
+              and field.get('slot_id') == sid and field['decision'] == 'observed_only']
     return (len(prices) == 1 and prices[0]['observed'] == price
             and (prices[0].get('valid_from') is None or prices[0]['valid_from'] <= day)
             and day <= prices[0].get('valid_through', ''))
@@ -76,13 +80,13 @@ def tariff_allows_price(report, race, km, price, baselines):
 def propose_prices(report, details, *, queue=None, baselines=None, approved_only=False, exclude=()):
     proposed = []
     baselines = load_baselines() if baselines is None else baselines
-    for (race, km), observations in sorted(price_observations(report, baselines).items()):
+    for (race, sid), observations in sorted(price_observations(report, baselines).items()):
         item = {}
         if queue is not None and baselines is not None:
-            item = queue['entries'].get(f"{baselines[race]['id']}:price_rub:{km}", {})
+            item = queue['entries'].get(f"{baselines[race]['id']}:price_rub:course-{sid}", {})
             if item.get('status') == 'dismissed':
                 continue
-        slots = [slot for slot in details.get(race, {}).get('slots', []) if slot['km'] == km]
+        slots = [slot for slot in details.get(race, {}).get('slots', []) if slot['id'] == sid]
         if len(slots) != 1 or len(observations) != 1:
             continue
         if ((approved_only and item.get('status') != 'approved')
@@ -98,7 +102,7 @@ def propose_prices(report, details, *, queue=None, baselines=None, approved_only
         if ((not first_price and (field['decision'] != 'candidate' or type(old) is not int or old < 0))
                 or type(new) is not int or new <= 0 or old == new or slots[0].get('price') != old
                 or price_change_needs_review(old, new)
-                or not tariff_allows_price(report, race, km, new, baselines)):
+                or not tariff_allows_price(report, race, sid, new, baselines)):
             continue
         slots[0]['price'] = new
         if field.get('tariff_verified'):
@@ -107,14 +111,14 @@ def propose_prices(report, details, *, queue=None, baselines=None, approved_only
             # An unbounded new price cannot inherit a previous tariff's end date.
             slots[0].pop('priceUntil', None)
             slots[0].pop('priceSource', None)
-        proposed.append({'race': race, 'km': km, 'old': old, 'new': new,
+        proposed.append({'race': race, 'slot_id':sid, 'km': slots[0]['km'], 'old': old, 'new': new,
                          'source': result['source'], 'url': result['url'], 'checked_at': result['checked_at'],
                          **({'price_until': field['valid_through']} if field.get('tariff_verified') else {})})
     return proposed
 
 
 def draft_id(proposed):
-    changes = [[item['race'], item.get('id', item.get('km')), item['old'], item['new']] for item in proposed]
+    changes = [[item['race'], item.get('slot_id',item.get('id', item.get('km'))), item['old'], item['new']] for item in proposed]
     for change, item in zip(changes, proposed):
         if item.get('price_until'):
             change.append(item['price_until'])
@@ -189,9 +193,9 @@ def render_summary(report, proposed, run_url='', *, queue=None, blocked=()):
     else:
         summary.append('Подтверждённых изменений для черновика нет.')
     baselines = load_baselines()
-    tariff_blocked = [f"{race} · {km:g} км" for (race, km), observations in price_observations(report, baselines).items()
+    tariff_blocked = [f"{race} · #{sid}" for (race, sid), observations in price_observations(report, baselines).items()
                       for _, field in observations if field['decision'] == 'candidate'
-                      and not tariff_allows_price(report, race, km, field['observed'], baselines)]
+                      and not tariff_allows_price(report, race, sid, field['observed'], baselines)]
     if tariff_blocked:
         summary.extend(['', 'Цены ожидают подтверждения действующим тарифом организатора.', '',
                         *[f"- {table_cell(label)}" for label in tariff_blocked]])
@@ -287,6 +291,8 @@ def main():
         state, preview, plan, auto_files = prepare(report, documents, race_context, SOURCE_REGISTRY, details, races,
             state, base_sha, today.isoformat(), args.auto_apply, args.run_url)
         (args.out_dir / 'auto-state.json').write_text(json.dumps(state, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
+        from pilot.proposal_validation import write_executor
+        write_executor(args.out_dir,preview.get('executor',[]))
         (args.out_dir / 'auto-preview.json').write_text(json.dumps(preview, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
         auto_key = args.out_dir / 'auto-key.txt'
         auto_key.unlink(missing_ok=True)
@@ -302,6 +308,7 @@ def main():
             + ('AUTO_APPLY=on. ' if args.auto_apply == 'on' else 'AUTO_APPLY выключен. ')
             + f"Подготовлено автоматических изменений: {len(plan['changes']) if plan else 0}. "
             + 'Применение — только отдельным PR бота после обязательных проверок.\n\n'
+            + '[Неподтверждённые правки — исполнителю](preflight-rejections.md).\n\n'
             + '\n\n'.join(table_cell(a) for a in preview['alerts']) + '\n\n')
     if not args.queue_only and preview.get('policy_version') == 2:
         managed={(c['race_id'],c['field']) for c in [*preview['automatic'],*preview.get('executor',[])]}
@@ -351,7 +358,7 @@ def main():
     (args.out_dir / 'review-state.json').write_text(json.dumps(queue, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (args.out_dir / 'weekly-review.md').write_text(render_queue(queue, 'Еженедельная проверка документов', weekly=True), encoding='utf-8')
     (args.out_dir / 'review-queue.md').write_text(
-        render_queue(queue) + '\n[Состав дистанций](course-inventory.md) · [Покрытие по полям](coverage.md) · [Свежесть полей календаря](freshness.md) · [Качество сборщика](quality-history.md)\n', encoding='utf-8')
+        render_queue(queue) + '\n[Исполнителю: неподтверждённые правки](preflight-rejections.md) · [Состав дистанций](course-inventory.md) · [Покрытие по полям](coverage.md) · [Свежесть полей календаря](freshness.md) · [Качество сборщика](quality-history.md)\n', encoding='utf-8')
     (args.out_dir / 'freshness.json').write_text(json.dumps(freshness, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (args.out_dir / 'freshness.md').write_text(render_freshness(freshness, baselines, today), encoding='utf-8')
     outputs = tuple(args.out_dir / name for name in ('race_details.json', 'races.txt', 'draft-key.txt'))

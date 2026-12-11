@@ -67,7 +67,7 @@ def units_for(field, race, facts, manual, today):
             matching = []
             for fact in select('km'):
                 slots = [s for s in race['slots'] if s.get('audience')!='kids' and
-                         (s['id']==fact['slot_id'] if fact.get('slot_id') is not None else s.get('name', '').startswith(fact['subject']))]
+                         type(fact.get('slot_id')) is int and s['id']==fact['slot_id']]
                 if len(slots) == 1 and slots[0]['km'] == km:
                     matching.append(fact)
             # A full adult list and a single course length have different values;
@@ -88,27 +88,18 @@ def units_for(field, race, facts, manual, today):
         km = slot['km']
         day = slot.get('date', race['dates'][0])
         if field == 'prices':
-            candidates = [s for s in slots if s['km'] == km]
-            matching = [f for f in select('price_rub') if (f.get('slot_id')==slot.get('id') if f.get('slot_id') is not None else len(candidates)==1 and f.get('slot_km')==km)]
+            matching = [f for f in select('price_rub') if type(f.get('slot_id')) is int and f['slot_id']==slot['id']]
             expected = comparable('price_rub', slot.get('price'))
         elif field=='limits':
             expected=comparable('time_limit_min',slot.get('limit'))
-            matching=[f for f in select('time_limit_min') if (f.get('slot_id')==slot['id'] if f.get('slot_id') is not None
-                else f.get('slot_km')==km and sum(s['km']==km for s in slots)==1)]
+            matching=[f for f in select('time_limit_min') if type(f.get('slot_id')) is int and f['slot_id']==slot['id']]
         else:
             expected = comparable('slot_start', f"{day} {slot['time']}") if slot.get('time') else None
             if slot.get('time') == '00:00':
                 # Published midnight is still data. The freshness ledger's
                 # placeholder guard may leave it unconfirmed, but never missing.
                 expected = datetime.strptime(f'{day} 00:00', '%Y-%m-%d %H:%M').strftime('%Y-%m-%d %H:%M')
-            matching = []
-            for fact in select('slot_start'):
-                candidates = [s for s in slots if s['km'] == fact['slot_km']
-                              and s.get('date', race['dates'][0]) == fact['slot_day']
-                              and (fact.get('slot_relay') is None or is_relay_course(s) == fact['slot_relay'])
-                              and (fact.get('slot_audience') is None or s.get('audience', 'adult') == fact['slot_audience'])]
-                if len(candidates) == 1 and candidates[0] is slot:
-                    matching.append(fact)
+            matching = [f for f in select('slot_start') if type(f.get('slot_id')) is int and f['slot_id']==slot['id']]
         result.append(assessment(expected, matching, [], today, course_id=slot['id'], km=km))
     return result
 

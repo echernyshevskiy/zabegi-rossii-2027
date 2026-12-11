@@ -28,7 +28,7 @@ TEXT='''ПОЛОЖЕНИЕ о соревновании «Ясный старт»
 
 def base():
     return {NAME:dict(id=900,name=NAME,dates=['2027-05-01']*2,links=['https://myrace.info/events/900'],
-        regulation_url=URL,state='planned',regUrl='https://myrace.info/events/900',slots=[dict(id=1,km=10,time='09:00',limit=120)])}
+        documentCourseBindings=[dict(slot_id=1,scope_ids=[1],pattern=r'дистанци[ия]\s+10\s+км',identity=dict(km=10,audience='adult'))],regulation_url=URL,state='planned',regUrl='https://myrace.info/events/900',slots=[dict(id=1,km=10,time='09:00',limit=120)])}
 
 
 def sources():
@@ -52,7 +52,7 @@ def monitor(r,previous=None,raw=TEXT):
 
 
 class ExplicitFacts(unittest.TestCase):
-    def test_named_course_time_limit_and_date_are_read_without_a_profile(self):
+    def test_named_course_time_limit_and_date_use_an_explicit_id_binding(self):
         fields=extract(TEXT,base()[NAME])['fields']
         self.assertEqual({f['field']:f['observed'] for f in fields},dict(date_range=['2027-05-01']*2,km=10,slot_start='2027-05-01 10:15',time_limit_min=150))
 

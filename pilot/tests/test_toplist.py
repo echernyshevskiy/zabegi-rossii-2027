@@ -21,7 +21,7 @@ class ToplistChecks(unittest.TestCase):
     def parse(self, day, **kwargs):
         baseline = {'dates': ['2027-04-11']*2, 'slots': [{'id': 1, 'km': 7.8, 'price': 2900}],
                     'prices': {7.8: 2900}}
-        return parse_toplist(self.sample(**kwargs), baseline, url=self.url, today=date.fromisoformat(day))
+        return parse_toplist(self.sample(**kwargs), baseline, url=self.url,course_ids={'7.8 км / +145 м':1,'10 км':2}, today=date.fromisoformat(day))
 
     def test_current_price_and_next_price_are_not_confused(self):
         field = self.parse('2027-03-14')[1]
@@ -45,7 +45,7 @@ class ToplistChecks(unittest.TestCase):
                      '<div class="distance-registration-card__price">4000 ₽</div></div>')
             baseline = {'dates': ['2027-04-11']*2,
                         'slots': [{'id': 1, 'km': 7.8}, {'id': 2, 'km': 10}], 'prices': {}}
-            fields = parse_toplist(html, baseline, url=self.url, today=date(2026, 12, 9))
+            fields = parse_toplist(html, baseline, url=self.url,course_ids={'7.8 км / +145 м':1,'10 км':2}, today=date(2026, 12, 9))
             self.assertEqual(fields[0]['decision'], 'unchanged')
             prices = [f for f in fields if f['field'] == 'price_rub']
             self.assertEqual(prices[0]['decision'], 'review')
@@ -68,11 +68,11 @@ class ToplistChecks(unittest.TestCase):
         html = self.sample(notice='С 1.01 — 4000 ₽').replace('2027-04-11', '2027-01-30')
         baseline = {'dates': ['2027-01-30']*2, 'slots': [{'id': 1, 'km': 7.8, 'price': 2900}],
                     'prices': {7.8: 2900}}
-        field = parse_toplist(html, baseline, url=self.url, today=date(2026, 12, 7))[1]
+        field = parse_toplist(html, baseline, url=self.url,course_ids={'7.8 км / +145 м':1,'10 км':2}, today=date(2026, 12, 7))[1]
         self.assertEqual(field['decision'], 'candidate')
         self.assertEqual(field['valid_through'], '2026-12-31')
         self.assertEqual(field['observed'], 3000)
-        self.assertEqual(parse_toplist(html, baseline, url=self.url, today=date(2027, 1, 1))[1]['decision'], 'review')
+        self.assertEqual(parse_toplist(html, baseline, url=self.url,course_ids={'7.8 км / +145 м':1,'10 км':2}, today=date(2027, 1, 1))[1]['decision'], 'review')
         for notice in ('С 31.02 — 4000 ₽', 'С 1.01.2028 — 4000 ₽', 'С 1.01 — от 4000 ₽',
                        'С 1.01 — 4000 EUR'):
             self.assertEqual(self.parse('2026-12-07', notice=notice)[1]['decision'], 'review')

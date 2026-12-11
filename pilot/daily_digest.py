@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 import subprocess
 
+from pilot.pr_checks import failed as failed_checks
 from pilot.auto_apply import digest, moscow_day
 from pilot.review_transport import ISSUE, api, command, comments, post_once, trusted_comment, write
 
@@ -270,7 +271,7 @@ def _prepare_numbered(queue, before, day, *, applied=(), attention=(), failures=
     if queue.get('autopilot',{}).get('policy_version')==2:questions=[]
     source_alerts=[a for a in attention if isinstance(a,dict) and a.get('source_outage')]
     attention=[a for a in attention if a not in source_alerts]
-    news = bool(questions or applied or conflict_questions or source_alerts)
+    news = bool(questions or applied or conflict_questions or source_alerts or attention)
     snapshot = dict(day=day, items={}, automatic_items=automatic_items, applied=list(applied), failures=sorted(failures),last_scheduled=deepcopy(last_scheduled),
                     executor_items=executor_items, ready_count=len(all_questions), deferred_items=deferred, body='')
     if news:
@@ -373,10 +374,11 @@ def prepare(queue,before,day,*,repo=None,**options):
     snapshot['format_version']=3
     snapshot['conflict_questions']=deepcopy(queue.get('autopilot',{}).get('conflict_questions',[])[:3])
     snapshot['question_count']=len(snapshot['items'])+len(snapshot['conflict_questions'])
+    snapshot['failed_auto_prs']=[deepcopy(a) for a in options.get('attention',[]) if isinstance(a,dict) and not a.get('source_outage') and a.get('url') and (a.get('failed_checks') or failed_checks(a))]
     snapshot['source_alerts']=[deepcopy(a) for a in options.get('attention',[]) if isinstance(a,dict) and a.get('source_outage') and a.get('hours',0)>48]
     # Preserve the already preflighted canonical question rows and permanent IDs.
     question_rows=[line for line in snapshot['body'].splitlines() if line.startswith(('| № |','| --- |','| **'))]
-    meaningful=bool(snapshot['items'] or snapshot['conflict_questions'] or snapshot['applied'] or snapshot['source_alerts'])
+    meaningful=bool(snapshot['items'] or snapshot['conflict_questions'] or snapshot['applied'] or snapshot['source_alerts'] or snapshot['failed_auto_prs'])
     if not meaningful:
         snapshot['body']=''
         return state,snapshot
@@ -473,9 +475,11 @@ def recent_changes(repo, auto_state, owner_state, now, reported=None,*,include_e
                     plan.update(outcome='open', url=pr['url'])
                 if pr.get('mergedAt') and ((kind=='auto' and reported is not None) or since <= timestamp(pr['mergedAt']) <= now):
                     append_changes(kind,plan,pr['url'],automatic)
-                elif pr['state'] == 'OPEN' and any((s.get('conclusion') in {'FAILURE', 'CANCELLED', 'TIMED_OUT'}
-                                                   or s.get('state') in {'FAILURE', 'ERROR'}) for s in pr.get('statusCheckRollup') or []):
-                    attention.append(pr)
+                elif pr['state'] == 'OPEN':
+                    from pilot.pr_checks import failed
+                    checks=failed(pr)
+                    if checks:attention.append(dict(pr,failed_checks=checks,automatic_pr=kind=='auto'))
+
     if include_editorial:
         from pilot.daily_news import editorial_changes,editorial_key
         covered={p['url'] for journal in (auto_state,owner_state) for p in journal.get('proposals',{}).values() if p.get('outcome')=='merged' and p.get('url')}
@@ -529,7 +533,7 @@ def main():
                          if plan.get('outcome') == 'open' for row in plan['selected']])
         queue = read('review-state.json', {})
         (folder / 'executor-review.md').write_text(
-            render_executor_queue(queue, snapshot.get('executor_items', {})),
+            render_executor_queue(queue, snapshot.get('executor_items', {})) + ('\n\n'+(folder/'preflight-rejections.md').read_text(encoding='utf-8') if (folder/'preflight-rejections.md').exists() else ''),
             encoding='utf-8')
         (folder / 'daily-digests.json').write_text(json.dumps(state, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
         (folder / 'daily-digest.md').write_text(snapshot['body'], encoding='utf-8')

@@ -1,0 +1,103 @@
+{
+  "day": "2026-12-11",
+  "base_sha": "28f3cfe2527200552f50a825f53586cfeda79c4f",
+  "races": 191,
+  "courses": 710,
+  "positive": 2130,
+  "negative": 2061,
+  "same_length_races": 24,
+  "source_bindings": 327,
+  "scalar_selectors": 1156,
+  "native_records": 681,
+  "legacy_aliases": 693,
+  "excluded_ambiguous_legacy_aliases": 12,
+  "locations": {
+    "Чтение площадок": [
+      "check_sources.py: check_source/check_price/myrace_inventory/myrace_prices/rr_inventory/russiarunning_course_starts/russiarunning_start_times/parse_russiarunning_api/parse_toplist/parse_tariff_schedule/parse_reviewed_regulation",
+      "commercial.py: course/matrix/parse_limetime/parse_toplist_public",
+      "source_registry.json: activity_ids, slot_id в проверенных фактах; commercial_sources.json: точные HTML-селекторы"
+    ],
+    "Документы и состав": [
+      "document_facts.py: extract — явный slot_id и проверка scope_ids вместо единственной длины",
+      "document_courses.py и document_schedule.py — существующие профили уже выбирают slot_id",
+      "course_matching.py: catalogue_gaps/compare; course_inventory.py; course_reconciliation.py — ID отдельно от кода площадки"
+    ],
+    "Все валидаторы PR": [
+      "validate_draft_prices.py: changed_prices/changed_price_dates/validate/validate_price_dates",
+      "validate_draft_courses.py: changed_fields/claims/mapped_slot/validate",
+      "validate_draft_registration.py: validate — событие; скалярных дистанций нет",
+      "autopilot_validation.py: selected/confirms — один выбор источника; расхождение с выбранным первоисточником нельзя обойти старым fallback",
+      "pr_validation.py: точный head как данные; rollback.verify_head — точное подтверждённое обратное изменение"
+    ],
+    "Генератор и применение": [
+      "auto_apply_replay.py: stable_slot; autopilot.py: bind/normalize/annotate",
+      "prepare_draft.py: price_observations/propose_prices/tariff_allows_price",
+      "price_periods.py; catalog_patch.py: apply_field; owner_decisions.py: confirm_revision/price apply",
+      "auto_apply_live.py: prepare_current/green; autopilot_data.py: value/patch — уже по ID, включая откат",
+      "rollback.py: select/build/verify_head — уже по ID и точному журналу; километрового fallback не было"
+    ],
+    "Свежесть и очереди": [
+      "field_freshness.py; field_coverage.py; tier_monitor.py — цены, время, лимиты по ID",
+      "review_queue.py: classify_field/update_queue — ключ course-ID; guarded migration прежних ключей",
+      "executor_review.py — сопоставление фактов по ID",
+      "weekly_digest.py: course_map — только ID; архив без ID сравнивается целым снимком без выдуманной адресации цены/времени"
+    ],
+    "Автодобавление": [
+      "autopilot.py: course_additions — native code + source URL, не длина/день/возраст",
+      "course_additions.py — постоянный новый ID и реестр; геометрия лишь ограничение коллизий legacyKeys",
+      "new_races.py: canonical_card/materialize/verify_card/prepare — стабильный порядок native codes; identity_version=2",
+      "new_race_sources.py: parse — persisted sourceBinding → ID, затем проверки метаданных; identity_version=1 сохранён для ранее опубликованных карточек"
+    ]
+  },
+  "ambiguous_legacy_aliases": {
+    "5:price_rub:7": [
+      "5:price_rub:course-2",
+      "5:price_rub:course-4"
+    ],
+    "8:price_rub:7": [
+      "8:price_rub:course-4",
+      "8:price_rub:course-7"
+    ],
+    "8:price_rub:1": [
+      "8:price_rub:course-1",
+      "8:price_rub:course-3"
+    ],
+    "27:price_rub:1": [
+      "27:price_rub:course-2",
+      "27:price_rub:course-3"
+    ],
+    "22:price_rub:3": [
+      "22:price_rub:course-1",
+      "22:price_rub:course-2"
+    ],
+    "9:price_rub:1.2": [
+      "9:price_rub:course-5",
+      "9:price_rub:course-6"
+    ],
+    "89:price_rub:21.1": [
+      "89:price_rub:course-4",
+      "89:price_rub:course-6"
+    ],
+    "107:price_rub:1": [
+      "107:price_rub:course-1",
+      "107:price_rub:course-6"
+    ],
+    "119:price_rub:1": [
+      "119:price_rub:course-1",
+      "119:price_rub:course-7",
+      "119:price_rub:course-8"
+    ],
+    "120:price_rub:10": [
+      "120:price_rub:course-2",
+      "120:price_rub:course-3"
+    ],
+    "121:price_rub:6.706": [
+      "121:price_rub:course-1",
+      "121:price_rub:course-2"
+    ],
+    "116:price_rub:15": [
+      "116:price_rub:course-2",
+      "116:price_rub:course-3"
+    ]
+  }
+}

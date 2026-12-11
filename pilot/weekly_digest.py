@@ -47,15 +47,24 @@ def catalogue(text, details, legacy=None):
     return result
 
 
-def course_map(slots, use_ids, day):
-    result = {}
+def course_map(slots):
+    result={}
     for slot in slots:
-        key = slot['id'] if use_ids else json.dumps(
-            [float(slot['km']),slot.get('name',''),slot.get('audience','adult'),
-             slot.get('date',day),slot.get('end')], ensure_ascii=False)
-        if key in result:
-            raise ValueError('Неоднозначные исторические дистанции; статистика не выдумывается')
-        result[key] = slot
+        sid=slot.get('id')
+        if type(sid) is not int or sid<=0 or sid in result:
+            raise ValueError('Нет однозначного постоянного ID дистанции')
+        result[sid]=slot
+    return result
+
+
+def historical_snapshot(slots,day):
+    # An unnumbered archive can be compared only as a whole document. It cannot
+    # identify a target course or fabricate a per-course price/time statistic.
+    result=[]
+    for slot in slots:
+        row={k:v for k,v in slot.items() if k not in {'id','legacyKeys'}}
+        row['date']=row.get('date',day)
+        result.append(row)
     return result
 
 
@@ -86,7 +95,10 @@ def differences(before, after):
             return detailed
         old_slots,new_slots=slots(ac,ad),slots(bc,bd)
         use_ids = all(type(s.get('id')) is int for s in old_slots+new_slots)
-        am, bm = course_map(old_slots,use_ids,'2027-'+ac[1]), course_map(new_slots,use_ids,'2027-'+bc[1])
+        if not use_ids:
+            add(rid,'historical_course_snapshot',historical_snapshot(old_slots,'2027-'+ac[1]),historical_snapshot(new_slots,'2027-'+bc[1]))
+            continue
+        am, bm = course_map(old_slots), course_map(new_slots)
         for sid in sorted(am.keys() | bm.keys(),key=str):
             if sid not in am or sid not in bm:
                 add(rid, 'course', am.get(sid), bm.get(sid),sid)

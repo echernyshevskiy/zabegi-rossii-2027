@@ -262,7 +262,10 @@ def prepare_current(report, documents, races_context, registry, details, races, 
             proof=dict(source='derived-notes',rank=1,url='https://github.com/echernyshevskiy/zabegi-rossii-2027',value=notes,checked_at=day+'T12:00:00+03:00',decision='candidate')
             patchable.append(dict(policy_version=2,race=name,race_id=c['race_id'],field='source_notes',old=details.get(name,{}).get('autopilotNotes',{}),new=notes,start=c['start'],end=c['end'],slot_id=None,subject='event',evidence=[proof],tier_a=c.get('tier_a',False)))
     final=classify(patchable,day=day,auto_apply=enabled,history=state['history'])
-    preview['automatic'] = final['automatic']
+    from pilot.proposal_validation import partition
+    checked,refused=partition(report,final['automatic'],races_context,details,races)
+    preview['automatic'] = checked
+    preview.setdefault('executor',[]).extend(refused)
     preview.setdefault('executor',[]).extend(final.get('executor',[]))
     plan, files = None, {}
     state['current'] = ''
@@ -295,16 +298,9 @@ def view(repo, number):
 
 
 def green(pr):
-    states = {}
-    for row in pr['statusCheckRollup']:
-        if row['__typename'] == 'CheckRun':
-            name = row['name']
-            state = row.get('conclusion') if row.get('status') == 'COMPLETED' else 'PENDING'
-        else:
-            name, state = row['context'], row['state']
-        states.setdefault(name, []).append(state)
-    return (pr['mergeStateStatus'] == 'CLEAN'
-            and all(states.get(name) and all(s == 'SUCCESS' for s in states[name]) for name in REQUIRED))
+    from pilot.pr_checks import states
+    checks=states(pr)
+    return pr['mergeStateStatus']=='CLEAN' and all(checks.get(name)=={'SUCCESS'} for name in REQUIRED)
 
 
 def read_plan_patch(plan, head):

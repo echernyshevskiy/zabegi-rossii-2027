@@ -30,6 +30,9 @@ def update(report,baselines,previous=None,*,now=None):
     valid_prices={};valid_status={};attempted=set(report.get('attempted_sources',[]))
     for result in report.get('sources',[]) if report.get('input')=='live' else []:
         name=result.get('race');source=definitions.get(result.get('source'))
+        if name in baselines:
+            from pilot.course_identity import bind_result
+            result=bind_result(result,baselines[name])
         if name not in baselines or baselines[name]['id'] not in tiers or not source or not {'price_rub','registration'}&set(source.checks):continue
         if source_rank(source.key,source.url,SOURCE_REGISTRY) not in (1,2):continue
         identity=source.key+'|'+source.url;entry=state['sources'].setdefault(identity,dict(race=name,race_id=baselines[name]['id'],url=source.url))
@@ -54,7 +57,7 @@ def update(report,baselines,previous=None,*,now=None):
                     valid_status[name]=max(valid_status.get(name,checked),checked)
                 if f['field']=='price_rub' and type(f.get('observed')) is int and f['observed']>=0:
                     if f.get('valid_from') and f['valid_from']>today or f.get('valid_through') and f['valid_through']<today:continue
-                    slots=[s for s in baselines[name]['slots'] if s['id']==f.get('slot_id') or f.get('slot_id') is None and s['km']==f.get('slot_km')]
+                    slots=[s for s in baselines[name]['slots'] if type(f.get('slot_id')) is int and s['id']==f['slot_id']]
                     if len(slots)==1:
                         prices=valid_prices.setdefault(name,{})
                         prices[slots[0]['id']]=max(prices.get(slots[0]['id'],checked),checked)

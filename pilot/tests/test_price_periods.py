@@ -49,7 +49,7 @@ class PricePeriods(TestCase):
                 slot.update(price=4500, priceUntil='2026-12-06')
         report = self.report('2026-12-07', baseline)
         queue, _ = update_queue(report, baseline, {}, {})
-        key = '35:price_rub:10'
+        key = '35:price_rub:course-1'
         self.assertEqual(review_bucket(queue['entries'][key]), 'ready')
         detail = {self.name:dict(slots=deepcopy(baseline[self.name]['slots']))}
         self.assertEqual(propose_prices(report, deepcopy(detail), queue=queue, baselines=baseline), [])
@@ -59,7 +59,7 @@ class PricePeriods(TestCase):
         self.assertEqual(len(changes), 1)
         slot = next(s for s in detail[self.name]['slots'] if s['id'] == 1)
         self.assertEqual((slot['price'], slot['priceUntil']), (5000, '2026-12-31'))
-        self.assertEqual(validate(report, [(self.name, 10, 5000)], baseline), [])
+        self.assertEqual(validate(report, [(self.name, 1, 10, 5000)], baseline), [])
         self.assertEqual(validate_price_dates(report, [(self.name,1,10,5000,'2026-12-31')], baseline), [])
         changed = deepcopy(changes);changed[0]['price_until'] = '2027-01-31'
         self.assertNotEqual(draft_id(changes), draft_id(changed))

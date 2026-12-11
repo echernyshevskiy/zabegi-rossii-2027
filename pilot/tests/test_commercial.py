@@ -77,8 +77,8 @@ class PublicFees(unittest.TestCase):
     def test_explicit_matrix_rejects_overlap_and_preserves_future_period(self):
         b=dict(slots=[dict(id=1,km=10,name='10 км')],dates=['2027-05-01']*2)
         html='<table><tr><th>Период</th><th>10 км</th></tr><tr><td>2026-12-01 — 2026-12-31</td><td>1000 руб</td></tr><tr><td>2027-01-01 — 2027-04-30</td><td>1500 руб</td></tr></table>'
-        observed=matrix(BeautifulSoup(html,'html.parser'),b);self.assertEqual(len(observed),2)
-        with self.assertRaises(ValueError):matrix(BeautifulSoup(html.replace('2027-01-01','2026-12-31'),'html.parser'),b)
+        observed=matrix(BeautifulSoup(html,'html.parser'),b,{'10 км':1});self.assertEqual(len(observed),2)
+        with self.assertRaises(ValueError):matrix(BeautifulSoup(html.replace('2027-01-01','2026-12-31'),'html.parser'),b,{'10 км':1})
 
 class TierHealth(unittest.TestCase):
     def report(self,failed=False,checked=NOW):
@@ -187,7 +187,7 @@ class TopListPublicFees(unittest.TestCase):
         b=deepcopy(baseline(95));b['id']=999
         source=next(s for s in configured_sources({'New':b}) if s.key=='toplist-commerce-999')
         raw=(FIX/'toplist-95.source').read_bytes()
-        self.assertTrue(prices(source.parse(raw,b)))
+        self.assertFalse(prices(source.parse(raw,b)))  # A new race ID needs its own explicit course binding.
         with self.assertRaises(ValueError):source.parse(raw.replace(b'2027-04-11',b'2026-04-11'),b)
 
 if __name__=='__main__':unittest.main()

@@ -1,0 +1,59 @@
+name: Recheck open automatic catalog PRs
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'pilot/**'
+      - 'requirements-pilot.txt'
+      - '.github/workflows/validate-catalog-pr.yml'
+      - '.github/workflows/recheck-auto-prs.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: recheck-open-auto-prs
+  cancel-in-progress: false
+jobs:
+  list:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      pull-requests: read
+    outputs:
+      prs: ${{ steps.select.outputs.prs }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-pilot.txt
+      - name: Read recorded plans as data only
+        run: |
+          mkdir -p .pilot
+          git fetch --no-tags origin refs/heads/pilot/review-state
+          git show FETCH_HEAD:auto-state.json > .pilot/auto-state.json
+      - name: Select recorded open app PRs
+        id: select
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m pilot.recheck_auto_prs
+  recheck:
+    needs: list
+    if: needs.list.outputs.prs != '[]' && needs.list.outputs.prs != ''
+    strategy:
+      fail-fast: false
+      max-parallel: 2
+      matrix:
+        pr: ${{ fromJSON(needs.list.outputs.prs) }}
+    permissions:
+      contents: read
+      issues: read
+      statuses: write
+    uses: ./.github/workflows/validate-catalog-pr.yml
+    with:
+      pr_number: ${{ matrix.pr }}

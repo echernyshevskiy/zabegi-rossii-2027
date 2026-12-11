@@ -59,7 +59,23 @@ def allowed(card,config):
         return any(g['tier'] and any(r['id']==probe['id'] for r in g['races']) for g in priority_rows([*existing,probe],priority,strict=False))
     return card.get('source_rank')==1
 
-def materialize(card,rid,day,route,*,owner=False):
+def canonical_card(card):
+    from hashlib import sha256
+    card=deepcopy(card)
+    if card.get('provider') in ('ironstar','zabeg'):
+        if len(card['slots'])!=1:raise ValueError('Multi-course organizer page needs native course IDs')
+        card['slots'][0]['code']='event-general'
+    for row in card['slots']:
+        if re.fullmatch(r'course:\d+',row.get('code','')):row['code']='label:'+sha256(row['name'].encode()).hexdigest()[:20]
+    codes=[s.get('code') for s in card['slots']]
+    if any(not isinstance(code,str) or not code for code in codes) or len(set(codes))!=len(codes):raise ValueError('Missing or duplicate native course identity')
+    card['slots']=sorted(card['slots'],key=lambda row:row['code'])
+    return card
+
+
+def materialize(card,rid,day,route,*,owner=False,identity_version=2):
+    if identity_version==2:card=canonical_card(card)
+    elif identity_version!=1:raise ValueError('Unknown course identity version')
     config=rules()
     if not owner and not allowed(card,config):raise ValueError('Source is not eligible for automatic addition')
     if not any(s.get('audience')=='adult' and 0<s['km']<=1000 for s in card['slots']):raise ValueError('Adult running course missing')
@@ -83,23 +99,32 @@ def materialize(card,rid,day,route,*,owner=False):
     if len({(s['km'],s['name']) for s in slots})!=len(slots):raise ValueError('Ambiguous legacy course identity')
     detail=dict(slots=slots,state=card['state'],regUrl=card['regUrl'],addedOn=day,newUntil=(date.fromisoformat(day)+timedelta(days=config['new_label_days'])).isoformat(),
         newRaceSource=dict(route=route,card_digest=digest(card),rules_digest=digest(config),owner=owner),useSlotDistances=True)
+    if identity_version==2:detail['newRaceSource']['identity_version']=2
     if card['source_rank']==2:detail['autopilotNotes']={'new-race':dict(kind='aggregator',field='event',slot_id=None,url=card['source_url'])}
     if card.get('regulation_links'):detail['regulationUrl']=card['regulation_links'][0]
     if detail['state']!='unknown':detail['registrationCheck']=dict(on=day,state=detail['state'],url=card['source_url'])
     return dict(row='|'.join(cell(c) for c in columns),detail=detail,distance_ids=list(range(1,len(slots)+1)))
 
 def change(card,rid,day,route,checked_at,*,owner=False):
+    card=canonical_card(card)
     new=materialize(card,rid,day,route,owner=owner)
     proof=dict(source='new-race-'+str(rid),rank=card['source_rank'],url=card['source_url'],checked_at=checked_at,value=new,decision='candidate')
-    return dict(policy_version=2,race=card['name'],race_id=rid,slot_id=None,subject='event',field='race_addition',old=None,new=new,
+    return dict(source_card=deepcopy(card),policy_version=2,race=card['name'],race_id=rid,slot_id=None,subject='event',field='race_addition',old=None,new=new,
                 start=card['dates'][0],end=card['dates'][1],evidence=[proof],selected=proof,tier_a=card['provider'] in rules()['tier_a_providers'])
 
-def verify(new,rid,*,fetch=request,owner=False):
+def verify_card(new,rid,card,*,owner=False):
     detail=new['detail'];meta=detail['newRaceSource'];config=rules()
     if meta['rules_digest']!=digest(config) or meta['owner']!=owner:raise ValueError('Rules or owner consent changed')
-    card=extract(fetch(meta['route']['url']),meta['route'],config)
-    if digest(card)!=meta['card_digest'] or materialize(card,rid,detail['addedOn'],meta['route'],owner=owner)!=new:raise ValueError('Complete source card changed')
+    if card is not None and meta.get('identity_version',1)==2:card=canonical_card(card)
+    if card is None or digest(card)!=meta['card_digest'] or materialize(card,rid,detail['addedOn'],meta['route'],owner=owner,identity_version=meta.get('identity_version',1))!=new:raise ValueError('Complete source card changed')
     return card
+
+
+def verify(new,rid,*,fetch=request,owner=False):
+    meta=new['detail']['newRaceSource']
+    card=extract(fetch(meta['route']['url']),meta['route'],rules())
+    return verify_card(new,rid,card,owner=owner)
+
 
 def update(queue,previous,races,details,*,fetch=request,now=None):
     now=now or datetime.now(timezone.utc);stamp=now.isoformat();day=moscow_day(stamp).isoformat();config=rules()
@@ -167,6 +192,13 @@ def prepare():
     state,additions=update(queue,load('previous-new-races.json',{}),races,details)
     auto=load('auto-state.json',{});old=auto.get('current');plan=auto.get('proposals',{}).get(old,{})
     preview=classify([*plan.get('changes',[]),*additions],day=moscow_day(state['checked_at']),auto_apply=os.environ.get('AUTO_APPLY','off'),history=auto.get('history',[]))
+    from pilot.proposal_validation import partition,write_executor
+    from pilot.check_sources import load_baselines
+    accepted,refused=partition(load('report.json',{}),preview['automatic'],load_baselines(),details,races)
+    preview['automatic']=accepted
+    preview.setdefault('executor',[]).extend(load('auto-preview.json',{}).get('executor',[]))
+    preview['executor'].extend(refused)
+    write_executor(folder,preview['executor'])
     selected={c['race'] for c in preview['automatic'] if c['field']=='race_addition'}
     for entry in state['entries'].values():
         if entry.get('disposition')=='automatic' and entry.get('card',{}).get('name') not in selected:entry.update(disposition='weekly',reason='Автоприменение выключено или партия отложена')
@@ -185,7 +217,7 @@ def prepare():
     for name,value in [('new-races.json',state),('review-state.json',queue),('auto-state.json',auto),('auto-preview.json',preview)]: (folder/name).write_text(json.dumps(value,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     (folder/'new-races.md').write_text(render(state),encoding='utf-8')
     from pilot.review_queue import render_queue
-    (folder/'review-queue.md').write_text(render_queue(queue),encoding='utf-8')
+    (folder/'review-queue.md').write_text(render_queue(queue)+'\n[Исполнителю: неподтверждённые правки](preflight-rejections.md)\n',encoding='utf-8')
     from pilot.queue_health import record
     record(folder,load('report.json',{}),queue,preview)
     from pilot.autopilot_metrics import record as record_metrics

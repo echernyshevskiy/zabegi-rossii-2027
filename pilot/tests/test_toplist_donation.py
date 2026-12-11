@@ -40,7 +40,7 @@ class ReviewedDonationChecks(TestCase):
                 '</div><div class="distance-registration-card__price">от 1000 ₽</div></div>' for label in self.labels))
 
     def fields(self):
-        return parse_toplist(self.html(),self.baseline,url=self.url,today=date(2026,12,10))
+        return parse_toplist(self.html(),self.baseline,url=self.url,course_ids={'46919':1,'46920':2,self.labels[1] if len(self.labels)>1 else 'missing':1,self.labels[2] if len(self.labels)>2 else 'missing2':2},today=date(2026,12,10))
 
     def test_only_the_reviewed_donation_is_excluded_from_running_courses_and_counts(self):
         fields=self.fields();inventory=next(f for f in fields if f['field']=='course_inventory')

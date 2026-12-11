@@ -49,16 +49,7 @@ def choose(evidence):
 
 def bind(field,race,result):
     from pilot.auto_apply_replay import stable_slot
-    sid,slot=stable_slot(result,field,race)
-    if sid is not None:return sid,slot
-    if field.get('slot_id') is not None:return None,None
-    inventories=[f for f in result.get('fields',[]) if f['field']=='course_inventory' and isinstance(f.get('observed'),list)]
-    if any(row.get('mapping_changed') for f in inventories for row in f['observed'] if row.get('km')==field.get('slot_km')):return None,None
-    candidates=[s for s in race.get('slots',[]) if s.get('km')==field.get('slot_km')
-                and (field.get('slot_audience') is None or s.get('audience','adult')==field['slot_audience'])
-                and (field.get('slot_day') is None or s.get('date',race['dates'][0])==field['slot_day'])]
-    if len(candidates)==1 and type(candidates[0].get('id')) is int:return candidates[0]['id'],candidates[0]
-    return None,None
+    return stable_slot(result,field,race)
 
 
 def normalize(report,races,registry,documents=None,*,include_confirmed=False):
@@ -66,6 +57,8 @@ def normalize(report,races,registry,documents=None,*,include_confirmed=False):
     for result in [*report.get('sources',[]),*report.get('document_schedules',[]),*report.get('document_facts',[])]:
         race=races.get(result.get('race'))
         if not race:continue
+        from pilot.course_identity import bind_result
+        result=bind_result(result,race)
         rank=source_rank(result['source'],result['url'],registry)
         auxiliary=False
         if rank==3:
@@ -86,7 +79,7 @@ def normalize(report,races,registry,documents=None,*,include_confirmed=False):
             if field=='cancellation':old=race.get('cancelled',False)
             proof=dict(source=result['source'],url=(result.get('companion_url') or result['url']) if field in ('price_rub','price_until','tariff_schedule') else result['url'],rank=rank,role='primary' if rank==1 else 'aggregator' if rank==2 else 'document',
                 value=f['observed'],checked_at=result['checked_at'],updated_at=f.get('updated_at') or result.get('source_updated_at'),
-                decision=f.get('decision'),binding_verified=slot is not None,slot_km=f.get('slot_km'),
+                decision=f.get('decision'),identity_error=f.get('identity_error'),binding_verified=slot is not None,slot_km=f.get('slot_km'),
                 unavailable='error' in result,suspicious=bool(f.get('suspicious')),fragment=f.get('fragment') or f.get('evidence',''),
                 explicit=f.get('explicit',True),valid_from=f.get('valid_from'),valid_through=f.get('valid_through'),
                 tariff_verified=f.get('tariff_verified',False),document_verified=auxiliary and field in ('slot_start','time_limit_min'))
@@ -122,15 +115,16 @@ def normalize(report,races,registry,documents=None,*,include_confirmed=False):
         inventory_races.add(race['id'])
         for row in records:
             if row.get('catalog_id') is not None or row.get('mapping_changed') or row.get('exclude_from_catalogue') or row.get('audience') not in ('adult','kids') or row.get('km') is None:continue
-            if any(s['km']==row['km'] and s.get('audience','adult')==row['audience'] for s in race.get('slots',[])):continue
+            from pilot.course_identity import native_slot_id
+            if native_slot_id(dict(race,_binding_source=result['source'],_binding_url=result['url']),row['code']) is not None:continue
+            if any(s.get('sourceBinding',{}).get('url')==result['url'] and s.get('sourceBinding',{}).get('code') in {v['code'] for v in row['variants']} for s in race.get('slots',[])):continue
             day=row.get('date')
             if not day and race['dates'][0]==race['dates'][1]:day=race['dates'][0]
             if not day or not race['dates'][0]<=day<=race['dates'][1]:continue
             retired=race.get('retiredSlots',[])
             if any(s.get('sourceBinding',{})==dict(source=result['source'],url=result['url'],code=row['code']) and s.get('km')==row['km'] and s.get('name')==row['name'] and s.get('date',day)==day for s in retired):continue
             if any([row['km'],row['name']] in s.get('legacyKeys',[]) for s in [*race.get('slots',[]),*retired]):continue
-            if sum(r.get('km')==row['km'] and r.get('audience')==row['audience'] for r in records)>1:continue
-            token=(race['id'],row['km'],row['audience'],day)
+            token=(race['id'],result['url'],row['code'])
             if token in seen:continue
             seen.add(token);sid=next_ids[race['id']];next_ids[race['id']]+=1
             slot=dict(id=sid,km=row['km'],name=row['name'],date=day,legacyKeys=[[row['km'],row['name']]],sourceBinding=dict(source=result['source'],url=result['url'],code=row['code']))
@@ -145,6 +139,8 @@ def normalize(report,races,registry,documents=None,*,include_confirmed=False):
             day=report.get('day')
             group['evidence']=[e for e in group['evidence'] if not day or (not e.get('valid_from') or e['valid_from']<=day) and (not e.get('valid_through') or e['valid_through']>=day)]
         proof,conflict=choose(group['evidence'])
+        if not proof:
+            proof=next((e for e in group['evidence'] if e.get('identity_error')),None)
         if not proof:continue
         group.update(new=proof['value'],selected=proof,conflict=conflict)
         if include_confirmed or group['old']!=group['new'] or conflict:changes.append(group)
@@ -275,7 +271,7 @@ def annotate(changes,report,races,state,day,tier_ids=()):
             except ValueError:continue
             for s in races[name].get('slots',[]):
                 key='missing:'+str(s['id'])
-                found=any(r.get('catalog_id')==s['id'] or r.get('km')==s['km'] and r.get('audience')==s.get('audience','adult') for r in records)
+                found=any(r.get('catalog_id')==s['id'] or s['id'] in [target['id'] for target in r.get('catalogue_group',[])] for r in records)
                 missing[name,s['id']].append((rank,result['checked_at'],found,result['url']))
     for name,checks in event_checks.items():
         rank=min(c[0] for c in checks);best=[c for c in checks if c[0]==rank]

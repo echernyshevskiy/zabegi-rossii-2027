@@ -21,7 +21,7 @@ def price_deadline_fields(fields, baseline, today):
                 or not active_period(field, today)):
             continue
         slots = [s for s in baseline.get('slots', []) if s['km'] == field.get('slot_km')
-                 and (field.get('slot_id') is None or s['id'] == field['slot_id'])]
+                 and type(field.get('slot_id')) is int and s['id'] == field['slot_id']]
         if len(slots) != 1:
             continue
         slot = slots[0]
@@ -43,7 +43,7 @@ def tariff_price_fields(fields, baseline, today):
         if field['field'] != 'tariff_rub' or not active_period(field, today):
             continue
         slots = [s for s in baseline.get('slots', []) if s['km'] == field['slot_km']
-                 and (field.get('slot_id') is None or s['id'] == field['slot_id'])]
+                 and type(field.get('slot_id')) is int and s['id'] == field['slot_id']]
         if len(slots) != 1:
             continue
         slot = slots[0]

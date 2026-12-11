@@ -2,7 +2,7 @@ name: Finish safe automatic catalog updates
 
 on:
   workflow_run:
-    workflows: [Build and test pull request, Validate draft prices]
+    workflows: [Build and test pull request, Validate draft prices, Recheck open automatic catalog PRs]
     types: [completed]
   workflow_dispatch:
 

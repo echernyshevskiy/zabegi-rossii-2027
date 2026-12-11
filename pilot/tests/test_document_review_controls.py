@@ -153,5 +153,5 @@ class SiriusProgrammeTests(TestCase):
                 self.assertEqual(row['document_edition'],current['sha256'])
                 report=dict(day='2026-12-09',sources=[row])
                 q,_=update_queue(report,b,{}, {})
-            revisions.append(q['entries']['9:slot_start:10km']['revision'])
+            revisions.append(q['entries']['9:slot_start:course-2']['revision'])
         self.assertNotEqual(*revisions)

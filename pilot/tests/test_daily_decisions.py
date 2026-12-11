@@ -280,9 +280,9 @@ class DigestTests(unittest.TestCase):
     def test_applied_changes_and_failed_pr_are_visible_without_questions(self):
         _, s = prepare_digest(queue(), None, DAY, applied=[dict(race='Старт', field='price_rub', old=1000,
                             new=1200, url='https://github.com/owner/repo/pull/1')],
-                             attention=[{'url':'https://github.com/owner/repo/pull/2'}])
+                             attention=[{'url':'https://github.com/owner/repo/pull/2','failed_checks':['Current catalogue prices']}])
         self.assertIn('1000 ₽ → 1200 ₽', s['body'])
-        self.assertNotIn('Требует внимания', s['body'])
+        self.assertIn('Требует внимания', s['body'])
         self.assertNotIn('Ответьте', s['body'])
 
     def test_untrusted_source_text_is_escaped_and_body_is_bounded(self):
@@ -407,14 +407,14 @@ class ExactDecisionTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             owner.confirm_revision(list(fixture['queue']['entries'].values()), fixture['queue'], fixture['report'], fixture['baselines'])
 
-    def test_real_inventory_question_can_be_freshly_rejected_without_changing_courses(self):
+    def test_old_inventory_question_is_not_reused_after_identity_schema_migration(self):
         from pilot.course_inventory import update_inventory
         fixture=json.loads(gzip.decompress((Path(__file__).parent/'fixtures/owner-decision-responses.json.gz').read_bytes()))
         report=fixture['inventory_report']
         update_inventory(report,fixture['baselines'],fixture['inventory'],{})
         q=fixture['inventory_queue']
-        confirmed=owner.confirm_revision(list(q['entries'].values()),q,report,fixture['baselines'])
-        self.assertEqual(confirmed[0]['field'],'course_changes')
+        with self.assertRaisesRegex(ValueError,'обновился'):
+            owner.confirm_revision(list(q['entries'].values()),q,report,fixture['baselines'])
 
     def test_new_main_refreshes_the_same_pr_and_triggers_normal_checks_without_force(self):
         key,plan,_=plan_for()

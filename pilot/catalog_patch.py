@@ -81,20 +81,17 @@ def apply_field(item, columns, detail, race):
         adult = {slot['km'] for slot in slots if slot.get('audience') != 'kids'}
         # A changed list does not identify which permanent course was replaced.
         # Keep these proposals for editorial review; never drop IDs or invent them.
-        if any('id' in slot for slot in slots) and set(new) != adult:
+        if any(type(slot.get('id')) is not int for slot in slots) or set(new) != adult:
             return False
         children_only = {slot['km'] for slot in slots} - adult
         if children_only.intersection(new):
             return False
-        if slots:
-            detail['slots'] = [slot for slot in slots if slot.get('audience') == 'kids' or slot['km'] in new]
         columns[11] = ','.join(f'{value:g}' for value in sorted(set(new) - adult))
         detail.pop('distanceRangeKm', None)
         return True
     if field == 'km':
         matches = [slot for slot in slots
-                   if slot['km'] == old and (slot.get('id')==evidence['slot_id'] if evidence.get('slot_id') is not None
-                                            else slot.get('name', '').startswith(item['subject']))]
+                   if slot['km'] == old and type(evidence.get('slot_id')) is int and slot.get('id')==evidence['slot_id']]
         if (len(matches) != 1 or not valid_km(new)
                 or new in {float(km) for km in columns[11].split(',') if km}):
             return False
@@ -119,7 +116,7 @@ def apply_field(item, columns, detail, race):
         km = evidence['slot_km']
         relay = evidence.get('slot_relay')
         matches = [slot for slot in slots if slot_timestamp(slot, start) == old and km == slot['km']
-                   and (evidence.get('slot_id') is None or slot.get('id')==evidence['slot_id'])
+                   and type(evidence.get('slot_id')) is int and slot.get('id')==evidence['slot_id']
                    and (relay is None or is_relay_course(slot) == relay)]
         try:
             change = datetime.strptime(new, '%Y-%m-%d %H:%M')

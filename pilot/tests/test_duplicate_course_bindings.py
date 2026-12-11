@@ -91,8 +91,8 @@ class DuplicateCourseBindings(TestCase):
         document = parse_reviewed_regulation(b'changed edition', self.races[56], document=reviewed_regulations()['56'])
         report = self.report(self.fields(), document)
         queue, _ = update_queue(report, self.baselines, {}, {})
-        self.assertEqual(queue['entries']['56:slot_start:42km']['status'], 'pending')
-        self.assertEqual(queue['entries']['56:slot_start:42_elite']['status'], 'pending')
+        self.assertEqual(queue['entries']['56:slot_start:course-4']['status'], 'pending')
+        self.assertEqual(queue['entries']['56:slot_start:course-5']['status'], 'pending')
 
     def test_changed_document_link_does_not_reuse_the_old_pdf(self):
         document = parse_reviewed_regulation(self.pdf, self.races[56], document=reviewed_regulations()['56'])
@@ -101,17 +101,19 @@ class DuplicateCourseBindings(TestCase):
         report = self.report(self.fields(payload=payload), document)
         invalidate_superseded_documents(report['sources'], self.baselines, configured_sources(self.baselines))
         queue, _ = update_queue(report, self.baselines, {}, {})
-        self.assertEqual(queue['entries']['56:slot_start:42km']['status'], 'pending')
+        self.assertEqual(queue['entries']['56:slot_start:course-4']['status'], 'pending')
 
     def test_binding_question_replaces_the_old_guessed_time_without_refreshing_it(self):
         first = self.report(self.fields())
         old, _ = update_queue(first, self.baselines, {}, {})
         payload = self.cases['56']
-        fields = parse_russiarunning_api(json.dumps(payload), self.races[56], code=payload['code'])
+        from unittest.mock import patch
+        with patch('pilot.course_identity.bindings',return_value={}),patch('pilot.check_sources.COURSE_REVIEWS',{}):
+            fields = parse_russiarunning_api(json.dumps(payload), self.races[56], code=payload['code'])
         report = self.report(fields)
         after, fresh = update_queue(report, self.baselines, old, {})
-        for code in ('42km', '42_elite'):
-            key = f'56:slot_start:{code}'
+        for code,sid in [('42km',4),('42_elite',5)]:
+            key = f'56:slot_start:course-{sid}'
             self.assertEqual(after['entries'][key]['status'], 'resolved')
             self.assertEqual(after['entries'][key]['resolved_by'], f'56:course_binding:{code}')
             self.assertNotIn(key, fresh)
@@ -174,7 +176,7 @@ class DuplicateCourseBindings(TestCase):
                 code=event['code'], course_map=mapping)
             return self.report(fields)
         first, _ = update_queue(report(), baselines, {}, {})
-        key = '56:slot_start:42km'
+        key = '56:slot_start:course-4'
         decisions = {key: dict(revision=first['entries'][key]['revision'], outcome='approve')}
         approved, _ = update_queue(report(), baselines, first, decisions)
         self.assertEqual(approved['entries'][key]['status'], 'approved')
@@ -215,7 +217,7 @@ class DuplicateCourseBindings(TestCase):
             return dict(sources=[dict(source=source.key, race=source.race, url=source.url,
                 checked_at='2026-12-08T10:00:00Z', fields=self.fields(120, payload))])
         queue, _ = update_queue(report(), self.baselines, {}, decisions)
-        key = '120:slot_start:2571f733-549b-4ab2-b90b-0c6db6722f47'
+        key = '120:slot_start:course-3'
         self.assertEqual(queue['entries'][key]['status'], 'dismissed')
         self.assertEqual(queue['entries'][key]['observations'][0]['slot_id'], 3)
         next(r for r in payload['races'] if r['code'].startswith('2571f733'))['raceDate'] = '2027-07-18T10:05:00'

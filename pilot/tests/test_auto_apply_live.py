@@ -144,7 +144,7 @@ class PatchTests(unittest.TestCase):
         details, races = data()
         proof = saved()['price']
         field = dict(field='price_rub', subject='10 км', observed=1500, baseline=1000,
-                     decision='candidate', evidence='1500 руб', slot_km=10)
+                     decision='candidate', evidence='1500 руб', slot_km=10,slot_id=3)
         report = dict(input='live', status='complete', sources=[
             dict(source='myrace-1', race=proof['race'], url='https://myrace.info/events/1',
                  checked_at=proof['evidence'][0]['checked_at'], fields=[field, dict(

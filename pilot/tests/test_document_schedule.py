@@ -83,7 +83,7 @@ class ScheduleTests(TestCase):
         field=dict(make_field('slot_start','2027-02-14 10:00',old,'platform','21К'),slot_km=21,slot_code='21km')
         r['sources']=[dict(source=source.key,race=source.race,url=source.url,fields=[field],checked_at='2026-12-08T08:00:00Z')]
         with patch('pilot.review_queue.configured_sources',return_value=[source]):q,_=update_queue(r,self.baselines,{}, {})
-        self.assertEqual(q['entries']['116:slot_start:21km']['status'],'resolved')
+        self.assertEqual(q['entries']['116:slot_start:course-4']['status'],'resolved')
 
     def test_read_failure_keeps_previous_question_and_cannot_apply_an_old_approval(self):
         r=self.report();q,_=update_queue(r,self.baselines,{},{});key='67:slot_start:course-1'
@@ -160,7 +160,7 @@ class ScheduleTests(TestCase):
 
     def test_failed_extract_does_not_refresh_a_previous_confirmation(self):
         r=self.report('116');first=update_freshness(r,self.baselines,{}, {})
-        key=next(k for k,v in first['fields'].items() if v['source']=='regulation-schedule-116' and v['target']=='116:slot_start:21km')
+        key=next(k for k,v in first['fields'].items() if v['source']=='regulation-schedule-116' and v['target']=='116:slot_start:course-4')
         broken=deepcopy(r);broken['document_schedules'][0].update(error='unreadable',fields=[],checked_at='2026-12-09T08:00:00Z')
         again=update_freshness(broken,self.baselines,first,{})
         self.assertEqual(again['fields'][key],first['fields'][key])

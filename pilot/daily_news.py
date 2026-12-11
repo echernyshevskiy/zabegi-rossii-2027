@@ -166,8 +166,13 @@ def render(snapshot,question_rows,repo,detail_limit=15):
     if others:
         counts=Counter(r['origin'] for r in others)
         lines += [f"Другие опубликованные правки: по вашему решению — {counts['owner']}, вручную — {counts['manual']}, без подтверждённого происхождения — {counts['unconfirmed']}. [Полный список]({full}).",'']
-    if alerts or prices:
+    failed_prs=snapshot.get('failed_auto_prs',[])
+    if alerts or prices or failed_prs:
         lines += ['**Требует внимания**','']
+        for pr in failed_prs[:detail_limit]:
+            checks=', '.join(pr.get('failed_checks',[])) or 'проверки не прошли'
+            label='автоматический PR' if pr.get('automatic_pr',True) else 'PR решения владельца'
+            lines += [f"- Не прошёл {label}: [открыть PR]({safe_link(pr['url'])}) · {text(checks)}. Исполнителю — проверить причину; слияние заблокировано."]
         for a in alerts[:detail_limit]:lines += [f"- Сбой источника уровня А: {text(a['race'])}, не читается {a['hours']} ч. [Источник]({safe_link(a['url'])})."]
         if len(alerts)>detail_limit:lines += [f'- Остальные сбои: {len(alerts)-detail_limit}. [Список исполнителя](https://github.com/{repo}/blob/pilot/review-state/tier-health.md).']
         lines += [change_line(r).replace('- ','- ⚠ Резкое изменение цены: ',1) for r in prices[:detail_limit]]
