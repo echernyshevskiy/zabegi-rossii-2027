@@ -703,6 +703,15 @@ function raceRow(race) {
     const list=make('ul',{class:'race-distances',role:'list'});
     const matches=distanceIsFiltered()?new Set(options.filter(option=>matchesSelectedCourse(race,option)).map(option=>option.km)):null;
     const displayedDistances=matches?.size?race.km.filter(distance=>matches.has(distance)):race.km;
+    // Пять и больше дистанций — одной строкой диапазона, чтобы строка списка не вытягивалась столбиком.
+    if (!matches?.size&&displayedDistances.length>=5) {
+      const min=Math.min(...displayedDistances),max=Math.max(...displayedDistances),n=displayedDistances.length;
+      const range=make('strong',{class:'race-distance-range'});
+      range.append(make('span',{class:'sr-only'},'Диапазон дистанций '),
+        (min<1?distanceLabel(min)+' – '+distanceLabel(max):nf.format(min)+'–'+nf.format(max)+'\u00a0км').replaceAll(' м','\u00a0м').replaceAll(' км','\u00a0км'));
+      const word=n%10===1&&n%100!==11?'дистанция':n%10>=2&&n%10<=4&&(n%100<12||n%100>14)?'дистанции':'дистанций';
+      km.append(range,make('span',{class:'race-distance-count'},n+' '+word));
+    } else {
     for (const distance of displayedDistances) {
       const label=distanceLabel(distance).replace(' ','\u00a0');
       const line=make('li');
@@ -714,6 +723,7 @@ function raceRow(race) {
       list.append(line);
     }
     km.append(list);
+    }
   } else if (race.detail?.distanceRangeKm) {
     const range=make('strong',{class:'race-distance-range'});
     range.append(make('span',{class:'sr-only'},'Диапазон дистанций '),

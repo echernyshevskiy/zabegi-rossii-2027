@@ -251,3 +251,8 @@
 #team-my-link{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 #team-my-link .chevron{flex:none;width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s ease}
 #team-my-link[aria-expanded=true] .chevron{transform:rotate(180deg)}
+.race-distance-range{display:block;font-weight:500;white-space:nowrap}
+.race-distance-count{display:block;font-size:.75rem;color:var(--muted)}
+.course-details tr.course-group th{padding:16px 0 6px;font-size:.74rem;font-weight:650;letter-spacing:.02em;color:var(--muted)}
+.price-shared{margin:8px 0 0;font-size:.78rem;color:var(--muted)}
+.price-shared .price-validity{display:inline;margin:0;max-width:none}
