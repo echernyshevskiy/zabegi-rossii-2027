@@ -3,11 +3,9 @@
   "races": {
     "1": {
       "executor": {
-        "spent_seconds": 10.032,
-        "unresolved": true,
-        "reasons": [
-          "<urlopen error [Errno -3] Temporary failure in name resolution>"
-        ],
+        "spent_seconds": 0,
+        "unresolved": false,
+        "reasons": [],
         "urls": [
           "https://newyear.sport.mos.ru/documents/polozhenie-pervyy-start-2027.pdf"
         ],
@@ -51,12 +49,37 @@
       },
       "latest": {
         "https://newyear.sport.mos.ru/documents/polozhenie-pervyy-start-2027.pdf": {
+          "sha256": "2b99c20b5071f073e59bc990773a2c68019a27a35f14a2bf07f1efc569604f62",
+          "text_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "title": "",
+          "format": "pdf",
+          "pages": 4,
+          "extracted_pages": 4,
+          "validation": "valid",
+          "edition": "2b99c20b5071f073e59bc990773a2c68019a27a35f14a2bf07f1efc569604f62",
+          "season": 2027,
+          "visual_review": {
+            "scope": "adult-programme-2027",
+            "reviewed_on": "2026-12-09",
+            "report": "reviews/document-followup-2026-12-09.md",
+            "excerpts": [
+              {
+                "page": 1,
+                "text": "ПОЛОЖЕНИЕ о проведении мероприятия «Первый старт»"
+              },
+              {
+                "page": 4,
+                "text": "1 января 2027 г. 00:00 Массовый старт на 5 км"
+              },
+              {
+                "page": 3,
+                "text": "7.4. Участие в Забеге бесплатное, стартовый взнос не взимается."
+              }
+            ]
+          },
           "url": "https://newyear.sport.mos.ru/documents/polozhenie-pervyy-start-2027.pdf",
-          "validation": "error",
-          "error": "<urlopen error [Errno -3] Temporary failure in name resolution>",
-          "retryable": true,
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 10.032
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.643
         }
       },
       "last_good": {
@@ -90,8 +113,8 @@
             ]
           },
           "url": "https://newyear.sport.mos.ru/documents/polozhenie-pervyy-start-2027.pdf",
-          "checked_at": "2026-12-10T20:36:16.950312+00:00",
-          "work_seconds": 2.601
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.643
         }
       },
       "origins": {
@@ -99,27 +122,14 @@
           "https://newyear.sport.mos.ru/documents/polozhenie-pervyy-start-2027.pdf": "https://newyear.sport.mos.ru/documents/polozhenie-pervyy-start-2027.pdf"
         }
       },
-      "changes": {
-        "needs_review": [
-          {
-            "url": "https://newyear.sport.mos.ru/documents/polozhenie-pervyy-start-2027.pdf",
-            "validation": "error",
-            "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
-          },
-          {
-            "url": "https://newyear.sport.mos.ru/",
-            "validation": "current_link_unconfirmed",
-            "reason": "Страница, подтверждавшая текущую ссылку, недоступна"
-          }
-        ]
-      },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "changes": {},
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
-      "question": true,
+      "question": false,
       "informational": false,
-      "observation_signature": "daa0afa275df6406b625dc1885fb1b1b29fe954e3793878bf5e96ed628ef817f"
+      "observation_signature": "bd66f6a6dfc01cab7cdc2ebd39557634440775910cad51cd2ef691a50fb422ed"
     },
     "3": {
       "executor": {
@@ -188,8 +198,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.257
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.342
         }
       },
       "last_good": {
@@ -235,8 +245,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.257
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.342
         }
       },
       "origins": {
@@ -248,9 +258,9 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -258,7 +268,7 @@
     },
     "4": {
       "executor": {
-        "spent_seconds": 8.314,
+        "spent_seconds": 10.296,
         "unresolved": true,
         "reasons": [
           "Сезон отсутствует или противоречив; даты тарифов и имя файла не являются подтверждением"
@@ -287,8 +297,8 @@
           "reason": "Сезон отсутствует или противоречив; даты тарифов и имя файла не являются подтверждением",
           "edition": "b02eb8dab8dbbe787b6a471cef13b750605c3e0c9917ac10268e655653049873",
           "url": "https://reg.russiarunning.com/file/f30a74e1-2204-4c99-ac56-6b6f459ac6ae/19.10.2026%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%91%D0%9A%D0%97%2027%20.pdf/download",
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.012
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.982
         }
       },
       "last_good": {},
@@ -309,9 +319,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": true,
       "informational": false,
@@ -386,8 +396,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.33
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.046
         },
         "rr:d6fcd46e-4aea-48d0-bf2b-24b04a7cf140": {
           "sha256": "d451c70ef107b1a2dbbcf82ad140c6b6caae58dbce6d22d7888d91b8c2794c38",
@@ -433,8 +443,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.925
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.72
         }
       },
       "last_good": {
@@ -469,8 +479,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.33
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.046
         },
         "rr:d6fcd46e-4aea-48d0-bf2b-24b04a7cf140": {
           "sha256": "d451c70ef107b1a2dbbcf82ad140c6b6caae58dbce6d22d7888d91b8c2794c38",
@@ -516,8 +526,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.925
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.72
         }
       },
       "origins": {
@@ -539,9 +549,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": true,
@@ -587,8 +597,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.121
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.043
         }
       },
       "last_good": {
@@ -608,8 +618,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.121
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.043
         }
       },
       "origins": {
@@ -619,9 +629,9 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -694,8 +704,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.258
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.291
         },
         "rr:e1d98cc7-8296-4826-be9b-4acf3f4930d2": {
           "sha256": "9e9d85c8243582ca4802d7d796d77770580138eea4f967e6141cd74240f53c46",
@@ -727,8 +737,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.022
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 0.877
         }
       },
       "last_good": {
@@ -763,8 +773,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.258
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.291
         },
         "rr:e1d98cc7-8296-4826-be9b-4acf3f4930d2": {
           "sha256": "9e9d85c8243582ca4802d7d796d77770580138eea4f967e6141cd74240f53c46",
@@ -796,8 +806,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.022
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 0.877
         }
       },
       "origins": {
@@ -819,9 +829,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": true,
@@ -892,8 +902,8 @@
             ]
           },
           "url": "https://events.run-rus.com/file/093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download",
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.331
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.081
         }
       },
       "last_good": {
@@ -923,8 +933,8 @@
             ]
           },
           "url": "https://events.run-rus.com/file/093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download",
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.331
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.081
         }
       },
       "origins": {
@@ -939,9 +949,9 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -989,8 +999,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.389
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.879
         }
       },
       "last_good": {
@@ -1011,8 +1021,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.389
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.879
         }
       },
       "origins": {
@@ -1027,9 +1037,9 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -1114,8 +1124,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.281
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.63
         }
       },
       "last_good": {
@@ -1173,8 +1183,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.281
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.63
         }
       },
       "origins": {
@@ -1193,9 +1203,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": true,
@@ -1330,8 +1340,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.305
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.874
         }
       },
       "last_good": {
@@ -1439,8 +1449,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.305
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.874
         }
       },
       "origins": {
@@ -1459,9 +1469,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": true,
@@ -1509,8 +1519,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.047
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.543
         }
       },
       "last_good": {
@@ -1531,8 +1541,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.047
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.543
         }
       },
       "origins": {
@@ -1544,9 +1554,9 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -1554,7 +1564,7 @@
     },
     "18": {
       "executor": {
-        "spent_seconds": 43.096000000000004,
+        "spent_seconds": 52.743,
         "unresolved": true,
         "reasons": [
           "Текущая ссылка положения требует сверки"
@@ -1678,8 +1688,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 6.76
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 6.71
         },
         "rr:b01ec646-0ff6-4962-b1cf-9e13e0ea8115": {
           "sha256": "e4d93b54e692543edb3240d9d656574d0afa387c276eb0090105c3c7857442ea",
@@ -1761,8 +1771,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 4.557
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.937
         }
       },
       "last_good": {
@@ -1846,8 +1856,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 6.76
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 6.71
         },
         "rr:b01ec646-0ff6-4962-b1cf-9e13e0ea8115": {
           "sha256": "e4d93b54e692543edb3240d9d656574d0afa387c276eb0090105c3c7857442ea",
@@ -1929,8 +1939,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 4.557
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.937
         }
       },
       "origins": {
@@ -1954,9 +1964,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": "00afb436b434c6686e4b70388db41fa4c778905463451f779cc5fa2fa602cce9",
       "question": true,
       "informational": false,
@@ -2043,8 +2053,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 4.045
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 4.569
         }
       },
       "last_good": {
@@ -2065,8 +2075,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 4.045
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 4.569
         }
       },
       "origins": {
@@ -2078,9 +2088,9 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -2153,8 +2163,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.723
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.338
         }
       },
       "last_good": {
@@ -2200,8 +2210,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.723
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.338
         }
       },
       "origins": {
@@ -2213,9 +2223,9 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -2278,8 +2288,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.85
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.301
         }
       },
       "last_good": {
@@ -2315,17 +2325,17 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.85
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.301
         }
       },
       "origins": {
         "runningcommunity-24": {}
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -2333,7 +2343,7 @@
     },
     "26": {
       "executor": {
-        "spent_seconds": 35.379000000000005,
+        "spent_seconds": 43.826,
         "unresolved": true,
         "reasons": [
           "Текущая ссылка положения требует сверки"
@@ -2457,8 +2467,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 5.131
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 4.995
         },
         "rr:297a0634-25b3-4775-8534-ace8c56b73ab": {
           "sha256": "48a8142a200c5146d2247418a3259e170562c9717a6d133c5eff93a8872b913a",
@@ -2668,8 +2678,8 @@
             "issues": [],
             "document_edition": "48a8142a200c5146d2247418a3259e170562c9717a6d133c5eff93a8872b913a"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 4.581
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.452
         }
       },
       "last_good": {
@@ -2753,8 +2763,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 5.131
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 4.995
         },
         "rr:297a0634-25b3-4775-8534-ace8c56b73ab": {
           "sha256": "48a8142a200c5146d2247418a3259e170562c9717a6d133c5eff93a8872b913a",
@@ -2964,8 +2974,8 @@
             "issues": [],
             "document_edition": "48a8142a200c5146d2247418a3259e170562c9717a6d133c5eff93a8872b913a"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 4.581
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.452
         }
       },
       "origins": {
@@ -2989,9 +2999,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": "d35beaef90eab4a03560716e65d28c91eb71b61f93f6f1bdcb1ca6a9aaecab10",
       "question": true,
       "informational": false,
@@ -2999,7 +3009,7 @@
     },
     "27": {
       "executor": {
-        "spent_seconds": 7.238999999999999,
+        "spent_seconds": 8.383999999999999,
         "unresolved": true,
         "reasons": [
           "Сезон отсутствует или противоречив; даты тарифов и имя файла не являются подтверждением"
@@ -3026,8 +3036,8 @@
           "reason": "Сезон отсутствует или противоречив; даты тарифов и имя файла не являются подтверждением",
           "edition": "2c0abcd72c23c5b7312358bd8ffb3164c7ba80b989d294a4e9e161b1a2b39bf4",
           "url": "https://reg.russiarunning.com/file/9186af9f-eaab-4afc-bee1-a61a81b745b7/23_05_2026_g_Polozhenia_Zabeg_rf_1.docx/download",
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.392
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.145
         }
       },
       "last_good": {},
@@ -3048,9 +3058,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": true,
       "informational": false,
@@ -3058,7 +3068,7 @@
     },
     "29": {
       "executor": {
-        "spent_seconds": 52.793000000000006,
+        "spent_seconds": 61.373000000000005,
         "unresolved": true,
         "reasons": [
           "Текущая ссылка положения требует сверки"
@@ -3194,8 +3204,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 5.079
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 4.705
         },
         "rr:a83f8a32-a451-4901-94d8-0152b68af72b": {
           "sha256": "9e41621bf82c095962b0d3adeeebaa50c57021cf9d42080e8a8cd30d45b87bee",
@@ -3289,8 +3299,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 4.047
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.875
         }
       },
       "last_good": {
@@ -3386,8 +3396,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 5.079
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 4.705
         },
         "rr:a83f8a32-a451-4901-94d8-0152b68af72b": {
           "sha256": "9e41621bf82c095962b0d3adeeebaa50c57021cf9d42080e8a8cd30d45b87bee",
@@ -3481,8 +3491,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 4.047
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.875
         }
       },
       "origins": {
@@ -3506,9 +3516,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": "df54437d746ca58ef170025cde39012d9b05f8510c8b58b59fccc8270f132a20",
       "question": true,
       "informational": false,
@@ -3551,7 +3561,7 @@
     },
     "32": {
       "executor": {
-        "spent_seconds": 35.118,
+        "spent_seconds": 43.376999999999995,
         "unresolved": true,
         "reasons": [
           "Текущая ссылка положения требует сверки"
@@ -3675,8 +3685,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 5.595
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 4.48
         },
         "rr:c37ab8b3-0a13-4ba1-b6ed-8e3ce847ee33": {
           "sha256": "2efe0854b7183ff9164d2aec51865cb468059dcb8397a0ae8e10bc25fdf035d1",
@@ -3758,8 +3768,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.976
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.779
         }
       },
       "last_good": {
@@ -3843,8 +3853,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 5.595
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 4.48
         },
         "rr:c37ab8b3-0a13-4ba1-b6ed-8e3ce847ee33": {
           "sha256": "2efe0854b7183ff9164d2aec51865cb468059dcb8397a0ae8e10bc25fdf035d1",
@@ -3926,8 +3936,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.976
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.779
         }
       },
       "origins": {
@@ -3951,9 +3961,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": "79751c68a1573d214d33df24680691d1cd6866abe18d4fe58cb1eae73b3f9848",
       "question": true,
       "informational": false,
@@ -3961,7 +3971,7 @@
     },
     "33": {
       "executor": {
-        "spent_seconds": 20.739,
+        "spent_seconds": 24.818,
         "unresolved": true,
         "reasons": [
           "Положение расходится с площадкой: date_range"
@@ -4046,8 +4056,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 4.535
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 4.079
         }
       },
       "last_good": {
@@ -4107,8 +4117,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 4.535
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 4.079
         }
       },
       "origins": {
@@ -4127,9 +4137,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": true,
@@ -4175,8 +4185,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.365
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.377
         }
       },
       "last_good": {
@@ -4196,8 +4206,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.365
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.377
         },
         "https://altai-trail.ru/waut/rules/": {
           "sha256": "e28422586ece2747e40e93bfdd2a007a724ea18bee3cc609c2030fc912835045",
@@ -4223,9 +4233,9 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": "dbff1f4e60e0e48a15f0c8e163c6e6e4aaaee8885c6b9a4f70a82531c3cc0a1c",
       "question": false,
       "informational": false,
@@ -4260,8 +4270,8 @@
           "validation": "error",
           "error": "HTTP Error 404: Not Found",
           "retryable": false,
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.031,
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 0.896,
           "http_status": 404,
           "diagnostic_only": true,
           "superseded_by": "https://wildtrail.ru/awt/statement",
@@ -4283,8 +4293,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.586
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.737
         }
       },
       "last_good": {
@@ -4304,8 +4314,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.586
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.737
         }
       },
       "origins": {
@@ -4320,9 +4330,9 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -4370,8 +4380,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.683
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.846
         }
       },
       "last_good": {
@@ -4392,8 +4402,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.683
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.846
         }
       },
       "origins": {
@@ -4412,9 +4422,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": true,
@@ -4499,8 +4509,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.115
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.595
         }
       },
       "last_good": {
@@ -4558,8 +4568,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.115
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.595
         }
       },
       "origins": {
@@ -4571,9 +4581,9 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -4581,7 +4591,7 @@
     },
     "39": {
       "executor": {
-        "spent_seconds": 36.123000000000005,
+        "spent_seconds": 44.905,
         "unresolved": true,
         "reasons": [
           "Текущая ссылка положения требует сверки"
@@ -4705,8 +4715,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 5.761
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 5.407
         },
         "rr:380f0dcf-d787-4735-913b-55e104ac53e1": {
           "sha256": "0639c17edf250efa1f8c9afc5b5b5caa210e4eecf6173c04efaf4ded0cfade94",
@@ -4788,8 +4798,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.339
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.375
         }
       },
       "last_good": {
@@ -4873,8 +4883,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 5.761
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 5.407
         },
         "rr:380f0dcf-d787-4735-913b-55e104ac53e1": {
           "sha256": "0639c17edf250efa1f8c9afc5b5b5caa210e4eecf6173c04efaf4ded0cfade94",
@@ -4956,8 +4966,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.339
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.375
         }
       },
       "origins": {
@@ -4981,9 +4991,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": "92c0a562283a436a233ea4ed6490107997583ddf1144f6be59e1b7695455a9c4",
       "question": true,
       "informational": false,
@@ -5082,8 +5092,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 4.482
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.49
         }
       },
       "last_good": {
@@ -5155,8 +5165,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 4.482
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.49
         }
       },
       "origins": {
@@ -5168,9 +5178,9 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -5243,8 +5253,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.431
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.8
         }
       },
       "last_good": {
@@ -5290,8 +5300,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.431
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.8
         }
       },
       "origins": {
@@ -5303,9 +5313,9 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -5404,8 +5414,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 4.495
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.156
         }
       },
       "last_good": {
@@ -5477,8 +5487,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 4.495
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.156
         }
       },
       "origins": {
@@ -5486,9 +5496,9 @@
         "myrace-commerce-43": {}
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -5540,8 +5550,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.273
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.465
         }
       },
       "last_good": {
@@ -5562,8 +5572,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.273
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.465
         }
       },
       "origins": {
@@ -5579,9 +5589,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": true,
       "informational": false,
@@ -5654,8 +5664,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 4.42
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.862
         }
       },
       "last_good": {
@@ -5701,8 +5711,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 4.42
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.862
         }
       },
       "origins": {
@@ -5710,9 +5720,9 @@
         "myrace-commerce-47": {}
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -5720,7 +5730,7 @@
     },
     "49": {
       "executor": {
-        "spent_seconds": 38.95299999999999,
+        "spent_seconds": 47.77999999999999,
         "unresolved": true,
         "reasons": [
           "Текущая ссылка положения требует сверки"
@@ -5844,8 +5854,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 6.654
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 5.039
         },
         "rr:d79219cc-ccc7-4f1f-8b4d-0dc4a8e62545": {
           "sha256": "1db7322559b585970bbad90be9a3d984e955e9cdd585f1be9f5cdcb126125016",
@@ -6055,8 +6065,8 @@
             "issues": [],
             "document_edition": "1db7322559b585970bbad90be9a3d984e955e9cdd585f1be9f5cdcb126125016"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 5.285
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.788
         }
       },
       "last_good": {
@@ -6140,8 +6150,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 6.654
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 5.039
         },
         "rr:d79219cc-ccc7-4f1f-8b4d-0dc4a8e62545": {
           "sha256": "1db7322559b585970bbad90be9a3d984e955e9cdd585f1be9f5cdcb126125016",
@@ -6351,8 +6361,8 @@
             "issues": [],
             "document_edition": "1db7322559b585970bbad90be9a3d984e955e9cdd585f1be9f5cdcb126125016"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 5.285
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.788
         }
       },
       "origins": {
@@ -6376,9 +6386,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": "d3a66a128ba1bd4ebc6acf053afa1532dc4d2df05814487e7a7a464959498d59",
       "question": true,
       "informational": false,
@@ -6390,7 +6400,7 @@
         "unresolved": false,
         "reasons": []
       },
-      "fully_checked": true,
+      "fully_checked": false,
       "race": "Камчатка Кальдера Трейл",
       "reference": {
         "https://calderatrail.com/statement": {
@@ -6455,7 +6465,7 @@
       "changes": {},
       "last_seen": "2026-12-11T02:55:32.878278+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -6469,10 +6479,16 @@
     "51": {
       "executor": {
         "spent_seconds": 0,
-        "unresolved": false,
-        "reasons": []
+        "unresolved": true,
+        "reasons": [
+          "Текущий документ, ссылка организатора или результат извлечения не подтверждены"
+        ],
+        "urls": [
+          "https://disk.360.yandex.ru/d/CRSSNGkrMIqn2w"
+        ],
+        "first_seen": "2026-12-11T08:33:42.409314+00:00"
       },
-      "fully_checked": true,
+      "fully_checked": false,
       "race": "Норильск. Горный старт",
       "reference": {
         "https://disk.360.yandex.ru/d/CRSSNGkrMIqn2w": {
@@ -6851,7 +6867,7 @@
       },
       "last_seen": "2026-12-11T02:55:32.878278+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": true,
@@ -6859,7 +6875,7 @@
     },
     "52": {
       "executor": {
-        "spent_seconds": 41.230999999999995,
+        "spent_seconds": 50.19299999999999,
         "unresolved": true,
         "reasons": [
           "Текущая ссылка положения требует сверки"
@@ -6983,8 +6999,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 6.778
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 5.15
         },
         "rr:65024ba8-e0b3-4aa2-891d-e9be759a8540": {
           "sha256": "03f8187631d58bf4075a2d04d37840a0d10bee31c2d259a27a9a9c8f3a142fca",
@@ -7066,8 +7082,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 4.425
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.812
         }
       },
       "last_good": {
@@ -7151,8 +7167,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 6.778
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 5.15
         },
         "rr:65024ba8-e0b3-4aa2-891d-e9be759a8540": {
           "sha256": "03f8187631d58bf4075a2d04d37840a0d10bee31c2d259a27a9a9c8f3a142fca",
@@ -7234,8 +7250,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 4.425
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.812
         }
       },
       "origins": {
@@ -7259,9 +7275,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": "e9cff61dbd71ad4778c7848a7c1caab86f32f7165e25797d21cc7f5d5e3d3a4b",
       "question": true,
       "informational": false,
@@ -7381,8 +7397,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.893
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.58
         }
       },
       "last_good": {
@@ -7440,8 +7456,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.893
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.58
         }
       },
       "origins": {
@@ -7453,9 +7469,9 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -7463,7 +7479,7 @@
     },
     "57": {
       "executor": {
-        "spent_seconds": 39.789,
+        "spent_seconds": 48.205000000000005,
         "unresolved": true,
         "reasons": [
           "Текущая ссылка положения требует сверки"
@@ -7587,8 +7603,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 6.161
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 4.855
         },
         "rr:0d8d9de8-c3d3-4662-98f8-0766c2a04712": {
           "sha256": "ba7f73c442195ffc7845fc859379aadb54e907ead25f7f03ebb4b9a21faeaa59",
@@ -7670,8 +7686,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 4.39
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.561
         }
       },
       "last_good": {
@@ -7755,8 +7771,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 6.161
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 4.855
         },
         "rr:0d8d9de8-c3d3-4662-98f8-0766c2a04712": {
           "sha256": "ba7f73c442195ffc7845fc859379aadb54e907ead25f7f03ebb4b9a21faeaa59",
@@ -7838,8 +7854,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 4.39
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.561
         }
       },
       "origins": {
@@ -7863,9 +7879,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": "39849fa3b6bd5e255e0ed422820f1f219756111b0891eace4b4e846bcb0ac589",
       "question": true,
       "informational": false,
@@ -7913,8 +7929,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.165
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.817
         }
       },
       "last_good": {
@@ -7935,8 +7951,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.165
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.817
         }
       },
       "origins": {
@@ -7948,9 +7964,9 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -7993,7 +8009,7 @@
     },
     "61": {
       "executor": {
-        "spent_seconds": 21.156,
+        "spent_seconds": 24.442,
         "unresolved": true,
         "reasons": [
           "Положение расходится с площадкой: date_range"
@@ -8090,8 +8106,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.979
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.286
         }
       },
       "last_good": {
@@ -8163,8 +8179,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.979
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.286
         }
       },
       "origins": {
@@ -8183,9 +8199,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": true,
@@ -8293,8 +8309,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.86
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.63
         }
       },
       "last_good": {
@@ -8340,8 +8356,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.86
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.63
         }
       },
       "origins": {
@@ -8353,9 +8369,9 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -8603,16 +8619,16 @@
             "issues": [],
             "document_edition": "4a671e02024033bd7ddeb50a3048ef96c8c5452f847f15412ef10f14c56a4a48"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.112
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.285
         },
         "https://taigatrail.run/upload/uf/15f/Reglament_Belyy_2027.pdf": {
           "url": "https://taigatrail.run/upload/uf/15f/Reglament_Belyy_2027.pdf",
           "validation": "error",
           "error": "HTTP Error 404: Not Found",
           "retryable": false,
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 0.909,
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 0.741,
           "http_status": 404,
           "diagnostic_only": true,
           "superseded_by": "https://taigatrail.run/upload/uf/3f3/Reglament_Belyy_2027.pdf",
@@ -8837,8 +8853,8 @@
             "issues": [],
             "document_edition": "4a671e02024033bd7ddeb50a3048ef96c8c5452f847f15412ef10f14c56a4a48"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.112
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.285
         }
       },
       "origins": {
@@ -8853,9 +8869,9 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -8901,8 +8917,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.329
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.167
         }
       },
       "last_good": {
@@ -8922,8 +8938,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.329
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.167
         }
       },
       "origins": {
@@ -8942,9 +8958,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": true,
@@ -9085,7 +9101,7 @@
           },
           "schedule": {
             "rule_signature": "59ea358ff1609ad454ebc5fe11ca67af4af5869018a87c55c73e0371e716aadf",
-            "baseline_signature": "2420e2d09e39c1ff433fdae7356016363801632401a73ec9fa0bc87361f78b62",
+            "baseline_signature": "1966687a6a365dd11e10ce2676959653044791b441989682a8c1308574a95e63",
             "fields": [
               {
                 "field": "date_range",
@@ -9170,8 +9186,8 @@
             "issues": [],
             "document_edition": "559cd3b4a01dedb6bf9a722c1ba5465ffceb20e649b2a72f3040bd7abf12b30a"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.186
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.066
         }
       },
       "last_good": {
@@ -9281,7 +9297,7 @@
           },
           "schedule": {
             "rule_signature": "59ea358ff1609ad454ebc5fe11ca67af4af5869018a87c55c73e0371e716aadf",
-            "baseline_signature": "2420e2d09e39c1ff433fdae7356016363801632401a73ec9fa0bc87361f78b62",
+            "baseline_signature": "1966687a6a365dd11e10ce2676959653044791b441989682a8c1308574a95e63",
             "fields": [
               {
                 "field": "date_range",
@@ -9366,8 +9382,8 @@
             "issues": [],
             "document_edition": "559cd3b4a01dedb6bf9a722c1ba5465ffceb20e649b2a72f3040bd7abf12b30a"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.186
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.066
         }
       },
       "origins": {
@@ -9386,9 +9402,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": true,
@@ -9440,8 +9456,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.614
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.602
         }
       },
       "last_good": {
@@ -9462,15 +9478,15 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.614
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.602
         }
       },
       "origins": {},
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -9585,8 +9601,8 @@
             "issues": [],
             "document_edition": "0fe1ba5ee5a3bed43b8e2b86fe65749f03282b805b848516155f7fcf04c23953"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.438
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.357
         }
       },
       "last_good": {
@@ -9670,8 +9686,8 @@
             "issues": [],
             "document_edition": "0fe1ba5ee5a3bed43b8e2b86fe65749f03282b805b848516155f7fcf04c23953"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.438
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.357
         }
       },
       "origins": {
@@ -9690,9 +9706,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": true,
@@ -9767,8 +9783,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.418
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.211
         }
       },
       "last_good": {
@@ -9816,8 +9832,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.418
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.211
         }
       },
       "origins": {
@@ -9839,9 +9855,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": true,
@@ -9914,8 +9930,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.648
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.521
         }
       },
       "last_good": {
@@ -9961,8 +9977,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.648
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.521
         }
       },
       "origins": {
@@ -9981,9 +9997,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": true,
@@ -10163,8 +10179,8 @@
             "issues": [],
             "document_edition": "73af2ac7b7e18d5e46f05c8443d2b2b7643a8fd0a6eb6d5774178a163849f80f"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.783
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.688
         }
       },
       "last_good": {
@@ -10313,8 +10329,8 @@
             "issues": [],
             "document_edition": "73af2ac7b7e18d5e46f05c8443d2b2b7643a8fd0a6eb6d5774178a163849f80f"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.783
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.688
         }
       },
       "origins": {
@@ -10333,9 +10349,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": true,
@@ -10396,8 +10412,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.022
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.785
         }
       },
       "last_good": {
@@ -10431,8 +10447,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.022
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.785
         }
       },
       "origins": {
@@ -10451,9 +10467,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": true,
@@ -10526,8 +10542,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.839
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.262
         }
       },
       "last_good": {
@@ -10573,8 +10589,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.839
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.262
         }
       },
       "origins": {
@@ -10587,9 +10603,9 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -10597,7 +10613,7 @@
     },
     "86": {
       "executor": {
-        "spent_seconds": 9.396999999999998,
+        "spent_seconds": 10.802999999999997,
         "unresolved": true,
         "reasons": [
           "Название события не найдено в заголовке или вводной части",
@@ -10894,8 +10910,8 @@
             "issues": [],
             "document_edition": "1fdcda42e3d4b77c593264e44eca88e931455b88cec3aede4a0960e87a92b141"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 0.97
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 0.767
         },
         "google:1NcZGzV_rPjvvOpjJi941noT1tEOQDNLm": {
           "sha256": "9ddbffdc2d30364a70384c1cec8beae9dd8784ce829c074be00615c96536eb8c",
@@ -10906,8 +10922,8 @@
           "reason": "Название события не найдено в заголовке или вводной части",
           "edition": "9ddbffdc2d30364a70384c1cec8beae9dd8784ce829c074be00615c96536eb8c",
           "url": "https://docs.google.com/document/d/1NcZGzV_rPjvvOpjJi941noT1tEOQDNLm/edit?usp=sharing&ouid=116518675824500330081&rtpof=true&sd=true",
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 0.584
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 0.639
         }
       },
       "last_good": {
@@ -11071,8 +11087,8 @@
             "issues": [],
             "document_edition": "1fdcda42e3d4b77c593264e44eca88e931455b88cec3aede4a0960e87a92b141"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 0.97
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 0.767
         }
       },
       "origins": {
@@ -11112,9 +11128,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": true,
       "informational": false,
@@ -11122,7 +11138,7 @@
     },
     "89": {
       "executor": {
-        "spent_seconds": 18.836000000000002,
+        "spent_seconds": 22.961000000000002,
         "unresolved": true,
         "reasons": [
           "Положение расходится с площадкой: slot_start"
@@ -11267,8 +11283,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 4.557
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 4.125
         }
       },
       "last_good": {
@@ -11388,8 +11404,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 4.557
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 4.125
         }
       },
       "origins": {
@@ -11404,9 +11420,9 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -11517,8 +11533,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.208
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.334
         }
       },
       "last_good": {
@@ -11602,8 +11618,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.208
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.334
         }
       },
       "origins": {
@@ -11611,9 +11627,9 @@
         "myrace-commerce-90": {}
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -11659,8 +11675,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.256
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.042
         }
       },
       "last_good": {
@@ -11680,8 +11696,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.256
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.042
         }
       },
       "origins": {
@@ -11691,9 +11707,9 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -11741,8 +11757,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 4.482
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.625
         }
       },
       "last_good": {
@@ -11763,8 +11779,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 4.482
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.625
         }
       },
       "origins": {
@@ -11783,9 +11799,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": true,
@@ -11829,8 +11845,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.065
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.03
         }
       },
       "last_good": {
@@ -11849,8 +11865,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.065
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.03
         }
       },
       "origins": {
@@ -11862,9 +11878,9 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -11912,8 +11928,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 4.466
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.436
         }
       },
       "last_good": {
@@ -11934,8 +11950,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 4.466
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.436
         }
       },
       "origins": {
@@ -11944,9 +11960,9 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -11994,8 +12010,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.787
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.865
         }
       },
       "last_good": {
@@ -12016,8 +12032,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.787
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.865
         }
       },
       "origins": {
@@ -12036,9 +12052,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": true,
@@ -12084,8 +12100,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.798
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.35
         }
       },
       "last_good": {
@@ -12105,8 +12121,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.798
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.35
         }
       },
       "origins": {
@@ -12116,9 +12132,9 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -12136,7 +12152,7 @@
         ],
         "first_seen": "2026-12-10T19:51:13.726248+00:00"
       },
-      "fully_checked": true,
+      "fully_checked": false,
       "race": "Челябинский марафон",
       "reference": {
         "rr:6a53c27d-2cd0-4bf9-b231-778274a22b5b": {
@@ -12335,7 +12351,7 @@
       "changes": {},
       "last_seen": "2026-12-11T02:55:32.878278+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -12383,8 +12399,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.489
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.679
         }
       },
       "last_good": {
@@ -12405,8 +12421,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.489
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.679
         }
       },
       "origins": {
@@ -12425,9 +12441,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": true,
@@ -12532,8 +12548,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.274
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.55
         }
       },
       "last_good": {
@@ -12613,8 +12629,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.274
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.55
         }
       },
       "origins": {
@@ -12626,9 +12642,9 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -12739,8 +12755,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.644
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.501
         }
       },
       "last_good": {
@@ -12824,8 +12840,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.644
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.501
         }
       },
       "origins": {
@@ -12837,9 +12853,9 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -13003,8 +13019,8 @@
             "issues": [],
             "document_edition": "cd04ad6c52ca36f73cf66fc82a92bdf4f4f0bb773919eb64396224664763ea08"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.851
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.049
         }
       },
       "last_good": {
@@ -13089,8 +13105,8 @@
             "issues": [],
             "document_edition": "cd04ad6c52ca36f73cf66fc82a92bdf4f4f0bb773919eb64396224664763ea08"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.851
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.049
         }
       },
       "origins": {
@@ -13102,9 +13118,9 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -13112,7 +13128,7 @@
     },
     "114": {
       "executor": {
-        "spent_seconds": 2.233,
+        "spent_seconds": 2.849,
         "unresolved": true,
         "reasons": [
           "Сезон отсутствует или противоречив; даты тарифов и имя файла не являются подтверждением",
@@ -13140,8 +13156,8 @@
           "reason": "Сезон отсутствует или противоречив; даты тарифов и имя файла не являются подтверждением",
           "edition": "77ff5f9ed8ee9e2179bc46d1ff1454843b26caad2f4262a34c32bc439a357b09",
           "url": "https://docs.google.com/document/d/1_LhXX00BqH89_8-EV0dSYMLJ_HsURCRrvHs-AoOlu8U/edit?usp=sharing",
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 0.43
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 0.616
         }
       },
       "last_good": {},
@@ -13179,9 +13195,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": true,
       "informational": false,
@@ -13189,7 +13205,7 @@
     },
     "115": {
       "executor": {
-        "spent_seconds": 3.6430000000000002,
+        "spent_seconds": 4.3020000000000005,
         "unresolved": true,
         "reasons": [
           "В документе указан другой сезон"
@@ -13216,8 +13232,8 @@
           "reason": "В документе указан другой сезон",
           "edition": "49933e39e9920db1a85ad1830556cce7d2be68ebbd599268f1105543e6f4b6f4",
           "url": "https://docs.google.com/document/d/1n17d3_T_ZK7e5L_6bxw-Go3U39ZtENxvi78sc7-59Ss/edit?usp=drive_link",
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 0.585
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 0.659
         }
       },
       "last_good": {},
@@ -13244,9 +13260,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": true,
       "informational": false,
@@ -13254,7 +13270,7 @@
     },
     "116": {
       "executor": {
-        "spent_seconds": 8.226,
+        "spent_seconds": 9.945,
         "unresolved": true,
         "reasons": [
           "Положение расходится с площадкой: slot_start",
@@ -13442,8 +13458,8 @@
             "issues": [],
             "document_edition": "3d4b2320c7b6af5e29db00d23cf4a0420ea93ab5c926bd6faf6af3ed2109563c"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.727
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.719
         }
       },
       "last_good": {
@@ -13605,8 +13621,8 @@
             "issues": [],
             "document_edition": "3d4b2320c7b6af5e29db00d23cf4a0420ea93ab5c926bd6faf6af3ed2109563c"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.727
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.719
         }
       },
       "origins": {
@@ -13618,9 +13634,9 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -13628,7 +13644,7 @@
     },
     "117": {
       "executor": {
-        "spent_seconds": 23.18,
+        "spent_seconds": 23.999,
         "unresolved": true,
         "reasons": [
           "В документе указан другой сезон"
@@ -13654,8 +13670,8 @@
           "reason": "В документе указан другой сезон",
           "edition": "dbea2672b953d777b02a4d49a37a9d670cccad61398a4f82bcb992c4aec3984e",
           "url": "https://docs.google.com/document/d/1NJMOV9t5K1gFlpiC9DU8d2zxnj7ziiFwob_YJbh9wyo/edit?usp=drive_link",
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 0.971
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 0.819
         }
       },
       "last_good": {},
@@ -13682,9 +13698,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": true,
       "informational": false,
@@ -13757,8 +13773,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.112
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.762
         }
       },
       "last_good": {
@@ -13804,8 +13820,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.112
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.762
         }
       },
       "origins": {
@@ -13824,9 +13840,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": true,
@@ -13923,8 +13939,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 7.917
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 6.59
         }
       },
       "last_good": {
@@ -13994,8 +14010,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 7.917
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 6.59
         }
       },
       "origins": {
@@ -14007,9 +14023,9 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -14017,7 +14033,7 @@
     },
     "120": {
       "executor": {
-        "spent_seconds": 8.139,
+        "spent_seconds": 9.806,
         "unresolved": true,
         "reasons": [
           "Сезон отсутствует или противоречив; даты тарифов и имя файла не являются подтверждением"
@@ -14046,8 +14062,8 @@
           "reason": "Сезон отсутствует или противоречив; даты тарифов и имя файла не являются подтверждением",
           "edition": "8980d60e79be7f20811f6ebf040492b3da5ea8b25de45f4a0540223c094a8567",
           "url": "https://reg.russiarunning.com/file/8c18165a-1bdc-45ef-a000-e216dcd4203e/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%82%D1%80%D0%B5%D0%B8%CC%86%D0%BB%20%D0%9F%D0%9E%D0%9C%D0%90%20%D0%A0%D0%90%D0%9D%20%D0%9A%D0%90%D0%9F-%202027.pdf/download",
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.734
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.667
         }
       },
       "last_good": {},
@@ -14068,9 +14084,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": true,
       "informational": false,
@@ -14082,7 +14098,7 @@
         "unresolved": false,
         "reasons": []
       },
-      "fully_checked": true,
+      "fully_checked": false,
       "race": "Wolf Trail Backyard Ultra «Волчьими тропами»",
       "reference": {
         "rr:2ef2357c-9a56-42d4-9c0e-c95b7c700b54": {
@@ -14181,7 +14197,7 @@
       "changes": {},
       "last_seen": "2026-12-11T02:55:32.878278+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -14193,7 +14209,7 @@
         "unresolved": false,
         "reasons": []
       },
-      "fully_checked": true,
+      "fully_checked": false,
       "race": "Кисловодский марафон KAVKAZ.RUN",
       "reference": {
         "rr:0b852a33-61c2-43c3-bd36-caa9fa061e48": {
@@ -14266,7 +14282,7 @@
       "changes": {},
       "last_seen": "2026-12-11T02:55:32.878278+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -14274,7 +14290,7 @@
     },
     "124": {
       "executor": {
-        "spent_seconds": 8.985,
+        "spent_seconds": 11.536,
         "unresolved": true,
         "reasons": [
           "В документе указан другой сезон"
@@ -14300,8 +14316,8 @@
           "reason": "В документе указан другой сезон",
           "edition": "c4423e07b9ba2a8bc4b1d3336a184601bc17de9db4fd59c4445d9fd28d7d098a",
           "url": "https://disk.yandex.ru/d/c5OkS33rQZUqNg",
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.194
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.551
         }
       },
       "last_good": {},
@@ -14328,9 +14344,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": true,
       "informational": false,
@@ -14338,7 +14354,7 @@
     },
     "125": {
       "executor": {
-        "spent_seconds": 4.413,
+        "spent_seconds": 5.357,
         "unresolved": true,
         "reasons": [
           "Сезон отсутствует или противоречив; даты тарифов и имя файла не являются подтверждением"
@@ -14365,8 +14381,8 @@
           "reason": "Сезон отсутствует или противоречив; даты тарифов и имя файла не являются подтверждением",
           "edition": "181f5e2c90f6911bce51578018b31c67c1d2a97c8818b32d15e4181671dd85c7",
           "url": "https://docs.google.com/document/d/1zj49t7cdlPnnPcWeke_iv8UfpstpEaTgTVErMD8twLw/edit?usp=sharing",
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 0.981
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 0.944
         }
       },
       "last_good": {},
@@ -14393,9 +14409,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": true,
       "informational": false,
@@ -14403,7 +14419,7 @@
     },
     "126": {
       "executor": {
-        "spent_seconds": 4.399,
+        "spent_seconds": 5.431,
         "unresolved": true,
         "reasons": [
           "Название события не найдено в заголовке или вводной части"
@@ -14426,8 +14442,8 @@
           "reason": "Название события не найдено в заголовке или вводной части",
           "edition": "2c1ccc4365a82cbd1d4ece91b07d8e27ec414a3ffa79a7958b9a2b6ef8c4cb9b",
           "url": "https://docs.google.com/document/d/1er7C34SH61eOv2oQba26boLaAC8zLP4iBOaRJA4Go4Y/edit?usp=sharing",
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.23
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.032
         }
       },
       "last_good": {},
@@ -14454,9 +14470,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": true,
       "informational": false,
@@ -14500,8 +14516,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.388
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.331
         }
       },
       "last_good": {
@@ -14520,8 +14536,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.388
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.331
         }
       },
       "origins": {
@@ -14540,9 +14556,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": true,
@@ -14560,7 +14576,7 @@
         ],
         "first_seen": "2026-12-10T19:51:13.726248+00:00"
       },
-      "fully_checked": true,
+      "fully_checked": false,
       "race": "Пермский марафон",
       "reference": {},
       "latest": {
@@ -14601,7 +14617,7 @@
       },
       "last_seen": "2026-12-11T02:55:32.878278+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": true,
       "informational": false,
@@ -14609,7 +14625,7 @@
     },
     "130": {
       "executor": {
-        "spent_seconds": 3.7110000000000003,
+        "spent_seconds": 4.651,
         "unresolved": true,
         "reasons": [
           "В документе указан другой сезон"
@@ -14635,8 +14651,8 @@
           "reason": "В документе указан другой сезон",
           "edition": "abc675a70c350648fb1730b1f45ac46d4574cb821e8d2f18af92d382d34b1cee",
           "url": "https://docs.google.com/document/d/1CgLxjI1OJFUwuRnNc5h9b-uxsif175X9DILQl9GA6mo/edit?usp=sharing",
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 0.77
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 0.94
         }
       },
       "last_good": {},
@@ -14663,9 +14679,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": true,
       "informational": false,
@@ -14673,7 +14689,7 @@
     },
     "131": {
       "executor": {
-        "spent_seconds": 3.2289999999999996,
+        "spent_seconds": 4.1129999999999995,
         "unresolved": true,
         "reasons": [
           "HTTP Error 404: NOT FOUND"
@@ -14692,8 +14708,8 @@
           "validation": "error",
           "error": "HTTP Error 404: NOT FOUND",
           "retryable": false,
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 0.871,
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 0.884,
           "http_status": 404
         }
       },
@@ -14715,9 +14731,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": true,
       "informational": false,
@@ -14725,7 +14741,7 @@
     },
     "132": {
       "executor": {
-        "spent_seconds": 12.366999999999999,
+        "spent_seconds": 15.508999999999999,
         "unresolved": true,
         "reasons": [
           "В документе указан другой сезон"
@@ -14751,8 +14767,8 @@
           "reason": "В документе указан другой сезон",
           "edition": "1f3e4976aa4e0167f8a61112cce5ac7d82cafd1aafb350206eaa09413d74434f",
           "url": "https://disk.yandex.ru/d/DUy42CMU4POTag",
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.416
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.142
         }
       },
       "last_good": {},
@@ -14773,9 +14789,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": true,
       "informational": false,
@@ -14783,7 +14799,7 @@
     },
     "133": {
       "executor": {
-        "spent_seconds": 9.325,
+        "spent_seconds": 11.757,
         "unresolved": true,
         "reasons": [
           "Сезон отсутствует или противоречив; даты тарифов и имя файла не являются подтверждением"
@@ -14807,8 +14823,8 @@
           "reason": "Сезон отсутствует или противоречив; даты тарифов и имя файла не являются подтверждением",
           "edition": "71d3eef195024ade3beac1ef24f6e4b8cad9dfe47d076f11fbd8b9b2b5e40199",
           "url": "https://vk.com/doc174899528_693758260?hash=HOf76FbrSRogHxIZw6IlQcqNp40UtTzJ3BZi3ckAEMo&api=1&no_preview=1",
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.879
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.432
         }
       },
       "last_good": {},
@@ -14829,9 +14845,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": true,
       "informational": false,
@@ -14839,7 +14855,7 @@
     },
     "134": {
       "executor": {
-        "spent_seconds": 3.4029999999999996,
+        "spent_seconds": 4.191,
         "unresolved": true,
         "reasons": [
           "HTML не содержит читаемого положения; требуется проверка загрузки страницы"
@@ -14861,8 +14877,8 @@
           "validation": "unreadable_html",
           "reason": "HTML не содержит читаемого положения; требуется проверка загрузки страницы",
           "url": "https://souz-svobod.ru/rules",
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 0.861
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 0.788
         }
       },
       "last_good": {},
@@ -14889,9 +14905,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": true,
       "informational": false,
@@ -14899,7 +14915,7 @@
     },
     "135": {
       "executor": {
-        "spent_seconds": 26.036,
+        "spent_seconds": 30.479,
         "unresolved": true,
         "reasons": [
           "В документе указан другой сезон"
@@ -14927,8 +14943,8 @@
           "reason": "В документе указан другой сезон",
           "edition": "2599af866e3709cdb2a6bf6734f6c78c22e0e6d6fd9750743893d10482567aea",
           "url": "https://disk.yandex.ru/i/WHAO5vo5hao4yA",
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 6.491
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 4.443
         }
       },
       "last_good": {},
@@ -14949,9 +14965,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": true,
       "informational": false,
@@ -14969,7 +14985,7 @@
         ],
         "first_seen": "2026-12-10T19:51:13.726248+00:00"
       },
-      "fully_checked": true,
+      "fully_checked": false,
       "race": "Красноярские мосты",
       "reference": {},
       "latest": {
@@ -15014,7 +15030,7 @@
       },
       "last_seen": "2026-12-11T02:55:32.878278+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": true,
       "informational": false,
@@ -15032,7 +15048,7 @@
         ],
         "first_seen": "2026-12-10T19:51:13.726248+00:00"
       },
-      "fully_checked": true,
+      "fully_checked": false,
       "race": "Ледокол трейл",
       "reference": {},
       "latest": {
@@ -15069,7 +15085,7 @@
       },
       "last_seen": "2026-12-11T02:55:32.878278+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": true,
       "informational": false,
@@ -15138,8 +15154,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.182
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.493
         }
       },
       "last_good": {
@@ -15183,8 +15199,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.182
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.493
         }
       },
       "origins": {
@@ -15196,9 +15212,9 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -15261,8 +15277,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.033
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.455
         }
       },
       "last_good": {
@@ -15298,8 +15314,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.033
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.455
         }
       },
       "origins": {
@@ -15307,9 +15323,9 @@
         "myrace-commerce-142": {}
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -15357,8 +15373,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.402
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.691
         }
       },
       "last_good": {
@@ -15379,17 +15395,17 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.402
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.691
         }
       },
       "origins": {
         "myrace-143": {}
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -15397,7 +15413,7 @@
     },
     "144": {
       "executor": {
-        "spent_seconds": 7.904,
+        "spent_seconds": 9.358,
         "unresolved": true,
         "reasons": [
           "Сезон отсутствует или противоречив; даты тарифов и имя файла не являются подтверждением"
@@ -15426,8 +15442,8 @@
           "reason": "Сезон отсутствует или противоречив; даты тарифов и имя файла не являются подтверждением",
           "edition": "afdf7f7d8398e46545e620b78fff81ee29df2f40112300b614fce4b3b9cabb03",
           "url": "https://myrace.info/static/29830c89-d3d6-4d94-b46c-05b0009c7ac8.pdf",
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.88
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.454
         }
       },
       "last_good": {},
@@ -15444,9 +15460,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": true,
       "informational": false,
@@ -15454,7 +15470,7 @@
     },
     "145": {
       "executor": {
-        "spent_seconds": 11.638,
+        "spent_seconds": 13.929,
         "unresolved": true,
         "reasons": [
           "Название события не найдено в заголовке или вводной части"
@@ -15479,8 +15495,8 @@
           "reason": "Название события не найдено в заголовке или вводной части",
           "edition": "19421e3b8517a7a5aa97d15d64f62c92e8bd90077c05c90def0a1aca6e67da05",
           "url": "https://myrace.info/static/10c4c477-211a-448e-b42e-6020aefd1810.pdf",
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.469
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.291
         }
       },
       "last_good": {},
@@ -15504,9 +15520,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": true,
       "informational": false,
@@ -15603,8 +15619,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.288
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.976
         }
       },
       "last_good": {
@@ -15674,8 +15690,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 3.288
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.976
         }
       },
       "origins": {
@@ -15683,9 +15699,9 @@
         "myrace-commerce-146": {}
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -15733,8 +15749,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 4.241
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.652
         }
       },
       "last_good": {
@@ -15755,8 +15771,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 4.241
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.652
         }
       },
       "origins": {
@@ -15768,9 +15784,9 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -15782,7 +15798,7 @@
         "unresolved": false,
         "reasons": []
       },
-      "fully_checked": true,
+      "fully_checked": false,
       "race": "Беговой фестиваль «Путь к Роднику»",
       "reference": {
         "https://myrace.info/static/d2516d24-16a6-4eed-962e-cfcfb2c17ae7.pdf": {
@@ -15949,7 +15965,7 @@
       "changes": {},
       "last_seen": "2026-12-11T02:55:32.878278+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -15957,7 +15973,7 @@
     },
     "149": {
       "executor": {
-        "spent_seconds": 11.052,
+        "spent_seconds": 13.488,
         "unresolved": true,
         "reasons": [
           "Сезон отсутствует или противоречив; даты тарифов и имя файла не являются подтверждением"
@@ -16001,8 +16017,8 @@
           "reason": "Сезон отсутствует или противоречив; даты тарифов и имя файла не являются подтверждением",
           "edition": "8391484d898371550b6e453ec05bbc66695af18822177fe81e00162752753d5b",
           "url": "https://myrace.info/static/2eabaaa2-730b-4cac-aad5-d505b6d73649.pdf",
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.744
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.436
         }
       },
       "last_good": {
@@ -16034,9 +16050,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": true,
       "informational": false,
@@ -16048,7 +16064,7 @@
         "unresolved": false,
         "reasons": []
       },
-      "fully_checked": true,
+      "fully_checked": false,
       "race": "Malidak",
       "reference": {
         "https://disk.yandex.ru/i/MP2s6s-7QC7ecA": {
@@ -16267,7 +16283,7 @@
       "changes": {},
       "last_seen": "2026-12-11T02:55:32.878278+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -16352,8 +16368,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 4.882
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.904
         }
       },
       "last_good": {
@@ -16411,8 +16427,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 4.882
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 3.904
         }
       },
       "origins": {
@@ -16431,9 +16447,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": true,
@@ -16441,7 +16457,7 @@
     },
     "104": {
       "executor": {
-        "spent_seconds": 23.429,
+        "spent_seconds": 24.017999999999997,
         "unresolved": true,
         "reasons": [
           "Сезон отсутствует или противоречив; даты тарифов и имя файла не являются подтверждением"
@@ -16468,8 +16484,8 @@
           "reason": "Сезон отсутствует или противоречив; даты тарифов и имя файла не являются подтверждением",
           "edition": "19bcbcbee825a8737246adbf0e23413529c1235e72bd64b7ccbd91acb1344bb5",
           "url": "https://docs.google.com/document/d/1_NTmjd6ccsjwkS-3RvCB0ZC7OKcKx_Lx/edit?usp=sharing&ouid=116518675824500330081&rtpof=true&sd=true",
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 0.73
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 0.589
         }
       },
       "last_good": {},
@@ -16496,9 +16512,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": true,
       "informational": false,
@@ -16506,7 +16522,7 @@
     },
     "105": {
       "executor": {
-        "spent_seconds": 3.077,
+        "spent_seconds": 3.63,
         "unresolved": true,
         "reasons": [
           "Сезон отсутствует или противоречив; даты тарифов и имя файла не являются подтверждением"
@@ -16533,8 +16549,8 @@
           "reason": "Сезон отсутствует или противоречив; даты тарифов и имя файла не являются подтверждением",
           "edition": "19bcbcbee825a8737246adbf0e23413529c1235e72bd64b7ccbd91acb1344bb5",
           "url": "https://docs.google.com/document/d/1_NTmjd6ccsjwkS-3RvCB0ZC7OKcKx_Lx/edit?usp=sharing&ouid=116518675824500330081&rtpof=true&sd=true",
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 0.707
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 0.553
         }
       },
       "last_good": {},
@@ -16561,9 +16577,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": true,
       "informational": false,
@@ -16571,7 +16587,7 @@
     },
     "70": {
       "executor": {
-        "spent_seconds": 5.196,
+        "spent_seconds": 6.294,
         "unresolved": true,
         "reasons": [
           "New document host requires review"
@@ -16606,8 +16622,8 @@
           "validation": "error",
           "error": "New document host requires review",
           "retryable": false,
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 0.005
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 0.004
         },
         "https://orgeo.ru/files/event/file/57235_8c09d06ceb.pdf": {
           "sha256": "9fc35e635574eac3c098e53bae173ffdcbd4cfa362674c59bee6c22488b81b5b",
@@ -16626,8 +16642,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.469
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.094
         }
       },
       "last_good": {
@@ -16648,8 +16664,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.469
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.094
         }
       },
       "origins": {
@@ -16678,9 +16694,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": true,
       "informational": false,
@@ -16851,8 +16867,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.226
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.874
         }
       },
       "last_good": {
@@ -16996,8 +17012,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.226
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.874
         }
       },
       "origins": {
@@ -17006,9 +17022,9 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -17089,8 +17105,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.026
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.031
         }
       },
       "last_good": {
@@ -17146,8 +17162,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.026
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.031
         }
       },
       "origins": {
@@ -17156,9 +17172,9 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -17341,8 +17357,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.384
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.548
         }
       },
       "last_good": {
@@ -17498,8 +17514,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.384
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.548
         }
       },
       "origins": {
@@ -17508,9 +17524,9 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -17518,7 +17534,7 @@
     },
     "157": {
       "executor": {
-        "spent_seconds": 3.633,
+        "spent_seconds": 4.542,
         "unresolved": true,
         "reasons": [
           "Название события не найдено в заголовке или вводной части"
@@ -17541,8 +17557,8 @@
           "reason": "Название события не найдено в заголовке или вводной части",
           "edition": "38289cef9ee98a5ce8c147bdec3b04df5cc8530bb3bfd19934a3d1d99c4185bf",
           "url": "https://reg.russiarunning.com/file/df678802-44aa-4b2b-b80f-8060bb1f7bdf/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_141%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_6%20%D1%84%D0%B5%D0%B2%D1%80%D0%B0%D0%BB%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%93%D0%9E%D0%94%20%D0%9A%D0%9E%D0%97%D0%AB.doc/download",
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 0.865
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 0.909
         }
       },
       "last_good": {},
@@ -17560,9 +17576,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": true,
       "informational": false,
@@ -17570,7 +17586,7 @@
     },
     "158": {
       "executor": {
-        "spent_seconds": 5.2090000000000005,
+        "spent_seconds": 6.256,
         "unresolved": true,
         "reasons": [
           "Название события не найдено в заголовке или вводной части"
@@ -17593,8 +17609,8 @@
           "reason": "Название события не найдено в заголовке или вводной части",
           "edition": "8535a5d4882412d5587597058c321e40b73256692a471e78cc8301d132afda88",
           "url": "https://reg.russiarunning.com/file/beb5208a-acfb-4286-a519-e6ea43aae443/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_142%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_14%20%D1%84%D0%B5%D0%B2%D1%80%D0%B0%D0%BB%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%94%D0%B5%D0%BD%D1%8C%20%D0%A1%D0%B2%D1%8F%D1%82%D0%BE%D0%B3%D0%BE%20%D0%92%D0%B0%D0%BB%D0%B5%D0%BD%D1%82%D0%B8%D0%BD%D0%B0.doc/download",
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.602
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.047
         }
       },
       "last_good": {},
@@ -17612,9 +17628,9 @@
           }
         ]
       },
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": true,
       "informational": false,
@@ -17826,7 +17842,7 @@
       "changes": {},
       "last_seen": "2026-12-10T20:36:16.950312+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -17978,8 +17994,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.271
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.551
         }
       },
       "last_good": {
@@ -18049,8 +18065,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 2.271
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 2.551
         }
       },
       "origins": {
@@ -18059,9 +18075,9 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
@@ -18137,8 +18153,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.21
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.16
         }
       },
       "last_good": {
@@ -18170,8 +18186,8 @@
             "issues": [],
             "extractor": "explicit-lines-v1"
           },
-          "checked_at": "2026-12-11T02:55:32.878278+00:00",
-          "work_seconds": 1.21
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.16
         }
       },
       "origins": {
@@ -18180,13 +18196,849 @@
         }
       },
       "changes": {},
-      "last_seen": "2026-12-11T02:55:32.878278+00:00",
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
       "day": "2026-12-11",
-      "snapshot": "891fdd0b582c7c646522cb4a249b3eb000bf279570281a9017e5a34e20b339c1",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
       "dismissed": null,
       "question": false,
       "informational": false,
       "observation_signature": "362734f282305b529281025917a2b37a582751298240daaa640c308e3486bbe1"
+    },
+    "168": {
+      "executor": {
+        "spent_seconds": 1.328,
+        "unresolved": true,
+        "reasons": [
+          "Название события не найдено в заголовке или вводной части"
+        ],
+        "urls": [
+          "https://reg.russiarunning.com/file/79882c2b-906c-4c6c-9de9-cf417ea52cd7/%D0%BF%D0%B5%D0%BB%D1%8C%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D0%B1%D0%BE%D0%BA%202027.docx/download"
+        ],
+        "first_seen": "2026-12-11T08:33:42.409314+00:00"
+      },
+      "fully_checked": true,
+      "race": "Новогодний многодневный забег «Пельменный Кубок» - 1 этап город Глазов",
+      "reference": {},
+      "latest": {
+        "rr:79882c2b-906c-4c6c-9de9-cf417ea52cd7": {
+          "sha256": "1a3f43382a6b4f9ef839fc26d66f5b3e592bbb4b5b9bb4a1abf293a9d1f092ed",
+          "text_sha256": "132908d26ca90ca02086c9d76d01def7d69d43a96005f7b9aaf7fba2e7f518d7",
+          "title": "«УТВЕРЖДАЮ» Президент АНО «Оператор спортивных стартов Удмуртии»«УТВЕРЖДАЮ» Министр по физической культуре и спорту Удмуртской Республики _______________И.И. Дмитриев «»2026 г. Д.В. Парахин «»2026 г. ПОЛОЖЕНИЕ О проведении Новогоднего много",
+          "format": "docx",
+          "validation": "identity_unconfirmed",
+          "reason": "Название события не найдено в заголовке или вводной части",
+          "edition": "1a3f43382a6b4f9ef839fc26d66f5b3e592bbb4b5b9bb4a1abf293a9d1f092ed",
+          "url": "https://reg.russiarunning.com/file/79882c2b-906c-4c6c-9de9-cf417ea52cd7/%D0%BF%D0%B5%D0%BB%D1%8C%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D0%B1%D0%BE%D0%BA%202027.docx/download",
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.328
+        }
+      },
+      "last_good": {},
+      "origins": {
+        "russiarunning-commerce-168": {
+          "rr:79882c2b-906c-4c6c-9de9-cf417ea52cd7": "https://reg.russiarunning.com/file/79882c2b-906c-4c6c-9de9-cf417ea52cd7/%D0%BF%D0%B5%D0%BB%D1%8C%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D0%B1%D0%BE%D0%BA%202027.docx/download"
+        }
+      },
+      "changes": {
+        "needs_review": [
+          {
+            "url": "https://reg.russiarunning.com/file/79882c2b-906c-4c6c-9de9-cf417ea52cd7/%D0%BF%D0%B5%D0%BB%D1%8C%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D0%B1%D0%BE%D0%BA%202027.docx/download",
+            "validation": "identity_unconfirmed",
+            "reason": "Название события не найдено в заголовке или вводной части"
+          }
+        ]
+      },
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
+      "day": "2026-12-11",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
+      "dismissed": null,
+      "question": true,
+      "informational": false,
+      "observation_signature": "e87ae8c04489c1ead138d0268c22b7d1a661cebf751c06dadd7bf779f3d4c452"
+    },
+    "169": {
+      "executor": {
+        "spent_seconds": 0,
+        "unresolved": false,
+        "reasons": []
+      },
+      "fully_checked": true,
+      "race": "Новогодний забег 2027",
+      "reference": {
+        "rr:9023a322-f42d-4f3c-844a-44e6ca868152": {
+          "sha256": "44ea232813996b990517eb7023dec4ff7f715f00286508233797eb06b76532b6",
+          "text_sha256": "50048b235768e40e2b78f965531d257e8b5034026f53ce8667d75c6ae6ee23e2",
+          "title": "Начальник МКУ КФК и С ГО Руководитель спортивного сообщества г. Нефтекамска РБ «ЖЕЛЕЗНЫЙ ВАРЯГ» Утверждаю Вердян С.А. Гарифулин О.С. Положение о соревновании серии стартов \"Железный Варяг\" «Новогодний забег 2027» Нефтекамск Положение о соре",
+          "format": "doc",
+          "validation": "valid",
+          "season": 2027,
+          "reason": "Название и сезон подтверждены по содержимому",
+          "edition": "44ea232813996b990517eb7023dec4ff7f715f00286508233797eb06b76532b6",
+          "url": "https://reg.russiarunning.com/file/9023a322-f42d-4f3c-844a-44e6ca868152/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%97%D0%B0%D0%B1%D0%B5%D0%B3%202027.doc/download",
+          "facts": {
+            "fields": [],
+            "issues": [],
+            "extractor": "explicit-lines-v1"
+          },
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.424
+        }
+      },
+      "latest": {
+        "rr:9023a322-f42d-4f3c-844a-44e6ca868152": {
+          "sha256": "44ea232813996b990517eb7023dec4ff7f715f00286508233797eb06b76532b6",
+          "text_sha256": "50048b235768e40e2b78f965531d257e8b5034026f53ce8667d75c6ae6ee23e2",
+          "title": "Начальник МКУ КФК и С ГО Руководитель спортивного сообщества г. Нефтекамска РБ «ЖЕЛЕЗНЫЙ ВАРЯГ» Утверждаю Вердян С.А. Гарифулин О.С. Положение о соревновании серии стартов \"Железный Варяг\" «Новогодний забег 2027» Нефтекамск Положение о соре",
+          "format": "doc",
+          "validation": "valid",
+          "season": 2027,
+          "reason": "Название и сезон подтверждены по содержимому",
+          "edition": "44ea232813996b990517eb7023dec4ff7f715f00286508233797eb06b76532b6",
+          "url": "https://reg.russiarunning.com/file/9023a322-f42d-4f3c-844a-44e6ca868152/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%97%D0%B0%D0%B1%D0%B5%D0%B3%202027.doc/download",
+          "facts": {
+            "fields": [],
+            "issues": [],
+            "extractor": "explicit-lines-v1"
+          },
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.424
+        }
+      },
+      "last_good": {
+        "rr:9023a322-f42d-4f3c-844a-44e6ca868152": {
+          "sha256": "44ea232813996b990517eb7023dec4ff7f715f00286508233797eb06b76532b6",
+          "text_sha256": "50048b235768e40e2b78f965531d257e8b5034026f53ce8667d75c6ae6ee23e2",
+          "title": "Начальник МКУ КФК и С ГО Руководитель спортивного сообщества г. Нефтекамска РБ «ЖЕЛЕЗНЫЙ ВАРЯГ» Утверждаю Вердян С.А. Гарифулин О.С. Положение о соревновании серии стартов \"Железный Варяг\" «Новогодний забег 2027» Нефтекамск Положение о соре",
+          "format": "doc",
+          "validation": "valid",
+          "season": 2027,
+          "reason": "Название и сезон подтверждены по содержимому",
+          "edition": "44ea232813996b990517eb7023dec4ff7f715f00286508233797eb06b76532b6",
+          "url": "https://reg.russiarunning.com/file/9023a322-f42d-4f3c-844a-44e6ca868152/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%97%D0%B0%D0%B1%D0%B5%D0%B3%202027.doc/download",
+          "facts": {
+            "fields": [],
+            "issues": [],
+            "extractor": "explicit-lines-v1"
+          },
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.424
+        }
+      },
+      "origins": {
+        "russiarunning-commerce-169": {
+          "rr:9023a322-f42d-4f3c-844a-44e6ca868152": "https://reg.russiarunning.com/file/9023a322-f42d-4f3c-844a-44e6ca868152/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%97%D0%B0%D0%B1%D0%B5%D0%B3%202027.doc/download"
+        }
+      },
+      "changes": {},
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
+      "day": "2026-12-11",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
+      "dismissed": null,
+      "question": false,
+      "informational": false,
+      "observation_signature": "86deca18a80ba25270540d1172a3e1f969239f0fb96188ea772c6e161bfe4b9f"
+    },
+    "170": {
+      "executor": {
+        "spent_seconds": 1.406,
+        "unresolved": true,
+        "reasons": [
+          "Название события не найдено в заголовке или вводной части"
+        ],
+        "urls": [
+          "https://reg.russiarunning.com/file/88267b25-545f-4994-8598-1c4bc662e769/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_75%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_3%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%9D%D0%9E%D0%92%D0%9E%D0%93%D0%9E%D0%94%D0%9D%D0%98%D0%99.doc/download"
+        ],
+        "first_seen": "2026-12-11T08:33:42.409314+00:00"
+      },
+      "fully_checked": true,
+      "race": "НОВОГОДНИЙ ЗАБЕГ",
+      "reference": {},
+      "latest": {
+        "rr:88267b25-545f-4994-8598-1c4bc662e769": {
+          "sha256": "f610e05085bdfdf63aae568376e7ce541b84014d3ab6985c7731066851197741",
+          "text_sha256": "f8ffda456e1c3e782c9a4b1f4b9a4fac415985c26bb7138c099da724e28eda4f",
+          "title": "| | | Положение о проведении легкоатлетического мероприятия 75 забег «А ПОБЕГАТЬ?» в Перовском сквере, 3 января 2027 года _ Новогодний Статус данного спортивного события Физкультурное мероприятие, контрольный забег. 1 2 Цели и задачи 1. Про",
+          "format": "doc",
+          "validation": "identity_unconfirmed",
+          "reason": "Название события не найдено в заголовке или вводной части",
+          "edition": "f610e05085bdfdf63aae568376e7ce541b84014d3ab6985c7731066851197741",
+          "url": "https://reg.russiarunning.com/file/88267b25-545f-4994-8598-1c4bc662e769/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_75%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_3%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%9D%D0%9E%D0%92%D0%9E%D0%93%D0%9E%D0%94%D0%9D%D0%98%D0%99.doc/download",
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.406
+        }
+      },
+      "last_good": {},
+      "origins": {
+        "russiarunning-commerce-170": {
+          "rr:88267b25-545f-4994-8598-1c4bc662e769": "https://reg.russiarunning.com/file/88267b25-545f-4994-8598-1c4bc662e769/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_75%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_3%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%9D%D0%9E%D0%92%D0%9E%D0%93%D0%9E%D0%94%D0%9D%D0%98%D0%99.doc/download"
+        }
+      },
+      "changes": {
+        "needs_review": [
+          {
+            "url": "https://reg.russiarunning.com/file/88267b25-545f-4994-8598-1c4bc662e769/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_75%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_3%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%9D%D0%9E%D0%92%D0%9E%D0%93%D0%9E%D0%94%D0%9D%D0%98%D0%99.doc/download",
+            "validation": "identity_unconfirmed",
+            "reason": "Название события не найдено в заголовке или вводной части"
+          }
+        ]
+      },
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
+      "day": "2026-12-11",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
+      "dismissed": null,
+      "question": true,
+      "informational": false,
+      "observation_signature": "c22aad9d9134a2855a8a5b3778e6f5fcf1e0fb36a03e04892976a71fca264ee8"
+    },
+    "171": {
+      "executor": {
+        "spent_seconds": 1.258,
+        "unresolved": true,
+        "reasons": [
+          "Название события не найдено в заголовке или вводной части"
+        ],
+        "urls": [
+          "https://reg.russiarunning.com/file/72e14fbd-8d06-4631-a89b-aec6065d84e7/%D0%BF%D0%B5%D0%BB%D1%8C%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D0%B1%D0%BE%D0%BA%202027.docx/download"
+        ],
+        "first_seen": "2026-12-11T08:33:42.409314+00:00"
+      },
+      "fully_checked": true,
+      "race": "Новогодний многодневный забег «Пельменный Кубок»-2 этап город Воткинск",
+      "reference": {},
+      "latest": {
+        "rr:72e14fbd-8d06-4631-a89b-aec6065d84e7": {
+          "sha256": "1a3f43382a6b4f9ef839fc26d66f5b3e592bbb4b5b9bb4a1abf293a9d1f092ed",
+          "text_sha256": "132908d26ca90ca02086c9d76d01def7d69d43a96005f7b9aaf7fba2e7f518d7",
+          "title": "«УТВЕРЖДАЮ» Президент АНО «Оператор спортивных стартов Удмуртии»«УТВЕРЖДАЮ» Министр по физической культуре и спорту Удмуртской Республики _______________И.И. Дмитриев «»2026 г. Д.В. Парахин «»2026 г. ПОЛОЖЕНИЕ О проведении Новогоднего много",
+          "format": "docx",
+          "validation": "identity_unconfirmed",
+          "reason": "Название события не найдено в заголовке или вводной части",
+          "edition": "1a3f43382a6b4f9ef839fc26d66f5b3e592bbb4b5b9bb4a1abf293a9d1f092ed",
+          "url": "https://reg.russiarunning.com/file/72e14fbd-8d06-4631-a89b-aec6065d84e7/%D0%BF%D0%B5%D0%BB%D1%8C%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D0%B1%D0%BE%D0%BA%202027.docx/download",
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.258
+        }
+      },
+      "last_good": {},
+      "origins": {
+        "russiarunning-commerce-171": {
+          "rr:72e14fbd-8d06-4631-a89b-aec6065d84e7": "https://reg.russiarunning.com/file/72e14fbd-8d06-4631-a89b-aec6065d84e7/%D0%BF%D0%B5%D0%BB%D1%8C%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D0%B1%D0%BE%D0%BA%202027.docx/download"
+        }
+      },
+      "changes": {
+        "needs_review": [
+          {
+            "url": "https://reg.russiarunning.com/file/72e14fbd-8d06-4631-a89b-aec6065d84e7/%D0%BF%D0%B5%D0%BB%D1%8C%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D0%B1%D0%BE%D0%BA%202027.docx/download",
+            "validation": "identity_unconfirmed",
+            "reason": "Название события не найдено в заголовке или вводной части"
+          }
+        ]
+      },
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
+      "day": "2026-12-11",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
+      "dismissed": null,
+      "question": true,
+      "informational": false,
+      "observation_signature": "13773ee6b873e28c0612d0e1d98bbd8fa8125291d77f855b0c56c15ddb822f8f"
+    },
+    "173": {
+      "executor": {
+        "spent_seconds": 1.169,
+        "unresolved": true,
+        "reasons": [
+          "Название события не найдено в заголовке или вводной части"
+        ],
+        "urls": [
+          "https://reg.russiarunning.com/file/30f1d2d1-a5ee-438c-af38-ae1b78bff359/%D0%BF%D0%B5%D0%BB%D1%8C%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D0%B1%D0%BE%D0%BA%202027.docx/download"
+        ],
+        "first_seen": "2026-12-11T08:33:42.409314+00:00"
+      },
+      "fully_checked": true,
+      "race": "Новогодний многодневный забег «Пельменный Кубок» -3 этап город Ижевск",
+      "reference": {},
+      "latest": {
+        "rr:30f1d2d1-a5ee-438c-af38-ae1b78bff359": {
+          "sha256": "1a3f43382a6b4f9ef839fc26d66f5b3e592bbb4b5b9bb4a1abf293a9d1f092ed",
+          "text_sha256": "132908d26ca90ca02086c9d76d01def7d69d43a96005f7b9aaf7fba2e7f518d7",
+          "title": "«УТВЕРЖДАЮ» Президент АНО «Оператор спортивных стартов Удмуртии»«УТВЕРЖДАЮ» Министр по физической культуре и спорту Удмуртской Республики _______________И.И. Дмитриев «»2026 г. Д.В. Парахин «»2026 г. ПОЛОЖЕНИЕ О проведении Новогоднего много",
+          "format": "docx",
+          "validation": "identity_unconfirmed",
+          "reason": "Название события не найдено в заголовке или вводной части",
+          "edition": "1a3f43382a6b4f9ef839fc26d66f5b3e592bbb4b5b9bb4a1abf293a9d1f092ed",
+          "url": "https://reg.russiarunning.com/file/30f1d2d1-a5ee-438c-af38-ae1b78bff359/%D0%BF%D0%B5%D0%BB%D1%8C%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D0%B1%D0%BE%D0%BA%202027.docx/download",
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.169
+        }
+      },
+      "last_good": {},
+      "origins": {
+        "russiarunning-commerce-173": {
+          "rr:30f1d2d1-a5ee-438c-af38-ae1b78bff359": "https://reg.russiarunning.com/file/30f1d2d1-a5ee-438c-af38-ae1b78bff359/%D0%BF%D0%B5%D0%BB%D1%8C%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D0%B1%D0%BE%D0%BA%202027.docx/download"
+        }
+      },
+      "changes": {
+        "needs_review": [
+          {
+            "url": "https://reg.russiarunning.com/file/30f1d2d1-a5ee-438c-af38-ae1b78bff359/%D0%BF%D0%B5%D0%BB%D1%8C%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D0%B1%D0%BE%D0%BA%202027.docx/download",
+            "validation": "identity_unconfirmed",
+            "reason": "Название события не найдено в заголовке или вводной части"
+          }
+        ]
+      },
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
+      "day": "2026-12-11",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
+      "dismissed": null,
+      "question": true,
+      "informational": false,
+      "observation_signature": "4f04c69fb43ad977340c3671af5ce9d3bb3a076f81b6fdb720c88b95143675d6"
+    },
+    "174": {
+      "executor": {
+        "spent_seconds": 1.885,
+        "unresolved": true,
+        "reasons": [
+          "Название события не найдено в заголовке или вводной части"
+        ],
+        "urls": [
+          "https://reg.russiarunning.com/file/c769c470-87db-46dd-b2ec-1968884598d7/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%AD%D1%81%D1%82%D0%B0%D1%84%D0%B5%D1%82%D0%B0%20%D0%BF%D0%BE%D0%BA%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D0%B9%202027.pdf/download"
+        ],
+        "first_seen": "2026-12-11T08:33:42.409314+00:00"
+      },
+      "fully_checked": true,
+      "race": "О-трейл ЭСТАФЕТА ПОКОЛЕНИЙ 2027",
+      "reference": {},
+      "latest": {
+        "rr:c769c470-87db-46dd-b2ec-1968884598d7": {
+          "sha256": "95bbe4e7ed022bff065be3f69249ed5518b4e6317eac463e621bfd67f3b64bbd",
+          "text_sha256": "3d95f53378c274dce33b80ede925396e7ed2d62c7c6453919f99874d76394094",
+          "title": "«Утверждаю» Президент Региональной физкультурно-спортивной общественной организации «Федерация спортивного ориентирования Ставропольского края» Д. А. Харченко « » _ 2026 год ПОЛОЖЕНИЕ O-TRAIL Эстафета поколений 1. Место и сроки проведения С",
+          "format": "pdf",
+          "pages": 3,
+          "extracted_pages": 3,
+          "validation": "identity_unconfirmed",
+          "reason": "Название события не найдено в заголовке или вводной части",
+          "edition": "95bbe4e7ed022bff065be3f69249ed5518b4e6317eac463e621bfd67f3b64bbd",
+          "url": "https://reg.russiarunning.com/file/c769c470-87db-46dd-b2ec-1968884598d7/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%AD%D1%81%D1%82%D0%B0%D1%84%D0%B5%D1%82%D0%B0%20%D0%BF%D0%BE%D0%BA%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D0%B9%202027.pdf/download",
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.885
+        }
+      },
+      "last_good": {},
+      "origins": {
+        "russiarunning-commerce-174": {
+          "rr:c769c470-87db-46dd-b2ec-1968884598d7": "https://reg.russiarunning.com/file/c769c470-87db-46dd-b2ec-1968884598d7/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%AD%D1%81%D1%82%D0%B0%D1%84%D0%B5%D1%82%D0%B0%20%D0%BF%D0%BE%D0%BA%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D0%B9%202027.pdf/download"
+        }
+      },
+      "changes": {
+        "needs_review": [
+          {
+            "url": "https://reg.russiarunning.com/file/c769c470-87db-46dd-b2ec-1968884598d7/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%AD%D1%81%D1%82%D0%B0%D1%84%D0%B5%D1%82%D0%B0%20%D0%BF%D0%BE%D0%BA%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D0%B9%202027.pdf/download",
+            "validation": "identity_unconfirmed",
+            "reason": "Название события не найдено в заголовке или вводной части"
+          }
+        ]
+      },
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
+      "day": "2026-12-11",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
+      "dismissed": null,
+      "question": true,
+      "informational": false,
+      "observation_signature": "33e59e08808deff0453b2d6c620fb53b8a642a470def9d8c11ea7dd229db604c"
+    },
+    "175": {
+      "executor": {
+        "spent_seconds": 1.017,
+        "unresolved": true,
+        "reasons": [
+          "Название события не найдено в заголовке или вводной части"
+        ],
+        "urls": [
+          "https://reg.russiarunning.com/file/eafda08c-636b-4e37-b05f-e9b24d70dc66/%D0%90%D1%80%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%202027.docx/download"
+        ],
+        "first_seen": "2026-12-11T08:33:42.409314+00:00"
+      },
+      "fully_checked": true,
+      "race": " АРКТИЧЕСКИЙ МАРАФОН",
+      "reference": {},
+      "latest": {
+        "rr:eafda08c-636b-4e37-b05f-e9b24d70dc66": {
+          "sha256": "62dfddf350fecfa6d8a124194d5fa06bd4a6ab21751c2c78cdc843370b2e8d04",
+          "text_sha256": "b0dbc212bc0bd7ee0f31ecede1fdb411089ff6244224d65adeeaee6f77d4fa17",
+          "title": "УТВЕРЖДАЮ Министр спорта Архангельской области ____________ А.Г. Щелоков «_____» ____________ 2026 г. УТВЕРЖДАЮ Глава городского округа «Город Архангельск» __________ Д.А. Морев «_____» ____________ 2026 г. УТВЕРЖДАЮ Руководитель научного ц",
+          "format": "docx",
+          "validation": "identity_unconfirmed",
+          "reason": "Название события не найдено в заголовке или вводной части",
+          "edition": "62dfddf350fecfa6d8a124194d5fa06bd4a6ab21751c2c78cdc843370b2e8d04",
+          "url": "https://reg.russiarunning.com/file/eafda08c-636b-4e37-b05f-e9b24d70dc66/%D0%90%D1%80%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%202027.docx/download",
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.017
+        }
+      },
+      "last_good": {},
+      "origins": {
+        "russiarunning-commerce-175": {
+          "rr:eafda08c-636b-4e37-b05f-e9b24d70dc66": "https://reg.russiarunning.com/file/eafda08c-636b-4e37-b05f-e9b24d70dc66/%D0%90%D1%80%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%202027.docx/download"
+        }
+      },
+      "changes": {
+        "needs_review": [
+          {
+            "url": "https://reg.russiarunning.com/file/eafda08c-636b-4e37-b05f-e9b24d70dc66/%D0%90%D1%80%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%202027.docx/download",
+            "validation": "identity_unconfirmed",
+            "reason": "Название события не найдено в заголовке или вводной части"
+          }
+        ]
+      },
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
+      "day": "2026-12-11",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
+      "dismissed": null,
+      "question": true,
+      "informational": false,
+      "observation_signature": "a642dbc3d8a3bc0508e67aa7e32a17a0ae99d4c5f7f802fe11c4f91b83f297e3"
+    },
+    "176": {
+      "executor": {
+        "spent_seconds": 0,
+        "unresolved": false,
+        "reasons": []
+      },
+      "fully_checked": true,
+      "race": "ДЕВОЧКИ БЕГУТ",
+      "reference": {
+        "rr:c43bf9bf-b9f9-49b0-adf8-194e2af52c9f": {
+          "sha256": "92c27e84d230e10e674ae7795ec289a6292d6fe02ce23bf342b42dd21da573bc",
+          "text_sha256": "7c59826e60a84f8cd9fb69ce21a663491e6543fea4be1b46193638ea13e213a1",
+          "title": "| | | Положение о проведении легкоатлетического мероприятия 143 забег «А ПОБЕГАТЬ?» в Перовском сквере, 7 марта 2027 года _ Девочки бегут Статус данного спортивного события Физкультурное мероприятие, контрольный забег. 1 2 Цели и задачи 1. ",
+          "format": "doc",
+          "validation": "valid",
+          "season": 2027,
+          "reason": "Название и сезон подтверждены по содержимому",
+          "edition": "92c27e84d230e10e674ae7795ec289a6292d6fe02ce23bf342b42dd21da573bc",
+          "url": "https://reg.russiarunning.com/file/c43bf9bf-b9f9-49b0-adf8-194e2af52c9f/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_143%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_7%20%D0%BC%D0%B0%D1%80%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%94%D0%95%D0%92%D0%9E%D0%A7%D0%9A%D0%98%20%D0%91%D0%95%D0%93%D0%A3%D0%A2.doc/download",
+          "facts": {
+            "fields": [
+              {
+                "field": "km",
+                "subject": "5 км (с 12 лет)",
+                "observed": 5.0,
+                "baseline": 5,
+                "decision": "unchanged",
+                "evidence": "- В забеге на 5 км допускаются участники с 12 лет.",
+                "slot_id": 3,
+                "slot_km": 5,
+                "slot_audience": "adult",
+                "fragment": "- В забеге на 5 км допускаются участники с 12 лет."
+              },
+              {
+                "field": "km",
+                "subject": "10 км (с 16 лет)",
+                "observed": 10.0,
+                "baseline": 10,
+                "decision": "unchanged",
+                "evidence": "- В забеге на 10 км допускаются участники с 16 лет.",
+                "slot_id": 1,
+                "slot_km": 10,
+                "slot_audience": "adult",
+                "fragment": "- В забеге на 10 км допускаются участники с 16 лет."
+              },
+              {
+                "field": "km",
+                "subject": "Полумарафон (с 18 лет)",
+                "observed": 21.1,
+                "baseline": 21.1,
+                "decision": "unchanged",
+                "evidence": "- В забеге на 21,1 км допускаются участники с 18 лет.",
+                "slot_id": 2,
+                "slot_km": 21.1,
+                "slot_audience": "adult",
+                "fragment": "- В забеге на 21,1 км допускаются участники с 18 лет."
+              }
+            ],
+            "issues": [],
+            "extractor": "explicit-lines-v1"
+          },
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.134
+        }
+      },
+      "latest": {
+        "rr:c43bf9bf-b9f9-49b0-adf8-194e2af52c9f": {
+          "sha256": "92c27e84d230e10e674ae7795ec289a6292d6fe02ce23bf342b42dd21da573bc",
+          "text_sha256": "7c59826e60a84f8cd9fb69ce21a663491e6543fea4be1b46193638ea13e213a1",
+          "title": "| | | Положение о проведении легкоатлетического мероприятия 143 забег «А ПОБЕГАТЬ?» в Перовском сквере, 7 марта 2027 года _ Девочки бегут Статус данного спортивного события Физкультурное мероприятие, контрольный забег. 1 2 Цели и задачи 1. ",
+          "format": "doc",
+          "validation": "valid",
+          "season": 2027,
+          "reason": "Название и сезон подтверждены по содержимому",
+          "edition": "92c27e84d230e10e674ae7795ec289a6292d6fe02ce23bf342b42dd21da573bc",
+          "url": "https://reg.russiarunning.com/file/c43bf9bf-b9f9-49b0-adf8-194e2af52c9f/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_143%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_7%20%D0%BC%D0%B0%D1%80%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%94%D0%95%D0%92%D0%9E%D0%A7%D0%9A%D0%98%20%D0%91%D0%95%D0%93%D0%A3%D0%A2.doc/download",
+          "facts": {
+            "fields": [
+              {
+                "field": "km",
+                "subject": "5 км (с 12 лет)",
+                "observed": 5.0,
+                "baseline": 5,
+                "decision": "unchanged",
+                "evidence": "- В забеге на 5 км допускаются участники с 12 лет.",
+                "slot_id": 3,
+                "slot_km": 5,
+                "slot_audience": "adult",
+                "fragment": "- В забеге на 5 км допускаются участники с 12 лет."
+              },
+              {
+                "field": "km",
+                "subject": "10 км (с 16 лет)",
+                "observed": 10.0,
+                "baseline": 10,
+                "decision": "unchanged",
+                "evidence": "- В забеге на 10 км допускаются участники с 16 лет.",
+                "slot_id": 1,
+                "slot_km": 10,
+                "slot_audience": "adult",
+                "fragment": "- В забеге на 10 км допускаются участники с 16 лет."
+              },
+              {
+                "field": "km",
+                "subject": "Полумарафон (с 18 лет)",
+                "observed": 21.1,
+                "baseline": 21.1,
+                "decision": "unchanged",
+                "evidence": "- В забеге на 21,1 км допускаются участники с 18 лет.",
+                "slot_id": 2,
+                "slot_km": 21.1,
+                "slot_audience": "adult",
+                "fragment": "- В забеге на 21,1 км допускаются участники с 18 лет."
+              }
+            ],
+            "issues": [],
+            "extractor": "explicit-lines-v1"
+          },
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.134
+        }
+      },
+      "last_good": {
+        "rr:c43bf9bf-b9f9-49b0-adf8-194e2af52c9f": {
+          "sha256": "92c27e84d230e10e674ae7795ec289a6292d6fe02ce23bf342b42dd21da573bc",
+          "text_sha256": "7c59826e60a84f8cd9fb69ce21a663491e6543fea4be1b46193638ea13e213a1",
+          "title": "| | | Положение о проведении легкоатлетического мероприятия 143 забег «А ПОБЕГАТЬ?» в Перовском сквере, 7 марта 2027 года _ Девочки бегут Статус данного спортивного события Физкультурное мероприятие, контрольный забег. 1 2 Цели и задачи 1. ",
+          "format": "doc",
+          "validation": "valid",
+          "season": 2027,
+          "reason": "Название и сезон подтверждены по содержимому",
+          "edition": "92c27e84d230e10e674ae7795ec289a6292d6fe02ce23bf342b42dd21da573bc",
+          "url": "https://reg.russiarunning.com/file/c43bf9bf-b9f9-49b0-adf8-194e2af52c9f/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_143%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_7%20%D0%BC%D0%B0%D1%80%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%94%D0%95%D0%92%D0%9E%D0%A7%D0%9A%D0%98%20%D0%91%D0%95%D0%93%D0%A3%D0%A2.doc/download",
+          "facts": {
+            "fields": [
+              {
+                "field": "km",
+                "subject": "5 км (с 12 лет)",
+                "observed": 5.0,
+                "baseline": 5,
+                "decision": "unchanged",
+                "evidence": "- В забеге на 5 км допускаются участники с 12 лет.",
+                "slot_id": 3,
+                "slot_km": 5,
+                "slot_audience": "adult",
+                "fragment": "- В забеге на 5 км допускаются участники с 12 лет."
+              },
+              {
+                "field": "km",
+                "subject": "10 км (с 16 лет)",
+                "observed": 10.0,
+                "baseline": 10,
+                "decision": "unchanged",
+                "evidence": "- В забеге на 10 км допускаются участники с 16 лет.",
+                "slot_id": 1,
+                "slot_km": 10,
+                "slot_audience": "adult",
+                "fragment": "- В забеге на 10 км допускаются участники с 16 лет."
+              },
+              {
+                "field": "km",
+                "subject": "Полумарафон (с 18 лет)",
+                "observed": 21.1,
+                "baseline": 21.1,
+                "decision": "unchanged",
+                "evidence": "- В забеге на 21,1 км допускаются участники с 18 лет.",
+                "slot_id": 2,
+                "slot_km": 21.1,
+                "slot_audience": "adult",
+                "fragment": "- В забеге на 21,1 км допускаются участники с 18 лет."
+              }
+            ],
+            "issues": [],
+            "extractor": "explicit-lines-v1"
+          },
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.134
+        }
+      },
+      "origins": {
+        "russiarunning-commerce-176": {
+          "rr:c43bf9bf-b9f9-49b0-adf8-194e2af52c9f": "https://reg.russiarunning.com/file/c43bf9bf-b9f9-49b0-adf8-194e2af52c9f/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_143%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_7%20%D0%BC%D0%B0%D1%80%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%94%D0%95%D0%92%D0%9E%D0%A7%D0%9A%D0%98%20%D0%91%D0%95%D0%93%D0%A3%D0%A2.doc/download"
+        }
+      },
+      "changes": {},
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
+      "day": "2026-12-11",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
+      "dismissed": null,
+      "question": false,
+      "informational": false,
+      "observation_signature": "81820ddd1910bcc34f51d0075f7c6bb0b4d838841dd1e4b0ac9a401950a0b508"
+    },
+    "177": {
+      "executor": {
+        "spent_seconds": 0,
+        "unresolved": false,
+        "reasons": []
+      },
+      "fully_checked": true,
+      "race": "ДЕВОЧКИ СНОВА БЕГУТ",
+      "reference": {
+        "rr:9da59b12-41bd-4040-92a1-308264a09373": {
+          "sha256": "37493e08bd56cab8954ea95a046ab438c6698e7007db9203739faeba0404d38f",
+          "text_sha256": "a5b9938d545dc63e3854a0aca8d9d90087dd40151e7b6784ddbdb9eb13f30272",
+          "title": "| | | Положение о проведении легкоатлетического мероприятия 144 забег «А ПОБЕГАТЬ?» в Перовском сквере, 8 марта 2027 года _ Девочки снова бегут Статус данного спортивного события Физкультурное мероприятие, контрольный забег. 1 2 Цели и зада",
+          "format": "doc",
+          "validation": "valid",
+          "season": 2027,
+          "reason": "Название и сезон подтверждены по содержимому",
+          "edition": "37493e08bd56cab8954ea95a046ab438c6698e7007db9203739faeba0404d38f",
+          "url": "https://reg.russiarunning.com/file/9da59b12-41bd-4040-92a1-308264a09373/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_144%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_8%20%D0%BC%D0%B0%D1%80%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%94%D0%B5%D0%B2%D0%BE%D1%87%D0%BA%D0%B8%20%D1%81%D0%BD%D0%BE%D0%B2%D0%B0%20%D0%B1%D0%B5%D0%B3%D1%83%D1%82.doc/download",
+          "facts": {
+            "fields": [
+              {
+                "field": "km",
+                "subject": "5 км (с 12 лет)",
+                "observed": 5.0,
+                "baseline": 5,
+                "decision": "unchanged",
+                "evidence": "- В забеге на 5 км допускаются участники с 12 лет.",
+                "slot_id": 3,
+                "slot_km": 5,
+                "slot_audience": "adult",
+                "fragment": "- В забеге на 5 км допускаются участники с 12 лет."
+              },
+              {
+                "field": "km",
+                "subject": "10 км (с 16 лет)",
+                "observed": 10.0,
+                "baseline": 10,
+                "decision": "unchanged",
+                "evidence": "- В забеге на 10 км допускаются участники с 16 лет.",
+                "slot_id": 1,
+                "slot_km": 10,
+                "slot_audience": "adult",
+                "fragment": "- В забеге на 10 км допускаются участники с 16 лет."
+              },
+              {
+                "field": "km",
+                "subject": "Полумарафон (с 18 лет)",
+                "observed": 21.1,
+                "baseline": 21.1,
+                "decision": "unchanged",
+                "evidence": "- В забеге на 21,1 км допускаются участники с 18 лет.",
+                "slot_id": 2,
+                "slot_km": 21.1,
+                "slot_audience": "adult",
+                "fragment": "- В забеге на 21,1 км допускаются участники с 18 лет."
+              }
+            ],
+            "issues": [],
+            "extractor": "explicit-lines-v1"
+          },
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.071
+        }
+      },
+      "latest": {
+        "rr:9da59b12-41bd-4040-92a1-308264a09373": {
+          "sha256": "37493e08bd56cab8954ea95a046ab438c6698e7007db9203739faeba0404d38f",
+          "text_sha256": "a5b9938d545dc63e3854a0aca8d9d90087dd40151e7b6784ddbdb9eb13f30272",
+          "title": "| | | Положение о проведении легкоатлетического мероприятия 144 забег «А ПОБЕГАТЬ?» в Перовском сквере, 8 марта 2027 года _ Девочки снова бегут Статус данного спортивного события Физкультурное мероприятие, контрольный забег. 1 2 Цели и зада",
+          "format": "doc",
+          "validation": "valid",
+          "season": 2027,
+          "reason": "Название и сезон подтверждены по содержимому",
+          "edition": "37493e08bd56cab8954ea95a046ab438c6698e7007db9203739faeba0404d38f",
+          "url": "https://reg.russiarunning.com/file/9da59b12-41bd-4040-92a1-308264a09373/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_144%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_8%20%D0%BC%D0%B0%D1%80%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%94%D0%B5%D0%B2%D0%BE%D1%87%D0%BA%D0%B8%20%D1%81%D0%BD%D0%BE%D0%B2%D0%B0%20%D0%B1%D0%B5%D0%B3%D1%83%D1%82.doc/download",
+          "facts": {
+            "fields": [
+              {
+                "field": "km",
+                "subject": "5 км (с 12 лет)",
+                "observed": 5.0,
+                "baseline": 5,
+                "decision": "unchanged",
+                "evidence": "- В забеге на 5 км допускаются участники с 12 лет.",
+                "slot_id": 3,
+                "slot_km": 5,
+                "slot_audience": "adult",
+                "fragment": "- В забеге на 5 км допускаются участники с 12 лет."
+              },
+              {
+                "field": "km",
+                "subject": "10 км (с 16 лет)",
+                "observed": 10.0,
+                "baseline": 10,
+                "decision": "unchanged",
+                "evidence": "- В забеге на 10 км допускаются участники с 16 лет.",
+                "slot_id": 1,
+                "slot_km": 10,
+                "slot_audience": "adult",
+                "fragment": "- В забеге на 10 км допускаются участники с 16 лет."
+              },
+              {
+                "field": "km",
+                "subject": "Полумарафон (с 18 лет)",
+                "observed": 21.1,
+                "baseline": 21.1,
+                "decision": "unchanged",
+                "evidence": "- В забеге на 21,1 км допускаются участники с 18 лет.",
+                "slot_id": 2,
+                "slot_km": 21.1,
+                "slot_audience": "adult",
+                "fragment": "- В забеге на 21,1 км допускаются участники с 18 лет."
+              }
+            ],
+            "issues": [],
+            "extractor": "explicit-lines-v1"
+          },
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.071
+        }
+      },
+      "last_good": {
+        "rr:9da59b12-41bd-4040-92a1-308264a09373": {
+          "sha256": "37493e08bd56cab8954ea95a046ab438c6698e7007db9203739faeba0404d38f",
+          "text_sha256": "a5b9938d545dc63e3854a0aca8d9d90087dd40151e7b6784ddbdb9eb13f30272",
+          "title": "| | | Положение о проведении легкоатлетического мероприятия 144 забег «А ПОБЕГАТЬ?» в Перовском сквере, 8 марта 2027 года _ Девочки снова бегут Статус данного спортивного события Физкультурное мероприятие, контрольный забег. 1 2 Цели и зада",
+          "format": "doc",
+          "validation": "valid",
+          "season": 2027,
+          "reason": "Название и сезон подтверждены по содержимому",
+          "edition": "37493e08bd56cab8954ea95a046ab438c6698e7007db9203739faeba0404d38f",
+          "url": "https://reg.russiarunning.com/file/9da59b12-41bd-4040-92a1-308264a09373/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_144%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_8%20%D0%BC%D0%B0%D1%80%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%94%D0%B5%D0%B2%D0%BE%D1%87%D0%BA%D0%B8%20%D1%81%D0%BD%D0%BE%D0%B2%D0%B0%20%D0%B1%D0%B5%D0%B3%D1%83%D1%82.doc/download",
+          "facts": {
+            "fields": [
+              {
+                "field": "km",
+                "subject": "5 км (с 12 лет)",
+                "observed": 5.0,
+                "baseline": 5,
+                "decision": "unchanged",
+                "evidence": "- В забеге на 5 км допускаются участники с 12 лет.",
+                "slot_id": 3,
+                "slot_km": 5,
+                "slot_audience": "adult",
+                "fragment": "- В забеге на 5 км допускаются участники с 12 лет."
+              },
+              {
+                "field": "km",
+                "subject": "10 км (с 16 лет)",
+                "observed": 10.0,
+                "baseline": 10,
+                "decision": "unchanged",
+                "evidence": "- В забеге на 10 км допускаются участники с 16 лет.",
+                "slot_id": 1,
+                "slot_km": 10,
+                "slot_audience": "adult",
+                "fragment": "- В забеге на 10 км допускаются участники с 16 лет."
+              },
+              {
+                "field": "km",
+                "subject": "Полумарафон (с 18 лет)",
+                "observed": 21.1,
+                "baseline": 21.1,
+                "decision": "unchanged",
+                "evidence": "- В забеге на 21,1 км допускаются участники с 18 лет.",
+                "slot_id": 2,
+                "slot_km": 21.1,
+                "slot_audience": "adult",
+                "fragment": "- В забеге на 21,1 км допускаются участники с 18 лет."
+              }
+            ],
+            "issues": [],
+            "extractor": "explicit-lines-v1"
+          },
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.071
+        }
+      },
+      "origins": {
+        "russiarunning-commerce-177": {
+          "rr:9da59b12-41bd-4040-92a1-308264a09373": "https://reg.russiarunning.com/file/9da59b12-41bd-4040-92a1-308264a09373/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_144%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_8%20%D0%BC%D0%B0%D1%80%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%94%D0%B5%D0%B2%D0%BE%D1%87%D0%BA%D0%B8%20%D1%81%D0%BD%D0%BE%D0%B2%D0%B0%20%D0%B1%D0%B5%D0%B3%D1%83%D1%82.doc/download"
+        }
+      },
+      "changes": {},
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
+      "day": "2026-12-11",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
+      "dismissed": null,
+      "question": false,
+      "informational": false,
+      "observation_signature": "cfed1ce96614680d8d07ea637b6af21d2de1e03b81a7d649ca027563171e4267"
+    },
+    "179": {
+      "executor": {
+        "spent_seconds": 1.732,
+        "unresolved": true,
+        "reasons": [
+          "Название события не найдено в заголовке или вводной части"
+        ],
+        "urls": [
+          "https://reg.russiarunning.com/file/7511c571-3b56-4ac6-81c0-739863e17c72/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%AE%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%A1%D0%BB%D0%BE%D0%BD%20%D0%A4%D0%B5%D1%81%D1%82%202027.pdf/download"
+        ],
+        "first_seen": "2026-12-11T08:33:42.409314+00:00"
+      },
+      "fully_checked": true,
+      "race": "ТРЕЙЛФЕСТ ЮЖНЫЙ СЛОН 2027",
+      "reference": {},
+      "latest": {
+        "rr:7511c571-3b56-4ac6-81c0-739863e17c72": {
+          "sha256": "df38ac9a0670a2afcb4b1236bc5f87deea5114097d57128ed6baebf1f113952b",
+          "text_sha256": "01403fb190036d6623deffef6d5beba4d769ffbe6a11fa51f5a31abf2d2991e3",
+          "title": "«Утверждаю» Президент Региональной физкультурно-спортивной общественной организации «Федерация спортивного ориентирования Ставропольского края» Д. А. Харченко « » 2026 год ПОЛОЖЕНИЕ Южный Слон ТрейлФест 1. Место и сроки проведения Ставропол",
+          "format": "pdf",
+          "pages": 5,
+          "extracted_pages": 5,
+          "validation": "identity_unconfirmed",
+          "reason": "Название события не найдено в заголовке или вводной части",
+          "edition": "df38ac9a0670a2afcb4b1236bc5f87deea5114097d57128ed6baebf1f113952b",
+          "url": "https://reg.russiarunning.com/file/7511c571-3b56-4ac6-81c0-739863e17c72/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%AE%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%A1%D0%BB%D0%BE%D0%BD%20%D0%A4%D0%B5%D1%81%D1%82%202027.pdf/download",
+          "checked_at": "2026-12-11T08:33:42.409314+00:00",
+          "work_seconds": 1.732
+        }
+      },
+      "last_good": {},
+      "origins": {
+        "russiarunning-commerce-179": {
+          "rr:7511c571-3b56-4ac6-81c0-739863e17c72": "https://reg.russiarunning.com/file/7511c571-3b56-4ac6-81c0-739863e17c72/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%AE%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%A1%D0%BB%D0%BE%D0%BD%20%D0%A4%D0%B5%D1%81%D1%82%202027.pdf/download"
+        }
+      },
+      "changes": {
+        "needs_review": [
+          {
+            "url": "https://reg.russiarunning.com/file/7511c571-3b56-4ac6-81c0-739863e17c72/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%AE%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%A1%D0%BB%D0%BE%D0%BD%20%D0%A4%D0%B5%D1%81%D1%82%202027.pdf/download",
+            "validation": "identity_unconfirmed",
+            "reason": "Название события не найдено в заголовке или вводной части"
+          }
+        ]
+      },
+      "last_seen": "2026-12-11T08:33:42.409314+00:00",
+      "day": "2026-12-11",
+      "snapshot": "abdae440bb6f96a055bd52c3c0b9e8d2f48a09d14b3a6e9e69e5b13c96e8877d",
+      "dismissed": null,
+      "question": true,
+      "informational": false,
+      "observation_signature": "dcad7c6c7fbe8dade6a2da9927688b7a616b24866428f65a2abdde595a8052b7"
     }
   },
   "history": [
@@ -25621,41 +26473,191 @@
           "error": null
         }
       }
+    },
+    {
+      "race_id": 1,
+      "at": "2026-12-11T08:33:42.409314+00:00",
+      "before": {
+        "https://newyear.sport.mos.ru/documents/polozhenie-pervyy-start-2027.pdf": {
+          "url": "https://newyear.sport.mos.ru/documents/polozhenie-pervyy-start-2027.pdf",
+          "edition": null,
+          "validation": "error",
+          "error": "<urlopen error [Errno -3] Temporary failure in name resolution>"
+        }
+      },
+      "after": {
+        "https://newyear.sport.mos.ru/documents/polozhenie-pervyy-start-2027.pdf": {
+          "url": "https://newyear.sport.mos.ru/documents/polozhenie-pervyy-start-2027.pdf",
+          "edition": "2b99c20b5071f073e59bc990773a2c68019a27a35f14a2bf07f1efc569604f62",
+          "validation": "valid",
+          "error": null
+        }
+      }
+    },
+    {
+      "race_id": 168,
+      "at": "2026-12-11T08:33:42.409314+00:00",
+      "before": {},
+      "after": {
+        "rr:79882c2b-906c-4c6c-9de9-cf417ea52cd7": {
+          "url": "https://reg.russiarunning.com/file/79882c2b-906c-4c6c-9de9-cf417ea52cd7/%D0%BF%D0%B5%D0%BB%D1%8C%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D0%B1%D0%BE%D0%BA%202027.docx/download",
+          "edition": "1a3f43382a6b4f9ef839fc26d66f5b3e592bbb4b5b9bb4a1abf293a9d1f092ed",
+          "validation": "identity_unconfirmed",
+          "error": null
+        }
+      }
+    },
+    {
+      "race_id": 169,
+      "at": "2026-12-11T08:33:42.409314+00:00",
+      "before": {},
+      "after": {
+        "rr:9023a322-f42d-4f3c-844a-44e6ca868152": {
+          "url": "https://reg.russiarunning.com/file/9023a322-f42d-4f3c-844a-44e6ca868152/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%97%D0%B0%D0%B1%D0%B5%D0%B3%202027.doc/download",
+          "edition": "44ea232813996b990517eb7023dec4ff7f715f00286508233797eb06b76532b6",
+          "validation": "valid",
+          "error": null
+        }
+      }
+    },
+    {
+      "race_id": 170,
+      "at": "2026-12-11T08:33:42.409314+00:00",
+      "before": {},
+      "after": {
+        "rr:88267b25-545f-4994-8598-1c4bc662e769": {
+          "url": "https://reg.russiarunning.com/file/88267b25-545f-4994-8598-1c4bc662e769/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_75%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_3%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%9D%D0%9E%D0%92%D0%9E%D0%93%D0%9E%D0%94%D0%9D%D0%98%D0%99.doc/download",
+          "edition": "f610e05085bdfdf63aae568376e7ce541b84014d3ab6985c7731066851197741",
+          "validation": "identity_unconfirmed",
+          "error": null
+        }
+      }
+    },
+    {
+      "race_id": 171,
+      "at": "2026-12-11T08:33:42.409314+00:00",
+      "before": {},
+      "after": {
+        "rr:72e14fbd-8d06-4631-a89b-aec6065d84e7": {
+          "url": "https://reg.russiarunning.com/file/72e14fbd-8d06-4631-a89b-aec6065d84e7/%D0%BF%D0%B5%D0%BB%D1%8C%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D0%B1%D0%BE%D0%BA%202027.docx/download",
+          "edition": "1a3f43382a6b4f9ef839fc26d66f5b3e592bbb4b5b9bb4a1abf293a9d1f092ed",
+          "validation": "identity_unconfirmed",
+          "error": null
+        }
+      }
+    },
+    {
+      "race_id": 173,
+      "at": "2026-12-11T08:33:42.409314+00:00",
+      "before": {},
+      "after": {
+        "rr:30f1d2d1-a5ee-438c-af38-ae1b78bff359": {
+          "url": "https://reg.russiarunning.com/file/30f1d2d1-a5ee-438c-af38-ae1b78bff359/%D0%BF%D0%B5%D0%BB%D1%8C%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D0%B1%D0%BE%D0%BA%202027.docx/download",
+          "edition": "1a3f43382a6b4f9ef839fc26d66f5b3e592bbb4b5b9bb4a1abf293a9d1f092ed",
+          "validation": "identity_unconfirmed",
+          "error": null
+        }
+      }
+    },
+    {
+      "race_id": 174,
+      "at": "2026-12-11T08:33:42.409314+00:00",
+      "before": {},
+      "after": {
+        "rr:c769c470-87db-46dd-b2ec-1968884598d7": {
+          "url": "https://reg.russiarunning.com/file/c769c470-87db-46dd-b2ec-1968884598d7/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%AD%D1%81%D1%82%D0%B0%D1%84%D0%B5%D1%82%D0%B0%20%D0%BF%D0%BE%D0%BA%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D0%B9%202027.pdf/download",
+          "edition": "95bbe4e7ed022bff065be3f69249ed5518b4e6317eac463e621bfd67f3b64bbd",
+          "validation": "identity_unconfirmed",
+          "error": null
+        }
+      }
+    },
+    {
+      "race_id": 175,
+      "at": "2026-12-11T08:33:42.409314+00:00",
+      "before": {},
+      "after": {
+        "rr:eafda08c-636b-4e37-b05f-e9b24d70dc66": {
+          "url": "https://reg.russiarunning.com/file/eafda08c-636b-4e37-b05f-e9b24d70dc66/%D0%90%D1%80%D0%BA%D1%82%D0%B8%D1%87%D0%B5%D1%81%D0%BA%D0%B8%D0%B9%202027.docx/download",
+          "edition": "62dfddf350fecfa6d8a124194d5fa06bd4a6ab21751c2c78cdc843370b2e8d04",
+          "validation": "identity_unconfirmed",
+          "error": null
+        }
+      }
+    },
+    {
+      "race_id": 176,
+      "at": "2026-12-11T08:33:42.409314+00:00",
+      "before": {},
+      "after": {
+        "rr:c43bf9bf-b9f9-49b0-adf8-194e2af52c9f": {
+          "url": "https://reg.russiarunning.com/file/c43bf9bf-b9f9-49b0-adf8-194e2af52c9f/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_143%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_7%20%D0%BC%D0%B0%D1%80%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%94%D0%95%D0%92%D0%9E%D0%A7%D0%9A%D0%98%20%D0%91%D0%95%D0%93%D0%A3%D0%A2.doc/download",
+          "edition": "92c27e84d230e10e674ae7795ec289a6292d6fe02ce23bf342b42dd21da573bc",
+          "validation": "valid",
+          "error": null
+        }
+      }
+    },
+    {
+      "race_id": 177,
+      "at": "2026-12-11T08:33:42.409314+00:00",
+      "before": {},
+      "after": {
+        "rr:9da59b12-41bd-4040-92a1-308264a09373": {
+          "url": "https://reg.russiarunning.com/file/9da59b12-41bd-4040-92a1-308264a09373/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_144%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_8%20%D0%BC%D0%B0%D1%80%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%94%D0%B5%D0%B2%D0%BE%D1%87%D0%BA%D0%B8%20%D1%81%D0%BD%D0%BE%D0%B2%D0%B0%20%D0%B1%D0%B5%D0%B3%D1%83%D1%82.doc/download",
+          "edition": "37493e08bd56cab8954ea95a046ab438c6698e7007db9203739faeba0404d38f",
+          "validation": "valid",
+          "error": null
+        }
+      }
+    },
+    {
+      "race_id": 179,
+      "at": "2026-12-11T08:33:42.409314+00:00",
+      "before": {},
+      "after": {
+        "rr:7511c571-3b56-4ac6-81c0-739863e17c72": {
+          "url": "https://reg.russiarunning.com/file/7511c571-3b56-4ac6-81c0-739863e17c72/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%AE%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%A1%D0%BB%D0%BE%D0%BD%20%D0%A4%D0%B5%D1%81%D1%82%202027.pdf/download",
+          "edition": "df38ac9a0670a2afcb4b1236bc5f87deea5114097d57128ed6baebf1f113952b",
+          "validation": "identity_unconfirmed",
+          "error": null
+        }
+      }
     }
   ],
   "summary": {
-    "documents": 121,
-    "races": 112,
+    "documents": 131,
+    "races": 122,
     "validation": {
-      "error": 5,
-      "valid": 91,
+      "valid": 95,
       "season_unconfirmed": 12,
-      "identity_unconfirmed": 6,
+      "error": 4,
+      "identity_unconfirmed": 13,
       "wrong_season": 6,
       "unreadable_html": 1
     },
     "attempted": 120,
     "diagnostic_errors": 2,
-    "questions": 37,
+    "questions": 43,
     "informational": 21,
-    "deferred": 1,
+    "deferred": 11,
     "schedule": {
       "sources": 10,
-      "unavailable": 0,
-      "dates": 10,
+      "unavailable": 1,
+      "dates": 9,
       "starts": 15,
-      "lengths": 25,
+      "lengths": 21,
       "adult_lineups": 1,
       "bounds": 4,
-      "limits": 16,
+      "limits": 15,
       "issues": 0
     },
     "owner_questions": 0,
-    "executor_pending": 41
+    "executor_pending": 48
   },
   "executor_summary": {
-    "pending": 41,
-    "due": 41,
+    "pending": 48,
+    "due": 48,
     "deferred": 0,
     "owner_questions": 0
   }
