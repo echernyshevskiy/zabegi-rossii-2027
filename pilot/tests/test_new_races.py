@@ -30,6 +30,16 @@ class Admission(unittest.TestCase):
         self.assertEqual(json.loads(out['work/distance_ids.json'])['races']['2'],[1]);self.assertEqual(value({c['name']:detail},change,out['work/races.txt']),change['new'])
         self.assertEqual(len(classify([change],day='2026-12-10',auto_apply='on')['automatic']),1)
 
+    def test_clean_row_without_template_note(self):
+        # Известно — пишем, неизвестно — молчим: без шаблонного примечания, регион по месту, имя без заглавных и года.
+        p=payload();p.update(title='СНЕЖНЫЙ ПОЛУМАРАФОН 2027',organizerName='АНО «ЗИМНИЙ БЕГ»')
+        c=extract(raw(p),ROUTE,n.rules(),NOW)
+        change=n.change(c,2,'2026-12-10',ROUTE,NOW.isoformat());row=change['new']['row'].split('|')
+        self.assertEqual((row[3],row[8],row[12]),('MOS','Снежный полумарафон',''))
+        self.assertEqual(change['race'],row[8])
+        self.assertNotIn('уточня',change['new']['row'])
+        self.assertEqual(n.verify_card(change['new'],2,c)['name'],'СНЕЖНЫЙ ПОЛУМАРАФОН 2027')
+
     def test_explicit_price_only_with_own_currency_and_display_flag(self):
         p=payload();p['races'][0].update(participationPrice=1234,priceCurrency='RUB',showParticipationPrice=True)
         self.assertEqual(extract(raw(p),ROUTE,n.rules(),NOW)['slots'][0]['price'],1234)

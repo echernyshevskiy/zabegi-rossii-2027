@@ -1,0 +1,149 @@
+"""Приведение новой автоматической карточки к виду каталога.
+
+Площадки регистрации отдают название заглавными буквами и с годом, организатора —
+юрлицом, а регион не указывают. Здесь — только детерминированные правила без догадок:
+одинаковая карточка источника всегда даёт одинаковую строку каталога (это проверяет
+``new_races.verify_card``).
+"""
+from functools import lru_cache
+import json
+import re
+from pathlib import Path
+
+PLACE_REGIONS = Path(__file__).with_name('place_regions.json')
+UNKNOWN_REGION = 'RU'
+CYRILLIC = 'А-Яа-яЁё'
+_WORD = re.compile(r'[A-Za-z' + CYRILLIC + r'0-9]+(?:[-’\'][A-Za-z' + CYRILLIC + r'0-9]+)*')
+
+
+def _fold(text):
+    return str(text or '').casefold().replace('ё', 'е')
+
+
+def _contains(text, phrase):
+    """Целое слово или фраза: «Омск» не совпадает с «Томск», «Киров» — с «Кировск»."""
+    pattern = r'(?<![0-9a-zа-я-])' + re.escape(_fold(phrase)) + r'(?![0-9a-zа-я-])'
+    found = re.search(pattern, _fold(text))
+    return found.start() if found else None
+
+
+@lru_cache(maxsize=1)
+def _place_rules():
+    value = json.loads(PLACE_REGIONS.read_text(encoding='utf-8'))
+    if value.get('version') != 1:
+        raise ValueError('Invalid place regions')
+    return value
+
+
+def region_code(place):
+    """Код региона по явному названию региона или города в месте старта, иначе ``RU``."""
+    rules = _place_rules()
+    named = {code for code, names in rules['regions'].items() if any(_contains(place, n) is not None for n in names)}
+    if len(named) == 1:
+        return named.pop()
+    if len(named) > 1:
+        return UNKNOWN_REGION
+    found = []
+    for code, names in rules['cities'].items():
+        for name in names:
+            position = _contains(place, name)
+            if position is not None:
+                found.append((position, -len(name), code))
+    return min(found)[2] if found else UNKNOWN_REGION
+
+
+def _proper_nouns(place):
+    """Слова, которые пишутся с заглавной: города, регионы одним словом и их падежные формы."""
+    rules = _place_rules()
+    names = [n for group in rules['cities'].values() for n in group]
+    names += [n for group in rules['regions'].values() for n in group if ' ' not in n]
+    words = {_fold(w) for n in names for w in _WORD.findall(n)}
+    words.update(_fold(w) for w in _WORD.findall(place or '') if w[:1].isupper() and not w.isupper())
+    stems = {w[:5] for w in words if len(w) >= 6 and not re.search('[a-z]', w)}
+    return words, stems
+
+
+def _proper(word, proper):
+    words, stems = proper
+    folded = _fold(word)
+    return folded in words or (len(folded) >= 6 and folded[:5] in stems)
+
+
+def _is_shouting(text):
+    letters = re.findall('[' + CYRILLIC + ']', text)
+    return len(letters) >= 4 and all(letter.isupper() for letter in letters)
+
+
+SHORT_WORDS = {'и', 'в', 'во', 'на', 'по', 'до', 'за', 'от', 'из', 'к', 'ко', 'с', 'со', 'у', 'о', 'об', 'для', 'при', 'под', 'над', 'без', 'про', 'бег', 'ии', 'км'}
+
+
+def _sentence_case(text, proper, brand=False):
+    """Кириллица заглавными → обычный регистр; латиница (бренды) не трогается.
+
+    В названии-бренде с латиницей («IRONLADY СИРИУС», «МАРИЙ ФОРЕСТ RUN») меняются
+    только названия городов и регионов, остальные слова остаются как у организатора.
+    """
+    result, start = [], True
+    for piece in re.split(r'(\s+)', text):
+        if not piece or piece.isspace():
+            result.append(piece)
+            continue
+        def word(match):
+            nonlocal start
+            value = match.group(0)
+            # Короткие слова без гласных или из 2–3 букв, кроме предлогов, — сокращения: «ФСО», «СК».
+            abbreviation = value.isupper() and (len(value) <= 3 and _fold(value) not in SHORT_WORDS
+                                                or not re.search('[АЕЁИОУЫЭЮЯ]', value))
+            if re.search('[' + CYRILLIC + ']', value) and not re.search('[A-Za-z]', value) and not abbreviation:
+                lower = value.lower()
+                prefix = match.string[:match.start()]
+                if brand:
+                    if _proper(value, proper):
+                        value = lower[:1].upper() + lower[1:]
+                else:
+                    capital = start or _proper(value, proper) or bool(re.search(r'[«"(]$', prefix))
+                    value = lower[:1].upper() + lower[1:] if capital else lower
+            start = False
+            return value
+        piece = _WORD.sub(word, piece)
+        result.append(piece)
+        if re.search(r'[.!?]$', piece):
+            start = True
+    return ''.join(result)
+
+
+def race_name(name, place=''):
+    """Название без года сезона, без повтора города в хвосте и без сплошных заглавных."""
+    text = re.sub(r'\s+', ' ', str(name or '')).strip()
+    original = text
+    text = re.sub(r'\s*[-–—]?\s*\b2027\b\s*(?:г\.?|года?)?', ' ', text)
+    text = re.sub(r'\s+([,.!?»)])', r'\1', text)
+    text = re.sub(r'\s+', ' ', text).strip(' -–—,')
+    city = re.search(r'[\s,–—-]+(?:город|г\.)\s*([' + CYRILLIC + r'][' + CYRILLIC + r'\- ]+)$', text)
+    if city and _contains(place, city.group(1).strip()) is not None:
+        text = text[:city.start()].strip(' -–—,')
+    if _is_shouting(text):
+        brand = bool(re.search(r'\b[A-Z]{2,}\b', text))
+        text = _sentence_case(text, _proper_nouns(place), brand)
+    return text or original
+
+
+_LEGAL = r'(?:АНО\s+ДО|АНО|ООО|ОАО|ПАО|ЗАО|АО|НКО|РОО|МОО|ОО|ГБУ|ГАУ|МБУ|МАУ|МКУ|ФГБУ|ИП)'
+
+
+def organizer_name(name):
+    """Неизвестный реестру организатор: без формы собственности и без сплошных заглавных."""
+    text = re.sub(r'\s+', ' ', str(name or '')).strip()
+    original = text
+    text = re.sub(r'^' + _LEGAL + r'\s+', '', text)
+    text = re.sub(r'\s+' + _LEGAL + r'$', '', text).strip(' ,')
+    if re.fullmatch(r'«[^«»]+»', text):
+        text = text[1:-1]
+    if _is_shouting(text):
+        words = text.split(' ')
+        person = 2 <= len(words) <= 3 and re.search(r'(?:ович|евич|ич|овна|евна|ична|инична)$', _fold(words[-1]))
+        if person:
+            text = ' '.join(w[:1].upper() + w[1:].lower() for w in words)
+        else:
+            text = _sentence_case(text, _proper_nouns(''))
+    return text or original

@@ -39,7 +39,9 @@ def equivalent(card,row,detail=None):
     card_keys={event_identity(card.get(k)) for k in ('source_url','regUrl','site')}-{None}
     urls=[*row[13:],detail.get('regUrl'),detail.get('newRaceSource',{}).get('route',{}).get('url')]
     existing_keys={event_identity(url) for url in urls}-{None}
-    return bool(card_keys & existing_keys) or (race_name_key(card['name'])==race_name_key(row[8]) and location_key(card['place'])==location_key(row[9]))
+    # Название в каталоге очищено (без года, заглавных, хвоста «город …»): сравниваем и исходное, и очищенное.
+    names={race_name_key(card['name']),race_name_key(catalog_name(card))}
+    return bool(card_keys & existing_keys) or (race_name_key(row[8]) in names and location_key(card['place'])==location_key(row[9]))
 
 
 def ensure_new(new,races,details):
@@ -87,9 +89,13 @@ def materialize(card,rid,day,route,*,owner=False,identity_version=2):
         if any(c in value for c in '|\r\n'):raise ValueError('Unsafe catalogue cell')
         return value
     from work.organizer_data import OrganizerRegistry
-    org=' / '.join(e['name'] for e in OrganizerRegistry.load().resolve(card.get('organizer','')))
-    columns=[str(rid),first[5:],last[5:] if first!=last else '', 'RU','','',card['kind'],'C',card['name'],card['place'],org,'',
-             'Покрытие и точка старта уточняются у организатора.',card['source_url'],card['site']]
+    from pilot.new_race_cleanup import organizer_name,region_code
+    # Известный реестру организатор — его короткое имя; неизвестный — без формы собственности и заглавных.
+    org=' / '.join(e['name'] if not e['id'].startswith('name:') else organizer_name(e['name'])
+                   for e in OrganizerRegistry.load().resolve(card.get('organizer','')))
+    # Примечание не пишем: «известно — пишем, неизвестно — молчим». Регион — только по явному названию в месте.
+    columns=[str(rid),first[5:],last[5:] if first!=last else '',region_code(card['place']),'','',card['kind'],'C',catalog_name(card),card['place'],org,'',
+             '',card['source_url'],card['site']]
     slots=[]
     for sid,source in enumerate(card['slots'],1):
         slot={k:deepcopy(v) for k,v in source.items() if k not in ('code','audience')}
@@ -105,11 +111,15 @@ def materialize(card,rid,day,route,*,owner=False,identity_version=2):
     if detail['state']!='unknown':detail['registrationCheck']=dict(on=day,state=detail['state'],url=card['source_url'])
     return dict(row='|'.join(cell(c) for c in columns),detail=detail,distance_ids=list(range(1,len(slots)+1)))
 
+def catalog_name(card):
+    from pilot.new_race_cleanup import race_name
+    return race_name(card['name'],card['place'])
+
 def change(card,rid,day,route,checked_at,*,owner=False):
     card=canonical_card(card)
     new=materialize(card,rid,day,route,owner=owner)
     proof=dict(source='new-race-'+str(rid),rank=card['source_rank'],url=card['source_url'],checked_at=checked_at,value=new,decision='candidate')
-    return dict(source_card=deepcopy(card),policy_version=2,race=card['name'],race_id=rid,slot_id=None,subject='event',field='race_addition',old=None,new=new,
+    return dict(source_card=deepcopy(card),policy_version=2,race=catalog_name(card),race_id=rid,slot_id=None,subject='event',field='race_addition',old=None,new=new,
                 start=card['dates'][0],end=card['dates'][1],evidence=[proof],selected=proof,tier_a=card['provider'] in rules()['tier_a_providers'])
 
 def verify_card(new,rid,card,*,owner=False):
@@ -156,7 +166,7 @@ def update(queue,previous,races,details,*,fetch=request,now=None):
         matches=[r for r in existing if equivalent(card,r,details.get(r[8],{}))]
         if matches:entry.update(disposition='closed',reason='Старт уже есть в календаре');continue
         if any(equivalent(card,rows(c['new']['row'])[0],c['new']['detail']) for c in changes):entry.update(disposition='closed',reason='Повтор той же карточки');continue
-        if card['name'] in details:entry.update(disposition='weekly',reason='Название занято: нужна точная привязка');continue
+        if catalog_name(card) in details:entry.update(disposition='weekly',reason='Название занято: нужна точная привязка');continue
         if allowed(card,config) and len(changes)<config['max_additions_per_run']:
             try:proposed=change(card,rid+1,day,routes[key],stamp)
             except ValueError as error:
@@ -201,7 +211,7 @@ def prepare():
     write_executor(folder,preview['executor'])
     selected={c['race'] for c in preview['automatic'] if c['field']=='race_addition'}
     for entry in state['entries'].values():
-        if entry.get('disposition')=='automatic' and entry.get('card',{}).get('name') not in selected:entry.update(disposition='weekly',reason='Автоприменение выключено или партия отложена')
+        if entry.get('disposition')=='automatic' and (not entry.get('card') or catalog_name(entry['card']) not in selected):entry.update(disposition='weekly',reason='Автоприменение выключено или партия отложена')
     from collections import Counter
     state['counts']=dict(Counter(e['disposition'] for e in state['entries'].values()))
     auto['current']='';(folder/'auto-key.txt').unlink(missing_ok=True)
