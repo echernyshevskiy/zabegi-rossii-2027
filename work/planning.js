@@ -2,7 +2,7 @@ const registrationStates={open:'Регистрация открыта',soldout:'
 const quickFilters=new Set();
 let activeFilters=new Map();
 let filterOrder=[];
-const quickLabels={mine:'Мои забеги',registration:'Регистрация открыта',
+const quickLabels={mine:'Мои забеги',registration:'Регистрация открыта',backyard:'Бэкъярд',relay:'Эстафета',million:'Города-миллионники',
   weekend:'В выходные',supportPoint:'Есть наша точка поддержки',teamWant:'Хотят наши атлеты',teamRun:'Бегут наши атлеты'};
 // Civil offsets for the regions in this edition.
 const raceUtcOffsets={
@@ -94,8 +94,22 @@ function includesWeekend(race) {
 function quickMatches(race) {
   if (quickFilters.has('registration')&&registrationPresentation(race).state!=='open') return false;
   if (quickFilters.has('mine')&&!raceIsSaved(race)) return false;
+  if (quickFilters.has('backyard')&&!isBackyard(race)) return false;
+  if (quickFilters.has('relay')&&!isRelay(race)) return false;
+  if (quickFilters.has('million')&&!inMillionCity(race)) return false;
   if (quickFilters.has('supportPoint')&&!supportPointMatches(race)) return false;
   return (!quickFilters.has('weekend')||includesWeekend(race))&&matchesTeamFilters(race);
+}
+function isRelay(race) {
+  const text=[race.name,...raceOptions(race).map(option=>option.name||'')].join(' ');
+  return /эстафет|relay/i.test(text);
+}
+// Города с населением больше миллиона: ищем название города в месте старта как отдельное слово.
+const millionCities=['Москва','Санкт-Петербург','Новосибирск','Екатеринбург','Казань','Красноярск','Нижний Новгород',
+  'Челябинск','Уфа','Самара','Ростов-на-Дону','Краснодар','Омск','Воронеж','Пермь','Волгоград'];
+const millionPattern=new RegExp('(^|[^а-яё-])('+millionCities.map(name=>name.toLocaleLowerCase('ru')).join('|')+')($|[^а-яё-])');
+function inMillionCity(race) {
+  return millionPattern.test((race.place||'').toLocaleLowerCase('ru'));
 }
 function hasSupportPoint(race) {
   return teamConfig?raceSupportPoints(race).length>0:raceHasSupportPoint(race)||Boolean(race.detail?.slots?.some(option=>option.supportPoint===true));
@@ -484,8 +498,18 @@ function fieldFreshnessElement(race) {
 function ascentLabel(option) {
   return option?.ascent===undefined?'':(option.ascentLowerBound?'≥ ':'+')+nf.format(option.ascent)+' м';
 }
+// Порядок дистанций в карточке: взрослые по возрастанию, затем парные и прочие варианты, затем детские.
+function courseGroup(option) {
+  if (option.audience==='kids') return 2;
+  return /парн|эстафет|команд|relay|team|дуэт|duo|скандинав|ходьб|каникросс|с собак/i.test(option.name||'')?1:0;
+}
+function orderedCourses(slots) {
+  return slots.map((option,index)=>({option,index})).sort((a,b)=>courseGroup(a.option)-courseGroup(b.option)||
+    (a.option.km??Infinity)-(b.option.km??Infinity)||a.index-b.index).map(({option})=>option);
+}
 function courseDetails(race,slots) {
   if (!slots.length) return null;
+  slots=orderedCourses(slots);
   const metrics=[
     ['Взнос',option=>option.price===undefined?'':showPrice(option.price)],
     ['Старт',slotSchedule],
@@ -569,12 +593,13 @@ function racePlanning(race,slots) {
   const team=teamRaceSummary(race);
   if (team) wrapper.append(team);
   const registration=make('div',{class:'reg-summary'});
-  const {state,className,label,scheduleNote,reminderDate,check}=registrationPresentation(race);
-  const checked=check?make('span',{class:'registration-date'},'Проверено '):null;
+  const {state,upcoming,className,label,scheduleNote,reminderDate,check}=registrationPresentation(race);
+  const checked=check?make('span',{class:'registration-date'},'Актуальность на '):null;
   if (checked) {
     checked.append(make('time',{datetime:check.on},dateLabel(check.on,true)));
   }
-  registration.append(make('h3',{class:className},label));
+  // «Статус регистрации уточняется» не показываем: важно только, когда регистрация откроется.
+  if (state!=='unknown'||upcoming) registration.append(make('h3',{class:className},label));
   if (scheduleNote) registration.append(make('span',{class:'as-of'},scheduleNote));
   if (info.deadline&&state!=='closed') {
     const timeZone=raceUtcOffsets[race.region]==='+03:00'?'мск':'по местному времени';
@@ -608,7 +633,6 @@ function racePlanning(race,slots) {
   }
   if (actions.childElementCount) wrapper.append(actions);
   wrapper.append(courseDetails(race,slots)||calendarControls(race));
-  wrapper.append(make('p',{class:'race-disclaimer'},'Информация о забеге ознакомительная и обновляется нерегулярно, поэтому её лучше уточнять на сайте организатора.'));
   if (race.note) wrapper.append(make('p',{class:'race-note'},race.note));
   const trip=logistics(info,race.site);
   if (trip) wrapper.append(trip);
@@ -617,6 +641,7 @@ function racePlanning(race,slots) {
   if (terrainSource&&terrainSource!==regulation?.href&&![race.site,info.regUrl,info.profile].includes(terrainSource)) links.append(link(terrainSource,'Описание трассы'));
   if (info.dataUrl&&info.dataUrl!==regulation?.href&&![race.site,info.regUrl,info.profile].includes(info.dataUrl)) links.append(link(info.dataUrl,'Дистанции и условия'));
   if (links.childElementCount) wrapper.append(links);
+  wrapper.append(make('p',{class:'race-disclaimer'},'Информация о забеге ознакомительная и обновляется нерегулярно, поэтому её лучше уточнять на сайте организатора.'));
   return wrapper;
 }
 

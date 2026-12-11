@@ -18,3 +18,4 @@
 .contact-inner>button {margin-top:16px;min-height:44px}
 .contact-form :focus-visible,.contact-inner>button:focus-visible {outline:2px solid var(--ink);outline-offset:3px}
 @media(max-width:650px){.contact-form fieldset{grid-template-columns:1fr}.contact-inner{padding-block:26px}.contact-inner h2{font-size:1.5rem}}
+.contact-fallback {margin-top:14px}

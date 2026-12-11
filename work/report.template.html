@@ -73,11 +73,14 @@ __INTER_LICENSE__
 </details>
 <select id="month" aria-label="Месяц"><option value="">Месяц</option></select>
 <select id="distance" aria-label="Дистанция"><option value="">Дистанция</option><option value="short">До 5 км</option><option value="five">5–9,99 км</option><option value="ten">10–19,99 км</option><option value="half">20–29,99 км</option><option value="long">30–42,99 км</option><option value="ultra">От 43 км</option><option value="unknown">Нет точного списка</option></select>
-<button type="button" class="plain-button" id="toggle-filters" aria-controls="kind organizer-filter quick-registration quick-weekend quick-support-point quick-team-run" aria-expanded="false">Ещё фильтры</button>
+<button type="button" class="plain-button" id="toggle-filters" aria-controls="kind organizer-filter quick-registration quick-weekend quick-backyard quick-relay quick-million quick-support-point quick-team-run" aria-expanded="false">Ещё фильтры</button>
 <button type="reset" class="plain-button" id="reset">Сбросить</button>
 <span class="filter-break" aria-hidden="true"></span>
 <button class="plain-button quick-filter filter-extra" type="button" id="quick-registration" data-filter="registration" aria-describedby="registration-check" aria-pressed="false">Регистрация открыта</button>
 <button class="plain-button quick-filter filter-extra" type="button" id="quick-weekend" data-filter="weekend" aria-pressed="false">В выходные</button>
+<button class="plain-button quick-filter filter-extra" type="button" id="quick-backyard" data-filter="backyard" aria-pressed="false">Бэкъярд</button>
+<button class="plain-button quick-filter filter-extra" type="button" id="quick-relay" data-filter="relay" aria-pressed="false">Эстафета</button>
+<button class="plain-button quick-filter filter-extra" type="button" id="quick-million" data-filter="million" aria-pressed="false">Города-миллионники</button>
 </form>
 <div class="result-bar">
   <p id="filter-results" class="sr-only" role="status"></p>
@@ -658,7 +661,7 @@ function placeLabel(race) {
   if (!region||/уточняется/i.test(region)||lower.includes(region.toLocaleLowerCase('ru'))) return place||region;
   return place?place+', '+region:region;
 }
-function isBackyard(race) {return /backyard|бэкъярд|бекъярд/i.test(race.name);}
+function isBackyard(race) {return /backyard|бэкъярд|бекъярд/i.test([race.name,race.note||'',...(race.detail?.slots||[]).map(slot=>slot.name||'')].join(' '));}
 function raceRow(race) {
   const item=make('article',{class:'race'});
   const detailId='race-detail-'+race.id;
