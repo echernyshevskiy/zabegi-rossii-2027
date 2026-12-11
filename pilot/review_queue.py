@@ -287,7 +287,7 @@ def field_observations(report, baselines, configured, verified_documents):
             decision = 'ignored' if reason else field['decision']
             if (decision == 'observed_only' and field_name not in ('slot_start', 'km', 'ascent_m', 'price_rub')) or (
                     decision == 'review' and field_name == 'slot_start' and field['baseline'] is None
-                    and value.endswith(' 00:00') and role_rank(field_name, source.key) < 2):
+                    and isinstance(value,str) and value.endswith(' 00:00') and role_rank(field_name, source.key) < 2):
                 continue
             yield key, {'category': 'change', 'race_id': race['id'], 'race': name, 'field': field_name,
                         'start': race['dates'][0], 'subject': subject, 'current': field['baseline'],
