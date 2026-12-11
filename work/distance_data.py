@@ -93,7 +93,7 @@ def previous_registry(work, ref=None):
 
 def race_catalog(records):
     def distance_name(slot):
-        return slot.get('name') or f'{slot["km"]:g}'.replace('.', ',') + ' км'
+        return slot.get('label') or slot.get('name') or f'{slot["km"]:g}'.replace('.', ',') + ' км'
     return {'version': 1, 'races': [
         {'id': r['id'], 'name': r['name'], 'distances': [
             {'id': s['id'], 'name': distance_name(s)} for s in r.get('detail', {}).get('slots', [])

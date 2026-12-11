@@ -2,7 +2,7 @@ import csv
 import unittest
 from pathlib import Path
 
-from pilot.new_race_cleanup import organizer_name, race_name, region_code
+from pilot.new_race_cleanup import course_label, organizer_name, race_name, region_code
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -65,6 +65,33 @@ class NameTest(unittest.TestCase):
         self.assertEqual(organizer_name('ФСО СК'), 'ФСО СК')
         self.assertEqual(organizer_name('ООО «Камнеград Нижний Новгород»'), 'Камнеград Нижний Новгород')
         self.assertEqual(organizer_name('Running Heroes Russia'), 'Running Heroes Russia')
+
+
+class CourseLabelTest(unittest.TestCase):
+    def test_noise_is_removed(self):
+        cases = [
+            ('10км. Нажмите «Пробежать трассу» — крест покажет', 10, False, '10 км'),
+            ('Детский забег 1км. Кросс «Еловка» — бег по живописным маршрутам', 1, True, '1 км'),
+            ('12км', 12, False, '12 км'),
+            ('Забег 15 км (18+)', 15, False, '15 км (18+)'),
+            ('Детский забег 800 метров (13-15 лет)', 0.8, True, '800 м (13–15 лет)'),
+            ('500 метров, мальчики', 0.5, True, '500 м, мальчики'),
+            ('21 километр', 21, False, '21 км'),
+            ('СТАЯ 42.2 км (жен.+жен.+муж.+муж.)', 42, False, 'Стая 42,2 км (жен.+жен.+муж.+муж.)'),
+            ('Эстафета одного участника OMR + ФУТБОЛКА', 15, False, 'Эстафета одного участника OMR + футболка · 15 км'),
+        ]
+        for name, km, kids, label in cases:
+            self.assertEqual(course_label(name, km, kids), label, name)
+
+    def test_name_without_distance_gets_length(self):
+        self.assertEqual(course_label('ЛЬДИНА', 10), 'Льдина · 10 км')
+        self.assertEqual(course_label('M', 10), 'M · 10 км')
+        self.assertEqual(course_label('Детский трейл', 0.5, True), 'Детский трейл · 500 м')
+
+    def test_clean_names_stay(self):
+        for name in ('5 км', '10 км (с 16 лет)', 'Полумарафон (с 18 лет)', 'Индивидуальная гонка 7 км + футболка'):
+            self.assertEqual(course_label(name, 5), name)
+            self.assertEqual(course_label(course_label(name, 5), 5), course_label(name, 5))
 
 
 if __name__ == '__main__':
