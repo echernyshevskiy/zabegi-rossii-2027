@@ -136,7 +136,6 @@ function renderTeamState(state) {
   get('team-shortlist-note').hidden=!state.awaiting;
   get('team-shortlist-note').textContent=state.awaiting?'Пока вы ожидаете одобрения, отметки сохраняются на этом устройстве. После одобрения можно перенести их в команду.':'';
   get('team-logout').hidden=!state.hasKey;
-  for (const help of document.querySelectorAll('#team-account .team-help')) help.hidden=!state.hasKey;
   get('team-privacy').hidden=!state.intro;
   const message=state.cached?'Общие отметки обновляются…':state.phase==='unavailable'?'Общие отметки временно недоступны':'';
   status.textContent=[state.accessError,state.syncError,message,!state.persistent&&state.hasKey?

@@ -13,10 +13,6 @@
 .active-filters{margin-top:7px}
 .filter-chip{display:inline-flex;align-items:center;gap:6px;background:var(--trail-tint);border:1px solid #aebd9e;border-radius:5px;color:var(--ink);min-height:30px;padding:3px 6px;font-size:.76rem}
 .filter-chip svg{width:12px;height:12px;stroke:currentColor;stroke-width:1.8}
-.team-help{margin-block:8px 12px;max-width:74ch}
-.team-help summary{cursor:pointer;min-height:44px;align-content:center;color:var(--trail);font-weight:600}
-.team-help p{margin-top:8px;line-height:1.5}
-.team-help a{overflow-wrap:anywhere}
 .small-status:empty{display:none}
 .small-status{margin-top:6px}
 .team-cover{flex-wrap:wrap}
@@ -248,3 +244,6 @@
 .team-diag textarea{width:100%;box-sizing:border-box;font-size:.85rem;margin-top:12px;color:var(--ink);background:var(--white);border:1px solid var(--line)}
 .team-diag :is(button,select,input,textarea,.team-diag-scroll):focus-visible{outline:2px solid var(--trail);outline-offset:3px}
 .team-diag td:nth-child(2){white-space:normal;min-width:100px;max-width:150px}
+#team-my-link{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+#team-my-link .chevron{flex:none;width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .15s ease}
+#team-my-link[aria-expanded=true] .chevron{transform:rotate(180deg)}
