@@ -22,6 +22,27 @@ class ReviewQueueChecks(unittest.TestCase):
     def update(self, *sources, previous=None, decisions=None):
         return update_queue({'sources': sources}, self.baselines, previous or {}, decisions or {})
 
+    def test_unbound_missing_start_time_does_not_abort_other_observations(self):
+        # programme-8 in the first live main run after PR151: a child-course
+        # clause has no clock and cannot be bound to a permanent course ID.
+        source=self.sources['programme-8'];race=self.baselines[source.race]
+        missing=dict(make_field('slot_start',None,None,'Время не опубликовано','Детский · 1 км'),
+                     slot_code='storm20271km',slot_km=1,slot_relay=False,slot_audience='kids')
+        slot=race['slots'][0];old=race['dates'][0]+' '+slot.get('time','10:00')
+        valid=dict(make_field('slot_start',race['dates'][0]+' 10:05',old,'Явное время','contract'),
+                   slot_id=slot['id'],slot_km=slot['km'])
+        result=self.source(source.key,missing,valid)
+        from pilot.review_queue import field_observations
+        observations=dict(field_observations(dict(sources=[result]),self.baselines,self.sources,set()))
+        absent=next(item for key,item in observations.items() if key.endswith(':storm20271km'))
+        self.assertIsNone(absent['observations'][0]['value'])
+        self.assertEqual(absent['observations'][0]['decision'],'review')
+        self.assertIsNotNone(absent['observations'][0]['identity_error'])
+        good=observations[f"{race['id']}:slot_start:course-{slot['id']}"]
+        self.assertEqual(good['observations'][0]['value'],valid['observed'])
+        queue,_=self.update(result)
+        self.assertTrue(any(item['proposed']==valid['observed'] for item in queue['entries'].values()))
+
     def test_repeat_keeps_one_entry_and_new_value_reopens_dismissal(self):
         name = 'Рождественский полумарафон'
         old = self.baselines[name]['dates']
