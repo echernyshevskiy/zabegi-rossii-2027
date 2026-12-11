@@ -18,6 +18,21 @@ def slot_by_id(race,sid):
     return matches[0] if len(matches)==1 else None
 
 
+def catalogue_matches(slot,expected,race):
+    """Compare metadata guards after ID lookup, using the catalogue's day default.
+
+    An omitted course day and an explicit event-start day are the same value.
+    A different explicit day remains an identity mismatch; no ID is inferred.
+    """
+    for key,value in expected.items():
+        actual=slot.get(key)
+        if key=='date':
+            if actual is None:actual=race['dates'][0]
+            if value is None:value=race['dates'][0]
+        if actual!=value:return False
+    return True
+
+
 def field_slot(field,race):
     slot=slot_by_id(race,field.get('slot_id'))
     if slot is None or field.get('mapping_changed') or field.get('identity_error'):return None
@@ -44,7 +59,7 @@ def bind_result(result,race):
         rule=rules.get('inventory',{}).get(row['code'])
         if row.get('catalog_id') is None and rule:
             slot=slot_by_id(race,rule['id'])
-            if slot and all(slot.get(k)==v for k,v in rule['catalogue'].items()) and all(row.get(k)==v for k,v in rule['observed'].items()):row['catalog_id']=slot['id']
+            if slot and catalogue_matches(slot,rule['catalogue'],race) and all(row.get(k)==v for k,v in rule['observed'].items()):row['catalog_id']=slot['id']
         for code in [row['code'],*[v['code'] for v in row.get('variants',[])]]:
             native.setdefault(code,set()).add(row.get('catalog_id') if not row.get('mapping_changed') else None)
     for field in result.get('fields',[]):
@@ -55,7 +70,7 @@ def bind_result(result,race):
         rule=rules.get('fields',{}).get(field['field']+'|'+str(selector))
         if sid is None and rule:
             slot=slot_by_id(race,rule['id'])
-            if slot and all(slot.get(k)==v for k,v in rule['catalogue'].items()) and field.get('slot_km')==slot['km']:sid=slot['id']
+            if slot and catalogue_matches(slot,rule['catalogue'],race) and field.get('slot_km')==slot['km']:sid=slot['id']
         if sid is None and code:
             candidates=[s for s in race.get('slots',[]) if s.get('sourceBinding',{}).get('source')==result.get('source') and s.get('sourceBinding',{}).get('url')==result.get('url') and s.get('sourceBinding',{}).get('code')==code]
             if len(candidates)==1:sid=candidates[0]['id']
@@ -82,7 +97,7 @@ def reviewed_slot(race,field,selector):
         rule=entry.get('fields',{}).get(field+'|'+str(selector))
         if rule:
             slot=slot_by_id(race,rule['id'])
-            if slot and all(slot.get(k)==v for k,v in rule['catalogue'].items()):candidates.append(slot)
+            if slot and catalogue_matches(slot,rule['catalogue'],race):candidates.append(slot)
     ids={s['id'] for s in candidates}
     return candidates[0] if len(ids)==1 else None
 
@@ -101,7 +116,7 @@ def bind_inventory(field,race):
             rule=entry.get('inventory',{}).get(row['code'])
             if not rule:continue
             slot=slot_by_id(race,rule['id'])
-            if slot and all(slot.get(k)==v for k,v in rule['catalogue'].items()) and all(row.get(k)==v for k,v in rule['observed'].items()):ids.add(slot['id'])
+            if slot and catalogue_matches(slot,rule['catalogue'],race) and all(row.get(k)==v for k,v in rule['observed'].items()):ids.add(slot['id'])
         if len(ids)==1:row['catalog_id']=ids.pop()
     return field
 
@@ -115,7 +130,7 @@ def canonical_key(key,baselines):
     if not rule:return key
     race=next((r for r in baselines.values() if r['id']==rule['race_id']),None)
     slot=slot_by_id(race,rule['id']) if race else None
-    return rule['target'] if slot and all(slot.get(k)==v for k,v in rule['catalogue'].items()) else key
+    return rule['target'] if slot and catalogue_matches(slot,rule['catalogue'],race) else key
 
 
 def native_slot_id(race,code):
@@ -124,5 +139,5 @@ def native_slot_id(race,code):
         for rule in entry.get('inventory',{}).values():
             if code not in {v['code'] for v in rule['observed'].get('variants',[])}:continue
             slot=slot_by_id(race,rule['id'])
-            if slot and all(slot.get(k)==v for k,v in rule['catalogue'].items()):ids.add(slot['id'])
+            if slot and catalogue_matches(slot,rule['catalogue'],race):ids.add(slot['id'])
     return next(iter(ids)) if len(ids)==1 else None
