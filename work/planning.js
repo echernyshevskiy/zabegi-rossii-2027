@@ -102,7 +102,7 @@ function quickMatches(race) {
   return (!quickFilters.has('weekend')||includesWeekend(race))&&matchesTeamFilters(race);
 }
 function isRelay(race) {
-  const text=[race.name,...raceOptions(race).map(option=>option.name||'')].join(' ');
+  const text=[race.name,...raceOptions(race).map(option=>[option.name,option.label].filter(Boolean).join(' '))].join(' ');
   return /эстафет|relay/i.test(text);
 }
 // Города с населением больше миллиона: ищем название города в месте старта как отдельное слово.
@@ -425,8 +425,10 @@ function slotSchedule(option) {
     ? dateText({start:option.date,end:option.end}) : dateLabel(option.date)) : '';
   return [date,option.time].filter(Boolean).join(', ');
 }
+// optionName — ключ календарных событий, его не меняем; label — очищенное название для показа.
 function optionName(option) {return option.name||distanceLabel(option.km);}
 function optionLabel(option) {
+  if (option.label) return option.nominalKm===undefined||option.nominalKm===option.km?option.label:option.label+' · '+distanceLabel(option.km);
   const name=optionName(option);
   if (option.nominalKm===undefined||option.nominalKm===option.km) return name;
   return option.name

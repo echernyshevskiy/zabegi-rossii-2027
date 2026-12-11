@@ -147,3 +147,37 @@ def organizer_name(name):
         else:
             text = _sentence_case(text, _proper_nouns(''))
     return text or original
+
+
+_UNIT = re.compile(r'(\d+(?:[.,]\d+)?)\s*(км|километр(?:а|ов)?|метр(?:а|ов)?|м)(?![а-яё])', re.I)
+_TAIL = re.compile(r'^(.*?\d\s*(?:км|м|метр\w*|километр\w*))\.\s+\S.*$', re.I)
+
+
+def _km_text(km):
+    return f'{round(km * 1000):d} м' if km < 1 else f'{km:g}'.replace('.', ',') + ' км'
+
+
+def course_label(name, km, kids=False):
+    """Название дистанции для показа на сайте.
+
+    Исходное `name` остаётся ключом: по нему автоматика узнаёт дистанцию на площадке,
+    а календарь — уже выгруженные события. Здесь только убираем шум: рекламный хвост
+    после дистанции, «12км» → «12 км», «500 метров» → «500 м», заглавные, «Забег 5 км»
+    → «5 км», а у названия без числа дописываем длину («Льдина · 10 км»).
+    """
+    text = ' '.join(str(name or '').split())
+    if not text:
+        return ''
+    if tail := _TAIL.match(text):
+        text = tail.group(1)
+    text = _UNIT.sub(lambda m: m.group(1).replace('.', ',') + ' ' +
+                     ('км' if m.group(2).lower().startswith(('км', 'кило')) else 'м'), text)
+    text = re.sub(r'(?<=\d)\.(?=\d)', ',', text)
+    text = re.sub(r'(?<=\d)-(?=\d)', '–', text)
+    text = re.sub(r'^Забег\s+(?=\d)', '', text)
+    if kids:  # детские стоят под подзаголовком «Детские старты»
+        text = re.sub(r'^Детский забег\s+(?=\d)', '', text)
+    text = re.sub(r'\b[А-ЯЁ]{4,}\b', lambda m: m.group(0).capitalize() if m.start() == 0 else m.group(0).lower(), text)
+    if not re.search(r'\d', text):
+        text += ' · ' + _km_text(km)
+    return text

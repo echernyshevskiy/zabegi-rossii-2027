@@ -89,7 +89,7 @@ def materialize(card,rid,day,route,*,owner=False,identity_version=2):
         if any(c in value for c in '|\r\n'):raise ValueError('Unsafe catalogue cell')
         return value
     from work.organizer_data import OrganizerRegistry
-    from pilot.new_race_cleanup import organizer_name,region_code
+    from pilot.new_race_cleanup import course_label,organizer_name,region_code
     # Известный реестру организатор — его короткое имя; неизвестный — без формы собственности и заглавных.
     org=' / '.join(e['name'] if not e['id'].startswith('name:') else organizer_name(e['name'])
                    for e in OrganizerRegistry.load().resolve(card.get('organizer','')))
@@ -101,6 +101,9 @@ def materialize(card,rid,day,route,*,owner=False,identity_version=2):
         slot={k:deepcopy(v) for k,v in source.items() if k not in ('code','audience')}
         slot.update(id=sid,legacyKeys=[[slot['km'],slot['name']]],sourceBinding=dict(source='new-race-'+str(rid),url=card['source_url'],code=source['code']))
         if source['audience']=='kids':slot['audience']='kids'
+        # name — ключ для автоматики и календаря; на сайте показываем очищенный label.
+        label=course_label(slot['name'],slot['km'],kids=source['audience']=='kids')
+        if label!=slot['name']:slot['label']=label
         slots.append(slot)
     if len({(s['km'],s['name']) for s in slots})!=len(slots):raise ValueError('Ambiguous legacy course identity')
     detail=dict(slots=slots,state=card['state'],regUrl=card['regUrl'],addedOn=day,newUntil=(date.fromisoformat(day)+timedelta(days=config['new_label_days'])).isoformat(),
