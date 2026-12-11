@@ -109,7 +109,10 @@ function teamRaceSummary(race) {
   if (teamReadState.cached) section.append(make('p',{class:'subtle'},'Обновляется…'));
   const named=teamReadState.me&&(activity.want.members||activity.run.members);
   if (!named) {
-    const text=[want?'хотят '+athleteCount(want):'',run?'купили слот '+run:''].filter(Boolean).join(', ');
+    // «Хочет 1 атлет», «хотят 3 атлета»; «купил слот 1 атлет», «купили слот 5 атлетов».
+    const single=n=>n%10===1&&n%100!==11;
+    const text=[want?(single(want)?'хочет ':'хотят ')+athleteCount(want):'',
+      run?(single(run)?'купил слот ':'купили слот ')+athleteCount(run):''].filter(Boolean).join(', ');
     section.append(make('p',{class:'team-group'},text[0].toUpperCase()+text.slice(1)));
     return section;
   }

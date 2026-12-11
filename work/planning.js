@@ -560,9 +560,21 @@ function courseDetails(race,slots) {
   wrapper.append(table);
   return wrapper;
 }
+// Неуверенные фразы («уточняется», «уточняйте у организатора», «не опубликовано») не показываем:
+// общее предупреждение внизу карточки уже просит сверяться с организатором. Если известно — пишем, если нет — молчим.
+const uncertainText=/уточня|уточнит|уточнен|не опубликован|не объявлен|пока не известн|неизвестн/i;
+function confidentText(text) {
+  if (!text) return '';
+  const kept=String(text).split(/(?<=[.!?])\s+/).map(sentence=>{
+    const parts=sentence.split(/;\s+/).filter(part=>!uncertainText.test(part));
+    return parts.length?parts.join('; '):'';
+  }).filter(Boolean).map(sentence=>/[.!?…»)]$/.test(sentence)?sentence:sentence+'.');
+  const result=kept.join(' ');
+  return result?result[0].toLocaleUpperCase('ru')+result.slice(1):'';
+}
 function logistics(info,site) {
   const items=[['Трасса',info.terrain],['Точка старта',info.startPoint],['Выдача номера',info.bib],
-    ['Как добраться',info.transfer],['Допуск и экипировка',info.gear]].filter(([,value])=>value);
+    ['Как добраться',info.transfer],['Допуск и экипировка',info.gear]].map(([label,value])=>[label,confidentText(value)]).filter(([,value])=>value);
   const profile=info.profile!==site&&info.profile;
   if (!items.length&&!profile) return null;
   const section=make('section',{class:'logistics','aria-label':'О забеге'});
@@ -611,7 +623,8 @@ function racePlanning(race,slots) {
   if (raceHasSupportPoint(race)) wrapper.append(supportBadge('course-support-point','Наша точка поддержки для всего забега'));
   const support=supportDetails(race);
   if (support) wrapper.append(support);
-  if (info.registrationNote) wrapper.append(make('p',{class:'subtle'},info.registrationNote));
+  const registrationNote=confidentText(info.registrationNote);
+  if (registrationNote) wrapper.append(make('p',{class:'subtle'},registrationNote));
   const actions=make('div',{class:'race-actions'});
   const regulation=regulationLink(race);
   if (info.regUrl&&info.cancelled!==true&&(state==='open'||info.regUrl!==race.site)) {
@@ -633,7 +646,8 @@ function racePlanning(race,slots) {
   }
   if (actions.childElementCount) wrapper.append(actions);
   wrapper.append(courseDetails(race,slots)||calendarControls(race));
-  if (race.note) wrapper.append(make('p',{class:'race-note'},race.note));
+  const note=confidentText(race.note);
+  if (note) wrapper.append(make('p',{class:'race-note'},note));
   const trip=logistics(info,race.site);
   if (trip) wrapper.append(trip);
   const links=make('div',{class:'links'});

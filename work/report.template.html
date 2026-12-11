@@ -656,7 +656,7 @@ function drawRaceTeamMark(race,button,cell=null) {
   button.title=team;
 }
 function placeLabel(race) {
-  const place=race.place||'',region=names[race.region]||'';
+  const place=(race.place||'').split(/,\s*/).filter(part=>!/уточня/i.test(part)).join(', '),region=names[race.region]||'';
   const lower=place.toLocaleLowerCase('ru');
   if (!region||/уточняется/i.test(region)||lower.includes(region.toLocaleLowerCase('ru'))) return place||region;
   return place?place+', '+region:region;
@@ -690,12 +690,13 @@ function raceRow(race) {
     tail.append(make('span',{'aria-hidden':'true'},last),site);
     name.append(tail);
   } else name.append(make('span',{'aria-hidden':'true'},race.name));
-  title.append(name,make('span',{class:'race-org'},race.org||'Организатор уточняется'));
+  title.append(name);
+  if (race.org) title.append(make('span',{class:'race-org'},race.org));
   if (race.detail?.cancelled) title.append(make('span',{class:'as-of race-cancelled'},'Старт отменён'));
   if (hasSupportPoint(race)) title.append(supportBadge('race-support-point'));
   const place=make('span',{class:'cell-place'},placeLabel(race));
   const km=make('div',{class:'cell-distance'});
-  km.append(make('span',{class:'type '+colors[race.kind]},kinds[race.kind]));
+  if (race.kind!=='U') km.append(make('span',{class:'type '+colors[race.kind]},kinds[race.kind]));
   const options=raceOptions(race);
   if (isBackyard(race)) km.append(make('span',{class:'race-format'},'Бэкъярд'));
   else if (race.km.length) {
