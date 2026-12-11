@@ -1,0 +1,26 @@
+name: Check live site
+
+# Ежедневная проверка опубликованного сайта, даже если ничего не выкладывалось:
+# страница открывается, файлы на месте, список стартов отрисован, имён частных лиц нет.
+# После каждой выкладки то же самое делает задача live-check в «Publish calendar».
+on:
+  schedule:
+    - cron: '37 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+      - name: Check the published site
+        run: python work/check_live_site.py "https://${GITHUB_REPOSITORY_OWNER}.github.io/${GITHUB_REPOSITORY#*/}/" --wait 120

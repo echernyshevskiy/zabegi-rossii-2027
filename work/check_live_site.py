@@ -1,0 +1,172 @@
+"""Проверка опубликованного сайта после выкладки.
+
+Сайт считается исправным, если:
+- главная отдаёт ровно ту страницу, что собрала публикация (сверка по SHA-256) — значит выкладка дошла и не застряла в кэше;
+- все файлы оформления, кода и данных, на которые ссылаются страницы, открываются;
+- в опубликованных файлах нет имён частных лиц (организаторов-физлиц);
+- в настоящем браузере список стартов отрисовывается целиком.
+
+Запуск: python work/check_live_site.py https://…/ --index-sha … --races 196
+Без хеша проверяется текущее содержимое сайта (удобно вручную).
+"""
+import argparse
+import hashlib
+import json
+import os
+import re
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+import urllib.request
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'work'))
+from organizer_data import is_person, label  # noqa: E402
+
+DATA_FILES = ('races.json', 'organizer-statistics.json', 'proposal-publications.json')
+RACE_ITEM = re.compile(r'<(?:article|li|div)\b[^>]*\bclass="race(?:\s[^"]*)?"')
+
+
+def fetch(url, attempts=3, pause=5):
+    sep = '&' if '?' in url else '?'
+    for attempt in range(attempts):
+        try:
+            request = urllib.request.Request(f'{url}{sep}live-check={time.time_ns()}',
+                                             headers={'User-Agent': 'zabegi-live-check', 'Cache-Control': 'no-cache'})
+            with urllib.request.urlopen(request, timeout=60) as response:
+                return response.status, response.read()
+        except Exception as error:  # сеть или 404 — повторяем, потом сообщаем
+            last = error
+            time.sleep(pause * (attempt + 1))
+    return getattr(last, 'code', None) or 0, b''
+
+
+def private_surnames():
+    """Фамилии частных лиц из исходных данных — их не должно быть на сайте."""
+    names = set()
+    for line in (ROOT / 'work/races.txt').read_text(encoding='utf-8-sig').splitlines():
+        cols = line.split('|')
+        if len(cols) > 10 and not line.startswith('#'):
+            names.update(part.strip() for part in re.split(r'[;,]', cols[10]) if part.strip())
+    details = json.loads((ROOT / 'work/race_details.json').read_text(encoding='utf-8-sig'))
+    names.update(d['organizer'] for d in details.values() if isinstance(d.get('organizer'), str))
+    registry = json.loads((ROOT / 'work/organizers.json').read_text(encoding='utf-8-sig'))
+    names.update(registry.get('private_people', []))
+    for org in registry.get('organizers', []):
+        names.update(a for a in org.get('aliases', []) if isinstance(a, str))
+    surnames = set()
+    for name in names:
+        if name in registry.get('private_people', []) or is_person(name):
+            words = [w for w in label(name).split() if w != 'ИП']
+            # «Фамилия Имя Отчество» — фамилия первая; «Имя Фамилия» — последняя.
+            if words:
+                surnames.add(words[0] if len(words) >= 3 else words[-1])
+    return sorted(surnames)
+
+
+def browser():
+    for name in ('google-chrome', 'chromium', 'chromium-browser', 'chrome'):
+        if path := shutil.which(name):
+            return path
+    for path in (os.environ.get('CHROME_PATH', ''), r'C:\Program Files\Google\Chrome\Application\chrome.exe'):
+        if path and Path(path).exists():
+            return path
+    return None
+
+
+def rendered_races(url):
+    chrome = browser()
+    if not chrome:
+        return None, 'браузер не найден'
+    with tempfile.TemporaryDirectory() as profile:
+        result = subprocess.run([chrome, '--headless=new', '--disable-gpu', '--no-sandbox', f'--user-data-dir={profile}',
+                                 '--virtual-time-budget=30000', '--dump-dom', f'{url}?live-check={time.time_ns()}'],
+                                capture_output=True, timeout=180)
+    dom = result.stdout.decode('utf-8', 'replace')
+    start = dom.find('id="races"')
+    return (len(RACE_ITEM.findall(dom[start:])) if start >= 0 else 0), ''
+
+
+def check(base, *, index_sha=None, races=None, wait=600, render=True):
+    base = base.rstrip('/') + '/'
+    problems, notes = [], []
+    pages = {'': index_sha}
+    bodies = {}
+    deadline = time.time() + wait
+    for page, expected in pages.items():
+        while True:
+            status, body = fetch(base + page)
+            digest = hashlib.sha256(body).hexdigest()
+            if status == 200 and (not expected or digest == expected):
+                bodies[page] = body
+                break
+            if time.time() > deadline:
+                problems.append(f'{base + page}: ответ {status}, '
+                                + ('страница не совпадает с собранной (выкладка не дошла или застряла в кэше)'
+                                   if status == 200 else 'страница не открылась'))
+                break
+            time.sleep(20)
+    files = {}
+    for page, body in bodies.items():
+        html = body.decode('utf-8', 'replace')
+        refs = sorted(set(re.findall(r'(?:src|href)="(assets/[^"#?]+)"', html)))
+        if not any(r.endswith('.js') for r in refs) or not any(r.endswith('.css') for r in refs):
+            problems.append(f'{base + page}: на странице нет ссылки на код или оформление')
+        for ref in refs + list(DATA_FILES):
+            status, content = fetch(base + page + ref)
+            if status != 200 or not content:
+                problems.append(f'{base + page + ref}: ответ {status}, файл пустой или не открылся')
+            files[page + ref] = content
+            if ref.endswith('.json') and content:
+                try:
+                    json.loads(content)
+                except ValueError:
+                    problems.append(f'{base + page + ref}: данные повреждены (не читаются как JSON)')
+        files[page or 'index.html'] = body
+    live_races = None
+    if content := files.get('races.json'):
+        try:
+            live_races = len(json.loads(content)['races'])
+        except (ValueError, KeyError, TypeError):
+            pass
+    if races is not None and live_races != races:
+        problems.append(f'races.json: стартов {live_races}, а собрано {races}')
+    leaks = sorted({f'{surname} — {name}' for surname in private_surnames()
+                    for name, content in files.items() if surname.encode() in content})
+    problems += [f'Имя частного лица на сайте: {leak}' for leak in leaks]
+    expected_cards = races if races is not None else live_races
+    for page in bodies if render else ():
+        count, why = rendered_races(base + page)
+        if count is None:
+            notes.append(f'{base + page}: отрисовка не проверена — {why}')
+        elif not count or (expected_cards and count != expected_cards):
+            problems.append(f'{base + page}: в браузере показано стартов {count}, ожидалось {expected_cards}')
+        else:
+            notes.append(f'{base + page}: в браузере показано стартов {count}')
+    return problems, notes
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('url')
+    parser.add_argument('--index-sha')
+    parser.add_argument('--races', type=int)
+    parser.add_argument('--wait', type=int, default=600, help='сколько секунд ждать, пока выкладка дойдёт')
+    args = parser.parse_args()
+    problems, notes = check(args.url, index_sha=args.index_sha, races=args.races, wait=args.wait)
+    lines = ['## Проверка живого сайта', '']
+    lines += [f'- {n}' for n in notes]
+    lines += ['', '**Сайт в порядке.**'] if not problems else ['', '**Найдены проблемы:**'] + [f'- {p}' for p in problems]
+    text = '\n'.join(lines) + '\n'
+    print(text)
+    if summary := os.environ.get('GITHUB_STEP_SUMMARY'):
+        with open(summary, 'a', encoding='utf-8') as handle:
+            handle.write(text)
+    return 1 if problems else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())
