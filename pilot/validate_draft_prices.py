@@ -41,7 +41,7 @@ def validate_price_dates(report, changes, baselines):
             continue  # Manual source review / an already expired historical price.
         fields = [f for _,f in observed.get((race, km), []) if f.get('slot_id') == sid
                   and f.get('tariff_verified') and f.get('valid_through') == until and f['observed'] == price]
-        if len(fields) != 1 or validate(report, [(race, km, price)], baselines):
+        if len(fields) != 1 or validate(report, [(race, sid, km, price)], baselines):
             failures.append(f'{race} · #{sid} · priceUntil={until}')
     return failures
 
@@ -55,21 +55,39 @@ def changed_prices(before, after):
             if old and 'price' in slot and old.get('price') != slot['price']:
                 if old['km'] != slot['km']:
                     raise ValueError(f'{race}: distance and price changed together; editorial review required')
-                changes.append((race, slot['km'], slot['price']))
+                changes.append((race, slot['id'], slot['km'], slot['price']))
     return changes
 
 
 def validate(report, changes, baselines):
     observed = price_observations(report, baselines)
     failures = []
-    for race, km, expected in changes:
+    for change in changes:
+        if len(change) == 4:
+            race, sid, km, expected = change
+        else:
+            # Historical callers without an ID remain valid only for a unique length.
+            race, km, expected = change
+            sid = None
+        same_length = [s for s in baselines[race]['slots'] if s['km'] == km]
+        bound = [s for s in same_length if sid is None or s['id'] == sid]
+        label = f'{race} · #{sid} · {km:g} км · {expected} ₽'
+        if len(bound) != 1:
+            failures.append(label)
+            continue
+        sid = bound[0]['id']
         from pilot.autopilot_validation import confirms
-        if confirms(report,baselines,race,'price_rub',expected,km=km):continue
-        fields = [field for _, field in observed.get((race, km), [])]
+        if confirms(report,baselines,race,'price_rub',expected,sid=sid):continue
+        # Unbound legacy evidence must never stand in for another same-length ticket.
+        if len(same_length) != 1:
+            failures.append(label)
+            continue
+        fields = [field for _, field in observed.get((race, km), [])
+                  if field.get('slot_id') in (None, sid)]
         if (len(fields) != 1 or fields[0]['decision'] not in ('candidate', 'unchanged', 'observed_only')
                 or fields[0]['observed'] != expected
                 or not tariff_allows_price(report, race, km, expected, baselines)):
-            failures.append(f'{race} · {km:g} км · {expected} ₽')
+            failures.append(label)
     return failures
 
 
@@ -92,7 +110,7 @@ def main():
         print('No existing course prices or price dates were changed.')
         return
     baselines = load_baselines()
-    names = {race for race, _, _ in changes}
+    names = {race for race, _, _, _ in changes}
     names.update(name for name,_,_ in schedules)
     names.update(race for race, _, _, _, until in dates if supports_price_dates(race, baselines)
                  and until >= datetime.now(MOSCOW).date().isoformat())
