@@ -56,7 +56,9 @@ def main():
         print('Подтверждён точный откат владельца');return
     base=subprocess.check_output(['git','merge-base','origin/main',head],text=True).strip()
     def read(ref):return json.loads(subprocess.check_output(['git','show',f'{ref}:work/race_details.json']))
-    changes=changed_states(read(base),read(head))
+    from pilot.catalog_names import align_renamed,read_races
+    # Переименованный старт сравниваем с его прежней записью по постоянному ID.
+    changes=changed_states(align_renamed(read(base),read_races(base),read_races(head)),read(head))
     if not changes:
         print('No registration states changed.');return
     baselines=load_baselines();names={name for name,_ in changes}

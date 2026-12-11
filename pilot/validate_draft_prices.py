@@ -103,7 +103,9 @@ def main():
     base = subprocess.check_output(['git', 'merge-base', 'origin/main', head], text=True).strip()
     def details(ref):
         return json.loads(subprocess.check_output(['git', 'show', f'{ref}:work/race_details.json']))
-    before, after = details(base), details(head)
+    from pilot.catalog_names import align_renamed, read_races
+    # Переименованный старт сравниваем с его прежней записью по постоянному ID.
+    before, after = align_renamed(details(base), read_races(base), read_races(head)), details(head)
     changes = changed_prices(before, after)
     schedules=[(name,s['id'],s.get('tariffs',[])) for name,d in after.items() for s in d.get('slots',[]) if s.get('tariffs',[])!=next((x.get('tariffs',[]) for x in before.get(name,{}).get('slots',[]) if x['id']==s['id']),[])]
     dates = changed_price_dates(before, after)
