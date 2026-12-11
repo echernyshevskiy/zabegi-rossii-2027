@@ -39,13 +39,14 @@ function openingLabel(info,reference) {
   if (!info) return '';
   if (info.opensOn) {
     const date=dateLabel(info.opensOn);
-    if (info.state!=='planned') return 'Старт регистрации '+date;
+    // Регистрация уже идёт или закрыта: прошедшая дата её открытия ничего не добавляет.
+    if (info.state!=='planned') return info.opensOn>reference?'Старт регистрации '+date:'';
     return (hasUpcomingRegistration(info,reference)?'Регистрация откроется ':'Открытие планировалось ')+date;
   }
   if (info.opensMonth) {
     const [year,month]=info.opensMonth.split('-').map(Number);
     const locative=['январе','феврале','марте','апреле','мае','июне','июле','августе','сентябре','октябре','ноябре','декабре'][month-1];
-    if (info.state!=='planned') return 'Старт регистрации в '+locative+' '+year;
+    if (info.state!=='planned') return info.opensMonth>reference.slice(0,7)?'Старт регистрации в '+locative+' '+year:'';
     return (hasUpcomingRegistration(info,reference)?'Регистрация в ':'Открытие планировалось в ')+locative+' '+year;
   }
   return '';
@@ -442,10 +443,24 @@ function priceValidity(option,now=registrationNow) {
   const expired=option?.price!==undefined&&Boolean(until)&&today>until;
   return {until,expired,warning:expired?'Цена могла измениться, проверьте у организатора':''};
 }
-function priceElement(option) {
+function priceUntilLabel(option) {
+  const label='По '+dateLabel(option.priceUntil,true)+' включительно';
+  const until=option.priceSource?link(option.priceSource,label):make('span',{},label);
+  until.className='price-validity';
+  if (option.priceSource) until.setAttribute('aria-label',label+' — источник срока цены');
+  return until;
+}
+// Если у всех цен один и тот же срок и источник, пишем его один раз над таблицей, а не под каждой ценой.
+function sharedPriceUntil(slots) {
+  const priced=slots.filter(option=>option.price!==undefined&&option.price!==null);
+  if (priced.length<2||priced.some(option=>!option.priceUntil||priceValidity(option).expired)) return null;
+  const first=priced[0];
+  return priced.every(option=>option.priceUntil===first.priceUntil&&(option.priceSource||'')===(first.priceSource||''))?first:null;
+}
+function priceElement(option,sharedUntil=false) {
   const wrapper=make('span',{class:'price-value'},showPrice(option.price));
   const status=priceValidity(option);
-  if (status.until) {
+  if (status.until&&!sharedUntil) {
     const label='По '+dateLabel(status.until,true)+' включительно';
     const until=option.priceSource?link(option.priceSource,label):make('span',{},label);
     until.className='price-validity';
@@ -524,28 +539,46 @@ function courseDetails(race,slots) {
   const body=make('tbody',{role:'rowgroup'});
   const otherId='course-remaining-'+race.id;
   const other=canCollapse?make('tbody',{role:'rowgroup',id:otherId,hidden:''}):null;
+  const shared=sharedPriceUntil(slots);
+  // Детские дистанции идут в конце: один подзаголовок вместо подписи у каждой строки.
+  const kidsHeading=slots.some(option=>option.audience!=='kids');
+  const headed=new Set();
   for (const option of slots) {
     const match=filtered&&matches(option);
+    const group=other&&!match?other:body;
+    if (kidsHeading&&option.audience==='kids'&&!headed.has(group)) {
+      headed.add(group);
+      const heading=make('tr',{role:'row',class:'course-group'});
+      heading.append(make('th',{scope:'colgroup',role:'rowheader',colspan:'6'},'Детские старты'));
+      group.append(heading);
+    }
     const row=make('tr',{role:'row',class:match?'course-match':''});
     const name=make('th',{scope:'row',role:'rowheader'},optionLabel(option));
     if (match) name.prepend(make('span',{class:'sr-only'},'По фильтру: '));
-    if (option.audience==='kids') name.append(make('span',{class:'course-audience'},'Детская дистанция'));
+    if (option.audience==='kids'&&!kidsHeading) name.append(make('span',{class:'course-audience'},'Детская дистанция'));
     if (distanceHasSupportPoint(race,option)) name.append(supportBadge('course-support-point'));
     name.append(make('span',{class:'option-save-feedback',role:'status'}));
     row.append(name);
     for (const [title,format] of metrics) {
       const value=format(option);
       const cell=make('td',{role:'cell',class:'course-metric'+(value?'':' is-empty')});
-      if (value) cell.append(title==='Взнос'?priceElement(option):value);
+      if (value) cell.append(title==='Взнос'?priceElement(option,Boolean(shared)):value);
       else cell.append(make('span',{class:'sr-only'},title+': нет данных'));
       row.append(cell);
     }
     const actions=make('td',{role:'cell',class:'course-actions'});
     actions.append(calendarButton(race,option),makeSaveButton(race,option));
     row.append(actions);
-    (other&&!match?other:body).append(row);
+    group.append(row);
   }
   table.append(body);
+  if (shared) {
+    const note=make('p',{class:'price-shared'},'Цены действуют ');
+    const until=priceUntilLabel(shared);
+    until.textContent=until.textContent.replace(/^По /,'по ');
+    note.append(until);
+    wrapper.append(note);
+  }
   if (other) {
     const toggle=make('button',{type:'button',class:'plain-button course-disclosure',
       'aria-expanded':'false','aria-controls':otherId},'Все дистанции');
@@ -572,8 +605,14 @@ function confidentText(text) {
   const result=kept.join(' ');
   return result?result[0].toLocaleUpperCase('ru')+result.slice(1):'';
 }
-function logistics(info,site) {
-  const items=[['Трасса',info.terrain],['Точка старта',info.startPoint],['Выдача номера',info.bib],
+// Точку старта не показываем, если она только повторяет место из строки списка.
+function repeatsPlace(text,place) {
+  const words=value=>String(value||'').toLocaleLowerCase('ru').replace(/[.,;:«»"()]/g,' ').split(/\s+/).filter(word=>word.length>3);
+  const own=words(text), known=new Set(words(place));
+  return own.length>0&&own.every(word=>known.has(word));
+}
+function logistics(info,site,place='') {
+  const items=[['Трасса',info.terrain],['Точка старта',repeatsPlace(info.startPoint,place)?'':info.startPoint],['Выдача номера',info.bib],
     ['Как добраться',info.transfer],['Допуск и экипировка',info.gear]].map(([label,value])=>[label,confidentText(value)]).filter(([,value])=>value);
   const profile=info.profile!==site&&info.profile;
   if (!items.length&&!profile) return null;
@@ -606,7 +645,9 @@ function racePlanning(race,slots) {
   if (team) wrapper.append(team);
   const registration=make('div',{class:'reg-summary'});
   const {state,upcoming,className,label,scheduleNote,reminderDate,check}=registrationPresentation(race);
-  const checked=check?make('span',{class:'registration-date'},'Актуальность на '):null;
+  // «Актуальность на …» — только если проверка старше недели: тогда это полезное предупреждение.
+  const stale=check&&Date.parse(check.on+'T00:00:00Z')<registrationNow.valueOf()-7*86400000;
+  const checked=stale?make('span',{class:'registration-date'},'Актуальность на '):null;
   if (checked) {
     checked.append(make('time',{datetime:check.on},dateLabel(check.on,true)));
   }
@@ -648,7 +689,7 @@ function racePlanning(race,slots) {
   wrapper.append(courseDetails(race,slots)||calendarControls(race));
   const note=confidentText(race.note);
   if (note) wrapper.append(make('p',{class:'race-note'},note));
-  const trip=logistics(info,race.site);
+  const trip=logistics(info,race.site,race.place);
   if (trip) wrapper.append(trip);
   const links=make('div',{class:'links'});
   const terrainSource=info.trailTerrain?.source;
@@ -753,7 +794,7 @@ function downloadCalendarFile(file,filename) {
 function calendarButton(race,option) {
   const label='Добавить в\u00a0календарь';
   const button=make('button',{type:'button',class:'plain-button race-calendar',
-    'aria-label':option?label+' · '+optionLabel(option):label,title:'Добавить в календарь'},'Добавить в\u00a0');
+    'aria-label':option?label+' · '+optionLabel(option):label,title:'Добавить в календарь'},'В\u00a0');
   const icon=svg('svg',{viewBox:'0 0 20 20','aria-hidden':'true'});
   icon.append(svg('rect',{x:3,y:4.5,width:14,height:12.5,rx:2}),svg('path',{d:'M3 8.5h14M7 2.5v4M13 2.5v4'}));
   button.append(icon);
