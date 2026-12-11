@@ -11,7 +11,8 @@ def parse(data,baseline,*,route,identity_version=None):
     if (identity_version or baseline.get('newRaceSource',{}).get('identity_version'))==2:
         from pilot.new_races import canonical_card
         card=canonical_card(card)
-    fields=[make_field('date_range',card['dates'],baseline['dates'],'Карточка первоисточника'),make_field('distances_km',sorted({s['km'] for s in card['slots']}),baseline['distances'],'Очные беговые дистанции')]
+    # Детские старты не входят в сводку дистанций каталога, поэтому и здесь сравниваем только взрослые.
+    fields=[make_field('date_range',card['dates'],baseline['dates'],'Карточка первоисточника'),make_field('distances_km',sorted({s['km'] for s in card['slots'] if s.get('audience')!='kids'}),baseline['distances'],'Очные беговые дистанции')]
     if card['state']!='unknown':fields.append(dict(make_field('registration',card['state'],baseline.get('state'),'Явный статус площадки'),explicit=True))
     inventory=[]
     for s in card['slots']:

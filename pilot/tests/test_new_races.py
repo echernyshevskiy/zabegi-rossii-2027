@@ -155,4 +155,14 @@ class SavedPages(unittest.TestCase):
         fields=parse(raw(p),b,route=ROUTE);inventory=next(f['observed'] for f in fields if f['field']=='course_inventory')
         self.assertTrue(inventory[0]['mapping_changed']);self.assertNotIn('catalog_id',inventory[0])
 
+    def test_kids_course_is_not_a_lineup_change(self):
+        # Сводка дистанций каталога не включает детские старты; площадка их перечисляет — это не расхождение.
+        from pilot.new_race_sources import parse
+        p=payload();kids=dict(p['races'][0],code='kids',name='Детский забег 800 метров',distance=0.8)
+        p['races'].append(kids)
+        c=n.change(extract(raw(p),ROUTE,n.rules(),NOW),2,'2026-12-10',ROUTE,NOW.isoformat())
+        b=dict(id=2,dates=card()['dates'],distances=[10],slots=c['new']['detail']['slots'])
+        field=next(f for f in parse(raw(p),b,route=ROUTE) if f['field']=='distances_km')
+        self.assertEqual(field['observed'],[10]);self.assertEqual(field['decision'],'unchanged')
+
 if __name__=='__main__':unittest.main()

@@ -14,7 +14,16 @@ from pilot.document_courses import minutes
 MAX_TEXT = 120_000
 KM = r'(?<![\d.,])(\d+(?:[.,]\d+)?)\s*(?:км|km)\b'
 MONTHS = 'января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря'
-DAY = rf'(?:\d{{1,2}}\.\d{{1,2}}\.20\d{{2}}|\d{{1,2}}\s+(?:{MONTHS})\s+20\d{{2}})'
+NUMERIC_DAY = r'\d{1,2}\.\d{1,2}\.20\d{2}'
+# «09.10.2027-10.10.2027» — двухдневный старт; без этого читалась только первая дата.
+DAY = rf'(?:{NUMERIC_DAY}(?:\s*[-–—]\s*{NUMERIC_DAY})?|\d{{1,2}}\s+(?:{MONTHS})\s+20\d{{2}})'
+
+
+def event_range(value, dates):
+    parts = re.split(r'\s*[-–—]\s*', value.strip()) if re.fullmatch(rf'{NUMERIC_DAY}\s*[-–—]\s*{NUMERIC_DAY}', value.strip()) else [value]
+    first, last = dates(parts[0])[0], dates(parts[-1])[1]
+    if last < first: raise ValueError('Конец раньше начала')
+    return [first, last]
 
 
 def extract(text, race):
@@ -27,7 +36,7 @@ def extract(text, race):
     found = []
     pattern = rf'(?:дата(?: и время)? проведения(?: соревнований| соревнования| забега)?|сроки проведения|(?:забег|соревнования|соревнование) (?:состоится|состоятся|проводится|проводятся))\s*[:—–-]?\s*(?P<date>{DAY})'
     for match in re.finditer(pattern, ' '.join(text.split()), re.I):
-        try: found.append((dates(match['date']), match[0]))
+        try: found.append((event_range(match['date'], dates), match[0]))
         except ValueError: continue
     values = {tuple(value) for value, _ in found}
     event_dates = list(next(iter(values))) if len(values) == 1 else None
