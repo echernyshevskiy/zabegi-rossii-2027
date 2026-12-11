@@ -427,6 +427,12 @@ function slotSchedule(option) {
 }
 // optionName — ключ календарных событий, его не меняем; label — очищенное название для показа.
 function optionName(option) {return option.name||distanceLabel(option.km);}
+// Возраст допуска — отдельной строкой под дистанцией: «с 16 лет», «до 12 лет», «13–15 лет».
+function optionAge(option) {
+  const low=option.minAge, high=option.maxAge;
+  if (high!==undefined) return low?low+'–'+high+' лет':'до '+high+' лет';
+  return low===undefined?'':'с '+low+' лет';
+}
 function optionLabel(option) {
   if (option.label) return option.nominalKm===undefined||option.nominalKm===option.km?option.label:option.label+' · '+distanceLabel(option.km);
   const name=optionName(option);
@@ -557,6 +563,7 @@ function courseDetails(race,slots) {
     const row=make('tr',{role:'row',class:match?'course-match':''});
     const name=make('th',{scope:'row',role:'rowheader'},optionLabel(option));
     if (match) name.prepend(make('span',{class:'sr-only'},'По фильтру: '));
+    if (optionAge(option)) name.append(make('span',{class:'course-age'},optionAge(option)));
     if (option.audience==='kids'&&!kidsHeading) name.append(make('span',{class:'course-audience'},'Детская дистанция'));
     if (distanceHasSupportPoint(race,option)) name.append(supportBadge('course-support-point'));
     name.append(make('span',{class:'option-save-feedback',role:'status'}));

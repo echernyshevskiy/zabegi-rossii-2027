@@ -2,7 +2,7 @@ import csv
 import unittest
 from pathlib import Path
 
-from pilot.new_race_cleanup import course_label, organizer_name, race_name, region_code
+from pilot.new_race_cleanup import course_fields, course_label, organizer_name, race_name, region_code
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -92,6 +92,27 @@ class CourseLabelTest(unittest.TestCase):
         for name in ('5 км', '10 км (с 16 лет)', 'Полумарафон (с 18 лет)', 'Индивидуальная гонка 7 км + футболка'):
             self.assertEqual(course_label(name, 5), name)
             self.assertEqual(course_label(course_label(name, 5), 5), course_label(name, 5))
+
+
+class CourseAgeTest(unittest.TestCase):
+    def test_age_moves_out_of_name(self):
+        cases = [
+            ('10 км (с 16 лет)', 10, False, {'label': '10 км', 'minAge': 16}),
+            ('Полумарафон (с 18 лет)', 21.1, False, {'label': 'Полумарафон · 21,1 км', 'minAge': 18}),
+            ('Забег 15 км (18+)', 15, False, {'label': '15 км', 'minAge': 18}),
+            ('Детский забег 800 метров (13-15 лет)', 0.8, True, {'label': '800 м', 'minAge': 13, 'maxAge': 15}),
+            ('Детский забег 400 метров (0-9; 10-12 лет)', 0.4, True, {'label': '400 м', 'minAge': 0, 'maxAge': 12}),
+            ('Детский забег · до 5 лет', 0.3, True, {'label': '300 м', 'maxAge': 5}),
+            ('Детская миля · 7–10 лет', 0.8, True, {'label': 'Детская миля · 800 м', 'minAge': 7, 'maxAge': 10}),
+            ('Пижамный забег · от 5 лет', 1, False, {'label': 'Пижамный забег · 1 км', 'minAge': 5}),
+            ('1 км · 18+', 1, False, {'label': '1 км', 'minAge': 18}),
+        ]
+        for name, km, kids, fields in cases:
+            self.assertEqual(course_fields(name, km, kids), fields, name)
+
+    def test_no_age_no_fields(self):
+        for name in ('5 км', 'Летняя эстафета · 34,2 км на команду', 'Индивидуальная гонка 7 км + футболка'):
+            self.assertEqual(course_fields(name, 5), {})
 
 
 if __name__ == '__main__':

@@ -157,6 +157,52 @@ def _km_text(km):
     return f'{round(km * 1000):d} м' if km < 1 else f'{km:g}'.replace('.', ',') + ' км'
 
 
+_N = r'(\d{1,2})'
+_AGE = [  # (шаблон, как получить (min, max)); проверяются по порядку
+    (re.compile(r'\(?\s*' + _N + r'\s*[-–]\s*\d{1,2}\s*(?:лет\s*)?;\s*\d{1,2}\s*[-–]\s*' + _N + r'\s*лет\s*\)?', re.I), lambda m: (int(m[1]), int(m[2]))),
+    (re.compile(r'\(?\s*' + _N + r'\s*[-–]\s*' + _N + r'\s*(?:лет|года?)\s*\)?', re.I), lambda m: (int(m[1]), int(m[2]))),
+    (re.compile(r'\(?\s*(?:с|от)\s+' + _N + r'\s*(?:лет|года?)\s*\)?', re.I), lambda m: (int(m[1]), None)),
+    (re.compile(r'\(?\s*до\s+' + _N + r'\s*(?:лет|года?)\s*\)?', re.I), lambda m: (None, int(m[1]))),
+    (re.compile(r'\(?\s*' + _N + r'\s*\+\s*\)?'), lambda m: (int(m[1]), None)),
+]
+_KIDS_GENERIC = {'детский забег', 'детский старт', 'детский', 'детская дистанция'}
+
+
+def split_age(name):
+    """Отделить возраст от названия дистанции: «10 км (с 16 лет)» → («10 км», 16, None).
+
+    Возраст — факт про допуск, ему место в отдельных полях minAge/maxAge, а не в названии.
+    Если возраста нет, возвращает (name, None, None).
+    """
+    text = ' '.join(str(name or '').split())
+    for pattern, ages in _AGE:
+        if match := pattern.search(text):
+            low, high = ages(match)
+            rest = (text[:match.start()] + ' ' + text[match.end():]).strip()
+            rest = re.sub(r'\s*[·,]\s*$', '', re.sub(r'^\s*[·,]\s*', '', rest)).strip()
+            rest = re.sub(r'\s+[·,]\s+[·,]\s+', ' · ', rest)
+            if low is not None and high is not None and low > high:
+                return text, None, None
+            return rest or text, low, high
+    return text, None, None
+
+
+def course_fields(name, km, kids=False):
+    """Поля показа для дистанции: label (если отличается от name), minAge, maxAge."""
+    rest, low, high = split_age(name)
+    if kids and rest.casefold() in _KIDS_GENERIC:
+        rest = ''  # под подзаголовком «Детские старты» хватает длины
+    label = course_label(rest, km, kids) if rest else _km_text(km)
+    fields = {}
+    if label != name:
+        fields['label'] = label
+    if low is not None:
+        fields['minAge'] = low
+    if high is not None:
+        fields['maxAge'] = high
+    return fields
+
+
 def course_label(name, km, kids=False):
     """Название дистанции для показа на сайте.
 
