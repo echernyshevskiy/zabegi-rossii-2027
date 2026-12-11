@@ -32,14 +32,57 @@ class IdentityBoundary(unittest.TestCase):
         self.assertEqual(bind_result(result,b[name])['fields'][0]['slot_id'],2)
 
     def test_all_frozen_bindings_and_aliases_reference_the_current_permanent_id(self):
-        from pilot.course_identity import bindings,key_aliases,slot_by_id
+        from pilot.course_identity import bindings,key_aliases,slot_by_id,catalogue_matches
         races={r['id']:r for r in load_baselines().values()}
         rules=[(entry['race_id'],rule) for entry in bindings().values() for section in ('fields','inventory') for rule in entry[section].values()]
         rules.extend((rule['race_id'],rule) for rule in key_aliases().values())
         for rid,rule in rules:
             slot=slot_by_id(races[rid],rule['id'])
             self.assertIsNotNone(slot,(rid,rule))
-            self.assertTrue(all(slot.get(k)==v for k,v in rule['catalogue'].items()),(rid,rule))
+            self.assertTrue(catalogue_matches(slot,rule['catalogue'],races[rid]),(rid,rule))
+
+    def test_adding_explicit_default_day_preserves_reader_inventory_and_alias_ids(self):
+        from pilot.course_identity import bindings,key_aliases,reviewed_slot,bind_inventory,canonical_key
+        b=load_baselines()
+        for rid in (32,37):
+            name=next(n for n,r in b.items() if r['id']==rid)
+            race=deepcopy(b[name]);entry=bindings()[f'russiarunning-{rid}']
+            selector,rule=next((k.split('|',1)[1],v) for k,v in entry['fields'].items() if k.startswith('slot_start|') and v['catalogue']['date'] is None)
+            sid=rule['id'];race.update(_binding_source=f'russiarunning-{rid}',_binding_url=entry['url'])
+            # Both representations address the same already selected permanent ID.
+            for explicit in (False,True):
+                with self.subTest(race=rid,explicit=explicit):
+                    copy=deepcopy(race)
+                    for slot in copy['slots']:
+                        if slot.get('date') is None:
+                            if explicit:slot['date']=copy['dates'][0]
+                            else:slot.pop('date',None)
+                    self.assertEqual(reviewed_slot(copy,'slot_start',selector)['id'],sid)
+                    result=dict(source=f'russiarunning-{rid}',race=name,url=entry['url'],fields=[dict(field='slot_start',subject=selector,slot_code=selector,slot_km=rule['catalogue']['km'],observed=copy['dates'][0]+' 10:05',baseline=None,decision='candidate')])
+                    self.assertEqual(bind_result(result,copy)['fields'][0]['slot_id'],sid)
+                    code,native=next((k,v) for k,v in entry['inventory'].items() if v['id']==sid)
+                    row=dict(deepcopy(native['observed']),code=code)
+                    self.assertEqual(bind_inventory(dict(observed=[row]),copy)['observed'][0]['catalog_id'],sid)
+                    alias=next(k for k,v in key_aliases().items() if v['race_id']==rid and v['id']==sid)
+                    self.assertEqual(canonical_key(alias,{name:copy}),key_aliases()[alias]['target'])
+
+    def test_default_day_equivalence_does_not_allow_a_different_day_or_metadata(self):
+        from pilot.course_identity import catalogue_matches,bindings,reviewed_slot
+        from datetime import date,timedelta
+        b=load_baselines();race=deepcopy(next(r for r in b.values() if r['id']==32))
+        entry=bindings()['russiarunning-32'];selector,rule=next((k.split('|',1)[1],v) for k,v in entry['fields'].items() if k.startswith('slot_start|') and v['catalogue']['date'] is None)
+        slot=next(s for s in race['slots'] if s['id']==rule['id'])
+        day=race['dates'][0];other=(date.fromisoformat(day)+timedelta(days=1)).isoformat()
+        for changes in (dict(date=other),dict(date=''),dict(km=999),dict(name='Other'),dict(audience='kids')):
+            with self.subTest(changes=changes):
+                altered=dict(slot,**changes)
+                self.assertFalse(catalogue_matches(altered,rule['catalogue'],race))
+        expected=dict(rule['catalogue'],date=day)
+        self.assertTrue(catalogue_matches(dict(slot,date=None),expected,race))
+        self.assertFalse(catalogue_matches(dict(slot,date=None),dict(expected,date=other),race))
+        slot['date']=other
+        race.update(_binding_source='russiarunning-32',_binding_url=entry['url'])
+        self.assertIsNone(reviewed_slot(race,'slot_start',selector))
 
     def test_unknown_selector_cannot_reuse_a_unique_length(self):
         b=load_baselines();name=next(n for n,r in b.items() if r['id']==7)
