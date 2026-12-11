@@ -44,11 +44,11 @@ test('открытая страница обновляет предупрежд�
   ctx.races=[{detail:{slots:[{price:4700,priceUntil:'2027-01-31'}]}}];
   ctx.raceOptions=r=>r.detail.slots;
   ctx.registrationPresentation=()=>({state:'open',label:'Регистрация открыта'});
-  let refresh=0,shortlist=0;
-  ctx.refresh=()=>refresh++;ctx.drawShortlist=()=>shortlist++;
+  let refresh=0;
+  ctx.refresh=()=>refresh++;
   vm.runInContext(script('updateRegistrationClock'),ctx);
   ctx.updateRegistrationClock();
-  assert.equal(refresh,1);assert.equal(shortlist,1);
+  assert.equal(refresh,1);
   ctx.updateRegistrationClock();
   assert.equal(refresh,1);
 });

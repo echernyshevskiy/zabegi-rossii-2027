@@ -38,18 +38,18 @@ function harness() {
   return { run: code => vm.runInContext(code, context), get, context };
 }
 
-test('F3: zero results disable the stable action; last query removal is reversible', () => {
+test('F3: zero results show the empty state; last query removal is reversible', () => {
   const h = harness();
   h.run(`controls.query.value='Нет такого старта 🧭';refresh()`);
-  assert.equal(h.get('show-results').disabled, true);
+  assert.equal(h.get('catalog-empty').hidden, false);
   assert.equal(h.get('undo-filter').hidden, false);
   h.get('undo-filter').onclick();
   assert.equal(h.run('controls.query.value'), '');
-  assert.equal(h.get('show-results').disabled, false);
+  assert.equal(h.get('catalog-empty').hidden, true);
   assert.equal(h.context.focused, 'restore-filter');
   h.get('restore-filter').onclick();
   assert.equal(h.run('controls.query.value'), 'Нет такого старта 🧭');
-  assert.equal(h.get('show-results').disabled, true);
+  assert.equal(h.get('catalog-empty').hidden, false);
   assert.equal(h.context.focused, 'undo-filter');
 });
 
@@ -85,7 +85,6 @@ test('F3: new filter edits invalidate undo; background refresh preserves it', ()
 test('F3: a month with other matches keeps navigation enabled', () => {
   const h = harness();
   h.run('drawFilterResults(0,true)');
-  assert.equal(h.get('show-results').disabled, false);
   assert.equal(h.get('catalog-empty').hidden, true);
   assert.equal(h.get('undo-filter').hidden, true);
 });
