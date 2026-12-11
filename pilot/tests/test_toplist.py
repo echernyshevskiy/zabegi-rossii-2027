@@ -96,7 +96,7 @@ class ToplistChecks(unittest.TestCase):
     def test_price_recheck_uses_permanent_ids_and_rejects_combined_length_changes(self):
         before = {'Race': {'slots': [{'id': 4, 'km': 10, 'price': 4000}]}}
         after = {'Race': {'slots': [{'id': 4, 'km': 10, 'price': 4500}]}}
-        self.assertEqual(changed_prices(before, after), [('Race', 10, 4500)])
+        self.assertEqual(changed_prices(before, after), [('Race', 4, 10, 4500)])
         after['Race']['slots'][0]['km'] = 11
         with self.assertRaises(ValueError):
             changed_prices(before, after)
