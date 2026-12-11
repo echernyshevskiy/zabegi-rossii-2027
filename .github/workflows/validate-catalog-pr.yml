@@ -3,6 +3,11 @@ on:
   pull_request_target:
     branches: [main]
     types: [opened, synchronize, reopened, ready_for_review]
+  workflow_call:
+    inputs:
+      pr_number:
+        required: true
+        type: string
   workflow_dispatch:
     inputs:
       pr_number:
@@ -86,16 +91,22 @@ jobs:
         id: prices
         if: steps.revision.outputs.data_changed == 'true'
         continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python -m pilot.validate_draft_prices --head '${{ steps.revision.outputs.sha }}'
       - name: Check registration using trusted collector code
         id: registration
         if: steps.revision.outputs.data_changed == 'true'
         continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python -m pilot.validate_draft_registration --head '${{ steps.revision.outputs.sha }}'
       - name: Check dates starts lengths and durations using trusted collector code
         id: courses
         if: steps.revision.outputs.data_changed == 'true'
         continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python -m pilot.validate_draft_courses --head '${{ steps.revision.outputs.sha }}'
       - name: Save schedule and course evidence
         if: always()

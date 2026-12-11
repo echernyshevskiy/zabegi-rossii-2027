@@ -16,10 +16,9 @@ def key(value):
 
 def course(label,km,baseline,*,sid=None):
     from work.course_data import is_relay_course
-    slots=[s for s in baseline['slots'] if sid is None or s['id']==sid]
-    if sid is None:
-        exact=[s for s in slots if key(s.get('name',''))==key(label)]
-        slots=exact if exact else [s for s in slots if km is not None and s['km']==km]
+    from pilot.course_identity import reviewed_slot,slot_by_id
+    slot=slot_by_id(baseline,sid) if sid is not None else reviewed_slot(baseline,'price_rub',label)
+    slots=[slot] if slot else []
     if len(slots)!=1:return None
     slot=slots[0]
     if km is not None and slot['km']!=km:return None
@@ -36,7 +35,7 @@ def periods(value):
     if first>last:raise ValueError('Inverted tariff period')
     return first.isoformat(),last.isoformat()
 
-def matrix(page,baseline):
+def matrix(page,baseline,bindings=None):
     """Dated price matrices with individually named course columns."""
     from pilot.check_sources import price_value
     observations=[]
@@ -44,7 +43,7 @@ def matrix(page,baseline):
         rows=table.select('tr')
         if len(rows)<2:continue
         headers=[text(n) for n in rows[0].find_all(['th','td'],recursive=False)]
-        mapped=[course(h,None,baseline) for h in headers[1:]]
+        mapped=[course(h,None,baseline,sid=(bindings or {}).get(h)) for h in headers[1:]]
         if not mapped or any(s is None for s in mapped):continue
         if len({s['id'] for s in mapped})!=len(mapped):continue
         seen=[]
@@ -255,7 +254,9 @@ def parse_limetime(data,baseline,*,event):
         m=re.search(r'(?<!\d)(\d+(?:[.,]\d+)?)\s*(км|м|метров)\b',label,re.I)
         km=float(m[1].replace(',','.'))/(1000 if m[2]!='км' else 1) if m else None
         km=alias if alias is not None else ROAD_LENGTHS.get(km,km)
-        slot=course(label,km,baseline)
+        rule=event.get('bindings',{}).get(label,{})
+        slot=course(label,km,baseline,sid=rule.get('id')) if rule and rule.get('km')==km else None
+        if slot and slot.get('name')!=rule.get('name'):slot=None
         if slot:observations.append((slot,int(match[2].replace(' ','')),{}))
     observations+=matrix(page,baseline)
     fields=price_fields(observations,baseline,proof='Именная строка регистрации Limetime; минимум AggregateOffer не распределяется по дистанциям')
@@ -272,8 +273,9 @@ def parse_toplist_public(data,baseline,*,event):
         if field['field']=='price_rub' and type(field.get('observed')) is int and field['observed']>=0 and 'изменение более чем вдвое или смена бесплатного взноса' in field.get('evidence',''):
             field['decision']='candidate'
         if field['field']=='price_rub' and field.get('slot_id') is None:
-            matching=[s for s in baseline['slots'] if s['km']==field.get('slot_km')]
-            if len(matching)==1:field['slot_id']=matching[0]['id']
+            from pilot.course_identity import reviewed_slot
+            slot=reviewed_slot(baseline,'price_rub',field['subject'])
+            if slot:field['slot_id']=slot['id']
     if not any(f['field']=='price_rub' for f in fields):fields.append(dict(unavailable_field('price_rub','Площадка ещё не опубликовала однозначные цены для дистанций календаря'),not_published=True))
     return fields
 

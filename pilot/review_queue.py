@@ -141,9 +141,10 @@ def classify_field(field, race_id):
                 code = f'relay:{code}'
             subject = label
     if key == 'price_rub':
-        code = field.get('slot_km')
+        code = f"course-{field['slot_id']}" if field.get('slot_id') is not None else None
         if code is None:
             return None
+    if key in ('slot_start','km','time_limit_min','price_until','price_rub') and field.get('slot_id') is not None:code=f"course-{field['slot_id']}"
     target = f'{race_id}:{key}:{code if code is not None else race_name_key(subject)}'
     return target, key, value, subject
 
@@ -264,6 +265,9 @@ def document_revisions(report, configured, previous):
 def field_observations(report, baselines, configured, verified_documents):
     from pilot.document_schedule import observations
     for result in observations(report):
+        if result.get('race') in baselines:
+            from pilot.course_identity import bind_result
+            result=bind_result(result,baselines[result['race']])
         source = configured.get(result['source'])
         name = result.get('race')
         if not source or source.race != name or source.url != result['url'] or name not in baselines or 'error' in result:
@@ -290,7 +294,7 @@ def field_observations(report, baselines, configured, verified_documents):
                         'observations': [dict(source=source.key, url=evidence_url(source, result), value=value,
                                               evidence=reason or field['evidence'],
                                               rank=role_rank(field_name, source.key), decision=decision,
-                                              slot_km=field.get('slot_km'), slot_relay=field.get('slot_relay'),
+                                              slot_km=field.get('slot_km'),identity_error=field.get('identity_error'), source_code=slot_code(field), slot_relay=field.get('slot_relay'),
                                               document_edition=result.get('document_edition'),
                                               extractor_signature=result.get('extractor_signature'),
                                               page=field.get('page'),fragment=field.get('fragment'),slot_id=field.get('slot_id'),
@@ -373,6 +377,14 @@ def update_queue(report, baselines, previous, decisions):
     if previous and (previous.get('version') != 1 or not isinstance(previous.get('entries'), dict)):
         raise ValueError('Unsupported review queue state')
     entries = dict(previous.get('entries', {}))
+    from pilot.course_identity import canonical_key
+    decisions=dict(decisions)
+    for alias,decision in list(decisions.items()):
+        target=canonical_key(alias,baselines)
+        historical=entries.get(alias,{})
+        ids={o.get('slot_id') for o in historical.get('observations',[]) if o.get('decision')!='ignored'}
+        sid=(historical.get('proposal_evidence') or {}).get('slot_id')
+        if target!=alias and target not in decisions and (decision.get('outcome')=='dismiss' or sid is not None and ids=={sid} and target.endswith(':course-'+str(sid))):decisions[target]=decision
     configured = {source.key: source for source in configured_sources(baselines)}
     from pilot.document_schedule import definitions,observations
     configured.update({s.key:s for s in definitions(baselines)})
@@ -386,6 +398,9 @@ def update_queue(report, baselines, previous, decisions):
     blocked={r['source']:set(r.get('blocked_fields',[])) for r in report.get('document_schedules',[])}
     for key, item in groups.items():
         old = entries.get(key)
+        if old is None:
+            aliases=[r for alias,r in entries.items() if alias!=key and canonical_key(alias,baselines)==key and {o.get('slot_id') for o in r.get('observations',[]) if o.get('decision')!='ignored'}=={o.get('slot_id') for o in item['observations']} and None not in {o.get('slot_id') for o in r.get('observations',[])}]
+            if len(aliases)==1:old=aliases[0]
         if old is None and item['field'] == 'slot_start' and isinstance(item['current'],str):
             ids = {e.get('slot_id') for e in item['observations'] if e['rank'] >= 2}
             if len(ids) == 1 and None not in ids and any(
@@ -404,6 +419,13 @@ def update_queue(report, baselines, previous, decisions):
         if current:
             entries[key] = current
             fresh.add(key)
+            for alias in list(entries):
+                if alias!=key and canonical_key(alias,baselines)==key:
+                    historical=entries[alias]
+                    ids={o.get('slot_id') for o in historical.get('observations',[]) if o.get('decision')!='ignored'}
+                    sid=(current.get('proposal_evidence') or {}).get('slot_id')
+                    if ids=={sid} and sid is not None and historical.get('current')==current.get('current') and historical.get('last_seen','')<=current.get('last_seen',''):
+                        entries[alias]=dict(historical,status='resolved',resolved_by=key,identity_migration=True,migration_previous_status=historical['status'])
     # Retain superseded native records for audit; no decision or old digest is
     # rewritten. A failed source never causes its only surviving record to close.
     for key in list(fresh):
@@ -443,9 +465,10 @@ def update_queue(report, baselines, previous, decisions):
                   if key in fresh and item['field']=='regulation_changes'}
     for key in fresh:
         if entries[key]['field'] == 'course_binding':
-            previous_time = key.replace(':course_binding:', ':slot_start:', 1)
-            if previous_time in entries:
-                entries[previous_time] = dict(entries[previous_time], status='resolved', resolved_by=key)
+            code=key.split(':course_binding:',1)[1]
+            for previous_time,old in list(entries.items()):
+                if old['field']=='slot_start' and old['race_id']==entries[key]['race_id'] and any(o.get('source_code')==code for o in old.get('observations',[])):
+                    entries[previous_time] = dict(old, status='resolved', resolved_by=key)
     for key,item in list(entries.items()):
         if item['field'] in ('regulation_link','regulation_revision') and item['race_id'] in consolidated:
             entries[key]=dict(item,status='resolved',resolved_by=consolidated[item['race_id']])
@@ -482,6 +505,15 @@ def update_queue(report, baselines, previous, decisions):
                                 decision_note=decision.get('note', ''), decision_url=decision.get('url', ''))
             if outcome == 'approve':
                 entries[key].update(proposed=selected, proposal_evidence=matching[0])
+    observed_ids={}
+    for target in fresh:
+        for proof in entries[target].get('observations',[]):
+            if proof.get('source_code') and (proof.get('slot_id') is not None or proof.get('identity_error')):
+                observed_ids.setdefault((proof['source'],proof['source_code']),set()).add(proof['slot_id'])
+    for target,item in list(entries.items()):
+        if target in fresh or item['status']!='approved':continue
+        changed=[sorted(observed_ids[proof['source'],proof['source_code']],key=str) for proof in item.get('observations',[]) if proof.get('source_code') and (proof['source'],proof['source_code']) in observed_ids and proof.get('slot_id') not in observed_ids[proof['source'],proof['source_code']]]
+        if changed:entries[target]=dict(item,status='pending',proposal_evidence=None,revision=fingerprint([item['revision'],'source-binding-changed',changed]))
     # An already merged addition is no longer a question even if its source
     # is unavailable. This changes queue state, never source freshness.
     races_by_id = {race['id']: race for race in baselines.values()}

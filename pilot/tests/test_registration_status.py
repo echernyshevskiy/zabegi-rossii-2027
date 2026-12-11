@@ -87,7 +87,7 @@ class ToplistPayloadChecks(unittest.TestCase):
     def test_current_capacity_and_explicit_flag_are_not_just_checkout_links(self):
         baseline={'id':1,'dates':['2027-05-01']*2,'slots':[{'id':1,'km':5,'price':3000}],'prices':{5:3000},'state':'open','distances':[5]}
         for kwargs,expected in [({},'open'),({'count':10},'soldout'),({'global_flag':0},'Данные не подтверждены')]:
-            fields=parse_toplist(self.sample(**kwargs),baseline,url=self.url,today=date(2026,12,7))
+            fields=parse_toplist(self.sample(**kwargs),baseline,url=self.url,course_ids={'5':1,'5 км':1},today=date(2026,12,7))
             self.assertEqual(next(f['observed'] for f in fields if f['field']=='registration'),expected)
         self.assertTrue(any(f['field']=='distances_km' and f['decision']=='unchanged' for f in fields))
 
@@ -101,7 +101,7 @@ class ToplistPayloadChecks(unittest.TestCase):
         baseline={'id':1,'dates':['2027-05-01']*2,'slots':[{'id':1,'km':5}],
                   'prices':{},'state':'open','distances':[5]}
         fields=parse_toplist(self.sample().replace('3000 ₽','от 1000 ₽'),baseline,
-                             url=self.url,today=date(2026,12,9))
+                             url=self.url,course_ids={'5':1,'5 км':1},today=date(2026,12,9))
         self.assertTrue(any(f['field']=='registration' and f['observed']=='open' for f in fields))
         self.assertTrue(any(f['field']=='distances_km' and f['decision']=='unchanged' for f in fields))
         self.assertTrue(any(f['field']=='price_rub' and f['decision']=='review' for f in fields))

@@ -127,6 +127,8 @@ def inventory_field(records, *, scope='running_courses', tracked_ids=()):
 
 
 def inventory_fields(field,baseline):
+    from pilot.course_identity import bind_inventory
+    field=bind_inventory(field,baseline)
     rules=COURSE_REVIEWS.get(str(baseline.get('id')), {})
     if rules:
         field['observed']=apply_reviews(field['observed'],rules)
@@ -138,7 +140,8 @@ def inventory_fields(field,baseline):
         return fields
     gaps=catalogue_gaps(field['observed'],baseline,field['scope'],field['tracked_ids'])
     if (not gaps and all((r.get('km') is not None or r.get('exclude_from_catalogue')) and not r.get('mapping_changed') for r in field['observed'])
-            and set(field['tracked_ids'])=={s.get('id') for s in baseline['slots']}):
+            and set(field['tracked_ids'])=={s.get('id') for s in baseline['slots']}
+            and set(baseline['distances'])<={s['km'] for s in baseline['slots'] if s.get('audience')!='kids'}):
         fields.append(make_field('distances_km',baseline['distances'],baseline['distances'],
                                  'Полный опубликованный состав сопоставлен с календарём, включая детские старты и варианты'))
     else:
@@ -157,7 +160,13 @@ def myrace_inventory(page,baseline,event):
     for alias,canonical in event.get('activity_aliases',{}).items():
         if canonical not in expected:raise SourceError('Unbound MyRace activity alias')
         expected_labels[alias.casefold()]=expected[canonical]
-    tracked=[s['id'] for s in baseline.get('slots',[]) if 'id' in s and s['km'] in expected.values() and s.get('audience')!='kids']
+    from pilot.course_identity import reviewed_slot
+    tracked=set()
+    for selector in expected:
+        rule=event.get('activity_ids',{}).get(selector,{})
+        slot=next((s for s in baseline['slots'] if s['id']==rule.get('id')),None) if rule else reviewed_slot(baseline,'price_rub',selector)
+        if slot:tracked.add(slot['id'])
+    tracked=sorted(tracked)
     for row in block.select('.event-details-amount'):
         cells=row.find_all('div',recursive=False)
         if len(cells)!=2:
@@ -171,9 +180,13 @@ def myrace_inventory(page,baseline,event):
             continue
         name=KITS.sub('',label).strip()
         name=re.sub(r'\s*[-–—]\s*(?:мужчины|женщины|men|women)\b.*$','',name,flags=re.I).strip()
-        groups[name.casefold()].append(label)
+        canonical=event.get('activity_aliases',{}).get(label,label)
+        binding=event.get('activity_ids',{}).get(canonical,{})
+        slot=next((s for s in baseline['slots'] if s['id']==binding.get('id')),None) if binding else reviewed_slot(baseline,'price_rub',label)
+        groups[slot['id'] if slot else None,name.casefold()].append(label)
     records=[]
-    for code,variants in groups.items():
+    for (bound_id,code),variants in groups.items():
+        if sum(key[1]==code for key in groups)>1:code+=f':course-{bound_id}'
         if len(variants)!=len(set(variants)):
             raise SourceError('Duplicate MyRace activity label')
         name=KITS.sub('',variants[0]).strip()
@@ -181,10 +194,15 @@ def myrace_inventory(page,baseline,event):
         length=re.match(r'^(\d+(?:[.,]\d+)?)\s*(км|km|м|m)\b',name,re.I)
         km=float(length[1].replace(',','.'))/(1000 if length[2].casefold() in ('м','m') else 1) if length else None
         mapped={expected_labels[v.casefold()] for v in variants if v.casefold() in expected_labels}
-        candidates=[s for s in baseline['slots'] if (s['km'] in mapped and s.get('audience')!='kids')
-                    or (s.get('name') and s['name'].casefold()==name.casefold())]
-        mapped_id=(candidates[0].get('id') if len(candidates)==1
-                   and sum(s['km']==candidates[0]['km'] for s in baseline['slots'])==1 else None)
+        from pilot.course_identity import reviewed_slot
+        selected=[]
+        for variant in variants:
+            canonical=event.get('activity_aliases',{}).get(variant,variant)
+            binding=event.get('activity_ids',{}).get(canonical,{})
+            slot=next((s for s in baseline['slots'] if s['id']==binding.get('id')),None) if binding else reviewed_slot(baseline,'price_rub',variant)
+            if slot:selected.append(slot)
+        ids={s['id'] for s in selected}
+        mapped_id=selected[0]['id'] if len(ids)==1 else None
         raw_km=km
         if len(mapped)==1 and mapped_id is not None:
             km=next(iter(mapped))
@@ -204,7 +222,8 @@ def rr_inventory(slots,baseline,course_map,*,context=None):
             name=name[:suffix.start()].strip()
         return normalize(name)
     for row,start,km in slots:
-        groups[label(row['name'],start).casefold(),start.date(),km,is_relay_course(row)].append((row,start,km))
+        bound_id=(course_map or {}).get(row['code'],{}).get('id',row.get('catalog_slot_id'))
+        groups[bound_id,label(row['name'],start).casefold(),start.date(),km,is_relay_course(row)].append((row,start,km))
     logical=[]
     for variants in groups.values():
         if len(variants)>1 and sum(not KITS.search(r['name']) for r,_,_ in variants)<=1 and any(KITS.search(r['name']) for r,_,_ in variants):
@@ -279,14 +298,15 @@ def price_change_needs_review(current, value):
     return current is not None and value != current and not (current <= value * 2 and value <= current * 2)
 
 
-def check_price(text, baseline, km, subject):
-    value = price_value(text)
-    current = baseline['prices'].get(km)
-    suspicious = price_change_needs_review(current, value)
-    proof = f'{text} — изменение более чем вдвое или смена бесплатного взноса' if suspicious else text
-    field = make_field('price_rub', value, current, proof, subject, review=suspicious)
-    field['slot_km'] = km
-    return field
+def check_price(text, baseline, km, subject, sid=None):
+    from pilot.course_identity import slot_by_id,reviewed_slot
+    value=price_value(text)
+    slot=slot_by_id(baseline,sid) if sid is not None else reviewed_slot(baseline,'price_rub',subject)
+    if slot is None or slot['km']!=km:
+        return dict(make_field('price_rub',value,None,'Нет проверенной привязки билета к постоянному ID',subject,review=True),slot_km=km,slot_id=None,identity_error='Нет постоянного ID')
+    current=slot.get('price');suspicious=price_change_needs_review(current,value)
+    proof=f'{text} — изменение более чем вдвое или смена бесплатного взноса' if suspicious else text
+    return dict(make_field('price_rub',value,current,proof,subject,review=suspicious),slot_km=km,slot_id=slot['id'])
 
 
 def show_date(text, baseline):
@@ -384,8 +404,7 @@ def myrace_activity_lengths(baseline,expected,bindings=None):
     for label,rule in bindings.items():
         slots=[s for s in baseline['slots'] if s.get('id')==rule['id']]
         if (len(slots)!=1 or slots[0].get('audience','adult')!='adult' or slots[0].get('name','')!=rule['name']
-                or slots[0]['km'] not in rule['lengths']
-                or sum(s['km']==slots[0]['km'] for s in baseline['slots'])!=1):
+                or slots[0]['km'] not in rule['lengths']):
             raise SourceError('Reviewed MyRace activity binding changed')
         result[label]=slots[0]['km']
     return result
@@ -395,7 +414,7 @@ def myrace_prices(page, baseline, expected,bindings=None,aliases=None):
     expected=myrace_activity_lengths(baseline,expected,bindings)
     distances = {label.casefold(): km for label, km in expected.items()}
     slots = Counter(slot['km'] for slot in baseline['slots'] if slot.get('audience') != 'kids')
-    if any(slots[km] != 1 for km in distances.values()) or len(set(distances.values())) != len(distances):
+    if not bindings and (any(slots[km] != 1 for km in distances.values()) or len(set(distances.values())) != len(distances)):
         raise SourceError('MyRace activity mapping no longer matches the catalog')
     cards = page.select('.event-details .event-details__title')
     activity_heading = next((card for card in cards if visible_text(card) in ('Активности','Activities')), None)
@@ -416,7 +435,11 @@ def myrace_prices(page, baseline, expected,bindings=None,aliases=None):
             raise SourceError(f'MyRace duplicate or malformed activity: {label}')
         text = visible_text(amounts[0])
         km = distances[key]
-        prices[key] = check_price(text, baseline, km, label)
+        binding=next((r for n,r in (bindings or {}).items() if n.casefold()==key),{})
+        prices[key] = check_price(text, baseline, km, label,sid=binding.get('id'))
+        from pilot.course_identity import reviewed_slot
+        slot=reviewed_slot(baseline,'price_rub',label)
+        if slot:prices[key]['slot_id']=slot['id']
         if bindings:
             rule=next(r for name,r in bindings.items() if name.casefold()==key)
             prices[key]['slot_id']=rule['id']
@@ -486,6 +509,10 @@ def parse_tariff_schedule(data, baseline, *, event, today=None):
     fields = [dict(make_field('tariff_rub', price, None, proof, label), slot_km=event['price_slots'][label],
                  valid_from=start.isoformat() if start else None, valid_through=end.isoformat())
             for label, price in zip(labels, prices)]
+    from pilot.course_identity import reviewed_slot
+    for field in fields:
+        slot=reviewed_slot(baseline,'price_rub',field['subject'])
+        if slot:field['slot_id']=slot['id']
     for sid in event.get('tariff_kids', []):
         slot = next(s for s in baseline['slots'] if s['id'] == sid and s.get('audience') == 'kids')
         fields.append(dict(make_field('tariff_rub', prices[-1], None, proof, slot.get('name', 'Детский старт')),
@@ -628,7 +655,7 @@ def russiarunning_course_starts(slots):
     for item in slots:
         row, start, km = item
         label = KITS.sub('', row['name']).strip()
-        groups[race_name_key(label), start, km, is_relay_course(row)].append((item, bool(KITS.search(row['name']))))
+        groups[row.get('catalog_slot_id'), race_name_key(label), start, km, is_relay_course(row)].append((item, bool(KITS.search(row['name']))))
     starts = []
     for group in groups.values():
         plain_count = sum(not kit for _, kit in group)
@@ -660,7 +687,7 @@ def russiarunning_start_times(slots, baseline):
         relay = is_relay_course(row)
         day = start.date().isoformat()
         bound_id = row.get('catalog_slot_id')
-        possible = [slot for slot in known_slots if slot['km'] == km and is_relay_course(slot) == relay]
+        possible = [slot for slot in known_slots if type(bound_id) is int and slot['id']==bound_id and slot['km'] == km and is_relay_course(slot) == relay]
         if bound_id is not None:
             possible = [slot for slot in possible if slot.get('id') == bound_id
                         and slot.get('date') in (None, day)]
@@ -744,6 +771,9 @@ def parse_russiarunning_api(data, baseline, *, code, course_map=None, now=None):
         excluded={v['code'] for row in reviewed_inventory
                   if row.get('exclude_from_catalogue') and not row.get('mapping_changed')
                   for v in row['variants']}
+        for row,_,_ in slots:
+            ids={r.get('catalog_id') for r in reviewed_inventory if not r.get('mapping_changed') and any(v['code']==row['code'] for v in r['variants'])}-{None}
+            if row.get('catalog_slot_id') is None and len(ids)==1:row['catalog_slot_id']=ids.pop()
         slots=[item for item in slots if item[0]['code'] not in excluded]
         if not slots:
             raise SourceError('No in-person running slots remain after reviewed exclusions')
@@ -1005,7 +1035,7 @@ def parse_api_programme(data, baseline, *, event):
     return fields
 
 
-def parse_toplist(data, baseline, *, url, today=None):
+def parse_toplist(data, baseline, *, url, today=None, course_ids=None):
     today = today or datetime.now(MOSCOW).date()
     page = BeautifulSoup(data, 'html.parser')
     events = []
@@ -1032,11 +1062,14 @@ def parse_toplist(data, baseline, *, url, today=None):
         if not match or not amount:
             continue
         km = float(match[1].replace(',', '.'))
-        known = [slot for slot in baseline['slots'] if slot['km'] == km]
+        from pilot.course_identity import reviewed_slot
+        from pilot.course_identity import slot_by_id
+        target=slot_by_id(baseline,course_ids[label]) if course_ids and label in course_ids else reviewed_slot(baseline,'price_rub',label)
+        known = [target] if target and target['km']==km else []
         if len(known) != 1:
             continue
         try:
-            field = check_price(amount, baseline, km, label)
+            field = check_price(amount, baseline, km, label,sid=known[0]['id'])
         except SourceError:
             # A donation minimum or malformed price must not discard the
             # independently verified event identity, dates and course inventory.
@@ -1108,7 +1141,7 @@ def parse_toplist(data, baseline, *, url, today=None):
                     raise SourceError('TopList displayed course length differs from embedded course')
                 inventory.append(dict(code=str(course['id']),name=label,km=course['length'],date=course['distanceDate'],
                                       relay=bool(re.search(r'эстафет|relay',label,re.I)),audience=course_audience(label),
-                                      catalog_id=None,variants=[dict(code=str(course['id']),name=label)]))
+                                      catalog_id=(course_ids or {}).get(str(course['id'])),variants=[dict(code=str(course['id']),name=label)]))
             snapshot=inventory_field(inventory,tracked_ids=[s['id'] for s in baseline['slots'] if 'id' in s])
             excluded=[dict(code=str(c['id']),name=c['nonrunning_label'],reason='donation_without_participation')
                       for c in embedded['distances'] if c.get('nonrunning')]
@@ -1464,8 +1497,7 @@ def parse_reviewed_regulation(data, baseline, *, document):
     for fact in document['facts']:
         value = fact['value']
         slots = [slot for slot in baseline['slots']
-                 if slot['km'] == fact['km'] and slot.get('date', baseline['dates'][0]) == value[:10]
-                 and ('slot_id' not in fact or slot.get('id') == fact['slot_id'])
+                 if type(fact.get('slot_id')) is int and slot['id']==fact['slot_id'] and slot['km'] == fact['km'] and slot.get('date', baseline['dates'][0]) == value[:10]
                  and ('audience' not in fact or slot.get('audience', 'adult') == fact['audience'])]
         known = f"{value[:10]} {slots[0]['time']}" if len(slots) == 1 and slots[0].get('time') else None
         fields.append(dict(make_field(fact['field'], value, known, 'Сверено по программе положения 2027 года',
@@ -1750,7 +1782,7 @@ def snapshot_signature():
              'pilot/race_additions.py','pilot/race_additions.json','pilot/reviewed_additions.py','pilot/late_season_sources.py','pilot/calendar_discovery.py',
              'pilot/discovery_groups.py','pilot/review_queue.py',
              'pilot/discovery_primary.py',
-             'pilot/source_transport.py',
+             'pilot/source_transport.py','pilot/course_identity.py','pilot/course_bindings.json','pilot/course_key_aliases.json','pilot/proposal_validation.py',
              'pilot/primary_platforms.py','pilot/commercial.py','pilot/ironstar_prices.py','pilot/commercial_sources.json','pilot/tier_monitor.py','pilot/organizer_priorities.json','work/organizers.json','pilot/new_race_sources.py','pilot/candidate_cards.py','pilot/new_race_rules.json',
              'pilot/course_matching.py', 'pilot/course_reviews.json', 'pilot/document_links.py', 'pilot/document_monitor.py',
              'pilot/document_schedule.py','pilot/document_facts.py','pilot/executor_review.py','pilot/document_courses.py','pilot/document_schedules.json','requirements-pilot.txt')
@@ -1779,6 +1811,7 @@ SOURCE_EXCEPTIONS = (ValueError, HTTPException, URLError, OSError, PdfReadError)
 
 
 def check_source(source, baseline, fixture_dir, *, shared=None):
+    if source.race is not None:baseline=dict(baseline,_binding_source=source.key,_binding_url=source.url)
     result = {'source': source.key, 'race': source.race, 'url': source.url,
               'checked_at': datetime.now(timezone.utc).isoformat()}
     opener = source_opener(source)
@@ -1799,6 +1832,9 @@ def check_source(source, baseline, fixture_dir, *, shared=None):
             result['fields']=source.parse(data,baseline,companion=companion)
         else:
             result['fields'] = source.parse(data, baseline)
+        if source.race is not None:
+            from pilot.course_identity import bind_result
+            result=bind_result(result,baseline)
         if (any(f['field'] == 'course_addition' for f in result['fields'])
                 or (source.key.startswith('regulation-') and any(f['field']=='regulation_revision' for f in result['fields']))):
             result['document_edition'] = result['sha256']

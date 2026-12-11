@@ -159,8 +159,8 @@ class SourceChecks(unittest.TestCase):
             parse_myrace(sample.replace('</div></div>', '</div><div class="heading-huge">Метеоритный GRUT</div></div>'), baseline, event=event)
 
     def test_myrace_prices_use_reviewed_slot_mapping_instead_of_bib_distance(self):
-        baseline = {'dates': ['2027-08-06', '2027-08-08'], 'slots': [{'km': 10.9}], 'prices': {10.9: 8500}}
-        event = {'id': 2088, 'title': 'Elbrus Wild Trail 2027', 'price_slots': {'BAKSAN 11': 10.9}}
+        baseline = {'dates': ['2027-08-06', '2027-08-08'], 'slots': [{'id':1,'km': 10.9,'price':8500}], 'prices': {10.9: 8500}}
+        event = {'id': 2088, 'title': 'Elbrus Wild Trail 2027', 'price_slots': {'BAKSAN 11': 10.9},'activity_ids':{'BAKSAN 11':{'id':1,'name':'','lengths':[10.9]}}}
         sample = ('<div class="event-header"><a class="text-large">6 - 8 August 2027</a>'
                   '<div class="heading-huge">Elbrus Wild Trail 2027</div>'
                   '<a href="/checkout/start/2088">Регистрация</a></div>'
@@ -388,7 +388,7 @@ class SourceChecks(unittest.TestCase):
 
     def test_slot_variants_and_online_entries_cannot_misstate_availability(self):
         baseline = {'dates': ['2027-04-03'] * 2, 'state': 'open', 'distances': [10, 21.1],
-                    'slots': [{'km': 10, 'time': '09:00', 'date': '2027-04-03'}]}
+                    'slots': [{'id':1,'km': 10, 'time': '09:00', 'date': '2027-04-03'}]}
         race = {'name': '10 км', 'code': '10k', 'distance': 10, 'disciplineCode': 'run',
                 'raceDate': '2027-04-03T09:00:00', 'isParticipantLimitReached': True, 'availableRegistrationsCount': 0,
                 'disableRegistration': False, 'registrationOpenDate': '2026-12-01T09:00:00',
@@ -398,36 +398,37 @@ class SourceChecks(unittest.TestCase):
                  dict(race, name='Онлайн', code='online', distance=0, isParticipantLimitReached=False,
                       availableRegistrationsCount=200)]
         data = {'code': 'Sample2027', 'beginDate': '2027-04-03T07:00:00', 'endDate': '2027-04-03T12:00:00'}
-        fields = self.parse_api(json.dumps(dict(data, races=cases)), baseline, code='Sample2027')
+        fields = self.parse_api(json.dumps(dict(data, races=cases)), baseline, code='Sample2027',course_map={'10k':dict(id=1,name='10 км',reported_km=10),'10k-shirt':dict(id=1,name='10 км с футболкой',reported_km=10)})
         self.assertEqual([field['decision'] for field in fields if field['field'] == 'slot_start'],
                          ['unchanged', 'observed_only'])
         self.assertEqual(fields[-1]['observed'], 'soldout')
         differing_kits = [cases[0], dict(cases[1], raceDate='2027-04-03T10:00:00'), *cases[2:]]
-        differing = self.parse_api(json.dumps(dict(data, races=differing_kits)), baseline, code='Sample2027')
+        differing = self.parse_api(json.dumps(dict(data, races=differing_kits)), baseline, code='Sample2027',course_map={'10k':dict(id=1,name='10 км',reported_km=10),'10k-shirt':dict(id=1,name='10 км с футболкой',reported_km=10)})
         self.assertEqual([field['decision'] for field in differing if field['field'] == 'slot_start'],
                          ['review', 'review', 'observed_only'])
         with_available_kit = [cases[0], dict(cases[1], isParticipantLimitReached=False,
                                            availableRegistrationsCount=1), *cases[2:]]
-        available = self.parse_api(json.dumps(dict(data, races=with_available_kit)), baseline, code='Sample2027')
+        available = self.parse_api(json.dumps(dict(data, races=with_available_kit)), baseline, code='Sample2027',course_map={'10k':dict(id=1,name='10 км',reported_km=10),'10k-shirt':dict(id=1,name='10 км с футболкой',reported_km=10)})
         self.assertEqual(available[-1]['observed'], 'open')
-        with_missing = self.parse_api(json.dumps(dict(data, races=cases[:2])), baseline, code='Sample2027')
+        with_missing = self.parse_api(json.dumps(dict(data, races=cases[:2])), baseline, code='Sample2027',course_map={'10k':dict(id=1,name='10 км',reported_km=10),'10k-shirt':dict(id=1,name='10 км с футболкой',reported_km=10)})
         self.assertEqual(with_missing[-1]['decision'], 'review')
 
     def test_road_half_marathon_label_normalizes_known_precision_without_matching_a_trail(self):
         baseline = {'dates': ['2027-04-03'] * 2, 'state': 'open', 'distances': [21.1],
-                    'slots': [{'km': 21.1, 'time': '09:00', 'date': '2027-04-03'}]}
+                    'slots': [{'id':1,'km': 21.1, 'time': '09:00', 'date': '2027-04-03'}]}
         row = {'name': 'Бег по шоссе 21,0975 км', 'code': 'half', 'distance': 21.097, 'disciplineCode': 'run',
                'raceDate': '2027-04-03T09:00:00', 'isParticipantLimitReached': False,
                'availableRegistrationsCount': None, 'hideAvailabilityParticipantsCount': True,
                'registrationOpenDate': '2026-12-01T09:00:00', 'registrationCloseDate': '2027-04-02T20:00:00'}
         event = {'code': 'Sample2027', 'beginDate': '2027-04-03T07:00:00', 'endDate': '2027-04-03T12:00:00'}
-        fields = self.parse_api(json.dumps(dict(event, races=[row])), baseline, code='Sample2027')
+        fields = self.parse_api(json.dumps(dict(event, races=[row])), baseline, code='Sample2027',course_map={'half':dict(id=1,name=row['name'],reported_km=row['distance'])})
         self.assertEqual([f['decision'] for f in fields if f['field'] == 'slot_start'], ['unchanged'])
         self.assertEqual(fields[-1]['observed'], 'no_verified_availability')
         self.assertIn('Остаток мест скрыт', fields[-1]['evidence'])
         trail = dict(row, name='Лесной трейл 21,097 км', disciplineCode='trail')
-        fields = self.parse_api(json.dumps(dict(event, races=[trail])), baseline, code='Sample2027')
-        self.assertTrue(any(f['field'] == 'slot_start' and f.get('slot_km') == 21.097 for f in fields))
+        fields = self.parse_api(json.dumps(dict(event, races=[trail])), baseline, code='Sample2027',course_map={'half':dict(id=1,name=row['name'],reported_km=row['distance'])})
+        self.assertTrue(all(f['decision']=='review' for f in fields if f['field']=='slot_start'))
+        self.assertTrue(any(r.get('km')==21.097 for f in fields if f['field']=='course_inventory' for r in f['observed']))
         self.assertEqual(fields[-1]['decision'], 'review')
 
     def test_relay_and_individual_start_use_separate_times_at_the_same_distance(self):

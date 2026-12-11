@@ -35,11 +35,14 @@ def validate_price_dates(report, changes, baselines):
     failures = []
     for race, sid, km, price, until in changes:
         price_day(until)
-        from pilot.autopilot_validation import confirms
-        if confirms(report,baselines,race,'price_until',until,sid=sid):continue
+        from pilot.autopilot_validation import selected
+        choice=selected(report,baselines,race,'price_until',sid=sid)
+        if choice is not None:
+            if choice['new']!=until:failures.append(f'{race}/{sid}: срок цены расходится с выбранным источником')
+            continue
         if not supports_price_dates(race, baselines) or until < report['day']:
             continue  # Manual source review / an already expired historical price.
-        fields = [f for _,f in observed.get((race, km), []) if f.get('slot_id') == sid
+        fields = [f for _,f in observed.get((race, sid), []) if f.get('slot_id') == sid
                   and f.get('tariff_verified') and f.get('valid_through') == until and f['observed'] == price]
         if len(fields) != 1 or validate(report, [(race, sid, km, price)], baselines):
             failures.append(f'{race} · #{sid} · priceUntil={until}')
@@ -66,27 +69,25 @@ def validate(report, changes, baselines):
         if len(change) == 4:
             race, sid, km, expected = change
         else:
-            # Historical callers without an ID remain valid only for a unique length.
             race, km, expected = change
-            sid = None
-        same_length = [s for s in baselines[race]['slots'] if s['km'] == km]
-        bound = [s for s in same_length if sid is None or s['id'] == sid]
+            failures.append(f'{race}: нет постоянного ID дистанции')
+            continue
+        bound = [s for s in baselines[race]['slots'] if type(sid) is int and s['id'] == sid and s['km'] == km]
         label = f'{race} · #{sid} · {km:g} км · {expected} ₽'
         if len(bound) != 1:
             failures.append(label)
             continue
         sid = bound[0]['id']
-        from pilot.autopilot_validation import confirms
-        if confirms(report,baselines,race,'price_rub',expected,sid=sid):continue
-        # Unbound legacy evidence must never stand in for another same-length ticket.
-        if len(same_length) != 1:
-            failures.append(label)
+        from pilot.autopilot_validation import selected
+        choice=selected(report,baselines,race,'price_rub',sid=sid)
+        if choice is not None:
+            if choice['new']!=expected:failures.append(label)
             continue
-        fields = [field for _, field in observed.get((race, km), [])
-                  if field.get('slot_id') in (None, sid)]
+        fields = [field for _, field in observed.get((race, sid), [])
+                  if type(field.get('slot_id')) is int and field['slot_id'] == sid]
         if (len(fields) != 1 or fields[0]['decision'] not in ('candidate', 'unchanged', 'observed_only')
                 or fields[0]['observed'] != expected
-                or not tariff_allows_price(report, race, km, expected, baselines)):
+                or not tariff_allows_price(report, race, sid, expected, baselines)):
             failures.append(label)
     return failures
 

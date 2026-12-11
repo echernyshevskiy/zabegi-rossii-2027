@@ -66,6 +66,36 @@
         "TRAIL 25": 21.4,
         "TRAIL 35": 33,
         "TRAIL 55": 52
+      },
+      "activity_ids": {
+        "TRAIL 11": {
+          "id": 1,
+          "name": "",
+          "lengths": [
+            10.3
+          ]
+        },
+        "TRAIL 25": {
+          "id": 2,
+          "name": "",
+          "lengths": [
+            21.4
+          ]
+        },
+        "TRAIL 35": {
+          "id": 3,
+          "name": "",
+          "lengths": [
+            33
+          ]
+        },
+        "TRAIL 55": {
+          "id": 4,
+          "name": "",
+          "lengths": [
+            52
+          ]
+        }
       }
     },
     "11": {
@@ -92,6 +122,36 @@
         "10 км": 10,
         "21,1 км": 21.1,
         "3 км": 3
+      },
+      "activity_ids": {
+        "5 км": {
+          "id": 1,
+          "name": "",
+          "lengths": [
+            5
+          ]
+        },
+        "10 км": {
+          "id": 2,
+          "name": "",
+          "lengths": [
+            10
+          ]
+        },
+        "21,1 км": {
+          "id": 3,
+          "name": "",
+          "lengths": [
+            21.1
+          ]
+        },
+        "3 км": {
+          "id": 4,
+          "name": "",
+          "lengths": [
+            3
+          ]
+        }
       }
     },
     "19": {
@@ -105,6 +165,50 @@
         "MALOE SEDLO 17": 16.8,
         "TROPA KOSYGINA 11": 11.3,
         "PARK 5": 4.7
+      },
+      "activity_ids": {
+        "BERMAMYT 105": {
+          "id": 6,
+          "name": "",
+          "lengths": [
+            106
+          ]
+        },
+        "KICHI-BALYK 60": {
+          "id": 5,
+          "name": "",
+          "lengths": [
+            57.9
+          ]
+        },
+        "KABARDINKA 30": {
+          "id": 4,
+          "name": "",
+          "lengths": [
+            30.6
+          ]
+        },
+        "MALOE SEDLO 17": {
+          "id": 3,
+          "name": "",
+          "lengths": [
+            16.8
+          ]
+        },
+        "TROPA KOSYGINA 11": {
+          "id": 2,
+          "name": "",
+          "lengths": [
+            11.3
+          ]
+        },
+        "PARK 5": {
+          "id": 1,
+          "name": "",
+          "lengths": [
+            4.7
+          ]
+        }
       }
     },
     "25": {
@@ -114,6 +218,29 @@
         "5 км": 5,
         "10 км": 10,
         "Полумарафон 21,1 км": 21.1
+      },
+      "activity_ids": {
+        "5 км": {
+          "id": 1,
+          "name": "",
+          "lengths": [
+            5
+          ]
+        },
+        "10 км": {
+          "id": 2,
+          "name": "",
+          "lengths": [
+            10
+          ]
+        },
+        "Полумарафон 21,1 км": {
+          "id": 3,
+          "name": "",
+          "lengths": [
+            21.1
+          ]
+        }
       }
     },
     "33": {
@@ -135,7 +262,51 @@
         7,
         8,
         9
-      ]
+      ],
+      "activity_ids": {
+        "AUT-XS": {
+          "id": 1,
+          "name": "AUT-XS · 10 км",
+          "lengths": [
+            10
+          ]
+        },
+        "AUT-S": {
+          "id": 2,
+          "name": "AUT-S · 25 км",
+          "lengths": [
+            25
+          ]
+        },
+        "AUT-M": {
+          "id": 3,
+          "name": "AUT-M · 43 км",
+          "lengths": [
+            43
+          ]
+        },
+        "AUT-L": {
+          "id": 4,
+          "name": "AUT-L · 70 км",
+          "lengths": [
+            70
+          ]
+        },
+        "AUT-XL": {
+          "id": 5,
+          "name": "AUT-XL · 107 км",
+          "lengths": [
+            107
+          ]
+        },
+        "AUT-XXL": {
+          "id": 6,
+          "name": "AUT-XXL · 165 км",
+          "lengths": [
+            165
+          ]
+        }
+      }
     },
     "36": {
       "id": 2018,
@@ -150,6 +321,71 @@
         "ROMANTIC 34 (19+15)": 34,
         "PEAK 70 (30+40)": 70,
         "LAKE 115 (50+65)": 115
+      },
+      "activity_ids": {
+        "ARKHYZ 15": {
+          "id": 1,
+          "name": "ARKHYZ 15 · от 14 км",
+          "lengths": [
+            14
+          ]
+        },
+        "SMIRNOVA 19": {
+          "id": 2,
+          "name": "SMIRNOVA 19 · от 18 км",
+          "lengths": [
+            18
+          ]
+        },
+        "GABULCHAT 30": {
+          "id": 3,
+          "name": "GABULUCHAT 30 · от 30 км",
+          "lengths": [
+            30
+          ]
+        },
+        "ABISHIRA 40": {
+          "id": 4,
+          "name": "ABISHIRA 40 · от 39 км",
+          "lengths": [
+            39
+          ]
+        },
+        "AYULU 50": {
+          "id": 5,
+          "name": "AYULU 50 · от 47 км",
+          "lengths": [
+            47
+          ]
+        },
+        "ZAGEDAN 65": {
+          "id": 6,
+          "name": "ZAGEDAN 65 · от 63 км",
+          "lengths": [
+            63
+          ]
+        },
+        "ROMANTIC 34 (19+15)": {
+          "id": 7,
+          "name": "ROMANTIC 34 · два этапа",
+          "lengths": [
+            34
+          ]
+        },
+        "PEAK 70 (30+40)": {
+          "id": 8,
+          "name": "PEAK 70 · два этапа",
+          "lengths": [
+            70
+          ]
+        },
+        "LAKE 115 (50+65)": {
+          "id": 9,
+          "name": "LAKE 115 · два этапа",
+          "lengths": [
+            115
+          ]
+        }
       }
     },
     "43": {
@@ -168,6 +404,64 @@
         "DONGUZ-ORUN 35": 34.8,
         "SHKHELDA 60": 60.2,
         "DZHANTUGAN 130": 128.3
+      },
+      "activity_ids": {
+        "VERTICAL KM": {
+          "id": 1,
+          "name": "VERTICAL KM · 4,7 км",
+          "lengths": [
+            4.7
+          ]
+        },
+        "BAKSAN 11": {
+          "id": 2,
+          "name": "BAKSAN 11 · 10,9 км",
+          "lengths": [
+            10.9
+          ]
+        },
+        "OBSERVATORIA 20": {
+          "id": 3,
+          "name": "OBSERVATORIA 20 · 20,5 км",
+          "lengths": [
+            20.5
+          ]
+        },
+        "CHEGET 25": {
+          "id": 4,
+          "name": "CHEGET 25 · 21,2 км",
+          "lengths": [
+            21.2
+          ]
+        },
+        "KAKHIANI LARGE 35": {
+          "id": 5,
+          "name": "KAKHIANI LARGE 35 · 32,1 км",
+          "lengths": [
+            32.1
+          ]
+        },
+        "DONGUZ-ORUN 35": {
+          "id": 6,
+          "name": "DONGUZ-ORUN 35 · 34,8 км",
+          "lengths": [
+            34.8
+          ]
+        },
+        "SHKHELDA 60": {
+          "id": 7,
+          "name": "SHKHELDA 60 · 60,2 км",
+          "lengths": [
+            60.2
+          ]
+        },
+        "DZHANTUGAN 130": {
+          "id": 8,
+          "name": "DZHANTUGAN 130 · 128,3 км",
+          "lengths": [
+            128.3
+          ]
+        }
       }
     },
     "47": {
@@ -179,6 +473,43 @@
         "RKT-35": 35,
         "RKT-55": 55,
         "RKT-80": 80
+      },
+      "activity_ids": {
+        "RKT-12": {
+          "id": 3,
+          "name": "",
+          "lengths": [
+            12
+          ]
+        },
+        "RKT-25": {
+          "id": 4,
+          "name": "",
+          "lengths": [
+            25
+          ]
+        },
+        "RKT-35": {
+          "id": 5,
+          "name": "",
+          "lengths": [
+            35
+          ]
+        },
+        "RKT-55": {
+          "id": 6,
+          "name": "",
+          "lengths": [
+            55
+          ]
+        },
+        "RKT-80": {
+          "id": 7,
+          "name": "",
+          "lengths": [
+            80
+          ]
+        }
       }
     },
     "48": {
@@ -191,6 +522,50 @@
         "Nena Hard 36км": 36,
         "Малиновый удар 22км": 22,
         "Кирель Вертикаль 7км": 7
+      },
+      "activity_ids": {
+        "Ultra Legend 160км": {
+          "id": 8,
+          "name": "",
+          "lengths": [
+            160
+          ]
+        },
+        "Ultra Hard 110км": {
+          "id": 7,
+          "name": "",
+          "lengths": [
+            110
+          ]
+        },
+        "Hard Return 50км": {
+          "id": 6,
+          "name": "",
+          "lengths": [
+            50
+          ]
+        },
+        "Nena Hard 36км": {
+          "id": 5,
+          "name": "",
+          "lengths": [
+            36
+          ]
+        },
+        "Малиновый удар 22км": {
+          "id": 4,
+          "name": "",
+          "lengths": [
+            22
+          ]
+        },
+        "Кирель Вертикаль 7км": {
+          "id": 1,
+          "name": "",
+          "lengths": [
+            7
+          ]
+        }
       }
     },
     "51": {
@@ -259,6 +634,78 @@
         "ACHISHKHO 80": 78,
         "RING 115": 110.7,
         "FUN NIGHT RUN": 2.5
+      },
+      "activity_ids": {
+        "VERTICAL KM": {
+          "id": 2,
+          "name": "VERTICAL KM · 6,3 км",
+          "lengths": [
+            6.3
+          ]
+        },
+        "DAPHNE 12": {
+          "id": 3,
+          "name": "DAPHNE 12 · 11,7 км",
+          "lengths": [
+            11.7
+          ]
+        },
+        "MZYMTA 13": {
+          "id": 4,
+          "name": "MZYMTA 13 · 12,6 км",
+          "lengths": [
+            12.6
+          ]
+        },
+        "KAMENNY STOLB 20": {
+          "id": 5,
+          "name": "KAMENNY STOLB 20 · 19,8 км",
+          "lengths": [
+            19.8
+          ]
+        },
+        "AIBGA 35": {
+          "id": 6,
+          "name": "AIBGA 35 · 32,6 км",
+          "lengths": [
+            32.6
+          ]
+        },
+        "BZERPI 40": {
+          "id": 7,
+          "name": "BZERPI 40 · 40,7 км",
+          "lengths": [
+            40.7
+          ]
+        },
+        "MENDELIKHA 45": {
+          "id": 8,
+          "name": "MENDELIKHA 45 · 43 км",
+          "lengths": [
+            43
+          ]
+        },
+        "ACHISHKHO 80": {
+          "id": 9,
+          "name": "ACHISHKHO 80 · 78 км",
+          "lengths": [
+            78
+          ]
+        },
+        "RING 115": {
+          "id": 10,
+          "name": "RING 115 · 110,7 км",
+          "lengths": [
+            110.7
+          ]
+        },
+        "FUN NIGHT RUN": {
+          "id": 1,
+          "name": "FUN NIGHT RUN · 2,5 км",
+          "lengths": [
+            2.5
+          ]
+        }
       }
     },
     "70": {
@@ -273,6 +720,36 @@
         "Wild Peak 15": 15,
         "Wild Peak 35": 35,
         "Wild Peak 66": 66
+      },
+      "activity_ids": {
+        "Wild Peak 7": {
+          "id": 1,
+          "name": "",
+          "lengths": [
+            7
+          ]
+        },
+        "Wild Peak 15": {
+          "id": 2,
+          "name": "",
+          "lengths": [
+            15
+          ]
+        },
+        "Wild Peak 35": {
+          "id": 3,
+          "name": "",
+          "lengths": [
+            35
+          ]
+        },
+        "Wild Peak 66": {
+          "id": 4,
+          "name": "",
+          "lengths": [
+            66
+          ]
+        }
       }
     },
     "80": {
@@ -283,6 +760,36 @@
         "Medium": 10.6,
         "Hard": 20.1,
         "Boss": 30.5
+      },
+      "activity_ids": {
+        "Basic": {
+          "id": 1,
+          "name": "",
+          "lengths": [
+            5.8
+          ]
+        },
+        "Medium": {
+          "id": 2,
+          "name": "",
+          "lengths": [
+            10.6
+          ]
+        },
+        "Hard": {
+          "id": 3,
+          "name": "",
+          "lengths": [
+            20.1
+          ]
+        },
+        "Boss": {
+          "id": 4,
+          "name": "",
+          "lengths": [
+            30.5
+          ]
+        }
       }
     },
     "81": {
@@ -293,6 +800,36 @@
         "Medium": 12,
         "Hard": 19.8,
         "Boss": 32
+      },
+      "activity_ids": {
+        "Basic": {
+          "id": 1,
+          "name": "",
+          "lengths": [
+            4.8
+          ]
+        },
+        "Medium": {
+          "id": 2,
+          "name": "",
+          "lengths": [
+            12
+          ]
+        },
+        "Hard": {
+          "id": 3,
+          "name": "",
+          "lengths": [
+            19.8
+          ]
+        },
+        "Boss": {
+          "id": 4,
+          "name": "",
+          "lengths": [
+            32
+          ]
+        }
       }
     },
     "82": {
@@ -303,6 +840,36 @@
         "Medium": 9.3,
         "Hard": 20.1,
         "Boss": 28.2
+      },
+      "activity_ids": {
+        "Basic": {
+          "id": 1,
+          "name": "",
+          "lengths": [
+            4.5
+          ]
+        },
+        "Medium": {
+          "id": 2,
+          "name": "",
+          "lengths": [
+            9.3
+          ]
+        },
+        "Hard": {
+          "id": 3,
+          "name": "",
+          "lengths": [
+            20.1
+          ]
+        },
+        "Boss": {
+          "id": 4,
+          "name": "",
+          "lengths": [
+            28.2
+          ]
+        }
       }
     },
     "83": {
@@ -313,6 +880,36 @@
         "Medium": 11.2,
         "Hard": 19.4,
         "Boss": 29.2
+      },
+      "activity_ids": {
+        "Basic": {
+          "id": 1,
+          "name": "",
+          "lengths": [
+            4.9
+          ]
+        },
+        "Medium": {
+          "id": 2,
+          "name": "",
+          "lengths": [
+            11.2
+          ]
+        },
+        "Hard": {
+          "id": 3,
+          "name": "",
+          "lengths": [
+            19.4
+          ]
+        },
+        "Boss": {
+          "id": 4,
+          "name": "",
+          "lengths": [
+            29.2
+          ]
+        }
       }
     },
     "84": {
@@ -323,6 +920,36 @@
         "Medium": 10.9,
         "Hard": 19.1,
         "Boss": 29.4
+      },
+      "activity_ids": {
+        "Basic": {
+          "id": 1,
+          "name": "",
+          "lengths": [
+            5.2
+          ]
+        },
+        "Medium": {
+          "id": 2,
+          "name": "",
+          "lengths": [
+            10.9
+          ]
+        },
+        "Hard": {
+          "id": 3,
+          "name": "",
+          "lengths": [
+            19.1
+          ]
+        },
+        "Boss": {
+          "id": 4,
+          "name": "",
+          "lengths": [
+            29.4
+          ]
+        }
       }
     },
     "85": {
@@ -333,6 +960,36 @@
         "Medium": 12,
         "Hard": 20.9,
         "Boss": 33.8
+      },
+      "activity_ids": {
+        "Basic": {
+          "id": 1,
+          "name": "",
+          "lengths": [
+            5.2
+          ]
+        },
+        "Medium": {
+          "id": 2,
+          "name": "",
+          "lengths": [
+            12
+          ]
+        },
+        "Hard": {
+          "id": 3,
+          "name": "",
+          "lengths": [
+            20.9
+          ]
+        },
+        "Boss": {
+          "id": 4,
+          "name": "",
+          "lengths": [
+            33.8
+          ]
+        }
       }
     },
     "86": {
@@ -379,6 +1036,29 @@
         "Т5 – Первая встреча": 5,
         "Т10 – Признание": 10,
         "T15 – История любви": 15
+      },
+      "activity_ids": {
+        "Т5 – Первая встреча": {
+          "id": 1,
+          "name": "Т5 · около 5 км",
+          "lengths": [
+            5
+          ]
+        },
+        "Т10 – Признание": {
+          "id": 2,
+          "name": "Т10 · около 10 км",
+          "lengths": [
+            10
+          ]
+        },
+        "T15 – История любви": {
+          "id": 3,
+          "name": "Т15 · около 15 км",
+          "lengths": [
+            15
+          ]
+        }
       }
     },
     "143": {
@@ -392,6 +1072,29 @@
         "2 вершины ТУРИЗМ": 3.6,
         "3 вершины СПОРТ": 8.5,
         "5 вершин PRO": 19
+      },
+      "activity_ids": {
+        "2 вершины ТУРИЗМ": {
+          "id": 1,
+          "name": "2 вершины · Туризм",
+          "lengths": [
+            3.6
+          ]
+        },
+        "3 вершины СПОРТ": {
+          "id": 2,
+          "name": "3 вершины · Спорт",
+          "lengths": [
+            8.5
+          ]
+        },
+        "5 вершин PRO": {
+          "id": 3,
+          "name": "5 вершин · PRO",
+          "lengths": [
+            19
+          ]
+        }
       }
     },
     "145": {
@@ -407,13 +1110,52 @@
         "Y20 — Юпитер": 20,
         "N30 — Нептун": 30
       },
-      "inventory_exclude": "^(?:МАРС\\b|ФОБОС\\b|Беговел\\b|Z0\\b|ZO\\b)"
+      "inventory_exclude": "^(?:МАРС\\b|ФОБОС\\b|Беговел\\b|Z0\\b|ZO\\b)",
+      "activity_ids": {
+        "V6 — Венера": {
+          "id": 4,
+          "name": "V6 · Венера",
+          "lengths": [
+            6
+          ]
+        },
+        "S11 — Сатурн": {
+          "id": 5,
+          "name": "S11 · Сатурн",
+          "lengths": [
+            11
+          ]
+        },
+        "Y20 — Юпитер": {
+          "id": 6,
+          "name": "Y20 · Юпитер",
+          "lengths": [
+            20
+          ]
+        },
+        "N30 — Нептун": {
+          "id": 7,
+          "name": "N30 · Нептун",
+          "lengths": [
+            30
+          ]
+        }
+      }
     },
     "147": {
       "id": 2085,
       "title": "Вышний Волочёк Race 2027",
       "price_slots": {
         "SERDYUKOV": 82
+      },
+      "activity_ids": {
+        "SERDYUKOV": {
+          "id": 1,
+          "name": "SERDYUKOV · 50 miles",
+          "lengths": [
+            82
+          ]
+        }
       }
     },
     "148": {
@@ -425,6 +1167,43 @@
         "Четыре пятерки 5,555 км": 5.555,
         "Пять единиц 11,111км": 11.111,
         "Слюдяной серпантин 3км": 3
+      },
+      "activity_ids": {
+        "Марафон 42км": {
+          "id": 1,
+          "name": "Марафон",
+          "lengths": [
+            42.2
+          ]
+        },
+        "Полумарафон 21км": {
+          "id": 2,
+          "name": "Полумарафон",
+          "lengths": [
+            21.1
+          ]
+        },
+        "Четыре пятерки 5,555 км": {
+          "id": 3,
+          "name": "Четыре пятёрки",
+          "lengths": [
+            5.555
+          ]
+        },
+        "Пять единиц 11,111км": {
+          "id": 4,
+          "name": "Пять единиц",
+          "lengths": [
+            11.111
+          ]
+        },
+        "Слюдяной серпантин 3км": {
+          "id": 5,
+          "name": "Слюдяной серпантин",
+          "lengths": [
+            3
+          ]
+        }
       }
     },
     "149": {
@@ -436,6 +1215,43 @@
         "14км": 14,
         "20 км": 20,
         "30км": 30
+      },
+      "activity_ids": {
+        "3км": {
+          "id": 1,
+          "name": "",
+          "lengths": [
+            3
+          ]
+        },
+        "10км": {
+          "id": 2,
+          "name": "",
+          "lengths": [
+            10
+          ]
+        },
+        "14км": {
+          "id": 3,
+          "name": "",
+          "lengths": [
+            14
+          ]
+        },
+        "20 км": {
+          "id": 4,
+          "name": "",
+          "lengths": [
+            20
+          ]
+        },
+        "30км": {
+          "id": 5,
+          "name": "",
+          "lengths": [
+            30
+          ]
+        }
       }
     }
   },
@@ -1023,39 +1839,45 @@
           "field": "slot_start",
           "slot": "42km",
           "km": 42.2,
-          "value": "2027-08-22 08:00"
+          "value": "2027-08-22 08:00",
+          "slot_id": 5
         },
         {
           "field": "slot_start",
           "slot": "21km",
           "km": 21.1,
-          "value": "2027-08-22 08:00"
+          "value": "2027-08-22 08:00",
+          "slot_id": 4
         },
         {
           "field": "slot_start",
           "slot": "10km",
           "km": 10,
-          "value": "2027-08-22 11:00"
+          "value": "2027-08-22 11:00",
+          "slot_id": 3
         },
         {
           "field": "slot_start",
           "slot": "5km",
           "km": 5,
-          "value": "2027-08-22 11:30"
+          "value": "2027-08-22 11:30",
+          "slot_id": 2
         },
         {
           "field": "slot_start",
           "slot": "1km",
           "km": 1,
           "audience": "adult",
-          "value": "2027-08-22 12:30"
+          "value": "2027-08-22 12:30",
+          "slot_id": 1
         },
         {
           "field": "slot_start",
           "slot": "kids",
           "km": 1,
           "audience": "kids",
-          "value": "2027-08-22 13:00"
+          "value": "2027-08-22 13:00",
+          "slot_id": 6
         }
       ]
     },
@@ -1067,19 +1889,22 @@
           "field": "slot_start",
           "slot": "6km",
           "km": 6,
-          "value": "2027-02-14 10:25"
+          "value": "2027-02-14 10:25",
+          "slot_id": 1
         },
         {
           "field": "slot_start",
           "slot": "15km",
           "km": 15,
-          "value": "2027-02-14 10:30"
+          "value": "2027-02-14 10:30",
+          "slot_id": 2
         },
         {
           "field": "slot_start",
           "slot": "21km",
           "km": 21,
-          "value": "2027-02-14 10:30"
+          "value": "2027-02-14 10:30",
+          "slot_id": 4
         }
       ]
     },
@@ -1091,7 +1916,8 @@
           "field": "slot_start",
           "slot": "2571f733-549b-4ab2-b90b-0c6db6722f47",
           "km": 10,
-          "value": "2027-07-18 11:00"
+          "value": "2027-07-18 11:00",
+          "slot_id": 3
         }
       ]
     },
@@ -1107,20 +1933,23 @@
           "field": "slot_start",
           "slot": "LaserNightRun3",
           "km": 3,
-          "value": "2027-09-18 20:45"
+          "value": "2027-09-18 20:45",
+          "slot_id": 1
         },
         {
           "field": "slot_start",
           "slot": "LaserNightRun10",
           "km": 10,
-          "value": "2027-09-18 20:30"
+          "value": "2027-09-18 20:30",
+          "slot_id": 2
         },
         {
           "field": "slot_start",
           "slot": "LaserNightRunKids",
           "km": 0.8,
           "audience": "kids",
-          "value": "2027-09-18 19:30"
+          "value": "2027-09-18 19:30",
+          "slot_id": 3
         }
       ]
     },
@@ -1132,7 +1961,8 @@
           "field": "slot_start",
           "slot": "3",
           "km": 3,
-          "value": "2027-01-07 13:10"
+          "value": "2027-01-07 13:10",
+          "slot_id": 1
         }
       ]
     },
@@ -1144,13 +1974,15 @@
           "field": "slot_start",
           "slot": "11km",
           "km": 11,
-          "value": "2027-05-10 11:30"
+          "value": "2027-05-10 11:30",
+          "slot_id": 2
         },
         {
           "field": "slot_start",
           "slot": "3km",
           "km": 3,
-          "value": "2027-05-10 11:30"
+          "value": "2027-05-10 11:30",
+          "slot_id": 1
         }
       ]
     },
@@ -1162,13 +1994,15 @@
           "field": "slot_start",
           "slot": "5km",
           "km": 5,
-          "value": "2027-06-26 22:15"
+          "value": "2027-06-26 22:15",
+          "slot_id": 1
         },
         {
           "field": "slot_start",
           "slot": "10km",
           "km": 10,
-          "value": "2027-06-26 20:30"
+          "value": "2027-06-26 20:30",
+          "slot_id": 2
         }
       ]
     },
@@ -1180,13 +2014,15 @@
           "field": "slot_start",
           "slot": "trail10",
           "km": 10,
-          "value": "2027-07-11 10:15"
+          "value": "2027-07-11 10:15",
+          "slot_id": 1
         },
         {
           "field": "slot_start",
           "slot": "trail21",
           "km": 21.1,
-          "value": "2027-07-11 10:00"
+          "value": "2027-07-11 10:00",
+          "slot_id": 2
         },
         {
           "field": "slot_start",
@@ -1207,7 +2043,8 @@
           "slot": "detskaya",
           "km": 1,
           "value": "2027-01-06 14:30",
-          "audience": "kids"
+          "audience": "kids",
+          "slot_id": 6
         }
       ],
       "media_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document"

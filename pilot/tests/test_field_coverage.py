@@ -49,8 +49,8 @@ class CoverageChecks(unittest.TestCase):
 
     def test_missing_course_values_stay_in_denominator_and_free_price_is_known(self):
         timing=self.fact('slot_start','2027-05-01 10:00')
-        timing.update(slot_km=5,slot_day='2027-05-01')
-        price=self.fact('price_rub',0);price['slot_km']=5
+        timing.update(slot_id=1,slot_km=5,slot_day='2027-05-01')
+        price=self.fact('price_rub',0);price['slot_km']=5;price['slot_id']=1
         c=self.build(('slot_start','price_rub'),[timing,price])
         cells=c['races'][0]['fields']
         for key in ['times','prices']:
@@ -95,7 +95,7 @@ class CoverageChecks(unittest.TestCase):
 
     def test_partial_length_facts_do_not_claim_a_full_list(self):
         race=self.race();race['slots'][0]['name']='Short'
-        fact=self.fact('km',5);fact['subject']='Short'
+        fact=self.fact('km',5);fact['subject']='Short';fact['slot_id']=1
         cell=self.build(('km',),[fact],race=race)['races'][0]['fields']['distances']
         self.assertEqual((cell['fresh'],cell['total']),(1,2))
         self.assertIsNone(cell['full_list_confirmed_on'])
@@ -126,7 +126,7 @@ class CoverageChecks(unittest.TestCase):
     def test_changed_document_marks_its_schedule_for_review_without_erasing_history(self):
         source=Source('regulation-900','Example','https://example.org/race','application/pdf',None,('regulation_revision',))
         fact=self.fact('slot_start','2027-05-01 10:00',source=source.key)
-        fact.update(slot_km=5,slot_day='2027-05-01')
+        fact.update(slot_id=1,slot_km=5,slot_day='2027-05-01')
         report={'sources':[dict(source=source.key,url=source.url,regulation_current=False,fields=[])]}
         documents={'900':{'sha256':'a'*64,'facts':[{'field':'slot_start'}]}}
         with patch('pilot.field_coverage.configured_sources',return_value=[source]), patch(

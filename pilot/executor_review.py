@@ -85,7 +85,7 @@ def tasks(report, documents, baselines):
                     if primary.get('race')!=name or primary.get('error') or primary.get('reused') or source_rank(primary['source'],primary['url'],SOURCE_REGISTRY)!=1: continue
                     for p in primary.get('fields',[]):
                         if p['field']!=f['field'] or p.get('decision')=='review': continue
-                        if f['field'] not in ('date_range','distances_km') and not (p.get('slot_id') is not None and p.get('slot_id')==f.get('slot_id') or p.get('slot_id') is None and p.get('slot_km')==f.get('slot_km')): continue
+                        if f['field'] not in ('date_range','distances_km') and not (type(p.get('slot_id')) is int and p['slot_id']==f.get('slot_id')): continue
                         values.append(p['observed'])
                 if values and any(v!=f['observed'] for v in values): reasons.append('Положение расходится с площадкой: '+f['field'])
         from collections import defaultdict

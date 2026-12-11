@@ -18,7 +18,7 @@ def report_for(source=MYRACE, *, km=5.8, old=4000, new=4500):
         'source': source.key, 'race': source.race, 'url': source.url,
         'checked_at': '2026-12-03T10:00:00+00:00', 'fields': [
             make_field('date_range', ['2027-04-25'] * 2, ['2027-04-25'] * 2, '25 апреля 2027'),
-            dict(make_field('price_rub', new, old, f'{new} ₽', 'Basic'), slot_km=km),
+            dict(make_field('price_rub', new, old, f'{new} ₽', 'Basic'), slot_km=km,slot_id=1),
         ],
     }]}
 
@@ -53,7 +53,7 @@ class DraftChecks(unittest.TestCase):
     def test_only_one_existing_price_changes(self):
         original = copy.deepcopy(self.details)
         prior = original[MYRACE.race]['slots'][0]
-        expected = [{'race': MYRACE.race, 'km': 5.8, 'old': 4000, 'new': 4500, 'source': MYRACE.key,
+        expected = [{'race': MYRACE.race, 'km': 5.8, 'slot_id':1, 'old': 4000, 'new': 4500, 'source': MYRACE.key,
                      'url': MYRACE.url, 'checked_at': self.report['sources'][0]['checked_at']}]
         self.assertEqual(propose_prices(self.report, self.details), expected)
         prior['price'] = 4500
@@ -101,7 +101,7 @@ class DraftChecks(unittest.TestCase):
         self.details[MYRACE.race]['slots'][0].pop('price')
         report = report_for(old=None)
         queue, _ = update_queue(report, baselines, {}, {})
-        key = f"{baselines[MYRACE.race]['id']}:price_rub:5.8"
+        key = f"{baselines[MYRACE.race]['id']}:price_rub:course-1"
         item = queue['entries'][key]
         self.assertEqual(item['status'], 'pending')
         self.assertEqual(propose_prices(report, self.details, queue=queue, baselines=baselines), [])

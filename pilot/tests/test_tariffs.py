@@ -47,12 +47,12 @@ class TariffChecks(unittest.TestCase):
         source = dict(source='tariffs-35', race=self.race, url=SOURCE_REGISTRY['tariff_sources']['35'],
                       checked_at='2026-12-06T10:00:00Z', fields=self.fields('2026-12-06'))
         report = {'day': '2026-12-06', 'sources': [source]}
-        self.assertFalse(tariff_allows_price(report, self.race, 10, 5000, self.baselines))
+        self.assertFalse(tariff_allows_price(report, self.race, 1, 5000, self.baselines))
         source['fields'] = self.fields('2026-12-07')
-        self.assertFalse(tariff_allows_price(report, self.race, 10, 5000, self.baselines))
+        self.assertFalse(tariff_allows_price(report, self.race, 1, 5000, self.baselines))
         report['day'] = '2026-12-07'
-        self.assertTrue(tariff_allows_price(report, self.race, 10, 5000, self.baselines))
+        self.assertTrue(tariff_allows_price(report, self.race, 1, 5000, self.baselines))
         source['error'] = 'timeout'
-        self.assertFalse(tariff_allows_price(report, self.race, 10, 5000, self.baselines))
+        self.assertFalse(tariff_allows_price(report, self.race, 1, 5000, self.baselines))
         report['sources'] = []
-        self.assertFalse(tariff_allows_price(report, self.race, 10, 5000, self.baselines))
+        self.assertFalse(tariff_allows_price(report, self.race, 1, 5000, self.baselines))

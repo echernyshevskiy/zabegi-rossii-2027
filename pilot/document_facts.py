@@ -43,8 +43,19 @@ def extract(text, race):
         lengths = [float(m[1].replace(',', '.')) for m in re.finditer(KM, line, re.I)]
         if len(lengths) != 1: continue
         km = lengths[0]
-        slots = [s for s in race['slots'] if s['km'] == km]
-        if len(slots) != 1: continue
+        from pilot.check_sources import SOURCE_REGISTRY
+        from pilot.course_identity import slot_by_id
+        rules=race.get('documentCourseBindings',SOURCE_REGISTRY.get('document_course_bindings',{}).get(str(race.get('id')),[]))
+        selected=[]
+        for rule in rules:
+            if set(rule.get('scope_ids',[]))!={s['id'] for s in race['slots']}:continue
+            if not re.search(rule['pattern'],line,re.I):continue
+            slot=slot_by_id(race,rule.get('slot_id'))
+            if slot and all(slot.get(k,'adult' if k=='audience' else '')==v for k,v in rule['identity'].items()):selected.append(slot)
+        slots=[s for s in selected if s['km']==km]
+        if len(slots) != 1:
+            if re.search(r'старт|лимит|контрольное время',line,re.I):result['issues'].append(dict(field='course_identity',reason='Строка документа не связана с постоянным ID',fragment=line))
+            continue
         slot = slots[0]
         kids = bool(re.search(r'детск|kids|реб[её]н', line, re.I))
         relay = bool(re.search(r'эстафет|relay', line, re.I))

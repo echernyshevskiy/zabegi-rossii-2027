@@ -19,9 +19,7 @@ def accepted_measurements(changes, reference, records, race, decisions):
     if any(any(before[code].get(k) != row.get(k) for k in controls)
            for code, row in after.items()):
         return False
-    changed_codes = {c['code'] for c in changes['changed']}
     if any(before[code].get('catalog_id') != row.get('catalog_id')
-           and not (before[code].get('catalog_id') is None and code in changed_codes)
            for code, row in after.items()):
         return False
     for change in changes['changed']:

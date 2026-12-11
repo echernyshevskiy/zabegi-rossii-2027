@@ -73,6 +73,8 @@ def report_facts(report, baselines, documents):
         race = baselines.get(result.get('race'))
         if not source or not race or source.race != result['race'] or source.url != result['url'] or 'error' in result:
             continue
+        from pilot.course_identity import bind_result
+        result=bind_result(result,race)
         fields = list(result.get('fields', ()))
         if (source.media_type in ('application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document')
                 and result.get('regulation_current') is not False and comparable('document_read', result.get('sha256'))):
@@ -136,6 +138,16 @@ def update_freshness(report, baselines, previous, revisions):
                      or not isinstance(previous.get('history'), list)):
         raise ValueError('Unsupported field freshness state')
     entries = dict(previous.get('fields', {}))
+    from pilot.course_identity import canonical_key,key_aliases
+    migrated={}
+    for oldkey,fact in entries.items():
+        target=canonical_key(fact['target'],baselines)
+        if target!=fact['target']:
+            fact=dict(fact,target=target,slot_id=key_aliases()[fact['target']]['id'],migrated_from=fact['target'])
+            oldkey=fingerprint([fact['target'],fact['source'],fact['url']])
+        previous_fact=migrated.get(oldkey)
+        if not previous_fact or timestamp(fact['last_observed']['at'])>timestamp(previous_fact['last_observed']['at']):migrated[oldkey]=fact
+    entries=migrated
     history = list(previous.get('history', ()))
     documents = {int(key) for key, document in reviewed_regulations().items() if revisions.get(key) == document['sha256']}
     findings = defaultdict(list)
@@ -200,38 +212,20 @@ def race_cells(race, facts, today):
     by_kind = defaultdict(list)
     for fact in facts:
         by_kind[fact['field']].append(fact)
-    published_starts = defaultdict(list)
-    start_types = defaultdict(set)
-    published_prices = defaultdict(list)
+    starts=[];prices=[]
     for slot in race['slots']:
-        day = slot.get('date', race['dates'][0])
-        key = (slot['km'], day)
-        kind = (is_relay_course(slot), slot.get('audience', 'adult'))
-        start_types[key].add(kind)
+        sid=slot['id'];day=slot.get('date',race['dates'][0])
         if slot.get('time'):
-            published_starts[key, kind].append(f"{day} {slot['time']}")
+            starts.append(confirmations([f for f in by_kind['slot_start'] if f.get('slot_id')==sid],f"{day} {slot['time']}"))
         if 'price' in slot:
-            published_prices[slot['km']].append(slot['price'])
-    start_facts = defaultdict(list)
-    for fact in by_kind['slot_start']:
-        key = (fact['slot_km'], fact['slot_day'])
-        relay, audience = fact.get('slot_relay'), fact.get('slot_audience')
-        matches = [kind for kind in start_types[key]
-                   if (relay is None or relay == kind[0]) and (audience is None or audience == kind[1])]
-        if len(matches) == 1:
-            start_facts[key, matches[0]].append(fact)
-    starts = [confirmations(start_facts[key], values[0] if len(values) == 1 else None)
-              for key, values in published_starts.items()]
-    prices = [confirmations([fact for fact in by_kind['price_rub'] if fact['slot_km'] == km],
-                            values[0] if len(values) == 1 else None)
-              for km, values in published_prices.items()]
+            prices.append(confirmations([f for f in by_kind['price_rub'] if f.get('slot_id')==sid],slot['price']))
     full_list = confirmations(by_kind['distances_km'], race.get('distances') or None)
     distances = [full_list]
     if full_list == (None, False) and by_kind['km'] and race.get('distances'):
         checked = defaultdict(list)
         for fact in by_kind['km']:
             slots = [slot for slot in race['slots'] if slot.get('audience')!='kids' and
-                     (slot['id']==fact['slot_id'] if fact.get('slot_id') is not None else slot.get('name', '').startswith(fact['subject']))]
+                     type(fact.get('slot_id')) is int and slot['id']==fact['slot_id']]
             if len(slots) == 1:
                 checked[slots[0]['km']].append(fact)
         distances = [confirmations(checked[km], km) for km in race['distances']]

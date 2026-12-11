@@ -68,18 +68,9 @@ def explicit_status(result, field):
 
 
 def stable_slot(result, field, race):
-    sid = field.get('slot_id')
-    if sid is None:
-        inventory = [f for f in result.get('fields', []) if f['field'] == 'course_inventory'
-                     and f.get('decision') != 'review' and isinstance(f['observed'], list)]
-        matches = [r for f in inventory for r in f['observed']
-                   if r.get('km') == field.get('slot_km') and not r.get('mapping_changed')]
-        ids = {r.get('catalog_id') for r in matches}
-        if len(ids) == 1 and None not in ids:
-            sid = ids.pop()
-    slots = [s for s in race.get('slots', []) if sid is not None and s.get('id') == sid
-             and s.get('km') == field.get('slot_km')]
-    return (sid, slots[0]) if len(slots) == 1 else (None, None)
+    from pilot.course_identity import field_slot
+    slot=field_slot(field,race)
+    return (slot['id'],slot) if slot else (None,None)
 
 
 def document_verified(result, race, registry, documents):

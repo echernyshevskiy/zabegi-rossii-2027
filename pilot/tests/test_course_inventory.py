@@ -18,7 +18,7 @@ class InventoryChecks(unittest.TestCase):
     def setUp(self):
         self.race=dict(id=900,dates=['2027-05-01']*2,distances=[5,10],
                        slots=[{'id':1,'km':5,'name':'Short'},{'id':2,'km':10,'name':'Long'}])
-        self.rows=[course('short',5,'Short'),course('long',10,'Long')]
+        self.rows=[dict(course('short',5,'Short'),catalog_id=1),dict(course('long',10,'Long'),catalog_id=2)]
         self.source=Source('test','Example','https://example.org/race','application/json',None,('course_inventory',))
 
     def run_update(self,rows,previous=None,decisions=None,day=7,error=None,schema=1):

@@ -4,7 +4,7 @@ from copy import deepcopy
 from math import isfinite
 from work.course_data import is_relay_course
 
-IDENTITY=('name','km','raw_km','date','relay','audience','mapping_changed')
+IDENTITY=('catalog_id','name','km','raw_km','date','relay','audience','mapping_changed')
 
 # Editorial exceptions are bound to the complete published identity, never just
 # a similar number or a title. Keep the original observation in the inventory.
@@ -112,15 +112,11 @@ def catalogue_gaps(records,race,scope,tracked):
             else:
                 changed.append(dict(code=row['code'],reason='Reviewed age groups no longer match the catalogue'))
             continue
-        if (row.get('catalog_id') is None
-                and sum(s['km'] == row.get('km') for s in slots) > 1):
+        if row.get('catalog_id') is None:
             unmapped.append(row)
             continue
         candidates=[s for s in slots if (s['id'] not in used or row.get('catalog_id')==s['id']) and (
-            s['id']==row.get('catalog_id') if row.get('catalog_id') is not None else
-            s['km']==row.get('km') and is_relay_course(s)==row['relay']
-            and (row['audience']=='unknown' or s.get('audience','adult')==row['audience'])
-            and (not s.get('date') or not row.get('date') or s['date']==row['date']))]
+            type(row.get('catalog_id')) is int and s['id']==row['catalog_id'])]
         if len(candidates)!=1:
             unmapped.append(row)
             continue

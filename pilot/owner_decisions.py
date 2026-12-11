@@ -87,8 +87,13 @@ def confirm_revision(selected, queue, report, baselines):
     current, fresh = update_queue(report, baselines, queue, {})
     confirmed = []
     for row in selected:
-        new = current['entries'].get(row['id'])
-        if (row['id'] not in fresh or not new or new['status'] != 'pending'
+        from pilot.course_identity import canonical_key
+        target=canonical_key(row['id'],baselines)
+        new = current['entries'].get(target)
+        if row['field'] in ('price_rub','price_until','slot_start','time_limit_min','km') and target!=row['id']:
+            old_sid=(row.get('proposal_evidence') or {}).get('slot_id')
+            if old_sid is None or not new or old_sid!=(new.get('proposal_evidence') or {}).get('slot_id'):raise ValueError('Старая правка не подтверждает постоянный ID дистанции')
+        if (target not in fresh or not new or new['status'] != 'pending'
                 or new['revision'] != row['revision'] or new['proposed'] != row['proposed']):
             raise ValueError('Вопрос обновился либо источник не удалось перепроверить. '
                              'PR не создан; свежий вопрос появится в следующей сводке.')
@@ -138,8 +143,7 @@ def build_patch(selected, action, files, baselines, url):
             detail.setdefault('slots', []).append(deepcopy(row['proposed']))
         elif field == 'price_rub':
             slots = [s for s in detail.get('slots', []) if s.get('price') == row['current']
-                     and (s.get('id') == proof['slot_id'] if proof.get('slot_id') is not None
-                          else s.get('km') == proof.get('slot_km'))]
+                     and type(proof.get('slot_id')) is int and s.get('id') == proof['slot_id']]
             new = row['proposed']
             if len(slots) != 1 or slots[0].get('id') is None or type(new) is not int or new < 0:
                 raise ValueError('Не удалось однозначно связать цену с постоянным номером дистанции')

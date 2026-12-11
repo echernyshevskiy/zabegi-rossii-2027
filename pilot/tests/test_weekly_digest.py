@@ -52,7 +52,9 @@ class ChangeTests(unittest.TestCase):
         after[1]['detail']['slots'][0].update(id=1,legacyKeys=[[10,'Массовый']],date='2027-05-01')
         self.assertEqual(weekly.differences(before,after),[])
         ambiguous=race([dict(km=10),dict(km=10)])
-        with self.assertRaises(ValueError):weekly.differences(ambiguous,after)
+        changes=weekly.differences(ambiguous,after)
+        self.assertEqual([c['field'] for c in changes],['historical_course_snapshot'])
+        self.assertIsNone(changes[0]['slot_id'])
 
     def test_old_race_rows_map_by_explicit_legacy_key_and_do_not_guess_names(self):
         old='05-01||MOS|||A|R|Забег|Москва||||https://example.org\n'
@@ -65,7 +67,7 @@ class ChangeTests(unittest.TestCase):
         after=race([dict(id=1,km=5,legacyKeys=[[5,'']]),dict(id=2,km=10)])
         self.assertEqual(weekly.differences(before,after),[])
         after[1]['detail']['slots'][0]['price']=500
-        self.assertEqual([c['field'] for c in weekly.differences(before,after)],['tariff'])
+        self.assertEqual([c['field'] for c in weekly.differences(before,after)],['historical_course_snapshot'])
 
 
 class ProvenanceTests(unittest.TestCase):

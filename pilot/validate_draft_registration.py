@@ -25,8 +25,11 @@ def validate(report,changes,baselines):
     definitions={s.key:s for s in configured_sources(baselines) if 'registration' in s.checks}
     failures=[]
     for name,expected in changes:
-        from pilot.autopilot_validation import confirms
-        if confirms(report,baselines,name,'registration',expected):continue
+        from pilot.autopilot_validation import selected
+        choice=selected(report,baselines,name,'registration')
+        if choice is not None:
+            if choice['new']!=expected:failures.append(f'{name}: статус расходится с выбранным первоисточником')
+            continue
         eligible=[s for s in definitions.values() if s.race==name]
         rank=max((role_rank('registration',s.key) for s in eligible),default=-1)
         states=[]

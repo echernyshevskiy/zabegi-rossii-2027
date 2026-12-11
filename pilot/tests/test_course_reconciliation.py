@@ -16,7 +16,7 @@ class CourseReconciliation(TestCase):
         self.row = dict(code='fixed', name='Short', km=11.5, raw_km=11.5,
                         date='2027-01-07', relay=False, audience='adult', catalog_id=1,
                         variants=[dict(code='fixed', name='Short')])
-        self.reference = [dict(deepcopy(self.row), km=12, raw_km=12, catalog_id=None)]
+        self.reference = [dict(deepcopy(self.row), km=12, raw_km=12, catalog_id=1)]
         self.decisions = {'900:km:course-1': dict(outcome='approve', value=11.5, revision='owner-revision')}
         self.source = Source('russiarunning-test', 'Example', 'https://example.org/race',
                              'application/json', None, ('course_inventory',))
@@ -68,8 +68,9 @@ class CourseReconciliation(TestCase):
                 self.assertFalse(self.covered([row]))
         self.assertFalse(self.covered([self.row, dict(self.row, code='added')]))
         self.assertFalse(self.covered([]))
-        old = [dict(self.reference[0], catalog_id=2)]
-        self.assertFalse(self.covered(reference=old))
+        for sid in (None,2):
+            old = [dict(self.reference[0], catalog_id=sid)]
+            self.assertFalse(self.covered(reference=old))
 
     def test_inventory_emits_empty_resolution_once_without_resetting_reference(self):
         old = dict(race_id=900, race='Example', url=self.source.url, scope='running_courses',

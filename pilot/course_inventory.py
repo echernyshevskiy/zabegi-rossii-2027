@@ -53,6 +53,8 @@ def update_inventory(report,baselines,previous,decisions):
             original=None
         reference=original['reference'] if original else records
         subject=f"inventory:{key}:"+(f's{schema}:' if schema!=1 else '')+fingerprint(reference)[:12]
+        from pilot.course_identity import bind_inventory
+        records=bind_inventory(dict(observed=records),race)['observed']
         gap=catalogue_gaps(records,race,scope,rows[0].get('tracked_ids',[]))
         signature=fingerprint([{k:s.get(k) for k in ('id','name','km','date','audience','disciplineCode')} for s in race['slots']])
         if original and original.get('dismissed_catalog')==signature and original.get('dismissed_source')==fingerprint(records):

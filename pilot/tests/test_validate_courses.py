@@ -40,16 +40,19 @@ class DraftCourseValidation(TestCase):
             elif kind=='ambiguous':r['document_schedules'][0]['issues']=[dict(field='time_limit_min',slot_id=1,reason='two values')]
             else:r['document_schedules'][0]['url']='https://example.org/wrong.pdf'
             self.assertTrue(validate(r,[self.change()],self.b)[0],kind)
-    def test_failed_strong_source_cannot_be_replaced_by_matching_platform(self):
+    def test_failed_auxiliary_source_does_not_block_a_matching_primary(self):
         race=self.r[26];source=Source('russiarunning-test',race['name'],'https://example.org/api','text/plain',None,('time_limit_min',))
         field=dict(make_field('time_limit_min',30,None,'platform','3 км'),slot_id=1,slot_km=3)
         r=dict(sources=[dict(source=source.key,race=source.race,url=source.url,checked_at='2026-12-08T12:00:00Z',fields=[field])])
-        with patch('pilot.validate_draft_courses.configured_sources',return_value=[source]):self.assertFalse(validate(r,[self.change()],self.b)[0])
-    def test_stronger_document_wins_over_disagreeing_platform(self):
+        with patch('pilot.validate_draft_courses.configured_sources',return_value=[source]):
+            self.assertFalse(validate(r,[self.change()],self.b)[0])
+    def test_current_primary_choice_is_not_overridden_by_legacy_document_fallback(self):
         race=self.r[26];source=Source('russiarunning-test',race['name'],'https://example.org/api','text/plain',None,('time_limit_min',))
         r=self.report(26);r['sources']=[dict(source=source.key,race=source.race,url=source.url,checked_at='2026-12-08T12:00:00Z',
           fields=[dict(make_field('time_limit_min',45,None,'platform','3 км'),slot_id=1,slot_km=3)])]
-        with patch('pilot.validate_draft_courses.configured_sources',return_value=[source]):self.assertFalse(validate(r,[self.change()],self.b)[0])
+        with patch('pilot.validate_draft_courses.configured_sources',return_value=[source]):
+            self.assertTrue(validate(r,[self.change()],self.b)[0])
+            self.assertFalse(validate(r,[self.change(new=45)],self.b)[0])
     def test_id_distinguishes_equal_lengths_in_different_days(self):
         r=self.report(116);good=self.change(116,3,'slot_start','2027-02-13 22:30','2027-02-13 22:30')
         self.assertFalse(validate(r,[good],self.b)[0])

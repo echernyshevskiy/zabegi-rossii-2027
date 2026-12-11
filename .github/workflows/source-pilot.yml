@@ -320,6 +320,14 @@ jobs:
           fi
           git add -- queue.json README.md weekly-review.md freshness.json freshness.md coverage.json coverage.md course-inventory.json course-inventory.md quality-history.json quality-history.md
           git add -- auto-state.json
+          if [[ -f .pilot/executor-review.md ]]; then
+            cp .pilot/executor-review.md .
+            git add -- executor-review.md
+          fi
+          if [[ -f .pilot/preflight-rejections.json ]]; then
+            cp .pilot/preflight-rejections.json .pilot/preflight-rejections.md .
+            git add -- preflight-rejections.json preflight-rejections.md
+          fi
           git add -- queue-health.json queue-health.md
           if [[ -d .pilot/daily-changes ]]; then
             mkdir -p daily-changes

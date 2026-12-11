@@ -42,18 +42,18 @@ class ReviewQueueChecks(unittest.TestCase):
 
     def test_regulation_beats_registration_for_time_and_changes_are_visible(self):
         lower = dict(make_field('slot_start', '2027-07-18 10:00', '2027-07-18 11:00', 'raceDate',
-                                'Пепин'), slot_code='pep', slot_km=10)
+                                'Пепин'), slot_code='pep', slot_km=10,slot_id=3)
         upper = dict(make_field('slot_start', '2027-07-18 11:00', '2027-07-18 11:00', 'положение',
-                                '10 км'), slot_code='pep', slot_km=10)
+                                '10 км'), slot_code='pep', slot_km=10,slot_id=3)
         state, _ = self.update(self.source('russiarunning-poma', lower), self.source('regulation-120', upper))
-        self.assertEqual(state['entries']['120:slot_start:pep']['status'], 'resolved')
+        self.assertEqual(state['entries']['120:slot_start:course-3']['status'], 'resolved')
         failed = dict(self.source('regulation-120'), error='timeout')
         held, fresh = self.update(self.source('russiarunning-poma', lower), failed, previous=state)
         self.assertEqual(held, state)
         self.assertFalse(fresh)
         upper.update(observed='2027-07-18 11:15', decision='candidate')
         state, _ = self.update(self.source('russiarunning-poma', lower), self.source('regulation-120', upper))
-        self.assertEqual(state['entries']['120:slot_start:pep']['proposed'], '2027-07-18 11:15')
+        self.assertEqual(state['entries']['120:slot_start:course-3']['proposed'], '2027-07-18 11:15')
         held, fresh = self.update(self.source('russiarunning-poma', lower), failed, previous=state)
         self.assertEqual(held, state)
         self.assertFalse(fresh)
@@ -98,7 +98,7 @@ class ReviewQueueChecks(unittest.TestCase):
     def test_new_pdf_revision_invalidates_reviewed_schedule_facts(self):
         content = b'Verified sample PDF'
         document = {'sha256': sha256(content).hexdigest(), 'facts': [
-            {'field': 'slot_start', 'slot': '21km', 'km': 21, 'value': '2027-02-14 10:30'},
+            {'field': 'slot_start', 'slot': '21km', 'slot_id':4, 'km': 21, 'value': '2027-02-14 10:30'},
         ]}
         baseline = self.baselines['Novgorod ICE']
         self.assertEqual([field['decision'] for field in parse_reviewed_regulation(content, baseline, document=document)],
@@ -119,7 +119,7 @@ class ReviewQueueChecks(unittest.TestCase):
         lower = dict(make_field('slot_start', '2027-08-22 10:00', one_km['1km']['baseline'],
                                 'raceDate', '1 км'), slot_code='1km', slot_km=1)
         queue, _ = self.update(self.source('regulation-107', *upper), self.source('russiarunning-107', lower))
-        self.assertEqual(queue['entries']['107:slot_start:1km']['status'], 'resolved')
+        self.assertEqual(queue['entries']['107:slot_start:course-1']['status'], 'resolved')
 
     def test_marathonec_classifies_date_mismatch_and_matches_city_case(self):
         header = '<tr><th>Дата</th><th>Название забега</th><th>Дистанции</th><th>Город</th></tr>'
@@ -160,7 +160,7 @@ class ReviewQueueChecks(unittest.TestCase):
         old = f"{slot['date']} {slot['time']}"
         new = f"{slot['date']} 06:35"
         field = dict(make_field('slot_start', new, old, 'Подтверждённое расписание', 'Старт'),
-                     slot_code='one', slot_km=slot['km'])
+                     slot_code='one', slot_km=slot['km'],slot_id=slot['id'])
         source = self.source('russiarunning-3', field)
         first, _ = self.update(source)
         key = next(iter(first['entries']))
@@ -184,8 +184,8 @@ class ReviewQueueChecks(unittest.TestCase):
                                columns, detail, race)
         self.assertTrue(apply('date_range', race['dates'], ['2027-04-11'] * 2))
         self.assertEqual(columns[1:3], ['04-11', ''])
-        self.assertTrue(apply('distances_km', [5, 10], [5, 21.1]))
-        self.assertEqual(columns[11], '5,21.1')
+        self.assertFalse(apply('distances_km', [5, 10], [5, 21.1]))
+        self.assertEqual(columns[11], '5,10')
         self.assertEqual(detail['slots'], [{'km': 1, 'audience': 'kids'}])
         self.assertTrue(apply('registration', 'open', 'soldout'))
         self.assertEqual(detail['registrationCheck']['state'], 'soldout')
@@ -201,11 +201,11 @@ class ReviewQueueChecks(unittest.TestCase):
         observed = 'Слоты календаря найдены на площадке'
         lineup = make_field('lineup', observed, observed, observed)
         start = dict(make_field('slot_start', '2027-01-07 09:20', '2027-01-07 09:00', 'timing', 'Эстафета'),
-                     slot_km=12, slot_code='relay12', slot_relay=True)
+                     slot_km=12,slot_id=2, slot_code='relay12', slot_relay=True)
         report = self.source(source, lineup, start, checked='2026-12-05T08:00:00Z')
         updated, _ = self.update(report, previous=previous)
         self.assertEqual(updated['entries']['113:lineup:event']['status'], 'resolved')
-        proposed = updated['entries']['113:slot_start:relay12']
+        proposed = updated['entries']['113:slot_start:course-2']
         self.assertIs(proposed['proposal_evidence']['slot_relay'], True)
         race = self.baselines['Зимний забег DAGRUN']
         detail = {'slots': deepcopy(race['slots'])}

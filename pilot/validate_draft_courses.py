@@ -104,23 +104,15 @@ def claims(source,change,race):
     doc=reviewed_regulations().get(str(race['id']),{})
     if source.key==f"regulation-{race['id']}" and sid is not None:
         slot=next(s for s in race['slots'] if s['id']==sid)
-        return any(f['field']==field and f.get('km')==slot['km'] and
+        return any(f['field']==field and f.get('slot_id')==sid and
                    (field!='slot_start' or f['value'][:10]==slot.get('date',race['dates'][0])) for f in doc.get('facts',[]))
     return False
 
 
 def mapped_slot(field,race):
-    if field.get('slot_id') is not None:
-        return field['slot_id'] if any(s['id']==field['slot_id'] and s['km']==field.get('slot_km') for s in race['slots']) else None
-    slots=[s for s in race['slots'] if s['km']==field.get('slot_km')
-           and (field.get('slot_relay') is None or is_relay_course(s)==field['slot_relay'])
-           and (field.get('slot_audience') is None or s.get('audience','adult')==field['slot_audience'])]
-    if field['field']=='slot_start':
-        slots=[s for s in slots if start(s,race['dates'][0])==field.get('baseline')]
-        if len(slots)>1 and isinstance(field.get('observed'),str):
-            slots=[s for s in slots if s.get('date',race['dates'][0])==field['observed'][:10]]
-    if field['field']=='km':slots=[s for s in race['slots'] if s.get('name','').startswith(field['subject']) and s['km']==field['baseline']]
-    return slots[0]['id'] if len(slots)==1 else None
+    from pilot.course_identity import field_slot
+    slot=field_slot(field,race)
+    return slot['id'] if slot else None
 
 
 def validate(report,changes,baselines):
@@ -130,9 +122,12 @@ def validate(report,changes,baselines):
         race=byid.get(change['race_id']);field=change['field'];sid=change['slot_id']
         if not race:
             failures.append(dict(change,reason='Старт отсутствует в доверенной базе main'));continue
-        from pilot.autopilot_validation import confirms
-        if confirms(report,baselines,race['name'],field,change['new'],sid=sid):
-            evidence.append(dict(change,policy_version=2));continue
+        from pilot.autopilot_validation import selected
+        choice=selected(report,baselines,race['name'],field,sid=sid)
+        if choice is not None:
+            if choice['new']!=change['new']:failures.append(dict(change,reason='Правка расходится с выбранным доверенным источником'))
+            else:evidence.append(dict(change,policy_version=2))
+            continue
         if field in ('slot_start','time_limit_min') and 'document_facts' in report:
             failures.append(dict(change,reason='Нет свежего первичного или однозначного вспомогательного подтверждения по политике этапа 4'));continue
         if field=='course_addition':
@@ -160,6 +155,8 @@ def validate(report,changes,baselines):
                     or role_rank(field,source.key)!=rank or 'error' in result or result.get('regulation_current') is False):continue
             if any(i['field']==field and (sid is None or i.get('slot_id') in (None,sid)) for i in result.get('issues',[])):ambiguous=True
             for f in result.get('fields',[]):
+                from pilot.course_identity import bind_result
+                f=next((bound for bound in bind_result(dict(result,fields=[f]),race)['fields']),f)
                 if f['field']!=field or (sid is not None and mapped_slot(f,race)!=sid):continue
                 if f.get('baseline')!=change['old']:continue
                 if field=='km' and f.get('name_change')!=change.get('name_change'):
