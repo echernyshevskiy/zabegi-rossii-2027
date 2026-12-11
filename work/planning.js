@@ -374,22 +374,18 @@ function toggleSaved(race,option) {
   updateTeamPreview(race);
 }
 function makeSaveButton(race,option=null) {
-  const button=make('button',{type:'button',class:'save-button '+(option?'save-distance':'save-race'),
+  const button=make('button',{type:'button',class:option?'plain-button save-distance':'save-button save-race',
     'data-saved-race':race.id});
   if (option) {
     button.dataset.option=optionKey(option);
     button.setAttribute('aria-label','Купил слот · '+race.name+' · '+optionLabel(option));
   }
-  const icon=svg('svg',{viewBox:'0 0 24 24','aria-hidden':'true'});
-  if (option) {
-    icon.append(svg('path',{d:'M5.7 6.5H21L19 15H8Z'}),
-      svg('path',{d:'M2.5 4h2.5l.7 2.5',fill:'none','stroke-linecap':'round'}),
-      svg('circle',{cx:9.5,cy:19.5,r:1.2,fill:'currentColor',stroke:'none'}),
-      svg('circle',{cx:18,cy:19.5,r:1.2,fill:'currentColor',stroke:'none'}));
-  } else {
+  if (option) button.append(make('span',{'aria-hidden':'true'},'Купил слот'));
+  else {
+    const icon=svg('svg',{viewBox:'0 0 24 24','aria-hidden':'true'});
     icon.append(svg('path',{d:'M12 20.5l-1.1-1C6.7 15.8 4 13.3 4 9.9a4.4 4.4 0 0 1 8-2.6 4.4 4.4 0 0 1 8 2.6c0 3.4-2.7 5.9-6.9 9.6z'}));
+    button.append(icon);
   }
-  button.append(icon);
   renderSaveButton(button,race);
   button.onclick=()=>toggleSaved(race,option);
   return button;
@@ -489,54 +485,43 @@ function ascentLabel(option) {
   return option?.ascent===undefined?'':(option.ascentLowerBound?'≥ ':'+')+nf.format(option.ascent)+' м';
 }
 function courseDetails(race,slots) {
-  const columns=[
+  if (!slots.length) return null;
+  const metrics=[
     ['Взнос',option=>option.price===undefined?'':showPrice(option.price)],
     ['Старт',slotSchedule],
-    ['Набор высоты',ascentLabel],
-    ['Лимит',option=>option.limit===undefined?'':minutesLabel(option.limit)]
-  ].filter(([,format])=>slots.some(option=>format(option)));
-  if (!slots.length) return null;
-  const caption=columns.length?'Дистанции и условия':'Дистанции';
-  const wrapper=make('div',{class:'course-details',tabindex:0,'aria-label':caption});
-  const table=make('table',{role:'table'});
+    ['Набор высоты',option=>option.ascent===undefined?'':'Набор '+ascentLabel(option)],
+    ['Лимит',option=>option.limit===undefined?'':'Лимит '+minutesLabel(option.limit)]
+  ];
+  const wrapper=make('div',{class:'course-details','aria-label':'Дистанции'});
+  const table=make('table',{role:'table','aria-label':'Дистанции'});
   const filtered=distanceIsFiltered();
   const matches=option=>matchesSelectedCourse(race,option);
   const canCollapse=filtered&&slots.some(matches)&&slots.some(option=>!matches(option));
-  const header=make('thead',{role:'rowgroup'}), heading=make('tr',{role:'row'}), body=make('tbody',{role:'rowgroup'});
+  const body=make('tbody',{role:'rowgroup'});
   const otherId='course-remaining-'+race.id;
   const other=canCollapse?make('tbody',{role:'rowgroup',id:otherId,hidden:''}):null;
-  const favorite=make('th',{scope:'col',role:'columnheader',class:'course-favorite'});
-  favorite.textContent='Купил слот';
-  heading.append(favorite,make('th',{scope:'col',role:'columnheader'},'Дистанция'),
-    ...columns.map(([title])=>make('th',{scope:'col',role:'columnheader'},title)),
-    make('th',{scope:'col',role:'columnheader'},'Календарь'));
-  header.append(heading);
   for (const option of slots) {
     const match=filtered&&matches(option);
     const row=make('tr',{role:'row',class:match?'course-match':''});
-    const favorite=make('td',{role:'cell',class:'course-favorite'});
-    favorite.append(make('span',{class:'course-favorite-label','aria-hidden':'true'},'Купил слот'),makeSaveButton(race,option));
     const name=make('th',{scope:'row',role:'rowheader'},optionLabel(option));
     if (match) name.prepend(make('span',{class:'sr-only'},'По фильтру: '));
     if (option.audience==='kids') name.append(make('span',{class:'course-audience'},'Детская дистанция'));
     if (distanceHasSupportPoint(race,option)) name.append(supportBadge('course-support-point'));
     name.append(make('span',{class:'option-save-feedback',role:'status'}));
-    const buyers=teamDistanceSummary(race,option);
-    if (buyers) name.append(buyers);
-    row.append(favorite,name);
-    for (const [title,format] of columns) {
+    row.append(name);
+    for (const [title,format] of metrics) {
       const value=format(option);
       const cell=make('td',{role:'cell',class:'course-metric'+(value?'':' is-empty')});
-      if (value) cell.append(make('span',{class:'course-metric-label','aria-hidden':'true'},title));
-      cell.append(title==='Взнос'&&option.price!==undefined?priceElement(option):(value||'—'));
+      if (value) cell.append(title==='Взнос'?priceElement(option):value);
+      else cell.append(make('span',{class:'sr-only'},title+': нет данных'));
       row.append(cell);
     }
-    const calendar=make('td',{role:'cell',class:'course-calendar'});
-    calendar.append(calendarButton(race,option));
-    row.append(calendar);
+    const actions=make('td',{role:'cell',class:'course-actions'});
+    actions.append(calendarButton(race,option),makeSaveButton(race,option));
+    row.append(actions);
     (other&&!match?other:body).append(row);
   }
-  table.append(make('caption',{},caption),header,body);
+  table.append(body);
   if (other) {
     const toggle=make('button',{type:'button',class:'plain-button course-disclosure',
       'aria-expanded':'false','aria-controls':otherId},'Все дистанции');
@@ -556,7 +541,7 @@ function logistics(info,site) {
     ['Как добраться',info.transfer],['Допуск и экипировка',info.gear]].filter(([,value])=>value);
   const profile=info.profile!==site&&info.profile;
   if (!items.length&&!profile) return null;
-  const section=make('section',{class:'logistics'});
+  const section=make('section',{class:'logistics','aria-label':'О забеге'});
   const content=make('dl');
   for (const [label,value] of items) content.append(make('dt',{},label),make('dd',{},value));
   if (profile) {
@@ -564,12 +549,23 @@ function logistics(info,site) {
     reference.append(link(profile,'Открыть профиль или трек'));
     content.append(make('dt',{},'Маршрут'),reference);
   }
-  section.append(make('h3',{},'Трасса и поездка'),content);
+  section.append(content);
   return section;
+}
+function regulationLink(race) {
+  const info=race.detail||{};
+  const terrainSource=info.trailTerrain?.source;
+  const urls=[info.regulationUrl,race.source,info.dataUrl,terrainSource].filter(Boolean);
+  const url=urls.find(url=>url===info.regulationUrl||/\.pdf$|polozh|regulation|reglament|\/rules|\/conditions|\/statement/i.test(new URL(url).pathname));
+  if (!url) return null;
+  const regulation=link(url,url===info.regulationUrl&&info.regulationDraft?'Проект положения':'Положение');
+  regulation.classList.add('regulation-link');
+  return regulation;
 }
 function racePlanning(race,slots) {
   const info=race.detail||{};
   const wrapper=make('div',{class:'race-planning'});
+  // Порядок карточки: отметки команды, регистрация, дистанции, одно предупреждение, описание забега.
   const team=teamRaceSummary(race);
   if (team) wrapper.append(team);
   const registration=make('div',{class:'reg-summary'});
@@ -586,45 +582,40 @@ function racePlanning(race,slots) {
     registration.append(make('span',{class:'as-of'},deadline));
   }
   wrapper.append(registration);
-  const sourceLabels={review:'Уточните у организатора: изменения ещё проверяются.',conflict:'Уточните у организатора: первоисточники расходятся.',aggregator:'По данным агрегатора.',missing:'Нет в источнике, уточните у организатора.'};
-  const sourceNotes=Object.values(info.autopilotNotes||{});
   if (info.cancelled===true) wrapper.append(make('p',{class:'subtle'},'Старт отменён организатором.'));
-  for (const kind of [...new Set(sourceNotes.map(note=>note.kind))]) {
-    if (sourceLabels[kind]) wrapper.append(make('p',{class:'subtle'},sourceLabels[kind]));
-  }
   if (raceHasSupportPoint(race)) wrapper.append(supportBadge('course-support-point','Наша точка поддержки для всего забега'));
   const support=supportDetails(race);
   if (support) wrapper.append(support);
   if (info.registrationNote) wrapper.append(make('p',{class:'subtle'},info.registrationNote));
   const actions=make('div',{class:'race-actions'});
+  const regulation=regulationLink(race);
   if (info.regUrl&&info.cancelled!==true&&(state==='open'||info.regUrl!==race.site)) {
     const registration=link(info.regUrl,state==='open'?'Зарегистрироваться':'Страница регистрации');
     registration.className='cta';
     const primary=make('div',{class:'registration-action'});
     primary.append(registration);
+    if (regulation) primary.append(regulation);
     if (checked) primary.append(checked);
     actions.append(primary);
-  } else if (checked) registration.append(checked);
+  } else {
+    if (checked) registration.append(checked);
+    if (regulation) actions.append(regulation);
+  }
   if (reminderDate) {
     const reminder=make('button',{type:'button',class:'plain-button registration-reminder'},'Напомнить в календаре');
     reminder.onclick=()=>downloadCalendarFile(registrationCalendarFile(race,reminderDate),'registraciya-'+reminderDate+'-'+race.id+'.ics');
     actions.append(reminder);
   }
-  wrapper.append(actions);
-  const table=courseDetails(race,slots);
-  const freshness=fieldFreshnessElement(race);
-  if (freshness) wrapper.append(freshness);
-  wrapper.append(table||calendarControls(race));
+  if (actions.childElementCount) wrapper.append(actions);
+  wrapper.append(courseDetails(race,slots)||calendarControls(race));
+  wrapper.append(make('p',{class:'race-disclaimer'},'Информация о забеге ознакомительная и обновляется нерегулярно, поэтому её лучше уточнять на сайте организатора.'));
+  if (race.note) wrapper.append(make('p',{class:'race-note'},race.note));
   const trip=logistics(info,race.site);
   if (trip) wrapper.append(trip);
   const links=make('div',{class:'links'});
   const terrainSource=info.trailTerrain?.source;
-  for (const url of new Set([race.source,info.regulationUrl,info.dataUrl,terrainSource].filter(Boolean))) {
-    const regulation=url===info.regulationUrl||/\.pdf$|polozh|regulation|reglament|\/rules|\/conditions|\/statement/i.test(new URL(url).pathname);
-    if (regulation) links.append(link(url,url===info.regulationUrl&&info.regulationDraft?'Проект положения':'Положение'));
-    else if (![race.site,info.regUrl,info.profile].includes(url)) links.append(link(url,
-      url===info.dataUrl?'Дистанции и условия':url===terrainSource?'Описание трассы':race.status==='D'?'Страница организатора':statuses[race.status]));
-  }
+  if (terrainSource&&terrainSource!==regulation?.href&&![race.site,info.regUrl,info.profile].includes(terrainSource)) links.append(link(terrainSource,'Описание трассы'));
+  if (info.dataUrl&&info.dataUrl!==regulation?.href&&![race.site,info.regUrl,info.profile].includes(info.dataUrl)) links.append(link(info.dataUrl,'Дистанции и условия'));
   if (links.childElementCount) wrapper.append(links);
   return wrapper;
 }
@@ -723,7 +714,10 @@ function downloadCalendarFile(file,filename) {
 function calendarButton(race,option) {
   const label='Добавить в\u00a0календарь';
   const button=make('button',{type:'button',class:'plain-button race-calendar',
-    'aria-label':option?label+' · '+optionLabel(option):label},label);
+    'aria-label':option?label+' · '+optionLabel(option):label,title:'Добавить в календарь'},'Добавить в\u00a0');
+  const icon=svg('svg',{viewBox:'0 0 20 20','aria-hidden':'true'});
+  icon.append(svg('rect',{x:3,y:4.5,width:14,height:12.5,rx:2}),svg('path',{d:'M3 8.5h14M7 2.5v4M13 2.5v4'}));
+  button.append(icon);
   button.onclick=()=>downloadCalendar(race,option);
   return button;
 }

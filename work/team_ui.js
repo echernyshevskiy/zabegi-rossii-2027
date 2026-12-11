@@ -86,32 +86,44 @@ function renderTeamTransfer() {
   if (state.unknown.length) panel.append(make('p',{},'Не удалось сопоставить '+state.unknown.length+' старых отметок с текущим каталогом. Они останутся на устройстве.'));
   if (!state.persistent) panel.append(make('p',{},'Браузер не разрешил сохранить результат переноса на устройстве. Локальная копия может появиться снова после перезагрузки.'));
 }
-function teamGroupLine(label,group) {
+function teamGroupLine(label,group,suffix=()=>'') {
   const line=make('p',{class:'team-group'});
-  const count=group?.count||0;
-  line.append(make('strong',{},label+' ('+count+')'));
-  if (teamReadState.me&&count&&group.members) line.append(': '+group.members.map(p=>p.nick).join(', '));
+  line.append(make('strong',{},label));
+  if (teamReadState.me&&group?.members?.length) line.append(': '+group.members.map(p=>p.nick+suffix(p)).join(', '));
   return line;
 }
+function athleteCount(n) {
+  return n+' '+(n%10===1&&n%100!==11?'атлет':n%10>=2&&n%10<=4&&!(n%100>=12&&n%100<=14)?'атлета':'атлетов');
+}
+// Отметки команды в карточке: участникам — ники, гостям — только количества. Без отметок блок не показывается.
 function teamRaceSummary(race) {
   if (!teamConfig) return null;
-  const section=make('section',{class:'team-race-summary','aria-label':'Участники команды'});
   if (!teamReadState.snapshot) {
-    section.append(make('p',{class:'subtle'},teamReadState.phase==='unavailable'?
-      'Общие отметки временно недоступны':'Загружаем общие отметки…'));
-    return section;
+    if (teamReadState.phase!=='unavailable') return null;
+    return make('p',{class:'subtle team-race-summary'},'Общие отметки временно недоступны');
   }
   const activity=teamReadState.snapshot.races[String(race.id)];
+  const want=activity?.want?.count||0,run=activity?.run?.count||0;
+  if (!want&&!run) return null;
+  const section=make('section',{class:'team-race-summary','aria-label':'Участники команды'});
   if (teamReadState.cached) section.append(make('p',{class:'subtle'},'Обновляется…'));
-  section.append(teamGroupLine('Хотят',activity?.want),teamGroupLine('Купили слот',activity?.run));
+  const named=teamReadState.me&&(activity.want.members||activity.run.members);
+  if (!named) {
+    const text=[want?'хотят '+athleteCount(want):'',run?'купили слот '+run:''].filter(Boolean).join(', ');
+    section.append(make('p',{class:'team-group'},text[0].toUpperCase()+text.slice(1)));
+    return section;
+  }
+  const bought=new Map();
+  for (const [id,group] of Object.entries(activity.distances||{})) {
+    const slot=race.detail?.slots?.find(slot=>String(slot.id)===id);
+    for (const person of group.members||[]) bought.set(person.id,[...(bought.get(person.id)||[]),slot?optionLabel(slot):'']);
+  }
+  if (want) section.append(teamGroupLine('Хотят',activity.want));
+  if (run) section.append(teamGroupLine('Купили слот',activity.run,person=>{
+    const labels=(bought.get(person.id)||[]).filter(Boolean);
+    return labels.length?' ('+labels.join(', ')+')':'';
+  }));
   return section;
-}
-function teamDistanceSummary(race,option) {
-  if (!teamConfig||!teamReadState.snapshot) return null;
-  const group=teamReadState.snapshot.races[String(race.id)]?.distances[String(option.id)];
-  const line=teamGroupLine('Купили слот',group);
-  line.classList.add('team-distance-summary');
-  return line;
 }
 function renderTeamState(state) {
   teamReadState=state;

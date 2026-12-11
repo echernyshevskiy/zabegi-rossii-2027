@@ -718,7 +718,6 @@ function raceRow(race) {
   }
   const detail=make('div',{class:'race-detail',id:detailId});
   detail.hidden=!opened.has(race.id);
-  if (race.note) detail.append(make('p',{},race.note));
   detail.append(racePlanning(race,options));
   const favorite=makeSaveButton(race);
   function setDetailsOpen(expanded) {
