@@ -78,6 +78,15 @@ class ExplicitFacts(unittest.TestCase):
             fields=extract(TEXT.replace('Старт дистанции',title),base()[NAME])['fields']
             self.assertFalse(any(f['field']=='slot_start' for f in fields))
 
+    def test_numeric_two_day_range_is_read_whole(self):
+        # «Дата проведения: 09.10.2027-10.10.2027» раньше читалась как один день 9 октября.
+        b=base()[NAME]
+        for text,expected in (('Дата проведения: 09.10.2027-10.10.2027;',['2027-10-09','2027-10-10']),
+                              ('Дата проведения: 09.10.2027 – 10.10.2027.',['2027-10-09','2027-10-10']),
+                              ('Дата проведения: 09.10.2027.',['2027-10-09']*2)):
+            self.assertEqual(next(f['observed'] for f in extract(text,b)['fields'] if f['field']=='date_range'),expected)
+        self.assertFalse(any(f['field']=='date_range' for f in extract('Дата проведения: 10.10.2027-09.10.2027.',b)['fields']))
+
     def test_conflicting_time_is_ignored_while_independent_limit_survives(self):
         result=extract(TEXT+'\nСтарт дистанции 10 км — 11:00.',base()[NAME])
         self.assertFalse(any(f['field']=='slot_start' for f in result['fields']))
