@@ -208,7 +208,9 @@ def render_body(plan, run_url):
         links = ' · '.join(f'[источник {i+1}]({safe_link(url)})' for i, url in
                            enumerate(sorted({e['url'] for e in c['evidence']})))
         value = ('⚠ резкое изменение цены; ' if c.get('sharp_price') else '') + display(c['new']) + (f"; цена действует до {c['price_until']}" if c.get('price_until') else '')
-        if c['field']=='race_addition':value=c['start']+' · '+table_cell(c['new']['row'].split('|')[9])+' · '+', '.join(str(s['km'])+' км'+(' — '+str(s['price'])+' ₽' if 'price' in s else '') for s in c['new']['detail']['slots'])
+        if c['field']=='race_addition':
+            from pilot.new_race_cleanup import addition_summary
+            value=c['start']+' · '+table_cell(c['new']['row'].split('|')[9])+' · '+table_cell(addition_summary(c['new']['row']))+' · '+', '.join(str(s['km'])+' км'+(' — '+str(s['price'])+' ₽' if 'price' in s else '') for s in c['new']['detail']['slots'])
         lines.append(f"| {table_cell(subject)} | {FIELD_NAMES.get(c['field'],c['field'])} | {display(c['old'])} → {value} | {links} |")
     lines.extend(['', f'[Доказательства и ручные находки этого прогона]({safe_link(run_url)})', '',
                   'Красная, пропущенная или неизвестная обязательная проверка блокирует слияние. '

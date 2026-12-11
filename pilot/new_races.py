@@ -41,7 +41,25 @@ def equivalent(card,row,detail=None):
     existing_keys={event_identity(url) for url in urls}-{None}
     # Название в каталоге очищено (без года, заглавных, хвоста «город …»): сравниваем и исходное, и очищенное.
     names={race_name_key(card['name']),race_name_key(catalog_name(card))}
-    return bool(card_keys & existing_keys) or (race_name_key(row[8]) in names and location_key(card['place'])==location_key(row[9]))
+    from pilot.new_race_cleanup import place_name
+    places={location_key(card['place']),location_key(place_name(card['place']))}
+    return bool(card_keys & existing_keys) or (race_name_key(row[8]) in names and location_key(row[9]) in places)
+
+
+def card_problems(card):
+    """Почему карточку нельзя добавить автоматически (пустой список — можно).
+
+    Неполная карточка не попадает на сайт: она уходит в недельный список с причиной.
+    Организатор — частное лицо не мешает: сайт его имя не показывает.
+    """
+    from pilot.new_race_cleanup import place_name,region_code
+    problems=[]
+    if not card.get('dates') or not all(card['dates']):problems.append('нет даты')
+    if not place_name(card.get('place','')).strip():problems.append('нет места')
+    elif region_code(card['place'])=='RU':problems.append('регион не определён по месту')
+    if not any(s.get('audience')=='adult' and 0<s.get('km',0)<=1000 for s in card.get('slots',[])):problems.append('нет взрослой дистанции')
+    if not str(card.get('source_url','')).startswith('https://'):problems.append('нет ссылки на источник')
+    return problems
 
 
 def ensure_new(new,races,details):
@@ -89,12 +107,12 @@ def materialize(card,rid,day,route,*,owner=False,identity_version=2):
         if any(c in value for c in '|\r\n'):raise ValueError('Unsafe catalogue cell')
         return value
     from work.organizer_data import OrganizerRegistry
-    from pilot.new_race_cleanup import course_fields,organizer_name,region_code
+    from pilot.new_race_cleanup import course_fields,organizer_name,place_name,region_code
     # Известный реестру организатор — его короткое имя; неизвестный — без формы собственности и заглавных.
     org=' / '.join(e['name'] if not e['id'].startswith('name:') else organizer_name(e['name'])
                    for e in OrganizerRegistry.load().resolve(card.get('organizer','')))
     # Примечание не пишем: «известно — пишем, неизвестно — молчим». Регион — только по явному названию в месте.
-    columns=[str(rid),first[5:],last[5:] if first!=last else '',region_code(card['place']),'','',card['kind'],'C',catalog_name(card),card['place'],org,'',
+    columns=[str(rid),first[5:],last[5:] if first!=last else '',region_code(card['place']),'','',card['kind'],'C',catalog_name(card),place_name(card['place']),org,'',
              '',card['source_url'],card['site']]
     slots=[]
     for sid,source in enumerate(card['slots'],1):
@@ -111,6 +129,7 @@ def materialize(card,rid,day,route,*,owner=False,identity_version=2):
     if identity_version==2:detail['newRaceSource']['identity_version']=2
     if card['source_rank']==2:detail['autopilotNotes']={'new-race':dict(kind='aggregator',field='event',slot_id=None,url=card['source_url'])}
     if card.get('regulation_links'):detail['regulationUrl']=card['regulation_links'][0]
+    if place_name(card['place'])!=card['place']:detail['sourcePlace']=card['place']  # исходный адрес площадки — для проверки
     if detail['state']!='unknown':detail['registrationCheck']=dict(on=day,state=detail['state'],url=card['source_url'])
     return dict(row='|'.join(cell(c) for c in columns),detail=detail,distance_ids=list(range(1,len(slots)+1)))
 
@@ -170,6 +189,7 @@ def update(queue,previous,races,details,*,fetch=request,now=None):
         if matches:entry.update(disposition='closed',reason='Старт уже есть в календаре');continue
         if any(equivalent(card,rows(c['new']['row'])[0],c['new']['detail']) for c in changes):entry.update(disposition='closed',reason='Повтор той же карточки');continue
         if catalog_name(card) in details:entry.update(disposition='weekly',reason='Название занято: нужна точная привязка');continue
+        if problems:=card_problems(card):entry.update(disposition='weekly',reason='Карточка неполная: '+', '.join(problems));continue
         if allowed(card,config) and len(changes)<config['max_additions_per_run']:
             try:proposed=change(card,rid+1,day,routes[key],stamp)
             except ValueError as error:

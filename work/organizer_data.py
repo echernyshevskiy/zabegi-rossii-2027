@@ -11,6 +11,24 @@ def label(value):
     return ' '.join(unicodedata.normalize('NFKC', value).split())
 
 
+_PATRONYMIC = re.compile(r'(?:ович|евич|ич|овна|евна|ична|инична|оглы|кызы)$')
+
+
+def is_person(value):
+    """Имя физического лица («ИП Логинов Артем Максимович», «Родниковский Дмитрий Андреевич»).
+
+    Такие имена приходят с площадок регистрации вместо организатора. На сайте их не
+    показываем никогда: ни в карточке, ни в поиске, ни в статистике. В данных они
+    остаются только для сопоставления с реестром.
+    """
+    text = label(value)
+    if re.match(r'^ИП\s+\S', text):
+        return True  # индивидуальный предприниматель — всегда частное лицо
+    words = text.replace('ё', 'е').replace('Ё', 'Е').split()
+    return (2 <= len(words) <= 4 and all(re.fullmatch(r'[А-ЯA-Z][а-яa-z-]+|[А-Я-]+', w) for w in words)
+            and any(_PATRONYMIC.search(w.casefold()) for w in words[1:]))
+
+
 def key(value):
     return label(value).casefold().replace('ё', 'е').translate(str.maketrans('–—−', '---')).translate(str.maketrans('', '', '«»“”"'))
 
@@ -20,6 +38,8 @@ class OrganizerRegistry:
         if data.get('version') != 1 or not isinstance(data.get('organizers'), list):
             raise ValueError('Unsupported organizer registry')
         self.aliases, self.fallback = {}, {}
+        # Частные лица, которых не узнать по отчеству («Григорий Красавин»): на сайте не показываем.
+        self.people = {key(n) for n in data.get('private_people', [])}
         ids = set()
         for row in data['organizers']:
             if not isinstance(row.get('id'), str) or not re.fullmatch(r'[a-z0-9]+(?:-[a-z0-9]+)*',row['id']) or row['id'] in ids:
@@ -37,6 +57,9 @@ class OrganizerRegistry:
                     raise ValueError('An organizer alias belongs to two different teams: '+name)
                 self.aliases[normalized] = entry
 
+    def private(self, name):
+        return is_person(name) or key(name) in self.people
+
     @classmethod
     def load(cls, path=None):
         path = path or Path(__file__).with_name('organizers.json')
@@ -49,6 +72,8 @@ class OrganizerRegistry:
                 continue
             normalized = key(part)
             entry = self.aliases.get(normalized)
+            if entry is None and (is_person(part) or normalized in self.people):
+                continue  # частное лицо без бренда в реестре — организатора не показываем
             if entry is None:
                 # Unknown teams remain distinct; no fuzzy matching or inference
                 # from an overlapping word in a brand/legal name.
@@ -58,9 +83,15 @@ class OrganizerRegistry:
 
     def apply(self, record):
         original = record.get('org') or ''
-        entries = self.resolve(original)
-        record.update(orgOriginal=original, organizers=entries, org=' / '.join(e['name'] for e in entries),
-                      orgAliases=list(dict.fromkeys([original,*[a for e in entries for a in e['aliases']]])))
+        private = self.private
+        entries = [dict(e, aliases=[a for a in e['aliases'] if not private(a)]) for e in self.resolve(original)]
+        # Имена частных лиц не уходят на страницу даже как псевдонимы для поиска.
+        parts = [p for p in re.split(r'\s+/\s+', label(original)) if p]
+        public = ' / '.join(p for p in parts if not private(p))
+        if not entries and any(private(p) for p in parts):
+            record['orgPrivate'] = True
+        record.update(orgOriginal=public, organizers=entries, org=' / '.join(e['name'] for e in entries),
+                      orgAliases=list(dict.fromkeys(a for a in [public,*[a for e in entries for a in e['aliases']]] if a)))
 
 
 def statistics(records):

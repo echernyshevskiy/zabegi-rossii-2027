@@ -244,7 +244,10 @@ with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
             assert not detail.get('opensOn') or date.fromisoformat(detail['opensOn']) <= date.fromisoformat(from_date), name
             assert not detail.get('opensMonth') or date.fromisoformat(detail['opensMonth']+'-01') <= date.fromisoformat(from_date), name
             record['detail'] = detail
-            record['org'] = detail.get('organizer',record['org'])
+            # Уточнённый организатор из подробностей, кроме имени частного лица: тогда остаётся команда из races.txt.
+            if detail.get('organizer') and not organizer_registry.private(detail['organizer']):
+                record['org'] = detail['organizer']
+            record['detail'] = {k: v for k, v in detail.items() if k != 'organizer'}  # на страницу идёт только итоговое имя
         organizer_registry.apply(record)
         records.append(record)
 assert details.keys() <= {r['name'] for r in records}, details.keys() - {r['name'] for r in records}
