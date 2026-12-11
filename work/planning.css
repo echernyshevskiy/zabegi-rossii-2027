@@ -97,7 +97,7 @@
 .price-validity{display:block;max-width:28ch;margin-top:4px;font-size:.75rem;line-height:1.4;white-space:normal;color:var(--muted)}
 .price-warning{color:var(--ink);font-weight:500}
 .matching-distance{color:var(--trail);background:var(--trail-tint);border-radius:3px;padding:0 2px;font-weight:700}
-.course-audience{display:block;font-size:.74rem;font-weight:500;color:var(--muted)}
+.course-audience,.course-age{display:block;font-size:.74rem;font-weight:500;color:var(--muted)}
 .race-support-point,.course-support-point{display:inline-flex;align-items:center;gap:6px;color:var(--trail);font-size:.75rem;font-weight:650}
 /* Таблица дистанций: в цветах карточки, только линии между строками, без заголовков. */
 .course-details{overflow-x:auto;border-block:1px solid var(--line)}
