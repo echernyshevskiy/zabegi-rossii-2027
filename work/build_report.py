@@ -265,7 +265,6 @@ account = '''<div id="team-account" class="team-account" aria-label="Участ�
   <section id="team-transfer" class="team-transfer" aria-label="Перенос отметок с устройства" hidden></section>
   <div id="team-privacy" class="team-privacy" hidden><p>Ваш ник и отметки видят участники команды со своими ссылками. Посетители без ссылки видят только количество. На устройстве сохраняется последняя копия не старше суток; «Выйти» удаляет ники и личные отметки из этой копии. Ссылка — ваш ключ: не пересылайте её. Если потеряли или переслали — попросите новую у владельца.</p><button id="team-privacy-ok" class="plain-button" type="button">Понятно</button></div>
   <p id="team-shortlist-note" class="team-local-note" hidden></p>
-  __TEAM_PARTICIPANT_HELP__
 __TEAM_JOIN_FORM__
 </div>'''
 account = account.replace('__TEAM_JOIN_FORM__', (WORK/'team_join_form.html').read_text(encoding='utf-8'))
@@ -279,18 +278,9 @@ contact_form=(WORK/'contact_form.html').read_text(encoding='utf-8') if team_conf
 contact_form=contact_form.replace('__CONTACT_FALLBACK__','<p class="contact-fallback">Если форма недоступна, <a href="'+feedback_url+'" target="_blank" rel="noopener noreferrer">напишите владельцу в Telegram<span class="sr-only"> (новая вкладка)</span></a>.</p>' if feedback_url else '')
 text=text.replace('__CONTACT_FORM__',contact_form)
 text=text.replace('__PLANNING_CSS__','__PLANNING_CSS__\n'+(WORK/'contact.css').read_text(encoding='utf-8'))
-participant_help = '''<details class="team-help"><summary>Как пользоваться общими отметками</summary>
-<p>Откройте приглашение команды, укажите ник в Telegram и сохраните выданную персональную ссылку. Для другого устройства нажмите «Персональная ссылка» рядом с ником. Это ваш ключ — не пересылайте его. При входе в шапке появится ваш ник. Для отметок не нужен вход в Google.</p>
-<p>Сердечко добавляет забег в «Хочу». «Купил слот» у дистанции отмечает покупку. Повторное нажатие снимает выбор. Отметка меняется сразу; «Сохраняется…» означает, что сервер ещё не подтвердил запись. Другие отметки доступны. При ошибке вернётся подтверждённое состояние: нажмите «Повторить». Не закрывайте страницу до результата.</p>
-<p>Ник и отметки видят участники по персональным ссылкам; гости видят только количества. Купивший слот показывается только в «Купили». Для свежих отметок команды обновите страницу или вернитесь на её вкладку.</p>
-<p>На общем устройстве нажмите «Выйти». Если ссылка потеряна или переслана — попросите новую у владельца.</p>
-__CONTACT__</details>'''
-contact_help = '<p><a href="'+feedback_url+'" target="_blank" rel="noopener noreferrer">Написать владельцу<span class="sr-only"> (новая вкладка)</span></a> — если что-то не работает или есть предложение. Личную ссылку не прикладывайте.</p>' if feedback_url else ''
 guest_hint = '<p id="guest-login-hint" class="cover-login">Уже есть аккаунт? Откройте свою персональную ссылку: это и есть вход. Если что-то не работает, <button type="button" data-contact-type="">напишите нам</button>.</p>'
 assert text.count('__GUEST_LOGIN_HINT__') == 1
 text = text.replace('__GUEST_LOGIN_HINT__', guest_hint if team_config else '')
-text = text.replace('__TEAM_PARTICIPANT_HELP__',
- participant_help.replace('__CONTACT__', contact_help) if team_config else '')
 proposal_button = '<button id="proposal-open" type="button" class="plain-button" aria-controls="proposal-panel" aria-expanded="false">Предложить</button>'
 proposal_fallback = '<a class="catalog-proposal" href="https://github.com/echernyshevskiy/zabegi-rossii-2027/issues/new?template=race.yml" target="_blank" rel="noopener">Предложить<span class="sr-only"> забег через GitHub (новая вкладка)</span></a>'
 text = text.replace('__PROPOSAL_BUTTON__', proposal_button if team_config else proposal_fallback)
