@@ -84,3 +84,12 @@ class ReviewedRegulationTimes(TestCase):
         # 08:30 у Царскосельского — верный старт 42 км: регламент его подтверждает, убирать нельзя.
         self.assertFalse(service_hour(23, 4, '2027-05-10 08:30'))
         self.assertTrue(service_hour(23, 2, '2027-05-10 08:30'))
+
+    def test_pelmen_cup_shared_platform_hour_is_not_a_start_of_each_distance(self):
+        for rid, day in ((168, '2027-01-03'), (171, '2027-01-05'), (173, '2027-01-07')):
+            race = next(r for r in self.b.values() if r['id'] == rid)
+            for slot in race['slots']:
+                with self.subTest(race=rid, slot=slot['id']):
+                    self.assertTrue(service_hour(rid, slot['id'], day + ' 14:00'))
+                    # Другое время дистанции, если оно появится на площадке, служебным не считается.
+                    self.assertFalse(service_hour(rid, slot['id'], day + ' 15:00'))
