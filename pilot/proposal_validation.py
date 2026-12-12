@@ -64,6 +64,12 @@ def validate_files(report,baselines,before,races,files):
 
 def partition(report,changes,baselines,details,races):
     """Quarantine one unsupported fact without admitting it or dropping its peers."""
+    from pilot.autopilot_validation import shared_choices
+    with shared_choices(report,baselines):
+        return _partition(report,changes,baselines,details,races)
+
+
+def _partition(report,changes,baselines,details,races):
     from pilot.auto_apply_live import patch_data
     accepted=[];rejected=[]
     next_race=max((r['id'] for r in baselines.values()),default=0)+1
