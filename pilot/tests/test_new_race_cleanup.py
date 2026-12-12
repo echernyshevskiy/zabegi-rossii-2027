@@ -52,6 +52,13 @@ class NameTest(unittest.TestCase):
                 self.assertEqual(race_name(name, place), expected)
                 self.assertEqual(race_name(expected, place), expected, 'повторная очистка ничего не меняет')
 
+    def test_straight_quotes_become_guillemets(self):
+        # Кавычка " в начале поля таблицы стартов читается как разметка CSV и теряется.
+        self.assertEqual(organizer_name('"Экстрим трейл групп"'), 'Экстрим трейл групп')
+        self.assertEqual(organizer_name('ВРОО "Клуб интересных людей "Инсайт"'), 'ВРОО «Клуб интересных людей «Инсайт»')
+        self.assertEqual(race_name('X юбилейный полумарафон "Бегущая Вологда"', 'Вологда'), 'X юбилейный полумарафон «Бегущая Вологда»')
+        self.assertEqual(race_name('Полумарафон «Моя столица»', 'Москва'), 'Полумарафон «Моя столица»')
+
     def test_catalog_names_are_stable(self):
         # Уже проверенные вручную названия очистка не трогает, кроме года сезона.
         changed = [(r[8], race_name(r[8], r[9])) for r in catalog() if r[3] != 'RU'
