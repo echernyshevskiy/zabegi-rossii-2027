@@ -15,6 +15,7 @@ import json
 import os
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -77,15 +78,44 @@ def browser():
     return None
 
 
-def rendered_races(url):
+def stop(process):
+    """Завершить браузер вместе с дочерними процессами: иначе они держат файлы и шаг висит."""
+    if os.name == 'posix':
+        try:
+            os.killpg(process.pid, signal.SIGKILL)
+        except ProcessLookupError:
+            pass
+    else:
+        process.kill()
+    process.wait(timeout=30)
+
+
+def dump_dom(command, timeout):
+    """Страница после отрисовки или None, если браузер завис."""
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as folder:
+        output = Path(folder) / 'dom.html'
+        with output.open('wb') as target:
+            process = subprocess.Popen([*command[:1], f'--user-data-dir={Path(folder) / "profile"}', *command[1:]],
+                                       stdout=target, stderr=subprocess.DEVNULL, start_new_session=os.name == 'posix')
+            try:
+                process.wait(timeout=timeout)
+            except subprocess.TimeoutExpired:
+                stop(process)
+                return None
+        return output.read_bytes().decode('utf-8', 'replace')
+
+
+def rendered_races(url, attempts=3, timeout=90):
     chrome = browser()
     if not chrome:
         return None, 'браузер не найден'
-    with tempfile.TemporaryDirectory() as profile:
-        result = subprocess.run([chrome, '--headless=new', '--disable-gpu', '--no-sandbox', f'--user-data-dir={profile}',
-                                 '--virtual-time-budget=30000', '--dump-dom', f'{url}?live-check={time.time_ns()}'],
-                                capture_output=True, timeout=180)
-    dom = result.stdout.decode('utf-8', 'replace')
+    for _ in range(attempts):
+        dom = dump_dom([chrome, '--headless=new', '--disable-gpu', '--no-sandbox', '--virtual-time-budget=30000',
+                        '--dump-dom', f'{url}?live-check={time.time_ns()}'], timeout)
+        if dom is not None:
+            break
+    else:
+        return 0, f'браузер завис {attempts} раза подряд'
     start = dom.find('id="races"')
     return (len(RACE_ITEM.findall(dom[start:])) if start >= 0 else 0), ''
 
@@ -143,7 +173,7 @@ def check(base, *, index_sha=None, races=None, wait=600, render=True):
         if count is None:
             notes.append(f'{base + page}: отрисовка не проверена — {why}')
         elif not count or (expected_cards and count != expected_cards):
-            problems.append(f'{base + page}: в браузере показано стартов {count}, ожидалось {expected_cards}')
+            problems.append(f'{base + page}: в браузере показано стартов {count}, ожидалось {expected_cards}' + (f' ({why})' if why else ''))
         else:
             notes.append(f'{base + page}: в браузере показано стартов {count}')
     return problems, notes

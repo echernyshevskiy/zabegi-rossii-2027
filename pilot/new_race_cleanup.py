@@ -111,6 +111,13 @@ def addition_summary(row):
     return f'{region} · организатор: {org}'
 
 
+def _hyphenated():
+    """Составные названия мест в их обычном написании: «Фили-Давыдково», «Ростов-на-Дону»."""
+    rules = _place_rules()
+    names = [*rules.get('hyphenated', []), *(n for kind in ('cities', 'regions') for group in rules[kind].values() for n in group)]
+    return {_fold(w): w for n in names for w in _WORD.findall(n) if '-' in w}
+
+
 def _proper_nouns(place):
     """Слова, которые пишутся с заглавной: города, регионы одним словом и их падежные формы."""
     rules = _place_rules()
@@ -142,7 +149,7 @@ def _sentence_case(text, proper, brand=False):
     В названии-бренде с латиницей («IRONLADY СИРИУС», «МАРИЙ ФОРЕСТ RUN») меняются
     только названия городов и регионов, остальные слова остаются как у организатора.
     """
-    result, start = [], True
+    result, start, hyphenated = [], True, _hyphenated()
     for piece in re.split(r'(\s+)', text):
         if not piece or piece.isspace():
             result.append(piece)
@@ -153,7 +160,9 @@ def _sentence_case(text, proper, brand=False):
             # Короткие слова без гласных или из 2–3 букв, кроме предлогов, — сокращения: «ФСО», «СК».
             abbreviation = value.isupper() and (len(value) <= 3 and _fold(value) not in SHORT_WORDS
                                                 or not re.search('[АЕЁИОУЫЭЮЯ]', value))
-            if re.search('[' + CYRILLIC + ']', value) and not re.search('[A-Za-z]', value) and not abbreviation:
+            if _fold(value) in hyphenated:
+                value = hyphenated[_fold(value)]
+            elif re.search('[' + CYRILLIC + ']', value) and not re.search('[A-Za-z]', value) and not abbreviation:
                 lower = value.lower()
                 prefix = match.string[:match.start()]
                 if brand:

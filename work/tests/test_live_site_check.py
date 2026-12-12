@@ -2,13 +2,19 @@ import functools
 import hashlib
 import http.server
 import json
+import subprocess
+import sys
 import tempfile
 import threading
+import time
 import unittest
 from pathlib import Path
 from unittest import mock
 
 from work import check_live_site as live
+
+
+POPEN = subprocess.Popen
 
 
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -53,6 +59,28 @@ class LiveSiteCheck(unittest.TestCase):
         surname = live.private_surnames()[0]
         (self.root / 'assets/a.js').write_text(f'const org="{surname}"', encoding='utf-8')
         self.assertTrue(any(surname in p for p in self.run_check()))
+
+    def test_hung_browser_is_retried_and_reported_only_if_it_never_answers(self):
+        # 12.12.2026 браузер проверки завис один раз, и исправный сайт получил красную проверку.
+        page = '<div id="races"><div class="race"></div><div class="race open"></div></div>'
+        with mock.patch.object(live, 'browser', return_value='chrome'):
+            with mock.patch.object(live, 'dump_dom', side_effect=[None, page]) as run:
+                self.assertEqual(live.rendered_races('http://x/'), (2, ''))
+                self.assertEqual(run.call_count, 2)
+            with mock.patch.object(live, 'dump_dom', return_value=None) as run:
+                count, why = live.rendered_races('http://x/')
+                self.assertEqual((count, run.call_count), (0, 3))
+                self.assertIn('завис', why)
+
+    def test_hung_process_is_stopped(self):
+        started = time.monotonic()
+        code = 'import sys,time;print("x",flush=True);time.sleep(60)'
+        script = self.root / 'hang.py'
+        script.write_text(code, encoding='utf-8')
+        launcher = [sys.executable, str(script)]
+        with mock.patch.object(live.subprocess, 'Popen', side_effect=lambda command, **kw: POPEN([command[0], command[2]], **kw)):
+            self.assertIsNone(live.dump_dom(launcher, 1))
+        self.assertLess(time.monotonic() - started, 30)
 
     def test_private_surnames_come_from_source_data(self):
         surnames = live.private_surnames()
