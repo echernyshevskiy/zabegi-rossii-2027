@@ -1,4 +1,114 @@
 {
+  "154": {
+    "04c36284-dc07-47a5-8dda-aadb901f1da1": {
+      "expected": {
+        "name": "42,2 км",
+        "km": 42.2,
+        "raw_km": 42.2,
+        "date": "2027-01-06",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "04c36284-dc07-47a5-8dda-aadb901f1da1",
+            "name": "42,2 км"
+          }
+        ]
+      },
+      "conditions": {
+        "regulation_code": "51b0be32-3184-4920-94d8-7c7c57983ed5",
+        "programme_sha256": "6bc93c692712c0330846fda4cc90aa9ed6c2a04f95e92951a7a981a021d5c068"
+      },
+      "set": {
+        "catalog_id": 12,
+        "km": 42.195
+      },
+      "note": "Положение текущего выпуска, п. 2.4: марафон 42,195 км; площадка округляет до 42,2 км",
+      "url": "https://reg.russiarunning.com/file/51b0be32-3184-4920-94d8-7c7c57983ed5/88%20%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B5%20%D0%9F%D1%80%D1%83%D0%B4%D1%8B%2006.01.2027%20rr.pdf/download",
+      "checked_at": "2026-12-12"
+    },
+    "2198c515-484c-48aa-bfa3-8831d1d22404": {
+      "expected": {
+        "name": "6 часов нон стоп",
+        "km": 6,
+        "raw_km": 6,
+        "date": "2027-01-06",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "2198c515-484c-48aa-bfa3-8831d1d22404",
+            "name": "6 часов нон стоп"
+          }
+        ]
+      },
+      "conditions": {
+        "regulation_code": "51b0be32-3184-4920-94d8-7c7c57983ed5",
+        "programme_sha256": "6bc93c692712c0330846fda4cc90aa9ed6c2a04f95e92951a7a981a021d5c068"
+      },
+      "set": {
+        "exclude_from_catalogue": true
+      },
+      "note": "Положение текущего выпуска, п. 2.4: шестичасовой формат с переменной длиной",
+      "url": "https://reg.russiarunning.com/file/51b0be32-3184-4920-94d8-7c7c57983ed5/88%20%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B5%20%D0%9F%D1%80%D1%83%D0%B4%D1%8B%2006.01.2027%20rr.pdf/download",
+      "checked_at": "2026-12-12"
+    }
+  },
+  "156": {
+    "2a396d96-0a2e-4557-af7e-042655944db3": {
+      "expected": {
+        "name": "42,2 км",
+        "km": 42.2,
+        "raw_km": 42.2,
+        "date": "2027-01-10",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "2a396d96-0a2e-4557-af7e-042655944db3",
+            "name": "42,2 км"
+          }
+        ]
+      },
+      "conditions": {
+        "regulation_code": "ba324824-e588-4805-b4cd-7bcef704ef88",
+        "programme_sha256": "6a74d1f51fdcec93663b0328c34b0d9d2e84389a89123f0db55b513a8fa71a50"
+      },
+      "set": {
+        "catalog_id": 12,
+        "km": 42.195
+      },
+      "note": "Положение текущего выпуска, п. 2.4: марафон 42,195 км; площадка округляет до 42,2 км",
+      "url": "https://reg.russiarunning.com/file/ba324824-e588-4805-b4cd-7bcef704ef88/181%20%D0%B1%D0%B8%D1%82%D1%86%D0%B5%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BF%D1%80%D1%8F%D0%BC%D0%B0%D1%8F%2010.01.2027%20rr.pdf/download",
+      "checked_at": "2026-12-12"
+    },
+    "a534acc3-8c04-4624-877f-ab4429ff7a58": {
+      "expected": {
+        "name": "6 часов нон стоп",
+        "km": 6,
+        "raw_km": 6,
+        "date": "2027-01-10",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "a534acc3-8c04-4624-877f-ab4429ff7a58",
+            "name": "6 часов нон стоп"
+          }
+        ]
+      },
+      "conditions": {
+        "regulation_code": "ba324824-e588-4805-b4cd-7bcef704ef88",
+        "programme_sha256": "6a74d1f51fdcec93663b0328c34b0d9d2e84389a89123f0db55b513a8fa71a50"
+      },
+      "set": {
+        "exclude_from_catalogue": true
+      },
+      "note": "Положение текущего выпуска, п. 2.4: шестичасовой формат с переменной длиной",
+      "url": "https://reg.russiarunning.com/file/ba324824-e588-4805-b4cd-7bcef704ef88/181%20%D0%B1%D0%B8%D1%82%D1%86%D0%B5%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BF%D1%80%D1%8F%D0%BC%D0%B0%D1%8F%2010.01.2027%20rr.pdf/download",
+      "checked_at": "2026-12-12"
+    }
+  },
   "9": {
     "elite_f": {
       "expected": {

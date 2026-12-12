@@ -121,6 +121,25 @@ class InventoryChecks(unittest.TestCase):
         self.assertEqual(field['observed'][0]['km'],16.5)
         self.assertEqual(field['observed'][0]['raw_km'],17)
 
+    def test_pinned_interpretation_reconciles_only_the_same_raw_snapshot(self):
+        from pilot.course_inventory import compare_reviewed_reference
+        from pilot.course_matching import REVIEW_IDENTITY, apply_reviews
+
+        raw = dict(course('marathon', 42.2, '42,2 км'), raw_km=42.2,
+                   regulation_code='published-regulation')
+        rule = dict(expected={k: raw[k] for k in REVIEW_IDENTITY},
+                    conditions={'regulation_code': 'published-regulation'},
+                    set={'catalog_id': 12, 'km': 42.195},
+                    note='Точная длина из положения', url='https://example.org/rules.pdf')
+        reviewed = apply_reviews([raw], {'marathon': rule})
+        self.assertEqual(compare(compare_reviewed_reference([raw], reviewed), reviewed), {})
+        self.assertEqual(raw['km'], 42.2)
+        self.assertIsNone(raw['catalog_id'])
+
+        other_edition = dict(raw, regulation_code='previous-regulation')
+        changed = compare(compare_reviewed_reference([other_edition], reviewed), reviewed)
+        self.assertEqual(changed['changed'][0]['fields']['km'], {'before': 42.2, 'after': 42.195})
+
     def test_myrace_gender_and_clothing_options_keep_original_variants(self):
         labels=['К5 - Женщины','К5 - мужчины 18 лет и старше']
         html='<div class="event-details__title">Activities</div><div class="block-text">'+''.join(
