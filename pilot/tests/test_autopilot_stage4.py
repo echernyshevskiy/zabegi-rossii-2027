@@ -117,13 +117,17 @@ class Publication(unittest.TestCase):
         r['sources'][0]['fields'].append(dict(
             make_field('slot_start', value, '2027-05-01 09:00', 'Общие часы площадки'),
             slot_id=1, slot_km=10))
-        registry = {'service_times': {'900': {'values': [value]}}}
+        registry = {'service_times': {'900': {'values': [value], 'platform_only': True}}}
         with patch('pilot.check_sources.configured_sources', return_value=sources()):
             changes, _ = autopilot.normalize(r, base(), registry, include_confirmed=True)
         start = next(change for change in changes if change['field'] == 'slot_start')
         self.assertEqual(start['new'], value)
         self.assertEqual(start['selected']['rank'], 3)
         self.assertTrue(next(e for e in start['evidence'] if e['source'] == 'myrace-900')['service'])
+        registry['service_times']['900'].pop('platform_only')
+        with patch('pilot.check_sources.configured_sources', return_value=sources()):
+            changes, _ = autopilot.normalize(r, base(), registry, include_confirmed=True)
+        self.assertFalse(any(change['field'] == 'slot_start' for change in changes))
 
     def test_current_primary_link_and_matching_date_allow_auxiliary_time_and_limit(self):
         r=report();monitor(r)
