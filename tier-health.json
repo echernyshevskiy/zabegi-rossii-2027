@@ -5,364 +5,368 @@
       "race": "City Trail 1 Izmailovo",
       "race_id": 80,
       "url": "https://myrace.info/events/2234",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T08:59:57.060751+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:26:51.870390+00:00"
     },
     "russiarunning|https://events.run-rus.com/event/ArcticMarathon_2027": {
       "race": "Арктический марафон",
       "race_id": 74,
       "url": "https://events.run-rus.com/event/ArcticMarathon_2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T08:59:56.082075+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:26:51.132401+00:00"
     },
     "grut|https://goldenultra.ru/grut/ru": {
       "race": "Golden Ring Ultra Trail 100",
       "race_id": 44,
       "url": "https://goldenultra.ru/grut/ru",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T08:59:56.082201+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T08:59:56.082201+00:00",
+      "failure_since": "2026-12-12T09:26:51.132585+00:00",
+      "error": "<urlopen error timed out>"
     },
     "wildtrail|https://wildtrail.ru/dwt/": {
       "race": "Dagestan Wild Trail",
       "race_id": 11,
       "url": "https://wildtrail.ru/dwt/",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T08:59:56.082294+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T08:59:56.082294+00:00",
+      "failure_since": "2026-12-12T09:26:51.132782+00:00",
+      "error": "HTTP Error 456: Unrecoverable Error"
     },
     "runningcommunity|https://runc.run/": {
       "race": "СберПрайм Московский марафон",
       "race_id": 59,
       "url": "https://runc.run/",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T08:59:58.562786+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:26:53.285052+00:00"
     },
     "russiarunning-4|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BeshtaugorskiyKrestZimniy2027": {
       "race": "Бештаугорский Крест — зимний",
       "race_id": 4,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BeshtaugorskiyKrestZimniy2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T08:59:58.604724+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:26:52.969930+00:00"
     },
     "russiarunning-5|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=snow2027": {
       "race": "HARD TRAIL SNOW",
       "race_id": 5,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=snow2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:00.060165+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:26:54.548324+00:00"
     },
     "russiarunning-8|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=storm2027": {
       "race": "HARD TRAIL STORM",
       "race_id": 8,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=storm2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:00.688774+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:26:55.053552+00:00"
     },
     "russiarunning-10|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BeshtaugorskiyKrest2027": {
       "race": "Бештаугорский Крест",
       "race_id": 10,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BeshtaugorskiyKrest2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:01.468700+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:26:56.028331+00:00"
     },
     "russiarunning-12|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ArenaPolumarafon2027": {
       "race": "Петербургский полумарафон «Арена»",
       "race_id": 12,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ArenaPolumarafon2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:02.122806+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:26:56.263839+00:00"
     },
     "russiarunning-16|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZABEGMAYSKAYaGROZA202725042027": {
       "race": "Майская гроза",
       "race_id": 16,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZABEGMAYSKAYaGROZA202725042027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:01.958243+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:26:56.154453+00:00"
     },
     "russiarunning-18|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Tutaev_27": {
       "race": "Тутаевский полумарафон «Май. Мир. Молодость»",
       "race_id": 18,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Tutaev_27",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:02.917774+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:26:57.379143+00:00"
     },
     "russiarunning-23|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TsarskoselskiyMarafon2027": {
       "race": "Царскосельский марафон",
       "race_id": 23,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TsarskoselskiyMarafon2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:03.869375+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:26:57.409764+00:00"
     },
     "russiarunning-26|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Myshkin_27": {
       "race": "Мышкинский полумарафон «По шести холмам»",
       "race_id": 26,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Myshkin_27",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:03.868396+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:26:57.387625+00:00"
     },
     "russiarunning-27|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=POLUMARAFONZABEGRF": {
       "race": "ЗаБег.РФ · Ижевск",
       "race_id": 27,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=POLUMARAFONZABEGRF",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:04.461069+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:26:58.361591+00:00"
     },
     "russiarunning-29|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Pereslavl_27": {
       "race": "Переславский марафон «Александровские вёрсты»",
       "race_id": 29,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Pereslavl_27",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:05.266435+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:26:58.644941+00:00"
     },
     "russiarunning-32|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Kostroma_27": {
       "race": "Полумарафон «Здорово, Кострома!»",
       "race_id": 32,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Kostroma_27",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:05.287510+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:26:58.961170+00:00"
     },
     "russiarunning-38|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BaltiyskiytreylBelyenochi2027": {
       "race": "Балтийский трейл «Белые ночи»",
       "race_id": 38,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BaltiyskiytreylBelyenochi2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:05.740907+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:26:59.372077+00:00"
     },
     "russiarunning-39|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Uglich_27": {
       "race": "Угличский полумарафон «Волжский берег»",
       "race_id": 39,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Uglich_27",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:06.576152+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:26:59.899935+00:00"
     },
     "russiarunning-41|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_SPosad_27": {
       "race": "Полумарафон «Сергиевым путём»",
       "race_id": 41,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_SPosad_27",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:06.612517+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:00.219567+00:00"
     },
     "russiarunning-42|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TreylShigirskiyidol2027": {
       "race": "Трейл «Шигирский идол»",
       "race_id": 42,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TreylShigirskiyidol2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:06.707956+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:00.476506+00:00"
     },
     "russiarunning-49|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Rybinsk_27": {
       "race": "Рыбинский полумарафон «Великий хлебный путь»",
       "race_id": 49,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Rybinsk_27",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:07.705490+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:00.937802+00:00"
     },
     "russiarunning-52|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Rostov_27": {
       "race": "Полумарафон «Ростов Великий»",
       "race_id": 52,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Rostov_27",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:07.762710+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:01.310571+00:00"
     },
     "russiarunning-56|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=100yPeterburgskiyMarafonPushkinPeterburg": {
       "race": "Петербургский марафон «Пушкин — Петербург»",
       "race_id": 56,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=100yPeterburgskiyMarafonPushkinPeterburg",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:08.196905+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:01.459565+00:00"
     },
     "russiarunning-57|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Yaroslavl_27": {
       "race": "Ярославский полумарафон «Золотое кольцо»",
       "race_id": 57,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Yaroslavl_27",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:08.821566+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:02.202941+00:00"
     },
     "russiarunning-58|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegLaserNightRun2027": {
       "race": "Ночной забег «Европа — Азия»",
       "race_id": 58,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegLaserNightRun2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:09.124530+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:02.326942+00:00"
     },
     "russiarunning-61|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Moscow_27": {
       "race": "Полумарафон «Моя столица»",
       "race_id": 61,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Moscow_27",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:09.452038+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:02.594284+00:00"
     },
     "russiarunning-64|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ArenaMarafon2027": {
       "race": "Арена Марафон",
       "race_id": 64,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ArenaMarafon2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:09.911542+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:03.405451+00:00"
     },
     "russiarunning-74|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ArcticMarathon_2027": {
       "race": "Арктический марафон",
       "race_id": 74,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ArcticMarathon_2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:10.433803+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:03.444104+00:00"
     },
     "russiarunning-75|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Nochnoyzabeg2027": {
       "race": "Ночной забег PushkinRun",
       "race_id": 75,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Nochnoyzabeg2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:10.860578+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:03.812961+00:00"
     },
     "russiarunning-79|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OsenniyPavlovskiyzabeg2027": {
       "race": "Осенний Павловский забег",
       "race_id": 79,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OsenniyPavlovskiyzabeg2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:11.058291+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:04.324619+00:00"
     },
     "russiarunning-103|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ultratrailvosmerka2027": {
       "race": "Ультратрейл «Восьмёрка»",
       "race_id": 103,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ultratrailvosmerka2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:11.387051+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:04.456685+00:00"
     },
     "russiarunning-109|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ULTRATREYLTRIDTsATKA2027": {
       "race": "Ультратрейл «Тридцатка»",
       "race_id": 109,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ULTRATREYLTRIDTsATKA2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:11.798762+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:04.661854+00:00"
     },
     "russiarunning-37|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoypolumarafonSERYENOChI2027": {
       "race": "Ночной полумарафон «Серые ночи»",
       "race_id": 37,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoypolumarafonSERYENOChI2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:12.046700+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:05.590809+00:00"
     },
     "myrace-7|https://myrace.info/events/2206": {
       "race": "Nikola-Lenivets Winter Wild Trail",
       "race_id": 7,
       "url": "https://myrace.info/events/2206",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:12.860303+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:05.836528+00:00"
     },
     "myrace-11|https://myrace.info/events/2062": {
       "race": "Dagestan Wild Trail",
       "race_id": 11,
       "url": "https://myrace.info/events/2062",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:13.765177+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:05.868797+00:00"
     },
     "myrace-15|https://myrace.info/events/2255": {
       "race": "Новосибирский весенний полумарафон",
       "race_id": 15,
       "url": "https://myrace.info/events/2255",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:13.649021+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:06.714344+00:00"
     },
     "myrace-19|https://myrace.info/events/1900": {
       "race": "Grand Kislovodsk",
       "race_id": 19,
       "url": "https://myrace.info/events/1900",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:13.712631+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:06.712126+00:00"
     },
     "myrace-35|https://myrace.info/events/2246": {
       "race": "Altai Ultra-Trail",
       "race_id": 35,
       "url": "https://myrace.info/events/2246",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:13.586805+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:06.946137+00:00"
     },
     "myrace-36|https://myrace.info/events/2018": {
       "race": "Arkhyz Wild Trail",
       "race_id": 36,
       "url": "https://myrace.info/events/2018",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:14.616956+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:07.722062+00:00"
     },
     "myrace-45|https://myrace.info/events/2088": {
       "race": "Т-Банк Elbrus Wild Trail",
       "race_id": 45,
       "url": "https://myrace.info/events/2088",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:14.581009+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:07.675684+00:00"
     },
     "myrace-55|https://myrace.info/events/2144": {
       "race": "Rosa Wild Fest",
       "race_id": 55,
       "url": "https://myrace.info/events/2144",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:14.550442+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:07.651033+00:00"
     },
     "myrace-81|https://myrace.info/events/2236": {
       "race": "City Trail 2 Volen",
       "race_id": 81,
       "url": "https://myrace.info/events/2236",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:14.500481+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:09.007186+00:00"
     },
     "myrace-82|https://myrace.info/events/2237": {
       "race": "City Trail 3 Bitsa",
       "race_id": 82,
       "url": "https://myrace.info/events/2237",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:15.173085+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:08.586176+00:00"
     },
     "myrace-83|https://myrace.info/events/2238": {
       "race": "City Trail 4 Losiny Ostrov",
       "race_id": 83,
       "url": "https://myrace.info/events/2238",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:15.430378+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:08.561535+00:00"
     },
     "myrace-84|https://myrace.info/events/2239": {
       "race": "City Trail 5 Butovo",
       "race_id": 84,
       "url": "https://myrace.info/events/2239",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:15.497404+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:09.448643+00:00"
     },
     "myrace-85|https://myrace.info/events/2241": {
       "race": "City Trail 6 X-Race",
       "race_id": 85,
       "url": "https://myrace.info/events/2241",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:15.464129+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:09.474316+00:00"
     },
     "tariffs-35|https://altai-trail.ru/aut/rules/": {
       "race": "Altai Ultra-Trail",
       "race_id": 35,
       "url": "https://altai-trail.ru/aut/rules/",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:15.202720+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:09.051361+00:00"
     },
     "toplist-65|https://toplist.run/race/belyi-treil-2027": {
       "race": "Белый трейл",
       "race_id": 65,
       "url": "https://toplist.run/race/belyi-treil-2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:17.068581+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:10.929460+00:00"
     },
     "toplist-66|https://toplist.run/race/winter-altai-ultra-trail-2027": {
       "race": "Winter Altai Ultra Trail",
       "race_id": 66,
       "url": "https://toplist.run/race/winter-altai-ultra-trail-2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:16.852336+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:10.969152+00:00"
     },
     "toplist-114|https://toplist.run/race/blagotvoritelnyi-zabeg-serdtse-gornostaya-2027": {
       "race": "Сердце Горностая",
       "race_id": 114,
       "url": "https://toplist.run/race/blagotvoritelnyi-zabeg-serdtse-gornostaya-2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:20.848777+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:11.215985+00:00"
     },
     "toplist-115|https://toplist.run/race/3vershiny-2027": {
       "race": "Три вершины",
       "race_id": 115,
       "url": "https://toplist.run/race/3vershiny-2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
       "failure_since": "2026-12-10T19:50:07.233749+00:00",
       "error": "Не прочитаны поддерживаемые поля"
     },
@@ -370,7 +374,7 @@
       "race": "Горячий лёд Енисея",
       "race_id": 117,
       "url": "https://toplist.run/race/ledovyi-marafon-goryachii-led-eniseya-2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
       "failure_since": "2026-12-10T19:50:07.441862+00:00",
       "error": "Не прочитаны поддерживаемые поля"
     },
@@ -378,7 +382,7 @@
       "race": "Энгри Бёрдс Трейл",
       "race_id": 126,
       "url": "https://toplist.run/race/engri-berds-treil-2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
       "failure_since": "2026-12-10T19:50:08.328904+00:00",
       "error": "Не прочитаны поддерживаемые поля"
     },
@@ -386,14 +390,14 @@
       "race": "Большой Енисейский трейл",
       "race_id": 127,
       "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:22.541927+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:13.949744+00:00"
     },
     "toplist-132|https://toplist.run/race/zakatnaya-milya-2027": {
       "race": "Закатная миля",
       "race_id": 132,
       "url": "https://toplist.run/race/zakatnaya-milya-2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
       "failure_since": "2026-12-10T19:50:08.472342+00:00",
       "error": "Не прочитаны поддерживаемые поля"
     },
@@ -401,7 +405,7 @@
       "race": "Охота на Койского мамонта",
       "race_id": 136,
       "url": "https://toplist.run/race/okhota-na-koiskogo-mamonta-2027-2026",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
       "failure_since": "2026-12-10T19:50:09.364094+00:00",
       "error": "Не прочитаны поддерживаемые поля"
     },
@@ -409,393 +413,411 @@
       "race": "Baskunchak Ultra Discovery",
       "race_id": 22,
       "url": "https://goldenultra.ru/bud/",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T08:59:59.456278+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T08:59:59.456278+00:00",
+      "failure_since": "2026-12-12T09:28:40.057941+00:00",
+      "error": "<urlopen error timed out>"
     },
     "official-67|https://goldenultra.ru/waltz/": {
       "race": "Зимний вальс. Чаепитие в Коломне",
       "race_id": 67,
       "url": "https://goldenultra.ru/waltz/",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
       "failure_since": "2026-12-10T19:50:53.572253+00:00",
-      "error": "Не прочитаны поддерживаемые поля"
+      "error": "<urlopen error Temporary host cooldown; source not downloaded; retry after 60s>"
     },
     "official-72|https://goldenultra.ru/crazyowl/": {
       "race": "Сумасшедшая Сова · CrazyOwl50",
       "race_id": 72,
       "url": "https://goldenultra.ru/crazyowl/",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:03.615139+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:00:03.615139+00:00",
+      "failure_since": "2026-12-12T09:28:40.091179+00:00",
+      "error": "<urlopen error Temporary host cooldown; source not downloaded; retry after 60s>"
     },
     "official-76|https://goldenultra.ru/vmr/": {
       "race": "Воттоваара Ультра · Vottovaara Mountain Race",
       "race_id": 76,
       "url": "https://goldenultra.ru/vmr/",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:05.844435+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:00:05.844435+00:00",
+      "failure_since": "2026-12-12T09:28:40.108374+00:00",
+      "error": "<urlopen error Temporary host cooldown; source not downloaded; retry after 60s>"
     },
     "official-77|https://goldenultra.ru/wbu/": {
       "race": "Белая Невеста Геленджик · White Bride Ultra",
       "race_id": 77,
       "url": "https://goldenultra.ru/wbu/",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:08.103722+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:00:08.103722+00:00",
+      "failure_since": "2026-12-12T09:28:40.125389+00:00",
+      "error": "<urlopen error Temporary host cooldown; source not downloaded; retry after 60s>"
     },
     "russiarunning-commerce-4|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BeshtaugorskiyKrestZimniy2027": {
       "race": "Бештаугорский Крест — зимний",
       "race_id": 4,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BeshtaugorskiyKrestZimniy2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T08:59:58.609301+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:26:52.977332+00:00"
     },
     "russiarunning-commerce-5|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=snow2027": {
       "race": "HARD TRAIL SNOW",
       "race_id": 5,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=snow2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:00.064443+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:26:54.554648+00:00"
     },
     "russiarunning-commerce-8|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=storm2027": {
       "race": "HARD TRAIL STORM",
       "race_id": 8,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=storm2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:00.693046+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:26:55.059911+00:00"
     },
     "russiarunning-commerce-10|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BeshtaugorskiyKrest2027": {
       "race": "Бештаугорский Крест",
       "race_id": 10,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BeshtaugorskiyKrest2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:01.473279+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:26:56.034754+00:00"
     },
     "russiarunning-commerce-12|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ArenaPolumarafon2027": {
       "race": "Петербургский полумарафон «Арена»",
       "race_id": 12,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ArenaPolumarafon2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:02.128199+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:26:56.269921+00:00"
     },
     "russiarunning-commerce-16|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZABEGMAYSKAYaGROZA202725042027": {
       "race": "Майская гроза",
       "race_id": 16,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZABEGMAYSKAYaGROZA202725042027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:01.962777+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:26:56.161401+00:00"
     },
     "russiarunning-commerce-18|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Tutaev_27": {
       "race": "Тутаевский полумарафон «Май. Мир. Молодость»",
       "race_id": 18,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Tutaev_27",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:02.921910+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:26:57.386025+00:00"
     },
     "russiarunning-commerce-23|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TsarskoselskiyMarafon2027": {
       "race": "Царскосельский марафон",
       "race_id": 23,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TsarskoselskiyMarafon2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:03.875372+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:26:57.419632+00:00"
     },
     "russiarunning-commerce-26|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Myshkin_27": {
       "race": "Мышкинский полумарафон «По шести холмам»",
       "race_id": 26,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Myshkin_27",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:03.872926+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:26:57.393608+00:00"
     },
     "russiarunning-commerce-27|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=POLUMARAFONZABEGRF": {
       "race": "ЗаБег.РФ · Ижевск",
       "race_id": 27,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=POLUMARAFONZABEGRF",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:04.465512+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:26:58.368284+00:00"
     },
     "russiarunning-commerce-32|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Kostroma_27": {
       "race": "Полумарафон «Здорово, Кострома!»",
       "race_id": 32,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Kostroma_27",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:05.291757+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:26:58.967487+00:00"
     },
     "russiarunning-commerce-37|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoypolumarafonSERYENOChI2027": {
       "race": "Ночной полумарафон «Серые ночи»",
       "race_id": 37,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoypolumarafonSERYENOChI2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:12.051159+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:05.596761+00:00"
     },
     "russiarunning-commerce-38|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BaltiyskiytreylBelyenochi2027": {
       "race": "Балтийский трейл «Белые ночи»",
       "race_id": 38,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BaltiyskiytreylBelyenochi2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:05.745171+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:26:59.378347+00:00"
     },
     "russiarunning-commerce-39|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Uglich_27": {
       "race": "Угличский полумарафон «Волжский берег»",
       "race_id": 39,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Uglich_27",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:06.580357+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:26:59.906325+00:00"
     },
     "russiarunning-commerce-41|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_SPosad_27": {
       "race": "Полумарафон «Сергиевым путём»",
       "race_id": 41,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_SPosad_27",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:06.616538+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:00.225810+00:00"
     },
     "russiarunning-commerce-42|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TreylShigirskiyidol2027": {
       "race": "Трейл «Шигирский идол»",
       "race_id": 42,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TreylShigirskiyidol2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:06.712071+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:00.482503+00:00"
     },
     "russiarunning-commerce-49|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Rybinsk_27": {
       "race": "Рыбинский полумарафон «Великий хлебный путь»",
       "race_id": 49,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Rybinsk_27",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:07.709643+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:00.943956+00:00"
     },
     "russiarunning-commerce-52|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Rostov_27": {
       "race": "Полумарафон «Ростов Великий»",
       "race_id": 52,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Rostov_27",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:07.776010+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:01.316999+00:00"
     },
     "russiarunning-commerce-56|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=100yPeterburgskiyMarafonPushkinPeterburg": {
       "race": "Петербургский марафон «Пушкин — Петербург»",
       "race_id": 56,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=100yPeterburgskiyMarafonPushkinPeterburg",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:08.233332+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:01.466798+00:00"
     },
     "russiarunning-commerce-57|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Yaroslavl_27": {
       "race": "Ярославский полумарафон «Золотое кольцо»",
       "race_id": 57,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Yaroslavl_27",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:08.826001+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:02.209780+00:00"
     },
     "russiarunning-commerce-58|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegLaserNightRun2027": {
       "race": "Ночной забег «Европа — Азия»",
       "race_id": 58,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegLaserNightRun2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:09.128624+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:02.333386+00:00"
     },
     "russiarunning-commerce-61|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Moscow_27": {
       "race": "Полумарафон «Моя столица»",
       "race_id": 61,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Moscow_27",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:09.456201+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:02.601168+00:00"
     },
     "russiarunning-commerce-64|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ArenaMarafon2027": {
       "race": "Арена Марафон",
       "race_id": 64,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ArenaMarafon2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:09.919362+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:03.412744+00:00"
     },
     "russiarunning-commerce-74|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ArcticMarathon_2027": {
       "race": "Арктический марафон",
       "race_id": 74,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ArcticMarathon_2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:10.438062+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:03.450145+00:00"
     },
     "russiarunning-commerce-75|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Nochnoyzabeg2027": {
       "race": "Ночной забег PushkinRun",
       "race_id": 75,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Nochnoyzabeg2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:10.864890+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:03.819070+00:00"
     },
     "russiarunning-commerce-79|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OsenniyPavlovskiyzabeg2027": {
       "race": "Осенний Павловский забег",
       "race_id": 79,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OsenniyPavlovskiyzabeg2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:11.062641+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:04.331184+00:00"
     },
     "russiarunning-commerce-103|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ultratrailvosmerka2027": {
       "race": "Ультратрейл «Восьмёрка»",
       "race_id": 103,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ultratrailvosmerka2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:11.391014+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:04.462380+00:00"
     },
     "myrace-commerce-11|https://myrace.info/events/2062": {
       "race": "Dagestan Wild Trail",
       "race_id": 11,
       "url": "https://myrace.info/events/2062",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:13.778139+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:05.902582+00:00"
     },
     "myrace-commerce-15|https://myrace.info/events/2255": {
       "race": "Новосибирский весенний полумарафон",
       "race_id": 15,
       "url": "https://myrace.info/events/2255",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:13.669941+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:06.753361+00:00"
     },
     "myrace-commerce-35|https://myrace.info/events/2246": {
       "race": "Altai Ultra-Trail",
       "race_id": 35,
       "url": "https://myrace.info/events/2246",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:13.600966+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:06.969471+00:00"
     },
     "myrace-commerce-36|https://myrace.info/events/2018": {
       "race": "Arkhyz Wild Trail",
       "race_id": 36,
       "url": "https://myrace.info/events/2018",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:14.634056+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:07.802604+00:00"
     },
     "myrace-commerce-45|https://myrace.info/events/2088": {
       "race": "Т-Банк Elbrus Wild Trail",
       "race_id": 45,
       "url": "https://myrace.info/events/2088",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:14.594940+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:07.721969+00:00"
     },
     "myrace-commerce-55|https://myrace.info/events/2144": {
       "race": "Rosa Wild Fest",
       "race_id": 55,
       "url": "https://myrace.info/events/2144",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:14.567956+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:07.676665+00:00"
     },
     "myrace-commerce-80|https://myrace.info/events/2234": {
       "race": "City Trail 1 Izmailovo",
       "race_id": 80,
       "url": "https://myrace.info/events/2234",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T08:59:57.179536+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:26:52.061555+00:00"
     },
     "myrace-commerce-81|https://myrace.info/events/2236": {
       "race": "City Trail 2 Volen",
       "race_id": 81,
       "url": "https://myrace.info/events/2236",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:14.515072+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:09.029877+00:00"
     },
     "myrace-commerce-82|https://myrace.info/events/2237": {
       "race": "City Trail 3 Bitsa",
       "race_id": 82,
       "url": "https://myrace.info/events/2237",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:15.187194+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:08.628845+00:00"
     },
     "myrace-commerce-83|https://myrace.info/events/2238": {
       "race": "City Trail 4 Losiny Ostrov",
       "race_id": 83,
       "url": "https://myrace.info/events/2238",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:15.443987+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:08.587492+00:00"
     },
     "myrace-commerce-84|https://myrace.info/events/2239": {
       "race": "City Trail 5 Butovo",
       "race_id": 84,
       "url": "https://myrace.info/events/2239",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:15.511093+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:09.474105+00:00"
     },
     "myrace-commerce-85|https://myrace.info/events/2241": {
       "race": "City Trail 6 X-Race",
       "race_id": 85,
       "url": "https://myrace.info/events/2241",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:15.480725+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:09.515646+00:00"
     },
     "official-commerce-22|https://goldenultra.ru/bud/": {
       "race": "Baskunchak Ultra Discovery",
       "race_id": 22,
       "url": "https://goldenultra.ru/bud/",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T08:59:59.513147+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T08:59:59.513147+00:00",
+      "failure_since": "2026-12-12T09:28:40.063304+00:00",
+      "error": "<urlopen error timed out>"
     },
     "official-commerce-67|https://goldenultra.ru/waltz/": {
       "race": "Зимний вальс. Чаепитие в Коломне",
       "race_id": 67,
       "url": "https://goldenultra.ru/waltz/",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:01.739830+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:00:01.739830+00:00",
+      "failure_since": "2026-12-12T09:28:40.079759+00:00",
+      "error": "<urlopen error Temporary host cooldown; source not downloaded; retry after 60s>"
     },
     "official-commerce-72|https://goldenultra.ru/crazyowl/": {
       "race": "Сумасшедшая Сова · CrazyOwl50",
       "race_id": 72,
       "url": "https://goldenultra.ru/crazyowl/",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:03.661420+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:00:03.661420+00:00",
+      "failure_since": "2026-12-12T09:28:40.096880+00:00",
+      "error": "<urlopen error Temporary host cooldown; source not downloaded; retry after 60s>"
     },
     "official-commerce-76|https://goldenultra.ru/vmr/": {
       "race": "Воттоваара Ультра · Vottovaara Mountain Race",
       "race_id": 76,
       "url": "https://goldenultra.ru/vmr/",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:05.897388+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:00:05.897388+00:00",
+      "failure_since": "2026-12-12T09:28:40.114020+00:00",
+      "error": "<urlopen error Temporary host cooldown; source not downloaded; retry after 60s>"
     },
     "official-commerce-77|https://goldenultra.ru/wbu/": {
       "race": "Белая Невеста Геленджик · White Bride Ultra",
       "race_id": 77,
       "url": "https://goldenultra.ru/wbu/",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:08.195469+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:00:08.195469+00:00",
+      "failure_since": "2026-12-12T09:28:40.131067+00:00",
+      "error": "<urlopen error Temporary host cooldown; source not downloaded; retry after 60s>"
     },
     "russiarunning-commerce-17|https://events.run-rus.com/event/kazanmarathon2027": {
       "race": "СберПрайм Казанский марафон",
       "race_id": 17,
       "url": "https://events.run-rus.com/event/kazanmarathon2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:33.454646+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:25.101560+00:00"
     },
     "russiarunning-commerce-29|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Pereslavl_27": {
       "race": "Переславский марафон «Александровские вёрсты»",
       "race_id": 29,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Pereslavl_27",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:05.270869+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:26:58.651219+00:00"
     },
     "toplist-commerce-65|https://toplist.run/race/belyi-treil-2027": {
       "race": "Белый трейл",
       "race_id": 65,
       "url": "https://toplist.run/race/belyi-treil-2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:17.112215+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:11.032350+00:00"
     },
     "toplist-commerce-66|https://toplist.run/race/winter-altai-ultra-trail-2027": {
       "race": "Winter Altai Ultra Trail",
       "race_id": 66,
       "url": "https://toplist.run/race/winter-altai-ultra-trail-2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:16.889954+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:11.090443+00:00"
     },
     "russiarunning-commerce-109|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ULTRATREYLTRIDTsATKA2027": {
       "race": "Ультратрейл «Тридцатка»",
       "race_id": 109,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ULTRATREYLTRIDTsATKA2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:11.802774+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:04.667643+00:00"
     },
     "toplist-commerce-114|https://toplist.run/race/blagotvoritelnyi-zabeg-serdtse-gornostaya-2027": {
       "race": "Сердце Горностая",
       "race_id": 114,
       "url": "https://toplist.run/race/blagotvoritelnyi-zabeg-serdtse-gornostaya-2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:20.962757+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:11.270893+00:00"
     },
     "toplist-commerce-115|https://toplist.run/race/3vershiny-2027": {
       "race": "Три вершины",
       "race_id": 115,
       "url": "https://toplist.run/race/3vershiny-2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
       "failure_since": "2026-12-10T19:50:07.329863+00:00",
       "error": "Не прочитаны поддерживаемые поля"
     },
@@ -803,7 +825,7 @@
       "race": "Горячий лёд Енисея",
       "race_id": 117,
       "url": "https://toplist.run/race/ledovyi-marafon-goryachii-led-eniseya-2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
       "failure_since": "2026-12-10T19:50:07.494425+00:00",
       "error": "Не прочитаны поддерживаемые поля"
     },
@@ -811,7 +833,7 @@
       "race": "Энгри Бёрдс Трейл",
       "race_id": 126,
       "url": "https://toplist.run/race/engri-berds-treil-2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
       "failure_since": "2026-12-10T19:50:08.380364+00:00",
       "error": "Не прочитаны поддерживаемые поля"
     },
@@ -819,14 +841,14 @@
       "race": "Большой Енисейский трейл",
       "race_id": 127,
       "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:22.587420+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:14.029375+00:00"
     },
     "toplist-commerce-132|https://toplist.run/race/zakatnaya-milya-2027": {
       "race": "Закатная миля",
       "race_id": 132,
       "url": "https://toplist.run/race/zakatnaya-milya-2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
       "failure_since": "2026-12-10T19:50:08.518009+00:00",
       "error": "Не прочитаны поддерживаемые поля"
     },
@@ -834,7 +856,7 @@
       "race": "Охота на Койского мамонта",
       "race_id": 136,
       "url": "https://toplist.run/race/okhota-na-koiskogo-mamonta-2027-2026",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
       "failure_since": "2026-12-10T19:50:09.401327+00:00",
       "error": "Не прочитаны поддерживаемые поля"
     },
@@ -842,175 +864,175 @@
       "race": "Nikola-Lenivets Winter Wild Trail",
       "race_id": 7,
       "url": "https://myrace.info/events/2206",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:12.878368+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:05.864572+00:00"
     },
     "myrace-commerce-19|https://myrace.info/events/1900": {
       "race": "Grand Kislovodsk",
       "race_id": 19,
       "url": "https://myrace.info/events/1900",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:13.728457+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:06.745276+00:00"
     },
     "official-commerce-151|https://iron-star.com/event/manstar-voronezh-2027": {
       "race": "MANSTAR Воронеж 2027",
       "race_id": 151,
       "url": "https://iron-star.com/event/manstar-voronezh-2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:29.783540+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:22.887528+00:00"
     },
     "official-commerce-152|https://iron-star.com/event/ironlady-voronezh-2027": {
       "race": "IRONLADY Воронеж 2027",
       "race_id": 152,
       "url": "https://iron-star.com/event/ironlady-voronezh-2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:29.641086+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:22.748079+00:00"
     },
     "official-commerce-153|https://iron-star.com/event/manstar-nizhniy-novgorod-2027": {
       "race": "MANSTAR Нижний Новгород 2027",
       "race_id": 153,
       "url": "https://iron-star.com/event/manstar-nizhniy-novgorod-2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:29.535355+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:24.219515+00:00"
     },
     "official-commerce-161|https://iron-star.com/event/ironlady-nizhniy-novgorod-2027": {
       "race": "IRONLADY НИЖНИЙ НОВГОРОД 2027",
       "race_id": 161,
       "url": "https://iron-star.com/event/ironlady-nizhniy-novgorod-2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:31.533597+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:24.139908+00:00"
     },
     "official-commerce-162|https://iron-star.com/event/manstar-zavidovo-2027": {
       "race": "MANSTAR ЗАВИДОВО 2027",
       "race_id": 162,
       "url": "https://iron-star.com/event/manstar-zavidovo-2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:31.618082+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:25.780833+00:00"
     },
     "official-commerce-163|https://iron-star.com/event/ironlady-zavidovo-2027": {
       "race": "IRONLADY ЗАВИДОВО 2027",
       "race_id": 163,
       "url": "https://iron-star.com/event/ironlady-zavidovo-2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:32.221867+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:25.924751+00:00"
     },
     "new-race-170|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027": {
       "race": "НОВОГОДНИЙ ЗАБЕГ",
       "race_id": 170,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:23.129299+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:15.626812+00:00"
     },
     "new-race-176|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKIBEGUT2027": {
       "race": "ДЕВОЧКИ БЕГУТ",
       "race_id": 176,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKIBEGUT2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:23.240786+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:15.768859+00:00"
     },
     "new-race-177|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKISNOVABEGUT2027": {
       "race": "ДЕВОЧКИ СНОВА БЕГУТ",
       "race_id": 177,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKISNOVABEGUT2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:24.154435+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:16.023604+00:00"
     },
     "new-race-182|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SILINOMARAFONZELENOGRAD2027": {
       "race": "СИЛИНО МАРАФОН (ЗЕЛЕНОГРАД)",
       "race_id": 182,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SILINOMARAFONZELENOGRAD2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:24.169244+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:16.587030+00:00"
     },
     "new-race-183|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VOSTOChNYYMARAFON2027": {
       "race": "ВОСТОЧНЫЙ МАРАФОН",
       "race_id": 183,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VOSTOChNYYMARAFON2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:24.205606+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:16.859439+00:00"
     },
     "new-race-184|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KRYuKOVOMARAFONZELENOGRAD2027": {
       "race": "КРЮКОВО МАРАФОН (ЗЕЛЕНОГРАД)",
       "race_id": 184,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KRYuKOVOMARAFONZELENOGRAD2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:24.313231+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:16.970953+00:00"
     },
     "new-race-185|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MATUShKINOMARAFONZELENOGRAD2027": {
       "race": "МАТУШКИНО МАРАФОН (ЗЕЛЕНОГРАД)",
       "race_id": 185,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MATUShKINOMARAFONZELENOGRAD2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:25.295288+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:17.508734+00:00"
     },
     "new-race-186|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SAVYoLKIMARAFONZELENOGRAD2027": {
       "race": "САВЁЛКИ МАРАФОН (ЗЕЛЕНОГРАД)",
       "race_id": 186,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SAVYoLKIMARAFONZELENOGRAD2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:25.272939+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:17.770350+00:00"
     },
     "new-race-187|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=STAROEKRYuKOVOMARAFONZELENOGRAD2027": {
       "race": "СТАРОЕ КРЮКОВО МАРАФОН (ЗЕЛЕНОГРАД)",
       "race_id": 187,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=STAROEKRYuKOVOMARAFONZELENOGRAD2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:25.296861+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:17.908521+00:00"
     },
     "new-race-188|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KRYLATSKOEMARAFON6zabeg": {
       "race": "КРЫЛАТСКОЕ МАРАФОН",
       "race_id": 188,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KRYLATSKOEMARAFON6zabeg",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:25.419397+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:18.472363+00:00"
     },
     "new-race-189|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=AEROPORTMARAFON2zabeg": {
       "race": "АЭРОПОРТ МАРАФОН",
       "race_id": 189,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=AEROPORTMARAFON2zabeg",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:26.350030+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:18.892332+00:00"
     },
     "new-race-190|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=FILYoVSKIYPARKMARAFON": {
       "race": "ФИЛЁВСКИЙ ПАРК МАРАФОН",
       "race_id": 190,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=FILYoVSKIYPARKMARAFON",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:26.430148+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:18.868532+00:00"
     },
     "new-race-191|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ALEKSEEVSKIYMARAFON2027": {
       "race": "АЛЕКСЕЕВСКИЙ МАРАФОН",
       "race_id": 191,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ALEKSEEVSKIYMARAFON2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:26.401936+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:19.375178+00:00"
     },
     "russiarunning-commerce-170|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027": {
       "race": "НОВОГОДНИЙ ЗАБЕГ",
       "race_id": 170,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:23.134762+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:15.634726+00:00"
     },
     "russiarunning-commerce-176|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKIBEGUT2027": {
       "race": "ДЕВОЧКИ БЕГУТ",
       "race_id": 176,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKIBEGUT2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:23.244899+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:15.775737+00:00"
     },
     "russiarunning-commerce-177|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKISNOVABEGUT2027": {
       "race": "ДЕВОЧКИ СНОВА БЕГУТ",
       "race_id": 177,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKISNOVABEGUT2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:24.158789+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:16.032438+00:00"
     },
     "official-commerce-180|https://iron-star.com/event/manstar-sirius-2027": {
       "race": "MANSTAR СИРИУС 2027",
       "race_id": 180,
       "url": "https://iron-star.com/event/manstar-sirius-2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
       "last_success": "2026-12-11T14:08:56.013292+00:00",
       "failure_since": "2026-12-12T09:00:33.167107+00:00",
       "error": "Primary place does not match candidate and visible card"
@@ -1019,7 +1041,7 @@
       "race": "IRONLADY СИРИУС 2027",
       "race_id": 181,
       "url": "https://iron-star.com/event/ironlady-sirius-2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
       "last_success": "2026-12-11T14:08:55.777980+00:00",
       "failure_since": "2026-12-12T09:00:33.244121+00:00",
       "error": "Primary place does not match candidate and visible card"
@@ -1028,247 +1050,247 @@
       "race": "СИЛИНО МАРАФОН (ЗЕЛЕНОГРАД)",
       "race_id": 182,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SILINOMARAFONZELENOGRAD2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:24.173287+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:16.593139+00:00"
     },
     "russiarunning-commerce-183|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VOSTOChNYYMARAFON2027": {
       "race": "ВОСТОЧНЫЙ МАРАФОН",
       "race_id": 183,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VOSTOChNYYMARAFON2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:24.209756+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:16.865528+00:00"
     },
     "russiarunning-commerce-184|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KRYuKOVOMARAFONZELENOGRAD2027": {
       "race": "КРЮКОВО МАРАФОН (ЗЕЛЕНОГРАД)",
       "race_id": 184,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KRYuKOVOMARAFONZELENOGRAD2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:24.322340+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:16.978027+00:00"
     },
     "russiarunning-commerce-185|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MATUShKINOMARAFONZELENOGRAD2027": {
       "race": "МАТУШКИНО МАРАФОН (ЗЕЛЕНОГРАД)",
       "race_id": 185,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MATUShKINOMARAFONZELENOGRAD2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:25.301049+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:17.514804+00:00"
     },
     "russiarunning-commerce-186|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SAVYoLKIMARAFONZELENOGRAD2027": {
       "race": "САВЁЛКИ МАРАФОН (ЗЕЛЕНОГРАД)",
       "race_id": 186,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SAVYoLKIMARAFONZELENOGRAD2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:25.277195+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:17.776706+00:00"
     },
     "russiarunning-commerce-187|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=STAROEKRYuKOVOMARAFONZELENOGRAD2027": {
       "race": "СТАРОЕ КРЮКОВО МАРАФОН (ЗЕЛЕНОГРАД)",
       "race_id": 187,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=STAROEKRYuKOVOMARAFONZELENOGRAD2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:25.302496+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:17.914802+00:00"
     },
     "russiarunning-commerce-188|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KRYLATSKOEMARAFON6zabeg": {
       "race": "КРЫЛАТСКОЕ МАРАФОН",
       "race_id": 188,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KRYLATSKOEMARAFON6zabeg",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:25.423940+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:18.478619+00:00"
     },
     "russiarunning-commerce-189|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=AEROPORTMARAFON2zabeg": {
       "race": "АЭРОПОРТ МАРАФОН",
       "race_id": 189,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=AEROPORTMARAFON2zabeg",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:26.354348+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:18.898257+00:00"
     },
     "russiarunning-commerce-190|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=FILYoVSKIYPARKMARAFON": {
       "race": "ФИЛЁВСКИЙ ПАРК МАРАФОН",
       "race_id": 190,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=FILYoVSKIYPARKMARAFON",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:26.440007+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:18.875014+00:00"
     },
     "russiarunning-commerce-191|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ALEKSEEVSKIYMARAFON2027": {
       "race": "АЛЕКСЕЕВСКИЙ МАРАФОН",
       "race_id": 191,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ALEKSEEVSKIYMARAFON2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:26.406254+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:19.381233+00:00"
     },
     "announcement-155|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG2027": {
       "race": "Рождественский забег «А побегать?»",
       "race_id": 155,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:21.598036+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:14.663476+00:00"
     },
     "announcement-157|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=GODKOZY": {
       "race": "Восточный гороскоп — Год Козы",
       "race_id": 157,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=GODKOZY",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:23.062469+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:14.699811+00:00"
     },
     "announcement-158|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DENSVYaTOGOVALENTINA2027": {
       "race": "День святого Валентина «А побегать?»",
       "race_id": 158,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DENSVYaTOGOVALENTINA2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:23.055118+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:14.932104+00:00"
     },
     "new-race-192|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOETUShINOMARAFON2027": {
       "race": "125 районов-марафонов — Южное Тушино",
       "race_id": 192,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOETUShINOMARAFON2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:26.505464+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:19.869396+00:00"
     },
     "new-race-193|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOEMARAFON": {
       "race": "125 районов-марафонов — Капотня",
       "race_id": 193,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOEMARAFON",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:27.478348+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:19.845709+00:00"
     },
     "new-race-194|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YaKIMANKAMARAFON": {
       "race": "125 районов-марафонов — Якиманка",
       "race_id": 194,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YaKIMANKAMARAFON",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:27.520903+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:20.322184+00:00"
     },
     "new-race-195|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=RAMENKIMARAFON2027": {
       "race": "125 районов-марафонов — Раменки",
       "race_id": 195,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=RAMENKIMARAFON2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:27.544455+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:20.830457+00:00"
     },
     "new-race-196|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YaROSLAVSKIYMARAFON": {
       "race": "125 районов-марафонов — Ярославский",
       "race_id": 196,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YaROSLAVSKIYMARAFON",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:27.595894+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:20.842792+00:00"
     },
     "russiarunning-commerce-155|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG2027": {
       "race": "Рождественский забег «А побегать?»",
       "race_id": 155,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:21.604449+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:14.671418+00:00"
     },
     "russiarunning-commerce-157|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=GODKOZY": {
       "race": "Восточный гороскоп — Год Козы",
       "race_id": 157,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=GODKOZY",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:23.068270+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:14.705846+00:00"
     },
     "russiarunning-commerce-158|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DENSVYaTOGOVALENTINA2027": {
       "race": "День святого Валентина «А побегать?»",
       "race_id": 158,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DENSVYaTOGOVALENTINA2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:23.059215+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:14.938090+00:00"
     },
     "russiarunning-commerce-192|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOETUShINOMARAFON2027": {
       "race": "125 районов-марафонов — Южное Тушино",
       "race_id": 192,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOETUShINOMARAFON2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:26.510105+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:19.875455+00:00"
     },
     "russiarunning-commerce-193|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOEMARAFON": {
       "race": "125 районов-марафонов — Капотня",
       "race_id": 193,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOEMARAFON",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:27.482763+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:19.852079+00:00"
     },
     "russiarunning-commerce-194|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YaKIMANKAMARAFON": {
       "race": "125 районов-марафонов — Якиманка",
       "race_id": 194,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YaKIMANKAMARAFON",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:27.525581+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:20.328323+00:00"
     },
     "russiarunning-commerce-195|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=RAMENKIMARAFON2027": {
       "race": "125 районов-марафонов — Раменки",
       "race_id": 195,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=RAMENKIMARAFON2027",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:27.549066+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:20.836835+00:00"
     },
     "russiarunning-commerce-196|https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YaROSLAVSKIYMARAFON": {
       "race": "125 районов-марафонов — Ярославский",
       "race_id": 196,
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YaROSLAVSKIYMARAFON",
-      "last_attempt": "2026-12-12T09:02:19.289232+00:00",
-      "last_success": "2026-12-12T09:00:27.600326+00:00"
+      "last_attempt": "2026-12-12T09:29:49.432509+00:00",
+      "last_success": "2026-12-12T09:27:20.849072+00:00"
     }
   },
   "races": {
     "4": {
       "name": "Бештаугорский Крест — зимний",
-      "prices_checked_at": "2026-12-12T08:59:58.609301+00:00",
-      "registration_checked_at": "2026-12-12T08:59:58.609301+00:00"
+      "prices_checked_at": "2026-12-12T09:26:52.977332+00:00",
+      "registration_checked_at": "2026-12-12T09:26:52.977332+00:00"
     },
     "5": {
       "name": "HARD TRAIL SNOW",
-      "prices_checked_at": "2026-12-12T09:00:00.064443+00:00",
-      "registration_checked_at": "2026-12-12T09:00:00.064443+00:00"
+      "prices_checked_at": "2026-12-12T09:26:54.554648+00:00",
+      "registration_checked_at": "2026-12-12T09:26:54.554648+00:00"
     },
     "7": {
       "name": "Nikola-Lenivets Winter Wild Trail",
-      "registration_checked_at": "2026-12-12T09:00:12.878368+00:00",
-      "prices_checked_at": "2026-12-12T09:00:12.878368+00:00"
+      "registration_checked_at": "2026-12-12T09:27:05.864572+00:00",
+      "prices_checked_at": "2026-12-12T09:27:05.864572+00:00"
     },
     "8": {
       "name": "HARD TRAIL STORM",
-      "prices_checked_at": "2026-12-12T09:00:00.693046+00:00",
-      "registration_checked_at": "2026-12-12T09:00:00.693046+00:00"
+      "prices_checked_at": "2026-12-12T09:26:55.059911+00:00",
+      "registration_checked_at": "2026-12-12T09:26:55.059911+00:00"
     },
     "10": {
       "name": "Бештаугорский Крест",
-      "prices_checked_at": "2026-12-12T09:00:01.473279+00:00",
-      "registration_checked_at": "2026-12-12T09:00:01.473279+00:00"
+      "prices_checked_at": "2026-12-12T09:26:56.034754+00:00",
+      "registration_checked_at": "2026-12-12T09:26:56.034754+00:00"
     },
     "11": {
       "name": "Dagestan Wild Trail",
-      "registration_checked_at": "2026-12-12T09:00:13.778139+00:00",
-      "prices_checked_at": "2026-12-12T09:00:13.778139+00:00"
+      "registration_checked_at": "2026-12-12T09:27:05.902582+00:00",
+      "prices_checked_at": "2026-12-12T09:27:05.902582+00:00"
     },
     "12": {
       "name": "Петербургский полумарафон «Арена»",
-      "prices_checked_at": "2026-12-12T09:00:02.128199+00:00",
-      "registration_checked_at": "2026-12-12T09:00:02.128199+00:00"
+      "prices_checked_at": "2026-12-12T09:26:56.269921+00:00",
+      "registration_checked_at": "2026-12-12T09:26:56.269921+00:00"
     },
     "13": {
       "name": "Московский полумарафон"
     },
     "15": {
       "name": "Новосибирский весенний полумарафон",
-      "registration_checked_at": "2026-12-12T09:00:13.669941+00:00",
-      "prices_checked_at": "2026-12-12T09:00:13.669941+00:00"
+      "registration_checked_at": "2026-12-12T09:27:06.753361+00:00",
+      "prices_checked_at": "2026-12-12T09:27:06.753361+00:00"
     },
     "16": {
       "name": "Майская гроза",
-      "prices_checked_at": "2026-12-12T09:00:01.962777+00:00",
-      "registration_checked_at": "2026-12-12T09:00:01.962777+00:00"
+      "prices_checked_at": "2026-12-12T09:26:56.161401+00:00",
+      "registration_checked_at": "2026-12-12T09:26:56.161401+00:00"
     },
     "17": {
       "name": "СберПрайм Казанский марафон",
-      "registration_checked_at": "2026-12-12T09:00:33.454646+00:00"
+      "registration_checked_at": "2026-12-12T09:27:25.101560+00:00"
     },
     "18": {
       "name": "Тутаевский полумарафон «Май. Мир. Молодость»",
-      "prices_checked_at": "2026-12-12T09:00:02.921910+00:00",
-      "registration_checked_at": "2026-12-12T09:00:02.921910+00:00"
+      "prices_checked_at": "2026-12-12T09:26:57.386025+00:00",
+      "registration_checked_at": "2026-12-12T09:26:57.386025+00:00"
     },
     "19": {
       "name": "Grand Kislovodsk",
-      "registration_checked_at": "2026-12-12T09:00:13.728457+00:00",
-      "prices_checked_at": "2026-12-12T09:00:13.728457+00:00"
+      "registration_checked_at": "2026-12-12T09:27:06.745276+00:00",
+      "prices_checked_at": "2026-12-12T09:27:06.745276+00:00"
     },
     "20": {
       "name": "HARD TRAIL MUD"
@@ -1283,29 +1305,29 @@
     },
     "23": {
       "name": "Царскосельский марафон",
-      "prices_checked_at": "2026-12-12T09:00:03.875372+00:00",
-      "registration_checked_at": "2026-12-12T09:00:03.875372+00:00"
+      "prices_checked_at": "2026-12-12T09:26:57.419632+00:00",
+      "registration_checked_at": "2026-12-12T09:26:57.419632+00:00"
     },
     "24": {
       "name": "Эстафета по Садовому кольцу"
     },
     "26": {
       "name": "Мышкинский полумарафон «По шести холмам»",
-      "prices_checked_at": "2026-12-12T09:00:03.872926+00:00",
-      "registration_checked_at": "2026-12-12T09:00:03.872926+00:00"
+      "prices_checked_at": "2026-12-12T09:26:57.393608+00:00",
+      "registration_checked_at": "2026-12-12T09:26:57.393608+00:00"
     },
     "27": {
       "name": "ЗаБег.РФ · Ижевск",
-      "registration_checked_at": "2026-12-12T09:00:04.465512+00:00",
-      "prices_checked_at": "2026-12-12T09:00:04.465512+00:00"
+      "registration_checked_at": "2026-12-12T09:26:58.368284+00:00",
+      "prices_checked_at": "2026-12-12T09:26:58.368284+00:00"
     },
     "28": {
       "name": "ЗаБег.РФ · Зеленоградск"
     },
     "29": {
       "name": "Переславский марафон «Александровские вёрсты»",
-      "prices_checked_at": "2026-12-12T09:00:05.270869+00:00",
-      "registration_checked_at": "2026-12-12T09:00:05.270869+00:00"
+      "prices_checked_at": "2026-12-12T09:26:58.651219+00:00",
+      "registration_checked_at": "2026-12-12T09:26:58.651219+00:00"
     },
     "30": {
       "name": "HARD TRAIL ROCK"
@@ -1315,49 +1337,49 @@
     },
     "32": {
       "name": "Полумарафон «Здорово, Кострома!»",
-      "prices_checked_at": "2026-12-12T09:00:05.291757+00:00",
-      "registration_checked_at": "2026-12-12T09:00:05.291757+00:00"
+      "prices_checked_at": "2026-12-12T09:26:58.967487+00:00",
+      "registration_checked_at": "2026-12-12T09:26:58.967487+00:00"
     },
     "34": {
       "name": "Ночной забег"
     },
     "35": {
       "name": "Altai Ultra-Trail",
-      "prices_checked_at": "2026-12-12T09:00:15.202720+00:00",
-      "registration_checked_at": "2026-12-12T09:00:13.600966+00:00"
+      "prices_checked_at": "2026-12-12T09:27:09.051361+00:00",
+      "registration_checked_at": "2026-12-12T09:27:06.969471+00:00"
     },
     "36": {
       "name": "Arkhyz Wild Trail",
-      "prices_checked_at": "2026-12-12T09:00:14.634056+00:00",
-      "registration_checked_at": "2026-12-12T09:00:14.634056+00:00"
+      "prices_checked_at": "2026-12-12T09:27:07.802604+00:00",
+      "registration_checked_at": "2026-12-12T09:27:07.802604+00:00"
     },
     "37": {
       "name": "Ночной полумарафон «Серые ночи»",
-      "prices_checked_at": "2026-12-12T09:00:12.051159+00:00",
-      "registration_checked_at": "2026-12-12T09:00:12.051159+00:00"
+      "prices_checked_at": "2026-12-12T09:27:05.596761+00:00",
+      "registration_checked_at": "2026-12-12T09:27:05.596761+00:00"
     },
     "38": {
       "name": "Балтийский трейл «Белые ночи»",
-      "prices_checked_at": "2026-12-12T09:00:05.745171+00:00",
-      "registration_checked_at": "2026-12-12T09:00:05.745171+00:00"
+      "prices_checked_at": "2026-12-12T09:26:59.378347+00:00",
+      "registration_checked_at": "2026-12-12T09:26:59.378347+00:00"
     },
     "39": {
       "name": "Угличский полумарафон «Волжский берег»",
-      "prices_checked_at": "2026-12-12T09:00:06.580357+00:00",
-      "registration_checked_at": "2026-12-12T09:00:06.580357+00:00"
+      "prices_checked_at": "2026-12-12T09:26:59.906325+00:00",
+      "registration_checked_at": "2026-12-12T09:26:59.906325+00:00"
     },
     "40": {
       "name": "Марафон «Белые ночи»"
     },
     "41": {
       "name": "Полумарафон «Сергиевым путём»",
-      "prices_checked_at": "2026-12-12T09:00:06.616538+00:00",
-      "registration_checked_at": "2026-12-12T09:00:06.616538+00:00"
+      "prices_checked_at": "2026-12-12T09:27:00.225810+00:00",
+      "registration_checked_at": "2026-12-12T09:27:00.225810+00:00"
     },
     "42": {
       "name": "Трейл «Шигирский идол»",
-      "prices_checked_at": "2026-12-12T09:00:06.712071+00:00",
-      "registration_checked_at": "2026-12-12T09:00:06.712071+00:00"
+      "prices_checked_at": "2026-12-12T09:27:00.482503+00:00",
+      "registration_checked_at": "2026-12-12T09:27:00.482503+00:00"
     },
     "44": {
       "name": "Golden Ring Ultra Trail 100",
@@ -1365,21 +1387,21 @@
     },
     "45": {
       "name": "Т-Банк Elbrus Wild Trail",
-      "prices_checked_at": "2026-12-12T09:00:14.594940+00:00",
-      "registration_checked_at": "2026-12-12T09:00:14.594940+00:00"
+      "prices_checked_at": "2026-12-12T09:27:07.721969+00:00",
+      "registration_checked_at": "2026-12-12T09:27:07.721969+00:00"
     },
     "46": {
       "name": "Полумарафон «Северная столица»"
     },
     "49": {
       "name": "Рыбинский полумарафон «Великий хлебный путь»",
-      "prices_checked_at": "2026-12-12T09:00:07.709643+00:00",
-      "registration_checked_at": "2026-12-12T09:00:07.709643+00:00"
+      "prices_checked_at": "2026-12-12T09:27:00.943956+00:00",
+      "registration_checked_at": "2026-12-12T09:27:00.943956+00:00"
     },
     "52": {
       "name": "Полумарафон «Ростов Великий»",
-      "prices_checked_at": "2026-12-12T09:00:07.776010+00:00",
-      "registration_checked_at": "2026-12-12T09:00:07.776010+00:00"
+      "prices_checked_at": "2026-12-12T09:27:01.316999+00:00",
+      "registration_checked_at": "2026-12-12T09:27:01.316999+00:00"
     },
     "53": {
       "name": "Большой фестиваль бега"
@@ -1389,22 +1411,22 @@
     },
     "55": {
       "name": "Rosa Wild Fest",
-      "registration_checked_at": "2026-12-12T09:00:14.567956+00:00"
+      "registration_checked_at": "2026-12-12T09:27:07.676665+00:00"
     },
     "56": {
       "name": "Петербургский марафон «Пушкин — Петербург»",
       "prices_checked_at": "2026-12-10T20:37:28.587730+00:00",
-      "registration_checked_at": "2026-12-12T09:00:08.233332+00:00"
+      "registration_checked_at": "2026-12-12T09:27:01.466798+00:00"
     },
     "57": {
       "name": "Ярославский полумарафон «Золотое кольцо»",
-      "prices_checked_at": "2026-12-12T09:00:08.826001+00:00",
-      "registration_checked_at": "2026-12-12T09:00:08.826001+00:00"
+      "prices_checked_at": "2026-12-12T09:27:02.209780+00:00",
+      "registration_checked_at": "2026-12-12T09:27:02.209780+00:00"
     },
     "58": {
       "name": "Ночной забег «Европа — Азия»",
-      "prices_checked_at": "2026-12-12T09:00:09.128624+00:00",
-      "registration_checked_at": "2026-12-12T09:00:09.128624+00:00"
+      "prices_checked_at": "2026-12-12T09:27:02.333386+00:00",
+      "registration_checked_at": "2026-12-12T09:27:02.333386+00:00"
     },
     "59": {
       "name": "СберПрайм Московский марафон"
@@ -1414,8 +1436,8 @@
     },
     "61": {
       "name": "Полумарафон «Моя столица»",
-      "prices_checked_at": "2026-12-12T09:00:09.456201+00:00",
-      "registration_checked_at": "2026-12-12T09:00:09.456201+00:00"
+      "prices_checked_at": "2026-12-12T09:27:02.601168+00:00",
+      "registration_checked_at": "2026-12-12T09:27:02.601168+00:00"
     },
     "62": {
       "name": "Кросс «Лисья гора» · осень"
@@ -1425,18 +1447,18 @@
     },
     "64": {
       "name": "Арена Марафон",
-      "registration_checked_at": "2026-12-12T09:00:09.919362+00:00",
-      "prices_checked_at": "2026-12-12T09:00:09.919362+00:00"
+      "registration_checked_at": "2026-12-12T09:27:03.412744+00:00",
+      "prices_checked_at": "2026-12-12T09:27:03.412744+00:00"
     },
     "65": {
       "name": "Белый трейл",
-      "prices_checked_at": "2026-12-12T09:00:17.112215+00:00",
-      "registration_checked_at": "2026-12-12T09:00:17.112215+00:00"
+      "prices_checked_at": "2026-12-12T09:27:11.032350+00:00",
+      "registration_checked_at": "2026-12-12T09:27:11.032350+00:00"
     },
     "66": {
       "name": "Winter Altai Ultra Trail",
-      "prices_checked_at": "2026-12-12T09:00:16.889954+00:00",
-      "registration_checked_at": "2026-12-12T09:00:16.889954+00:00"
+      "prices_checked_at": "2026-12-12T09:27:11.090443+00:00",
+      "registration_checked_at": "2026-12-12T09:27:11.090443+00:00"
     },
     "67": {
       "name": "Зимний вальс. Чаепитие в Коломне",
@@ -1458,13 +1480,13 @@
     },
     "74": {
       "name": "Арктический марафон",
-      "prices_checked_at": "2026-12-12T09:00:10.438062+00:00",
-      "registration_checked_at": "2026-12-12T09:00:10.438062+00:00"
+      "prices_checked_at": "2026-12-12T09:27:03.450145+00:00",
+      "registration_checked_at": "2026-12-12T09:27:03.450145+00:00"
     },
     "75": {
       "name": "Ночной забег PushkinRun",
-      "prices_checked_at": "2026-12-12T09:00:10.864890+00:00",
-      "registration_checked_at": "2026-12-12T09:00:10.864890+00:00"
+      "prices_checked_at": "2026-12-12T09:27:03.819070+00:00",
+      "registration_checked_at": "2026-12-12T09:27:03.819070+00:00"
     },
     "76": {
       "name": "Воттоваара Ультра · Vottovaara Mountain Race",
@@ -1481,38 +1503,38 @@
     },
     "79": {
       "name": "Осенний Павловский забег",
-      "prices_checked_at": "2026-12-12T09:00:11.062641+00:00",
-      "registration_checked_at": "2026-12-12T09:00:11.062641+00:00"
+      "prices_checked_at": "2026-12-12T09:27:04.331184+00:00",
+      "registration_checked_at": "2026-12-12T09:27:04.331184+00:00"
     },
     "80": {
       "name": "City Trail 1 Izmailovo",
-      "prices_checked_at": "2026-12-12T08:59:57.179536+00:00",
-      "registration_checked_at": "2026-12-12T08:59:57.179536+00:00"
+      "prices_checked_at": "2026-12-12T09:26:52.061555+00:00",
+      "registration_checked_at": "2026-12-12T09:26:52.061555+00:00"
     },
     "81": {
       "name": "City Trail 2 Volen",
-      "prices_checked_at": "2026-12-12T09:00:14.515072+00:00",
-      "registration_checked_at": "2026-12-12T09:00:14.515072+00:00"
+      "prices_checked_at": "2026-12-12T09:27:09.029877+00:00",
+      "registration_checked_at": "2026-12-12T09:27:09.029877+00:00"
     },
     "82": {
       "name": "City Trail 3 Bitsa",
-      "prices_checked_at": "2026-12-12T09:00:15.187194+00:00",
-      "registration_checked_at": "2026-12-12T09:00:15.187194+00:00"
+      "prices_checked_at": "2026-12-12T09:27:08.628845+00:00",
+      "registration_checked_at": "2026-12-12T09:27:08.628845+00:00"
     },
     "83": {
       "name": "City Trail 4 Losiny Ostrov",
-      "prices_checked_at": "2026-12-12T09:00:15.443987+00:00",
-      "registration_checked_at": "2026-12-12T09:00:15.443987+00:00"
+      "prices_checked_at": "2026-12-12T09:27:08.587492+00:00",
+      "registration_checked_at": "2026-12-12T09:27:08.587492+00:00"
     },
     "84": {
       "name": "City Trail 5 Butovo",
-      "prices_checked_at": "2026-12-12T09:00:15.511093+00:00",
-      "registration_checked_at": "2026-12-12T09:00:15.511093+00:00"
+      "prices_checked_at": "2026-12-12T09:27:09.474105+00:00",
+      "registration_checked_at": "2026-12-12T09:27:09.474105+00:00"
     },
     "85": {
       "name": "City Trail 6 X-Race",
-      "prices_checked_at": "2026-12-12T09:00:15.480725+00:00",
-      "registration_checked_at": "2026-12-12T09:00:15.480725+00:00"
+      "prices_checked_at": "2026-12-12T09:27:09.515646+00:00",
+      "registration_checked_at": "2026-12-12T09:27:09.515646+00:00"
     },
     "88": {
       "name": "Зимний марафон «Дорога жизни»"
@@ -1531,23 +1553,23 @@
     },
     "103": {
       "name": "Ультратрейл «Восьмёрка»",
-      "prices_checked_at": "2026-12-12T09:00:11.391014+00:00",
-      "registration_checked_at": "2026-12-12T09:00:11.391014+00:00"
+      "prices_checked_at": "2026-12-12T09:27:04.462380+00:00",
+      "registration_checked_at": "2026-12-12T09:27:04.462380+00:00"
     },
     "108": {
       "name": "Красмарафон «Жара»"
     },
     "109": {
       "name": "Ультратрейл «Тридцатка»",
-      "prices_checked_at": "2026-12-12T09:00:11.802774+00:00",
-      "registration_checked_at": "2026-12-12T09:00:11.802774+00:00"
+      "prices_checked_at": "2026-12-12T09:27:04.667643+00:00",
+      "registration_checked_at": "2026-12-12T09:27:04.667643+00:00"
     },
     "110": {
       "name": "Красмарафон «Х Трейл»"
     },
     "114": {
       "name": "Сердце Горностая",
-      "registration_checked_at": "2026-12-12T09:00:20.962757+00:00"
+      "registration_checked_at": "2026-12-12T09:27:11.270893+00:00"
     },
     "115": {
       "name": "Три вершины"
@@ -1560,8 +1582,8 @@
     },
     "127": {
       "name": "Большой Енисейский трейл",
-      "prices_checked_at": "2026-12-12T09:00:22.587420+00:00",
-      "registration_checked_at": "2026-12-12T09:00:22.587420+00:00"
+      "prices_checked_at": "2026-12-12T09:27:14.029375+00:00",
+      "registration_checked_at": "2026-12-12T09:27:14.029375+00:00"
     },
     "132": {
       "name": "Закатная миля"
@@ -1574,45 +1596,45 @@
     },
     "151": {
       "name": "MANSTAR Воронеж 2027",
-      "prices_checked_at": "2026-12-12T09:00:29.783540+00:00",
-      "registration_checked_at": "2026-12-12T09:00:29.783540+00:00"
+      "prices_checked_at": "2026-12-12T09:27:22.887528+00:00",
+      "registration_checked_at": "2026-12-12T09:27:22.887528+00:00"
     },
     "152": {
       "name": "IRONLADY Воронеж 2027",
-      "prices_checked_at": "2026-12-12T09:00:29.641086+00:00",
-      "registration_checked_at": "2026-12-12T09:00:29.641086+00:00"
+      "prices_checked_at": "2026-12-12T09:27:22.748079+00:00",
+      "registration_checked_at": "2026-12-12T09:27:22.748079+00:00"
     },
     "153": {
       "name": "MANSTAR Нижний Новгород 2027",
-      "prices_checked_at": "2026-12-12T09:00:29.535355+00:00",
-      "registration_checked_at": "2026-12-12T09:00:29.535355+00:00"
+      "prices_checked_at": "2026-12-12T09:27:24.219515+00:00",
+      "registration_checked_at": "2026-12-12T09:27:24.219515+00:00"
     },
     "161": {
       "name": "IRONLADY НИЖНИЙ НОВГОРОД 2027",
-      "prices_checked_at": "2026-12-12T09:00:31.533597+00:00",
-      "registration_checked_at": "2026-12-12T09:00:31.533597+00:00"
+      "prices_checked_at": "2026-12-12T09:27:24.139908+00:00",
+      "registration_checked_at": "2026-12-12T09:27:24.139908+00:00"
     },
     "162": {
       "name": "MANSTAR ЗАВИДОВО 2027",
-      "prices_checked_at": "2026-12-12T09:00:31.618082+00:00",
-      "registration_checked_at": "2026-12-12T09:00:31.618082+00:00"
+      "prices_checked_at": "2026-12-12T09:27:25.780833+00:00",
+      "registration_checked_at": "2026-12-12T09:27:25.780833+00:00"
     },
     "163": {
       "name": "IRONLADY ЗАВИДОВО 2027",
-      "prices_checked_at": "2026-12-12T09:00:32.221867+00:00",
-      "registration_checked_at": "2026-12-12T09:00:32.221867+00:00"
+      "prices_checked_at": "2026-12-12T09:27:25.924751+00:00",
+      "registration_checked_at": "2026-12-12T09:27:25.924751+00:00"
     },
     "170": {
       "name": "НОВОГОДНИЙ ЗАБЕГ",
-      "registration_checked_at": "2026-12-12T09:00:23.134762+00:00"
+      "registration_checked_at": "2026-12-12T09:27:15.634726+00:00"
     },
     "176": {
       "name": "ДЕВОЧКИ БЕГУТ",
-      "registration_checked_at": "2026-12-12T09:00:23.244899+00:00"
+      "registration_checked_at": "2026-12-12T09:27:15.775737+00:00"
     },
     "177": {
       "name": "ДЕВОЧКИ СНОВА БЕГУТ",
-      "registration_checked_at": "2026-12-12T09:00:24.158789+00:00"
+      "registration_checked_at": "2026-12-12T09:27:16.032438+00:00"
     },
     "180": {
       "name": "MANSTAR СИРИУС 2027",
@@ -1626,78 +1648,78 @@
     },
     "182": {
       "name": "СИЛИНО МАРАФОН (ЗЕЛЕНОГРАД)",
-      "registration_checked_at": "2026-12-12T09:00:24.173287+00:00"
+      "registration_checked_at": "2026-12-12T09:27:16.593139+00:00"
     },
     "183": {
       "name": "ВОСТОЧНЫЙ МАРАФОН",
-      "registration_checked_at": "2026-12-12T09:00:24.209756+00:00"
+      "registration_checked_at": "2026-12-12T09:27:16.865528+00:00"
     },
     "184": {
       "name": "КРЮКОВО МАРАФОН (ЗЕЛЕНОГРАД)",
-      "registration_checked_at": "2026-12-12T09:00:24.322340+00:00"
+      "registration_checked_at": "2026-12-12T09:27:16.978027+00:00"
     },
     "185": {
       "name": "МАТУШКИНО МАРАФОН (ЗЕЛЕНОГРАД)",
-      "registration_checked_at": "2026-12-12T09:00:25.301049+00:00"
+      "registration_checked_at": "2026-12-12T09:27:17.514804+00:00"
     },
     "186": {
       "name": "САВЁЛКИ МАРАФОН (ЗЕЛЕНОГРАД)",
-      "registration_checked_at": "2026-12-12T09:00:25.277195+00:00"
+      "registration_checked_at": "2026-12-12T09:27:17.776706+00:00"
     },
     "187": {
       "name": "СТАРОЕ КРЮКОВО МАРАФОН (ЗЕЛЕНОГРАД)",
-      "registration_checked_at": "2026-12-12T09:00:25.302496+00:00"
+      "registration_checked_at": "2026-12-12T09:27:17.914802+00:00"
     },
     "188": {
       "name": "КРЫЛАТСКОЕ МАРАФОН",
-      "registration_checked_at": "2026-12-12T09:00:25.423940+00:00"
+      "registration_checked_at": "2026-12-12T09:27:18.478619+00:00"
     },
     "189": {
       "name": "АЭРОПОРТ МАРАФОН",
-      "registration_checked_at": "2026-12-12T09:00:26.354348+00:00"
+      "registration_checked_at": "2026-12-12T09:27:18.898257+00:00"
     },
     "190": {
       "name": "ФИЛЁВСКИЙ ПАРК МАРАФОН",
-      "registration_checked_at": "2026-12-12T09:00:26.440007+00:00"
+      "registration_checked_at": "2026-12-12T09:27:18.875014+00:00"
     },
     "191": {
       "name": "АЛЕКСЕЕВСКИЙ МАРАФОН",
-      "registration_checked_at": "2026-12-12T09:00:26.406254+00:00"
+      "registration_checked_at": "2026-12-12T09:27:19.381233+00:00"
     },
     "155": {
       "name": "Рождественский забег «А побегать?»",
-      "registration_checked_at": "2026-12-12T09:00:21.604449+00:00"
+      "registration_checked_at": "2026-12-12T09:27:14.671418+00:00"
     },
     "157": {
       "name": "Восточный гороскоп — Год Козы",
-      "registration_checked_at": "2026-12-12T09:00:23.068270+00:00"
+      "registration_checked_at": "2026-12-12T09:27:14.705846+00:00"
     },
     "158": {
       "name": "День святого Валентина «А побегать?»",
-      "registration_checked_at": "2026-12-12T09:00:23.059215+00:00"
+      "registration_checked_at": "2026-12-12T09:27:14.938090+00:00"
     },
     "192": {
       "name": "125 районов-марафонов — Южное Тушино",
-      "registration_checked_at": "2026-12-12T09:00:26.510105+00:00"
+      "registration_checked_at": "2026-12-12T09:27:19.875455+00:00"
     },
     "193": {
       "name": "125 районов-марафонов — Капотня",
-      "registration_checked_at": "2026-12-12T09:00:27.482763+00:00"
+      "registration_checked_at": "2026-12-12T09:27:19.852079+00:00"
     },
     "194": {
       "name": "125 районов-марафонов — Якиманка",
-      "registration_checked_at": "2026-12-12T09:00:27.525581+00:00"
+      "registration_checked_at": "2026-12-12T09:27:20.328323+00:00"
     },
     "195": {
       "name": "125 районов-марафонов — Раменки",
-      "registration_checked_at": "2026-12-12T09:00:27.549066+00:00"
+      "registration_checked_at": "2026-12-12T09:27:20.836835+00:00"
     },
     "196": {
       "name": "125 районов-марафонов — Ярославский",
-      "registration_checked_at": "2026-12-12T09:00:27.600326+00:00"
+      "registration_checked_at": "2026-12-12T09:27:20.849072+00:00"
     }
   },
-  "checked_at": "2026-12-12T09:02:19.289232+00:00",
+  "checked_at": "2026-12-12T09:29:49.432509+00:00",
   "alerts": [],
   "total_tier_a": 116,
   "fresh_prices_and_registration": 57,
@@ -2046,7 +2068,11 @@
       ],
       "price_reader": true,
       "registration_reader": true,
-      "missing_price_ids": []
+      "missing_price_ids": [
+        1,
+        2,
+        3
+      ]
     },
     {
       "race_id": 68,
