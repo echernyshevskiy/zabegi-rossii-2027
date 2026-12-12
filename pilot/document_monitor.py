@@ -383,12 +383,21 @@ def update(report,baselines,previous,decisions,*,loader=download):
                             if document_key(r['url'])==key]
             info=inspect(url,hosts,aliases,loader,include_text=True)
             text=info.pop('_text',None);pages=info.pop('_page_starts',[])
-            if text and info['validation']=='identity_unconfirmed':
+            if text and info['validation'] in ('identity_unconfirmed', 'season_unconfirmed'):
                 pinned=[r for r in identity_rules if r['sha256']==info.get('sha256')]
                 if len(pinned)==1:
-                    info.update(validate(text,[compact(pinned[0]['alias'])]))
-                    info['identity_reviewed']=info['validation']=='valid'
-                    if info['identity_reviewed']:info.pop('reason',None)
+                    rule=pinned[0]
+                    excerpt=rule.get('excerpt')
+                    if excerpt and ' '.join(excerpt.split()) in ' '.join(text.split()):
+                        identity=validate(excerpt,[compact(rule['alias'])])
+                        if identity['validation']=='valid':
+                            info.update(identity,identity_reviewed=True)
+                            # The reviewed excerpt confirms identity and season only.
+                            text=None
+                    elif not excerpt and info['validation']=='identity_unconfirmed':
+                        info.update(validate(text,[compact(rule['alias'])]))
+                        info['identity_reviewed']=info['validation']=='valid'
+                    if info.get('identity_reviewed'):info.pop('reason',None)
             if text and info['validation']=='valid':
                 from pilot.document_facts import extract as extract_facts
                 info['facts']=extract_facts(text,batches[rid]['race'])

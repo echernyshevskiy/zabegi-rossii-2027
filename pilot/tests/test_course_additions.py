@@ -136,6 +136,31 @@ class CourseAdditionTests(TestCase):
         self.assertEqual([f['field'] for f in fields],['regulation_revision'])
         self.assertEqual(fields[0]['decision'],'candidate')
 
+    def test_two_reviewed_additions_can_be_confirmed_from_one_document_without_a_guessed_clock(self):
+        first = deepcopy(self.slot)
+        second = dict(first, id=4, km=3, name='Личный забег 3 км')
+        second.pop('time')
+        document = deepcopy(self.document)
+        document['additions'] = [
+            dict(slot=first, evidence='Проверена первая дистанция'),
+            dict(slot=second, evidence='Проверена вторая дистанция'),
+        ]
+        r = self.report()
+        r['sources'][1]['fields'].append(dict(make_field(
+            'course_addition', second, None, 'Из положения', second['name']),
+            decision='candidate', slot_id=second['id']))
+        with patch.dict(SOURCE_REGISTRY, regulations={**SOURCE_REGISTRY['regulations'], '37': document}):
+            before = {37: deepcopy(self.race)}
+            after = deepcopy(before)
+            after[37]['slots'].extend([first, second])
+            changes = changed_fields(before, after)
+            self.assertEqual(additions.confirm(r, self.race, second)[0]['document_edition'], document['sha256'])
+            with patch('pilot.autopilot_validation.selected', return_value={'new': {'id': 4, 'km': 3}}):
+                self.assertEqual(validate(r, changes, self.baselines)[0], [])
+            after[37]['slots'].remove(first)
+            with self.assertRaises(ValueError):
+                changed_fields(before, after)
+
     def test_registry_cannot_delete_reuse_or_modify_unrelated_course_ids(self):
         old=dict(version=1,races={'37':[1,2],'70':[1]})
         expected=dict(version=1,races={'37':[1,2,3],'70':[1]})
