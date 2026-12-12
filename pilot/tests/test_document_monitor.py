@@ -485,6 +485,23 @@ class DocumentControls(TestCase):
                 info=self.run_monitor(self.report())['races']['900']['latest'][self.url]
                 self.assertEqual(info['validation'],'identity_unconfirmed')
 
+    def test_pinned_excerpt_resolves_conflicting_years_only_in_the_reviewed_edition(self):
+        from hashlib import sha256
+        from pilot.check_sources import SOURCE_REGISTRY
+        excerpt=('Общие положения. Забег «Зимний кубок» состоится 5 января 2027 года. '
+                 'Правила участия в забеге и порядок допуска спортсменов к старту.')
+        raw=('Положение о забеге «Зимний кубок» 2026 года. '+excerpt).encode()
+        rule=dict(url=self.url,sha256=sha256(raw).hexdigest(),alias='Зимний кубок',excerpt=excerpt)
+        cases=[(raw,rule,True),(raw+b' updated',rule,False),(raw,dict(rule,excerpt=excerpt+' Other'),False)]
+        for content,identity,reviewed in cases:
+            with self.subTest(reviewed=reviewed,identity=identity):
+                self.responses[self.url]=content
+                with patch.dict(SOURCE_REGISTRY,document_identity={'900':{'documents':[identity]}}):
+                    info=self.run_monitor(self.report())['races']['900']['latest'][self.url]
+                self.assertEqual(info.get('identity_reviewed',False),reviewed)
+                self.assertEqual(info['validation']=='valid',reviewed)
+                self.assertNotIn('facts',info)
+
     def test_reviewed_christmas_document_has_scoped_identity_not_a_series_wide_alias(self):
         from pilot.check_sources import SOURCE_REGISTRY,load_baselines
         from pilot.document_monitor import aliases_for

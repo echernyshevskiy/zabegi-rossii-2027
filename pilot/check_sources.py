@@ -1507,16 +1507,8 @@ def parse_reviewed_regulation(data, baseline, *, document):
         if len(slots)==1 and known is None and fact['field']=='slot_start':
             fields[-1]['decision']='candidate'
     if document.get('additions'):
-        from pilot.course_additions import proposals, verify_slot, same
-        for slot, _, proof in proposals(baseline['id']):
-            old = next((s for s in baseline['slots'] if s['id'] == slot['id']), None)
-            if old is None:
-                try:
-                    verify_slot(baseline['id'], slot, baseline)
-                except ValueError:
-                    continue
-            elif not same(old, slot):
-                continue
+        from pilot.course_additions import reviewed_sequence
+        for slot, _, proof, old in reviewed_sequence(baseline):
             fields.append(dict(make_field('course_addition', slot, old, proof, slot['name']),
                                decision='candidate' if old is None else 'unchanged',
                                slot_id=slot['id'], slot_code=f"course-{slot['id']}", slot_km=slot['km']))

@@ -88,7 +88,10 @@ def normalize(report,races,registry,documents=None,*,include_confirmed=False):
                 proof['explicit']=bool(f.get('explicit') or explicit_status(result,f) or result['source'].startswith('official-'))
             if field=='slot_start':
                 rules=registry.get('service_times',{}).get(str(race['id']),{})
-                proof['service']=(isinstance(f['observed'],str) and f['observed'].endswith(' 00:00')) or f['observed'] in rules.get('values',[]) or len(f.get('shared_start_ids',[]))>1
+                platform_placeholder = (f['observed'] in rules.get('values', [])
+                                        and not (auxiliary and rules.get('platform_only') is True))
+                proof['service'] = (isinstance(f['observed'], str) and f['observed'].endswith(' 00:00')
+                                    or platform_placeholder or len(f.get('shared_start_ids', [])) > 1)
             group=groups.setdefault(key,dict(policy_version=2,race=result['race'],race_id=race['id'],field=field,
                 start=race['dates'][0],end=race['dates'][1],slot_id=sid,binding_verified=slot is not None,
                 subject=f.get('subject','event'),old=old,evidence=[]))
