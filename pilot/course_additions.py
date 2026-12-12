@@ -41,8 +41,10 @@ def verify_slot(race_id, slot, race, day=None):
     ids = [s['id'] for s in race['slots']]
     if slot['id'] != max(ids, default=0) + 1 or slot['id'] in ids:
         raise ValueError('Новой дистанции нужен следующий свободный постоянный номер')
-    stamp = datetime.strptime(slot['date']+' '+slot['time'], '%Y-%m-%d %H:%M')
-    if stamp.year != 2027 or not race['dates'][0] <= slot['date'] <= race['dates'][1]:
+    day_of_course = date.fromisoformat(slot['date'])
+    if 'time' in slot:
+        datetime.strptime(slot['date'] + ' ' + slot['time'], '%Y-%m-%d %H:%M')
+    if day_of_course.year != 2027 or not race['dates'][0] <= slot['date'] <= race['dates'][1]:
         raise ValueError('Дата новой дистанции вне программы')
     if type(slot['km']) not in (int, float) or not 0 < slot['km'] <= 1000:
         raise ValueError('Неверная длина новой дистанции')
@@ -53,14 +55,35 @@ def verify_slot(race_id, slot, race, day=None):
     return candidates[0][1]
 
 
+def reviewed_sequence(race, day=None):
+    """Read exact proposals in ID order without making them catalogue entries."""
+    context = dict(race, slots=list(race['slots']))
+    for slot, document, evidence in sorted(proposals(race['id'], day), key=lambda entry: entry[0]['id']):
+        existing = next((s for s in context['slots'] if s['id'] == slot['id']), None)
+        if existing is not None:
+            if same(existing, slot):
+                yield slot, document, evidence, existing
+            continue
+        try:
+            verify_slot(race['id'], slot, context, day)
+        except ValueError:
+            continue
+        context['slots'].append(slot)
+        yield slot, document, evidence, None
+
+
 def confirm(report, race, slot):
-    """A complete current PDF and its current platform link must both match."""
+    """A complete current regulation and its current platform link must both match."""
     from pilot.check_sources import configured_sources
     from pilot.auto_apply import moscow_day
     day = report.get('day')
     if not day:
         raise ValueError('Нет дня свежей проверки новой дистанции')
-    document = verify_slot(race['id'], slot, race, day)
+    documents = [document for candidate, document, _, previous in reviewed_sequence(race, day)
+                 if previous is None and same(candidate, slot)]
+    if len(documents) != 1:
+        raise ValueError('Новая дистанция не совпадает с проверенным предложением main')
+    document = documents[0]
     definitions = {s.key: s for s in configured_sources({race['name']: race})}
     key = 'regulation-'+str(race['id'])
     definition = definitions.get(key)
