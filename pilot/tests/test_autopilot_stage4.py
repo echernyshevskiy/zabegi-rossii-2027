@@ -110,6 +110,21 @@ class Publication(unittest.TestCase):
         with patch('pilot.check_sources.configured_sources',return_value=sources()):
             return autopilot.normalize(r,base(),{},include_confirmed=True)[0]
 
+    def test_platform_placeholder_does_not_disqualify_a_verified_document_time(self):
+        r = report()
+        monitor(r)
+        value = '2027-05-01 10:15'
+        r['sources'][0]['fields'].append(dict(
+            make_field('slot_start', value, '2027-05-01 09:00', 'Общие часы площадки'),
+            slot_id=1, slot_km=10))
+        registry = {'service_times': {'900': {'values': [value]}}}
+        with patch('pilot.check_sources.configured_sources', return_value=sources()):
+            changes, _ = autopilot.normalize(r, base(), registry, include_confirmed=True)
+        start = next(change for change in changes if change['field'] == 'slot_start')
+        self.assertEqual(start['new'], value)
+        self.assertEqual(start['selected']['rank'], 3)
+        self.assertTrue(next(e for e in start['evidence'] if e['source'] == 'myrace-900')['service'])
+
     def test_current_primary_link_and_matching_date_allow_auxiliary_time_and_limit(self):
         r=report();monitor(r)
         changes=self.normalize(r);preview=autopilot.classify(changes,day=r['day'],auto_apply='on')

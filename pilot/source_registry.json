@@ -1824,6 +1824,212 @@
     "пятигорска": "пятигорск"
   },
   "regulations": {
+    "154": {
+      "url": "https://reg.russiarunning.com/file/51b0be32-3184-4920-94d8-7c7c57983ed5/88%20%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B5%20%D0%9F%D1%80%D1%83%D0%B4%D1%8B%2006.01.2027%20rr.pdf/download",
+      "sha256": "82d2300135d9faf24c7128c9d74bdd5db59d4367d2ef4ac5038fa87f43cb4963",
+      "media_type": "application/pdf",
+      "reviewed_on": "2026-12-12",
+      "dates": [
+        "2027-01-06",
+        "2027-01-06"
+      ],
+      "facts": [
+        {
+          "field": "slot_start",
+          "slot": "course-1",
+          "slot_id": 1,
+          "km": 0.5,
+          "value": "2027-01-06 09:30"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-2",
+          "slot_id": 2,
+          "km": 1,
+          "value": "2027-01-06 09:30"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-3",
+          "slot_id": 3,
+          "km": 1.609,
+          "value": "2027-01-06 09:30"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-4",
+          "slot_id": 4,
+          "km": 2,
+          "value": "2027-01-06 09:30"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-5",
+          "slot_id": 5,
+          "km": 3,
+          "value": "2027-01-06 09:30"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-6",
+          "slot_id": 6,
+          "km": 3.218,
+          "value": "2027-01-06 09:30"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-7",
+          "slot_id": 7,
+          "km": 5,
+          "value": "2027-01-06 10:00"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-8",
+          "slot_id": 8,
+          "km": 10,
+          "value": "2027-01-06 10:00"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-9",
+          "slot_id": 9,
+          "km": 15,
+          "value": "2027-01-06 10:00"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-10",
+          "slot_id": 10,
+          "km": 21.1,
+          "value": "2027-01-06 10:00"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-11",
+          "slot_id": 11,
+          "km": 30,
+          "value": "2027-01-06 10:00"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-12",
+          "slot_id": 12,
+          "km": 42.195,
+          "value": "2027-01-06 10:00"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-13",
+          "slot_id": 13,
+          "km": 50,
+          "value": "2027-01-06 10:00"
+        }
+      ]
+    },
+    "156": {
+      "url": "https://reg.russiarunning.com/file/ba324824-e588-4805-b4cd-7bcef704ef88/181%20%D0%B1%D0%B8%D1%82%D1%86%D0%B5%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BF%D1%80%D1%8F%D0%BC%D0%B0%D1%8F%2010.01.2027%20rr.pdf/download",
+      "sha256": "6f1a872df807b5cdd50167cd9f0996716846731752d8b152e85b9e04856d4ff0",
+      "media_type": "application/pdf",
+      "reviewed_on": "2026-12-12",
+      "dates": [
+        "2027-01-10",
+        "2027-01-10"
+      ],
+      "facts": [
+        {
+          "field": "slot_start",
+          "slot": "course-1",
+          "slot_id": 1,
+          "km": 0.5,
+          "value": "2027-01-10 09:30"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-2",
+          "slot_id": 2,
+          "km": 1,
+          "value": "2027-01-10 09:30"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-3",
+          "slot_id": 3,
+          "km": 1.609,
+          "value": "2027-01-10 09:30"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-4",
+          "slot_id": 4,
+          "km": 2,
+          "value": "2027-01-10 09:30"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-5",
+          "slot_id": 5,
+          "km": 3,
+          "value": "2027-01-10 09:30"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-6",
+          "slot_id": 6,
+          "km": 3.218,
+          "value": "2027-01-10 09:30"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-7",
+          "slot_id": 7,
+          "km": 5,
+          "value": "2027-01-10 10:00"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-8",
+          "slot_id": 8,
+          "km": 10,
+          "value": "2027-01-10 10:00"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-9",
+          "slot_id": 9,
+          "km": 15,
+          "value": "2027-01-10 10:00"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-10",
+          "slot_id": 10,
+          "km": 21.1,
+          "value": "2027-01-10 10:00"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-11",
+          "slot_id": 11,
+          "km": 30,
+          "value": "2027-01-10 10:00"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-12",
+          "slot_id": 12,
+          "km": 42.195,
+          "value": "2027-01-10 10:00"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-13",
+          "slot_id": 13,
+          "km": 50,
+          "value": "2027-01-10 10:00"
+        }
+      ]
+    },
     "107": {
       "url": "https://reg.russiarunning.com/file/6a53c27d-2cd0-4bf9-b231-778274a22b5b/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A7%D0%B5%D0%BB%D1%8F%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027%20%D1%81.pdf/download",
       "sha256": "db67e7a773ff5e20a07ba20039f28a4bf2eca624a5936bbd387bfba8d0d8fd85",
@@ -2385,6 +2591,18 @@
     }
   },
   "service_times": {
+    "154": {
+      "values": [
+        "2027-01-06 10:00"
+      ],
+      "reason": "Общее значение API для всех билетов. Первые и повторные старты отдельных дистанций указаны в п. 2.1.1 положения."
+    },
+    "156": {
+      "values": [
+        "2027-01-10 10:00"
+      ],
+      "reason": "Общее значение API для всех билетов. Первые и повторные старты отдельных дистанций указаны в п. 2.1.1 положения."
+    },
     "56": {
       "values": [
         "2027-09-05 08:00"
