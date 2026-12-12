@@ -104,6 +104,15 @@ def definitions(report, baselines):
             for r in report.get('document_facts',[]) if r.get('race') in baselines]
 
 
+def reviewed(result, registry, race):
+    """Положение сверено человеком: запись в реестре, та же ссылка и тот же файл до байта."""
+    rid = str(race.get('id'))
+    document = registry.get('regulations', {}).get(rid)
+    return bool(document and result['source'] == 'regulation-'+rid and result['url'] == document['url']
+                and result.get('document_edition') == result.get('sha256') == document['sha256']
+                and result.get('regulation_current') is not False)
+
+
 def support(result, report, registry, race):
     """Do not trust a bare document_verified flag supplied by a result."""
     from pilot.autopilot import source_rank
@@ -111,7 +120,7 @@ def support(result, report, registry, race):
     from pilot.document_monitor import document_key
     from pilot.check_sources import configured_sources,load_baselines
     if report.get('input') != 'live' or result.get('error') or not result.get('document_edition'): return False
-    if result.get('reused') or result.get('document_validation') != 'valid': return False
+    if result.get('reused') or not (result.get('document_validation') == 'valid' or reviewed(result, registry, race)): return False
     doc_dates = [f['observed'] for f in result.get('fields',[]) if f['field']=='date_range' and f.get('decision')!='review']
     if doc_dates != [race['dates']]: return False
     source_race=dict(load_baselines().get(result['race'],{}),**race) if 'links' not in race else race

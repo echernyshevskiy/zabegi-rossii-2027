@@ -30,6 +30,14 @@ def catalogue(text,details):
     return rows
 
 
+def service_hour(rid,sid,value):
+    """Общее время площадки, которое реестр main признаёт служебным, а положение не подтверждает."""
+    rule=SOURCE_REGISTRY['service_times'].get(str(rid),{})
+    if value not in rule.get('values',[]) or 'slots' in rule:return False
+    facts=reviewed_regulations().get(str(rid),{}).get('facts',[])
+    return not any(f['field']=='slot_start' and f.get('slot_id') in (None,sid) and f['value']==value for f in facts)
+
+
 def start(slot,day):
     return f"{slot.get('date',day)} {slot['time']}" if slot.get('time') else None
 
@@ -73,7 +81,7 @@ def changed_fields(before,after):
                     if field=='slot_start' and old['dates']!=new['dates'] and slot.get('time')==target.get('time'):continue
                     pairs.append((field,sid,a,b))
         for field,sid,a,b in pairs:
-            if b is None:raise ValueError(f'{rid}/{sid}: удаление {field} не подтверждается отсутствием ответа источника')
+            if b is None and not (field=='slot_start' and service_hour(rid,sid,a)):raise ValueError(f'{rid}/{sid}: удаление {field} не подтверждается отсутствием ответа источника')
             if field=='km' and (type(b) not in (int,float) or not 0<b<=1000):raise ValueError('Invalid course length')
             if field=='time_limit_min' and (type(b) is not int or not 0<b<=43200):raise ValueError('Invalid duration')
             if field=='date_range':
@@ -81,7 +89,7 @@ def changed_fields(before,after):
                     days=[datetime.strptime(v,'%Y-%m-%d').date() for v in b]
                     if any(d.year!=2027 for d in days) or days[0]>days[1]:raise ValueError()
                 except (ValueError,TypeError):raise ValueError('Invalid event dates')
-            if field=='slot_start':
+            if field=='slot_start' and b is not None:
                 try:
                     value=datetime.strptime(b,'%Y-%m-%d %H:%M')
                     if value.year!=2027 or not new['dates'][0]<=b[:10]<=new['dates'][1]:raise ValueError()
@@ -122,6 +130,12 @@ def validate(report,changes,baselines):
         race=byid.get(change['race_id']);field=change['field'];sid=change['slot_id']
         if not race:
             failures.append(dict(change,reason='Старт отсутствует в доверенной базе main'));continue
+        if field=='slot_start' and change['new'] is None:
+            slot=next((s for s in race['slots'] if s['id']==sid),None)
+            if slot is None or start(slot,race['dates'][0])!=change['old'] or not service_hour(race['id'],sid,change['old']):
+                failures.append(dict(change,reason='Убрать можно только служебное время площадки из реестра main'))
+            else:evidence.append(dict(change,service_hour=SOURCE_REGISTRY['service_times'][str(race['id'])]['reason']))
+            continue
         from pilot.autopilot_validation import selected
         choice=selected(report,baselines,race['name'],field,sid=sid)
         if choice is not None:
@@ -179,7 +193,10 @@ def collect(changes,baselines):
     from pilot.autopilot import source_rank
     all_sources=list(configured_sources(baselines))
     def needs_document(s):
-        return any(c['race_id']==selected_bases[s.race]['id'] and not any(other.race==s.race and source_rank(other.key,other.url,SOURCE_REGISTRY)==1 and claims(other,c,selected_bases[s.race]) for other in all_sources) for c in changes)
+        # Служебные часы площадки ничего не подтверждают: тогда нужно положение, сверенное человеком.
+        def claimed(other,c):
+            return claims(other,c,selected_bases[s.race]) and not (c['field']=='slot_start' and str(c['race_id']) in SOURCE_REGISTRY['service_times'])
+        return any(c['race_id']==selected_bases[s.race]['id'] and not any(other.race==s.race and source_rank(other.key,other.url,SOURCE_REGISTRY)==1 and claimed(other,c) for other in all_sources) for c in changes)
     selected=[s for s in all_sources if s.race in selected_bases and (source_rank(s.key,s.url,SOURCE_REGISTRY)!=3 or needs_document(s))]
     groups={}
     for source in selected:groups.setdefault((source.url,source.media_type),[]).append(source)
@@ -199,7 +216,7 @@ def collect(changes,baselines):
             document_ids.add(race['id'])
     from pilot.autopilot_validation import confirms
     for c in changes:
-        if c['field'] in ('slot_start','time_limit_min'):
+        if c['field'] in ('slot_start','time_limit_min') and c['new'] is not None:
             name=next(n for n,r in selected_bases.items() if r['id']==c['race_id'])
             race=selected_bases[name]
             linked=bool(race.get('regulation_url')) or any(f['field']=='regulation_links' and f.get('observed') for r in results if r.get('race')==name for f in r.get('fields',[]))
