@@ -22,7 +22,7 @@ class InventoryChecks(unittest.TestCase):
         self.source=Source('test','Example','https://example.org/race','application/json',None,('course_inventory',))
 
     def run_update(self,rows,previous=None,decisions=None,day=7,error=None,schema=1):
-        result=dict(source='test',race='Example',url=self.source.url,checked_at=f'2026-12-{day:02d}T09:00:00Z',
+        result=dict(source=self.source.key,race='Example',url=self.source.url,checked_at=f'2026-12-{day:02d}T09:00:00Z',
                     fields=[dict(make_field('course_inventory',rows,None,'inventory'),scope='running_courses',tracked_ids=[1,2],schema=schema)])
         if error:result['error']=error
         with patch('pilot.course_inventory.configured_sources',return_value=[self.source]):
@@ -33,6 +33,30 @@ class InventoryChecks(unittest.TestCase):
         state,changes=self.run_update(self.rows)
         self.assertFalse(changes)
         self.assertEqual(len(state['sources']['test']['latest']),2)
+
+    def test_admitted_native_codes_resolve_inventory_without_hiding_new_courses(self):
+        key = 'russiarunning-commerce-900'
+        self.source = Source(key, 'Example', 'https://example.org/race', 'application/json',
+                             None, ('course_inventory',))
+        rows = [dict(course('short', 5, 'Short'), audience='unknown'),
+                dict(course('long', 10, 'Long'), audience='unknown')]
+        previous, questions = self.run_update(rows)
+        self.assertTrue(questions)
+        for slot, row in zip(self.race['slots'], rows):
+            slot['sourceBinding'] = dict(source='new-race-900', url=self.source.url, code=row['code'])
+
+        state, questions = self.run_update(rows, previous, day=8)
+        self.assertEqual(questions[0]['observed'], {})
+        self.assertEqual(questions[0]['subject'], f"inventory:{key}:{fingerprint(previous['sources'][key]['reference'])[:12]}")
+        self.assertEqual(state['sources'][key]['reference'], previous['sources'][key]['reference'])
+
+        new_course = course('new-code', 5, 'Short')
+        _, questions = self.run_update(rows + [new_course], state, day=9)
+        self.assertEqual(questions[0]['observed']['catalogue_gaps']['unlisted_courses'], [new_course])
+
+        self.race['slots'][0]['sourceBinding']['url'] = 'https://example.org/another-race'
+        _, questions = self.run_update(rows, previous, day=9)
+        self.assertEqual(questions[0]['observed']['catalogue_gaps']['unlisted_courses'], [rows[0]])
 
     def test_add_remove_length_and_child_changes_are_one_persistent_batch(self):
         first,_=self.run_update(self.rows)
