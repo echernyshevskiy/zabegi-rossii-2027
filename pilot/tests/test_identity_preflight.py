@@ -117,6 +117,36 @@ class ActualDiffPreflight(unittest.TestCase):
         self.assertEqual(accepted,[good]);self.assertEqual(len(refused),1)
         self.assertIn('Фактический патч',refused[0]['reason'])
 
+    def batch(self):
+        b=load_baselines();name=next(n for n,r in b.items() if r['id']==12);slots=b[name]['slots']
+        fields=[dict(field='price_rub',subject='course',slot_id=s['id'],slot_km=s['km'],observed=1234+s['id'],baseline=s.get('price'),decision='candidate',explicit=True) for s in slots]
+        report=dict(day=DAY,input='live',status='complete',sources=[dict(source='official-commerce-contract',race=name,url='https://example.org/event',checked_at=DAY+'T12:00:00+03:00',fields=fields)])
+        changes,_=normalize(report,b,SOURCE_REGISTRY)
+        return b,name,report,[c for c in changes if c['field']=='price_rub']
+
+    def test_one_package_reads_the_report_once_and_decides_as_separate_checks_do(self):
+        # 12.12.2026 ночной прогон не уложился в 18 минут: отчёт разбирался заново для каждой пары правок.
+        from contextlib import nullcontext
+        from pilot import autopilot_validation as validation
+        b,name,report,changes=self.batch();self.assertGreater(len(changes),1)
+        package=[dict(changes[0],new=1),*changes]
+        details=json.loads(Path('work/race_details.json').read_text(encoding='utf-8-sig'));races=Path('work/races.txt').read_text(encoding='utf-8-sig')
+        with patch.object(validation,'shared_choices',lambda *_:nullcontext()):separate=partition(report,package,b,details,races)
+        with patch.object(validation,'normalize',wraps=normalize) as read:shared=partition(report,package,b,details,races)
+        self.assertEqual(shared,separate);self.assertEqual(len(shared[1]),1);self.assertEqual(read.call_count,1)
+
+    def test_shared_reading_ends_with_the_package_and_never_serves_another_report(self):
+        from pilot.autopilot_validation import confirms,selected,shared_choices
+        b,name,report,changes=self.batch();c=changes[0];other=deepcopy(report)
+        other['sources'][0]['fields'][0]['observed']+=1
+        check=lambda r:confirms(r,b,name,'price_rub',c['new'],sid=c['slot_id'])
+        with shared_choices(report,b):
+            self.assertTrue(check(report));self.assertFalse(check(other))
+            selected(report,b,name,'price_rub',sid=c['slot_id'])['new']=0
+            self.assertTrue(check(report))
+        report['sources'][0]['fields'][0]['observed']+=1
+        self.assertFalse(check(report))
+
     def test_failed_new_card_does_not_leave_a_hole_in_the_next_new_race_id(self):
         from pilot.tests.test_new_races import card,ROUTE,RACES
         first=change(card(),2,DAY,ROUTE,DAY+'T12:00:00+03:00')
