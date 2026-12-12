@@ -140,6 +140,8 @@ class BotWorkflowContractTests(TestCase):
         self.assertIn('issues: write', daily)
         self.assertIn('GH_TOKEN: ${{ github.token }}', daily)
         self.assertNotIn('actions/create-github-app-token', daily)
+        # The digest imports the queue and its HTML parser.
+        self.assertLess(daily.index('pip install -r requirements-pilot.txt'), daily.index('pilot.daily_digest publish'))
         for source in self.sources.values():
             self.assertNotIn('permission-issues: write', source)
 

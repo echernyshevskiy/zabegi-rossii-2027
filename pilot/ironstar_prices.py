@@ -9,7 +9,8 @@ def parse(data,baseline,*,event,now=None):
     from pilot.discovery_primary import ironstar
     from pilot.check_sources import make_field,unavailable_field,price_value,MOSCOW
     from pilot.commercial import key,text
-    facts=ironstar(data,dict(url=event['url'],name=event['title'],place=baseline['place']))
+    # The catalogue may spell the place in full; compare with the organizer's own wording at admission.
+    facts=ironstar(data,dict(url=event['url'],name=event['title'],place=baseline.get('source_place') or baseline['place']))
     if facts['dates']!=baseline['dates']:raise ValueError('IRONSTAR date differs from catalogue')
     slots=[s for s in baseline['slots'] if s.get('audience','adult')=='adult']
     if len(slots)!=1 or slots[0]['km']!=5:raise ValueError('IRONSTAR needs one exact adult 5 km course')

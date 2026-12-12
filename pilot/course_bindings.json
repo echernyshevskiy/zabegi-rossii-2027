@@ -1574,6 +1574,18 @@
       },
       "inventory": {}
     },
+    "programme-56": {
+      "race_id": 56,
+      "url": "https://pushkin-run.ru/pushkin-spb-2027",
+      "fields": {
+        "slot_start|5km": {"id":1,"catalogue":{"km":5,"name":null,"date":null,"audience":null}},
+        "slot_start|10km": {"id":2,"catalogue":{"km":10,"name":null,"date":null,"audience":null}},
+        "slot_start|30km": {"id":3,"catalogue":{"km":30,"name":null,"date":null,"audience":null}},
+        "slot_start|42km": {"id":4,"catalogue":{"km":42.2,"name":null,"date":null,"audience":null}},
+        "slot_start|42_elite": {"id":5,"catalogue":{"km":42.2,"name":"Марафон · элитный кластер","date":"2027-09-05","audience":null}}
+      },
+      "inventory": {}
+    },
     "programme-5": {
       "race_id": 5,
       "url": "https://hardadventure.ru/snow2027",

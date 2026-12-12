@@ -4,6 +4,7 @@ import gzip
 import json
 from pathlib import Path
 from unittest import TestCase
+from unittest.mock import patch
 from bs4 import BeautifulSoup
 
 from pilot.check_sources import (
@@ -25,6 +26,13 @@ class DuplicateCourseBindings(TestCase):
         fixtures = Path(__file__).parent / 'fixtures'
         cls.cases = json.loads(gzip.decompress((fixtures / 'duplicate-course-events.json.gz').read_bytes()))
         cls.pdf = gzip.decompress((fixtures / 'petersburg-regulation.pdf.gz').read_bytes())
+
+    def setUp(self):
+        # These cases cover the general shared-hour rule, without race 56's own registered service hour.
+        hours = {rid: rule for rid, rule in SOURCE_REGISTRY['service_times'].items() if rid != '56'}
+        replaced = patch.dict(SOURCE_REGISTRY, service_times=hours)
+        replaced.start()
+        self.addCleanup(replaced.stop)
 
     def fields(self, rid=56, payload=None):
         event = SOURCE_REGISTRY['platform_events'][str(rid)]

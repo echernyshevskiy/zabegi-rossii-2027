@@ -124,6 +124,8 @@ class SourceChecks(unittest.TestCase):
         pages = [Mock(extract_text=Mock(return_value=text)) for text in (first, second)]
         with patch('pilot.check_sources.PdfReader', return_value=Mock(pages=pages)):
             fields = parse_grut_rules(b'%PDF-example', baseline)
+        for page in pages:  # Font-based widths glue the words of the December 2026 edition together.
+            page.extract_text.assert_called_once_with(space_width=200.0)
         facts = {(f['field'], f['subject']): (f['observed'], f['decision']) for f in fields}
         self.assertEqual(facts['date_range', 'event'], (baseline['dates'], 'unchanged'))
         self.assertEqual(facts['slot_start', 'T10'], ('2027-07-25 09:40', 'unchanged'))
