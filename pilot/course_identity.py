@@ -102,7 +102,7 @@ def reviewed_slot(race,field,selector):
     return candidates[0] if len(ids)==1 else None
 
 
-def bind_inventory(field,race):
+def bind_inventory(field,race,*,admitted=False):
     field=deepcopy(field)
     for row in field.get('observed',[]):
         if row.get('catalog_id') is not None or row.get('mapping_changed'):continue
@@ -111,7 +111,12 @@ def bind_inventory(field,race):
             binding=slot.get('sourceBinding',{})
             if race.get('_binding_source') is not None and (binding.get('source')!=race['_binding_source'] or binding.get('url')!=race.get('_binding_url')):continue
             if binding.get('code') not in {v['code'] for v in row.get('variants',[])}:continue
-            if slot['km']==row.get('km') and slot.get('name','')==row.get('name') and slot.get('date',race['dates'][0])==row.get('date') and slot.get('audience','adult')==row.get('audience'):ids.add(slot['id'])
+            audience_matches = slot.get('audience','adult') == row.get('audience') or (
+                admitted and row.get('audience') == 'unknown')
+            if (slot['km']==row.get('km') and slot.get('name','')==row.get('name')
+                    and slot.get('date',race['dates'][0])==row.get('date') and audience_matches
+                    and (not admitted or is_relay_course(slot) == row.get('relay'))):
+                ids.add(slot['id'])
         for entry in adapter_entries(race):
             rule=entry.get('inventory',{}).get(row['code'])
             if not rule:continue

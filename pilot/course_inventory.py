@@ -54,12 +54,19 @@ def update_inventory(report,baselines,previous,decisions):
         reference=original['reference'] if original else records
         subject=f"inventory:{key}:"+(f's{schema}:' if schema!=1 else '')+fingerprint(reference)[:12]
         from pilot.course_identity import bind_inventory
+        comparison_reference = reference
+        if key == f"russiarunning-commerce-{race['id']}":
+            # Autoadmission and commercial inventory read the same native
+            # event. Keep the saved reference and question revision addressable.
+            admission = dict(race, _binding_source=f"new-race-{race['id']}", _binding_url=result['url'])
+            records = bind_inventory(dict(observed=records), admission, admitted=True)['observed']
+            comparison_reference = bind_inventory(dict(observed=reference), admission, admitted=True)['observed']
         records=bind_inventory(dict(observed=records),race)['observed']
         gap=catalogue_gaps(records,race,scope,rows[0].get('tracked_ids',[]))
         signature=fingerprint([{k:s.get(k) for k in ('id','name','km','date','audience','disciplineCode')} for s in race['slots']])
         if original and original.get('dismissed_catalog')==signature and original.get('dismissed_source')==fingerprint(records):
             gap={}
-        changes=compare(reference,records)
+        changes=compare(comparison_reference,records)
         if gap:changes['catalogue_gaps']=gap
         confirmed = deepcopy(changes) if accepted_measurements(changes,reference,records,race,decisions) else None
         if confirmed:
