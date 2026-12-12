@@ -37,6 +37,8 @@ class BeshtauSpringProgrammeTests(TestCase):
 
     def test_platform_clock_conflicts_never_enter_automatic_path(self):
         b,name,raw,doc=self.inputs();registry=deepcopy(SOURCE_REGISTRY);registry['regulations']['10']=doc
+        # Пока человек не признал 08:30 служебным временем, расхождение решает он.
+        registry['service_times'].pop('10',None)
         with patch.dict(SOURCE_REGISTRY,regulations=registry['regulations']):
             source=next(s for s in configured_sources(b) if s.key=='regulation-10')
             f=Future();f.set_result(raw);row=check_source(source,b[name],None,shared=f)
