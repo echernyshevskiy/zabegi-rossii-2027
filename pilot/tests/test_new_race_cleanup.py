@@ -52,6 +52,11 @@ class NameTest(unittest.TestCase):
                 self.assertEqual(race_name(name, place), expected)
                 self.assertEqual(race_name(expected, place), expected, 'повторная очистка ничего не меняет')
 
+    def test_hyphenated_places_keep_both_capitals(self):
+        self.assertEqual(race_name('ФИЛИ-ДАВЫДКОВО МАРАФОН 2027', 'Москва'), 'Фили-Давыдково марафон')
+        self.assertEqual(race_name('ХОРОШЁВО-МНЁВНИКИ МАРАФОН', 'Москва'), 'Хорошёво-Мнёвники марафон')
+        self.assertEqual(race_name('МАРАФОН РОСТОВ-НА-ДОНУ', ''), 'Марафон Ростов-на-Дону')
+
     def test_straight_quotes_become_guillemets(self):
         # Кавычка " в начале поля таблицы стартов читается как разметка CSV и теряется.
         self.assertEqual(organizer_name('"Экстрим трейл групп"'), 'Экстрим трейл групп')
