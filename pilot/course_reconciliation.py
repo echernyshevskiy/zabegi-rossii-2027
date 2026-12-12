@@ -72,13 +72,40 @@ def admitted_course_id(proposed, records, result, race):
     return slot['id'], row
 
 
-def binding_resolution(item, result, race, *, admitted_only=False):
+def reviewed_course_id(proposed, records, race):
+    from pilot.check_sources import COURSE_REVIEWS
+    from pilot.course_identity import slot_by_id
+
+    code = proposed.get('platform_code')
+    observed = [(row, variant) for row in records for variant in row['variants']
+                if variant['code'] == code]
+    if len(observed) != 1:
+        return None
+    row, variant = observed[0]
+    rule = COURSE_REVIEWS.get(str(race['id']), {}).get(row['code'])
+    if not rule or row.get('mapping_changed') or row.get('exclude_from_catalogue') or row.get('catalogue_group'):
+        return None
+    sid = rule['set'].get('catalog_id')
+    slot = slot_by_id(race, sid)
+    if (not slot or row.get('catalog_id') != sid or row.get('review_url') != rule['url']
+            or row.get('reviewed_original') != rule['expected']
+            or row.get('reviewed_conditions', {}) != rule.get('conditions', {})
+            or row.get('raw_km') != proposed.get('km') or row['km'] != slot['km']
+            or row['relay'] != is_relay_course(slot) or row['relay'] != proposed.get('relay')
+            or row['audience'] not in ('unknown', slot.get('audience', 'adult'))
+            or row.get('date') != slot.get('date', race['dates'][0]) or row.get('date') != proposed.get('date')
+            or ' '.join(variant['name'].split()) != ' '.join(proposed.get('name', '').split())):
+        return None
+    return sid, row
+
+
+def binding_resolution(item, result, race, *, explicit_only=False):
     """Require current native proof for a specific permanent course ID."""
     evidence = item.get('observations', [])
     if (len(evidence) != 1 or 'error' in result
             or evidence[0]['source'] != result['source']
             or evidence[0]['url'] != result['url']
-            or timestamp(result['checked_at']) < timestamp(item['last_seen'])):
+            or timestamp(result['checked_at']) < timestamp(evidence[0].get('checked_at', item['last_seen']))):
         return None
     fields = [f for f in result.get('fields', []) if f['field'] == 'course_inventory'
               and f['decision'] == 'observed_only']
@@ -95,13 +122,15 @@ def binding_resolution(item, result, race, *, admitted_only=False):
             or not isinstance(proposed, dict) or evidence[0]['value'] != proposed):
         return None
     admitted = admitted_course_id(proposed, records, result, race)
-    if admitted:
-        sid, row = admitted
-        return dict(status='resolved', resolved_by='admitted-course-code', resolved_course_id=sid,
+    confirmed = admitted or reviewed_course_id(proposed, records, race)
+    if confirmed:
+        sid, row = confirmed
+        return dict(status='resolved', resolved_by='admitted-course-code' if admitted else 'reviewed-course-code',
+                    resolved_course_id=sid,
                     last_seen=result['checked_at'], resolution_evidence=dict(
                         source=result['source'], url=result['url'], checked_at=result['checked_at'],
                         course=deepcopy(row)))
-    if admitted_only or catalogue_gaps(records, race, 'running_courses', tracked):
+    if explicit_only or catalogue_gaps(records, race, 'running_courses', tracked):
         return None
     matches = [r for r in records if r['code'] == proposed.get('platform_code')]
     if len(matches) != 1:

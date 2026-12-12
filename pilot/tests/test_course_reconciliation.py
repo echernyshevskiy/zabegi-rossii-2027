@@ -129,15 +129,41 @@ class CourseReconciliation(TestCase):
         row.update(catalog_id=None)
         row['variants'].append(dict(code='shirt', name='Short + футболка'))
         field['observed'].append(dict(row, code='other', variants=[dict(code='other', name='Other')]))
-        resolution = binding_resolution(item, result, self.race, admitted_only=True)
+        resolution = binding_resolution(item, result, self.race, explicit_only=True)
         self.assertEqual(resolution['resolved_course_id'], 2)
         self.assertEqual(resolution['resolved_by'], 'admitted-course-code')
 
         row['variants'][1]['name'] = 'Short without shirt'
-        self.assertIsNone(binding_resolution(item, result, self.race, admitted_only=True))
+        self.assertIsNone(binding_resolution(item, result, self.race, explicit_only=True))
         row['variants'][1]['name'] = shirt['name']
         shirt['sourceBinding']['url'] = 'https://example.org/other'
-        self.assertIsNone(binding_resolution(item, result, self.race, admitted_only=True))
+        self.assertIsNone(binding_resolution(item, result, self.race, explicit_only=True))
+
+    def test_reviewed_length_closes_only_when_both_sources_confirm_the_same_ticket(self):
+        result = deepcopy(self.result)
+        row = result['fields'][0]['observed'][0]
+        row['raw_km'] = 12
+        original = {k: row[k] for k in ('name', 'raw_km', 'date', 'relay', 'audience', 'variants')}
+        original['km'] = 12
+        rule = dict(url='https://example.org/document.pdf', expected=original, set={'catalog_id': 1, 'km': 11.5})
+        row.update(review_url=rule['url'], reviewed_original=original)
+        alternate = Source('russiarunning-alternate', 'Example', self.source.url,
+                           'application/json', None, ('course_inventory',))
+        second = dict(deepcopy(result), source=alternate.key)
+        item = deepcopy(self.item)
+        item['proposed']['km'] = 12
+        item['observations'].append(dict(item['observations'][0], source=alternate.key))
+        key = '900:course_binding:fixed'
+        previous = dict(version=1, entries={key: item})
+        with patch('pilot.review_queue.configured_sources', return_value=[self.source, alternate]), \
+                patch('pilot.document_schedule.definitions', return_value=[]), \
+                patch('pilot.check_sources.COURSE_REVIEWS', {'900': {'fixed': rule}}):
+            after, _ = update_queue(dict(sources=[result, second]), {'Example': self.race}, previous, {})
+            self.assertEqual(after['entries'][key]['resolved_course_id'], 1)
+            self.assertEqual(after['entries'][key]['resolved_by'], 'reviewed-course-code')
+            second['fields'][0]['observed'][0]['reviewed_original'] = {}
+            incomplete, _ = update_queue(dict(sources=[result, second]), {'Example': self.race}, previous, {})
+            self.assertEqual(incomplete['entries'][key]['status'], 'pending')
 
     def test_absence_error_stale_or_partial_inventory_does_not_close_binding(self):
         for update in (dict(fields=[]), dict(error='timeout'), dict(url='https://example.org/other'),
