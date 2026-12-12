@@ -147,6 +147,16 @@ class ActualDiffPreflight(unittest.TestCase):
         report['sources'][0]['fields'][0]['observed']+=1
         self.assertFalse(check(report))
 
+    def test_shared_platform_hour_does_not_replace_the_programme_start(self):
+        # Балтийский трейл: площадка ставит всем 20:00 (Пижамный забег), положение — 20:30 и 22:15.
+        b=load_baselines();name=next(n for n,r in b.items() if r['id']==38)
+        def proposed(value):
+            fields=[dict(field='slot_start',subject='course',slot_id=s['id'],slot_km=s['km'],observed=value,baseline=None,decision='candidate',explicit=True) for s in b[name]['slots']]
+            report=dict(day=DAY,input='live',status='complete',sources=[dict(source='official-commerce-contract',race=name,url='https://example.org/event',checked_at=DAY+'T12:00:00+03:00',fields=fields)])
+            return [c for c in normalize(report,b,SOURCE_REGISTRY,include_confirmed=True)[0] if c['field']=='slot_start']
+        self.assertEqual(proposed('2027-06-26 20:00'),[])
+        self.assertEqual(len(proposed('2027-06-26 20:40')),len(b[name]['slots']))
+
     def test_failed_new_card_does_not_leave_a_hole_in_the_next_new_race_id(self):
         from pilot.tests.test_new_races import card,ROUTE,RACES
         first=change(card(),2,DAY,ROUTE,DAY+'T12:00:00+03:00')

@@ -20,6 +20,11 @@ def _fold(text):
     return str(text or '').casefold().replace('ё', 'е')
 
 
+def guillemets(text):
+    """Прямые кавычки площадки → «ёлочки»: в таблице стартов " в начале поля ломает чтение строки."""
+    return re.sub(r'(^|[\s(«])"(?=\S)', r'\1«', str(text or '')).replace('"', '»')
+
+
 def _contains(text, phrase):
     """Целое слово или фраза: «Омск» не совпадает с «Томск», «Киров» — с «Кировск»."""
     pattern = r'(?<![0-9a-zа-я-])' + re.escape(_fold(phrase)) + r'(?![0-9a-zа-я-])'
@@ -168,7 +173,7 @@ def _sentence_case(text, proper, brand=False):
 
 def race_name(name, place=''):
     """Название без года сезона, без повтора города в хвосте и без сплошных заглавных."""
-    text = re.sub(r'\s+', ' ', str(name or '')).strip()
+    text = guillemets(re.sub(r'\s+', ' ', str(name or '')).strip())
     original = text
     text = re.sub(r'\s*[-–—]?\s*\b2027\b\s*(?:г\.?|года?)?', ' ', text)
     text = re.sub(r'\s+([,.!?»)])', r'\1', text)
@@ -187,7 +192,7 @@ _LEGAL = r'(?:АНО\s+ДО|АНО|ООО|ОАО|ПАО|ЗАО|АО|НКО|РО�
 
 def organizer_name(name):
     """Неизвестный реестру организатор: без формы собственности и без сплошных заглавных."""
-    text = re.sub(r'\s+', ' ', str(name or '')).strip()
+    text = guillemets(re.sub(r'\s+', ' ', str(name or '')).strip())
     original = text
     text = re.sub(r'^' + _LEGAL + r'\s+', '', text)
     text = re.sub(r'\s+' + _LEGAL + r'$', '', text).strip(' ,')
