@@ -321,6 +321,62 @@ def review_entries(report, baselines, configured, verified_documents, previous=N
     return groups
 
 
+def price_review_observations(observations, day):
+    from pilot.auto_apply import moscow_day
+    from work.price_data import price_day
+
+    today = price_day(day) if day else None
+    for evidence in observations:
+        start, end = evidence.get('valid_from'), evidence.get('valid_through')
+        if start is None and end is None:
+            yield evidence
+            continue
+        as_of = today or moscow_day(evidence['checked_at'])
+        try:
+            first = price_day(start) if start is not None else as_of
+            last = price_day(end) if end is not None else as_of
+            malformed = start is not None and end is not None and first > last
+        except ValueError:
+            malformed = True
+        if malformed:
+            yield dict(evidence, decision='review')
+        elif first <= as_of <= last:
+            yield evidence
+
+
+def retire_legacy_price_questions(entries, groups, checked_prices, decisions):
+    from pilot.field_freshness import timestamp
+
+    def price_fact(evidence):
+        return tuple(evidence.get(k) for k in (
+            'source', 'url', 'slot_id', 'slot_km', 'value', 'valid_from', 'valid_through'))
+
+    facts = {}
+    for key in checked_prices:
+        facts[key] = {price_fact(e): timestamp(e['checked_at']) for e in groups[key]['observations']
+                      if e['decision'] in ('unchanged', 'candidate', 'observed_only')
+                      and type(e['value']) is int}
+    for key, item in list(entries.items()):
+        if (item['field'] != 'price_rub' or item['status'] != 'pending'
+                or not re.fullmatch(r'\d+:price_rub:\d+(?:\.\d+)?', key)
+                or decisions.get(key, {}).get('revision') == item['revision']):
+            continue
+        observations = [e for e in item['observations'] if e['decision'] != 'ignored']
+        if not observations or any(type(e.get('slot_id')) is not int for e in observations):
+            continue
+        successors = set()
+        for evidence in observations:
+            target = f"{item['race_id']}:price_rub:course-{evidence['slot_id']}"
+            seen = facts.get(target, {}).get(price_fact(evidence))
+            if seen is None or seen < timestamp(evidence['checked_at']):
+                break
+            successors.add(target)
+        else:
+            # Distance keys could combine several tickets. Archive their evidence
+            # only after every ticket is represented by a permanent ID.
+            entries[key] = dict(item, status='resolved', superseded_by=sorted(successors))
+
+
 def decide_entry(key, item, old, decisions):
     observations = item['observations']
     highest = max(evidence['rank'] for evidence in observations)
@@ -394,9 +450,15 @@ def update_queue(report, baselines, previous, decisions):
     verified = {int(key) for key, document in reviewed_regulations().items() if revisions.get(key) == document['sha256']}
     groups = review_entries(report, baselines, configured, verified, entries, decisions)
     fresh = set()
+    checked_prices = set()
     unavailable = {result['source'] for result in observations(report) if 'error' in result}
     blocked={r['source']:set(r.get('blocked_fields',[])) for r in report.get('document_schedules',[])}
     for key, item in groups.items():
+        if item['field'] == 'price_rub':
+            current_observations = list(price_review_observations(item['observations'], report.get('day')))
+            if not current_observations:
+                continue
+            item = dict(item, observations=current_observations)
         old = entries.get(key)
         if old is None:
             aliases=[r for alias,r in entries.items() if alias!=key and canonical_key(alias,baselines)==key and {o.get('slot_id') for o in r.get('observations',[]) if o.get('decision')!='ignored'}=={o.get('slot_id') for o in item['observations']} and None not in {o.get('slot_id') for o in r.get('observations',[])}]
@@ -415,17 +477,20 @@ def update_queue(report, baselines, previous, decisions):
         if old and any((evidence['source'] in unavailable or item['field'] in blocked.get(evidence['source'],set())) and evidence['rank'] >= newest_rank
                        for evidence in old['observations']):
             continue
+        if item['field'] == 'price_rub':
+            checked_prices.add(key)
         current = decide_entry(key, item, old, decisions)
         if current:
             entries[key] = current
             fresh.add(key)
             for alias in list(entries):
-                if alias!=key and canonical_key(alias,baselines)==key:
+                if alias!=key and item['field'] != 'price_rub' and canonical_key(alias,baselines)==key:
                     historical=entries[alias]
                     ids={o.get('slot_id') for o in historical.get('observations',[]) if o.get('decision')!='ignored'}
                     sid=(current.get('proposal_evidence') or {}).get('slot_id')
                     if ids=={sid} and sid is not None and historical.get('current')==current.get('current') and historical.get('last_seen','')<=current.get('last_seen',''):
                         entries[alias]=dict(historical,status='resolved',resolved_by=key,identity_migration=True,migration_previous_status=historical['status'])
+    retire_legacy_price_questions(entries, groups, checked_prices, decisions)
     # Retain superseded native records for audit; no decision or old digest is
     # rewritten. A failed source never causes its only surviving record to close.
     for key in list(fresh):
