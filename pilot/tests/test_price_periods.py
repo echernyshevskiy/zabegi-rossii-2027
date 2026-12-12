@@ -4,7 +4,7 @@ from pathlib import Path
 import json
 from unittest import TestCase
 
-from pilot.check_sources import SOURCE_REGISTRY, configured_sources, load_baselines, parse_tariff_schedule
+from pilot.check_sources import SOURCE_REGISTRY, configured_sources, load_baselines, make_field, parse_tariff_schedule
 from pilot.catalog_patch import apply_field, propose_approved
 from pilot.prepare_draft import draft_id, price_observations, propose_prices
 from pilot.review_commands import apply_comment
@@ -32,6 +32,61 @@ class PricePeriods(TestCase):
             event=self.event, today=date.fromisoformat(day))
         return dict(day=day, sources=[dict(source=self.source.key, race=self.name, url=self.source.url,
             checked_at=day+'T10:00:00Z', fields=fields)])
+
+    def test_announced_tariff_enters_the_queue_on_its_first_day(self):
+        slot = self.race['slots'][0]
+        tariff = dict(make_field('price_rub', 5500, slot['price'], 'Новый тариф'),
+                      slot_id=slot['id'], slot_km=slot['km'], valid_from='2026-12-13',
+                      tariff_verified=True)
+        current = dict(tariff, observed=slot['price'], decision='unchanged',
+                       valid_from=None, valid_through='2026-12-12')
+        result = dict(source=self.source.key, race=self.name, url=self.source.url,
+                      checked_at='2026-12-12T20:59:00Z', fields=[current, tariff])
+        report = dict(sources=[result])
+        before, _ = update_queue(report, self.baselines, {}, {})
+        self.assertEqual(before['entries'], {})
+
+        result['checked_at'] = '2026-12-12T21:00:00Z'
+        after, _ = update_queue(report, self.baselines, before, {})
+        item = after['entries'][f"35:price_rub:course-{slot['id']}"]
+        self.assertEqual(item['proposed'], 5500)
+        self.assertEqual([e['value'] for e in item['observations']], [5500])
+
+    def test_same_length_legacy_question_waits_for_both_permanent_tickets(self):
+        source = next(s for s in configured_sources(self.baselines) if s.key == 'russiarunning-commerce-8')
+        slots = [slot for slot in self.baselines[source.race]['slots'] if slot['km'] == 1]
+        self.assertEqual(len(slots), 2)
+        fields = []
+        for slot, price in zip(slots, (1850, 2100)):
+            fields.extend([
+                dict(make_field('price_rub', slot['price'], slot['price'], 'Действующая цена'),
+                     slot_id=slot['id'], slot_km=1),
+                dict(make_field('price_rub', price, slot['price'], 'Будущий тариф'),
+                     slot_id=slot['id'], slot_km=1, valid_from='2027-01-07',
+                     valid_through='2027-02-21', tariff_verified=True),
+            ])
+        result = dict(source=source.key, race=source.race, url=source.url,
+                      checked_at='2026-12-12T10:00:00Z', fields=fields)
+        key = '8:price_rub:1'
+        observations = [dict(source=source.key, url=source.url, value=f['observed'], rank=2,
+                             decision=f['decision'], slot_id=f['slot_id'], slot_km=1,
+                             valid_from=f.get('valid_from'), valid_through=f.get('valid_through'),
+                             checked_at='2026-12-11T10:00:00Z') for f in fields]
+        old = dict(id=key, category='change', field='price_rub', status='pending', current=1650,
+                   observations=observations,
+                   race_id=8, revision='preserved', last_seen='2026-12-11T10:00:00Z')
+        previous = dict(version=1, entries={key: old})
+        partial, _ = update_queue(dict(sources=[dict(result, fields=fields[:2])]),
+                                  self.baselines, previous, {})
+        self.assertEqual(partial['entries'][key], old)
+
+        later, _ = update_queue(dict(sources=[result]), self.baselines, previous, {})
+        item = later['entries'][key]
+        self.assertEqual(item['status'], 'resolved')
+        self.assertEqual(item['revision'], old['revision'])
+        self.assertEqual(item['observations'], observations)
+        self.assertEqual(item['superseded_by'], sorted(f"8:price_rub:course-{s['id']}" for s in slots))
+        self.assertEqual(set(later['entries']), {key})
 
     def test_current_tariff_does_not_extend_the_different_expired_child_price(self):
         report = self.report('2026-12-08')
