@@ -2,8 +2,8 @@ const registrationStates={open:'Регистрация открыта',soldout:'
 const quickFilters=new Set();
 let activeFilters=new Map();
 let filterOrder=[];
-const quickLabels={mine:'Мои забеги',registration:'Регистрация открыта',backyard:'Бэкъярд',relay:'Эстафета',million:'Города-миллионники',
-  weekend:'В выходные',supportPoint:'Есть наша точка поддержки',teamWant:'Хотят наши атлеты',teamRun:'Бегут наши атлеты'};
+const quickLabels={mine:'Мои забеги',registration:'Регистрация открыта',
+  weekend:'В выходные',supportPoint:'Точка поддержки',teamWant:'Хотят наши атлеты',teamRun:'Бегут наши атлеты'};
 // Civil offsets for the regions in this edition.
 const raceUtcOffsets={
   KGD:'+02:00',AD:'+03:00',CR:'+03:00',DA:'+03:00',IVA:'+03:00',KB:'+03:00',KC:'+03:00',KDA:'+03:00',
@@ -95,22 +95,18 @@ function includesWeekend(race) {
 function quickMatches(race) {
   if (quickFilters.has('registration')&&registrationPresentation(race).state!=='open') return false;
   if (quickFilters.has('mine')&&!raceIsSaved(race)) return false;
-  if (quickFilters.has('backyard')&&!isBackyard(race)) return false;
-  if (quickFilters.has('relay')&&!isRelay(race)) return false;
-  if (quickFilters.has('million')&&!inMillionCity(race)) return false;
   if (quickFilters.has('supportPoint')&&!supportPointMatches(race)) return false;
   return (!quickFilters.has('weekend')||includesWeekend(race))&&matchesTeamFilters(race);
+}
+// «Тип забега»: покрытие из каталога или формат — бэкъярд и эстафета бывают на любом покрытии.
+function matchesKind(race,value) {
+  if (value==='backyard') return isBackyard(race);
+  if (value==='relay') return isRelay(race);
+  return !value||race.kind===value;
 }
 function isRelay(race) {
   const text=[race.name,...raceOptions(race).map(option=>[option.name,option.label].filter(Boolean).join(' '))].join(' ');
   return /эстафет|relay/i.test(text);
-}
-// Города с населением больше миллиона: ищем название города в месте старта как отдельное слово.
-const millionCities=['Москва','Санкт-Петербург','Новосибирск','Екатеринбург','Казань','Красноярск','Нижний Новгород',
-  'Челябинск','Уфа','Самара','Ростов-на-Дону','Краснодар','Омск','Воронеж','Пермь','Волгоград'];
-const millionPattern=new RegExp('(^|[^а-яё-])('+millionCities.map(name=>name.toLocaleLowerCase('ru')).join('|')+')($|[^а-яё-])');
-function inMillionCity(race) {
-  return millionPattern.test((race.place||'').toLocaleLowerCase('ru'));
 }
 function hasSupportPoint(race) {
   return teamConfig?raceSupportPoints(race).length>0:raceHasSupportPoint(race)||Boolean(race.detail?.slots?.some(option=>option.supportPoint===true));
@@ -705,7 +701,6 @@ function racePlanning(race,slots) {
   if (terrainSource&&terrainSource!==regulation?.href&&![race.site,info.regUrl,info.profile].includes(terrainSource)) links.append(link(terrainSource,'Описание трассы'));
   if (info.dataUrl&&info.dataUrl!==regulation?.href&&![race.site,info.regUrl,info.profile].includes(info.dataUrl)) links.append(link(info.dataUrl,'Дистанции и условия'));
   if (links.childElementCount) wrapper.append(links);
-  wrapper.append(make('p',{class:'race-disclaimer'},'Информация о забеге ознакомительная и обновляется нерегулярно, поэтому её лучше уточнять на сайте организатора.'));
   return wrapper;
 }
 
@@ -803,7 +798,7 @@ function downloadCalendarFile(file,filename) {
 function calendarButton(race,option) {
   const label='Добавить в\u00a0календарь';
   const button=make('button',{type:'button',class:'plain-button race-calendar',
-    'aria-label':option?label+' · '+optionLabel(option):label,title:'Добавить в календарь'},'В\u00a0');
+    'aria-label':option?label+' · '+optionLabel(option):label,title:'Добавить в календарь'});
   const icon=svg('svg',{viewBox:'0 0 20 20','aria-hidden':'true'});
   icon.append(svg('rect',{x:3,y:4.5,width:14,height:12.5,rx:2}),svg('path',{d:'M3 8.5h14M7 2.5v4M13 2.5v4'}));
   button.append(icon);

@@ -82,6 +82,17 @@ test('F3: new filter edits invalidate undo; background refresh preserves it', ()
   assert.equal(h.run('controls.query.value'), 'Новый поиск');
 });
 
+test('race type selects a surface or a format on any surface', () => {
+  const html = fs.readFileSync(path.join(__dirname, '../../work/report.template.html'), 'utf8');
+  const context = vm.createContext({ raceOptions: race => race.detail.slots });
+  vm.runInContext(html.match(/function isBackyard\(race\).*/)[0] +
+    source.slice(source.indexOf('function matchesKind('), source.indexOf('function hasSupportPoint(')), context);
+  const race = (kind, name, slot = '') => ({ kind, name, detail: { slots: [{ name: slot }] } });
+  const races = [race('A', 'Городской забег'), race('T', 'Лесной бэкъярд'), race('A', 'Марафон', 'Эстафета 4×10')];
+  const pick = value => races.map((item, i) => context.matchesKind(item, value) ? i : -1).filter(i => i >= 0).join();
+  assert.deepEqual(['', 'A', 'T', 'backyard', 'relay'].map(pick), ['0,1,2', '0,2', '1', '1', '2']);
+});
+
 test('F3: a month with other matches keeps navigation enabled', () => {
   const h = harness();
   h.run('drawFilterResults(0,true)');

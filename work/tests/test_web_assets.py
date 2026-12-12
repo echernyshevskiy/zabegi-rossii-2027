@@ -43,7 +43,7 @@ class WebBuildTests(unittest.TestCase):
             self.assertNotIn('data:font/', html)
             self.assertNotIn('data:image/png', html)
             refs = re.findall(r'(?:href|src)="(assets/[^"<>]+)"', html)
-            self.assertEqual(len(refs), 3)
+            self.assertEqual(len(refs), 2)
             contents = {}
             for ref in refs:
                 path = output.parent/ref
@@ -54,7 +54,6 @@ class WebBuildTests(unittest.TestCase):
             css = contents['.css'].decode('utf-8')
             font_name = re.search(r'url\("(inter\.[^"/]+\.woff2)"\)', css)[1]
             self.assertEqual((output.parent/'assets'/font_name).read_bytes(), (WORK/'territory-inter.woff2').read_bytes())
-            self.assertEqual(contents['.png'], (WORK/'por-flame.png').read_bytes())
             js = contents['.js'].decode('utf-8')
             self.assertIn('const races=', js)
             self.assertIn('teamPendingMarksHandler=applyPendingTeamMarks', js)

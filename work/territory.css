@@ -75,17 +75,11 @@ button:disabled { opacity: .58; cursor: default; }
   gap: 12px 20px;
 }
 .mast-brand { display: flex; align-items: center; white-space: nowrap; }
-.mast-brand { gap: 10px; font-weight: 750; }
-.mast-mark {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  flex: none;
-  background: var(--dark);
-  border-radius: 8px;
-}
-.mast-mark img { display: block; width: 23px; height: auto; }
+/* Знак и две строки названия — пропорции логотипа powerofterritory.ru: 46 px в высоту. */
+.mast-brand { gap: 8px; font-size: 18px; color: var(--dark); }
+.mast-mark { flex: none; width: auto; height: 2.555em; aspect-ratio: 31/46; }
+.mast-name { font-weight: 650; line-height: .87; letter-spacing: -.015em; }
+.mast-name span { display: block; }
 .mast-tagline { color: var(--muted); font-size: .8rem; }
 .mast-tagline a { display: inline-flex; align-items: center; min-height: 44px; vertical-align: baseline; }
 .mast-about {
@@ -105,10 +99,7 @@ button:disabled { opacity: .58; cursor: default; }
   align-items: baseline;
   justify-content: space-between;
   gap: 8px 20px;
-  margin-top: 14px;
-  padding: clamp(17px, 2vw, 29px) clamp(20px, 3vw, 40px);
-  background: var(--brand);
-  border-radius: 14px;
+  margin-top: clamp(22px, 2.6vw, 36px);
 }
 .cover-heading { flex: 1 1 0; min-width: min(100%, 30rem); }
 .cover-subtitle { max-width: 68ch; margin-top: 12px; font-size: clamp(.9rem, 1.3vw, 1.05rem); line-height: 1.45; }
@@ -325,6 +316,7 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 .catalog { margin-top: 20px; }
 .catalog-head { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 8px 12px; padding-bottom: 11px; border-bottom: 2px solid var(--ink); }
 .catalog p { color: var(--muted); font-size: .86rem; }
+.catalog .catalog-note { flex-basis: 100%; }
 .catalog-view { display: inline-flex; min-width: 0; padding: 3px; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); }
 .catalog-view button { min-height: 38px; border: 0; border-radius: 5px; padding: 4px 12px; background: transparent; font-size: .84rem; font-weight: 650; }
 .catalog-view button:not([aria-pressed=true]):hover { background: var(--white); }
@@ -491,7 +483,7 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 
 @media (max-width: 750px) {
   .wrap { width: calc(100% - 30px); }
-  .cover { flex-direction: column; align-items: flex-start; margin-top: 10px; border-radius: 10px; padding: 14px; }
+  .cover { flex-direction: column; align-items: flex-start; margin-top: 16px; }
   .stamp { font-size: .8rem; }
   h1 { font-size: clamp(1.85rem, 7.1vw, 3.7rem); }
   main { padding-top: 13px; }
@@ -512,6 +504,7 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
   .stats div { align-items: start; padding-block: 6px; }
   .map-selection { padding-inline: 10px; }
   .months { grid-template-columns: repeat(6,minmax(0,1fr)); }
+  .catalog-view { order: 1; }
   .catalog-view button { min-height: 44px; padding-inline: 9px; }
   .month-view-grid th { padding-inline: 0; text-align: center; }
   .month-view-grid td { height: 48px; padding: 1px; vertical-align: middle; }
@@ -542,9 +535,7 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 
 @media (max-width: 580px) {
   .mast-inner { grid-template-columns: minmax(0, 1fr) auto; gap: 0 12px; padding-block: 5px; }
-  .mast-brand { gap: 8px; font-size: .84rem; }
-  .mast-mark { width: 34px; height: 34px; }
-  .mast-mark img { width: 21px; }
+  .mast-brand { gap: 7px; font-size: 15.5px; }
   .mast-about { grid-column: 2; grid-row: 1; }
   .mast-tagline { grid-column: 1 / -1; font-size: .75rem; }
 }

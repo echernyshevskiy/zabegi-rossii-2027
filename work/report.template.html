@@ -30,8 +30,8 @@ __INTER_LICENSE__
   <div class="mast">
     <div class="wrap mast-inner">
       <div class="mast-brand">
-        <span class="mast-mark"><img src="data:image/png;base64,__POR_FLAME__" width="556" height="595" alt=""></span>
-        <span>Power of Running</span>
+        <svg class="mast-mark" viewBox="0 0 31 46" aria-hidden="true"><use href="#territory-mark"/></svg>
+        <span class="mast-name">Power <span>of Running</span></span>
       </div>
       <p class="mast-tagline">Беговое сообщество под крылом <a href="https://powerofterritory.ru/" target="_blank" rel="noopener noreferrer">Силы Территории<span class="sr-only"> (новая вкладка)</span></a></p>
       <a class="mast-about" href="#about">О нас</a>
@@ -56,11 +56,13 @@ __INTER_LICENSE__
 <button class="plain-button quick-filter quick-mine" type="button" data-filter="mine" aria-pressed="false" aria-label="Мои забеги: хочу или купил слот" title="Мои забеги: хочу или купил слот"><svg class="heart-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5l-1.1-1C6.7 15.8 4 13.3 4 9.9a4.4 4.4 0 0 1 8-2.6 4.4 4.4 0 0 1 8 2.6c0 3.4-2.7 5.9-6.9 9.6z"/></svg><span class="quick-mine-label">Мои забеги</span></button>
 <button class="plain-button quick-filter quick-team" type="button" id="quick-team-want" data-filter="teamWant" aria-describedby="team-activity-note" aria-pressed="false"><svg class="st-mark" viewBox="0 0 31 46" aria-hidden="true"><use href="#territory-mark"/></svg>Хотят наши атлеты</button>
 <button class="plain-button quick-filter quick-team filter-extra" type="button" id="quick-team-run" data-filter="teamRun" aria-describedby="team-activity-note" aria-pressed="false"><svg class="st-mark" viewBox="0 0 31 46" aria-hidden="true"><use href="#territory-mark"/></svg>Бегут наши атлеты</button>
-<button class="plain-button quick-filter quick-team filter-extra" type="button" id="quick-support-point" data-filter="supportPoint" aria-pressed="false"><svg class="st-mark" viewBox="0 0 31 46" aria-hidden="true"><use href="#territory-mark"/></svg>Есть наша точка поддержки</button>
+<button class="plain-button quick-filter quick-team filter-extra" type="button" id="quick-support-point" data-filter="supportPoint" aria-pressed="false"><svg class="st-mark" viewBox="0 0 31 46" aria-hidden="true"><use href="#territory-mark"/></svg>Точка поддержки</button>
+<button class="plain-button quick-filter filter-extra" type="button" id="quick-registration" data-filter="registration" aria-describedby="registration-check" aria-pressed="false">Регистрация открыта</button>
+<button class="plain-button quick-filter filter-extra" type="button" id="quick-weekend" data-filter="weekend" aria-pressed="false">В выходные</button>
 <span class="filter-break" aria-hidden="true"></span>
 <div class="filter-query"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="4.7"/><path d="m12 12 4.2 4.2"/></svg><input id="query" type="search" aria-label="Поиск забега или города" placeholder="Забег или город" autocomplete="off"></div>
 <select id="region" aria-label="Регион"><option value="">Регион</option></select>
-<select class="filter-extra" id="kind" aria-label="Тип забега"><option value="">Тип забега</option><option value="A">Асфальт</option><option value="C">Сититрейл</option><option value="M">Горный трейл</option><option value="T">Трейл</option><option value="U">Покрытие уточняется</option></select>
+<select class="filter-extra" id="kind" aria-label="Тип забега"><option value="">Тип забега</option><option value="A">Асфальт</option><option value="C">Сититрейл</option><option value="M">Горный трейл</option><option value="T">Трейл</option><option value="U">Покрытие уточняется</option><option value="backyard">Бэкъярд</option><option value="relay">Эстафета</option></select>
 <details id="organizer-filter" class="organizer-filter filter-extra">
   <summary id="organizer-toggle">Организатор</summary>
   <div class="organizer-popover">
@@ -73,14 +75,8 @@ __INTER_LICENSE__
 </details>
 <select id="month" aria-label="Месяц"><option value="">Месяц</option></select>
 <select id="distance" aria-label="Дистанция"><option value="">Дистанция</option><option value="short">До 5 км</option><option value="five">5–9,99 км</option><option value="ten">10–19,99 км</option><option value="half">20–29,99 км</option><option value="long">30–42,99 км</option><option value="ultra">От 43 км</option><option value="unknown">Нет точного списка</option></select>
-<button type="button" class="plain-button" id="toggle-filters" aria-controls="kind organizer-filter quick-registration quick-weekend quick-backyard quick-relay quick-million quick-support-point quick-team-run" aria-expanded="false">Ещё фильтры</button>
+<button type="button" class="plain-button" id="toggle-filters" aria-controls="kind organizer-filter quick-team-run quick-support-point quick-registration quick-weekend" aria-expanded="false">Ещё фильтры</button>
 <button type="reset" class="plain-button" id="reset">Сбросить</button>
-<span class="filter-break" aria-hidden="true"></span>
-<button class="plain-button quick-filter filter-extra" type="button" id="quick-registration" data-filter="registration" aria-describedby="registration-check" aria-pressed="false">Регистрация открыта</button>
-<button class="plain-button quick-filter filter-extra" type="button" id="quick-weekend" data-filter="weekend" aria-pressed="false">В выходные</button>
-<button class="plain-button quick-filter filter-extra" type="button" id="quick-backyard" data-filter="backyard" aria-pressed="false">Бэкъярд</button>
-<button class="plain-button quick-filter filter-extra" type="button" id="quick-relay" data-filter="relay" aria-pressed="false">Эстафета</button>
-<button class="plain-button quick-filter filter-extra" type="button" id="quick-million" data-filter="million" aria-pressed="false">Города-миллионники</button>
 </form>
 <div class="result-bar">
   <p id="filter-results" class="sr-only" role="status"></p>
@@ -98,6 +94,7 @@ __PROPOSAL_FORM__
     <button type="button" id="catalog-view-map" aria-controls="catalog-map" aria-pressed="false">Карта</button>
     <button type="button" id="catalog-view-month" aria-controls="catalog-list-panel" aria-pressed="false">Календарь</button>
   </div>
+  <p class="catalog-note">Информация о забеге ознакомительная и обновляется нерегулярно, поэтому её лучше уточнять на сайте организатора.</p>
 </div>
 <div class="catalog-filterbar">
   <div id="catalog-filters" class="active-filters" aria-label="Активные фильтры календаря" hidden></div>
@@ -772,7 +769,7 @@ function refresh() {
   const {query,region,kind,organizer,month}=controls;
   const words=normal(query.value).split(/\s+/).filter(Boolean);
   matchingWithoutMonth=races.filter(race=>(!pointFilter||pointFilter.ids.has(race.id))&&(!region.value||race.region===region.value)&&
-    (!kind.value||race.kind===kind.value)&&(!organizer.value||raceOrganizers.get(race.id).includes(organizer.value))&&quickMatches(race)&&
+    matchesKind(race,kind.value)&&(!organizer.value||raceOrganizers.get(race.id).includes(organizer.value))&&quickMatches(race)&&
     distanceMatch(race)&&
     words.every(word=>normal([race.name,race.place,race.org,...(race.orgAliases||[]),names[race.region]].join(' ')).includes(word)));
   visible=matchingWithoutMonth.filter(race=>!month.value||inMonth(race,Number(month.value)));
