@@ -101,6 +101,32 @@ class ExecutorReviewTests(TestCase):
         self.assertEqual(q['entries']['900:slot_start:course-1']['status'],'pending')
 
 
+class ReviewedDocumentRows(TestCase):
+    def test_winter_waltz_binds_exact_start_labels_to_catalogue_ids(self):
+        from pilot.document_facts import extract
+
+        race = next(race for race in load_baselines().values() if race['id'] == 67)
+        programme = ('Дата проведения: 27 февраля 2027 года\n'
+                     '11:15 - Старт для участников дистанции 30 km\n'
+                     '11:45 Старт для участников дистанции 20 km\n'
+                     '12:00 - Старт для участников дистанции 10 km')
+        facts = extract(programme, race)
+        self.assertEqual(facts['issues'], [])
+        self.assertEqual({field['slot_id']: field['observed'][-5:] for field in facts['fields']
+                          if field['field'] == 'slot_start'}, {1: '12:00', 2: '11:45', 3: '11:15'})
+
+        altered = programme.replace('дистанции 30 km', 'дистанции 31 km')
+        self.assertEqual(len(extract(altered, race)['issues']), 1)
+
+    def test_packed_pickup_heading_does_not_hide_a_real_start_warning(self):
+        from pilot.document_facts import extract
+
+        race = next(race for race in load_baselines().values() if race['id'] == 68)
+        pickup = '10:00-15:30 ВыдачастартовыхпакетовдляучастниковдистанцииМосковскийдрифт9км'
+        self.assertEqual(extract(pickup, race)['issues'], [])
+        self.assertEqual(len(extract(pickup + '\n16:00 Старт дистанции 9 км', race)['issues']), 1)
+
+
 class SiriusProgrammeTests(TestCase):
     def inputs(self):
         b=load_baselines();name=next(n for n,r in b.items() if r['id']==9)

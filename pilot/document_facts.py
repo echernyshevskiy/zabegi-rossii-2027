@@ -48,6 +48,10 @@ def extract(text, race):
     for raw in text.splitlines():
         line = ' '.join(raw.split())
         if not line or len(line) > 600: continue
+        if (re.search(r'выдач\w{0,2}\s*стартов\w{0,2}\s*пакет', line, re.I)
+                and not re.search(r'\b(?:старт|лимит)\b|время\s+старта|начало\s+забега|контрольное\s+время',
+                                  line, re.I)):
+            continue  # PDF text may concatenate the words in a pickup window.
         if re.search(r'(?:около|примерно|\bдо|не более|не менее)\s*\d|[±~]|\d+\s*м\b',line,re.I):continue
         lengths = [float(m[1].replace(',', '.')) for m in re.finditer(KM, line, re.I)]
         if len(lengths) != 1: continue

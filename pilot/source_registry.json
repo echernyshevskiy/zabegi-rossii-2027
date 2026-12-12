@@ -3145,6 +3145,28 @@
       "title": "Зимний марафон «Дорога жизни»"
     }
   },
+  "document_course_bindings": {
+    "67": [
+      {
+        "scope_ids": [1, 2, 3],
+        "slot_id": 1,
+        "pattern": "^\\d{1,2}:\\d{2}\\s*(?:[-–—]\\s*)?Старт для участников дистанции 10\\s*km$",
+        "identity": {"km": 10, "name": "", "audience": "adult"}
+      },
+      {
+        "scope_ids": [1, 2, 3],
+        "slot_id": 2,
+        "pattern": "^\\d{1,2}:\\d{2}\\s*(?:[-–—]\\s*)?Старт для участников дистанции 20\\s*km$",
+        "identity": {"km": 20, "name": "", "audience": "adult"}
+      },
+      {
+        "scope_ids": [1, 2, 3],
+        "slot_id": 3,
+        "pattern": "^\\d{1,2}:\\d{2}\\s*(?:[-–—]\\s*)?Старт для участников дистанции 30\\s*km$",
+        "identity": {"km": 30, "name": "", "audience": "adult"}
+      }
+    ]
+  },
   "document_identity": {
     "170": {
       "documents": [
