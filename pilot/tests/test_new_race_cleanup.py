@@ -57,6 +57,13 @@ class NameTest(unittest.TestCase):
         self.assertEqual(race_name('ХОРОШЁВО-МНЁВНИКИ МАРАФОН', 'Москва'), 'Хорошёво-Мнёвники марафон')
         self.assertEqual(race_name('МАРАФОН РОСТОВ-НА-ДОНУ', ''), 'Марафон Ростов-на-Дону')
 
+    def test_moscow_districts_of_several_words(self):
+        for source, name in (('ЧЕРТАНОВО ЮЖНОЕ МАРАФОН', 'Чертаново Южное марафон'),
+                             ('ЮЖНОЕ МЕДВЕДКОВО МАРАФОН', 'Южное Медведково марафон'),
+                             ('ТЕПЛЫЙ СТАН МАРАФОН', 'Тёплый Стан марафон'),
+                             ('ОРЕХОВО-БОРИСОВО СЕВЕРНОЕ МАРАФОН', 'Орехово-Борисово Северное марафон')):
+            self.assertEqual(race_name(source, 'Москва'), name)
+
     def test_straight_quotes_become_guillemets(self):
         # Кавычка " в начале поля таблицы стартов читается как разметка CSV и теряется.
         self.assertEqual(organizer_name('"Экстрим трейл групп"'), 'Экстрим трейл групп')
