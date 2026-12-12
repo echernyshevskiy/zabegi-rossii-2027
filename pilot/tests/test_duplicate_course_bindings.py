@@ -27,8 +27,8 @@ class DuplicateCourseBindings(TestCase):
         cls.cases = json.loads(gzip.decompress((fixtures / 'duplicate-course-events.json.gz').read_bytes()))
         cls.pdf = gzip.decompress((fixtures / 'petersburg-regulation.pdf.gz').read_bytes())
 
-    def setUp(self):
-        # These cases cover the general shared-hour rule, without race 56's own registered service hour.
+    def without_registered_hour(self):
+        # Isolate the general shared-hour rule from race 56's own registered service hour.
         hours = {rid: rule for rid, rule in SOURCE_REGISTRY['service_times'].items() if rid != '56'}
         replaced = patch.dict(SOURCE_REGISTRY, service_times=hours)
         replaced.start()
@@ -82,6 +82,7 @@ class DuplicateCourseBindings(TestCase):
         self.assertEqual({v['slot_id'] for v in confirmed}, {4, 5})
 
     def test_shared_time_rule_also_covers_only_one_length_group(self):
+        self.without_registered_hour()
         payload = deepcopy(self.cases['56'])
         next(r for r in payload['races'] if r['code'] == '5km')['raceDate'] = '2027-09-05T13:00:00'
         next(r for r in payload['races'] if r['code'] == 'champ42')['raceDate'] = '2027-09-05T09:30:00'
@@ -96,6 +97,7 @@ class DuplicateCourseBindings(TestCase):
         self.assertFalse(any(f.get('shared_start_ids') for f in self.fields(payload=changed)))
 
     def test_changed_document_does_not_suppress_a_platform_disagreement(self):
+        self.without_registered_hour()
         document = parse_reviewed_regulation(b'changed edition', self.races[56], document=reviewed_regulations()['56'])
         report = self.report(self.fields(), document)
         queue, _ = update_queue(report, self.baselines, {}, {})
@@ -103,6 +105,7 @@ class DuplicateCourseBindings(TestCase):
         self.assertEqual(queue['entries']['56:slot_start:course-5']['status'], 'pending')
 
     def test_changed_document_link_does_not_reuse_the_old_pdf(self):
+        self.without_registered_hour()
         document = parse_reviewed_regulation(self.pdf, self.races[56], document=reviewed_regulations()['56'])
         payload = deepcopy(self.cases['56'])
         payload['termsFileCode'] = '00000000-0000-0000-0000-000000000001'
@@ -112,6 +115,7 @@ class DuplicateCourseBindings(TestCase):
         self.assertEqual(queue['entries']['56:slot_start:course-4']['status'], 'pending')
 
     def test_binding_question_replaces_the_old_guessed_time_without_refreshing_it(self):
+        self.without_registered_hour()
         first = self.report(self.fields())
         old, _ = update_queue(first, self.baselines, {}, {})
         payload = self.cases['56']
@@ -173,6 +177,7 @@ class DuplicateCourseBindings(TestCase):
         self.assertEqual({f['decision'] for f in fields if f.get('slot_id') == 4}, {'review'})
 
     def test_changing_the_bound_id_invalidates_an_approval_even_when_values_match(self):
+        self.without_registered_hour()
         baselines = deepcopy(self.baselines)
         name = self.races[56]['name']
         race = baselines[name]
