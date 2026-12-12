@@ -64,6 +64,42 @@
 | 125 районов-марафонов — Ярославский / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YaROSLAVSKIYMARAFON) |
 | 125 районов-марафонов — Ярославский / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YaROSLAVSKIYMARAFON) |
 | 125 районов-марафонов — Ярославский / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YaROSLAVSKIYMARAFON) |
+| Фили-Давыдково марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=FILIDAVYDKOVOMARAFON) |
+| Фили-Давыдково марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=FILIDAVYDKOVOMARAFON) |
+| Фили-Давыдково марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=FILIDAVYDKOVOMARAFON) |
+| Арбат марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ARBATSKIYMARAFON2027) |
+| Арбат марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ARBATSKIYMARAFON2027) |
+| Арбат марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ARBATSKIYMARAFON2027) |
+| Алтуфьевский марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ALTUFEVSKIYMARAFON2027) |
+| Алтуфьевский марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ALTUFEVSKIYMARAFON2027) |
+| Алтуфьевский марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ALTUFEVSKIYMARAFON2027) |
+| Хамовники марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KhAMOVNIKIMARAFON) |
+| Хамовники марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KhAMOVNIKIMARAFON) |
+| Хамовники марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KhAMOVNIKIMARAFON) |
+| Ховрино марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KhOVRINOMARAFON) |
+| Ховрино марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KhOVRINOMARAFON) |
+| Ховрино марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KhOVRINOMARAFON) |
+| Хорошёво-Мнёвники марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KhOROShYoVOMNYoVNIKIMARAFON) |
+| Хорошёво-Мнёвники марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KhOROShYoVOMNYoVNIKIMARAFON) |
+| Хорошёво-Мнёвники марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KhOROShYoVOMNYoVNIKIMARAFON) |
+| Бескудниковский марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BESKUDNIKOVSKIYZABEG2026) |
+| Бескудниковский марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BESKUDNIKOVSKIYZABEG2026) |
+| Бескудниковский марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BESKUDNIKOVSKIYZABEG2026) |
+| Хорошёвский марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KhOROShYoVSKIYMARAFON) |
+| Хорошёвский марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KhOROShYoVSKIYMARAFON) |
+| Хорошёвский марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KhOROShYoVSKIYMARAFON) |
+| Басманный марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BASMANNYYMARAFON2027) |
+| Басманный марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BASMANNYYMARAFON2027) |
+| Басманный марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BASMANNYYMARAFON2027) |
+| Царицыно марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TsARITsYNOMARAFON) |
+| Царицыно марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TsARITsYNOMARAFON) |
+| Царицыно марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TsARITsYNOMARAFON) |
+| Беговой марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BEGOVOYMARAFON2027) |
+| Беговой марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BEGOVOYMARAFON2027) |
+| Беговой марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BEGOVOYMARAFON2027) |
+| Черёмушки марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ChERYoMUShKIMARAFON) |
+| Черёмушки марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ChERYoMUShKIMARAFON) |
+| Черёмушки марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ChERYoMUShKIMARAFON) |
 | HARD TRAIL STORM / event | slot_start | Нет однозначного источника | [источник](https://hardadventure.ru/storm2027) |
 | HARD TRAIL STORM / event | slot_start | Нет однозначного источника | [источник](https://hardadventure.ru/storm2027) |
 | HARD TRAIL STORM / event | slot_start | Нет однозначного источника | [источник](https://hardadventure.ru/storm2027) |
