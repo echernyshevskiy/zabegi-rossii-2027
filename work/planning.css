@@ -5,6 +5,10 @@
 .planning-toolbar{justify-content:space-between;margin-top:9px}
 .quick-filter{min-height:35px;font-size:.8rem}
 .quick-filter[aria-pressed=true]{background:var(--brand);border-color:#788f63}
+/* Фильтры команды выделены всегда; выбранный — заметно темнее, как переключатель вида. */
+.quick-team{background:#edf4df;border-color:#bccda2}
+.quick-team:hover:enabled{background:var(--brand)}
+.quick-team[aria-pressed=true],.quick-team[aria-pressed=true]:hover:enabled{background:#b5cf82;border-color:var(--trail)}
 .save-button{display:grid;place-items:center;inline-size:44px;min-block-size:44px;padding:0;border:0;border-radius:6px;background:transparent;color:var(--ink)}
 .save-button svg{inline-size:24px;block-size:24px;fill:transparent;stroke:currentColor;stroke-width:1.45;stroke-linejoin:round;transition:fill .13s ease,color .13s ease}
 @media (hover:hover){.save-button:hover svg{fill:var(--brand);color:var(--trail)}}
@@ -30,7 +34,7 @@
 .team-account-line{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 #team-identity{font-weight:700;overflow-wrap:anywhere}
 .team-account .plain-button{min-height:44px}
-.team-join,.team-personal-link{margin-top:16px;padding:20px;max-width:620px;background:var(--white);border-radius:12px;box-sizing:border-box}
+.team-join,.team-personal-link{margin-top:16px;padding:20px;max-width:620px;background:var(--white);border:1px solid var(--line);border-radius:12px;box-sizing:border-box}
 .team-join h2,.team-personal-link h2{font-size:1.2rem;line-height:1.3;margin:0 0 12px;text-wrap:balance}
 .team-join p,.team-personal-link p{font-size:.88rem;line-height:1.55}
 .team-join form{margin-top:18px;max-width:420px}
@@ -112,14 +116,13 @@
 .course-actions{width:1%;padding-right:0!important}
 .course-actions{white-space:nowrap}
 .course-actions .plain-button{min-height:40px;margin-inline-start:6px;vertical-align:middle}
-.race-calendar{display:inline-flex;align-items:center;gap:2px;font-size:.8rem;line-height:1.3;color:var(--muted);background:transparent}
-.race-calendar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.race-calendar{display:inline-grid;place-items:center;width:42px;padding:0;color:var(--muted);background:transparent}
+.race-calendar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
 .save-distance{font-size:.8rem;font-weight:600}
 .save-distance.is-saved{background:var(--brand);border-color:#788f63}
 .save-distance[aria-disabled="true"]{opacity:.65;cursor:default}
 .save-distance.is-saving{opacity:.75}
 .save-distance.save-error{outline:1px solid var(--ink);outline-offset:-4px}
-.race-detail .race-disclaimer{max-width:none;margin-top:4px!important;padding-top:10px;border-top:1px solid var(--line);color:var(--trail)!important;font-size:.8rem}
 .regulation-link{font-size:.8rem}
 @media (max-width: 750px) {
   .course-details table,.course-details tbody{display:block}
@@ -130,6 +133,7 @@
   .course-details tbody .is-empty{display:none}
   .course-actions{flex-basis:100%;display:flex!important;gap:8px}
   .course-actions .plain-button{min-height:44px;margin:0}
+  .race-calendar{width:44px}
 }
 .logistics dl{margin:3px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 9px}
 .logistics dt{font-weight:600}
@@ -178,11 +182,12 @@
 .organizer-popover option{padding:6px}
 .organizer-popover p{font-size:.85rem;color:var(--muted);margin-top:8px}
 .months-note{margin-top:8px}
-/* Фильтры: на компьютере — три строки (наши отметки, поля, быстрые), на телефоне — сетка в две колонки. */
+/* Фильтры: на компьютере — две строки (отметки и быстрые, поля), на телефоне — сетка в две колонки. */
 .filters{row-gap:8px}
 .filter-break{flex-basis:100%;height:0;margin-block-start:-8px}
-.filters > .filter-query{flex:1.4 1 200px}
-.filters > select,.filters > .organizer-filter{flex:1 1 130px}
+.filters > .filter-query{flex:1.4 1 160px}
+.filters > select{flex:1 1 106px}
+.filters > .organizer-filter{flex:1 1 136px}
 .filters > #reset{flex:0 0 auto}
 .quick-filter{display:inline-flex;align-items:center;justify-content:center;gap:6px}
 .quick-filter .st-mark{flex:none;width:12px;height:18px;color:var(--trail)}
@@ -205,13 +210,10 @@
   .filters #reset{grid-column:2;grid-row:5}
   .filters #kind{grid-column:1/-1;grid-row:6}
   .filters #organizer-filter{grid-column:1/-1;grid-row:7}
-  .filters #quick-registration{grid-column:1;grid-row:8}
-  .filters #quick-weekend{grid-column:2;grid-row:8}
-  .filters #quick-backyard{grid-column:1;grid-row:9}
-  .filters #quick-relay{grid-column:2;grid-row:9}
-  .filters #quick-million{grid-column:1/-1;grid-row:10}
-  .filters #quick-support-point{grid-column:1/-1;grid-row:11}
-  .filters #quick-team-run{grid-column:1/-1;grid-row:12}
+  .filters #quick-team-run{grid-column:1;grid-row:8}
+  .filters #quick-support-point{grid-column:2;grid-row:8}
+  .filters #quick-registration{grid-column:1;grid-row:9}
+  .filters #quick-weekend{grid-column:2;grid-row:9}
   .search-panel:has(.filters:not(.expanded-filters)) .filter-extra{display:none}
 }
 @media (max-width: 450px) {

@@ -33,10 +33,6 @@ def split_web_assets(html, directory):
     css = css.replace(font[0], font_url.split('/')[-1])
     css_url = asset('calendar', 'css', css)
     html = re.sub(r'<style>.*?</style>', lambda _: f'<link rel="stylesheet" href="{css_url}">', html, count=1, flags=re.S | re.I)
-    image = re.search(r'data:image/png;base64,([A-Za-z0-9+/=]+)', html)
-    if not image:
-        raise ValueError('Expected the existing brand image')
-    html = html.replace(image[0], asset('por-flame', 'png', base64.b64decode(image[1], validate=True)))
     script_url = asset('calendar', 'js', scripts[1])
     full_scripts = list(re.finditer(r'<script>.*?</script>', html, re.S | re.I))
     main = full_scripts[1]
