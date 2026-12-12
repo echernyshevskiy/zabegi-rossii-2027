@@ -1824,6 +1824,212 @@
     "пятигорска": "пятигорск"
   },
   "regulations": {
+    "154": {
+      "url": "https://reg.russiarunning.com/file/51b0be32-3184-4920-94d8-7c7c57983ed5/88%20%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B5%20%D0%9F%D1%80%D1%83%D0%B4%D1%8B%2006.01.2027%20rr.pdf/download",
+      "sha256": "82d2300135d9faf24c7128c9d74bdd5db59d4367d2ef4ac5038fa87f43cb4963",
+      "media_type": "application/pdf",
+      "reviewed_on": "2026-12-12",
+      "dates": [
+        "2027-01-06",
+        "2027-01-06"
+      ],
+      "facts": [
+        {
+          "field": "slot_start",
+          "slot": "course-1",
+          "slot_id": 1,
+          "km": 0.5,
+          "value": "2027-01-06 09:30"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-2",
+          "slot_id": 2,
+          "km": 1,
+          "value": "2027-01-06 09:30"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-3",
+          "slot_id": 3,
+          "km": 1.609,
+          "value": "2027-01-06 09:30"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-4",
+          "slot_id": 4,
+          "km": 2,
+          "value": "2027-01-06 09:30"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-5",
+          "slot_id": 5,
+          "km": 3,
+          "value": "2027-01-06 09:30"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-6",
+          "slot_id": 6,
+          "km": 3.218,
+          "value": "2027-01-06 09:30"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-7",
+          "slot_id": 7,
+          "km": 5,
+          "value": "2027-01-06 10:00"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-8",
+          "slot_id": 8,
+          "km": 10,
+          "value": "2027-01-06 10:00"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-9",
+          "slot_id": 9,
+          "km": 15,
+          "value": "2027-01-06 10:00"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-10",
+          "slot_id": 10,
+          "km": 21.1,
+          "value": "2027-01-06 10:00"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-11",
+          "slot_id": 11,
+          "km": 30,
+          "value": "2027-01-06 10:00"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-12",
+          "slot_id": 12,
+          "km": 42.195,
+          "value": "2027-01-06 10:00"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-13",
+          "slot_id": 13,
+          "km": 50,
+          "value": "2027-01-06 10:00"
+        }
+      ]
+    },
+    "156": {
+      "url": "https://reg.russiarunning.com/file/ba324824-e588-4805-b4cd-7bcef704ef88/181%20%D0%B1%D0%B8%D1%82%D1%86%D0%B5%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BF%D1%80%D1%8F%D0%BC%D0%B0%D1%8F%2010.01.2027%20rr.pdf/download",
+      "sha256": "6f1a872df807b5cdd50167cd9f0996716846731752d8b152e85b9e04856d4ff0",
+      "media_type": "application/pdf",
+      "reviewed_on": "2026-12-12",
+      "dates": [
+        "2027-01-10",
+        "2027-01-10"
+      ],
+      "facts": [
+        {
+          "field": "slot_start",
+          "slot": "course-1",
+          "slot_id": 1,
+          "km": 0.5,
+          "value": "2027-01-10 09:30"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-2",
+          "slot_id": 2,
+          "km": 1,
+          "value": "2027-01-10 09:30"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-3",
+          "slot_id": 3,
+          "km": 1.609,
+          "value": "2027-01-10 09:30"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-4",
+          "slot_id": 4,
+          "km": 2,
+          "value": "2027-01-10 09:30"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-5",
+          "slot_id": 5,
+          "km": 3,
+          "value": "2027-01-10 09:30"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-6",
+          "slot_id": 6,
+          "km": 3.218,
+          "value": "2027-01-10 09:30"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-7",
+          "slot_id": 7,
+          "km": 5,
+          "value": "2027-01-10 10:00"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-8",
+          "slot_id": 8,
+          "km": 10,
+          "value": "2027-01-10 10:00"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-9",
+          "slot_id": 9,
+          "km": 15,
+          "value": "2027-01-10 10:00"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-10",
+          "slot_id": 10,
+          "km": 21.1,
+          "value": "2027-01-10 10:00"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-11",
+          "slot_id": 11,
+          "km": 30,
+          "value": "2027-01-10 10:00"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-12",
+          "slot_id": 12,
+          "km": 42.195,
+          "value": "2027-01-10 10:00"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-13",
+          "slot_id": 13,
+          "km": 50,
+          "value": "2027-01-10 10:00"
+        }
+      ]
+    },
     "107": {
       "url": "https://reg.russiarunning.com/file/6a53c27d-2cd0-4bf9-b231-778274a22b5b/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A7%D0%B5%D0%BB%D1%8F%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027%20%D1%81.pdf/download",
       "sha256": "db67e7a773ff5e20a07ba20039f28a4bf2eca624a5936bbd387bfba8d0d8fd85",
@@ -2382,9 +2588,157 @@
           "audience": "kids"
         }
       ]
+    },
+    "168": {
+      "url": "https://reg.russiarunning.com/file/79882c2b-906c-4c6c-9de9-cf417ea52cd7/%D0%BF%D0%B5%D0%BB%D1%8C%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D0%B1%D0%BE%D0%BA%202027.docx/download",
+      "sha256": "1a3f43382a6b4f9ef839fc26d66f5b3e592bbb4b5b9bb4a1abf293a9d1f092ed",
+      "media_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "dates": [
+        "2027-01-03",
+        "2027-01-03"
+      ],
+      "facts": [],
+      "reviewed_on": "2026-12-12",
+      "additions": [
+        {
+          "slot": {
+            "id": 5,
+            "km": 15,
+            "name": "Командный зачет 3 по 5 км",
+            "date": "2027-01-03",
+            "label": "Эстафета 3 × 5 км · взнос за команду",
+            "minAge": 16,
+            "price": 4200,
+            "legacyKeys": [
+              [
+                15,
+                "Командный зачет 3 по 5 км"
+              ]
+            ],
+            "sourceBinding": {
+              "source": "russiarunning-commerce-168",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenGlazov",
+              "code": "bc333951-12a1-456b-839b-2cb66c481656"
+            },
+            "disciplineCode": "run-relay"
+          },
+          "evidence": "Разделы 3, 4 и 6 положения: три участника бегут свои этапы, команда подаёт расстановку; отдельный командный взнос 4 200 ₽."
+        }
+      ]
+    },
+    "171": {
+      "url": "https://reg.russiarunning.com/file/72e14fbd-8d06-4631-a89b-aec6065d84e7/%D0%BF%D0%B5%D0%BB%D1%8C%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D0%B1%D0%BE%D0%BA%202027.docx/download",
+      "sha256": "1a3f43382a6b4f9ef839fc26d66f5b3e592bbb4b5b9bb4a1abf293a9d1f092ed",
+      "media_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "dates": [
+        "2027-01-05",
+        "2027-01-05"
+      ],
+      "facts": [],
+      "reviewed_on": "2026-12-12",
+      "additions": [
+        {
+          "slot": {
+            "id": 4,
+            "km": 3,
+            "name": "Забег 3 км (16+)",
+            "date": "2027-01-05",
+            "label": "3 км",
+            "minAge": 16,
+            "price": 1500,
+            "legacyKeys": [
+              [
+                3,
+                "Забег 3 км (16+)"
+              ]
+            ],
+            "sourceBinding": {
+              "source": "russiarunning-commerce-171",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenVotkinsk",
+              "code": "e7686387-6ff7-444f-8798-7406e94230c8"
+            }
+          },
+          "evidence": "Разделы 3, 4 и 6: личные 3 км в Воткинске с 16 лет, 1 500 ₽; дата 5 января 2027 подтверждена вводной частью и билетом."
+        },
+        {
+          "slot": {
+            "id": 5,
+            "km": 9,
+            "name": "Командный зачет 3 по 3 км",
+            "date": "2027-01-05",
+            "label": "Эстафета 3 × 3 км · взнос за команду",
+            "minAge": 16,
+            "price": 4200,
+            "legacyKeys": [
+              [
+                9,
+                "Командный зачет 3 по 3 км"
+              ]
+            ],
+            "sourceBinding": {
+              "source": "russiarunning-commerce-171",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenVotkinsk",
+              "code": "79b1506c-4ab9-4745-97c3-dd84bdad5432"
+            },
+            "disciplineCode": "run-relay"
+          },
+          "evidence": "Разделы 3, 4 и 6 положения: три участника бегут свои этапы, команда подаёт расстановку; отдельный командный взнос 4 200 ₽."
+        }
+      ]
+    },
+    "173": {
+      "url": "https://reg.russiarunning.com/file/30f1d2d1-a5ee-438c-af38-ae1b78bff359/%D0%BF%D0%B5%D0%BB%D1%8C%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D0%B1%D0%BE%D0%BA%202027.docx/download",
+      "sha256": "1a3f43382a6b4f9ef839fc26d66f5b3e592bbb4b5b9bb4a1abf293a9d1f092ed",
+      "media_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "dates": [
+        "2027-01-07",
+        "2027-01-07"
+      ],
+      "facts": [],
+      "reviewed_on": "2026-12-12",
+      "additions": [
+        {
+          "slot": {
+            "id": 5,
+            "km": 15,
+            "name": "Командный зачет 3 по 5 км",
+            "date": "2027-01-07",
+            "label": "Эстафета 3 × 5 км · взнос за команду",
+            "minAge": 16,
+            "price": 4200,
+            "legacyKeys": [
+              [
+                15,
+                "Командный зачет 3 по 5 км"
+              ]
+            ],
+            "sourceBinding": {
+              "source": "russiarunning-commerce-173",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenIzhevsk",
+              "code": "3d1c480c-b27c-4b25-8810-62bf1b7a9530"
+            },
+            "disciplineCode": "run-relay"
+          },
+          "evidence": "Разделы 3, 4 и 6 положения: три участника бегут свои этапы, команда подаёт расстановку; отдельный командный взнос 4 200 ₽."
+        }
+      ]
     }
   },
   "service_times": {
+    "154": {
+      "values": [
+        "2027-01-06 10:00"
+      ],
+      "platform_only": true,
+      "reason": "Общее значение API для всех билетов. Первые и повторные старты отдельных дистанций указаны в п. 2.1.1 положения."
+    },
+    "156": {
+      "values": [
+        "2027-01-10 10:00"
+      ],
+      "platform_only": true,
+      "reason": "Общее значение API для всех билетов. Первые и повторные старты отдельных дистанций указаны в п. 2.1.1 положения."
+    },
     "56": {
       "values": [
         "2027-09-05 08:00"
@@ -3145,7 +3499,59 @@
       "title": "Зимний марафон «Дорога жизни»"
     }
   },
+  "document_course_bindings": {
+    "67": [
+      {
+        "scope_ids": [1, 2, 3],
+        "slot_id": 1,
+        "pattern": "^\\d{1,2}:\\d{2}\\s*(?:[-–—]\\s*)?Старт для участников дистанции 10\\s*km$",
+        "identity": {"km": 10, "name": "", "audience": "adult"}
+      },
+      {
+        "scope_ids": [1, 2, 3],
+        "slot_id": 2,
+        "pattern": "^\\d{1,2}:\\d{2}\\s*(?:[-–—]\\s*)?Старт для участников дистанции 20\\s*km$",
+        "identity": {"km": 20, "name": "", "audience": "adult"}
+      },
+      {
+        "scope_ids": [1, 2, 3],
+        "slot_id": 3,
+        "pattern": "^\\d{1,2}:\\d{2}\\s*(?:[-–—]\\s*)?Старт для участников дистанции 30\\s*km$",
+        "identity": {"km": 30, "name": "", "audience": "adult"}
+      }
+    ]
+  },
   "document_identity": {
+    "168": {
+      "documents": [
+        {
+          "url": "https://reg.russiarunning.com/file/79882c2b-906c-4c6c-9de9-cf417ea52cd7/%D0%BF%D0%B5%D0%BB%D1%8C%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D0%B1%D0%BE%D0%BA%202027.docx/download",
+          "sha256": "1a3f43382a6b4f9ef839fc26d66f5b3e592bbb4b5b9bb4a1abf293a9d1f092ed",
+          "alias": "Пельменный Кубок",
+          "excerpt": "ОБЩИЕ ПОЛОЖЕНИЯ Новогодний легкоатлетический забег \"Пельменный Кубок\" (далее – Забег) проводится в 3 этапа: I этап - 03.01.2027 г. – г. Глазов, II этап - 05.01.2027 г. - г. Воткинск, III этап - 07.01.2027 г. - г.Ижевск."
+        }
+      ]
+    },
+    "171": {
+      "documents": [
+        {
+          "url": "https://reg.russiarunning.com/file/72e14fbd-8d06-4631-a89b-aec6065d84e7/%D0%BF%D0%B5%D0%BB%D1%8C%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D0%B1%D0%BE%D0%BA%202027.docx/download",
+          "sha256": "1a3f43382a6b4f9ef839fc26d66f5b3e592bbb4b5b9bb4a1abf293a9d1f092ed",
+          "alias": "Пельменный Кубок",
+          "excerpt": "ОБЩИЕ ПОЛОЖЕНИЯ Новогодний легкоатлетический забег \"Пельменный Кубок\" (далее – Забег) проводится в 3 этапа: I этап - 03.01.2027 г. – г. Глазов, II этап - 05.01.2027 г. - г. Воткинск, III этап - 07.01.2027 г. - г.Ижевск."
+        }
+      ]
+    },
+    "173": {
+      "documents": [
+        {
+          "url": "https://reg.russiarunning.com/file/30f1d2d1-a5ee-438c-af38-ae1b78bff359/%D0%BF%D0%B5%D0%BB%D1%8C%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D0%B1%D0%BE%D0%BA%202027.docx/download",
+          "sha256": "1a3f43382a6b4f9ef839fc26d66f5b3e592bbb4b5b9bb4a1abf293a9d1f092ed",
+          "alias": "Пельменный Кубок",
+          "excerpt": "ОБЩИЕ ПОЛОЖЕНИЯ Новогодний легкоатлетический забег \"Пельменный Кубок\" (далее – Забег) проводится в 3 этапа: I этап - 03.01.2027 г. – г. Глазов, II этап - 05.01.2027 г. - г. Воткинск, III этап - 07.01.2027 г. - г.Ижевск."
+        }
+      ]
+    },
     "170": {
       "documents": [
         {
