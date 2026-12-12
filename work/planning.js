@@ -522,6 +522,11 @@ function courseGroup(option) {
   if (option.audience==='kids') return 2;
   return /парн|эстафет|команд|relay|team|дуэт|duo|скандинав|ходьб|каникросс|с собак/i.test(option.name||'')?1:0;
 }
+// Рядом с детской дистанцией стоит плашка «Дети», поэтому общие слова «Детский забег ·» в таблице не повторяем.
+// Собственные названия («Детская миля», «Детский трейл») остаются, плашка им не нужна.
+function kidsCourseLabel(option) {
+  return optionLabel(option).replace(/^детски[йе](\s+(забеги?|старты?))?(\s*·\s*|$)/i,'').replace(/\s*\(детский\)/i,'')||distanceLabel(option.km);
+}
 function orderedCourses(slots) {
   return slots.map((option,index)=>({option,index})).sort((a,b)=>courseGroup(a.option)-courseGroup(b.option)||
     (a.option.km??Infinity)-(b.option.km??Infinity)||a.index-b.index).map(({option})=>option);
@@ -544,23 +549,15 @@ function courseDetails(race,slots) {
   const otherId='course-remaining-'+race.id;
   const other=canCollapse?make('tbody',{role:'rowgroup',id:otherId,hidden:''}):null;
   const shared=sharedPriceUntil(slots);
-  // Детские дистанции идут в конце: один подзаголовок вместо подписи у каждой строки.
-  const kidsHeading=slots.some(option=>option.audience!=='kids');
-  const headed=new Set();
   for (const option of slots) {
     const match=filtered&&matches(option);
     const group=other&&!match?other:body;
-    if (kidsHeading&&option.audience==='kids'&&!headed.has(group)) {
-      headed.add(group);
-      const heading=make('tr',{role:'row',class:'course-group'});
-      heading.append(make('th',{scope:'colgroup',role:'rowheader',colspan:'6'},'Детские старты'));
-      group.append(heading);
-    }
     const row=make('tr',{role:'row',class:match?'course-match':''});
-    const name=make('th',{scope:'row',role:'rowheader'},optionLabel(option));
+    const label=option.audience==='kids'?kidsCourseLabel(option):optionLabel(option);
+    const name=make('th',{scope:'row',role:'rowheader'},label);
+    if (option.audience==='kids'&&!/детск|мальчик|девоч/i.test(label)) name.append(' ',make('span',{class:'type course-kids'},'Дети'));
     if (match) name.prepend(make('span',{class:'sr-only'},'По фильтру: '));
     if (optionAge(option)) name.append(make('span',{class:'course-age'},optionAge(option)));
-    if (option.audience==='kids'&&!kidsHeading) name.append(make('span',{class:'course-audience'},'Детская дистанция'));
     if (distanceHasSupportPoint(race,option)) name.append(supportBadge('course-support-point'));
     name.append(make('span',{class:'option-save-feedback',role:'status'}));
     row.append(name);

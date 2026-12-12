@@ -1,6 +1,6 @@
 // Секреты выводятся только в явном окне личной ссылки; state и сообщения их не содержат.
 let teamJoinedLinkShown=false;
-const teamLinkHelp='Сохраните её, чтобы войти с другого браузера или устройства. Не пересылайте её другим. Потеряли ссылку — напишите нам.';
+const teamLinkHelp='Сохраните ссылку, чтобы войти с другого браузера или устройства. Не пересылайте её другим. Потеряли ссылку — напишите нам.';
 const teamLinkFirstHelp='Готово! Скопируйте персональную ссылку и сохраните её: по ней можно войти с другого браузера или устройства. Не пересылайте её, иначе другой человек сможет зайти в ваш аккаунт. В этом браузере вы уже вошли, повторять вход не нужно.';
 function showTeamPersonalLink({focus=true,first=false}={}) {
   const link=teamReader?.personalLink();
@@ -9,7 +9,7 @@ function showTeamPersonalLink({focus=true,first=false}={}) {
   get('team-link-help').textContent=first?teamLinkFirstHelp:teamLinkHelp;
   get('team-personal-link').hidden=false;
   get('team-my-link').setAttribute('aria-expanded','true');
-  if (focus) {get('team-link-title').focus({preventScroll:true});get('team-personal-link').scrollIntoView({block:'nearest'});}
+  if (focus) {get('team-link-help').focus({preventScroll:true});get('team-personal-link').scrollIntoView({block:'nearest'});}
 }
 function hideTeamPersonalLink({focus=false}={}) {
   get('team-personal-link').hidden=true;get('team-link-value').value='';get('team-link-status').textContent='';
