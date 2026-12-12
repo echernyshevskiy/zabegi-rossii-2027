@@ -2105,12 +2105,76 @@
       "facts": [],
       "notes": "Основная часть мероприятия указана 03.10.2027, но заголовок программы содержит 10.10.2027. Время подтверждается отдельной HTML-программой на странице организатора."
     },
+    "67": {
+      "url": "https://goldenultra.ru/files/regulations/zv_regulation_2027.pdf",
+      "sha256": "559cd3b4a01dedb6bf9a722c1ba5465ffceb20e649b2a72f3040bd7abf12b30a",
+      "facts": [
+        {
+          "field": "slot_start",
+          "slot": "10km",
+          "slot_id": 1,
+          "km": 10,
+          "value": "2027-02-27 12:00"
+        },
+        {
+          "field": "slot_start",
+          "slot": "20km",
+          "slot_id": 2,
+          "km": 20,
+          "value": "2027-02-27 11:45"
+        },
+        {
+          "field": "slot_start",
+          "slot": "30km",
+          "slot_id": 3,
+          "km": 30,
+          "value": "2027-02-27 11:15"
+        }
+      ],
+      "media_type": "application/pdf",
+      "reviewed_on": "2026-12-12",
+      "dates": [
+        "2027-02-27",
+        "2027-02-27"
+      ]
+    },
     "68": {
       "url": "https://goldenultra.ru/mdc/mdc_regulation_spring_2027.pdf",
       "sha256": "8c8c69056d37185dfb9cd9ff4146072d6699eb2907859f5554afafa56c553bee",
-      "facts": [],
+      "facts": [
+        {
+          "field": "slot_start",
+          "slot": "3km",
+          "slot_id": 1,
+          "km": 3,
+          "value": "2027-03-20 13:30",
+          "audience": "kids"
+        },
+        {
+          "field": "slot_start",
+          "slot": "1km",
+          "slot_id": 2,
+          "km": 1,
+          "value": "2027-03-20 14:30",
+          "audience": "kids"
+        },
+        {
+          "field": "slot_start",
+          "slot": "9km",
+          "slot_id": 3,
+          "km": 9,
+          "value": "2027-03-20 16:00"
+        },
+        {
+          "field": "slot_start",
+          "slot": "relay-3x3km",
+          "slot_id": 4,
+          "km": 9,
+          "value": "2027-03-20 16:00"
+        }
+      ],
       "media_type": "application/pdf",
-      "reviewed_on": "2026-12-07",
+      "reviewed_on": "2026-12-12",
       "dates": [
         "2027-03-20",
         "2027-03-20"
@@ -3048,6 +3112,33 @@
     }
   },
   "document_identity": {
+    "170": {
+      "documents": [
+        {
+          "url": "https://reg.russiarunning.com/file/88267b25-545f-4994-8598-1c4bc662e769/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_75%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_3%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%9D%D0%9E%D0%92%D0%9E%D0%93%D0%9E%D0%94%D0%9D%D0%98%D0%99.doc/download",
+          "sha256": "f610e05085bdfdf63aae568376e7ce541b84014d3ab6985c7731066851197741",
+          "alias": "75 забег «А ПОБЕГАТЬ?» в Перовском сквере"
+        }
+      ]
+    },
+    "157": {
+      "documents": [
+        {
+          "url": "https://reg.russiarunning.com/file/df678802-44aa-4b2b-b80f-8060bb1f7bdf/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_141%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_6%20%D1%84%D0%B5%D0%B2%D1%80%D0%B0%D0%BB%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%93%D0%9E%D0%94%20%D0%9A%D0%9E%D0%97%D0%AB.doc/download",
+          "sha256": "38289cef9ee98a5ce8c147bdec3b04df5cc8530bb3bfd19934a3d1d99c4185bf",
+          "alias": "141 забег «А ПОБЕГАТЬ?» в Перовском сквере"
+        }
+      ]
+    },
+    "158": {
+      "documents": [
+        {
+          "url": "https://reg.russiarunning.com/file/beb5208a-acfb-4286-a519-e6ea43aae443/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_142%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_14%20%D1%84%D0%B5%D0%B2%D1%80%D0%B0%D0%BB%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%94%D0%B5%D0%BD%D1%8C%20%D0%A1%D0%B2%D1%8F%D1%82%D0%BE%D0%B3%D0%BE%20%D0%92%D0%B0%D0%BB%D0%B5%D0%BD%D1%82%D0%B8%D0%BD%D0%B0.doc/download",
+          "sha256": "8535a5d4882412d5587597058c321e40b73256692a471e78cc8301d132afda88",
+          "alias": "142 забег «А ПОБЕГАТЬ?» в Перовском сквере"
+        }
+      ]
+    },
     "27": {
       "aliases": [
         "ЗаБег.РФ"
