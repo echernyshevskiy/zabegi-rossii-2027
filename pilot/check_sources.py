@@ -866,11 +866,12 @@ def parse_grut_rules(data, baseline):
     reader = PdfReader(BytesIO(data), strict=True)
     if len(reader.pages) < 2:
         raise SourceError('GRUT regulations are truncated')
-    first = normalize(reader.pages[0].extract_text())
+    # The December 2026 edition loses almost every space with pypdf's font-based width.
+    first = normalize(reader.pages[0].extract_text(space_width=200.0))
     require_title(first[:200], 'Golden Ring Ultra Trail 100')
     date_heading = re.search(r'Дата мероприятия:\s*([^\.]{5,70}?года)', first)
     fields = [show_date(date_heading[1] if date_heading else '', baseline)]
-    text = first + ' ' + normalize(reader.pages[1].extract_text())
+    text = first + ' ' + normalize(reader.pages[1].extract_text(space_width=200.0))
     fields.extend(grut_course_fields(text, baseline, fields[0]['observed']))
     return fields
 
@@ -1560,7 +1561,7 @@ def load_baselines():
             result[name] = {'id': int(race_id), 'dates': ['2027-' + start, '2027-' + (end or start)], 'slots': slots,
                             'distances': catalog_distances(distances, slots),
                             'prices': {slot['km']: slot['price'] for slot in slots if 'price' in slot},
-                            'state': detail.get('state'), 'cancelled': detail.get('cancelled',False), 'autopilotNotes': detail.get('autopilotNotes',{}), 'place': place, 'registration_check': detail.get('registrationCheck'),
+                            'state': detail.get('state'), 'cancelled': detail.get('cancelled',False), 'autopilotNotes': detail.get('autopilotNotes',{}), 'place': place, 'source_place': detail.get('newRaceSource',{}).get('route',{}).get('place'), 'registration_check': detail.get('registrationCheck'),
                             'regulation_url': detail.get('regulationUrl'),
                             'links': [evidence, *site, detail.get('regUrl'), detail.get('dataUrl'), detail.get('profile')]}
     return result

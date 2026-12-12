@@ -9,7 +9,7 @@ from urllib.error import URLError
 from bs4 import BeautifulSoup
 
 from pilot import tier_monitor as health
-from pilot.check_sources import configured_sources,Source,check_source,is_temporary,SOURCE_REGISTRY,parse_myrace as legacy_myrace
+from pilot.check_sources import configured_sources,load_baselines,Source,check_source,is_temporary,SOURCE_REGISTRY,parse_myrace as legacy_myrace
 from pilot.commercial import parse_myrace,parse_golden
 from pilot.ironstar_prices import parse as ironstar
 from pilot.tests.test_commercial import B,NAMES,NOW,baseline,event,prices
@@ -134,6 +134,14 @@ class IronstarOffers(TestCase):
         self.assertEqual(next(f['observed'] for f in fs if f['field']=='registration'),'open')
         source=next(s for s in configured_sources(B) if s.race==NAMES[161] and s.key=='official-commerce-161')
         self.assertIn('price_rub',source.checks)
+
+    def test_full_catalogue_place_is_checked_by_the_organizer_wording(self):
+        organizer=load_baselines()['MANSTAR Сириус']
+        self.assertEqual((organizer['place'],organizer['source_place']),('Федеральная территория Сириус','Сириус (Сочи)'))
+        race=dict(baseline(161),place='Нижегородская область, Нижний Новгород',source_place='Нижний Новгород')
+        self.assertEqual(prices(self.parse(b=race))[0]['observed'],2500)
+        for place in (None,'Казань'):
+            with self.assertRaisesRegex(ValueError,'place does not match'):self.parse(b=dict(race,source_place=place))
 
     def test_countdown_and_blank_registration_link_are_not_sufficient(self):
         p=BeautifulSoup(self.raw(),'html.parser');p.select_one('#__NUXT_DATA__').decompose()
