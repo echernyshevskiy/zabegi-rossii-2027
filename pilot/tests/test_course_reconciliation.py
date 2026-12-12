@@ -113,6 +113,32 @@ class CourseReconciliation(TestCase):
         self.assertEqual(resolution['resolution_evidence']['course'], self.row)
         self.assertEqual(self.item, old)
 
+    def test_admitted_shirt_ticket_uses_its_native_code_among_equal_lengths(self):
+        result = deepcopy(self.result)
+        result['source'] = 'russiarunning-commerce-900'
+        item = deepcopy(self.item)
+        item['observations'][0]['source'] = result['source']
+        item['proposed'].update(platform_code='shirt', name='Short + футболка', candidate_ids=[1, 2])
+        plain = self.race['slots'][0]
+        shirt = dict(plain, id=2, name='Short + футболка',
+                     sourceBinding=dict(source='new-race-900', code='shirt', url=result['url']))
+        self.race['slots'].append(shirt)
+        field = result['fields'][0]
+        field['tracked_ids'].append(2)
+        row = field['observed'][0]
+        row.update(catalog_id=None)
+        row['variants'].append(dict(code='shirt', name='Short + футболка'))
+        field['observed'].append(dict(row, code='other', variants=[dict(code='other', name='Other')]))
+        resolution = binding_resolution(item, result, self.race, admitted_only=True)
+        self.assertEqual(resolution['resolved_course_id'], 2)
+        self.assertEqual(resolution['resolved_by'], 'admitted-course-code')
+
+        row['variants'][1]['name'] = 'Short without shirt'
+        self.assertIsNone(binding_resolution(item, result, self.race, admitted_only=True))
+        row['variants'][1]['name'] = shirt['name']
+        shirt['sourceBinding']['url'] = 'https://example.org/other'
+        self.assertIsNone(binding_resolution(item, result, self.race, admitted_only=True))
+
     def test_absence_error_stale_or_partial_inventory_does_not_close_binding(self):
         for update in (dict(fields=[]), dict(error='timeout'), dict(url='https://example.org/other'),
                        dict(source='another'), dict(checked_at='2026-12-10T09:00:00Z')):

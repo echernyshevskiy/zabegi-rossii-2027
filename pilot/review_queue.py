@@ -475,7 +475,7 @@ def update_queue(report, baselines, previous, decisions):
     from pilot.course_reconciliation import binding_resolution
     results={r['source']:r for r in report['sources']}
     for key,item in list(entries.items()):
-        if key in fresh or item['field'] != 'course_binding' or item['status'] != 'pending' or key in decisions:
+        if item['field'] != 'course_binding' or item['status'] != 'pending' or key in decisions:
             continue
         for evidence in item['observations']:
             source=configured.get(evidence['source'])
@@ -485,7 +485,7 @@ def update_queue(report, baselines, previous, decisions):
                     or race['id'] != item['race_id'] or source.url != result['url']
                     or result.get('race') != item['race']):
                 continue
-            resolution=binding_resolution(item,result,race)
+            resolution=binding_resolution(item,result,race,admitted_only=key in fresh)
             if resolution:
                 entries[key]=dict(item,**resolution)
                 fresh.add(key)

@@ -44,8 +44,36 @@ def accepted_measurements(changes, reference, records, race, decisions):
     return True
 
 
-def binding_resolution(item, result, race):
-    """Absence of a binding warning is insufficient; require a full fresh map."""
+def admitted_course_id(proposed, records, result, race):
+    race_id = race['id']
+    if result['source'] != f'russiarunning-commerce-{race_id}':
+        return None
+    code = proposed.get('platform_code')
+    observed = [(row, variant) for row in records for variant in row['variants']
+                if variant['code'] == code]
+    if len(observed) != 1:
+        return None
+    row, variant = observed[0]
+    expected = dict(source=f'new-race-{race_id}', url=result['url'], code=code)
+    slots = [s for s in race['slots'] if s.get('sourceBinding') == expected]
+    if len(slots) != 1 or row.get('mapping_changed') or row.get('exclude_from_catalogue'):
+        return None
+    slot = slots[0]
+    if (row.get('catalogue_group') or row.get('catalog_id') not in (None, slot['id'])
+            or slot['id'] not in proposed.get('candidate_ids', [])
+            or row.get('raw_km') != slot['km'] or row['km'] != slot['km']
+            or row['relay'] != is_relay_course(slot)
+            or row.get('date') != slot.get('date', race['dates'][0])
+            or row['audience'] not in ('unknown', slot.get('audience', 'adult'))
+            or any(row.get(k) != proposed.get(k) for k in ('date', 'km', 'relay'))
+            or ' '.join(variant['name'].split()) != ' '.join(proposed.get('name', '').split())
+            or ' '.join(variant['name'].split()) != ' '.join(slot['name'].split())):
+        return None
+    return slot['id'], row
+
+
+def binding_resolution(item, result, race, *, admitted_only=False):
+    """Require current native proof for a specific permanent course ID."""
     evidence = item.get('observations', [])
     if (len(evidence) != 1 or 'error' in result
             or evidence[0]['source'] != result['source']
@@ -62,11 +90,18 @@ def binding_resolution(item, result, race):
     except ValueError:
         return None
     tracked = field.get('tracked_ids', [])
-    if (set(tracked) != {s['id'] for s in race['slots']}
-            or catalogue_gaps(records, race, 'running_courses', tracked)):
-        return None
     proposed = item.get('proposed')
-    if not isinstance(proposed, dict) or evidence[0]['value'] != proposed:
+    if (set(tracked) != {s['id'] for s in race['slots']}
+            or not isinstance(proposed, dict) or evidence[0]['value'] != proposed):
+        return None
+    admitted = admitted_course_id(proposed, records, result, race)
+    if admitted:
+        sid, row = admitted
+        return dict(status='resolved', resolved_by='admitted-course-code', resolved_course_id=sid,
+                    last_seen=result['checked_at'], resolution_evidence=dict(
+                        source=result['source'], url=result['url'], checked_at=result['checked_at'],
+                        course=deepcopy(row)))
+    if admitted_only or catalogue_gaps(records, race, 'running_courses', tracked):
         return None
     matches = [r for r in records if r['code'] == proposed.get('platform_code')]
     if len(matches) != 1:
