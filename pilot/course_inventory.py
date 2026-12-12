@@ -5,8 +5,24 @@ from copy import deepcopy
 from pilot.check_sources import make_field, configured_sources
 from pilot.review_queue import classify_field, fingerprint, safe_link, table_cell
 from pilot.field_freshness import timestamp
-from pilot.course_matching import validated, compare, catalogue_gaps
+from pilot.course_matching import REVIEW_IDENTITY, validated, compare, catalogue_gaps
 from pilot.course_reconciliation import accepted_measurements
+
+
+def compare_reviewed_reference(reference, records):
+    """Apply a pinned interpretation to the identical raw reference for comparison."""
+    reviewed = {row['code']: row for row in records
+                if row.get('reviewed_original') and row.get('reviewed_conditions')
+                and not row.get('mapping_changed')}
+    compared = []
+    for old in reference:
+        current = reviewed.get(old['code'])
+        if (current and old.get('catalog_id') in (None, current.get('catalog_id'))
+                and {k: old.get(k) for k in REVIEW_IDENTITY} == current['reviewed_original']
+                and all(old.get(k) == value for k, value in current['reviewed_conditions'].items())):
+            old = dict(old, km=current['km'], catalog_id=current.get('catalog_id'))
+        compared.append(old)
+    return compared
 
 
 def update_inventory(report,baselines,previous,decisions):
@@ -66,7 +82,7 @@ def update_inventory(report,baselines,previous,decisions):
         signature=fingerprint([{k:s.get(k) for k in ('id','name','km','date','audience','disciplineCode')} for s in race['slots']])
         if original and original.get('dismissed_catalog')==signature and original.get('dismissed_source')==fingerprint(records):
             gap={}
-        changes=compare(comparison_reference,records)
+        changes=compare(compare_reviewed_reference(comparison_reference, records), records)
         if gap:changes['catalogue_gaps']=gap
         confirmed = deepcopy(changes) if accepted_measurements(changes,reference,records,race,decisions) else None
         if confirmed:
