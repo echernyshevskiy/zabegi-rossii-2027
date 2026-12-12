@@ -111,6 +111,13 @@ def addition_summary(row):
     return f'{region} · организатор: {org}'
 
 
+def _districts(text):
+    """Районы Москвы из нескольких слов: «Чертаново Южное», а не «Чертаново южное»."""
+    for name in _place_rules().get('districts', []):
+        text = re.sub(r'(?<![\w-])' + re.escape(name).replace('ё', '[её]').replace('Ё', '[ЕЁ]') + r'(?![\w-])', name, text, flags=re.I)
+    return text
+
+
 def _hyphenated():
     """Составные названия мест в их обычном написании: «Фили-Давыдково», «Ростов-на-Дону»."""
     rules = _place_rules()
@@ -192,7 +199,7 @@ def race_name(name, place=''):
         text = text[:city.start()].strip(' -–—,')
     if _is_shouting(text):
         brand = bool(re.search(r'\b[A-Z]{2,}\b', text))
-        text = _sentence_case(text, _proper_nouns(place), brand)
+        text = _districts(_sentence_case(text, _proper_nouns(place), brand))
     return text or original
 
 
