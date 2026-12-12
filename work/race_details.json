@@ -11654,6 +11654,27 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenGlazov",
           "code": "d438a43a-bdc2-42f3-8671-91efec46a27b"
         }
+      },
+      {
+        "id": 5,
+        "km": 15,
+        "name": "Командный зачет 3 по 5 км",
+        "date": "2027-01-03",
+        "label": "Эстафета 3 × 5 км · взнос за команду",
+        "minAge": 16,
+        "price": 4200,
+        "legacyKeys": [
+          [
+            15,
+            "Командный зачет 3 по 5 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "russiarunning-commerce-168",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenGlazov",
+          "code": "bc333951-12a1-456b-839b-2cb66c481656"
+        },
+        "disciplineCode": "run-relay"
       }
     ],
     "state": "open",
@@ -11957,6 +11978,47 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenVotkinsk",
           "code": "98a56939-900d-4aec-8c64-7cda94ff4f50"
         }
+      },
+      {
+        "id": 4,
+        "km": 3,
+        "name": "Забег 3 км (16+)",
+        "date": "2027-01-05",
+        "label": "3 км",
+        "minAge": 16,
+        "price": 1500,
+        "legacyKeys": [
+          [
+            3,
+            "Забег 3 км (16+)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "russiarunning-commerce-171",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenVotkinsk",
+          "code": "e7686387-6ff7-444f-8798-7406e94230c8"
+        }
+      },
+      {
+        "id": 5,
+        "km": 9,
+        "name": "Командный зачет 3 по 3 км",
+        "date": "2027-01-05",
+        "label": "Эстафета 3 × 3 км · взнос за команду",
+        "minAge": 16,
+        "price": 4200,
+        "legacyKeys": [
+          [
+            9,
+            "Командный зачет 3 по 3 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "russiarunning-commerce-171",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenVotkinsk",
+          "code": "79b1506c-4ab9-4745-97c3-dd84bdad5432"
+        },
+        "disciplineCode": "run-relay"
       }
     ],
     "state": "open",
@@ -12110,6 +12172,27 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenIzhevsk",
           "code": "d4b103c1-5d28-47ee-b2e3-478158fb4e96"
         }
+      },
+      {
+        "id": 5,
+        "km": 15,
+        "name": "Командный зачет 3 по 5 км",
+        "date": "2027-01-07",
+        "label": "Эстафета 3 × 5 км · взнос за команду",
+        "minAge": 16,
+        "price": 4200,
+        "legacyKeys": [
+          [
+            15,
+            "Командный зачет 3 по 5 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "russiarunning-commerce-173",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenIzhevsk",
+          "code": "3d1c480c-b27c-4b25-8810-62bf1b7a9530"
+        },
+        "disciplineCode": "run-relay"
       }
     ],
     "state": "open",
