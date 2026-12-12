@@ -377,6 +377,33 @@ def retire_legacy_price_questions(entries, groups, checked_prices, decisions):
             entries[key] = dict(item, status='resolved', superseded_by=sorted(successors))
 
 
+def consolidate_course_inventory_questions(entries, fresh, decisions, day):
+    from pilot.auto_apply import moscow_day
+
+    pairs = defaultdict(dict)
+    for key in sorted(fresh):
+        item = entries[key]
+        if (item['field'] != 'course_changes' or item['status'] != 'pending'
+                or key in decisions or len(item['observations']) != 1):
+            continue
+        evidence = item['observations'][0]
+        source = re.fullmatch(r'(russiarunning|toplist)(-commerce)?-(\d+)', evidence['source'])
+        if not source or source[3] != str(item['race_id']) or evidence['decision'] != 'candidate':
+            continue
+        checked = moscow_day(evidence['checked_at']).isoformat()
+        if day and day != checked:
+            continue
+        reference = item['subject'].rsplit(':', 2)[-2:]
+        signature = (item['race_id'], source[1], evidence['url'], checked,
+                     tuple(reference), item['revision'])
+        pairs[signature][bool(source[2])] = key
+    for pair in pairs.values():
+        if set(pair) == {False, True}:
+            canonical, duplicate = pair[False], pair[True]
+            entries[duplicate] = dict(entries[duplicate], status='resolved',
+                                      resolved_by=canonical, duplicate_of=canonical)
+
+
 def decide_entry(key, item, old, decisions):
     observations = item['observations']
     highest = max(evidence['rank'] for evidence in observations)
@@ -491,6 +518,7 @@ def update_queue(report, baselines, previous, decisions):
                     if ids=={sid} and sid is not None and historical.get('current')==current.get('current') and historical.get('last_seen','')<=current.get('last_seen',''):
                         entries[alias]=dict(historical,status='resolved',resolved_by=key,identity_migration=True,migration_previous_status=historical['status'])
     retire_legacy_price_questions(entries, groups, checked_prices, decisions)
+    consolidate_course_inventory_questions(entries, fresh, decisions, report.get('day'))
     # Retain superseded native records for audit; no decision or old digest is
     # rewritten. A failed source never causes its only surviving record to close.
     for key in list(fresh):

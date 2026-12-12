@@ -22,6 +22,28 @@ class ReviewQueueChecks(unittest.TestCase):
     def update(self, *sources, previous=None, decisions=None):
         return update_queue({'sources': sources}, self.baselines, previous or {}, decisions or {})
 
+    def test_same_inventory_question_has_one_queue_entry_until_the_readers_disagree(self):
+        changes = {'catalogue_gaps': {'unlisted_courses': [{'code': 'champ42'}]}}
+        primary = self.source('russiarunning-56', make_field(
+            'course_changes', changes, {}, 'Состав площадки', 'inventory:russiarunning-56:s5:revision'))
+        commerce = self.source('russiarunning-commerce-56', make_field(
+            'course_changes', changes, {}, 'Состав площадки', 'inventory:russiarunning-commerce-56:s5:revision'))
+        state, _ = self.update(primary, commerce)
+        canonical, duplicate = sorted(state['entries'], key=lambda key: ' commerce ' in key)
+        self.assertEqual(state['entries'][canonical]['status'], 'pending')
+        self.assertEqual(state['entries'][duplicate]['duplicate_of'], canonical)
+        self.assertEqual(state['entries'][duplicate]['status'], 'resolved')
+
+        # One successful response cannot dismiss a question from another URL
+        # or suppress a different full inventory comparison.
+        stale = dict(primary, checked_at='2026-12-03T08:00:00Z')
+        state, _ = self.update(stale, commerce)
+        self.assertTrue(all(item['status'] == 'pending' for item in state['entries'].values()))
+
+        different = dict(commerce['fields'][0], observed={'removed': [{'code': 'other'}]})
+        state, _ = self.update(primary, dict(commerce, fields=[different]))
+        self.assertTrue(all(item['status'] == 'pending' for item in state['entries'].values()))
+
     def test_unbound_missing_start_time_does_not_abort_other_observations(self):
         # programme-8 in the first live main run after PR151: a child-course
         # clause has no clock and cannot be bound to a permanent course ID.
