@@ -1,6 +1,6 @@
 <section id="team-join" class="team-join" aria-labelledby="team-join-title" hidden>
   <h2 id="team-join-title" tabindex="-1">Создайте аккаунт, чтобы ваши отметки сохранялись, а другие атлеты видели ваши старты</h2>
-  <p id="team-join-existing" hidden>Вы уже вошли по персональной ссылке. Для другого участника сначала нажмите «Выйти».</p>
+  <p id="team-join-existing" hidden>Вы уже вошли по персональной ссылке. Для другого участника сначала нажмите «Персональная ссылка» → «Выйти из кабинета».</p>
   <form id="team-join-form" autocomplete="off">
     <label for="team-join-nick">Ник в Telegram</label>
     <p id="team-join-hint" class="team-join-hint">Укажите ваш ник в Telegram, чтобы команда могла вас узнать. До 40 знаков.</p>
@@ -12,11 +12,10 @@
   <p id="team-join-status" class="team-join-status" role="status" aria-live="polite"></p>
   <a id="team-join-owner" class="plain-button" target="_blank" rel="noopener noreferrer" hidden>Написать владельцу в Telegram<span class="sr-only"> (новая вкладка)</span></a>
 </section>
-<section id="team-personal-link" class="team-personal-link" aria-labelledby="team-link-title" hidden>
-  <h2 id="team-link-title" tabindex="-1">Персональная ссылка</h2>
-  <p id="team-link-help">Сохраните её, чтобы войти с другого браузера или устройства. Не пересылайте её другим. Потеряли ссылку — напишите нам.</p>
+<section id="team-personal-link" class="team-personal-link" aria-label="Персональная ссылка" hidden>
+  <p id="team-link-help" tabindex="-1">Сохраните ссылку, чтобы войти с другого браузера или устройства. Не пересылайте её другим. Потеряли ссылку — напишите нам.</p>
   <label class="sr-only" for="team-link-value">Персональная ссылка для входа</label>
   <input id="team-link-value" type="text" readonly autocomplete="off" spellcheck="false" aria-describedby="team-link-help">
-  <div class="team-link-actions"><button id="team-link-copy" class="plain-button" type="button">Скопировать ссылку</button><button id="team-link-close" class="plain-button" type="button">Закрыть окно</button></div>
+  <div class="team-link-actions"><button id="team-link-copy" class="plain-button" type="button">Скопировать ссылку</button><button id="team-link-close" class="plain-button" type="button">Закрыть окно</button><button id="team-logout" class="team-logout" type="button" hidden>Выйти из кабинета</button></div>
   <p id="team-link-status" role="status" aria-live="polite"></p>
 </section>

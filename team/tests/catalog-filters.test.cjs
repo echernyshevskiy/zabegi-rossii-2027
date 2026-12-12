@@ -93,6 +93,15 @@ test('race type selects a surface or a format on any surface', () => {
   assert.deepEqual(['', 'A', 'T', 'backyard', 'relay'].map(pick), ['0,1,2', '0,2', '1', '1', '2']);
 });
 
+test('kids courses drop generic words next to the badge but keep their own names', () => {
+  const context = vm.createContext({ optionLabel: option => option.label, distanceLabel: km => km * 1000 + ' м' });
+  vm.runInContext(source.slice(source.indexOf('function kidsCourseLabel('), source.indexOf('function orderedCourses(')), context);
+  const show = (label, km = 0.5) => context.kidsCourseLabel({ label, km });
+  assert.deepEqual(['Детский · 500 м', 'Детский забег · 1 км', 'Детские забеги · 1 км', 'Детский старт', 'FUN RUN · 1 км (детский)',
+    'Детская миля · 400 м', 'Детский трейл · 500 м', '1 км'].map(label => show(label)),
+  ['500 м', '1 км', '1 км', '500 м', 'FUN RUN · 1 км', 'Детская миля · 400 м', 'Детский трейл · 500 м', '1 км']);
+});
+
 test('F3: a month with other matches keeps navigation enabled', () => {
   const h = harness();
   h.run('drawFilterResults(0,true)');

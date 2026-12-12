@@ -265,12 +265,12 @@ for marker, value in {'__RECORDS__':records,'__LEGACY_RACE_IDS__':legacy_ids,'__
     assert text.count(marker)==1, marker
     text=text.replace(marker,js(value))
 account = '''<div id="team-account" class="team-account" aria-label="Участник календаря" hidden>
-  <div id="team-account-line" class="team-account-line" hidden><p id="team-identity"></p><button id="team-my-link" class="plain-button" type="button" aria-controls="team-personal-link" aria-expanded="false" hidden>Персональная ссылка<svg class="chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></button><button id="team-logout" class="plain-button" type="button" hidden>Выйти</button></div>
+  <div id="team-account-line" class="team-account-line" hidden><p id="team-identity"></p><button id="team-my-link" class="plain-button" type="button" aria-controls="team-personal-link" aria-expanded="false" hidden>Персональная ссылка<svg class="chevron" viewBox="0 0 12 12" aria-hidden="true"><path d="m3 4.5 3 3 3-3"/></svg></button></div>
   <p id="team-status" class="team-status" role="status" hidden></p>
   <button id="team-retry" class="plain-button" type="button" hidden>Повторить чтение</button>
   <div id="team-write-status" class="team-write-status" role="status"></div>
   <section id="team-transfer" class="team-transfer" aria-label="Перенос отметок с устройства" hidden></section>
-  <div id="team-privacy" class="team-privacy" hidden><p>Ваш ник и отметки видят участники команды со своими ссылками. Посетители без ссылки видят только количество. На устройстве сохраняется последняя копия не старше суток; «Выйти» удаляет ники и личные отметки из этой копии. Ссылка — ваш ключ: не пересылайте её. Если потеряли или переслали — попросите новую у владельца.</p><button id="team-privacy-ok" class="plain-button" type="button">Понятно</button></div>
+  <div id="team-privacy" class="team-privacy" hidden><p>Ваш ник и отметки видят участники команды со своими ссылками. Посетители без ссылки видят только количество. На устройстве сохраняется последняя копия не старше суток; «Выйти из кабинета» удаляет ники и личные отметки из этой копии. Ссылка — ваш ключ: не пересылайте её. Если потеряли или переслали — попросите новую у владельца.</p><button id="team-privacy-ok" class="plain-button" type="button">Понятно</button></div>
   <p id="team-shortlist-note" class="team-local-note" hidden></p>
 __TEAM_JOIN_FORM__
 </div>'''
