@@ -1,6 +1,7 @@
 import argparse
 import base64
 import csv
+import hashlib
 from html import escape
 import json
 import math
@@ -41,17 +42,27 @@ REGION_NAMES = {
     'MOS': 'Москва', 'MOW': 'Московская область', 'SPE': 'Санкт-Петербург',
     'KEM': 'Кемеровская область — Кузбасс', 'CR': 'Крым',
 }
-CENTER = math.radians(65)
-CENTER_LON = math.radians(95)
+# Плоская карта мира в проекции Меркатора, как у Яндекс- и Google-карт.
+# Мир разрезан в Беринговом проливе: Чукотка остаётся справа вместе с Россией,
+# Аляска — слева. Антарктиды на карте нет.
+CENTER_LON = 11
+CUT_LON = CENTER_LON - 180
+WORLD_LAT = (-56, 84)
+HOME_ASPECT = 2.08  # совпадает с aspect-ratio карты в territory.css
+HOME_TOP_LAT = 80.5  # верхний край вида России: северные архипелаги у самого края
 
-def project(lon, lat):
-    longitude = math.radians(lon) - CENTER_LON
-    latitude = math.radians(lat)
-    k = math.sqrt(2 / (1 + math.sin(CENTER)*math.sin(latitude) +
-                       math.cos(CENTER)*math.cos(latitude)*math.cos(longitude)))
-    return (k * math.cos(latitude) * math.sin(longitude),
-            -k * (math.cos(CENTER)*math.sin(latitude) -
-                  math.sin(CENTER)*math.cos(latitude)*math.cos(longitude)))
+def unwrap(lon):
+    return lon + 360 if lon < CUT_LON else lon
+
+def project(lon, lat, wrap=True):
+    lat = max(-85, min(85, lat))
+    return (math.radians((unwrap(lon) if wrap else lon) - CENTER_LON),
+            -math.log(math.tan(math.pi/4 + math.radians(lat)/2)))
+
+def project_ring(ring):
+    """Сдвигает кольцо целиком, чтобы острова у линии разреза не рвались пополам."""
+    shift = 360 if sum(lon for lon, _ in ring) / len(ring) < CUT_LON else 0
+    return [project(lon + shift, lat, wrap=False) for lon, lat in ring]
 
 def deviation(point, start, end):
     dx, dy = end[0] - start[0], end[1] - start[1]
@@ -89,7 +100,7 @@ def regions():
         polygons = [shape['coordinates']] if shape['type'] == 'Polygon' else shape['coordinates']
         for polygon in polygons:
             for ring in polygon:
-                projected = [project(*p) for p in ring]
+                projected = project_ring(ring)
                 half = len(projected)//2
                 result = simplify(projected[:half+1], 0.00022)[:-1] + simplify(projected[half:], 0.00022)
                 if len(result) > 3:
@@ -128,29 +139,84 @@ with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
             positions[fields[0]] = map_position(fields[0], *fields[4:6])
 assert map_locations.keys() <= positions.keys(), map_locations.keys() - positions.keys()
 points.extend(point for point in positions.values() if point is not None)
-x0, y0 = min(x for x,y in points), min(y for x,y in points)
-scale = 1060/(max(x for x,y in points)-x0)
+# Вид при открытии: снизу — южная граница России и самые южные старты, сверху —
+# северные архипелаги у края. Чукотка прижата к правому краю (дальше — линия
+# разреза мира), лишнее место по ширине уходит на запад, к соседям в Европе.
 width = 1110
-height = round((max(y for x,y in points)-y0)*scale + 50)
+height = round(width/HOME_ASPECT)
+y0 = project(0, HOME_TOP_LAT)[1]
+max_x = max(x for x,y in points)
+scale = min((width-50)/(max_x-min(x for x,y in points)), (height-50)/(max(y for x,y in points)-y0))
+x0 = max_x - (width-50)/scale
 
 def pixel(x,y):
     return [round((x-x0)*scale+25, 1),round((y-y0)*scale+25, 1)]
+
+def number(value):
+    text = f'{value:g}'
+    return text.replace('0.', '.', 1) if text.startswith(('0.', '-0.')) else text
+
+def relative_path(rings):
+    """Контур SVG относительными шагами между округлёнными точками: ошибка не копится, а запись короче вдвое."""
+    commands=[]
+    for ring in rings:
+        points=[pixel(*p) for p in ring]
+        if points[0]==points[-1]:
+            points.pop()
+        steps=''
+        for (ax,ay),(bx,by) in zip(points,points[1:]):
+            dx,dy=round(bx-ax,1),round(by-ay,1)
+            if dx or dy:
+                for value in (dx,dy):
+                    text=number(value)
+                    steps+=text if not steps or text[0]=='-' else ' '+text
+        commands.append(f'M{number(points[0][0])} {number(points[0][1])}l{steps}z')
+    return ''.join(commands)
+
+def world_countries():
+    """Страны мира кроме России: точнее у соседей, чтобы граница не расходилась с регионами."""
+    from_file = json.loads((WORK/'natural-earth-countries.json').read_text(encoding='utf-8'))
+    result = []
+    for country in from_file['countries']:
+        epsilon = 0.0005 if country['near'] else 0.002
+        rings = []
+        for ring in country['rings']:
+            projected = project_ring(ring + ring[:1])
+            half = len(projected)//2
+            simple = simplify(projected[:half+1], epsilon)[:-1] + simplify(projected[half:], epsilon)
+            if len(simple) > 3:
+                rings.append(simple)
+        if rings:
+            xs = [pixel(*p)[0] for ring in rings for p in ring]
+            ys = [pixel(*p)[1] for ring in rings for p in ring]
+            home = max(xs) > 0 and min(xs) < width and max(ys) > 0 and min(ys) < height
+            result.append([country['code'], country['name'], relative_path(rings), home])
+    assert len({row[0] for row in result}) == len(result), 'Duplicate country codes'
+    return result
+
+countries = world_countries()
+# Страны, которые видны рядом с Россией при открытии, идут в основной файл; остальной мир — при отдалении.
+near_countries = [row[:3] for row in countries if row[3]]
+far_countries = [row[:3] for row in countries if not row[3]]
+world_top = pixel(*project(0, WORLD_LAT[1]))[1]
+world_left = pixel(math.radians(CUT_LON - CENTER_LON), 0)[0] - 25
+world_right = pixel(math.radians(CUT_LON + 360 - CENTER_LON), 0)[0] + 25
+world_bottom = pixel(*project(0, WORLD_LAT[0]))[1]
+world_box = [world_left, world_top, round(world_right-world_left, 1), round(world_bottom-world_top, 1)]
+assert world_left <= 0 and world_top <= 0 and world_left+world_box[2] >= width and world_top+world_box[3] >= height, world_box
 
 shapes=[]
 names={**REGION_NAMES}
 for code, region in sorted(features.items()):
     names[code]=region['name']
-    commands=[]
-    for ring in region['rings']:
-        commands.append('M'+' '.join(','.join(str(v) for v in pixel(*p)) for p in ring[:-1])+'Z')
-    shapes.append([code, ''.join(commands)])
+    shapes.append([code, relative_path(region['rings'])])
 assert len(set(names.values())) == len(names), 'Duplicate region names'
 
 grid = []
-for lat in [40, 50, 60, 70, 80]:
-    grid.append([pixel(*project(lon,lat)) for lon in range(15,207,2)])
-for lon in range(20,201,20):
-    grid.append([pixel(*project(lon,lat)) for lat in range(40,86)])
+for lat in [-40, -20, 0, 20, 40, 60, 80]:
+    grid.append([pixel(*project(CUT_LON, lat, wrap=False)), pixel(*project(CUT_LON+360, lat, wrap=False))])
+for lon in range(-160, 181, 20):
+    grid.append([pixel(*project(lon, WORLD_LAT[0])), pixel(*project(lon, WORLD_LAT[1]))])
 
 def data_updated_on():
     files = ['races.txt', 'race_details.json', 'map_locations.json']
@@ -261,7 +327,33 @@ records=[r for r in records if not r.get('detail',{}).get('retiredRace')]
 catalog = race_catalog(records)
 team_config = load_team_config(args.team_config)
 text=(WORK/'report.template.html').read_text(encoding='utf-8-sig')
-for marker, value in {'__RECORDS__':records,'__LEGACY_RACE_IDS__':legacy_ids,'__TEAM_ACTIVITY__':None,'__TEAM_CONFIG__':team_config,'__REGIONS__':names,'__SHAPES__':shapes,'__GRID__':grid,'__SIZE__':[width,height]}.items():
+
+def phone_view():
+    """Вид при открытии на телефоне: материковая Россия крупнее. Слева — самый западный
+    старт, справа — Чукотка; высота по пропорции карты, поэтому северные острова
+    срезаны сверху. Все старты остаются в кадре."""
+    starts = [r['xy'] for r in records if r['xy']]
+    left = min(x for x, _ in starts) - 45  # запас под значок группы у края
+    w = width - 20 - left
+    h = w * height / width
+    top = height - h
+    assert all(top + 12 < y < height and left < x < left + w for x, y in starts), (left, top, w)
+    return [round(left, 1), round(top, 1), round(w, 1)]
+
+
+def world_source(data):
+    """Контуры стран нужны только при отдалении. На сайте это отдельный файл, который
+    страница подключает при первом выходе за вид России; автономный HTML несёт их внутри."""
+    if not args.web_assets:
+        return data
+    content = ('zabegiWorld('+js(data)+');\n').encode('utf-8')
+    name = f'world.{hashlib.sha256(content).hexdigest()[:20]}.js'
+    folder = args.output.parent/'assets'
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder/name).write_bytes(content)
+    return 'assets/'+name
+
+for marker, value in {'__RECORDS__':records,'__LEGACY_RACE_IDS__':legacy_ids,'__TEAM_ACTIVITY__':None,'__TEAM_CONFIG__':team_config,'__REGIONS__':names,'__SHAPES__':shapes,'__GRID__':grid,'__SIZE__':[width,height],'__WORLD_BOX__':world_box,'__PHONE_VIEW__':phone_view(),'__NEAR_COUNTRIES__':near_countries,'__WORLD_SOURCE__':world_source(far_countries)}.items():
     assert text.count(marker)==1, marker
     text=text.replace(marker,js(value))
 account = '''<div id="team-account" class="team-account" aria-label="Участник календаря" hidden>
@@ -330,7 +422,7 @@ output.write_text(text,encoding='utf-8')
 (output.parent/proposal_publications_filename).write_text(json.dumps(proposal_publications(WORK.parent,{r['id'] for r in records}),ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
 print({ 'records': len(records), 'road': sum(r['kind']=='A' for r in records), 'city_trail':sum(r['kind']=='C' for r in records),
         'mountain_trail':sum(r['kind']=='M' for r in records), 'trail':sum(r['kind']=='T' for r in records),
-        'regions':len({r['region'] for r in records}), 'map_regions':len(shapes), 'mapped':sum(r['xy'] is not None for r in records),
+        'regions':len({r['region'] for r in records}), 'map_regions':len(shapes), 'map_countries':[len(near_countries), len(far_countries)], 'mapped':sum(r['xy'] is not None for r in records),
         'mapped_as_area':sum(r.get('mapPrecision') == 'area' for r in records),
         'known_distances':sum(bool(r['km']) for r in records),
         'distance_ids':sum(len(r['distances']) for r in catalog['races']), 'size':output.stat().st_size })

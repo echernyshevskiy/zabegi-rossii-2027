@@ -82,6 +82,8 @@ python -m unittest discover -s work/tests
 
 Карта и коды регионов используют Natural Earth. В проекте `MOS` означает **Москву**, а `MOW` — **Московскую область**. В ISO 3166-2 соответствие обратное. [Natural Earth](https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/) · [Условия использования](https://www.naturalearthdata.com/about/terms-of-use/)
 
+Карта плоская, в проекции Меркатора, как у Яндекс- и Google-карт. Мир разрезан в Беринговом проливе: Чукотка остаётся справа вместе с Россией, Аляска — слева. Антарктиды на карте нет. При открытии виден вид России. Страны рядом с ней встроены в основной файл, остальной мир — отдельный файл `assets/world.*.js`: страница подключает его при первом отдалении или сдвиге за этот вид. Контуры стран — Natural Earth 1:10m Admin 0 в варианте границ для России (`ne_10m_admin_0_countries_rus`). Подготовленный файл `work/natural-earth-countries.json` пересобирается командой `python work/prepare_world_map.py <скачанный geojson>`.
+
 Все известные дистанции храните в `slots` в `work/race_details.json`, включая дистанции без других подробностей.
 
 Проверенные особенности регистрационных опций хранятся в `pilot/course_reviews.json`.

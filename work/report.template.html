@@ -152,7 +152,7 @@ __PROPOSAL_FORM__
 <button class="plain-button" type="button" id="zoom-reset" aria-label="Сбросить масштаб карты" title="Сбросить масштаб карты"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4m0 6v4h-4M3 13v4h4"/></svg></button>
 </div>
 <div class="map-viewport">
-<svg id="map" xmlns="http://www.w3.org/2000/svg" aria-labelledby="map-svg-title" aria-describedby="map-keyboard-help"><title id="map-svg-title">Карта России с границами регионов и точками забегов</title><g id="grid" aria-hidden="true"></g><g id="regions"></g><g id="markers"></g></svg>
+<svg id="map" xmlns="http://www.w3.org/2000/svg" aria-labelledby="map-svg-title" aria-describedby="map-keyboard-help"><title id="map-svg-title">Карта стартов: регионы России, страны мира и точки забегов</title><g id="grid" aria-hidden="true"></g><g id="countries" aria-hidden="true"></g><g id="regions"></g><g id="markers"></g></svg>
 <div id="peek" class="peek-summary" aria-hidden="true" hidden></div>
 </div></div>
 <div class="map-selection" id="selection" aria-labelledby="selection-title" hidden></div>
@@ -160,7 +160,7 @@ __PROPOSAL_FORM__
   <span>Выберите регион для фильтрации или точку для списка стартов.</span>
   <a href="#catalog" id="map-to-catalog">К календарю</a>
   <button class="plain-button map-clear" type="button" id="map-clear" hidden>Сбросить выбор на карте</button>
-  <a class="map-credit" href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/10m-admin-1-states-provinces/" target="_blank" rel="noopener">Границы · Natural Earth</a>
+  <a class="map-credit" href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/" target="_blank" rel="noopener">Границы · Natural Earth</a>
   <a class="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Точки · © OpenStreetMap</a>
   <p id="map-coverage" class="map-coverage" hidden></p>
 </div></div>
@@ -210,6 +210,27 @@ const names=__REGIONS__;
 const shapes=__SHAPES__;
 const grid=__GRID__;
 const [width,height]=__SIZE__;
+const [worldX,worldY,worldW,worldH]=__WORLD_BOX__;
+const nearCountries=__NEAR_COUNTRIES__;
+const worldSource=__WORLD_SOURCE__;
+// Вид при открытии — Россия (0,0,width); отдалить можно до всего мира.
+const minViewW=width/9, maxViewW=Math.max(worldW,worldH*width/height);
+// На узком экране вид при открытии крупнее: материковая Россия без северных островов.
+const phoneView=__PHONE_VIEW__;
+let homeView=[0,0,width];
+// Возвращает исходный вид для текущего размера карты, если на неё ещё не приближали.
+function syncHome() {
+  if (!map.clientWidth) return;
+  const previous=homeView;
+  homeView=map.clientWidth<600?phoneView:[0,0,width];
+  if (previous!==homeView&&atView(previous)) {
+    const [x,y,w]=homeView;
+    view={...view,x,y,w};
+  }
+}
+function atView([x,y,w]) {
+  return Math.abs(view.x-x)<=.01&&Math.abs(view.y-y)<=.01&&Math.abs(view.w-w)<=.01;
+}
 const months=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 const shortMonths=['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
 const genMonths=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
@@ -366,6 +387,7 @@ map.addEventListener('keydown',event=>{
 function drawMap() {
   if (get('catalog-map').hidden) return;
   drawBase();
+  syncHome();
   setView(view.x,view.y,view.w,false);
   drawRegionStates();
   peek(peekCode);
@@ -376,6 +398,7 @@ function drawBase() {
   if (mapBuilt) return;
   mapBuilt=true;
   for (const points of grid) get('grid').append(svg('polyline',{points:points.map(p=>p.join(',')).join(' '),class:'graticule'}));
+  drawCountries(nearCountries);
   for (const [code,geometry] of shapes) {
     const path=svg('path',{d:geometry,class:'region','fill-rule':'evenodd',role:'button',tabindex:-1,'data-map-key':'region-'+code});
     regionPaths.set(code,path);
@@ -384,6 +407,28 @@ function drawBase() {
     get('regions').append(path);
   }
 }
+// Контуры стран мира подгружаются при первом выходе за вид России: пока человек
+// смотрит только на Россию, страница их не скачивает и не рисует.
+let worldState='idle';
+function drawCountries(data) {
+  const layer=get('countries');
+  for (const [code,,geometry] of data) layer.append(svg('path',{d:geometry,class:'country','fill-rule':'evenodd','data-country':code}));
+}
+function showWorld(data) {
+  if (worldState==='ready') return;
+  worldState='ready';
+  drawCountries(data);
+}
+function loadWorld() {
+  if (worldState!=='idle') return;
+  if (typeof worldSource!=='string') return showWorld(worldSource);
+  worldState='loading';
+  window.zabegiWorld=showWorld;
+  const script=document.createElement('script');
+  script.src=worldSource;
+  script.onerror=()=>{worldState='idle';script.remove();};
+  document.head.append(script);
+}
 function position(clientX,clientY) {
   const p=map.createSVGPoint();
   p.x=clientX;
@@ -391,25 +436,35 @@ function position(clientX,clientY) {
   return p.matrixTransform(map.getScreenCTM().inverse());
 }
 function limit(value,min,max) {return Math.max(min,Math.min(max,value));}
+// Область просмотра не уходит за край мира; если мир уже целиком помещается
+// по одной из сторон, он стоит по центру.
+function fit(value,size,start,extent) {
+  return size>=extent?start+(extent-size)/2:limit(value,start,start+extent-size);
+}
 function setView(x,y,w,redraw=true) {
+  w=limit(w,minViewW,maxViewW);
   const h=height*w/width;
-  view={x:limit(x,0,width-w),y:limit(y,0,height-h),w,h};
+  view={x:fit(x,w,worldX,worldW),y:fit(y,h,worldY,worldH),w,h};
   map.setAttribute('viewBox',[view.x,view.y,view.w,view.h].join(' '));
-  map.classList.toggle('zoomed',w<width);
-  get('zoom-in').disabled=w<=width/9+.01;
-  get('zoom-out').disabled=w>=width;
-  get('zoom-reset').disabled=w>=width;
+  if (view.x<-.01||view.y<-.01||view.x+view.w>width+.01||view.y+view.h>height+.01) loadWorld();
+  // Перетаскивать можно, когда карта приближена или отдалена; при исходном
+  // масштабе жест по карте прокручивает страницу, как раньше.
+  map.classList.toggle('zoomed',Math.abs(w-homeView[2])>.01);
+  get('zoom-in').disabled=w<=minViewW+.01;
+  get('zoom-out').disabled=w>=maxViewW-.01;
+  get('zoom-reset').disabled=atView(homeView);
   if (redraw) drawMarkers();
 }
 function zoom(factor) {
-  const w=limit(view.w/factor,width/9,width);
+  const w=limit(view.w/factor,minViewW,maxViewW);
   setView(view.x+(view.w-w)/2,view.y+(view.h-height*w/width)/2,w);
   drawSelection();
 }
 get('zoom-in').onclick=()=>zoom(1.5);
 get('zoom-out').onclick=()=>zoom(1/1.5);
 get('zoom-reset').onclick=()=>{
-  setView(0,0,width);
+  syncHome();
+  setView(...homeView);
   drawSelection();
 };
 get('toggle-summary').onclick=()=>{
@@ -424,14 +479,14 @@ get('map-clear').onclick=()=>{
   pointFilter=null;
   controls.region.value='';
   peek('');
-  setView(0,0,width,false);
+  setView(...homeView,false);
   refresh();
   get('map-title').focus({preventScroll:true});
 };
 map.addEventListener('pointerdown',event=>{
   if (event.button!==0||!event.isPrimary) return;
   dragged=false;
-  if (view.w>=width) return;
+  if (!map.classList.contains('zoomed')) return;
   if (event.pointerType==='mouse') event.preventDefault();
   drag={id:event.pointerId,x:event.clientX,y:event.clientY};
 });
@@ -589,10 +644,10 @@ function drawSelection() {
     goToCatalog();
   };
   actions.append(show);
-  if (list.length>previewLimit&&view.w>width/9+.01) {
+  if (list.length>previewLimit&&view.w>minViewW+.01) {
     const detail=make('button',{type:'button',class:'plain-button map-cluster-zoom'},'Приблизить эту область');
     detail.onclick=()=>{
-      const w=Math.max(view.w/1.8,width/9);
+      const w=Math.max(view.w/1.8,minViewW);
       const h=w*height/width;
       const xs=list.map(race=>race.xy[0]), ys=list.map(race=>race.xy[1]);
       const x=(Math.min(...xs)+Math.max(...xs))/2, y=(Math.min(...ys)+Math.max(...ys))/2;
@@ -900,7 +955,12 @@ teamStartup?.renderStart();
 setView(0,0,width,false);
 refresh();
 teamStartup?.renderEnd();
-new ResizeObserver(()=>drawMarkers()).observe(map);
+// Размер карты известен, когда её впервые показали или повернули экран: если вид
+// ещё исходный, он переходит на исходный вид для нового размера.
+new ResizeObserver(()=>{
+  syncHome();
+  setView(view.x,view.y,view.w);
+}).observe(map);
 coarseMap.addEventListener('change',drawMarkers);
 __TEAM_DIAGNOSTICS_UI_JS__
 __TEAM_JOIN_UI_JS__
