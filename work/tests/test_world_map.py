@@ -110,9 +110,17 @@ class WorldMapTests(unittest.TestCase):
         self.assertIn('fill: color-mix(in srgb, var(--region-fill) calc(var(--regions, 1) * 100%), var(--map-country));', css)
         self.assertIn('#map.world-scale .region:not(.selected):not(:focus-visible) { fill: var(--map-country); stroke-opacity: 0; }', css)
 
-    def test_page_stays_in_the_world_and_loads_it_only_outside_russia(self):
+    def test_page_stays_in_the_world_and_loads_it_in_background_after_the_map(self):
         html = (WORK/'report.template.html').read_text(encoding='utf-8')
-        self.assertIn('if (view.x<-.01||view.y<-.01||view.x+view.w>width+.01||view.y+view.h>height+.01) loadWorld();', html)
+        # Выход за вид России загружает контуры сразу (если ещё не скачаны) и показывает надпись о загрузке.
+        self.assertIn('beyondRussia=view.x<-.01||view.y<-.01||view.x+view.w>width+.01||view.y+view.h>height+.01;\n'
+                      '  if (beyondRussia) loadWorld();\n  showWorldLoading();', html)
+        self.assertIn("get('world-loading').hidden=!(beyondRussia&&worldState==='loading');", html)
+        self.assertIn('id="world-loading"', html)
+        # В фоне контуры качаются только после первой отрисовки карты, а не при открытии страницы.
+        draw = html[html.index('function drawMap() {'):html.index('function drawBase() {')]
+        self.assertLess(draw.index('drawBase();'), draw.index('prefetchWorld();'))
+        self.assertIn('requestIdleCallback(loadWorld', html)
         self.assertIn("view={x:fit(x,w,worldX,worldW),y:fit(y,h,worldY,worldH),w,h};", html)
 
 

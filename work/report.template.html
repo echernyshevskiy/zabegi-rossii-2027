@@ -155,6 +155,7 @@ __PROPOSAL_FORM__
 <div class="map-viewport">
 <svg id="map" xmlns="http://www.w3.org/2000/svg" aria-labelledby="map-svg-title" aria-describedby="map-keyboard-help"><title id="map-svg-title">Карта стартов: регионы России, страны мира и точки забегов</title><g id="grid" aria-hidden="true"></g><g id="countries" aria-hidden="true"></g><g id="regions"></g><g id="outline" aria-hidden="true"></g><g id="markers"></g></svg>
 <div id="peek" class="peek-summary" aria-hidden="true" hidden></div>
+<p id="world-loading" class="world-loading" role="status" hidden>Загружаем карту мира…</p>
 </div></div>
 <div class="map-selection" id="selection" aria-labelledby="selection-title" hidden></div>
 <div class="map-bottom">
@@ -407,6 +408,7 @@ map.addEventListener('keydown',event=>{
 function drawMap() {
   if (get('catalog-map').hidden) return;
   drawBase();
+  prefetchWorld();
   syncHome();
   setView(view.x,view.y,view.w,false);
   drawRegionStates();
@@ -427,9 +429,19 @@ function drawBase() {
     get('regions').append(path);
   }
 }
-// Контуры стран мира подгружаются при первом выходе за вид России: пока человек
-// смотрит только на Россию, страница их не скачивает и не рисует.
-let worldState='idle';
+// Контуры стран мира не входят в основной скрипт: страница качает их в фоне, когда
+// карта уже открыта и отрисована, — к первому отдалению до мира они обычно готовы.
+// Если сеть медленная и контуров ещё нет, на карте видна надпись о загрузке.
+let worldState='idle',beyondRussia=false,worldPrefetched=false;
+function prefetchWorld() {
+  if (worldPrefetched) return;
+  worldPrefetched=true;
+  if ('requestIdleCallback' in window) requestIdleCallback(loadWorld,{timeout:3000});
+  else setTimeout(loadWorld,1500);
+}
+function showWorldLoading() {
+  get('world-loading').hidden=!(beyondRussia&&worldState==='loading');
+}
 function drawCountries(data) {
   for (const [code,,geometry] of data) {
     // Контур России виден только на масштабе мира, поверх регионов, которые там сливаются в одну страну.
@@ -441,6 +453,7 @@ function showWorld(data) {
   if (worldState==='ready') return;
   worldState='ready';
   drawCountries(data);
+  showWorldLoading();
 }
 function loadWorld() {
   if (worldState!=='idle') return;
@@ -449,8 +462,10 @@ function loadWorld() {
   window.zabegiWorld=showWorld;
   const script=document.createElement('script');
   script.src=worldSource;
-  script.onerror=()=>{worldState='idle';script.remove();};
+  // Не скачалось — при следующем отдалении попробуем снова.
+  script.onerror=()=>{worldState='idle';script.remove();showWorldLoading();};
   document.head.append(script);
+  showWorldLoading();
 }
 function position(clientX,clientY) {
   const p=map.createSVGPoint();
@@ -470,7 +485,9 @@ function setView(x,y,w,redraw=true) {
   view={x:fit(x,w,worldX,worldW),y:fit(y,h,worldY,worldH),w,h};
   map.setAttribute('viewBox',[view.x,view.y,view.w,view.h].join(' '));
   updateRegionDetail(w);
-  if (view.x<-.01||view.y<-.01||view.x+view.w>width+.01||view.y+view.h>height+.01) loadWorld();
+  beyondRussia=view.x<-.01||view.y<-.01||view.x+view.w>width+.01||view.y+view.h>height+.01;
+  if (beyondRussia) loadWorld();
+  showWorldLoading();
   // Перетаскивать можно, когда карта приближена или отдалена; при исходном
   // масштабе жест по карте прокручивает страницу, как раньше.
   map.classList.toggle('zoomed',Math.abs(w-homeView[2])>.01);
