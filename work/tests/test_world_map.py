@@ -68,7 +68,8 @@ class WorldMapTests(unittest.TestCase):
     def test_home_view_keeps_every_start_and_shows_neighbours(self):
         width, height = self.size
         self.assertAlmostEqual(width / height, 2.08, delta=.01)
-        points = [race['xy'] for race in self.races if race['xy']]
+        # Вид России держит все российские старты; зарубежные видны при отдалении.
+        points = [race['xy'] for race in self.races if race['xy'] and 'abroad' not in race]
         self.assertGreater(len(points), 100)
         for x, y in points:
             self.assertTrue(0 < x < width and 0 < y < height, (x, y))
@@ -81,7 +82,7 @@ class WorldMapTests(unittest.TestCase):
         h = w * height / width
         self.assertTrue(0 < left and 0 < top and w < .85 * width and abs(top + h - height) < .5)
         for race in self.races:
-            if race['xy']:
+            if race['xy'] and 'abroad' not in race:
                 x, y = race['xy']
                 self.assertTrue(left + 20 < x < left + w and top < y < height, (race['name'], x, y))
 

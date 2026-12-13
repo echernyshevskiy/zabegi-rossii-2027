@@ -32,6 +32,9 @@ def main():
     required.update(range(0x20, 0x7F))
     required.update(range(0x410, 0x450))
     required.update(map(ord, 'Ёё\u00a0\u2007\u2009\u202f\u2011\u2013\u2014\u2018\u2019\u201c\u201d…₽←↑→↓−≤≥'))
+    # Зарубежные старты: оригинальные названия с диакритикой (Göteborg, Maratón, Łódź) и знаки валют.
+    required.update(set(range(0xC0, 0x180)) - {0x149})  # ŉ устарела, её нет и в полном Inter
+    required.update(map(ord, '€£¥'))
     with tempfile.TemporaryDirectory() as directory:
         source = Path(directory) / 'full.woff2'
         target = Path(directory) / 'subset.woff2'
