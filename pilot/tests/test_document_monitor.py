@@ -10,7 +10,7 @@ from urllib.error import HTTPError
 
 from pilot.check_sources import Source,make_field
 from pilot.document_links import clean_url,page_links,rr_link,parse_document_page
-from pilot.document_monitor import update,validate,compact,extract,document_key,allowed_url,inspect_content
+from pilot.document_monitor import update,validate,compact,extract,document_key,allowed_url,inspect_content,cityrun_identity
 from pilot.review_queue import classify_field,fingerprint,field_observations,update_queue
 
 
@@ -18,6 +18,26 @@ VALID='Snow Valley 2027. Дата проведения мероприятия: 1
 
 
 class DocumentControls(TestCase):
+    def test_cityrun_requires_the_same_district_and_date_in_the_document(self):
+        from urllib.parse import quote
+        filename=quote('Положение_155 марафон в районе Крылатское_6 мая 2026 года_6 забег.doc')
+        url=f'https://reg.russiarunning.com/file/12345678-1234-1234-1234-123456789abc/{filename}/download'
+        race=dict(name='125 районов-марафонов — Крылатское',dates=['2027-05-06']*2)
+        text=('Положение о проведении легкоатлетического мероприятия «125 районов-марафонов Москвы» '
+              'в районе Крылатское, 6 мая 2027 года _ 6 забег\n'
+              'Организатор пробега\nБеговой проект «CITY RUN».\n'
+              'Дата, время и место проведения\nПробег проводится 6 мая 2027 года, на гребном канале.')
+        self.assertEqual(cityrun_identity(text,url,race)['validation'],'valid')
+        self.assertEqual(cityrun_identity(text,url,dict(race,name='Крылатское марафон'))['validation'],'valid')
+        wrong_day=text.replace('проводится 6 мая','проводится 7 мая')
+        wrong_season=text.replace('проводится 6 мая 2027','проводится 6 мая 2026')
+        for conflicting in (wrong_day,wrong_season):
+            self.assertEqual(cityrun_identity(conflicting,url,race)['validation'],'event_date_conflict')
+        self.assertEqual(cityrun_identity(text.replace('в районе Крылатское','в районе Аэропорт'),url,race),{})
+        self.assertEqual(cityrun_identity(text.replace('CITY RUN','Другая серия'),url,race),{})
+        self.assertEqual(cityrun_identity(text.split('Дата, время')[0],url,race),{})
+        self.assertEqual(cityrun_identity(text,url.replace('reg.russiarunning.com','example.org'),race),{})
+
     def test_real_regulation_text_corpus(self):
         from pilot.check_sources import load_baselines
         from pilot.document_monitor import aliases_for
@@ -102,6 +122,34 @@ class DocumentControls(TestCase):
                           (root.replace('russiarunning.com','russiarunning.com.evil.test'),{'reg.russiarunning.com'}),
                           (root.replace('russiarunning.com','other.run-rus.com'),{'reg.russiarunning.com'})]:
             with self.assertRaises(ValueError):allowed_url(url,hosts)
+
+    def test_golden_ring_current_platform_copy_only_resolves_an_identical_fresh_mirror(self):
+        from pilot.check_sources import SOURCE_REGISTRY
+        from pilot.document_monitor import inspect
+        old='https://disk.yandex.ru/i/y14Q8NM7BaBmbA'
+        current='https://reg.russiarunning.com/file/b01ec646-0ff6-4962-b1cf-9e13e0ea8115/rules.pdf/download'
+        self.base['Snow Valley']['regulation_url']=old
+        self.responses={old:VALID.encode(),current:VALID.encode()}
+        source=Source('russiarunning-commerce-900','Snow Valley','https://reg.russiarunning.com/event/example',
+                      'application/json',None,('date_range',))
+        link=make_field('regulation_links',[dict(url=current,label='Положение')],None,'links')
+        def scan(prior=None,day=7):
+            report=self.report(stamp=f'2026-12-{day:02d}T09:00:00Z')
+            report['sources']=[dict(source=source.key,race=source.race,url=source.url,
+                                    checked_at=report['sources'][0]['checked_at'],fields=[link])]
+            return self.run_monitor(report,prior)
+        self.sources=[source]
+        def pdf(*args,**kwargs):
+            return dict(inspect(*args,**kwargs),format='pdf')
+        with patch('pilot.document_monitor.inspect',side_effect=pdf):
+            before=scan()
+            self.assertIn('links_changed',before['races']['900']['changes'])
+            with patch.dict(SOURCE_REGISTRY,russiarunning_document_mirrors=[900]):
+                matched=scan(before,8)
+                self.assertNotIn('links_changed',matched['races']['900']['changes'])
+                self.assertEqual(len(matched['races']['900']['latest']),2)
+                self.responses[current]=VALID.encode()+b' Revised'
+                self.assertIn('links_changed',scan(matched,9)['races']['900']['changes'])
 
     def test_known_rr_alias_retires_only_duplicate_old_link_after_fresh_same_bytes(self):
         root='https://russiarunning.com/file/12345678-1234-1234-1234-123456789abc/rules.pdf/download'

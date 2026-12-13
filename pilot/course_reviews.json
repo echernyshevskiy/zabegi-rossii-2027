@@ -1,4 +1,32 @@
 {
+  "179": {
+    "52983e71-10a1-48b1-bd9f-f747c2421c3d": {
+      "expected": {
+        "name": "Рельсы-шпалы",
+        "km": 3,
+        "raw_km": 3,
+        "date": "2027-03-28",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "52983e71-10a1-48b1-bd9f-f747c2421c3d",
+            "name": "Рельсы-шпалы"
+          }
+        ]
+      },
+      "conditions": {
+        "regulation_code": "7511c571-3b56-4ac6-81c0-739863e17c72",
+        "programme_sha256": "7ef50dd70254c1e4b7d18e236764736656870bbaaa04f49adc0e724c335636fc"
+      },
+      "set": {
+        "catalog_id": 9
+      },
+      "note": "Разделы 4, 7, 10 и 11: трейл 3 км с 12 лет, отдельный взнос и награждение; в программе старт 28 марта.",
+      "url": "https://reg.russiarunning.com/file/7511c571-3b56-4ac6-81c0-739863e17c72/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%AE%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%A1%D0%BB%D0%BE%D0%BD%20%D0%A4%D0%B5%D1%81%D1%82%202027.pdf/download",
+      "checked_at": "2026-12-13"
+    }
+  },
   "154": {
     "04c36284-dc07-47a5-8dda-aadb901f1da1": {
       "expected": {
@@ -107,6 +135,64 @@
       "note": "Положение текущего выпуска, п. 2.4: шестичасовой формат с переменной длиной",
       "url": "https://reg.russiarunning.com/file/ba324824-e588-4805-b4cd-7bcef704ef88/181%20%D0%B1%D0%B8%D1%82%D1%86%D0%B5%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BF%D1%80%D1%8F%D0%BC%D0%B0%D1%8F%2010.01.2027%20rr.pdf/download",
       "checked_at": "2026-12-12"
+    }
+  },
+  "174": {
+    "74c9712b-1a59-452a-b9ad-60bdefb0fb72": {
+      "expected": {
+        "name": "Эстафета одного участника OMR + ФУТБОЛКА",
+        "km": 15,
+        "raw_km": 15,
+        "date": "2027-02-20",
+        "relay": true,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "74c9712b-1a59-452a-b9ad-60bdefb0fb72",
+            "name": "Эстафета одного участника OMR + ФУТБОЛКА "
+          }
+        ]
+      },
+      "conditions": {
+        "regulation_code": "c769c470-87db-46dd-b2ec-1968884598d7",
+        "programme_sha256": "c44d137b8585c60cdc21b42c714db13f3433268cc9c84aa70f6576bcd945c99a"
+      },
+      "set": {
+        "km": 13,
+        "catalog_id": 2
+      },
+      "apply_to_native": true,
+      "note": "Раздел 4 и таблица взносов: один участник проходит три этапа 2 + 4 + 7 км, всего 13 км.",
+      "url": "https://reg.russiarunning.com/file/c769c470-87db-46dd-b2ec-1968884598d7/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%AD%D1%81%D1%82%D0%B0%D1%84%D0%B5%D1%82%D0%B0%20%D0%BF%D0%BE%D0%BA%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D0%B9%202027.pdf/download",
+      "checked_at": "2026-12-13"
+    },
+    "fbe84123-b826-4fcd-9b31-fd13afb8c733": {
+      "expected": {
+        "name": "Эстафета одного участника OMR",
+        "km": 15,
+        "raw_km": 15,
+        "date": "2027-02-20",
+        "relay": true,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "fbe84123-b826-4fcd-9b31-fd13afb8c733",
+            "name": "Эстафета одного участника OMR"
+          }
+        ]
+      },
+      "conditions": {
+        "regulation_code": "c769c470-87db-46dd-b2ec-1968884598d7",
+        "programme_sha256": "c44d137b8585c60cdc21b42c714db13f3433268cc9c84aa70f6576bcd945c99a"
+      },
+      "set": {
+        "km": 13,
+        "catalog_id": 4
+      },
+      "apply_to_native": true,
+      "note": "Раздел 4 и таблица взносов: один участник проходит три этапа 2 + 4 + 7 км, всего 13 км.",
+      "url": "https://reg.russiarunning.com/file/c769c470-87db-46dd-b2ec-1968884598d7/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%AD%D1%81%D1%82%D0%B0%D1%84%D0%B5%D1%82%D0%B0%20%D0%BF%D0%BE%D0%BA%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D0%B9%202027.pdf/download",
+      "checked_at": "2026-12-13"
     }
   },
   "9": {
@@ -553,6 +639,35 @@
     }
   },
   "56": {
+    "champ42": {
+      "expected": {
+        "name": "Чемпионат Санкт-Петербурга по марафону",
+        "km": 42.2,
+        "raw_km": 42.2,
+        "date": "2027-09-05",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "champ42",
+            "name": "Чемпионат Санкт-Петербурга по марафону"
+          }
+        ]
+      },
+      "conditions": {
+        "registration_disabled": {
+          "champ42": true
+        },
+        "regulation_code": "c51183f8-4c9c-4781-a930-d5bba137a5d4",
+        "programme_sha256": "06b4b084888883957b42da3e0c47e2b027d2ee53e611049d037f228b423c9877"
+      },
+      "set": {
+        "exclude_from_catalogue": true
+      },
+      "note": "В разделе 5 регламента 2027 указана одна марафонская дистанция 42 км 195 м. В программе есть элитный и массовый старты, отдельного старта чемпионата нет. Код чемпионата сохранён в инвентаре, самостоятельная регистрация выключена.",
+      "url": "https://reg.russiarunning.com/file/c51183f8-4c9c-4781-a930-d5bba137a5d4/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%202027.pdf/download",
+      "checked_at": "2026-12-13"
+    },
     "42_elite": {
       "expected": {
         "name": "ЭЛИТА 42,195",

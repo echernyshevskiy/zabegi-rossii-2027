@@ -90,6 +90,8 @@ def compare(before,after):
 def catalogue_gaps(records,race,scope,tracked):
     slots=race['slots'];used=set();unmapped=[];changed=[]
     for row in sorted(records,key=lambda r:(r.get('catalog_id') is None,r['audience']=='unknown',r['code'])):
+        if row.get('reviewed_catalogue') and not row.get('mapping_changed'):
+            row = dict(row, **row['reviewed_catalogue'])
         if row.get('exclude_from_catalogue') and not row.get('mapping_changed'):
             continue
         if row.get('catalogue_group') and not row.get('mapping_changed'):

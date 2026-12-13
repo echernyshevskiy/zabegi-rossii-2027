@@ -172,6 +172,10 @@ def validate(report,changes,baselines):
             source=sources.get(result['source'])
             if (source not in eligible or result.get('race')!=race['name'] or result.get('url')!=source.url
                     or role_rank(field,source.key)!=rank or 'error' in result or result.get('regulation_current') is False):continue
+            if field == 'km' and source.key == f"regulation-{race['id']}":
+                from pilot.document_facts import support
+                if not support(result, report, SOURCE_REGISTRY, race):
+                    continue
             if any(i['field']==field and (sid is None or i.get('slot_id') in (None,sid)) for i in result.get('issues',[])):ambiguous=True
             for f in result.get('fields',[]):
                 from pilot.course_identity import bind_result
