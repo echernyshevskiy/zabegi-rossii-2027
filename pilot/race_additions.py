@@ -206,11 +206,17 @@ def definitions(baselines):
             return ('date_range','distances_km','registration','price_rub') if profile['html_kind']=='otime' else ('date_range',)
         if provider=='reviewed_platform':return ('date_range','distances_km','registration')
         return ('date_range','distances_km') if provider=='ironstar_primary' else ('date_range',)
-    return [Source('announcement-'+rid,names[int(rid)],profile['url'],
-                   'application/json' if profile.get('provider')=='reviewed_platform' and profile['primary']['provider']=='russiarunning' else 'text/html',
-                   partial(parse_announcement,profile=profile),
-                   checks(profile))
-            for rid,profile in profiles().items() if applies(profile,rid,names)]
+    from pilot.abroad_additions import parse_lottery_watch
+    known=[(rid,profile) for rid,profile in profiles().items() if applies(profile,rid,names)]
+    return [*(Source('announcement-'+rid,names[int(rid)],profile['url'],
+                     'application/json' if profile.get('provider')=='reviewed_platform' and profile['primary']['provider']=='russiarunning' else 'text/html',
+                     partial(parse_announcement,profile=profile),
+                     checks(profile))
+              for rid,profile in known),
+            # Лотерея следующего сезона: находка в «Анонсах организаторов», карточка не меняется.
+            *(Source('lottery-'+rid,None,profile['lottery_watch']['url'],'text/html',
+                     partial(parse_lottery_watch,race=names[int(rid)],watch=profile['lottery_watch']),('season_announcement',))
+              for rid,profile in known if profile.get('provider')=='reviewed_abroad' and 'lottery_watch' in profile)]
 
 
 def applies(profile,rid,names):
