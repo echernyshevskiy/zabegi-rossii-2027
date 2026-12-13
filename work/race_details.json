@@ -17773,5 +17773,90 @@
         ]
       }
     ]
+  },
+  "Осакский марафон": {
+    "originalName": "Osaka Marathon",
+    "utcOffset": "+09:00",
+    "slots": [
+      {
+        "km": 42.195,
+        "date": "2027-02-28",
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  "Марафон Мехико": {
+    "originalName": "Maratón de la Ciudad de México Telcel",
+    "utcOffset": "-06:00",
+    "slots": [
+      {
+        "km": 42.195,
+        "date": "2027-08-29",
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  "Стамбульский марафон": {
+    "originalName": "İstanbul Marathon",
+    "utcOffset": "+03:00",
+    "slots": [
+      {
+        "km": 42.195,
+        "date": "2027-11-07",
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  "Марафон Ницца — Канны": {
+    "originalName": "Marathon des Alpes-Maritimes Nice-Cannes",
+    "utcOffset": "+01:00",
+    "slots": [
+      {
+        "km": 42.195,
+        "date": "2027-11-07",
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  "Марафон двух океанов": {
+    "originalName": "Totalsports Two Oceans Marathon",
+    "utcOffset": "+02:00",
+    "slots": [
+      {
+        "km": 56,
+        "date": "2027-04-04",
+        "id": 1,
+        "legacyKeys": [
+          [
+            56,
+            ""
+          ]
+        ]
+      }
+    ]
   }
 }
