@@ -105,7 +105,9 @@ class AbroadBuildTests(unittest.TestCase):
         self.assertNotIn('currency', near['detail']['slots'][0])
         self.assertEqual(world['detail']['utcOffset'], '+02:00')
         self.assertEqual(world['detail']['lottery']['season'], 2028)
-        self.assertNotIn('W-FRA', names)  # в фильтр попадают только страны со стартами
+        # В фильтр попадают ровно те страны, где есть старты.
+        self.assertEqual({code for code in names if code.startswith('W-')},
+                         {race['region'] for race in races.values() if 'abroad' in race})
         self.assertTrue(all(('abroad' in race) == race['region'].startswith('W-') for race in races.values()))
 
     def test_russia_home_view_ignores_foreign_points(self):
