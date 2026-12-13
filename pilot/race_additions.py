@@ -138,8 +138,8 @@ def parse_announcement(data,baseline,*,profile):
                 make_field('distances_km',facts['distances_km'],baseline['distances'],'Явное поле дистанции на странице организатора')]
     try:
         if profile.get('provider')=='reviewed_abroad':
-            from pilot.abroad_additions import page_text,proof
-            fragment=proof(page_text(data),profile['pages'][0])
+            from pilot.abroad_additions import daily_proof,page_text
+            fragment=daily_proof(page_text(data),profile)
         else:fragment=extract(data,profile)
     except ValueError as error:raise SourceError(str(error)) from error
     row=profile['row'].split('|')
