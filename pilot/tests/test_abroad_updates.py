@@ -20,13 +20,17 @@ class AbroadUpdateTests(unittest.TestCase):
     def setUp(self):
         self.known = deepcopy(profiles())
         self.profile = self.known[RID]
-        self.name = self.profile['row'].split('|')[8]
         self.files = {'base': {p: text(p) for p in ('work/races.txt', 'work/race_details.json', 'work/distance_ids.json')}}
-        self.assertIn(self.profile['row'], self.files['base']['work/races.txt'].splitlines(), 'профиль совпадает с каталогом')
-        # Обновлённый профиль: вторая дистанция с датой, временем и ценой.
-        self.profile['detail']['slots'].append({'km': 11.1, 'date': '2027-03-20', 'time': '13:00', 'price': 150,
-                                                'id': 2, 'legacyKeys': [[11.1, '']]})
-        self.profile['distance_ids'] = [1, 2]
+        # Профиль в тесте начинается с карточки из каталога (сам профиль в main мог уже уйти вперёд).
+        self.profile['row'] = next(line for line in self.files['base']['work/races.txt'].splitlines() if line.split('|')[0] == RID)
+        self.name = self.profile['row'].split('|')[8]
+        self.profile['detail'] = deepcopy(json.loads(self.files['base']['work/race_details.json'])[self.name])
+        self.profile['distance_ids'] = list(json.loads(self.files['base']['work/distance_ids.json'])['races'][RID])
+        # Обновлённый профиль: синтетическая дистанция с датой, временем и ценой.
+        sid = max(self.profile['distance_ids']) + 1
+        self.profile['detail']['slots'].append({'km': 7.7, 'date': '2027-03-20', 'time': '13:00', 'price': 150,
+                                                'id': sid, 'legacyKeys': [[7.7, '']]})
+        self.profile['distance_ids'] = sorted({*self.profile['distance_ids'], sid})
         self.files['head'] = self.head(self.profile)
 
     def head(self, profile):
@@ -57,7 +61,7 @@ class AbroadUpdateTests(unittest.TestCase):
         self.assertEqual((proof['race_id'], proof['field']), (int(RID), 'race_update'))
 
     def test_card_that_differs_from_the_profile_fails(self):
-        for change in (lambda d, r: d[self.name]['slots'][1].update(price=151),
+        for change in (lambda d, r: d[self.name]['slots'][-1].update(price=151),
                        lambda d, r: d[self.name].update(state='open'),
                        lambda d, r: r['races'][RID].append(3)):
             head = deepcopy(self.files['head'])
