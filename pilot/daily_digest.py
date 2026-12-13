@@ -142,6 +142,14 @@ def render_executor_queue(queue, reasons):
     return '\n'.join(lines) + '\n'
 
 
+def write_executor_queue(folder, queue, reasons):
+    text = render_executor_queue(queue, reasons)
+    preflight = folder / 'preflight-rejections.md'
+    if preflight.exists():
+        text += '\n\n' + preflight.read_text(encoding='utf-8')
+    (folder / 'executor-review.md').write_text(text, encoding='utf-8')
+
+
 def decision_inbox(queue, day, *, failures=(), files=None, baselines=None, automatic=(), in_progress=()):
     """All currently executable owner questions, before the daily portion limit."""
     from pilot.review_queue import review_bucket
@@ -532,9 +540,7 @@ def main():
             in_progress=[row for plan in owner_state.get('proposals', {}).values()
                          if plan.get('outcome') == 'open' for row in plan['selected']])
         queue = read('review-state.json', {})
-        (folder / 'executor-review.md').write_text(
-            render_executor_queue(queue, snapshot.get('executor_items', {})) + ('\n\n'+(folder/'preflight-rejections.md').read_text(encoding='utf-8') if (folder/'preflight-rejections.md').exists() else ''),
-            encoding='utf-8')
+        write_executor_queue(folder, queue, snapshot.get('executor_items', {}))
         (folder / 'daily-digests.json').write_text(json.dumps(state, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
         (folder / 'daily-digest.md').write_text(snapshot['body'], encoding='utf-8')
         if snapshot.get('format_version')==3 and snapshot.get('full_changes_path'):
