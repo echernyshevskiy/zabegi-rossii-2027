@@ -198,6 +198,21 @@ class AutomaticCheckReporting(unittest.TestCase):
             self.assertFalse(select([dict(pr,**changes)],state))
         self.assertFalse(select([pr],dict(proposals={})))
 
+    def test_scheduled_recheck_takes_only_unfinished_prs_on_the_current_main(self):
+        plan=dict(base_sha='a'*40,files={'work/race_details.json':'hash'},changes=[dict(policy_version=2,race_id=1,slot_id=1,field='price_rub',old=1,new=2)])
+        key=plan_id(plan);state=dict(proposals={key:plan})
+        names=('build-and-test','Current catalogue prices','Current registration status','Current schedule and course facts')
+        green=[dict(context=n,state='SUCCESS') for n in names]
+        red=[dict(context=n,state='FAILURE' if n=='Current catalogue prices' else 'SUCCESS') for n in names]
+        pr=dict(number=203,state='OPEN',isDraft=False,isCrossRepository=False,baseRefName='main',baseRefOid='a'*40,
+                headRefName='pilot/auto-'+key,author=dict(is_bot=True),statusCheckRollup=red)
+        self.assertEqual(select([pr],state,main='a'*40),['203'])
+        self.assertEqual(select([dict(pr,statusCheckRollup=green)],state,main='a'*40),[])
+        self.assertEqual(select([pr],state,main='b'*40),[],'на старой main PR заменит следующий прогон')
+        self.assertEqual(select([dict(pr,statusCheckRollup=green)],state),['203'],'после правки main — все')
+        workflow=Path('.github/workflows/recheck-auto-prs.yml').read_text(encoding='utf-8')
+        self.assertIn("cron: '37 * * * *'",workflow)
+
     def test_recheck_workflow_reuses_trusted_main_checks_with_pending_statuses(self):
         workflow=Path('.github/workflows/recheck-auto-prs.yml').read_text(encoding='utf-8')
         self.assertIn('branches: [main]',workflow);self.assertIn("- 'pilot/**'",workflow)

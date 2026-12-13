@@ -227,6 +227,31 @@ class FinishTests(unittest.TestCase):
         self.finish(pr)
         self.assertFalse(self.merges())
 
+    def stale_validation(self, *, job_done='2026-12-13T07:01:00Z', status_at='2026-12-13T07:25:00Z', extra=()):
+        rows = [dict(row, createdAt=status_at) if row['__typename'] == 'StatusContext' else dict(row)
+                for row in self.pr['statusCheckRollup']]
+        rows.append(dict(__typename='CheckRun', name='prices', status='COMPLETED', conclusion='FAILURE',
+                         startedAt='2026-12-13T06:57:00Z', completedAt=job_done))
+        return dict(self.pr, mergeStateStatus='UNSTABLE', statusCheckRollup=rows + list(extra))
+
+    def test_old_red_validation_job_superseded_by_fresh_green_statuses_is_merged(self):
+        # Перепроверка идёт от main: зелёные статусы приходят в PR, а красная
+        # отметка задания prices остаётся от первой попытки (PR №203, 13.12.2026).
+        self.finish(self.stale_validation())
+        self.assertEqual(len(self.merges()), 1)
+
+    def test_unstable_is_not_merged_when_the_red_mark_is_newer_or_another_check_is_red(self):
+        cases = [
+            self.stale_validation(job_done='2026-12-13T07:30:00Z'),  # статусы старше красной попытки
+            self.stale_validation(extra=[dict(__typename='CheckRun', name='CodeQL', status='COMPLETED',
+                                              conclusion='FAILURE', completedAt='2026-12-13T07:00:00Z')]),
+            dict(self.pr, mergeStateStatus='UNSTABLE'),  # нестабильно без объяснимой причины
+        ]
+        for pr in cases:
+            self.calls.clear()
+            self.finish(pr)
+            self.assertFalse(self.merges())
+
     def test_green_api_results_are_not_enough_when_branch_protection_is_blocked(self):
         for state in ['BLOCKED', 'BEHIND', 'UNKNOWN', 'UNSTABLE', 'DIRTY']:
             self.calls.clear()
