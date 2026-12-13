@@ -17494,5 +17494,284 @@
         ]
       }
     ]
+  },
+  "Дубайский марафон": {
+    "state": "open",
+    "originalName": "Dubai Marathon",
+    "currency": "USD",
+    "utcOffset": "+04:00",
+    "regUrl": "https://www.dubaimarathon.org/",
+    "slots": [
+      {
+        "km": 42.195,
+        "date": "2027-01-17",
+        "time": "06:30",
+        "price": 150,
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  "Килиманджаро марафон": {
+    "state": "soldout",
+    "originalName": "Kilimanjaro Marathon",
+    "utcOffset": "+03:00",
+    "slots": [
+      {
+        "km": 42.195,
+        "date": "2027-02-07",
+        "time": "06:30",
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  "Хоббитский полумарафон": {
+    "state": "soldout",
+    "originalName": "Middle-earth Halfling Marathon",
+    "currency": "NZD",
+    "utcOffset": "+13:00",
+    "slots": [
+      {
+        "km": 21.1,
+        "date": "2027-03-20",
+        "time": "14:10",
+        "price": 280,
+        "id": 1,
+        "legacyKeys": [
+          [
+            21.1,
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  "Парижский марафон": {
+    "originalName": "ASICS Marathon de Paris",
+    "utcOffset": "+02:00",
+    "slots": [
+      {
+        "km": 42.195,
+        "date": "2027-04-04",
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  "Марафон Биг-Сур": {
+    "state": "closed",
+    "originalName": "Big Sur International Marathon",
+    "currency": "USD",
+    "utcOffset": "-07:00",
+    "slots": [
+      {
+        "km": 42.195,
+        "date": "2027-04-25",
+        "time": "06:45",
+        "price": 325,
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  "Марафон на Великой Китайской стене": {
+    "state": "open",
+    "originalName": "Great Wall Marathon",
+    "utcOffset": "+08:00",
+    "regUrl": "https://www.great-wall-marathon.com/registration",
+    "slots": [
+      {
+        "km": 42.195,
+        "date": "2027-05-15",
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  "Марафон Великой океанской дороги": {
+    "state": "open",
+    "originalName": "Great Ocean Road Marathon",
+    "currency": "AUD",
+    "utcOffset": "+10:00",
+    "regUrl": "https://greatoceanroadrunfest.com.au/",
+    "slots": [
+      {
+        "km": 44,
+        "date": "2027-05-16",
+        "time": "08:00",
+        "price": 175,
+        "id": 1,
+        "legacyKeys": [
+          [
+            44,
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  "Марафон «Большая пятёрка»": {
+    "state": "open",
+    "originalName": "Big Five Marathon",
+    "utcOffset": "+02:00",
+    "regUrl": "https://www.big-five-marathon.com/registration",
+    "slots": [
+      {
+        "km": 42.195,
+        "date": "2027-06-19",
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  "Марафон полуночного солнца": {
+    "originalName": "Midnight Sun Marathon",
+    "utcOffset": "+02:00",
+    "slots": [
+      {
+        "km": 42.195,
+        "date": "2027-06-19",
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  "Марафон Аутбэк": {
+    "originalName": "Australian Outback Marathon",
+    "utcOffset": "+09:30",
+    "slots": [
+      {
+        "km": 42.195,
+        "date": "2027-07-31",
+        "time": "07:45",
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  "Рейкьявикский марафон": {
+    "state": "open",
+    "originalName": "Reykjavíkurmaraþon Íslandsbanka",
+    "utcOffset": "+00:00",
+    "regUrl": "https://www.rmi.is/skraning",
+    "slots": [
+      {
+        "km": 42.195,
+        "date": "2027-08-21",
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  "Медокский марафон": {
+    "state": "planned",
+    "originalName": "Marathon des Châteaux du Médoc",
+    "currency": "EUR",
+    "utcOffset": "+02:00",
+    "slots": [
+      {
+        "km": 42.195,
+        "date": "2027-09-04",
+        "time": "09:00",
+        "price": 110,
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  "Патагонский марафон": {
+    "state": "open",
+    "originalName": "Patagonian International Marathon",
+    "currency": "USD",
+    "utcOffset": "-03:00",
+    "regUrl": "https://www.patagonianinternationalmarathon.com/registration-2027",
+    "slots": [
+      {
+        "km": 42.195,
+        "date": "2027-09-04",
+        "time": "09:30",
+        "price": 382,
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  "Юнгфрау-марафон": {
+    "state": "planned",
+    "originalName": "Jungfrau-Marathon",
+    "utcOffset": "+02:00",
+    "trailTerrain": {
+      "kind": "mountain",
+      "source": "https://www.jungfrau-marathon.ch/de/strecke.html"
+    },
+    "slots": [
+      {
+        "km": 42.195,
+        "date": "2027-09-11",
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      }
+    ]
   }
 }
