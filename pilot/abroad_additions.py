@@ -8,7 +8,8 @@ from urllib.request import Request, urlopen
 
 from bs4 import BeautifulSoup
 
-LIMIT = 2_000_000
+# Страницы иностранных организаторов бывают по 4–5 МБ (встроенные картинки и скрипты).
+LIMIT = 8_000_000
 
 
 def check_profile(profile):
