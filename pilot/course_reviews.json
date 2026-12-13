@@ -1,4 +1,32 @@
 {
+  "179": {
+    "52983e71-10a1-48b1-bd9f-f747c2421c3d": {
+      "expected": {
+        "name": "Рельсы-шпалы",
+        "km": 3,
+        "raw_km": 3,
+        "date": "2027-03-28",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "52983e71-10a1-48b1-bd9f-f747c2421c3d",
+            "name": "Рельсы-шпалы"
+          }
+        ]
+      },
+      "conditions": {
+        "regulation_code": "7511c571-3b56-4ac6-81c0-739863e17c72",
+        "programme_sha256": "7ef50dd70254c1e4b7d18e236764736656870bbaaa04f49adc0e724c335636fc"
+      },
+      "set": {
+        "catalog_id": 9
+      },
+      "note": "Разделы 4, 7, 10 и 11: трейл 3 км с 12 лет, отдельный взнос и награждение; в программе старт 28 марта.",
+      "url": "https://reg.russiarunning.com/file/7511c571-3b56-4ac6-81c0-739863e17c72/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%AE%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%A1%D0%BB%D0%BE%D0%BD%20%D0%A4%D0%B5%D1%81%D1%82%202027.pdf/download",
+      "checked_at": "2026-12-13"
+    }
+  },
   "154": {
     "04c36284-dc07-47a5-8dda-aadb901f1da1": {
       "expected": {
