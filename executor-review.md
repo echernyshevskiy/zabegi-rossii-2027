@@ -14,6 +14,7 @@
 | Контрольная десятка | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-01-05 ([источник](https://probeg.org/event/106793/)) | discovery:b71c075b6729b1642398 |
 | Крымский Зимний Ультра Трейл | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-01-05 ([источник](https://get.run/races/europe/russia/krym/khodzha-sala/krymskiy-zimniy-ultra-treyl/)) | discovery:13327980299cb6518080 |
 | Крымский Зимний Ультра Трейл | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-01-05 ([источник](https://probeg.org/event/95415/)) | discovery:2489316979ad28a77671 |
+| Крымский зимний ультратрейл · Детская | Время старта | Разбирается автоматикой; вопрос владельцу не требуется | 2027-01-06 17:30 | 2027-01-06 17:30 ([источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=cwut27)); 2027-01-06 17:30 ([источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=cwut27)); 2027-01-06 14:30 ([источник](https://reg.russiarunning.com/file/2a41cd3b-1a4f-485b-9a2e-dd5d4889afa0/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20CWUT2027.docx/download)) | 111:slot_start:course-6 |
 | Легкоатлетический забег «Пельменный Кубок» — II этап | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-01-05 ([источник](https://probeg.org/event/95412/)) | discovery:f2db26c6044c164493c3 |
 | Новогодний костюмированный забег в ТРЦ «РИО Дмитровка» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-01-05 ([источник](https://probeg.org/event/108869/)) | discovery:473d0545244ff85ed970 |
 | Пельменный кубок · 2 этап | Дистанции, км | Разбирается автоматикой; вопрос владельцу не требуется | 3 / 8 / 9 | 8 ([источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenVotkinsk)) | 171:distances_km:event |
@@ -98,7 +99,6 @@
 | Кросс «Весенний вальс» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-04-10 ([источник](https://probeg.org/event/106410/)) | discovery:970cd78832ab9d872af2 |
 | Эстафета «Grom Relay Весна 2027» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-04-10 ([источник](https://probeg.org/event/86281/)) | discovery:0b23bdba98c1a3e9b7c6 |
 | Арена Полумарафон | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-04-11 ([источник](https://probeg.org/event/106786/)) | discovery:1572192c9ebaf713d5df |
-| Легкоатлетический кросс «Качкарский Мар — Энергия весны» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-04-11 ([источник](https://probeg.org/event/107171/)) | discovery:8fc38a416661e0b39ed1 |
 | Химкинский Лес. “Юбилей” | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-04-11 ([источник](https://get.run/races/europe/russia/moskovskaya/khimki/khimkinskiy-les-yubiley/)) | discovery:ac37ec5ccc9bc77d37e1 |
 | Серия забегов «Фестиваль бега 2027» _ 16 день | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-04-12 ([источник](https://probeg.org/event/108939/)) | discovery:cee89afc782afb4ee2e3 |
 | Серия забегов «Фестиваль бега 2027» _ 17 день | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-04-13 ([источник](https://probeg.org/event/108940/)) | discovery:7a0957ca216aa480b559 |
@@ -140,7 +140,6 @@
 | Манжерок трейл 2027 | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-15 ([источник](https://myrace.info/events/2294)) | discovery:c29f33d04836faed1039 |
 | VII Трейловый забег «Ромашка» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-16 ([источник](https://probeg.org/event/106868/)) | discovery:0b4b7e52c653d74f8eb7 |
 | Ежемесячные соревнования по бегу на 2 мили «Самопреодоление» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-16 ([источник](https://probeg.org/event/106450/)) | discovery:61473a410dc28b6775fc |
-| Забег «Бегущий Нальчик» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-16 ([источник](https://probeg.org/event/107609/)) | discovery:242169e5e981135ac341 |
 | Кросс в Петергофе. Весенний этап | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-16 ([источник](https://probeg.org/event/108571/)) | discovery:73840ef079cd5ca762cb |
 | Трейловый забег «Степной Волк» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-16 ([источник](https://probeg.org/event/107174/)) | discovery:c81f655ff48ce5cebb8c |
 | Пробег «125 районов-марафонов — Академический марафон» _ 2 забег | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-18 ([источник](https://probeg.org/event/108883/)) | discovery:75d9fc7ff37c8ed51fd0 |
@@ -369,14 +368,6 @@
 | Ежемесячные соревнования по бегу на 2 мили «Самопреодоление» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-12-19 ([источник](https://probeg.org/event/106457/)) | discovery:36de3dee3f456e4ab872 |
 | 16-й Традиционный новогодний пробег | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-12-26 ([источник](https://probeg.org/event/106832/)) | discovery:3f54dcf1c9aaf93dd9e0 |
 
-## Зарубежные старты
-
-Сверенный фрагмент даты пропал. Владельцу нужно перепроверить карточку.
-
-| № | Старт | Официальная страница | Пропавший фрагмент | Не найден с |
-| --- | --- | --- | --- | --- |
-| 229 | Килиманджаро марафон | [Источник](https://www.kilimanjaromarathon.com/registration-race-info/race-info/) | 07 February 2027 | 2026-12-13 |
-
 
 # Не подтверждено перед автоматическим PR
 
@@ -556,4 +547,8 @@
 | Трейлфест «Южный слон» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST) |
 | Трейлфест «Южный слон» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST) |
 | Трейлфест «Южный слон» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST) |
+| Бегущий Нальчик / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BegushchiyNalchik16052027) |
+| Бегущий Нальчик / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BegushchiyNalchik16052027) |
+| Бегущий Нальчик / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BegushchiyNalchik16052027) |
+| Бегущий Нальчик / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BegushchiyNalchik16052027) |
 | Novgorod ICE / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/file/3aec38fa-59da-4f10-a53c-7f097fa3d4ef/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20Novgorod%20ICE-2027.pdf/download) |
