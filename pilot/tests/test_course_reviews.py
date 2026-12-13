@@ -56,6 +56,33 @@ class ReviewedCourses(unittest.TestCase):
         self.assertEqual(catalogue_gaps([row],race,'activities',[1]),{})
         self.assertIn('identity_or_length_changed',catalogue_gaps([row],race,'running_courses',[1]))
 
+    def test_pushkin_championship_code_stays_in_inventory_and_a_public_ticket_reopens_review(self):
+        rules=COURSE_REVIEWS['56']
+        rule=rules['champ42']
+        championship=dict(rule['expected'],code='champ42',**rule['conditions'])
+        adult=[dict(rules[code]['expected'],code=code) for code in ('42km','42_elite')]
+        event={'id':56,'slots':[dict(id=4,km=42.2),dict(id=5,km=42.2)]}
+        observed=apply_reviews([championship,*adult],rules)
+        self.assertTrue(observed[0]['exclude_from_catalogue'])
+        self.assertEqual(catalogue_gaps(observed,event,'running_courses',[4,5]),{})
+        from pilot.course_reconciliation import binding_resolution
+        at='2026-12-13T06:51:00Z'
+        result=dict(source='russiarunning-56',url='https://example.org/registration',checked_at=at,
+                    fields=[inventory_field(observed,tracked_ids=[4,5])])
+        proposed=dict(platform_code='champ42',candidate_ids=[4,5],
+                      **{key:championship[key] for key in ('name','date','relay','km')})
+        item=dict(last_seen=at,proposed=proposed,observations=[dict(source=result['source'],url=result['url'],value=proposed)])
+        resolution=binding_resolution(item,result,event,explicit_only=True)
+        self.assertEqual(resolution['resolved_by'],'reviewed-registration-option')
+        self.assertIsNone(resolution['resolved_course_id'])
+        self.assertIsNone(binding_resolution(item,dict(result,reused=True),event,explicit_only=True))
+        for change in (dict(registration_disabled={'champ42':False}),
+                       dict(regulation_code='new-regulation'),dict(programme_sha256='new-programme')):
+            observed=apply_reviews([dict(championship,**change),*adult],rules)
+            self.assertEqual(catalogue_gaps(observed,event,'running_courses',[4,5])['unlisted_courses'][0]['code'],'champ42')
+            result['fields']=[inventory_field(observed,tracked_ids=[4,5])]
+            self.assertIsNone(binding_resolution(item,result,event,explicit_only=True))
+
     def test_clearing_a_review_guard_is_not_an_organizer_course_change(self):
         self.assertEqual(compare([dict(self.row,mapping_changed=True)],
                                  [dict(self.row,mapping_changed=False)]),{})
