@@ -2007,6 +2007,146 @@
           ]
         }
       ]
+    },
+    "242": {
+      "provider": "reviewed_abroad",
+      "reviewed_on": "2026-12-13",
+      "row": "242|02-28||W-JPN|34.6863|135.5200|A|C|Осакский марафон|Осака|Osaka Marathon Foundation|||https://www.aims-worldrunning.org/races/874.html|https://www.osaka-marathon.com/",
+      "detail": {
+        "originalName": "Osaka Marathon",
+        "utcOffset": "+09:00",
+        "slots": [
+          {
+            "km": 42.195,
+            "date": "2027-02-28",
+            "id": 1,
+            "legacyKeys": [
+              [
+                42.195,
+                ""
+              ]
+            ]
+          }
+        ]
+      },
+      "distance_ids": [
+        1
+      ],
+      "url": "https://www.aims-worldrunning.org/races/874.html",
+      "date_fragment": "Osaka Marathon Sun 28 February 2027",
+      "pages": [
+        {
+          "url": "https://www.aims-worldrunning.org/races/874.html",
+          "fragments": [
+            "Osaka Marathon Sun 28 February 2027"
+          ]
+        }
+      ]
+    },
+    "243": {
+      "provider": "reviewed_abroad",
+      "reviewed_on": "2026-12-13",
+      "row": "243|08-29||W-MEX|19.4326|-99.1332|A|C|Марафон Мехико|Мехико||||https://www.aims-worldrunning.org/races/790.html|https://maraton.cdmx.gob.mx/",
+      "detail": {
+        "originalName": "Maratón de la Ciudad de México Telcel",
+        "utcOffset": "-06:00",
+        "slots": [
+          {
+            "km": 42.195,
+            "date": "2027-08-29",
+            "id": 1,
+            "legacyKeys": [
+              [
+                42.195,
+                ""
+              ]
+            ]
+          }
+        ]
+      },
+      "distance_ids": [
+        1
+      ],
+      "url": "https://www.aims-worldrunning.org/races/790.html",
+      "date_fragment": "Maratón de la Ciudad de México Telcel Sun 29 August 2027",
+      "pages": [
+        {
+          "url": "https://www.aims-worldrunning.org/races/790.html",
+          "fragments": [
+            "Maratón de la Ciudad de México Telcel Sun 29 August 2027"
+          ]
+        }
+      ]
+    },
+    "244": {
+      "provider": "reviewed_abroad",
+      "reviewed_on": "2026-12-13",
+      "row": "244|11-07||W-TUR|41.0475|29.0365|A|C|Стамбульский марафон|Стамбул|Spor İstanbul||Трасса через Босфор: старт в азиатской части, финиш в европейской.|https://www.aims-worldrunning.org/races/882.html|https://www.maraton.istanbul/",
+      "detail": {
+        "originalName": "İstanbul Marathon",
+        "utcOffset": "+03:00",
+        "slots": [
+          {
+            "km": 42.195,
+            "date": "2027-11-07",
+            "id": 1,
+            "legacyKeys": [
+              [
+                42.195,
+                ""
+              ]
+            ]
+          }
+        ]
+      },
+      "distance_ids": [
+        1
+      ],
+      "url": "https://www.aims-worldrunning.org/races/882.html",
+      "date_fragment": "İstanbul Marathon Sun 7 November 2027",
+      "pages": [
+        {
+          "url": "https://www.aims-worldrunning.org/races/882.html",
+          "fragments": [
+            "İstanbul Marathon Sun 7 November 2027"
+          ]
+        }
+      ]
+    },
+    "245": {
+      "provider": "reviewed_abroad",
+      "reviewed_on": "2026-12-13",
+      "row": "245|11-07||W-FRA|43.6947|7.2653|A|C|Марафон Ницца — Канны|Ницца — Канны|Azur Sport Organisation||Из Ниццы в Канны вдоль побережья.|https://www.aims-worldrunning.org/races/878.html|https://www.marathon06.com/",
+      "detail": {
+        "originalName": "Marathon des Alpes-Maritimes Nice-Cannes",
+        "utcOffset": "+01:00",
+        "slots": [
+          {
+            "km": 42.195,
+            "date": "2027-11-07",
+            "id": 1,
+            "legacyKeys": [
+              [
+                42.195,
+                ""
+              ]
+            ]
+          }
+        ]
+      },
+      "distance_ids": [
+        1
+      ],
+      "url": "https://www.aims-worldrunning.org/races/878.html",
+      "date_fragment": "French Riviera Marathon Nice-Cannes Sun 7 November 2027",
+      "pages": [
+        {
+          "url": "https://www.aims-worldrunning.org/races/878.html",
+          "fragments": [
+            "French Riviera Marathon Nice-Cannes Sun 7 November 2027"
+          ]
+        }
+      ]
     }
   }
 }
