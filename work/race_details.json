@@ -17398,5 +17398,101 @@
         ]
       }
     ]
+  },
+  "Бостонский марафон": {
+    "state": "closed",
+    "originalName": "Boston Marathon",
+    "currency": "USD",
+    "utcOffset": "-04:00",
+    "slots": [
+      {
+        "km": 42.195,
+        "date": "2027-04-19",
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  "Лондонский марафон": {
+    "state": "closed",
+    "originalName": "TCS London Marathon",
+    "currency": "GBP",
+    "utcOffset": "+01:00",
+    "slots": [
+      {
+        "km": 42.195,
+        "price": 275,
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  "Кейптаунский марафон": {
+    "state": "closed",
+    "originalName": "Sanlam Cape Town Marathon",
+    "utcOffset": "+02:00",
+    "slots": [
+      {
+        "km": 42.195,
+        "date": "2027-05-23",
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  "Сиднейский марафон": {
+    "state": "closed",
+    "originalName": "TCS Sydney Marathon",
+    "utcOffset": "+10:00",
+    "slots": [
+      {
+        "km": 42.195,
+        "date": "2027-08-29",
+        "time": "06:30",
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  "Чикагский марафон": {
+    "state": "closed",
+    "originalName": "Bank of America Chicago Marathon",
+    "currency": "USD",
+    "utcOffset": "-05:00",
+    "slots": [
+      {
+        "km": 42.195,
+        "date": "2027-10-10",
+        "time": "07:35",
+        "price": 260,
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      }
+    ]
   }
 }
