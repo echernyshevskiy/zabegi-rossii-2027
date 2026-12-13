@@ -35,6 +35,7 @@ def main():
     # Зарубежные старты: оригинальные названия с диакритикой (Göteborg, Maratón, Łódź) и знаки валют.
     required.update(set(range(0xC0, 0x180)) - {0x149})  # ŉ устарела, её нет и в полном Inter
     required.update(map(ord, '€£¥'))
+    required.add(0x307)  # строчная от турецкой «İ» (İstanbul) — «i» с надстрочной точкой
     with tempfile.TemporaryDirectory() as directory:
         source = Path(directory) / 'full.woff2'
         target = Path(directory) / 'subset.woff2'

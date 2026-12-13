@@ -281,7 +281,8 @@ function make(tag,attrs={},label='',isSvg=false) {
   return element;
 }
 function svg(tag,attrs={},label='') {return make(tag,attrs,label,true);}
-function normal(text) {return text.toLocaleLowerCase('ru').replaceAll('ё','е').trim();}
+// Надстрочные знаки латиницы не мешают поиску: «istanbul» находит İstanbul, «medoc» — Médoc; «й» остаётся «й».
+function normal(text) {return text.toLocaleLowerCase('ru').replaceAll('ё','е').normalize('NFD').replace(/([a-z])\p{M}+/gu,'$1').normalize('NFC').trim();}
 function organizerKey(name) {return normal(name);}
 function raceCount(n) {
   const name=n%100>=11 && n%100<=14 ? 'забегов' : n%10===1 ? 'забег' : [2,3,4].includes(n%10) ? 'забега' : 'забегов';
