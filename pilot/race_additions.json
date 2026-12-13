@@ -1429,7 +1429,7 @@
     "228": {
       "provider": "reviewed_abroad",
       "reviewed_on": "2026-12-13",
-      "row": "228|01-17||W-ARE|25.1306|55.1860|A|C|Дубайский марафон|Дубай|||Старт на Умм-Сукейм-роуд. Есть также забеги на 10 и 4 км.|https://www.dubaimarathon.org/race-info/entry-fees/|https://www.dubaimarathon.org/",
+      "row": "228|01-17||W-ARE|25.1306|55.1860|A|C|Дубайский марафон|Дубай|||Старт на Умм-Сукейм-роуд.|https://www.dubaimarathon.org/race-info/entry-fees/|https://www.dubaimarathon.org/",
       "detail": {
         "state": "open",
         "originalName": "Dubai Marathon",
@@ -1449,11 +1449,37 @@
                 ""
               ]
             ]
+          },
+          {
+            "km": 10,
+            "date": "2027-01-17",
+            "price": 85,
+            "id": 2,
+            "legacyKeys": [
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          {
+            "km": 4,
+            "date": "2027-01-17",
+            "price": 50,
+            "id": 3,
+            "legacyKeys": [
+              [
+                4,
+                ""
+              ]
+            ]
           }
         ]
       },
       "distance_ids": [
-        1
+        1,
+        2,
+        3
       ],
       "url": "https://www.dubaimarathon.org/",
       "date_fragment": "Sunday 17th January 2027",
@@ -1467,7 +1493,9 @@
         {
           "url": "https://www.dubaimarathon.org/race-info/entry-fees/",
           "fragments": [
-            "42.195km Marathon 18 yrs and over – Start Time – 6.30am 150 USD"
+            "42.195km Marathon 18 yrs and over – Start Time – 6.30am 150 USD",
+            "10km Road Race 15 yrs and over – Start Time – TBC 85 USD",
+            "4km Fun Run Open to all – Start Time – TBC 50 USD"
           ]
         }
       ]
@@ -1475,7 +1503,7 @@
     "229": {
       "provider": "reviewed_abroad",
       "reviewed_on": "2026-12-13",
-      "row": "229|02-07||W-TZA|-3.3420|37.3407|A|C|Килиманджаро марафон|Моши, стадион MoCU|Wild Frontiers Events (Pty) Ltd||Старт и финиш на стадионе MoCU в Моши. Полумарафон в тот же день.|https://www.kilimanjaromarathon.com/registration-race-info/race-info/|https://www.kilimanjaromarathon.com/",
+      "row": "229|02-07||W-TZA|-3.3420|37.3407|A|C|Килиманджаро марафон|Моши, стадион MoCU|Wild Frontiers Events (Pty) Ltd||Старт и финиш на стадионе MoCU в Моши.|https://www.kilimanjaromarathon.com/registration-race-info/race-info/|https://www.kilimanjaromarathon.com/",
       "detail": {
         "state": "soldout",
         "originalName": "Kilimanjaro Marathon",
@@ -1492,11 +1520,24 @@
                 ""
               ]
             ]
+          },
+          {
+            "km": 21.1,
+            "date": "2027-02-07",
+            "time": "07:00",
+            "id": 2,
+            "legacyKeys": [
+              [
+                21.1,
+                ""
+              ]
+            ]
           }
         ]
       },
       "distance_ids": [
-        1
+        1,
+        2
       ],
       "url": "https://www.kilimanjaromarathon.com/registration-race-info/race-info/",
       "date_fragment": "07 February 2027",
@@ -1505,7 +1546,8 @@
           "url": "https://www.kilimanjaromarathon.com/registration-race-info/race-info/",
           "fragments": [
             "EVENT INFORMATION – 07 February 2027",
-            "Full Marathon(Sold Out) – 42.2km – 06h30"
+            "Full Marathon(Sold Out) – 42.2km – 06h30",
+            "Half Marathon 21.1km(Sold Out) – 07h00"
           ]
         }
       ]
@@ -1513,7 +1555,7 @@
     "230": {
       "provider": "reviewed_abroad",
       "reviewed_on": "2026-12-13",
-      "row": "230|03-20||W-NZL|-37.8578|175.6807|T|C|Хоббитский полумарафон|Хоббитон, Хинуэра|The Events Agency||Трейл по съёмочной площадке Хоббитона. Есть дистанция 11,1 км.|https://www.hobbitontours.com/halflingmarathon/|https://www.hobbitontours.com/halflingmarathon/",
+      "row": "230|03-20||W-NZL|-37.8578|175.6807|T|C|Хоббитский полумарафон|Хоббитон, Хинуэра|The Events Agency||Трейл по съёмочной площадке Хоббитона.|https://www.hobbitontours.com/halflingmarathon/|https://www.hobbitontours.com/halflingmarathon/",
       "detail": {
         "state": "soldout",
         "originalName": "Middle-earth Halfling Marathon",
@@ -1532,11 +1574,25 @@
                 ""
               ]
             ]
+          },
+          {
+            "km": 11.1,
+            "date": "2027-03-20",
+            "time": "15:10",
+            "price": 230,
+            "id": 2,
+            "legacyKeys": [
+              [
+                11.1,
+                ""
+              ]
+            ]
           }
         ]
       },
       "distance_ids": [
-        1
+        1,
+        2
       ],
       "url": "https://www.hobbitontours.com/halflingmarathon/",
       "date_fragment": "Halfling Marathon will take place on Saturday 20 March, 2027",
@@ -1546,7 +1602,9 @@
           "fragments": [
             "Middle-earth Halfling Marathon will take place on Saturday 20 March, 2027",
             "Halfling Marathon Run: 2.10pm",
-            "21.1km Halfling Marathon $280.00 NZD"
+            "21.1km Halfling Marathon $280.00 NZD",
+            "11.1km Eleventy-first $230.00 NZD",
+            "Eleventy-first Run: 3.10pm"
           ]
         }
       ]
@@ -1595,7 +1653,7 @@
     "232": {
       "provider": "reviewed_abroad",
       "reviewed_on": "2026-12-13",
-      "row": "232|04-25||W-USA|36.2470|-121.7810|A|C|Марафон Биг-Сур|Биг-Сур — Кармел|Big Sur Marathon Foundation||Из Биг-Сура в Кармел по шоссе 1 вдоль океана. Лимит 6 часов.|https://www.bigsurmarathon.org/races/marathon/|https://bigsurmarathon.org/",
+      "row": "232|04-25||W-USA|36.2470|-121.7810|A|C|Марафон Биг-Сур|Биг-Сур — Кармел|Big Sur Marathon Foundation||Из Биг-Сура в Кармел по шоссе 1 вдоль океана. Лимит марафона 6 часов. 33,8 и 17,7 км — забеги на 21 и 11 миль по той же трассе.|https://www.bigsurmarathon.org/races/marathon/|https://bigsurmarathon.org/",
       "detail": {
         "state": "closed",
         "originalName": "Big Sur International Marathon",
@@ -1614,11 +1672,67 @@
                 ""
               ]
             ]
+          },
+          {
+            "km": 33.8,
+            "date": "2027-04-25",
+            "time": "06:30",
+            "price": 249,
+            "id": 2,
+            "legacyKeys": [
+              [
+                33.8,
+                ""
+              ]
+            ]
+          },
+          {
+            "km": 17.7,
+            "date": "2027-04-25",
+            "time": "07:00",
+            "price": 225,
+            "id": 3,
+            "legacyKeys": [
+              [
+                17.7,
+                ""
+              ]
+            ]
+          },
+          {
+            "km": 12,
+            "date": "2027-04-25",
+            "time": "07:35",
+            "price": 149,
+            "id": 4,
+            "legacyKeys": [
+              [
+                12,
+                ""
+              ]
+            ]
+          },
+          {
+            "km": 5,
+            "date": "2027-04-25",
+            "time": "07:35",
+            "price": 68,
+            "id": 5,
+            "legacyKeys": [
+              [
+                5,
+                ""
+              ]
+            ]
           }
         ]
       },
       "distance_ids": [
-        1
+        1,
+        2,
+        3,
+        4,
+        5
       ],
       "url": "https://www.bigsurmarathon.org/races/marathon/",
       "date_fragment": "April 25, 2027",
@@ -1629,13 +1743,43 @@
             "Race Date April 25, 2027 Start Time 6:45 AM PDT",
             "2027 Entry Cost (Random Drawing Winners): $325"
           ]
+        },
+        {
+          "url": "https://www.bigsurmarathon.org/races/21-miler/",
+          "fragments": [
+            "21-Miler Event Date: April 25, 2027",
+            "21-Miler Entry Fees: $249 START-6:30 AM PDT"
+          ]
+        },
+        {
+          "url": "https://www.bigsurmarathon.org/races/11-miler/",
+          "fragments": [
+            "11-Miler Event Date: April 25, 2027",
+            "START-7:00 AM PDT",
+            "2027 11-Miler General Entry Fees: $225"
+          ]
+        },
+        {
+          "url": "https://www.bigsurmarathon.org/races/12k/",
+          "fragments": [
+            "The 12K Event Date: April 25, 2027",
+            "12K Entry Fees: $149 START-7:35 AM PDT"
+          ]
+        },
+        {
+          "url": "https://www.bigsurmarathon.org/races/5k/",
+          "fragments": [
+            "The 5K Event Date: April 25, 2027",
+            "5K Entry Fees: Adult: $68",
+            "START - 7:35 AM PDT"
+          ]
         }
       ]
     },
     "233": {
       "provider": "reviewed_abroad",
       "reviewed_on": "2026-12-13",
-      "row": "233|05-15||W-CHN|40.2480|117.4430|T|C|Марафон на Великой Китайской стене|Хуанъягуань|Albatros Adventure Marathons||Асфальт и грунт, 5164 ступени по стене. Иностранцы участвуют только через турпакет организатора. Есть полумарафон и забег 8,5 км.|https://www.great-wall-marathon.com/|https://www.great-wall-marathon.com/",
+      "row": "233|05-15||W-CHN|40.2480|117.4430|T|C|Марафон на Великой Китайской стене|Хуанъягуань|Albatros Adventure Marathons||Асфальт и грунт, 5164 ступени по стене. Иностранцы участвуют только через турпакет организатора.|https://www.great-wall-marathon.com/|https://www.great-wall-marathon.com/",
       "detail": {
         "state": "open",
         "originalName": "Great Wall Marathon",
@@ -1652,11 +1796,35 @@
                 ""
               ]
             ]
+          },
+          {
+            "km": 21.1,
+            "date": "2027-05-15",
+            "id": 2,
+            "legacyKeys": [
+              [
+                21.1,
+                ""
+              ]
+            ]
+          },
+          {
+            "km": 8.5,
+            "date": "2027-05-15",
+            "id": 3,
+            "legacyKeys": [
+              [
+                8.5,
+                ""
+              ]
+            ]
           }
         ]
       },
       "distance_ids": [
-        1
+        1,
+        2,
+        3
       ],
       "url": "https://www.great-wall-marathon.com/",
       "date_fragment": "Great Wall Marathon 15 May 2027",
@@ -1664,7 +1832,8 @@
         {
           "url": "https://www.great-wall-marathon.com/",
           "fragments": [
-            "REGISTRATION FOR 2027 IS OPEN! 5,164 Steps. One Unforgettable Adventure. Sign up here Great Wall Marathon 15 May 2027"
+            "REGISTRATION FOR 2027 IS OPEN! 5,164 Steps. One Unforgettable Adventure. Sign up here Great Wall Marathon 15 May 2027",
+            "15 May 2027 5,164 steps into history Register now 42.2k / 21.1k / 8,5K Fun-Run"
           ]
         }
       ]
@@ -1672,7 +1841,7 @@
     "234": {
       "provider": "reviewed_abroad",
       "reviewed_on": "2026-12-13",
-      "row": "234|05-16||W-AUS|-38.5426|143.9770|A|C|Марафон Великой океанской дороги|Лорн — Аполло-Бей|||Дистанция 44 км по Великой океанской дороге: старт в Лорне, финиш в Аполло-Бей. Лимит 6 ч 30 мин.|https://greatoceanroadrunfest.com.au/events/marathon/|https://greatoceanroadrunfest.com.au/",
+      "row": "234|05-15|05-16|W-AUS|-38.5426|143.9770|A|C|Марафон Великой океанской дороги|Лорн — Аполло-Бей|||Дистанция 44 км по Великой океанской дороге: старт в Лорне, финиш в Аполло-Бей. Лимит 6 ч 30 мин. Забеги на 14 и 6 км — 15 мая.|https://greatoceanroadrunfest.com.au/events/marathon/|https://greatoceanroadrunfest.com.au/",
       "detail": {
         "state": "open",
         "originalName": "Great Ocean Road Marathon",
@@ -1692,11 +1861,95 @@
                 ""
               ]
             ]
+          },
+          {
+            "km": 60,
+            "date": "2027-05-16",
+            "time": "08:00",
+            "price": 180,
+            "id": 2,
+            "legacyKeys": [
+              [
+                60,
+                ""
+              ]
+            ]
+          },
+          {
+            "km": 23,
+            "date": "2027-05-16",
+            "time": "08:00",
+            "price": 155,
+            "id": 3,
+            "legacyKeys": [
+              [
+                23,
+                ""
+              ]
+            ]
+          },
+          {
+            "km": 14,
+            "date": "2027-05-15",
+            "time": "13:00",
+            "price": 85,
+            "id": 4,
+            "legacyKeys": [
+              [
+                14,
+                ""
+              ]
+            ]
+          },
+          {
+            "km": 12,
+            "date": "2027-05-16",
+            "time": "09:30",
+            "price": 70,
+            "id": 5,
+            "legacyKeys": [
+              [
+                12,
+                ""
+              ]
+            ]
+          },
+          {
+            "km": 10,
+            "date": "2027-05-16",
+            "time": "08:45",
+            "price": 70,
+            "id": 6,
+            "legacyKeys": [
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          {
+            "km": 6,
+            "date": "2027-05-15",
+            "time": "11:30",
+            "price": 60,
+            "id": 7,
+            "legacyKeys": [
+              [
+                6,
+                ""
+              ]
+            ]
           }
         ]
       },
       "distance_ids": [
-        1
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
       ],
       "url": "https://greatoceanroadrunfest.com.au/",
       "date_fragment": "15th & 16th May 2027",
@@ -1713,13 +1966,55 @@
             "Date Sunday 16 May Distance 44km Start Time 8:00am",
             "Adult: $175 AUD"
           ]
+        },
+        {
+          "url": "https://greatoceanroadrunfest.com.au/events/ultra-marathon/",
+          "fragments": [
+            "Date Sunday 16 May Start Time 8:00am Distance 60km",
+            "Adult: $180 AUD"
+          ]
+        },
+        {
+          "url": "https://greatoceanroadrunfest.com.au/events/half-marathon/",
+          "fragments": [
+            "Date Sunday 16 May Distance 23km Start Time 8:00am",
+            "Adult: $155 AUD"
+          ]
+        },
+        {
+          "url": "https://greatoceanroadrunfest.com.au/events/14km-paradise-run/",
+          "fragments": [
+            "Date Saturday 15 May Distance 14km Start Time 1:00pm",
+            "Adult: $85 AUD"
+          ]
+        },
+        {
+          "url": "https://greatoceanroadrunfest.com.au/events/12km-trail-run/",
+          "fragments": [
+            "Date Sunday 16 May Start Time 9:30am Distance 12km",
+            "Adult: $70 AUD"
+          ]
+        },
+        {
+          "url": "https://greatoceanroadrunfest.com.au/events/great-ocean-road-10km-run/",
+          "fragments": [
+            "Date Sunday 16 May Distance 10km Start Time 8:45am",
+            "Adult: $70 AUD"
+          ]
+        },
+        {
+          "url": "https://greatoceanroadrunfest.com.au/events/6km-run/",
+          "fragments": [
+            "Date Saturday 15 May Distance 6km Start Time 11:30am",
+            "Adult: $60 AUD"
+          ]
         }
       ]
     },
     "235": {
       "provider": "reviewed_abroad",
       "reviewed_on": "2026-12-13",
-      "row": "235|06-19||W-ZAF|-24.1880|28.0540|T|C|Марафон «Большая пятёрка»|Заповедник Энтабени|Albatros Adventure Marathons||Песок и грунт в заповеднике Энтабени. Иностранцы участвуют только через турпакет организатора. Есть полумарафон.|https://www.big-five-marathon.com/|https://www.big-five-marathon.com/",
+      "row": "235|06-19||W-ZAF|-24.1880|28.0540|T|C|Марафон «Большая пятёрка»|Заповедник Энтабени|Albatros Adventure Marathons||Песок и грунт в заповеднике Энтабени. Иностранцы участвуют только через турпакет организатора.|https://www.big-five-marathon.com/|https://www.big-five-marathon.com/",
       "detail": {
         "state": "open",
         "originalName": "Big Five Marathon",
@@ -1736,11 +2031,23 @@
                 ""
               ]
             ]
+          },
+          {
+            "km": 21.1,
+            "date": "2027-06-19",
+            "id": 2,
+            "legacyKeys": [
+              [
+                21.1,
+                ""
+              ]
+            ]
           }
         ]
       },
       "distance_ids": [
-        1
+        1,
+        2
       ],
       "url": "https://www.big-five-marathon.com/",
       "date_fragment": "Big Five Marathon 19 June 2027",
@@ -1748,7 +2055,8 @@
         {
           "url": "https://www.big-five-marathon.com/",
           "fragments": [
-            "REGISTRATION FOR 2027 IS OPEN! Run the Wild Side of South Africa. Sign up here Big Five Marathon 19 June 2027"
+            "REGISTRATION FOR 2027 IS OPEN! Run the Wild Side of South Africa. Sign up here Big Five Marathon 19 June 2027",
+            "19 June 2027 The Wildest Of Them All! Register now 42.2k / 21.1k Entabeni"
           ]
         }
       ]
@@ -1807,11 +2115,48 @@
                 ""
               ]
             ]
+          },
+          {
+            "km": 21,
+            "date": "2027-07-31",
+            "time": "07:45",
+            "id": 2,
+            "legacyKeys": [
+              [
+                21,
+                ""
+              ]
+            ]
+          },
+          {
+            "km": 11,
+            "date": "2027-07-31",
+            "id": 3,
+            "legacyKeys": [
+              [
+                11,
+                ""
+              ]
+            ]
+          },
+          {
+            "km": 6,
+            "date": "2027-07-31",
+            "id": 4,
+            "legacyKeys": [
+              [
+                6,
+                ""
+              ]
+            ]
           }
         ]
       },
       "distance_ids": [
-        1
+        1,
+        2,
+        3,
+        4
       ],
       "url": "https://australianoutbackmarathon.com/",
       "date_fragment": "Event Date: 31 July 2027",
@@ -1821,13 +2166,31 @@
           "fragments": [
             "marathon 42KM Event Date: 31 July 2027 Race Starts: 7:45 AM"
           ]
+        },
+        {
+          "url": "https://australianoutbackmarathon.com/events/half-marathon/",
+          "fragments": [
+            "half marathon 21KM Event Date: 31 July 2027 Race Starts: 7:45 AM"
+          ]
+        },
+        {
+          "url": "https://australianoutbackmarathon.com/events/11km-run/",
+          "fragments": [
+            "11KM Fun Run 31 July 2027"
+          ]
+        },
+        {
+          "url": "https://australianoutbackmarathon.com/events/6km-run/",
+          "fragments": [
+            "6KM Fun Run 31 July 2027"
+          ]
         }
       ]
     },
     "238": {
       "provider": "reviewed_abroad",
       "reviewed_on": "2026-12-13",
-      "row": "238|08-21||W-ISL|64.1400|-21.9500|A|C|Рейкьявикский марафон|Рейкьявик|Íþróttabandalag Reykjavíkur||Старт на Сэмюндаргата, финиш на Гейрсгата. Есть полумарафон и 10 км.|https://www.rmi.is/hlaupadagur|https://www.rmi.is/",
+      "row": "238|08-21||W-ISL|64.1400|-21.9500|A|C|Рейкьявикский марафон|Рейкьявик|Íþróttabandalag Reykjavíkur||Старт на Сэмюндаргата, финиш на Гейрсгата.|https://www.rmi.is/hlaupadagur|https://www.rmi.is/",
       "detail": {
         "state": "open",
         "originalName": "Reykjavíkurmaraþon Íslandsbanka",
@@ -1844,11 +2207,35 @@
                 ""
               ]
             ]
+          },
+          {
+            "km": 21.1,
+            "date": "2027-08-21",
+            "id": 2,
+            "legacyKeys": [
+              [
+                21.1,
+                ""
+              ]
+            ]
+          },
+          {
+            "km": 10,
+            "date": "2027-08-21",
+            "id": 3,
+            "legacyKeys": [
+              [
+                10,
+                ""
+              ]
+            ]
           }
         ]
       },
       "distance_ids": [
-        1
+        1,
+        2,
+        3
       ],
       "url": "https://www.rmi.is/hlaupadagur",
       "date_fragment": "laugardaginn 21. ágúst 2027",
@@ -1857,7 +2244,8 @@
           "url": "https://www.rmi.is/hlaupadagur",
           "fragments": [
             "Reykjavíkurmaraþon Íslandsbanka fer fram laugardaginn 21. ágúst 2027.",
-            "Rásmarkið er staðsett í Sæmundargötu og marksvæðið í Geirsgötu"
+            "Rásmarkið er staðsett í Sæmundargötu og marksvæðið í Geirsgötu",
+            "Maraþon Hálfmaraþon 10 km Skemmtiskokk"
           ]
         }
       ]
@@ -1916,7 +2304,7 @@
     "240": {
       "provider": "reviewed_abroad",
       "reviewed_on": "2026-12-13",
-      "row": "240|09-04||W-CHL|-51.0500|-72.9000|U|C|Патагонский марафон|Торрес-дель-Пайне|Racing Patagonia||Национальный парк Торрес-дель-Пайне. Марафон — 4 сентября, старт у озера Маравилья. Также 30, 21, 15 и 10 км.|https://www.patagonianinternationalmarathon.com/registration-2027|https://patagonianinternationalmarathon.com/",
+      "row": "240|09-04|09-05|W-CHL|-51.0500|-72.9000|U|C|Патагонский марафон|Торрес-дель-Пайне|Racing Patagonia||Национальный парк Торрес-дель-Пайне. Марафон, 21 и 10 км — 4 сентября, 30 и 15 км — 5 сентября.|https://www.patagonianinternationalmarathon.com/registration-2027|https://patagonianinternationalmarathon.com/",
       "detail": {
         "state": "open",
         "originalName": "Patagonian International Marathon",
@@ -1936,11 +2324,66 @@
                 ""
               ]
             ]
+          },
+          {
+            "km": 30,
+            "date": "2027-09-05",
+            "time": "09:30",
+            "price": 348,
+            "id": 2,
+            "legacyKeys": [
+              [
+                30,
+                ""
+              ]
+            ]
+          },
+          {
+            "km": 21.1,
+            "date": "2027-09-04",
+            "time": "10:30",
+            "price": 332,
+            "id": 3,
+            "legacyKeys": [
+              [
+                21.1,
+                ""
+              ]
+            ]
+          },
+          {
+            "km": 15,
+            "date": "2027-09-05",
+            "price": 282,
+            "id": 4,
+            "legacyKeys": [
+              [
+                15,
+                ""
+              ]
+            ]
+          },
+          {
+            "km": 10,
+            "date": "2027-09-04",
+            "time": "09:30",
+            "price": 265,
+            "id": 5,
+            "legacyKeys": [
+              [
+                10,
+                ""
+              ]
+            ]
           }
         ]
       },
       "distance_ids": [
-        1
+        1,
+        2,
+        3,
+        4,
+        5
       ],
       "url": "https://www.patagonianinternationalmarathon.com/registration-2027",
       "date_fragment": "4-5 SEPTIEMBRE 2027",
@@ -1950,13 +2393,21 @@
           "fragments": [
             "Inscripciones 2027 4-5 SEPTIEMBRE 2027",
             "sábado 4 de septiembre (42K, 21K y 10K)",
-            "42K $336,00 $201.520 $355,00 $212.970 $382,00 $229.000"
+            "42K $336,00 $201.520 $355,00 $212.970 $382,00 $229.000",
+            "domingo 5 de septiembre (30K y 15K)",
+            "10K $233,00 $139.920 $246,00 $147.870 $265,00 $159.000",
+            "21K $292,00 $175.120 $308,00 $185.070 $332,00 $199.000",
+            "15K $248,00 $148.720 $262,00 $157.170 $282,00 $169.000",
+            "30K $307,00 $183.920 $324,00 $194.370 $348,00 $209.000"
           ]
         },
         {
           "url": "https://www.patagonianinternationalmarathon.com/calendar",
           "fragments": [
-            "42K 4 de septiembre 09:30 Lago Maravilla"
+            "42K 4 de septiembre 09:30 Lago Maravilla",
+            "21K 4 de septiembre 10:30 Cipreses",
+            "10K 4 de septiembre 09:30 Cuernos del Paine",
+            "30K 5 de septiembre 09:30 Lago Porteño"
           ]
         }
       ]
@@ -2151,7 +2602,7 @@
     "248": {
       "provider": "reviewed_abroad",
       "reviewed_on": "2026-12-13",
-      "row": "248|04-04||W-ZAF|-33.9750|18.4650|A|C|Марафон двух океанов|Кейптаун|||Ультрамарафон 56 км вокруг Капского полуострова. Полумарафон — 3 апреля.|https://www.42cal.com/races/totalsports-two-oceans-marathon|https://www.twooceansmarathon.org.za/",
+      "row": "248|04-03|04-04|W-ZAF|-33.9750|18.4650|A|C|Марафон двух океанов|Кейптаун|||Ультрамарафон 56 км вокруг Капского полуострова.|https://www.42cal.com/races/totalsports-two-oceans-marathon|https://www.twooceansmarathon.org.za/",
       "detail": {
         "originalName": "Totalsports Two Oceans Marathon",
         "utcOffset": "+02:00",
@@ -2166,11 +2617,23 @@
                 ""
               ]
             ]
+          },
+          {
+            "km": 21.1,
+            "date": "2027-04-03",
+            "id": 2,
+            "legacyKeys": [
+              [
+                21.1,
+                ""
+              ]
+            ]
           }
         ]
       },
       "distance_ids": [
-        1
+        1,
+        2
       ],
       "url": "https://www.42cal.com/races/totalsports-two-oceans-marathon",
       "date_fragment": "Totalsports Two Oceans Marathon April 4, 2027",
