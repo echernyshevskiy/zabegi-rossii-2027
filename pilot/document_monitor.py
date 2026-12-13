@@ -322,8 +322,30 @@ def confirmed_replacements(rid,batch,current,verified):
     return ignored
 
 
-def meaningful_link_change(before,after,ignored):
-    return {document_key(u) for u in before}-ignored != {document_key(u) for u in after}-ignored
+def meaningful_link_change(before,after,ignored,mirrors=None):
+    mirrors = mirrors or {}
+    def keys(urls):
+        return {mirrors.get(key,key) for key in map(document_key,urls) if key not in ignored} - ignored
+    return keys(before) != keys(after)
+
+
+def current_platform_mirrors(rid, batch, current, fetched):
+    if int(rid) not in SOURCE_REGISTRY.get('russiarunning_document_mirrors', []):
+        return {}
+    active = {key for source, links in batch['origins'].items()
+              if source in (f'russiarunning-{rid}', f'russiarunning-commerce-{rid}')
+              for key in links if key.startswith('rr:')}
+    candidates = {key: info for key, info in current.items()
+                  if key in fetched and info.get('validation') == 'valid' and info.get('format') == 'pdf'
+                  and info.get('sha256')}
+    mirrors = {}
+    for key, info in candidates.items():
+        if urlsplit(info['url']).hostname not in ('disk.yandex.ru', 'disk.360.yandex.ru'):
+            continue
+        matches = [target for target in active & candidates.keys() if candidates[target]['sha256'] == info['sha256']]
+        if len(matches) == 1:
+            mirrors[key] = matches[0]
+    return mirrors
 
 
 def confirmed_known_alias(url,current,reference,known):
@@ -525,7 +547,8 @@ def update(report,baselines,previous,decisions,*,loader=download):
                   if not (wrapper.get('embedded') and document_key(u)==document_key(wrapper['url']))}
         active={k:u for k,u in active.items() if k not in ignored}
         expected={k:u for k,u in expected.items() if k not in ignored}
-        if active and expected and not set(expected).intersection(active):
+        mirrors = current_platform_mirrors(rid,batch,current,{key for race_id,key in worked if race_id==rid})
+        if active and expected and not {mirrors.get(key,key) for key in expected}.intersection(active):
             changes.setdefault('links_changed',[]).append(dict(source='catalogue',before=sorted(expected.values()),after=sorted(active.values())))
         for result in report['sources']:
             if result.get('race')!=batch['race']['name']:continue
@@ -550,7 +573,8 @@ def update(report,baselines,previous,decisions,*,loader=download):
                                 document_key(v['url']) in links and origin not in batch['origins']
                                 for origin,links in old.get('origins',{}).items()))]
                 elif property=='links_changed':
-                    values=[v for v in values if meaningful_link_change(v['before'],v['after'],link_ignored)]
+                    values=[v for v in values if meaningful_link_change(
+                        v['before'],v['after'],link_ignored,mirrors if v['source']=='catalogue' else None)]
                 if values:changes[property]=values
         for values in changes.values():values.sort(key=lambda row:json.dumps(row,sort_keys=True))
         signature_data=[{
