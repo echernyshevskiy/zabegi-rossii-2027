@@ -59,6 +59,7 @@ __INTER_LICENSE__
 <button class="plain-button quick-filter quick-team filter-extra" type="button" id="quick-support-point" data-filter="supportPoint" aria-pressed="false"><svg class="st-mark" viewBox="0 0 31 46" aria-hidden="true"><use href="#territory-mark"/></svg>Точка поддержки</button>
 <button class="plain-button quick-filter filter-extra" type="button" id="quick-registration" data-filter="registration" aria-describedby="registration-check" aria-pressed="false">Регистрация открыта</button>
 <button class="plain-button quick-filter filter-extra" type="button" id="quick-weekend" data-filter="weekend" aria-pressed="false">В выходные</button>
+<button class="plain-button quick-filter filter-extra" type="button" id="quick-majors" data-filter="majors" aria-pressed="false">Мировые мейджоры</button>
 <span class="filter-break" aria-hidden="true"></span>
 <div class="filter-query"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="4.7"/><path d="m12 12 4.2 4.2"/></svg><input id="query" type="search" aria-label="Поиск забега или города" placeholder="Забег или город" autocomplete="off"></div>
 <select id="region" aria-label="Регион"><option value="">Регион</option></select>
@@ -75,7 +76,7 @@ __INTER_LICENSE__
 </details>
 <select id="month" aria-label="Месяц"><option value="">Месяц</option></select>
 <select id="distance" aria-label="Дистанция"><option value="">Дистанция</option><option value="short">До 5 км</option><option value="five">5–9,99 км</option><option value="ten">10–19,99 км</option><option value="half">20–29,99 км</option><option value="long">30–42,99 км</option><option value="ultra">От 43 км</option><option value="unknown">Нет точного списка</option></select>
-<button type="button" class="plain-button" id="toggle-filters" aria-controls="kind organizer-filter quick-team-run quick-support-point quick-registration quick-weekend" aria-expanded="false">Ещё фильтры</button>
+<button type="button" class="plain-button" id="toggle-filters" aria-controls="kind organizer-filter quick-team-run quick-support-point quick-registration quick-weekend quick-majors" aria-expanded="false">Ещё фильтры</button>
 <button type="reset" class="plain-button" id="reset">Сбросить</button>
 </form>
 <div class="result-bar">
@@ -800,6 +801,7 @@ function raceRow(race) {
   if (race.detail?.cancelled) title.append(make('span',{class:'as-of race-cancelled'},'Старт отменён'));
   if (hasSupportPoint(race)) title.append(supportBadge('race-support-point'));
   const place=make('span',{class:'cell-place'},placeLabel(race));
+  if (race.flag) place.prepend(make('span',{class:'flag flag-'+race.flag,'aria-hidden':'true'}));  // название страны уже в подписи
   const km=make('div',{class:'cell-distance'});
   if (race.kind!=='U') km.append(make('span',{class:'type '+colors[race.kind]},kinds[race.kind]));
   const options=raceOptions(race);

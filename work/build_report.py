@@ -17,7 +17,7 @@ from distance_data import validate_distances, previous_registry, race_catalog
 from team_config import load_team_config
 from web_assets import split_web_assets
 from price_data import validate_price_dates
-from abroad_data import abroad_fields, check_codes, load_countries
+from abroad_data import abroad_fields, check_codes, flag_css, load_countries, load_flag_codes, load_majors
 from font_coverage import validate_font
 from freshness_data import load_freshness,project_freshness
 from proposal_publications import build_feed as proposal_publications, FILENAME as proposal_publications_filename
@@ -144,6 +144,8 @@ with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
             if fields[3] in country_names:
                 abroad_ids.add(fields[0])
 assert map_locations.keys() <= positions.keys(), map_locations.keys() - positions.keys()
+flag_codes = load_flag_codes(WORK/'natural-earth-countries.json')
+world_majors = load_majors(WORK/'world_majors.json', map(int, abroad_ids))
 # Вид России при открытии строится только по российским стартам.
 points.extend(point for rid, point in positions.items() if point is not None and rid not in abroad_ids)
 # Вид при открытии: снизу — южная граница России и самые южные старты, сверху —
@@ -283,6 +285,10 @@ with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
         record.update(abroad_fields(name, code, detail, country_names))
         if code in country_names:
             names[code] = country_names[code]
+            if code in flag_codes:  # без флага — Абхазия и Южная Осетия, см. NO_FLAG
+                record['flag'] = flag_codes[code]
+        if int(race_id) in world_majors:
+            record['major'] = True
         if location := map_locations.get(race_id):
             record['mapPrecision'] = location['precision']
             record['mapSource'] = location['source']
@@ -392,6 +398,8 @@ contact_form=(WORK/'contact_form.html').read_text(encoding='utf-8') if team_conf
 contact_form=contact_form.replace('__CONTACT_FALLBACK__','<p class="contact-fallback">Если форма недоступна, <a href="'+feedback_url+'" target="_blank" rel="noopener noreferrer">напишите владельцу в Telegram<span class="sr-only"> (новая вкладка)</span></a>.</p>' if feedback_url else '')
 text=text.replace('__CONTACT_FORM__',contact_form)
 text=text.replace('__PLANNING_CSS__','__PLANNING_CSS__\n'+(WORK/'contact.css').read_text(encoding='utf-8'))
+# Флаги — только стран, где есть старты; картинки, потому что эмодзи-флаги Windows не рисует.
+text=text.replace('__PLANNING_CSS__','__PLANNING_CSS__\n'+flag_css({r['region'] for r in records if r.get('abroad')}, flag_codes, WORK/'flags'))
 guest_hint = '<p id="guest-login-hint" class="cover-login">Уже есть аккаунт? Откройте свою персональную ссылку: это и есть вход. Если что-то не работает, <button type="button" data-contact-type="">напишите нам</button>.</p>'
 assert text.count('__GUEST_LOGIN_HINT__') == 1
 text = text.replace('__GUEST_LOGIN_HINT__', guest_hint if team_config else '')
