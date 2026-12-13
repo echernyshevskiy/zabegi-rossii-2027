@@ -31,7 +31,9 @@ class AbroadAdditionTests(unittest.TestCase):
         broken = deepcopy(next(iter(self.abroad.values())))
         for change in (lambda p: p.update(row=p['row'].replace('|W-', '|', 1)), lambda p: p.update(pages=[]),
                        lambda p: p['pages'][0].update(url='http://example.org/'),
-                       lambda p: p['pages'][0].update(fragments=['215'])):
+                       lambda p: p['pages'][0].update(fragments=['215']),
+                       lambda p: p.pop('date_fragment'), lambda p: p.update(date_fragment='2027'),
+                       lambda p: p.update(date_fragment='Не со страницы 2027')):
             profile = deepcopy(broken)
             change(profile)
             with self.assertRaises(ValueError):
@@ -58,6 +60,12 @@ class AbroadAdditionTests(unittest.TestCase):
             dates = ['2027-' + row[1], '2027-' + (row[2] or row[1])]
             fields = parse_announcement(page(*profile['pages'][0]['fragments']), dict(dates=dates), profile=profile)
             self.assertEqual([f['field'] for f in fields], ['date_range'])
+            # Цена, статус регистрации и прочий текст могут смениться — дата остаётся.
+            fields = parse_announcement(page(profile['date_fragment']), dict(dates=dates), profile=profile)
+            self.assertEqual([f['field'] for f in fields], ['date_range'])
+            other = [f for f in profile['pages'][0]['fragments'] if profile['date_fragment'] not in f]
+            with self.assertRaises(Exception):
+                parse_announcement(page(*other, 'Race Date TBA'), dict(dates=dates), profile=profile)
 
     def inputs(self):
         def text(path):
