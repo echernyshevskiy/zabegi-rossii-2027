@@ -34,6 +34,26 @@ class InventoryChecks(unittest.TestCase):
         self.assertFalse(changes)
         self.assertEqual(len(state['sources']['test']['latest']),2)
 
+    def test_shirt_options_and_other_disciplines_are_not_missing_running_distances(self):
+        key='russiarunning-commerce-900'
+        self.source=Source(key,'Example',self.source.url,'application/json',None,('course_inventory',))
+        rows=self.rows+[
+            course('individual',4,'Индивидуальная гонка 4 км'),
+            course('individual-shirt',4,'Индивидуальная гонка 4 км + футболка'),
+            dict(course('relay',None,'Эстафета 3 человека'),relay=True),
+            dict(course('relay-shirts',None,'Эстафета 3 человек + 3 футболки'),relay=True),
+            course('other-date',4,'Индивидуальная гонка 4 км + футболка') | {'date':'2027-05-02'},
+            course('unmatched-shirt',7,'Индивидуальная гонка 7 км + футболка'),
+            course('canicross',3,'Каникросс'),course('rogaine',1,'Рогейн'),
+            course('orienteering',1,'Ориентирование'),course('mixed',3,'Трейл с ориентированием'),
+            course('kids',1,'Детский забег') | {'audience':'kids'},
+        ]
+        state,questions=self.run_update(rows)
+        unlisted=questions[0]['observed']['catalogue_gaps']['unlisted_courses']
+        self.assertEqual({r['code'] for r in unlisted},
+                         {'individual','relay','other-date','unmatched-shirt','mixed','kids'})
+        self.assertEqual(len(state['sources'][key]['latest']),len(rows))
+
     def test_admitted_native_codes_resolve_inventory_without_hiding_new_courses(self):
         key = 'russiarunning-commerce-900'
         self.source = Source(key, 'Example', 'https://example.org/race', 'application/json',
