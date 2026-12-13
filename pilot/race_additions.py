@@ -161,7 +161,16 @@ def definitions(baselines):
                    'application/json' if profile.get('provider')=='reviewed_platform' and profile['primary']['provider']=='russiarunning' else 'text/html',
                    partial(parse_announcement,profile=profile),
                    checks(profile))
-            for rid,profile in profiles().items() if int(rid) in names]
+            for rid,profile in profiles().items() if applies(profile,rid,names)]
+
+
+def applies(profile,rid,names):
+    """Профиль относится к старту каталога, только если совпадают и номер, и название.
+
+    Номер зарубежного профиля резервируется до PR с данными; если его успел занять другой
+    старт (автопилот берёт следующий номер каталога), чужой профиль не должен его сверять.
+    """
+    return names.get(int(rid))==profile['row'].split('|')[8]
 
 
 def prepare(state,rows,details,registry,*,now=None):

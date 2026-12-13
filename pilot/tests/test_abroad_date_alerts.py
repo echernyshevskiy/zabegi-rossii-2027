@@ -13,7 +13,7 @@ RACE = 'Проверочный зарубежный марафон'
 URL = 'https://example.org/marathon'
 FRAGMENT = 'Sunday, 18 April 2027'
 BASELINES = {RACE: {'id': 221}, 'Российский старт': {'id': 222}}
-PROFILES = {'221': dict(provider='reviewed_abroad', url=URL, date_fragment=FRAGMENT),
+PROFILES = {'221': dict(provider='reviewed_abroad', url=URL, date_fragment=FRAGMENT, row='221|04-18||W-GBR|||A|C|' + RACE),
             '222': dict(provider='reviewed_html', url=URL)}
 
 
