@@ -99,8 +99,30 @@ def reviewed_course_id(proposed, records, race):
     return sid, row
 
 
+def reviewed_exclusion(proposed, records, race):
+    from pilot.check_sources import COURSE_REVIEWS
+
+    code = proposed.get('platform_code')
+    matches = [row for row in records if any(v['code'] == code for v in row['variants'])]
+    if len(matches) != 1:
+        return None
+    row = matches[0]
+    rule = COURSE_REVIEWS.get(str(race['id']), {}).get(row['code'], {})
+    conditions = rule.get('conditions', {})
+    disabled = conditions.get('registration_disabled', {})
+    if (not row.get('exclude_from_catalogue') or row.get('mapping_changed') or row.get('catalog_id') is not None
+            or rule.get('set') != {'exclude_from_catalogue': True} or disabled.get(code) is not True
+            or not conditions.get('regulation_code') or not conditions.get('programme_sha256')
+            or row.get('review_url') != rule.get('url') or row.get('reviewed_original') != rule['expected']
+            or row.get('reviewed_conditions') != conditions or any(row.get(k) != v for k, v in conditions.items())
+            or row.get('raw_km') != proposed.get('km') or any(row.get(k) != proposed.get(k) for k in ('date', 'relay'))
+            or not any(v['code'] == code and v['name'].strip() == proposed.get('name') for v in row['variants'])):
+        return None
+    return row
+
+
 def binding_resolution(item, result, race, *, explicit_only=False):
-    """Require current native proof for a specific permanent course ID."""
+    """Require current native proof of a course mapping or reviewed exclusion."""
     evidence = item.get('observations', [])
     if (len(evidence) != 1 or 'error' in result
             or evidence[0]['source'] != result['source']
@@ -130,6 +152,12 @@ def binding_resolution(item, result, race, *, explicit_only=False):
                     last_seen=result['checked_at'], resolution_evidence=dict(
                         source=result['source'], url=result['url'], checked_at=result['checked_at'],
                         course=deepcopy(row)))
+    excluded = reviewed_exclusion(proposed, records, race) if not result.get('reused') else None
+    if excluded:
+        return dict(status='resolved', resolved_by='reviewed-registration-option', resolved_course_id=None,
+                    last_seen=result['checked_at'], resolution_evidence=dict(
+                        source=result['source'], url=result['url'], checked_at=result['checked_at'],
+                        course=deepcopy(excluded)))
     if explicit_only or catalogue_gaps(records, race, 'running_courses', tracked):
         return None
     matches = [r for r in records if r['code'] == proposed.get('platform_code')]
