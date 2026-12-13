@@ -60,7 +60,9 @@ class WorldMapTests(unittest.TestCase):
         codes = {row[0] for row in far}
         self.assertTrue({'CAN', 'AUS', 'BRA'} <= codes)
         self.assertNotIn('ATA', codes | {row[0] for row in self.near})
-        self.assertNotIn('RUS', codes | {row[0] for row in self.near})
+        # Россия в файле мира — только общий контур для масштаба мира; вблизи её рисуют регионы.
+        self.assertEqual([row[0] for row in far].count('RUS'), 1)
+        self.assertNotIn('RUS', {row[0] for row in self.near})
         self.assertFalse(codes & {row[0] for row in self.near})
 
     def test_home_view_keeps_every_start_and_shows_neighbours(self):
@@ -97,6 +99,15 @@ class WorldMapTests(unittest.TestCase):
         self.assertLess(min(usa), world_x + 200)
         self.assertGreater(min(usa), world_x)
         self.assertGreater(sum(x < 0 for x in usa), .9 * len(usa))
+
+    def test_regions_fade_out_towards_world_scale(self):
+        html = (WORK/'report.template.html').read_text(encoding='utf-8')
+        css = (WORK/'territory.css').read_text(encoding='utf-8')
+        self.assertIn('const detail=Math.round(limit((2*width-w)/width,0,1)*100)/100;', html)
+        self.assertIn("activate(path,()=>regionDetail>0?setRegion(code):showRussia());", html)
+        self.assertIn("if (code==='RUS') get('outline')", html)
+        self.assertIn('fill: color-mix(in srgb, var(--region-fill) calc(var(--regions, 1) * 100%), var(--map-country));', css)
+        self.assertIn('#map.world-scale .region:not(.selected):not(:focus-visible) { fill: var(--map-country); stroke-opacity: 0; }', css)
 
     def test_page_stays_in_the_world_and_loads_it_only_outside_russia(self):
         html = (WORK/'report.template.html').read_text(encoding='utf-8')

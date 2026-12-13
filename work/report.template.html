@@ -152,7 +152,7 @@ __PROPOSAL_FORM__
 <button class="plain-button" type="button" id="zoom-reset" aria-label="Сбросить масштаб карты" title="Сбросить масштаб карты"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 3H3v4m10-4h4v4m0 6v4h-4M3 13v4h4"/></svg></button>
 </div>
 <div class="map-viewport">
-<svg id="map" xmlns="http://www.w3.org/2000/svg" aria-labelledby="map-svg-title" aria-describedby="map-keyboard-help"><title id="map-svg-title">Карта стартов: регионы России, страны мира и точки забегов</title><g id="grid" aria-hidden="true"></g><g id="countries" aria-hidden="true"></g><g id="regions"></g><g id="markers"></g></svg>
+<svg id="map" xmlns="http://www.w3.org/2000/svg" aria-labelledby="map-svg-title" aria-describedby="map-keyboard-help"><title id="map-svg-title">Карта стартов: регионы России, страны мира и точки забегов</title><g id="grid" aria-hidden="true"></g><g id="countries" aria-hidden="true"></g><g id="regions"></g><g id="outline" aria-hidden="true"></g><g id="markers"></g></svg>
 <div id="peek" class="peek-summary" aria-hidden="true" hidden></div>
 </div></div>
 <div class="map-selection" id="selection" aria-labelledby="selection-title" hidden></div>
@@ -218,6 +218,17 @@ const minViewW=width/9, maxViewW=Math.max(worldW,worldH*width/height);
 // На узком экране вид при открытии крупнее: материковая Россия без северных островов.
 const phoneView=__PHONE_VIEW__;
 let homeView=[0,0,width];
+// Насколько видны регионы России: 1 — при исходном виде и ближе, 0 — на масштабе мира,
+// где Россия выглядит как все страны. Между ними границы регионов плавно гаснут.
+let regionDetail=1;
+function updateRegionDetail(w) {
+  const detail=Math.round(limit((2*width-w)/width,0,1)*100)/100;
+  if (detail===regionDetail) return;
+  regionDetail=detail;
+  map.style.setProperty('--regions',detail);
+  map.classList.toggle('world-scale',detail===0);
+  if (detail===0) peek('');
+}
 // Возвращает исходный вид для текущего размера карты, если на неё ещё не приближали.
 function syncHome() {
   if (!map.clientWidth) return;
@@ -322,6 +333,12 @@ function activate(element,action) {
     }
   });
 }
+// На масштабе мира регионы не выбираются: нажатие по России возвращает её исходный вид.
+function showRussia() {
+  syncHome();
+  setView(...homeView);
+  drawSelection();
+}
 function setRegion(code) {
   pointFilter=null;
   selected=[];
@@ -339,12 +356,12 @@ function peek(code) {
 }
 function attachPeek(element,code) {
   element.addEventListener('pointerenter',event=>{
-    if (!dragged&&event.pointerType==='mouse') peek(code);
+    if (!dragged&&event.pointerType==='mouse'&&regionDetail>0) peek(code);
   });
   element.addEventListener('pointerleave',event=>{
     if (event.pointerType==='mouse') peek('');
   });
-  element.addEventListener('focus',()=>peek(code));
+  element.addEventListener('focus',()=>{if (regionDetail>0) peek(code);});
   element.addEventListener('blur',()=>peek(''));
 }
 function mapTargets() {
@@ -403,7 +420,7 @@ function drawBase() {
     const path=svg('path',{d:geometry,class:'region','fill-rule':'evenodd',role:'button',tabindex:-1,'data-map-key':'region-'+code});
     regionPaths.set(code,path);
     attachPeek(path,code);
-    activate(path,()=>setRegion(code));
+    activate(path,()=>regionDetail>0?setRegion(code):showRussia());
     get('regions').append(path);
   }
 }
@@ -411,8 +428,11 @@ function drawBase() {
 // смотрит только на Россию, страница их не скачивает и не рисует.
 let worldState='idle';
 function drawCountries(data) {
-  const layer=get('countries');
-  for (const [code,,geometry] of data) layer.append(svg('path',{d:geometry,class:'country','fill-rule':'evenodd','data-country':code}));
+  for (const [code,,geometry] of data) {
+    // Контур России виден только на масштабе мира, поверх регионов, которые там сливаются в одну страну.
+    if (code==='RUS') get('outline').append(svg('path',{d:geometry,class:'russia-outline','fill-rule':'evenodd'}));
+    else get('countries').append(svg('path',{d:geometry,class:'country','fill-rule':'evenodd','data-country':code}));
+  }
 }
 function showWorld(data) {
   if (worldState==='ready') return;
@@ -446,6 +466,7 @@ function setView(x,y,w,redraw=true) {
   const h=height*w/width;
   view={x:fit(x,w,worldX,worldW),y:fit(y,h,worldY,worldH),w,h};
   map.setAttribute('viewBox',[view.x,view.y,view.w,view.h].join(' '));
+  updateRegionDetail(w);
   if (view.x<-.01||view.y<-.01||view.x+view.w>width+.01||view.y+view.h>height+.01) loadWorld();
   // Перетаскивать можно, когда карта приближена или отдалена; при исходном
   // масштабе жест по карте прокручивает страницу, как раньше.
@@ -462,11 +483,7 @@ function zoom(factor) {
 }
 get('zoom-in').onclick=()=>zoom(1.5);
 get('zoom-out').onclick=()=>zoom(1/1.5);
-get('zoom-reset').onclick=()=>{
-  syncHome();
-  setView(...homeView);
-  drawSelection();
-};
+get('zoom-reset').onclick=showRussia;
 get('toggle-summary').onclick=()=>{
   const summary=get('map-summary');
   const expanded=summary.hidden;

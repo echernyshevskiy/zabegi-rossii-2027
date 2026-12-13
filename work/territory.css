@@ -29,6 +29,8 @@
   --map-land: #dce4d3;
   --map-active: #bdcf9d;
   --map-line: #a7b39c;
+  --map-country: #e6ebdf;
+  --map-country-line: #bcc6b2;
   --font: Inter, 'Segoe UI', Arial, sans-serif;
   color: var(--ink);
   color-scheme: light;
@@ -190,15 +192,21 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 #map.zoomed .region, #map.zoomed .marker { cursor: inherit; }
 #map.zoomed.dragging { cursor: grabbing; }
 .region {
-  fill: var(--map-land);
+  --region-fill: var(--map-land);
+  fill: color-mix(in srgb, var(--region-fill) calc(var(--regions, 1) * 100%), var(--map-country));
+  stroke-opacity: var(--regions, 1);
   stroke: var(--map-line);
   stroke-width: .85;
   vector-effect: non-scaling-stroke;
   cursor: pointer;
-  transition: fill 130ms ease-out;
+  transition: fill 130ms ease-out, stroke-opacity 180ms ease-out;
 }
-.region.covered { fill: #cbd9bc; }
-.country { fill: #e6ebdf; stroke: #bcc6b2; stroke-width: .6; vector-effect: non-scaling-stroke; pointer-events: none; }
+.region.covered { --region-fill: #cbd9bc; }
+.russia-outline { fill: none; stroke: var(--map-country-line); stroke-width: .6; vector-effect: non-scaling-stroke; pointer-events: none;
+  opacity: calc(1 - var(--regions, 1)); transition: opacity 180ms ease-out; }
+#map.world-scale .region { cursor: zoom-in; }
+#map.world-scale .region:not(.selected):not(:focus-visible) { fill: var(--map-country); stroke-opacity: 0; }
+.country { fill: var(--map-country); stroke: var(--map-country-line); stroke-width: .6; vector-effect: non-scaling-stroke; pointer-events: none; }
 .region.selected, .region.peek, .region:hover, .region:focus-visible {
   fill: var(--map-active);
   stroke: #415536;
