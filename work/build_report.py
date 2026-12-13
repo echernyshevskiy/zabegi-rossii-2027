@@ -328,6 +328,19 @@ catalog = race_catalog(records)
 team_config = load_team_config(args.team_config)
 text=(WORK/'report.template.html').read_text(encoding='utf-8-sig')
 
+def phone_view():
+    """Вид при открытии на телефоне: материковая Россия крупнее. Слева — самый западный
+    старт, справа — Чукотка; высота по пропорции карты, поэтому северные острова
+    срезаны сверху. Все старты остаются в кадре."""
+    starts = [r['xy'] for r in records if r['xy']]
+    left = min(x for x, _ in starts) - 45  # запас под значок группы у края
+    w = width - 20 - left
+    h = w * height / width
+    top = height - h
+    assert all(top + 12 < y < height and left < x < left + w for x, y in starts), (left, top, w)
+    return [round(left, 1), round(top, 1), round(w, 1)]
+
+
 def world_source(data):
     """Контуры стран нужны только при отдалении. На сайте это отдельный файл, который
     страница подключает при первом выходе за вид России; автономный HTML несёт их внутри."""
@@ -340,7 +353,7 @@ def world_source(data):
     (folder/name).write_bytes(content)
     return 'assets/'+name
 
-for marker, value in {'__RECORDS__':records,'__LEGACY_RACE_IDS__':legacy_ids,'__TEAM_ACTIVITY__':None,'__TEAM_CONFIG__':team_config,'__REGIONS__':names,'__SHAPES__':shapes,'__GRID__':grid,'__SIZE__':[width,height],'__WORLD_BOX__':world_box,'__NEAR_COUNTRIES__':near_countries,'__WORLD_SOURCE__':world_source(far_countries)}.items():
+for marker, value in {'__RECORDS__':records,'__LEGACY_RACE_IDS__':legacy_ids,'__TEAM_ACTIVITY__':None,'__TEAM_CONFIG__':team_config,'__REGIONS__':names,'__SHAPES__':shapes,'__GRID__':grid,'__SIZE__':[width,height],'__WORLD_BOX__':world_box,'__PHONE_VIEW__':phone_view(),'__NEAR_COUNTRIES__':near_countries,'__WORLD_SOURCE__':world_source(far_countries)}.items():
     assert text.count(marker)==1, marker
     text=text.replace(marker,js(value))
 account = '''<div id="team-account" class="team-account" aria-label="Участник календаря" hidden>

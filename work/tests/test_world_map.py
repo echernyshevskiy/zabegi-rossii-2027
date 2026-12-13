@@ -73,6 +73,16 @@ class WorldMapTests(unittest.TestCase):
         near = {row[0] for row in self.near}
         self.assertTrue({'KAZ', 'FIN', 'CHN', 'UKR'} <= near, near)
 
+    def test_phone_view_is_closer_and_keeps_every_start(self):
+        left, top, w = constant(self.js, 'phoneView')
+        width, height = self.size
+        h = w * height / width
+        self.assertTrue(0 < left and 0 < top and w < .85 * width and abs(top + h - height) < .5)
+        for race in self.races:
+            if race['xy']:
+                x, y = race['xy']
+                self.assertTrue(left + 20 < x < left + w and top < y < height, (race['name'], x, y))
+
     def test_world_is_cut_in_the_bering_strait(self):
         world_x, world_y, world_w, world_h = self.box
         width, height = self.size

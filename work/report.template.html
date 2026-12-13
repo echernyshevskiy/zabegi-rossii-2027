@@ -215,6 +215,22 @@ const nearCountries=__NEAR_COUNTRIES__;
 const worldSource=__WORLD_SOURCE__;
 // Вид при открытии — Россия (0,0,width); отдалить можно до всего мира.
 const minViewW=width/9, maxViewW=Math.max(worldW,worldH*width/height);
+// На узком экране вид при открытии крупнее: материковая Россия без северных островов.
+const phoneView=__PHONE_VIEW__;
+let homeView=[0,0,width];
+// Возвращает исходный вид для текущего размера карты, если на неё ещё не приближали.
+function syncHome() {
+  if (!map.clientWidth) return;
+  const previous=homeView;
+  homeView=map.clientWidth<600?phoneView:[0,0,width];
+  if (previous!==homeView&&atView(previous)) {
+    const [x,y,w]=homeView;
+    view={...view,x,y,w};
+  }
+}
+function atView([x,y,w]) {
+  return Math.abs(view.x-x)<=.01&&Math.abs(view.y-y)<=.01&&Math.abs(view.w-w)<=.01;
+}
 const months=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
 const shortMonths=['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
 const genMonths=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
@@ -371,6 +387,7 @@ map.addEventListener('keydown',event=>{
 function drawMap() {
   if (get('catalog-map').hidden) return;
   drawBase();
+  syncHome();
   setView(view.x,view.y,view.w,false);
   drawRegionStates();
   peek(peekCode);
@@ -432,10 +449,10 @@ function setView(x,y,w,redraw=true) {
   if (view.x<-.01||view.y<-.01||view.x+view.w>width+.01||view.y+view.h>height+.01) loadWorld();
   // Перетаскивать можно, когда карта приближена или отдалена; при исходном
   // масштабе жест по карте прокручивает страницу, как раньше.
-  map.classList.toggle('zoomed',Math.abs(w-width)>.01);
+  map.classList.toggle('zoomed',Math.abs(w-homeView[2])>.01);
   get('zoom-in').disabled=w<=minViewW+.01;
   get('zoom-out').disabled=w>=maxViewW-.01;
-  get('zoom-reset').disabled=Math.abs(w-width)<=.01&&Math.abs(view.x)<=.01&&Math.abs(view.y)<=.01;
+  get('zoom-reset').disabled=atView(homeView);
   if (redraw) drawMarkers();
 }
 function zoom(factor) {
@@ -446,7 +463,8 @@ function zoom(factor) {
 get('zoom-in').onclick=()=>zoom(1.5);
 get('zoom-out').onclick=()=>zoom(1/1.5);
 get('zoom-reset').onclick=()=>{
-  setView(0,0,width);
+  syncHome();
+  setView(...homeView);
   drawSelection();
 };
 get('toggle-summary').onclick=()=>{
@@ -461,7 +479,7 @@ get('map-clear').onclick=()=>{
   pointFilter=null;
   controls.region.value='';
   peek('');
-  setView(0,0,width,false);
+  setView(...homeView,false);
   refresh();
   get('map-title').focus({preventScroll:true});
 };
@@ -937,7 +955,12 @@ teamStartup?.renderStart();
 setView(0,0,width,false);
 refresh();
 teamStartup?.renderEnd();
-new ResizeObserver(()=>drawMarkers()).observe(map);
+// Размер карты известен, когда её впервые показали или повернули экран: если вид
+// ещё исходный, он переходит на исходный вид для нового размера.
+new ResizeObserver(()=>{
+  syncHome();
+  setView(view.x,view.y,view.w);
+}).observe(map);
 coarseMap.addEventListener('change',drawMarkers);
 __TEAM_DIAGNOSTICS_UI_JS__
 __TEAM_JOIN_UI_JS__
