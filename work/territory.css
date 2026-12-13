@@ -108,7 +108,7 @@ button:disabled { opacity: .58; cursor: default; }
 .cover-login { max-width: 68ch; margin-top: 8px; color: var(--muted); font-size: .84rem; }
 .cover-login button { padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
 .stamp { align-self: flex-start; }
-.stamp { color: var(--muted); font-size: .9rem; flex: none; }
+.stamp { color: var(--muted); font-size: .78rem; flex: none; }
 
 h1 {
   font-size: clamp(2.3rem, 4.6vw, 4.3rem);
@@ -496,7 +496,7 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 @media (max-width: 750px) {
   .wrap { width: calc(100% - 30px); }
   .cover { flex-direction: column; align-items: flex-start; margin-top: 16px; }
-  .stamp { font-size: .8rem; }
+  .stamp { font-size: .72rem; }
   h1 { font-size: clamp(1.85rem, 7.1vw, 3.7rem); }
   main { padding-top: 13px; }
   .search-panel { padding: 10px; }

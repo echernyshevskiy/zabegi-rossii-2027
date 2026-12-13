@@ -2,8 +2,12 @@
 from copy import deepcopy
 from pathlib import Path
 from unittest.mock import patch
+import io
 import json
+import sys
+import tempfile
 import unittest
+from contextlib import redirect_stdout
 
 from pilot.race_additions import confirm, profiles, reviewed_update_names, reviewed_updates
 from pilot.validate_draft_courses import catalogue
@@ -85,6 +89,82 @@ class AbroadUpdateTests(unittest.TestCase):
             self.profile['distance_ids'] = sorted({s['id'] for s in self.profile['detail']['slots']})
             with self.assertRaises(ValueError):
                 self.run_updates(self.head(self.profile))
+
+    def test_registry_number_is_never_removed_and_start_is_never_renamed(self):
+        # Номер дистанции убран из реестра (и из профиля), хотя дистанция осталась.
+        self.profile['distance_ids'] = [i for i in self.profile['distance_ids'] if i != 1]
+        with self.assertRaisesRegex(ValueError, 'не удаляются'):
+            self.run_updates(self.head(self.profile))
+        # Переименование: другое название в строке и в карточке, профиль совпадает.
+        self.setUp()
+        old = self.name
+        self.profile['row'] = self.profile['row'].replace(old, old + ' (новое)')
+        head = self.head(self.profile)
+        details = json.loads(head['work/race_details.json'])
+        details[old + ' (новое)'] = details.pop(old)
+        head['work/race_details.json'] = json.dumps(details, ensure_ascii=False)
+        with self.assertRaisesRegex(ValueError, 'не совпадает со сверенным профилем'):
+            self.run_updates(head)
+
+    def validators(self, pages):
+        """Три проверки PR целиком (как в CI), git и интернет подменены. Возвращает вывод и прочитанные страницы."""
+        files = {'base': dict(self.files['base']), 'head': dict(self.files['head'])}
+        for ref in files:
+            files[ref]['work/map_locations.json'] = text('work/map_locations.json')
+
+        def git(args, **kwargs):
+            if args[1] == 'rev-parse':
+                out = 'head\n'
+            elif args[1] == 'merge-base':
+                out = 'base\n'
+            else:
+                ref, path = args[2].split(':', 1)
+                out = files[ref][path]
+            return out if kwargs.get('text') else out.encode()
+
+        def nothing_else(*args, **kwargs):
+            raise AssertionError('Зарубежный старт не сверяют по российским источникам')
+        fetched = []
+
+        def fetch(url):
+            fetched.append(url)
+            return pages[url]
+        out = io.StringIO()
+        import pilot.validate_draft_courses as courses
+        import pilot.validate_draft_prices as prices
+        import pilot.validate_draft_registration as registration
+        with tempfile.TemporaryDirectory() as folder, redirect_stdout(out), \
+                patch('subprocess.check_output', side_effect=git), \
+                patch('pilot.rollback.verify_head', return_value=False), \
+                patch('pilot.race_additions.profiles', return_value=self.known), \
+                patch('pilot.abroad_additions.request', side_effect=fetch), \
+                patch.object(prices, 'check_source', side_effect=nothing_else), \
+                patch.object(registration, 'check_source', side_effect=nothing_else), \
+                patch.object(courses, 'collect', side_effect=nothing_else):
+            for module in (prices, registration):
+                with patch.object(sys, 'argv', ['x', '--head', 'head']):
+                    module.main()
+            with patch.object(sys, 'argv', ['x', '--head', 'head', '--output', folder + '/proof.json']):
+                courses.main()
+        return out.getvalue(), fetched
+
+    def test_pr_checks_confirm_the_update_by_reading_every_official_page(self):
+        # Кроме новой дистанции меняются цена существующей и статус регистрации:
+        # их тоже подтверждает профиль, российские проверки цен и регистрации их не ищут.
+        self.profile['detail']['slots'][0]['price'] = self.profile['detail']['slots'][0].get('price', 0) + 10
+        self.profile['detail']['state'] = 'closed' if self.profile['detail'].get('state') != 'closed' else 'open'
+        self.files['head'] = self.head(self.profile)
+        pages = {p['url']: ('<p>' + '</p><p>'.join(p['fragments']) + '</p>').encode() for p in self.profile['pages']}
+        output, fetched = self.validators(pages)
+        self.assertIn('No existing course prices or price dates were changed.', output)
+        self.assertIn('No registration states changed.', output)
+        self.assertIn('Confirmed 1 schedule/course changes', output)
+        self.assertEqual(sorted(fetched), sorted(pages))
+        # Фрагмента нет на официальной странице — проверка красная.
+        first = self.profile['pages'][0]
+        broken = dict(pages, **{first['url']: ('<p>' + '</p><p>'.join(first['fragments'][1:]) + '</p>').encode()})
+        with self.assertRaisesRegex(ValueError, 'не подтверждены'):
+            self.validators(broken)
 
     def test_russian_starts_keep_their_usual_checks(self):
         base = self.files['base']

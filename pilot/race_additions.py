@@ -192,7 +192,8 @@ def parse_announcement(data,baseline,*,profile):
     except ValueError as error:raise SourceError(str(error)) from error
     row=profile['row'].split('|')
     # A static announcement confirms its announced dates, not today's registration state.
-    return [make_field('date_range',['2027-'+row[1],'2027-'+row[2]],baseline['dates'],fragment)]
+    # У однодневного старта дата окончания пустая — как в каталоге, это та же дата.
+    return [make_field('date_range',['2027-'+row[1],'2027-'+(row[2] or row[1])],baseline['dates'],fragment)]
 
 
 def definitions(baselines):

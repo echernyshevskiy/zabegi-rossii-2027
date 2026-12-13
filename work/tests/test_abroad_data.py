@@ -1,4 +1,7 @@
 """Зарубежные старты: проверка полей и сборка с тестовыми строками (на копии данных)."""
+import functools
+import html
+import http.server
 import json
 import os
 from pathlib import Path
@@ -7,12 +10,15 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
 
 WORK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(WORK))
-from abroad_data import (NEIGHBOURS, abroad_fields, check_codes, flag_css, load_countries,  # noqa: E402
+from abroad_data import (NEIGHBOURS, NO_FLAG, abroad_fields, check_codes, flag_css, load_countries,  # noqa: E402
                          load_flag_codes, load_majors)
+
+import check_live_site  # noqa: E402
 
 COUNTRIES = load_countries(WORK/'natural-earth-countries.json')
 BERLIN = {'utcOffset': '+02:00', 'originalName': 'Example City Marathon', 'currency': 'EUR',
@@ -38,7 +44,9 @@ class AbroadFieldTests(unittest.TestCase):
                        {**BERLIN, 'lottery': {'season': 2028}},
                        {**BERLIN, 'lottery': {'season': 2028, 'opens': '2027-11-12', 'closes': '2027-10-01'}},
                        {**BERLIN, 'lottery': {'season': 2028, 'opens': '2027-10-01', 'url': 'http://x'}},
-                       {**BERLIN, 'lottery': {'season': 2028, 'opens': '2027-10-01', 'extra': 1}}):
+                       {**BERLIN, 'lottery': {'season': 2028, 'opens': '2027-10-01', 'extra': 1}},
+                       # Цены без валюты на сайте выглядели бы как рубли.
+                       {'utcOffset': '+02:00', 'slots': [{'id': 1, 'km': 42.195, 'price': 215}]}):
             with self.subTest(broken=broken), self.assertRaises(AssertionError):
                 abroad_fields('Марафон', 'W-DEU', broken, COUNTRIES)
 
@@ -98,8 +106,9 @@ class AbroadBuildTests(unittest.TestCase):
                 '|https://example.org/half']
         (abroad/'races.txt').write_text(races.rstrip('\n') + '\n' + '\n'.join(rows) + '\n', encoding='utf-8')
         details = json.loads((abroad/'race_details.json').read_text(encoding='utf-8-sig'))
-        details['Тестовый городской марафон'] = {**BERLIN, 'state': 'closed',
-            'slots': [{'id': 1, 'km': 42.195, 'price': 215, 'date': '2027-09-26', 'legacyKeys': [[42.195, '']]}]}
+        details['Тестовый городской марафон'] = {**BERLIN, 'state': 'open', 'regUrl': 'https://example.org/register',
+            'deadline': '2027-09-01', 'deadlineTime': '23:59',
+            'slots': [{'id': 1, 'km': 42.195, 'price': 215, 'date': '2027-09-26', 'time': '09:15', 'legacyKeys': [[42.195, '']]}]}
         details['Тестовый полумарафон соседей'] = {'utcOffset': '+05:00',
             'slots': [{'id': 1, 'km': 21.1, 'legacyKeys': [[21.1, '']]}]}
         (abroad/'race_details.json').write_text(json.dumps(details, ensure_ascii=False, indent=2), encoding='utf-8')
@@ -127,7 +136,8 @@ class AbroadBuildTests(unittest.TestCase):
                          {race['region'] for race in races.values() if 'abroad' in race})
         self.assertTrue(all(('abroad' in race) == race['region'].startswith('W-') for race in races.values()))
         self.assertEqual((world['flag'], near['flag']), ('de', 'kz'))
-        self.assertTrue(all(('flag' in race) == ('abroad' in race) for race in races.values()))
+        # Флаг у каждого зарубежного старта, кроме Абхазии и Южной Осетии (своего флага в наборе нет).
+        self.assertTrue(all(('flag' in race) == ('abroad' in race and race['region'] not in NO_FLAG) for race in races.values()))
         self.assertTrue(all(race['abroad'] == 'world' for race in races.values() if race.get('major')))
 
     def test_russia_home_view_ignores_foreign_points(self):
@@ -138,6 +148,81 @@ class AbroadBuildTests(unittest.TestCase):
         russian = [race['xy'][0] for race in races.values() if race['xy'] and 'abroad' not in race]
         self.assertLess(x, min(russian))  # тестовая точка в Берлине — западнее всех российских стартов
         self.assertEqual(constant(self.abroad, 'shapes'), constant(self.plain, 'shapes'))
+
+    def test_page_in_browser_filters_searches_and_shows_foreign_prices_and_times(self):
+        """Настоящая страница в Chrome без окна: фильтры, поиск, валюта и местное время зарубежных стартов."""
+        chrome = check_live_site.browser()
+        if not chrome:
+            if os.environ.get('CI'):
+                self.fail('Chrome не найден: проверка страницы в браузере обязательна в CI')
+            self.skipTest('Chrome не найден')
+        site = Path(self.folder.name) / 'abroad' / 'site'
+        script = next((site / 'assets').glob('calendar.*.js'))
+        # Пробник дописывается в конец скрипта страницы (только в тестовой копии) и пишет итог в DOM.
+        script.write_text(script.read_text(encoding='utf-8') + PROBE.replace('__WORLD__', str(self.ids[0])), encoding='utf-8')
+        server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=str(site)))
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        self.addCleanup(server.server_close)
+        self.addCleanup(server.shutdown)
+        for _ in range(3):
+            dom = check_live_site.dump_dom([chrome, '--headless=new', '--disable-gpu', '--no-sandbox', '--virtual-time-budget=30000',
+                                            '--dump-dom', f'http://127.0.0.1:{server.server_port}/index.html'], 90)
+            if dom and 'id="abroad-probe"' in dom:
+                break
+        found = re.search(r'<pre id="abroad-probe">(.*?)</pre>', dom or '', re.S)
+        self.assertTrue(found, 'страница не отрисовалась')
+        result = json.loads(html.unescape(found[1]))
+        self.assertNotIn('error', result, result.get('error'))
+        races = {race['id']: race for race in constant(self.abroad, 'races')}
+        majors = sorted(json.loads((WORK/'world_majors.json').read_text(encoding='utf-8'))['races'])
+        # «Мировые мейджоры» — ровно семь стартов из списка, и кнопка снимает фильтр обратно.
+        self.assertEqual(result['majors'], majors)
+        self.assertEqual(result['afterMajors'], len(races))
+        # Регион: группы «Россия» и «Другие страны»; «Все другие страны» — только зарубежные.
+        self.assertEqual(result['groups'][:1], ['Россия'])
+        self.assertIn('Другие страны', result['groups'])
+        self.assertEqual(result['world'], sorted(i for i, r in races.items() if r.get('abroad') == 'world'))
+        self.assertEqual(result['russia'], sorted(i for i, r in races.items() if 'abroad' not in r))
+        # Поиск по оригинальному названию и латиницей с диакритикой.
+        self.assertEqual(result['original'], [self.ids[0]])
+        self.assertIn(246, result['istanbul'])
+        # Цена в валюте старта, не в рублях.
+        self.assertIn('€', result['price'])
+        self.assertNotIn('₽', result['price'])
+        # Время: «по местному времени», а в календаре 09:15 по Берлину (UTC+2) — это 07:15 UTC.
+        self.assertIn('по местному времени', result['deadline'])
+        self.assertNotIn('мск', result['deadline'])
+        self.assertIn('DTSTART:20270926T071500Z', result['calendar'])
+
+
+class Quiet(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+PROBE = r'''
+;setTimeout(()=>{
+  const out={};
+  try {
+    const ids=()=>visible.map(race=>race.id).sort((a,b)=>a-b);
+    const set=(control,value,event)=>{control.value=value;control.dispatchEvent(new Event(event,{bubbles:true}));};
+    const majors=document.getElementById('quick-majors');
+    majors.click();out.majors=ids();majors.click();out.afterMajors=visible.length;
+    out.groups=[...controls.region.querySelectorAll('optgroup')].map(group=>group.label);
+    set(controls.region,'@world','change');out.world=ids();
+    set(controls.region,'@russia','change');out.russia=ids();
+    set(controls.region,'','change');
+    set(controls.query,'example city','input');out.original=ids();
+    set(controls.query,'istanbul','input');out.istanbul=ids();
+    set(controls.query,'','input');
+    const id=__WORLD__,race=races.find(race=>race.id===id),detail=document.getElementById('race-detail-'+id);
+    out.price=detail.querySelector('.price-value').textContent;
+    out.deadline=[...detail.querySelectorAll('.as-of')].map(node=>node.textContent).join(' | ');
+    out.calendar=calendarEvent(race,race.detail.slots[0]);
+  } catch (error) {out.error=String(error&&error.stack||error);}
+  const pre=document.createElement('pre');pre.id='abroad-probe';pre.textContent=JSON.stringify(out);document.body.append(pre);
+},1500);
+'''
 
 
 if __name__ == '__main__':
