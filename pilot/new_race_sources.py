@@ -3,6 +3,31 @@ from functools import partial
 from pathlib import Path
 import json
 
+
+def reviewed_russiarunning_rows(data, route, baseline):
+    from pilot.check_sources import COURSE_REVIEWS, rr_inventory, rr_review_context, russiarunning_slots
+    from pilot.course_identity import slot_by_id
+    from pilot.course_matching import apply_reviews
+
+    rules = {code: rule for code, rule in COURSE_REVIEWS.get(str(baseline['id']), {}).items()
+             if rule.get('apply_to_native') is True}
+    if route['provider'] != 'russiarunning' or not rules:
+        return {}
+    payload = json.loads(data)
+    slots = russiarunning_slots(payload, baseline['dates'])
+    records = rr_inventory(slots, baseline, None, context=rr_review_context(payload))['observed']
+    reviewed = {}
+    for row in apply_reviews(records, rules):
+        if not row.get('reviewed_conditions') or row.get('mapping_changed'):
+            continue
+        slot = slot_by_id(baseline, row.get('catalog_id'))
+        binding = dict(source=f"new-race-{baseline['id']}", url=route['url'], code=row['code'])
+        if (slot and slot.get('sourceBinding') == binding and slot.get('name') == row['name']
+                and slot['km'] in (row['km'], row['raw_km']) and slot.get('date', baseline['dates'][0]) == row['date']):
+            reviewed[row['code']] = row
+    return reviewed
+
+
 def parse(data,baseline,*,route,identity_version=None):
     from pilot.candidate_cards import extract
     from pilot.new_races import rules
@@ -11,21 +36,28 @@ def parse(data,baseline,*,route,identity_version=None):
     if (identity_version or baseline.get('newRaceSource',{}).get('identity_version'))==2:
         from pilot.new_races import canonical_card
         card=canonical_card(card)
+    reviewed = reviewed_russiarunning_rows(data, route, baseline)
+    lengths = {reviewed.get(s['code'], s)['km'] for s in card['slots'] if s.get('audience')!='kids'}
     # Детские старты не входят в сводку дистанций каталога, поэтому и здесь сравниваем только взрослые.
-    fields=[make_field('date_range',card['dates'],baseline['dates'],'Карточка первоисточника'),make_field('distances_km',sorted({s['km'] for s in card['slots'] if s.get('audience')!='kids'}),baseline['distances'],'Очные беговые дистанции')]
+    fields=[make_field('date_range',card['dates'],baseline['dates'],'Карточка первоисточника'),make_field('distances_km',sorted(lengths),baseline['distances'],'Очные беговые дистанции')]
     if card['state']!='unknown':fields.append(dict(make_field('registration',card['state'],baseline.get('state'),'Явный статус площадки'),explicit=True))
     inventory=[]
     for s in card['slots']:
+        review = reviewed.get(s['code'])
         bound=[b for b in baseline.get('slots',[]) if b.get('sourceBinding',{}).get('code')==s['code'] and b.get('sourceBinding',{}).get('url')==route['url']]
-        matched=[b for b in bound if b['km']==s['km'] and b.get('name')==s['name'] and b.get('date',baseline['dates'][0])==s['date'] and b.get('audience','adult')==s['audience']]
+        reviewed_length = review['km'] if review else s['km']
+        matched=[b for b in bound if b['km'] in (s['km'], reviewed_length) and b.get('name')==s['name'] and b.get('date',baseline['dates'][0])==s['date'] and b.get('audience','adult')==s['audience']]
         sid=matched[0]['id'] if len(matched)==1 else None
-        inventory.append(dict(code=s['code'],name=s['name'],km=s['km'],date=s['date'],audience=s['audience'],mapping_changed=bool(bound and not matched),relay=s.get('disciplineCode')=='run-relay',variants=[dict(code=s['code'],name=s['name'])],**({'catalog_id':sid} if sid else {})))
+        record=dict(code=s['code'],name=s['name'],km=s['km'],date=s['date'],audience=s['audience'],mapping_changed=bool(bound and not matched),relay=s.get('disciplineCode')=='run-relay',variants=[dict(code=s['code'],name=s['name'])],**({'catalog_id':sid} if sid else {}))
+        if sid is not None and review and review['catalog_id']==sid:
+            record['reviewed_catalogue'] = dict(km=reviewed_length, relay=review['relay'])
+        inventory.append(record)
         for key,field in [('price','price_rub'),('time','slot_start')]:
             if sid and key in s:
                 observed=s[key] if key=='price' else s['date']+' '+s[key]
                 old=matched[0].get(key)
                 if key=='time' and old:old=matched[0].get('date',baseline['dates'][0])+' '+old
-                fields.append(dict(make_field(field,observed,old,'Точная дистанция первоисточника'),slot_id=sid,slot_km=s['km'],subject=s['name'],explicit=True))
+                fields.append(dict(make_field(field,observed,old,'Точная дистанция первоисточника'),slot_id=sid,slot_km=matched[0]['km'],subject=s['name'],explicit=True))
     fields.append(make_field('course_inventory',inventory,None,'Коды дистанций первоисточника'))
     return fields
 
