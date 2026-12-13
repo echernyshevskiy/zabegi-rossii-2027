@@ -9,7 +9,8 @@ from pilot.review_queue import safe_link, table_cell
 
 def update(report, baselines, profiles, previous):
     abroad = {str(race['id']): name for name, race in baselines.items()
-              if profiles.get(str(race['id']), {}).get('provider') == 'reviewed_abroad'}
+              if profiles.get(str(race['id']), {}).get('provider') == 'reviewed_abroad'
+              and profiles[str(race['id'])]['row'].split('|')[8] == name}  # номер мог занять другой старт
     active = {}
     for rid, prior in previous.items():
         profile = profiles.get(rid, {})

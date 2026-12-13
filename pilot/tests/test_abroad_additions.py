@@ -5,7 +5,8 @@ import json
 import unittest
 
 from pilot.abroad_additions import check_profile
-from pilot.race_additions import confirm, parse_announcement, prepare, profiles, verify_structure
+from pilot.abroad_date_alerts import update as date_alerts
+from pilot.race_additions import confirm, definitions, parse_announcement, prepare, profiles, verify_structure
 from pilot.validate_draft_courses import catalogue
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -72,10 +73,21 @@ class AbroadAdditionTests(unittest.TestCase):
             return (ROOT / path).read_text(encoding='utf-8-sig')
         rows, details = text('work/races.txt'), json.loads(text('work/race_details.json'))
         registry = json.loads(text('work/distance_ids.json'))
-        ids = sorted(int(rid) for rid in self.abroad)
+        # Следующий PR с данными: профили, которых ещё нет в каталоге, а если все уже
+        # добавлены — последняя партия зарубежных стартов в конце каталога.
+        present = [int(line.split('|')[0]) for line in rows.splitlines() if line[:1].isdigit()]
+        ids = sorted(int(rid) for rid in self.abroad if int(rid) not in present)
+        if not ids:
+            for rid in sorted(present, reverse=True):
+                if str(rid) not in self.abroad:
+                    break
+                ids.insert(0, rid)
+        if not ids:
+            self.skipTest('нет ни ожидающих профилей, ни зарубежной партии в конце каталога')
+        abroad = {str(rid): self.abroad[str(rid)] for rid in ids}
         rows = '\n'.join(line for line in rows.splitlines() if not line.split('|')[0] in map(str, ids)) + '\n'
         details = {name: value for name, value in details.items()
-                   if name not in {self.abroad[str(rid)]['row'].split('|')[8] for rid in ids}}
+                   if name not in {abroad[str(rid)]['row'].split('|')[8] for rid in ids}}
         for rid in map(str, ids):
             registry['races'].pop(rid, None)
         last = max(int(line.split('|')[0]) for line in rows.splitlines() if line[:1].isdigit())
@@ -89,16 +101,17 @@ class AbroadAdditionTests(unittest.TestCase):
         data = {('base', 'work/race_details.json'): json.dumps(details), ('head', 'work/race_details.json'): json.dumps(head_details),
                 ('head', 'work/races.txt'): head_rows, ('head', 'work/distance_ids.json'): json.dumps(head_registry),
                 ('head', 'work/map_locations.json'): text('work/map_locations.json')}
+        self.batch = abroad
         return catalogue(rows, details), catalogue(head_rows, head_details), data
 
     def test_exact_cards_pass_and_any_unreviewed_change_fails(self):
         before, after, data = self.inputs()
         with patch('pilot.race_additions.read', side_effect=lambda ref, path: data[ref, path]):
             self.assertEqual([a['race_id'] for a in verify_structure('base', 'head', before, after)],
-                             sorted(map(int, self.abroad)))
+                             sorted(map(int, self.batch)))
         for path, alter in [('work/race_details.json', lambda d: next(v for k, v in d.items() if k in {
-                                p['row'].split('|')[8] for p in self.abroad.values()})['slots'][0].update(price=1)),
-                            ('work/distance_ids.json', lambda d: d['races'][min(self.abroad, key=int)].append(2))]:
+                                p['row'].split('|')[8] for p in self.batch.values()})['slots'][0].update(price=1)),
+                            ('work/distance_ids.json', lambda d: d['races'][min(self.batch, key=int)].append(2))]:
             before, after, data = self.inputs()
             value = json.loads(data['head', path])
             alter(value)
@@ -110,10 +123,31 @@ class AbroadAdditionTests(unittest.TestCase):
     def test_autopilot_never_adds_foreign_starts_itself(self):
         before, _, data = self.inputs()
         rows = data['head', 'work/races.txt'].split('\n')
-        rows = '\n'.join(line for line in rows if line.split('|')[0] not in self.abroad) + '\n'
+        rows = '\n'.join(line for line in rows if line.split('|')[0] not in self.batch) + '\n'
         result = prepare({}, rows, json.loads(data['base', 'work/race_details.json']), {'version': 1, 'races': {}})
         mine = {int(rid) for rid in self.abroad}
         self.assertFalse([item for item in result['additions'] + result['blocked'] if item['race_id'] in mine])
+
+    def test_reserved_number_is_not_taken_by_another_start(self):
+        # Номер профиля держится до PR с данными. Занял его другой старт (автопилот берёт
+        # следующий номер каталога) — тест краснеет: профиль надо перенести на свободный номер.
+        rows = (ROOT/'work/races.txt').read_text(encoding='utf-8-sig').splitlines()
+        catalog = {line.split('|')[0]: line.split('|')[8] for line in rows if line[:1].isdigit()}
+        for rid, profile in self.abroad.items():
+            with self.subTest(rid=rid):
+                self.assertIn(catalog.get(rid, profile['row'].split('|')[8]), (profile['row'].split('|')[8],))
+
+    def test_profile_never_checks_a_start_with_the_same_number_and_another_name(self):
+        rid, profile = next(iter(self.abroad.items()))
+        name = profile['row'].split('|')[8]
+        own = {name: {'id': int(rid)}}
+        other = {'Чужой забег': {'id': int(rid)}}
+        self.assertIn('announcement-' + rid, [s.key for s in definitions(own)])
+        self.assertNotIn('announcement-' + rid, [s.key for s in definitions(other)])
+        previous = {rid: dict(url=profile['url'], fragment=profile['date_fragment'], checked_at='2026-12-13T00:00:00+00:00',
+                              since='2026-12-13', race=name)}
+        self.assertIn(rid, date_alerts({'input': 'saved'}, own, self.abroad, previous))
+        self.assertEqual(date_alerts({'input': 'saved'}, other, self.abroad, previous), {})
 
 
 if __name__ == '__main__':
