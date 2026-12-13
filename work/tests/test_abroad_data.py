@@ -11,7 +11,8 @@ import unittest
 
 WORK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(WORK))
-from abroad_data import NEIGHBOURS, abroad_fields, check_codes, load_countries  # noqa: E402
+from abroad_data import (NEIGHBOURS, abroad_fields, check_codes, flag_css, load_countries,  # noqa: E402
+                         load_flag_codes, load_majors)
 
 COUNTRIES = load_countries(WORK/'natural-earth-countries.json')
 BERLIN = {'utcOffset': '+02:00', 'originalName': 'Example City Marathon', 'currency': 'EUR',
@@ -40,6 +41,22 @@ class AbroadFieldTests(unittest.TestCase):
                        {**BERLIN, 'lottery': {'season': 2028, 'opens': '2027-10-01', 'extra': 1}}):
             with self.subTest(broken=broken), self.assertRaises(AssertionError):
                 abroad_fields('Марафон', 'W-DEU', broken, COUNTRIES)
+
+    def test_flags_are_pictures_of_used_countries_only(self):
+        codes = load_flag_codes(WORK/'natural-earth-countries.json')
+        self.assertEqual((codes['W-DEU'], codes['W-KAZ']), ('de', 'kz'))
+        self.assertNotIn('W-B35', codes)  # Абхазии флаг Грузии не ставим
+        css = flag_css({'W-DEU', 'W-B35'}, codes, WORK/'flags')
+        self.assertEqual(re.findall(r'\.flag-([a-z]{2})\{', css), ['de'])
+        self.assertIn('data:image/svg+xml;base64,', css)
+        with tempfile.TemporaryDirectory() as empty, self.assertRaisesRegex(AssertionError, 'Нет флага'):
+            flag_css({'W-DEU'}, codes, empty)
+
+    def test_world_majors_are_foreign_catalogue_starts(self):
+        majors = load_majors(WORK/'world_majors.json', range(221, 300))
+        self.assertEqual(len(majors), 7)
+        with self.assertRaises(AssertionError):
+            load_majors(WORK/'world_majors.json', range(222, 300))
 
     def test_russian_start_keeps_roubles_and_no_foreign_fields(self):
         self.assertEqual(abroad_fields('Забег', 'MOS', {'currency': 'RUB'}, COUNTRIES), {})
@@ -109,6 +126,9 @@ class AbroadBuildTests(unittest.TestCase):
         self.assertEqual({code for code in names if code.startswith('W-')},
                          {race['region'] for race in races.values() if 'abroad' in race})
         self.assertTrue(all(('abroad' in race) == race['region'].startswith('W-') for race in races.values()))
+        self.assertEqual((world['flag'], near['flag']), ('de', 'kz'))
+        self.assertTrue(all(('flag' in race) == ('abroad' in race) for race in races.values()))
+        self.assertTrue(all(race['abroad'] == 'world' for race in races.values() if race.get('major')))
 
     def test_russia_home_view_ignores_foreign_points(self):
         for name in ('[width,height]', 'phoneView', '[worldX,worldY,worldW,worldH]'):

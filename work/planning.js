@@ -3,7 +3,7 @@ const quickFilters=new Set();
 let activeFilters=new Map();
 let filterOrder=[];
 const quickLabels={mine:'Мои забеги',registration:'Регистрация открыта',
-  weekend:'В выходные',supportPoint:'Точка поддержки',teamWant:'Хотят наши атлеты',teamRun:'Бегут наши атлеты'};
+  weekend:'В выходные',supportPoint:'Точка поддержки',teamWant:'Хотят наши атлеты',teamRun:'Бегут наши атлеты',majors:'Мировые мейджоры'};
 // Civil offsets for the regions in this edition.
 const raceUtcOffsets={
   KGD:'+02:00',AD:'+03:00',CR:'+03:00',DA:'+03:00',IVA:'+03:00',KB:'+03:00',KC:'+03:00',KDA:'+03:00',
@@ -100,6 +100,7 @@ function quickMatches(race) {
   if (quickFilters.has('registration')&&registrationPresentation(race).state!=='open') return false;
   if (quickFilters.has('mine')&&!raceIsSaved(race)) return false;
   if (quickFilters.has('supportPoint')&&!supportPointMatches(race)) return false;
+  if (quickFilters.has('majors')&&!race.major) return false;
   return (!quickFilters.has('weekend')||includesWeekend(race))&&matchesTeamFilters(race);
 }
 // «Тип забега»: покрытие из каталога или формат — бэкъярд и эстафета бывают на любом покрытии.

@@ -13,7 +13,12 @@
   ГГГГ-ММ-ДД, хотя бы одна, "url": https}. Для мейджоров в карточке 2027 года
   показываются и даты лотереи на следующий год.
 Российским стартам эти поля, кроме currency="RUB", не нужны.
+
+Флаг страны — картинка из work/flags (эмодзи-флаги Windows не рисует). Мировые
+мейджоры перечислены по номерам стартов в work/world_majors.json: на них кнопка
+«Мировые мейджоры» в фильтрах.
 """
+import base64
 import json
 import re
 from datetime import date
@@ -22,6 +27,40 @@ from pathlib import Path
 # Страны СНГ и соседние территории — отдельная группа «Соседи» в фильтре.
 NEIGHBOURS = {'W-' + code for code in ('ARM', 'AZE', 'BLR', 'KAZ', 'KGZ', 'MDA', 'TJK', 'TKM', 'UZB', 'GEO', 'B35', 'B37')}  # B35 — Абхазия, B37 — Южная Осетия в варианте Natural Earth для России
 PREFIX = 'W-'
+# В российском варианте контуров Абхазия и Южная Осетия — отдельные территории без кода
+# ISO; флаг Грузии им не ставим, своего флага у набора нет — карточка без флага.
+NO_FLAG = {PREFIX + 'B35', PREFIX + 'B37'}
+
+
+def load_flag_codes(path):
+    """«W-» + код страны → двухбуквенный код флага (ISO 3166-1 alpha-2, строчными)."""
+    data = json.loads(Path(path).read_text(encoding='utf-8'))
+    return {PREFIX + c['code']: c['iso2'].lower() for c in data['countries']
+            if PREFIX + c['code'] not in NO_FLAG and re.fullmatch(r'[A-Z]{2}', c.get('iso2') or '')}
+
+
+def flag_css(used, flag_codes, flags_dir):
+    """CSS с флагами только тех стран, где есть старты; без файла флага сборка падает."""
+    rules = []
+    for code in sorted(used):
+        if code in NO_FLAG:
+            continue
+        flag = flag_codes.get(code)
+        assert flag, f'У страны {code} нет кода флага в natural-earth-countries.json'
+        path = Path(flags_dir) / f'{flag}.svg'
+        assert path.is_file(), f'Нет флага {path.name} для {code}: положите файл из flag-icons, см. work/flags/README.md'
+        data = base64.b64encode(path.read_bytes()).decode('ascii')
+        rules.append(f'.flag-{flag}{{background-image:url("data:image/svg+xml;base64,{data}")}}')
+    return '\n'.join(rules)
+
+
+def load_majors(path, abroad_ids):
+    """Номера стартов серии мировых мейджоров; каждый должен быть зарубежным стартом каталога."""
+    data = json.loads(Path(path).read_text(encoding='utf-8'))
+    majors = data['races']
+    assert isinstance(majors, list) and all(type(rid) is int for rid in majors) and len(set(majors)) == len(majors), 'world_majors.json'
+    assert set(majors) <= set(abroad_ids), f'Мейджоры не среди зарубежных стартов: {sorted(set(majors) - set(abroad_ids))}'
+    return set(majors)
 
 
 def load_countries(path):
