@@ -98,11 +98,7 @@ class OfficialPages(unittest.TestCase):
     def test_all_149_races_have_a_source_but_not_necessarily_all_fields(self):
         baselines=load_baselines();sources=configured_sources(baselines)
         names={s.race for s in sources if s.race}
-        # Зарубежные старты (код страны «W-…») робот пока не читает: страницы не на русском, цены не в рублях.
-        # Их сверяют вручную по официальным сайтам; см. AGENTS.md, раздел о зарубежных стартах.
-        rows=(Path(__file__).parents[2]/'work/races.txt').read_text(encoding='utf-8-sig').splitlines()
-        abroad={row.split('|')[8] for row in rows if row[:1].isdigit() and row.split('|')[3].startswith('W-')}
-        self.assertEqual(set(baselines)-names-abroad,set())
+        self.assertEqual(set(baselines)-names,set())
         caldera=[s for s in sources if s.key=='regulation-50'][0]
         self.assertEqual(caldera.checks,('regulation_revision',))
         self.assertNotIn('price_rub',next(s for s in sources if s.key=='official-93').checks)
