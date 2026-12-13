@@ -322,6 +322,18 @@ def main():
     preview_path=args.out_dir/'auto-preview.json'
     health_preview=json.loads(preview_path.read_text(encoding='utf-8')) if preview_path.exists() else {}
     record(args.out_dir,report,queue,health_preview)
+    from pilot.daily_digest import decision_inbox, write_executor_queue
+    from pilot.owner_decisions import base_data
+    owner_path = args.out_dir / 'previous-owner-state.json'
+    owner_state = json.loads(owner_path.read_text(encoding='utf-8')) if owner_path.exists() else {}
+    in_progress = [row for plan in owner_state.get('proposals', {}).values()
+                   if plan.get('outcome') == 'open' for row in plan['selected']]
+    files, owner_baselines = base_data('HEAD')
+    _, executor_items, _ = decision_inbox(
+        queue, today.isoformat(), files=files, baselines=owner_baselines,
+        failures=[result['url'] for result in report['sources'] if 'error' in result],
+        automatic=health_preview.get('automatic', []), in_progress=in_progress)
+    write_executor_queue(args.out_dir, queue, executor_items)
     proposed, blocked = [], []
     if not args.queue_only and report.get('status') not in ('failed', 'skipped'):
         proposed = propose_prices(report, details, queue=queue, baselines=baselines,

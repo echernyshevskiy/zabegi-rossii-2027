@@ -143,12 +143,17 @@ class DraftChecks(unittest.TestCase):
             path = Path(directory)
             report_file = path / 'input.json'
             argv = ['prepare_draft', '--report', str(report_file), '--out-dir', str(path)]
+            executor = path / 'executor-review.md'
+            executor.write_text('Устаревшая строка', encoding='utf-8')
             report_file.write_text(json.dumps(self.report), encoding='utf-8')
             with patch('sys.argv', argv):
                 main()
             self.assertEqual(baseline.read_bytes(), expected)
             self.assertEqual(len((path / 'draft-key.txt').read_text().strip()), 64)
             self.assertTrue((path / 'race_details.json').is_file())
+            self.assertIn('Рабочая очередь исполнителя', executor.read_text(encoding='utf-8'))
+            self.assertNotIn('Устаревшая строка', executor.read_text(encoding='utf-8'))
+            self.assertFalse((path / 'daily-digest.md').exists())
             report_file.write_text(json.dumps(report_for(new=4000)), encoding='utf-8')
             with patch('sys.argv', argv):
                 main()
