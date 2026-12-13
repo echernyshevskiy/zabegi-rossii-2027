@@ -8,8 +8,9 @@ Source: Natural Earth 1:10m Admin 0 – Countries, Russian point of view
 (https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_admin_0_countries_rus.geojson),
 the same family as natural-earth-admin1.geojson. Public domain.
 
-Russia itself is drawn from the region file, so it is skipped here, as is
-Antarctica (no starts, and it takes a third of a Mercator world). Countries
+Russia keeps only a coarse outline here: it is drawn at world scale, where
+region borders fade out; up close the region file draws Russia. Antarctica is
+skipped (no starts, and it takes a third of a Mercator world). Countries
 bordering Russia keep more detail so that their shared border does not leave
 gaps next to the region outlines when the map is zoomed in.
 """
@@ -20,7 +21,7 @@ import sys
 from pathlib import Path
 
 OUTPUT = Path(__file__).with_name('natural-earth-countries.json')
-SKIP = {'RUS', 'ATA'}
+SKIP = {'ATA'}
 NEIGHBOURS = {'NOR', 'FIN', 'EST', 'LVA', 'LTU', 'POL', 'BLR', 'UKR', 'GEO', 'AZE', 'KAZ', 'CHN', 'MNG', 'PRK',
               'ABK', 'SOS'}
 TOLERANCE = {True: 0.004, False: 0.02}       # degrees

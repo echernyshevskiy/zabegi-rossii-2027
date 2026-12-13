@@ -174,11 +174,12 @@ def relative_path(rings):
     return ''.join(commands)
 
 def world_countries():
-    """Страны мира кроме России: точнее у соседей, чтобы граница не расходилась с регионами."""
+    """Страны мира: точнее у соседей, чтобы граница не расходилась с регионами.
+    Россия здесь — только общий контур для масштаба мира, внутри неё рисуются регионы."""
     from_file = json.loads((WORK/'natural-earth-countries.json').read_text(encoding='utf-8'))
     result = []
     for country in from_file['countries']:
-        epsilon = 0.0005 if country['near'] else 0.002
+        epsilon = 0.0005 if country['near'] and country['code'] != 'RUS' else 0.002
         rings = []
         for ring in country['rings']:
             projected = project_ring(ring + ring[:1])
@@ -196,8 +197,10 @@ def world_countries():
 
 countries = world_countries()
 # Страны, которые видны рядом с Россией при открытии, идут в основной файл; остальной мир — при отдалении.
-near_countries = [row[:3] for row in countries if row[3]]
-far_countries = [row[:3] for row in countries if not row[3]]
+# Контур России нужен только на масштабе мира, поэтому он тоже в отдельном файле.
+near_countries = [row[:3] for row in countries if row[3] and row[0] != 'RUS']
+far_countries = [row[:3] for row in countries if not row[3] or row[0] == 'RUS']
+assert sum(row[0] == 'RUS' for row in far_countries) == 1
 world_top = pixel(*project(0, WORLD_LAT[1]))[1]
 world_left = pixel(math.radians(CUT_LON - CENTER_LON), 0)[0] - 25
 world_right = pixel(math.radians(CUT_LON + 360 - CENTER_LON), 0)[0] + 25
