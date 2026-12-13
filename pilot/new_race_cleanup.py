@@ -68,19 +68,24 @@ def place_name(place):
     «Республика Башкортостан, г. Нефтекамск» → «Нефтекамск»;
     «г. Москва, Ленинградское шоссе дом 25 а стр 24» → «Москва».
     """
-    text = ' '.join(str(place or '').replace('_', ',').split())
+    text = re.sub('[\u200b-\u200d\u2060\ufeff]', '', str(place or ''))  # невидимые символы площадки
+    text = ' '.join(text.replace('_', ',').split())
     text = re.sub(r'"([^"]+)"', r'«\1»', text).replace(' - ', ' — ')
     regions = {_fold(n) for names in _place_rules()['regions'].values() for n in names}
     if ' · ' in text and any(r.startswith(_fold(text.rsplit(' · ', 1)[1])) for r in regions):
         text = text.rsplit(' · ', 1)[0]  # «Ростов-на-Дону · Ростовская»
-    kept, notes = [], []
+    kept, notes, after_street = [], [], False
     for part in (p.strip() for p in text.split(',')):
         if not part:
             continue
+        if after_street:  # «Улица Гагарина, 4 с. Красный Партизан»: номер дома, слипшийся с селом
+            part = re.sub(r'^\d+[а-яa-z]?(?:/\d+)?\s+(?=[^\W\d_])', '', part, flags=re.I)
         bare = re.sub(r'\s*\([^()]*\)', '', part).strip()
-        if _STREET.search(bare):
+        after_street = bool(_STREET.search(bare))
+        if after_street:
             notes += re.findall(r'\(([^()]+)\)', part)  # «26А (Дали-Видали)» → «Дали-Видали»
             continue
+        part = re.sub(r'^с\.\s*', 'село ', part)
         part = re.sub(r'^(?:г\.|город)\s*', '', part, flags=re.I).strip()
         lead = next((r for r in regions if _fold(part).startswith(r + ' ')), None)
         if lead:
