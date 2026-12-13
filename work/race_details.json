@@ -12843,6 +12843,27 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST",
           "code": "db85882d-ede9-44a2-be99-15db475a7f4d"
         }
+      },
+      {
+        "id": 9,
+        "km": 3,
+        "name": "Рельсы-шпалы",
+        "date": "2027-03-28",
+        "minAge": 12,
+        "legacyKeys": [
+          [
+            3,
+            "Рельсы-шпалы"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "russiarunning-commerce-179",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST",
+          "code": "52983e71-10a1-48b1-bd9f-f747c2421c3d"
+        },
+        "price": 2000,
+        "priceUntil": "2026-12-31",
+        "priceSource": "https://reg.russiarunning.com/file/7511c571-3b56-4ac6-81c0-739863e17c72/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%AE%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%A1%D0%BB%D0%BE%D0%BD%20%D0%A4%D0%B5%D1%81%D1%82%202027.pdf/download"
       }
     ],
     "state": "open",
