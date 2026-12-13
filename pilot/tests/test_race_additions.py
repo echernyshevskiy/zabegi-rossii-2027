@@ -6,7 +6,9 @@ from pilot.validate_draft_courses import catalogue
 
 class RaceAdditionsTests(unittest.TestCase):
     def setUp(self):
-        self.profile=deepcopy(profiles()['150'])
+        profile = profiles()['150']
+        self.enterContext(patch('pilot.race_additions.profiles', return_value={'150': profile}))
+        self.profile=deepcopy(profile)
         # Synthetic text, not a reproduction of the complete organizer post.
         self.text='ROSA RUN '+' '.join(self.profile['required_fragments'])
         self.profile['text_sha256']=hashlib.sha256(self.text.encode()).hexdigest()

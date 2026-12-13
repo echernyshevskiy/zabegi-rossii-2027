@@ -28,6 +28,11 @@ def sample(rid, filename):
 
 
 class ReviewedAdditionTests(TestCase):
+    def setUp(self):
+        # Use the profiles available through this historical batch.
+        known = {rid: p for rid, p in profiles().items() if int(rid) <= 158}
+        self.enterContext(patch('pilot.race_additions.profiles', return_value=known))
+
     def test_five_reviewed_cards_and_regulations_require_fresh_proof(self):
         for rid, filename in PAIRS:
             with self.subTest(rid=rid):

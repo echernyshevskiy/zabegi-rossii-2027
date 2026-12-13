@@ -32,6 +32,11 @@ def primary():
 
 
 class PrimaryRaceAdditionTests(TestCase):
+    def setUp(self):
+        # Use the profiles available through this historical batch.
+        known = {rid: p for rid, p in profiles().items() if int(rid) <= 153}
+        self.enterContext(patch('pilot.race_additions.profiles', return_value=known))
+
     def test_exact_three_reviewed_profiles_prepare_without_mutating_catalogue(self):
         rows, details, registry = current()
         original = deepcopy(details), deepcopy(registry)

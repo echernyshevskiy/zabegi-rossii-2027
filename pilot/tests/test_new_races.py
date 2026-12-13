@@ -22,6 +22,9 @@ def candidate(key='one',category='new'):
     return dict(id=key,revision='revision1',category=category,race_id=None,race=ROUTE['name'],start='2027-01-20',field='date_range',status='pending',discovery_members=[dict(source='probeg-index',url='https://probeg.org/event/1/',name=ROUTE['name'],place='Москва',date='2027-01-20',primary_urls=[])])
 
 class Admission(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(patch('pilot.race_additions.profiles', return_value={}))
+
     def test_complete_rr_no_invented_price_and_permanent_ids(self):
         c=card();self.assertEqual(c['slots'][0]['km'],10);self.assertNotIn('price',c['slots'][0]);self.assertEqual(c['state'],'open')
         change=n.change(c,2,'2026-12-10',ROUTE,NOW.isoformat());out=apply([change],{},RACES,dict(version=1,races={'1':[]}))
@@ -73,6 +76,9 @@ class Admission(unittest.TestCase):
         self.assertNotIn('work/distance_ids.json',rolled)
 
 class Queue(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(patch('pilot.race_additions.profiles', return_value={}))
+
     def test_aggregate_and_ambiguous_move_out_of_questions_with_stable_numbers(self):
         q=dict(entries={k:candidate(k,cat) for k,cat in [('a','new'),('b','ambiguous')]})
         with patch.object(n,'target',return_value=None):state,changes=n.update(q,{},RACES,{},now=NOW)

@@ -22,6 +22,11 @@ def sample(rid):
 
 
 class LateSeasonTests(TestCase):
+    def setUp(self):
+        # Use the profiles available through this historical batch.
+        known = {rid: p for rid, p in profiles().items() if int(rid) <= 160}
+        self.enterContext(patch('pilot.race_additions.profiles', return_value=known))
+
     def test_scoped_explicit_year_announces_only_date_not_old_edition_courses(self):
         p, raw = sample('159')
         facts, proof, reg = observed(raw, p, now=NOW)

@@ -14,6 +14,20 @@ def profiles():
     return data['races']
 
 
+def reserved_race_ids(catalogue_ids, *, known=None):
+    """Numbers held by trusted foreign profiles until the start enters the catalogue."""
+    if known is None:
+        known = profiles()
+    reserved = {int(profile['row'].split('|', 1)[0])
+                for profile in known.values() if profile.get('provider') == 'reviewed_abroad'}
+    return reserved.difference(catalogue_ids)
+
+
+def next_race_id(catalogue_ids, *, known=None):
+    ids = set(catalogue_ids)
+    return max(ids | reserved_race_ids(ids, known=known), default=0) + 1
+
+
 def read(ref,path):
     return subprocess.check_output(['git','show',f'{ref}:{path}']).decode('utf-8-sig')
 
@@ -21,21 +35,26 @@ def read(ref,path):
 def verify_structure(base,head,before,after):
     if set(before)-set(after):raise ValueError('Удаление старта запрещено обычной проверкой')
     added=sorted(set(after)-set(before));known=profiles();result=[]
+    reserved = reserved_race_ids(before, known=known)
+    expected = max(set(before) | reserved, default=0) + 1
     base_details=json.loads(read(base,'work/race_details.json'));details=json.loads(read(head,'work/race_details.json'))
     registry=json.loads(read(head,'work/distance_ids.json'))
     maps=json.loads(read(head,'work/map_locations.json'))
     rows={int(line.split('|')[0]):line for line in read(head,'work/races.txt').splitlines() if line and not line.startswith('#')}
-    for offset,rid in enumerate(added,1):
+    for rid in added:
         profile=known.get(str(rid))
         if details.get(after[rid]['name'],{}).get('newRaceSource'):
             new=dict(row=rows[rid],detail=details[after[rid]['name']],distance_ids=registry.get('races',{}).get(str(rid)))
-            if rid!=max(before,default=0)+offset or after[rid]['name'] in base_details or str(rid) in maps:raise ValueError('Неверный ID или привязка нового старта')
+            if rid!=expected or after[rid]['name'] in base_details or str(rid) in maps:raise ValueError('Неверный ID или привязка нового старта')
             from pilot.new_races import ensure_new
             earlier='\n'.join(a['profile']['card']['row'] for a in result if a['profile'].get('provider')=='autopilot')
             ensure_new(new,read(base,'work/races.txt')+'\n'+earlier,{**details,**base_details})
             result.append(dict(race_id=rid,slot_id=None,field='race_addition',old=None,new=after[rid],profile=dict(provider='autopilot',url=new['detail']['newRaceSource']['route']['url'],card=new)))
+            expected += 1
             continue
-        if not profile or rid!=max(before,default=0)+offset:raise ValueError('Нет точного проверенного профиля нового старта в доверенном коде')
+        fills_reservation = profile and profile.get('provider') == 'reviewed_abroad' and rid in reserved
+        if not profile or (not fills_reservation and rid != expected):
+            raise ValueError('Нет точного проверенного профиля нового старта в доверенном коде')
         name=after[rid]['name']
         if (rows[rid]!=profile['row'] or name in base_details or details.get(name)!=profile['detail']
                 or registry.get('races',{}).get(str(rid))!=profile.get('distance_ids',[]) or str(rid) in maps):
@@ -57,6 +76,11 @@ def verify_structure(base,head,before,after):
         elif after[rid]['slots'] or profile['detail'].get('state')!='planned':
             raise ValueError('Поддерживается только анонс без дистанций и открытой регистрации')
         result.append(dict(race_id=rid,slot_id=None,field='race_addition',old=None,new=after[rid],profile=profile))
+        if not fills_reservation:
+            expected += 1
+    previous_max = max(before, default=0)
+    if added and any(rid not in after and rid not in reserved for rid in range(previous_max + 1, added[-1])):
+        raise ValueError('Пропуск номера без зарубежного профиля')
     return result
 
 
@@ -222,8 +246,7 @@ def definitions(baselines):
 def applies(profile,rid,names):
     """Профиль относится к старту каталога, только если совпадают и номер, и название.
 
-    Номер зарубежного профиля резервируется до PR с данными; если его успел занять другой
-    старт (автопилот берёт следующий номер каталога), чужой профиль не должен его сверять.
+    Если номер уже занят другим стартом, чужой профиль не должен его сверять.
     """
     return names.get(int(rid))==profile['row'].split('|')[8]
 
@@ -234,13 +257,13 @@ def prepare(state,rows,details,registry,*,now=None):
     from datetime import timedelta
     from pilot.discovery_primary import fingerprint
     now=now or datetime.now(timezone.utc)
-    ids=[int(line.split('|')[0]) for line in rows.splitlines() if line and not line.startswith('#')]
     names_by_id={int(line.split('|')[0]):line.split('|')[8] for line in rows.splitlines() if line and not line.startswith('#')}
-    expected=max(ids)+1
+    known = profiles()
+    expected = next_race_id(names_by_id, known=known)
     output_details,output_registry=deepcopy(details),deepcopy(registry)
     additions=[];blocked=[]
-    for rid,profile in sorted(profiles().items(),key=lambda pair:int(pair[0])):
-        if int(rid) in ids:
+    for rid,profile in sorted(known.items(),key=lambda pair:int(pair[0])):
+        if int(rid) in names_by_id:
             if profile.get('provider')=='ironstar_primary' and names_by_id[int(rid)]!=profile['row'].split('|')[8]:
                 blocked.append(dict(race_id=int(rid),reason='Постоянный номер уже занят другим стартом'));break
             continue

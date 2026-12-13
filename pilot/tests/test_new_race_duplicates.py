@@ -21,6 +21,9 @@ def existing(url='https://events.run-rus.com/event/Test2027'):
 
 
 class EventIdentityTests(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(patch('pilot.race_additions.profiles', return_value={}))
+
     def test_public_hosts_api_case_tracking_and_other_events(self):
         expected=('russiarunning','test2027')
         for url in [ROUTE['url'],'https://events.run-rus.com/event/Test2027',
