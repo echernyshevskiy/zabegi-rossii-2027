@@ -8,6 +8,8 @@ from pilot.auto_apply import digest,moscow_day
 from pilot.discovery_primary import target,request
 from pilot.candidate_cards import extract
 
+from pilot.race_additions import next_race_id
+
 RULES=Path(__file__).with_name('new_race_rules.json')
 def rules():
     value=json.loads(RULES.read_text(encoding='utf-8'))
@@ -163,7 +165,7 @@ def verify(new,rid,*,fetch=request,owner=False):
 def update(queue,previous,races,details,*,fetch=request,now=None):
     now=now or datetime.now(timezone.utc);stamp=now.isoformat();day=moscow_day(stamp).isoformat();config=rules()
     state=deepcopy(previous or dict(version=1,next_number=1,entries={}))
-    existing=rows(races);rid=max((int(r[0]) for r in existing),default=0);changes=[]
+    existing=rows(races);rid=next_race_id(int(r[0]) for r in existing)-1;changes=[]
     candidates=[r for r in queue['entries'].values() if r.get('category') in ('new','ambiguous') and r.get('field')=='date_range' and (r.get('status')=='pending' or r['id'] in state['entries'])]
     for row in candidates:
         entry=state['entries'].setdefault(row['id'],dict(number=state['next_number'],id=row['id']))

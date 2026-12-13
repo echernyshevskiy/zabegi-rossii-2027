@@ -72,7 +72,9 @@ def partition(report,changes,baselines,details,races):
 def _partition(report,changes,baselines,details,races):
     from pilot.auto_apply_live import patch_data
     accepted=[];rejected=[]
-    next_race=max((r['id'] for r in baselines.values()),default=0)+1
+    from pilot.new_races import rows
+    from pilot.race_additions import next_race_id
+    next_race = next_race_id(int(row[0]) for row in rows(races))
     for original in changes:
         c=deepcopy(original)
         try:

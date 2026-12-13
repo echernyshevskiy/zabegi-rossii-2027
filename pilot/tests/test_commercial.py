@@ -159,6 +159,9 @@ class ConfirmationIdentity(unittest.TestCase):
         units=units_for('prices',race,facts,[],date(2026,12,10));self.assertTrue(all(u['fresh'] for u in units))
 
 class AddedCardLifecycle(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(patch('pilot.race_additions.profiles', return_value={}))
+
     def test_new_race_can_be_retired_after_automatic_price_updates_without_losing_ids(self):
         from pilot.autopilot_data import patch as patch_data
         from pilot.tests.test_new_races import card,ROUTE,RACES

@@ -4,6 +4,8 @@ from datetime import datetime,timezone
 import re,json
 from pilot.auto_apply import digest,moscow_day
 
+from pilot.race_additions import next_race_id
+
 def select(text,posted,created_at,read_state):
     from pilot.review_transport import trusted_comment
     from pilot.daily_digest import timestamp
@@ -24,7 +26,7 @@ def fresh(entries,files,*,fetch=None,now=None):
     from pilot.new_races import rows,target,request,extract,rules,change,equivalent
     if len(entries)>rules()['max_additions_per_run']:raise ValueError('Слишком большая партия: разделите команду на несколько ответов')
     now=now or datetime.now(timezone.utc);stamp=now.isoformat();day=moscow_day(stamp).isoformat();catalog=rows(files['work/races.txt']);details=json.loads(files['work/race_details.json'].lstrip('\ufeff'))
-    rid=max(int(r[0]) for r in catalog);selected=[];names=set(details)
+    rid=next_race_id(int(r[0]) for r in catalog)-1;selected=[];names=set(details)
     for entry in entries:
         row=entry['row'];route=target(row)
         if not route:

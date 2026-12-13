@@ -5,6 +5,7 @@ from io import StringIO
 import json
 from pilot.auto_apply import moscow_day
 
+from pilot.race_additions import next_race_id
 
 def value(details,change,races=None):
     d=details.get(change['race'],{});field=change['field']
@@ -48,9 +49,10 @@ def patch(changes,details,races,registry=None,*,rollback=False):
                 d['retiredRace']=True;continue
             if c['race'] in original_details or any(line.startswith(str(c['race_id'])+'|') for line in lines):raise ValueError('Старт или постоянный ID уже есть')
             if registry is None:raise ValueError('Не прочитан реестр номеров')
-            if c['race_id']!=max((int(line.split('|')[0]) for line in lines if line and not line.startswith('#')),default=0)+1:raise ValueError('Новый ID должен продолжать реестр')
+            from pilot.new_races import ensure_new, rows
+            catalogue_ids = (int(row[0]) for row in rows('\n'.join(lines)))
+            if c['race_id'] != next_race_id(catalogue_ids):raise ValueError('Новый ID должен продолжать реестр')
             if new['row'].split('|')[8]!=c['race'] or new['distance_ids']!=[s['id'] for s in new['detail']['slots']]:raise ValueError('Карточка не совпадает с реестром')
-            from pilot.new_races import ensure_new
             ensure_new(new,'\n'.join(lines),details)
             lines.append(new['row']);details[c['race']]=deepcopy(new['detail']);registry['races'][str(c['race_id'])]=new['distance_ids'];registered=True;continue
         if field=='source_notes':d['autopilotNotes']=deepcopy(new);continue

@@ -106,6 +106,9 @@ class IdentityBoundary(unittest.TestCase):
 
 
 class ActualDiffPreflight(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(patch('pilot.race_additions.profiles', return_value={}))
+
     def test_unconfirmed_implicit_expiry_is_removed_without_blocking_a_valid_price(self):
         b=load_baselines();details=json.loads(Path('work/race_details.json').read_text(encoding='utf-8-sig'));races=Path('work/races.txt').read_text(encoding='utf-8-sig')
         name=next(n for n,r in b.items() if r['id']==12);slot=b[name]['slots'][0]
