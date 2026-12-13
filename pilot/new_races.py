@@ -52,11 +52,13 @@ def card_problems(card):
     Неполная карточка не попадает на сайт: она уходит в недельный список с причиной.
     Организатор — частное лицо не мешает: сайт его имя не показывает.
     """
-    from pilot.new_race_cleanup import place_name,region_code
+    from pilot.new_race_cleanup import place_name,place_problems,region_code
     problems=[]
     if not card.get('dates') or not all(card['dates']):problems.append('нет даты')
     if not place_name(card.get('place','')).strip():problems.append('нет места')
     elif region_code(card['place'])=='RU':problems.append('регион не определён по месту')
+    if place_name(card.get('place','')).strip() and (odd:=place_problems(card['place'])):
+        problems.append('место надо проверить: '+', '.join(odd))
     if not any(s.get('audience')=='adult' and 0<s.get('km',0)<=1000 for s in card.get('slots',[])):problems.append('нет взрослой дистанции')
     if not str(card.get('source_url','')).startswith('https://'):problems.append('нет ссылки на источник')
     return problems

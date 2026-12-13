@@ -97,6 +97,28 @@ def place_name(place):
     return result or ' '.join(str(place or '').split())
 
 
+_INVISIBLE = re.compile('[\u0000-\u001f\u007f\u00ad\u200b-\u200f\u2028-\u202e\u2060-\u2064\ufeff]')
+
+
+def place_problems(place):
+    """Почему очищенное место нельзя показать без человека (пустой список — можно).
+
+    Страховка на случай, когда площадка пришлёт адрес, который очистка не предусмотрела:
+    такая карточка уходит в недельный список, а не на сайт.
+    «Улица Гагарина, 4 с. Красный Партизан» однажды превратилось в «4 с. Красный Партизан».
+    """
+    shown = place_name(place)
+    problems = []
+    if _INVISIBLE.search(shown):
+        problems.append('невидимые символы')
+    if re.match(r'\d', shown):
+        problems.append('начинается с цифры')
+    if any(_STREET.search(re.sub(r'\s*\([^()]*\)', '', part).strip()) for part in shown.split(',')):
+        problems.append('остался адрес')
+    if len(shown) > 90:
+        problems.append('слишком длинное')
+    return problems
+
 def addition_summary(row):
     """«Нижегородская область · организатор: Рейтинг спорт» — для текста автоматического PR и новостей.
 

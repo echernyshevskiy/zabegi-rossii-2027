@@ -2,7 +2,7 @@ import csv
 import unittest
 from pathlib import Path
 
-from pilot.new_race_cleanup import addition_summary, place_name, course_fields, course_label, organizer_name, race_name, region_code
+from pilot.new_race_cleanup import addition_summary, place_name, place_problems as new_race_cleanup_place_problems, course_fields, course_label, organizer_name, race_name, region_code
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -164,6 +164,29 @@ class PlaceAndCheckTest(unittest.TestCase):
         self.assertEqual(card_problems(dict(card, place='Локация уточняется')), ['регион не определён по месту'])
         self.assertEqual(card_problems(dict(card, slots=[dict(km=1, audience='kids')])), ['нет взрослой дистанции'])
         self.assertEqual(card_problems(dict(card, source_url='')), ['нет ссылки на источник'])
+
+    def test_odd_place_goes_to_weekly_review_instead_of_the_site(self):
+        from unittest.mock import patch
+        from pilot import new_race_cleanup
+        from pilot.new_races import card_problems
+        card = dict(dates=['2027-05-29', '2027-05-29'], place='с. Красный Партизан, Алтайский край',
+                    source_url='https://reg.russiarunning.com/x', slots=[dict(km=10, audience='adult')])
+        self.assertEqual(card_problems(card), [])
+        # Сбой очистки, который уже был: номер дома и невидимый символ перед селом.
+        with patch.object(new_race_cleanup, 'place_name', return_value='4 \u200bс. Красный Партизан'):
+            self.assertEqual(card_problems(card),
+                             ['место надо проверить: невидимые символы, начинается с цифры'])
+        with patch.object(new_race_cleanup, 'place_name', return_value='Барнаул, ул. Ленина'):
+            self.assertEqual(card_problems(card), ['место надо проверить: остался адрес'])
+
+    def test_every_catalogue_place_passes_the_odd_place_check(self):
+        from pathlib import Path
+        root = Path(__file__).resolve().parents[2]
+        for row in (root / 'work/races.txt').read_text(encoding='utf-8-sig').splitlines():
+            columns = row.split('|')
+            if len(columns) > 9 and columns[9] and not row.startswith('#'):
+                with self.subTest(place=columns[9]):
+                    self.assertEqual(new_race_cleanup_place_problems(columns[9]), [])
 
     def test_summary_names_region_and_hides_person(self):
         self.assertEqual(addition_summary('1|05-01||NIZ|||U|C|Старт|Нижний Новгород|Рейтинг спорт||||'),
