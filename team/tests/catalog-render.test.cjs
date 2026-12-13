@@ -44,3 +44,15 @@ test('map base initializes once and retains its existing regions on subsequent o
  vm.runInContext('drawBase();drawBase()',context);assert.equal(context.regionPaths.size,1);
  assert.deepEqual(appended.map(([id])=>id),['grid','countries','regions']);
 });
+test('map groups sit on the densest start, never overlap and each start joins the nearest group',()=>{
+ const context=vm.createContext({});
+ vm.runInContext(html.slice(html.indexOf('function groupPoints('),html.indexOf('function drawMarkers()')),context);
+ const at=(x,y,id)=>({x,y,race:{id}});
+ // Старт на 100 — самый плотный (рядом 80 и 120), он и становится значком. Старт на 130
+ // дальше двух радиусов от 100 и получает свой значок; 120 ближе к нему и уходит туда.
+ const points=[at(130,0,1),at(100,0,2),at(120,0,3),at(80,0,4),at(300,0,5),at(305,0,6)].map((p,index)=>({...p,index}));
+ const groups=context.groupPoints(points,26);
+ assert.deepEqual(JSON.parse(JSON.stringify(groups.map(g=>[g.x,g.items.map(r=>r.id)]))),[[100,[2,4]],[130,[1,3]],[300,[5,6]]]);
+ for (const a of groups) for (const b of groups) if (a!==b) assert.ok(Math.hypot(a.x-b.x,a.y-b.y)>=26);
+ assert.equal(context.groupPoints([],26).length,0);
+});
