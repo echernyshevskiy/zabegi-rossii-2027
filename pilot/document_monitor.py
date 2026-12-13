@@ -231,7 +231,8 @@ def cityrun_identity(text, url, race):
     if (not title or compact(title[1]) != compact(district[1])
             or not re.search(r'Организатор пробега\s+Беговой проект\s+[«"]CITY RUN[»"]', header, re.I)):
         return {}
-    body_dates = re.findall(r'(?:Дата,? время и место проведения\s+)Пробег проводится\s+('
+    # Antiword can render the first paragraph under this heading as another list item.
+    body_dates = re.findall(r'Дата,? время и место проведения\s+(?:[1-9]\d*\s+)?Пробег проводится\s+('
                             +DATE_PATTERN+r')', header, re.I)
     if len(body_dates) != 1:
         return {}

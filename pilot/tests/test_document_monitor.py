@@ -7,6 +7,7 @@ from zipfile import ZipFile
 import gzip
 from pathlib import Path
 from urllib.error import HTTPError
+from urllib.parse import quote
 
 from pilot.check_sources import Source,make_field
 from pilot.document_links import clean_url,page_links,rr_link,parse_document_page
@@ -19,7 +20,6 @@ VALID='Snow Valley 2027. Дата проведения мероприятия: 1
 
 class DocumentControls(TestCase):
     def test_cityrun_requires_the_same_district_and_date_in_the_document(self):
-        from urllib.parse import quote
         filename=quote('Положение_155 марафон в районе Крылатское_6 мая 2026 года_6 забег.doc')
         url=f'https://reg.russiarunning.com/file/12345678-1234-1234-1234-123456789abc/{filename}/download'
         race=dict(name='125 районов-марафонов — Крылатское',dates=['2027-05-06']*2)
@@ -37,6 +37,17 @@ class DocumentControls(TestCase):
         self.assertEqual(cityrun_identity(text.replace('CITY RUN','Другая серия'),url,race),{})
         self.assertEqual(cityrun_identity(text.split('Дата, время')[0],url,race),{})
         self.assertEqual(cityrun_identity(text,url.replace('reg.russiarunning.com','example.org'),race),{})
+
+    def test_cityrun_reads_numbered_event_date_in_real_antiword_output(self):
+        fixture = Path(__file__).parent / 'fixtures' / 'cityrun-matushkino-antiword.txt'
+        text = fixture.read_text(encoding='utf-8')
+        filename = quote('Положение_151 марафон в районе Матушкино_4 апреля 2027 года_3 забег.doc')
+        url = f'https://reg.russiarunning.com/file/12345678-1234-1234-1234-123456789abc/{filename}/download'
+        race = dict(name='125 районов-марафонов — Матушкино', dates=['2027-04-04'] * 2)
+
+        self.assertEqual(cityrun_identity(text, url, race)['validation'], 'valid')
+        conflicting = text.replace('5 Пробег проводится 4 апреля', '5 Пробег проводится 5 апреля')
+        self.assertEqual(cityrun_identity(conflicting, url, race)['validation'], 'event_date_conflict')
 
     def test_real_regulation_text_corpus(self):
         from pilot.check_sources import load_baselines
