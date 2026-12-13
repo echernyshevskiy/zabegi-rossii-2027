@@ -1927,6 +1927,120 @@
         }
       ]
     },
+    "174": {
+      "url": "https://reg.russiarunning.com/file/c769c470-87db-46dd-b2ec-1968884598d7/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%AD%D1%81%D1%82%D0%B0%D1%84%D0%B5%D1%82%D0%B0%20%D0%BF%D0%BE%D0%BA%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D0%B9%202027.pdf/download",
+      "sha256": "95bbe4e7ed022bff065be3f69249ed5518b4e6317eac463e621bfd67f3b64bbd",
+      "media_type": "application/pdf",
+      "reviewed_on": "2026-12-13",
+      "dates": [
+        "2027-02-20",
+        "2027-02-20"
+      ],
+      "facts": [
+        {
+          "field": "slot_start",
+          "slot": "375c22d3-dd4e-4392-8855-6a21c36d76ab",
+          "slot_id": 1,
+          "km": 7,
+          "value": "2027-02-20 12:00",
+          "identity": {
+            "name": "Индивидуальная гонка 7 км + футболка",
+            "sourceBinding": {
+              "source": "new-race-174",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027",
+              "code": "375c22d3-dd4e-4392-8855-6a21c36d76ab"
+            }
+          },
+          "evidence": "Программа: старт индивидуальных участников в 12:00."
+        },
+        {
+          "field": "slot_start",
+          "slot": "74c9712b-1a59-452a-b9ad-60bdefb0fb72",
+          "slot_id": 2,
+          "km": 13,
+          "value": "2027-02-20 11:30",
+          "identity": {
+            "name": "Эстафета одного участника OMR + ФУТБОЛКА",
+            "sourceBinding": {
+              "source": "new-race-174",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027",
+              "code": "74c9712b-1a59-452a-b9ad-60bdefb0fb72"
+            }
+          },
+          "evidence": "Программа: старт эстафетных команд и индивидуальных эстафет в 11:30.",
+          "previous_km": 15
+        },
+        {
+          "field": "km",
+          "slot": "74c9712b-1a59-452a-b9ad-60bdefb0fb72",
+          "slot_id": 2,
+          "km": 13,
+          "previous_km": 15,
+          "date": "2027-02-20",
+          "value": 13,
+          "identity": {
+            "name": "Эстафета одного участника OMR + ФУТБОЛКА",
+            "sourceBinding": {
+              "source": "new-race-174",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027",
+              "code": "74c9712b-1a59-452a-b9ad-60bdefb0fb72"
+            }
+          },
+          "evidence": "Раздел 4 и таблица взносов: один участник проходит три этапа 2 + 4 + 7 км, всего 13 км."
+        },
+        {
+          "field": "slot_start",
+          "slot": "804d299c-cf36-48fb-ab61-a717b816c2c3",
+          "slot_id": 3,
+          "km": 7,
+          "value": "2027-02-20 12:00",
+          "identity": {
+            "name": "Индивидуальная гонка 7 км",
+            "sourceBinding": {
+              "source": "new-race-174",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027",
+              "code": "804d299c-cf36-48fb-ab61-a717b816c2c3"
+            }
+          },
+          "evidence": "Программа: старт индивидуальных участников в 12:00."
+        },
+        {
+          "field": "slot_start",
+          "slot": "fbe84123-b826-4fcd-9b31-fd13afb8c733",
+          "slot_id": 4,
+          "km": 13,
+          "value": "2027-02-20 11:30",
+          "identity": {
+            "name": "Эстафета одного участника OMR",
+            "sourceBinding": {
+              "source": "new-race-174",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027",
+              "code": "fbe84123-b826-4fcd-9b31-fd13afb8c733"
+            }
+          },
+          "evidence": "Программа: старт эстафетных команд и индивидуальных эстафет в 11:30.",
+          "previous_km": 15
+        },
+        {
+          "field": "km",
+          "slot": "fbe84123-b826-4fcd-9b31-fd13afb8c733",
+          "slot_id": 4,
+          "km": 13,
+          "previous_km": 15,
+          "date": "2027-02-20",
+          "value": 13,
+          "identity": {
+            "name": "Эстафета одного участника OMR",
+            "sourceBinding": {
+              "source": "new-race-174",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027",
+              "code": "fbe84123-b826-4fcd-9b31-fd13afb8c733"
+            }
+          },
+          "evidence": "Раздел 4 и таблица взносов: один участник проходит три этапа 2 + 4 + 7 км, всего 13 км."
+        }
+      ]
+    },
     "156": {
       "url": "https://reg.russiarunning.com/file/ba324824-e588-4805-b4cd-7bcef704ef88/181%20%D0%B1%D0%B8%D1%82%D1%86%D0%B5%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BF%D1%80%D1%8F%D0%BC%D0%B0%D1%8F%2010.01.2027%20rr.pdf/download",
       "sha256": "6f1a872df807b5cdd50167cd9f0996716846731752d8b152e85b9e04856d4ff0",
@@ -2725,6 +2839,13 @@
     }
   },
   "service_times": {
+    "174": {
+      "values": [
+        "2027-02-20 08:00"
+      ],
+      "platform_only": true,
+      "reason": "В положении 08:00 — выдача стартовых пакетов. Старт OMR в 11:30, индивидуальных гонок — в 12:00."
+    },
     "168": {
       "values": [
         "2027-01-03 14:00"
