@@ -17,6 +17,7 @@ from distance_data import validate_distances, previous_registry, race_catalog
 from team_config import load_team_config
 from web_assets import split_web_assets
 from price_data import validate_price_dates
+from abroad_data import abroad_fields, check_codes, load_countries
 from font_coverage import validate_font
 from freshness_data import load_freshness,project_freshness
 from proposal_publications import build_feed as proposal_publications, FILENAME as proposal_publications_filename
@@ -131,14 +132,20 @@ def map_position(race_id, lat, lon):
 
 map_locations = json.loads((WORK/'map_locations.json').read_text(encoding='utf-8'))
 features=regions()
+country_names = load_countries(WORK/'natural-earth-countries.json')
+check_codes(country_names, set(REGION_NAMES) | set(features))
 points=[p for region in features.values() for ring in region['rings'] for p in ring]
 positions = {}
+abroad_ids = set()
 with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
     for fields in csv.reader(source, delimiter='|', quoting=csv.QUOTE_NONE):
         if fields and fields[0].isdigit():
             positions[fields[0]] = map_position(fields[0], *fields[4:6])
+            if fields[3] in country_names:
+                abroad_ids.add(fields[0])
 assert map_locations.keys() <= positions.keys(), map_locations.keys() - positions.keys()
-points.extend(point for point in positions.values() if point is not None)
+# Вид России при открытии строится только по российским стартам.
+points.extend(point for rid, point in positions.items() if point is not None and rid not in abroad_ids)
 # Вид при открытии: снизу — южная граница России и самые южные старты, сверху —
 # северные архипелаги у края. Чукотка прижата к правому краю (дальше — линия
 # разреза мира), лишнее место по ширине уходит на запад, к соседям в Европе.
@@ -252,7 +259,7 @@ with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
         assert re.fullmatch(r'[1-9]\d*', race_id), fields
         from_date, through = '2027-'+start, '2027-'+(end or start)
         assert date.fromisoformat(from_date) <= date.fromisoformat(through), fields
-        assert code in names and kind in ('A','C','T','U') and status in ('C','D','R'), fields
+        assert (code in names or code in country_names) and kind in ('A','C','T','U') and status in ('C','D','R'), fields
         assert evidence.startswith('https://') and (not site or site[0].startswith('https://')), fields
         detail = details.get(name)
         urls = site or [evidence]
@@ -273,6 +280,9 @@ with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
             'km':[int(k) if k == int(k) else k for k in km], 'note':note,
             'source':evidence, 'site':public_site,
         }
+        record.update(abroad_fields(name, code, detail, country_names))
+        if code in country_names:
+            names[code] = country_names[code]
         if location := map_locations.get(race_id):
             record['mapPrecision'] = location['precision']
             record['mapSource'] = location['source']
@@ -317,6 +327,8 @@ with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
             if detail.get('organizer') and not organizer_registry.private(detail['organizer']):
                 record['org'] = detail['organizer']
             record['detail'] = {k: v for k, v in detail.items() if k != 'organizer'}  # на страницу идёт только итоговое имя
+            if detail.get('currency', 'RUB') != 'RUB':  # валюта видна каждой цене дистанции
+                record['detail']['slots'] = [{**slot, 'currency': detail['currency']} for slot in detail.get('slots', [])]
         organizer_registry.apply(record)
         records.append(record)
 assert details.keys() <= {r['name'] for r in records}, details.keys() - {r['name'] for r in records}
@@ -335,7 +347,7 @@ def phone_view():
     """Вид при открытии на телефоне: материковая Россия крупнее. Слева — самый западный
     старт, справа — Чукотка; высота по пропорции карты, поэтому северные острова
     срезаны сверху. Все старты остаются в кадре."""
-    starts = [r['xy'] for r in records if r['xy']]
+    starts = [r['xy'] for r in records if r['xy'] and not r.get('abroad')]
     left = min(x for x, _ in starts) - 45  # запас под значок группы у края
     w = width - 20 - left
     h = w * height / width

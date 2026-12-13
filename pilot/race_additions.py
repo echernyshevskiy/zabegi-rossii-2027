@@ -51,6 +51,9 @@ def verify_structure(base,head,before,after):
         elif profile.get('provider')=='reviewed_html':
             if not profile.get('review_sha256') or profile.get('html_kind') not in ('volgograd_calendar','otime'):
                 raise ValueError('Нет проверенной схемы HTML-первоисточника')
+        elif profile.get('provider')=='reviewed_abroad':
+            from pilot.abroad_additions import check_profile
+            check_profile(profile)
         elif after[rid]['slots'] or profile['detail'].get('state')!='planned':
             raise ValueError('Поддерживается только анонс без дистанций и открытой регистрации')
         result.append(dict(race_id=rid,slot_id=None,field='race_addition',old=None,new=after[rid],profile=profile))
@@ -77,6 +80,10 @@ def confirm(addition,fetch=None):
         card=profile['card']
         if card['detail']['newRaceSource']['owner']:raise ValueError('Owner addition needs exact consent validation')
         return verify(card,addition['race_id'],**({'fetch':fetch} if fetch else {}))
+    if profile.get('provider')=='reviewed_abroad':
+        from pilot.abroad_additions import confirm as confirm_abroad
+        return dict(race_id=addition['race_id'],field='race_addition',url=url,
+                    checked_at=datetime.now(timezone.utc).isoformat(),pages=confirm_abroad(profile,fetch=fetch))
     if profile.get('provider')=='reviewed_html':
         from pilot.late_season_sources import confirm as confirm_html
         return dict(race_id=addition['race_id'],field='race_addition',url=url,
@@ -129,7 +136,11 @@ def parse_announcement(data,baseline,*,profile):
         facts=ironstar(data,profile['primary'])
         return [make_field('date_range',facts['dates'],baseline['dates'],'Дата в карточке и разметке события'),
                 make_field('distances_km',facts['distances_km'],baseline['distances'],'Явное поле дистанции на странице организатора')]
-    try:fragment=extract(data,profile)
+    try:
+        if profile.get('provider')=='reviewed_abroad':
+            from pilot.abroad_additions import page_text,proof
+            fragment=proof(page_text(data),profile['pages'][0])
+        else:fragment=extract(data,profile)
     except ValueError as error:raise SourceError(str(error)) from error
     row=profile['row'].split('|')
     # A static announcement confirms its announced dates, not today's registration state.
@@ -169,6 +180,7 @@ def prepare(state,rows,details,registry,*,now=None):
             if profile.get('provider')=='ironstar_primary' and names_by_id[int(rid)]!=profile['row'].split('|')[8]:
                 blocked.append(dict(race_id=int(rid),reason='Постоянный номер уже занят другим стартом'));break
             continue
+        if profile.get('provider')=='reviewed_abroad':continue  # добавляют вручную отдельным PR данных
         if profile.get('provider') in ('reviewed_platform','reviewed_html') and not any(
                 state.get('entries',{}).get(key,{}).get('latest',{}).get('url')==profile['url'] for key in state.get('active',[])):
             continue

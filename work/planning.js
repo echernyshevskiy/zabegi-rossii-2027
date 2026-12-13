@@ -14,6 +14,10 @@ const raceUtcOffsets={
   AL:'+07:00',ALT:'+07:00',KEM:'+07:00',KK:'+07:00',KYA:'+07:00',NVS:'+07:00',IRK:'+08:00',KHA:'+10:00',PRI:'+10:00',
   CHU:'+12:00',KAM:'+12:00'
 };
+// Зарубежный старт несёт свой часовой пояс; у российских он берётся по региону.
+function raceOffset(race,region) {
+  return region?raceUtcOffsets[region]:race.detail?.utcOffset||raceUtcOffsets[race.region];
+}
 let registrationNow=new Date();
 const stableKey=race=>String(race.id);
 const legacyRaceKey=race=>[race.start,race.region,race.name].join('|');
@@ -54,7 +58,7 @@ function openingLabel(info,reference) {
 function registrationPresentation(race,now=registrationNow) {
   const info=race.detail||{};
   if (info.cancelled===true) return {state:'closed',upcoming:false,className:'',label:'Старт отменён',scheduleNote:'Отмена опубликована организатором',reminderDate:'',check:null};
-  const offset=raceUtcOffsets[race.region]||'+03:00';
+  const offset=raceOffset(race)||'+03:00';
   const minutes=Number(offset.slice(1,3))*60+Number(offset.slice(4));
   const local=new Date(now.valueOf()+(offset[0]==='-'?-1:1)*minutes*60000).toISOString();
   const date=local.slice(0,10), time=local.slice(11,16);
@@ -440,7 +444,12 @@ function optionLabel(option) {
 function raceOptions(race) {
   return race.detail?.slots||[];
 }
-function showPrice(price) {return price===0?'Бесплатно':nf.format(price)+' ₽';}
+// Цены зарубежных стартов — в валюте забега: «95 €», «255 $».
+function showPrice(price,currency='RUB') {
+  if (price===0) return 'Бесплатно';
+  if (currency==='RUB') return nf.format(price)+' ₽';
+  return new Intl.NumberFormat('ru-RU',{style:'currency',currency,minimumFractionDigits:0,maximumFractionDigits:2}).format(price);
+}
 function priceValidity(option,now=registrationNow) {
   const until=option?.priceUntil;
   const today=new Date(now.valueOf()+3*60*60000).toISOString().slice(0,10);
@@ -462,7 +471,7 @@ function sharedPriceUntil(slots) {
   return priced.every(option=>option.priceUntil===first.priceUntil&&(option.priceSource||'')===(first.priceSource||''))?first:null;
 }
 function priceElement(option,sharedUntil=false) {
-  const wrapper=make('span',{class:'price-value'},showPrice(option.price));
+  const wrapper=make('span',{class:'price-value'},showPrice(option.price,option.currency));
   const status=priceValidity(option);
   if (status.until&&!sharedUntil) {
     const label='По '+dateLabel(status.until,true)+' включительно';
@@ -535,7 +544,7 @@ function courseDetails(race,slots) {
   if (!slots.length) return null;
   slots=orderedCourses(slots);
   const metrics=[
-    ['Взнос',option=>option.price===undefined?'':showPrice(option.price)],
+    ['Взнос',option=>option.price===undefined?'':showPrice(option.price,option.currency)],
     ['Старт',slotSchedule],
     ['Набор высоты',option=>option.ascent===undefined?'':'Набор '+ascentLabel(option)],
     ['Лимит',option=>option.limit===undefined?'':'Лимит '+minutesLabel(option.limit)]
@@ -639,6 +648,18 @@ function regulationLink(race) {
   regulation.classList.add('regulation-link');
   return regulation;
 }
+// Лотерея на слот (мейджоры): даты приёма заявок и результатов на сезон, обычно следующий.
+function lotteryDetails(lottery) {
+  if (!lottery) return null;
+  const box=make('p',{class:'race-lottery'});
+  box.append(make('strong',{},'Лотерея на '+lottery.season+' год'));
+  const span=lottery.opens&&lottery.closes?'заявки '+dateLabel(lottery.opens,true)+' – '+dateLabel(lottery.closes,true):
+    lottery.opens?'заявки с '+dateLabel(lottery.opens,true):lottery.closes?'заявки до '+dateLabel(lottery.closes,true):'';
+  const parts=[span,lottery.results?'результаты '+dateLabel(lottery.results,true):''].filter(Boolean);
+  if (parts.length) box.append(': '+parts.join(', ')+'.');
+  if (lottery.url) box.append(' ',link(lottery.url,'Правила лотереи'));
+  return box;
+}
 function racePlanning(race,slots) {
   const info=race.detail||{};
   const wrapper=make('div',{class:'race-planning'});
@@ -657,11 +678,13 @@ function racePlanning(race,slots) {
   if (state!=='unknown'||upcoming) registration.append(make('h3',{class:className},label));
   if (scheduleNote) registration.append(make('span',{class:'as-of'},scheduleNote));
   if (info.deadline&&state!=='closed') {
-    const timeZone=raceUtcOffsets[race.region]==='+03:00'?'мск':'по местному времени';
+    const timeZone=!race.abroad&&raceOffset(race)==='+03:00'?'мск':'по местному времени';
     const deadline='Приём заявок до '+dateLabel(info.deadline)+(info.deadlineTime?', '+info.deadlineTime+' '+timeZone:'');
     registration.append(make('span',{class:'as-of'},deadline));
   }
   wrapper.append(registration);
+  const lottery=lotteryDetails(info.lottery);
+  if (lottery) wrapper.append(lottery);
   if (info.cancelled===true) wrapper.append(make('p',{class:'subtle'},'Старт отменён организатором.'));
   if (raceHasSupportPoint(race)) wrapper.append(supportBadge('course-support-point','Наша точка поддержки для всего забега'));
   const support=supportDetails(race);
@@ -740,7 +763,7 @@ function allDayCalendarDates(first,last) {
 function calendarDates(race,option) {
   const first=option?.date||race.start;
   const last=option?.date?(option.end||option.date):race.end;
-  const offset=raceUtcOffsets[option?.region||race.region];
+  const offset=raceOffset(race,option?.region);
   if (option?.time&&offset&&first===last) {
     const time=new Date(first+'T'+option.time+':00'+offset);
     if (Number.isFinite(time.valueOf())) {

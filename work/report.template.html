@@ -541,7 +541,7 @@ map.addEventListener('dragstart',event=>event.preventDefault());
 
 function pointLocation(list) {
   const places=new Set(list.map(race=>race.place));
-  if (places.size===1) return list[0].place;
+  if (places.size===1) return list[0].abroad?placeLabel(list[0]):list[0].place;  // за рубежом — с названием страны
   const regions=[...new Set(list.map(race=>race.region))].map(code=>names[code]);
   return regions.length<=2?regions.join(' · '):regions.slice(0,2).join(' · ')+' и ещё '+(regions.length-2);
 }
@@ -595,7 +595,7 @@ function drawMarkers() {
     const types=new Set(items.map(race=>race.kind));
     const grouped=items.length>1;
     const approximate=items.filter(race=>race.mapPrecision==='area').length;
-    const label=grouped?pointLocation(items)+' · '+raceCount(items.length):items[0].name;
+    const label=grouped?pointLocation(items)+' · '+raceCount(items.length):items[0].name+(items[0].abroad?' · '+placeLabel(items[0]):'');
     const teamCount=items.reduce((sum,race)=>{const marks=teamMarks(race);return sum+(marks.want||0)+(marks.run||0);},0);
     const groupedTeamLabel=teamActivity===null?'В группе есть ваши отметки':'Командных отметок в группе · '+teamCount;
     const team=grouped?(items.some(teamLabel)?groupedTeamLabel:''):teamLabel(items[0]);
@@ -724,10 +724,11 @@ function drawRegionStates() {
 }
 function drawStats() {
   const summary=totals(visible);
-  const regions=new Set(visible.map(race=>race.region)).size;
+  const regions=new Set(visible.filter(race=>!race.abroad).map(race=>race.region)).size;
+  const countries=new Set(visible.filter(race=>race.abroad).map(race=>race.region)).size;
   const entries=[['Всего в выборке',summary.n],
     ...kindCodes.map(code=>[kinds[code],summary[code]]),
-    ['Регионов / территорий',regions],['Без точки на карте',visible.filter(race=>!race.xy).length]];
+    ['Регионов / территорий',regions],...(countries?[['Стран за рубежом',countries]]:[]),['Без точки на карте',visible.filter(race=>!race.xy).length]];
   get('stats').replaceChildren(...entries.map(([label,value])=>{
     const wrapper=make('div');
     wrapper.append(make('dt',{},label),make('dd',{},String(value)));
@@ -793,6 +794,7 @@ function raceRow(race) {
     name.append(tail);
   } else name.append(make('span',{'aria-hidden':'true'},race.name));
   title.append(name);
+  if (race.detail?.originalName) title.append(make('span',{class:'race-original'},race.detail.originalName));
   if (race.org) title.append(make('span',{class:'race-org'},race.org));
   if (race.detail?.cancelled) title.append(make('span',{class:'as-of race-cancelled'},'Старт отменён'));
   if (hasSupportPoint(race)) title.append(supportBadge('race-support-point'));
@@ -873,10 +875,10 @@ function refresh() {
   syncOrganizerLabel();
   const {query,region,kind,organizer,month}=controls;
   const words=normal(query.value).split(/\s+/).filter(Boolean);
-  matchingWithoutMonth=races.filter(race=>(!pointFilter||pointFilter.ids.has(race.id))&&(!region.value||race.region===region.value)&&
+  matchingWithoutMonth=races.filter(race=>(!pointFilter||pointFilter.ids.has(race.id))&&matchesRegion(race,region.value)&&
     matchesKind(race,kind.value)&&(!organizer.value||raceOrganizers.get(race.id).includes(organizer.value))&&quickMatches(race)&&
     distanceMatch(race)&&
-    words.every(word=>normal([race.name,race.place,race.org,...(race.orgAliases||[]),names[race.region]].join(' ')).includes(word)));
+    words.every(word=>normal([race.name,race.detail?.originalName||'',race.place,race.org,...(race.orgAliases||[]),names[race.region]].join(' ')).includes(word)));
   visible=matchingWithoutMonth.filter(race=>!month.value||inMonth(race,Number(month.value)));
   counts=new Map();
   for (const race of visible) {
@@ -884,7 +886,7 @@ function refresh() {
     countRace(summary,race.kind);
     counts.set(race.region,summary);
   }
-  const location=pointFilter?.label||(region.value?names[region.value]:'Все регионы');
+  const location=pointFilter?.label||(region.value?names[region.value]||regionGroups[region.value]:'Все регионы');
   get('result-scope').textContent=[location,organizerLabels.get(organizer.value)].filter(Boolean).join(' · ');
   const unmapped=visible.filter(race=>!race.xy).length;
   const approximate=visible.filter(race=>race.mapPrecision==='area').length;
@@ -901,7 +903,30 @@ function refresh() {
   drawCatalog();
 }
 for (const [i,month] of months.entries()) controls.month.append(make('option',{value:i+1},month));
-for (const [code,label] of Object.entries(names).sort((a,b)=>a[1].localeCompare(b[1],'ru'))) controls.region.append(make('option',{value:code},label));
+// Фильтр «Регион»: Россия по регионам, затем страны-соседи и другие страны, если там есть старты.
+// У каждой группы есть пункт «вся группа».
+const regionGroups={'@russia':'Вся Россия','@near':'Все соседи','@world':'Все другие страны'};
+function matchesRegion(race,value) {
+  if (!value) return true;
+  if (value==='@russia') return !race.abroad;
+  if (value==='@near') return race.abroad==='near';
+  if (value==='@world') return race.abroad==='world';
+  return race.region===value;
+}
+{
+  const groupOf=code=>races.find(race=>race.region===code)?.abroad||'russia';
+  const sorted=Object.entries(names).sort((a,b)=>a[1].localeCompare(b[1],'ru'));
+  const abroad=races.some(race=>race.abroad);
+  for (const [key,label] of [['russia','Россия'],['near','Соседи'],['world','Другие страны']]) {
+    const entries=sorted.filter(([code])=>groupOf(code)===key);
+    if (!entries.length) continue;
+    const options=entries.map(([value,text])=>make('option',{value},text));
+    if (!abroad) {controls.region.append(...options);break;}
+    const group=make('optgroup',{label});
+    group.append(make('option',{value:'@'+key},regionGroups['@'+key]),...options);
+    controls.region.append(group);
+  }
+}
 function drawOrganizerOptions() {
   const selected=controls.organizer.value,query=normal(get('organizer-search').value);
   const all=[...organizerLabels],matches=all.filter(([key])=>organizerSearchTerms.get(key).includes(query));

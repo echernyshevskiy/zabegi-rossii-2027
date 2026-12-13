@@ -1139,6 +1139,89 @@
       ],
       "facts_sha256": "cd747e57488f75a6a1f22e4c431640f280a6c794d956563a59c9ced27c86876f",
       "review_sha256": "cf5ca262e2341aef8794b73bba2d33d1d9f2389b662718ed4546b213e1dfa966"
+    },
+    "221": {
+      "provider": "reviewed_abroad",
+      "reviewed_on": "2026-12-13",
+      "row": "221|03-07||W-JPN|35.6896|139.6921|A|C|Токийский марафон|Токио|Tokyo Marathon Foundation||Старт в 9:10 по местному времени, лимит 7 часов. Взнос для иностранных участников — 230 $, для жителей Японии — 19 800 иен.|https://www.marathon.tokyo/en/participants/guideline/|https://www.marathon.tokyo/en/",
+      "detail": {
+        "state": "closed",
+        "originalName": "Tokyo Marathon",
+        "currency": "USD",
+        "utcOffset": "+09:00",
+        "slots": [
+          {
+            "km": 42.195,
+            "date": "2027-03-07",
+            "time": "09:10",
+            "price": 230,
+            "id": 1,
+            "legacyKeys": [
+              [
+                42.195,
+                ""
+              ]
+            ]
+          }
+        ]
+      },
+      "distance_ids": [
+        1
+      ],
+      "url": "https://www.marathon.tokyo/en/participants/guideline/",
+      "pages": [
+        {
+          "url": "https://www.marathon.tokyo/en/participants/guideline/",
+          "fragments": [
+            "Sunday, March 7, 2027",
+            "International Participants: USD 230",
+            "Start: 9:10 a.m."
+          ]
+        }
+      ]
+    },
+    "222": {
+      "provider": "reviewed_abroad",
+      "reviewed_on": "2026-12-13",
+      "row": "222|09-26||W-DEU|52.5145|13.3660|A|C|Берлинский марафон|Берлин|SCC EVENTS GmbH||С 2027 года титульный спонсор — Generali. Лимит 6 ч 15 мин.|https://www.generali-berlin-marathon.com/en/registration/run|https://www.generali-berlin-marathon.com/en/",
+      "detail": {
+        "state": "closed",
+        "originalName": "GENERALI BERLIN-MARATHON",
+        "currency": "EUR",
+        "utcOffset": "+02:00",
+        "slots": [
+          {
+            "km": 42.195,
+            "date": "2027-09-26",
+            "price": 215,
+            "id": 1,
+            "legacyKeys": [
+              [
+                42.195,
+                ""
+              ]
+            ]
+          }
+        ]
+      },
+      "distance_ids": [
+        1
+      ],
+      "url": "https://www.generali-berlin-marathon.com/en/",
+      "pages": [
+        {
+          "url": "https://www.generali-berlin-marathon.com/en/",
+          "fragments": [
+            "GENERALI BERLIN-MARATHON September 26, 2027"
+          ]
+        },
+        {
+          "url": "https://www.generali-berlin-marathon.com/en/registration/run",
+          "fragments": [
+            "Participation fee 215 €"
+          ]
+        }
+      ]
     }
   }
 }
