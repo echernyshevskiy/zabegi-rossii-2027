@@ -176,5 +176,4 @@
 | Трейлфест «Южный слон» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST) |
 | Трейлфест «Южный слон» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST) |
 | Трейлфест «Южный слон» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST) |
-| Трейлфест «Южный слон» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST) |
 | Novgorod ICE / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/file/3aec38fa-59da-4f10-a53c-7f097fa3d4ef/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20Novgorod%20ICE-2027.pdf/download) |
