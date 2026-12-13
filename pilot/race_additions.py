@@ -60,6 +60,54 @@ def verify_structure(base,head,before,after):
     return result
 
 
+def reviewed_updates(base,head,before,after):
+    """Изменения уже добавленных зарубежных стартов: только точь-в-точь по профилю из main.
+
+    Робот не читает иностранные страницы, поэтому зарубежную карточку (дистанции, цены,
+    время, регистрацию) меняют в два PR: сначала профиль reviewed_abroad с новой карточкой
+    и фрагментами страниц, потом данные. Данные должны совпасть с профилем полностью; тогда
+    проверки PR не ищут российских источников, а заново читают страницы профиля (confirm).
+    Постоянные номера дистанций, их name и legacyKeys не меняются и не удаляются.
+    """
+    from pilot.abroad_additions import check_profile
+    known=profiles()
+    def state(ref):
+        rows={int(line.split('|')[0]):line for line in read(ref,'work/races.txt').splitlines() if line and not line.startswith('#')}
+        return rows,json.loads(read(ref,'work/race_details.json')),json.loads(read(ref,'work/distance_ids.json')).get('races',{})
+    (old_rows,old_details,old_ids),(rows,details,ids)=state(base),state(head)
+    result=[]
+    for rid in sorted(set(before)&set(after)):
+        name=after[rid]['name'];old_name=before[rid]['name']
+        old=(old_rows[rid],old_details.get(old_name),old_ids.get(str(rid)))
+        new=(rows[rid],details.get(name),ids.get(str(rid)))
+        if old==new or not (old_rows[rid].split('|')[3].startswith('W-') or rows[rid].split('|')[3].startswith('W-')):
+            continue
+        profile=known.get(str(rid))
+        if not profile or profile.get('provider')!='reviewed_abroad':
+            raise ValueError(f'{rid}: зарубежная карточка меняется только по сверенному профилю в main')
+        check_profile(profile)
+        if (name!=old_name or rows[rid]!=profile['row'] or details.get(name)!=profile['detail']
+                or ids.get(str(rid))!=profile.get('distance_ids')):
+            raise ValueError(f'{rid}: изменение зарубежной карточки не совпадает со сверенным профилем')
+        kept={s['id']:s for s in [*profile['detail'].get('slots',[]),*profile['detail'].get('retiredSlots',[])]}
+        for slot in [*(old[1] or {}).get('slots',[]),*(old[1] or {}).get('retiredSlots',[])]:
+            same=kept.get(slot['id'])
+            if not same or same.get('name')!=slot.get('name') or same.get('legacyKeys')!=slot.get('legacyKeys'):
+                raise ValueError(f"{rid}/{slot['id']}: постоянный номер дистанции, её name и legacyKeys не меняются")
+        if not set(old[2] or [])<=set(new[2] or []):
+            raise ValueError(f'{rid}: номера дистанций из реестра не удаляются')
+        result.append(dict(race_id=rid,slot_id=None,field='race_update',old=before[rid],new=after[rid],profile=profile))
+    return result
+
+
+def reviewed_update_names(base,head):
+    """Названия зарубежных стартов, чьи изменения подтверждает профиль (для проверок цен и регистрации)."""
+    from pilot.validate_draft_courses import catalogue
+    def cat(ref):return catalogue(read(ref,'work/races.txt'),json.loads(read(ref,'work/race_details.json')))
+    before,after=cat(base),cat(head)
+    return {u['new']['name'] for u in reviewed_updates(base,head,before,{rid:r for rid,r in after.items() if rid in before})}
+
+
 def extract(html,profile):
     post=BeautifulSoup(html,'html.parser').select_one('[data-post="'+profile['post']+'"] .tgme_widget_message_text')
     if post is None:raise ValueError('Официальный пост недоступен')
@@ -82,7 +130,7 @@ def confirm(addition,fetch=None):
         return verify(card,addition['race_id'],**({'fetch':fetch} if fetch else {}))
     if profile.get('provider')=='reviewed_abroad':
         from pilot.abroad_additions import confirm as confirm_abroad
-        return dict(race_id=addition['race_id'],field='race_addition',url=url,
+        return dict(race_id=addition['race_id'],field=addition.get('field','race_addition'),url=url,
                     checked_at=datetime.now(timezone.utc).isoformat(),pages=confirm_abroad(profile,fetch=fetch))
     if profile.get('provider')=='reviewed_html':
         from pilot.late_season_sources import confirm as confirm_html

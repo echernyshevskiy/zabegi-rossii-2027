@@ -106,6 +106,10 @@ def main():
     from pilot.catalog_names import align_renamed, read_races
     # Переименованный старт сравниваем с его прежней записью по постоянному ID.
     before, after = align_renamed(details(base), read_races(base), read_races(head)), details(head)
+    from pilot.race_additions import reviewed_update_names
+    abroad = reviewed_update_names(base, head)  # цены зарубежных подтверждает проверка дат по страницам профиля
+    before = {name: detail for name, detail in before.items() if name not in abroad}
+    after = {name: detail for name, detail in after.items() if name not in abroad}
     changes = changed_prices(before, after)
     schedules=[(name,s['id'],s.get('tariffs',[])) for name,d in after.items() for s in d.get('slots',[]) if s.get('tariffs',[])!=next((x.get('tariffs',[]) for x in before.get(name,{}).get('slots',[]) if x['id']==s['id']),[])]
     dates = changed_price_dates(before, after)
