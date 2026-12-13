@@ -300,9 +300,12 @@ def view(repo, number):
 
 
 def green(pr):
-    from pilot.pr_checks import states
+    from pilot.pr_checks import only_superseded_validation_failed, states
     checks=states(pr)
-    return pr['mergeStateStatus']=='CLEAN' and all(checks.get(name)=={'SUCCESS'} for name in REQUIRED)
+    # UNSTABLE — только когда красная лишь старая попытка проверки данных, перекрытая свежими статусами.
+    status_ok = pr['mergeStateStatus']=='CLEAN' or (
+        pr['mergeStateStatus']=='UNSTABLE' and only_superseded_validation_failed(pr))
+    return status_ok and all(checks.get(name)=={'SUCCESS'} for name in REQUIRED)
 
 
 def read_plan_patch(plan, head):

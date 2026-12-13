@@ -7,6 +7,10 @@ on:
       - 'requirements-pilot.txt'
       - '.github/workflows/validate-catalog-pr.yml'
       - '.github/workflows/recheck-auto-prs.yml'
+  schedule:
+    # Источник мог не ответить при проверке PR. Раз в час перепроверяем только
+    # незавершённые автоматические PR на текущей main.
+    - cron: '37 * * * *'
   workflow_dispatch:
 permissions:
   contents: read
