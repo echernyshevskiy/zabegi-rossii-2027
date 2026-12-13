@@ -250,23 +250,29 @@ def main():
         print('Подтверждён точный откат владельца');return
     base=subprocess.check_output(['git','merge-base','origin/main',head],text=True).strip()
     before,after=read_catalogue(base),read_catalogue(head)
-    from pilot.race_additions import verify_structure,confirm as confirm_race
+    from pilot.race_additions import verify_structure,reviewed_updates,confirm as confirm_race
     additions=verify_structure(base,head,before,after)
-    changes=changed_fields(before,{rid:r for rid,r in after.items() if rid in before})
+    updates=reviewed_updates(base,head,before,{rid:r for rid,r in after.items() if rid in before})
+    updated={u['race_id'] for u in updates}  # зарубежные: подтверждаются страницами профиля, а не российскими источниками
+    changes=changed_fields({rid:r for rid,r in before.items() if rid not in updated},
+                           {rid:r for rid,r in after.items() if rid in before and rid not in updated})
     from pilot.course_additions import verify_registry
     def registry(ref):
         return json.loads(subprocess.check_output(['git','show',f'{ref}:work/distance_ids.json']).decode('utf-8-sig'))
     target_registry=registry(head)
     for addition in additions:target_registry['races'].pop(str(addition['race_id']))
-    verify_registry(registry(base),target_registry,changes)
-    if not changes and not additions:
+    base_registry=registry(base)
+    for rid in updated:  # точное совпадение с профилем уже проверено в reviewed_updates
+        target_registry['races'][str(rid)]=base_registry['races'][str(rid)]
+    verify_registry(base_registry,target_registry,changes)
+    if not changes and not additions and not updates:
         print('No dates, start times, course lengths or durations changed.');return
     baselines=load_baselines();report=collect_with_retry(lambda:collect(changes,baselines)) if changes else {}
     failures,evidence=validate(report,changes,baselines)
-    for addition in additions:
+    for addition in [*additions,*updates]:
         try:evidence.append(confirm_race(addition))
-        except Exception as error:failures.append(dict(race_id=addition['race_id'],slot_id=None,field='race_addition',reason=str(error)))
-    changes += [{k:v for k,v in a.items() if k!='profile'} for a in additions]
+        except Exception as error:failures.append(dict(race_id=addition['race_id'],slot_id=None,field=addition['field'],reason=str(error)))
+    changes += [{k:v for k,v in a.items() if k!='profile'} for a in [*additions,*updates]]
     args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(json.dumps(dict(head=head,base=base,changes=changes,failures=failures,evidence=evidence,
                                          document_schedules=report.get('document_schedules',[]),document_facts=report.get('document_facts',[])),ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

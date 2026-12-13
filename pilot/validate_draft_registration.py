@@ -58,7 +58,9 @@ def main():
     def read(ref):return json.loads(subprocess.check_output(['git','show',f'{ref}:work/race_details.json']))
     from pilot.catalog_names import align_renamed,read_races
     # Переименованный старт сравниваем с его прежней записью по постоянному ID.
-    changes=changed_states(align_renamed(read(base),read_races(base),read_races(head)),read(head))
+    from pilot.race_additions import reviewed_update_names
+    abroad=reviewed_update_names(base,head)  # статус зарубежных подтверждает проверка дат по страницам профиля
+    changes=[c for c in changed_states(align_renamed(read(base),read_races(base),read_races(head)),read(head)) if c[0] not in abroad]
     if not changes:
         print('No registration states changed.');return
     baselines=load_baselines();names={name for name,_ in changes}
