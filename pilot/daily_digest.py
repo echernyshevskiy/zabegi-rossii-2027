@@ -144,6 +144,9 @@ def render_executor_queue(queue, reasons):
 
 def write_executor_queue(folder, queue, reasons):
     text = render_executor_queue(queue, reasons)
+    from pilot.abroad_date_alerts import render as render_abroad_date_alerts
+    if abroad := render_abroad_date_alerts(queue.get('abroad_date_alerts', {})):
+        text += '\n' + '\n'.join(abroad)
     preflight = folder / 'preflight-rejections.md'
     if preflight.exists():
         text += '\n\n' + preflight.read_text(encoding='utf-8')
@@ -384,9 +387,11 @@ def prepare(queue,before,day,*,repo=None,**options):
     snapshot['question_count']=len(snapshot['items'])+len(snapshot['conflict_questions'])
     snapshot['failed_auto_prs']=[deepcopy(a) for a in options.get('attention',[]) if isinstance(a,dict) and not a.get('source_outage') and a.get('url') and (a.get('failed_checks') or failed_checks(a))]
     snapshot['source_alerts']=[deepcopy(a) for a in options.get('attention',[]) if isinstance(a,dict) and a.get('source_outage') and a.get('hours',0)>48]
+    if abroad := queue.get('abroad_date_alerts'):
+        snapshot['abroad_date_alerts'] = deepcopy(abroad)
     # Preserve the already preflighted canonical question rows and permanent IDs.
     question_rows=[line for line in snapshot['body'].splitlines() if line.startswith(('| № |','| --- |','| **'))]
-    meaningful=bool(snapshot['items'] or snapshot['conflict_questions'] or snapshot['applied'] or snapshot['source_alerts'] or snapshot['failed_auto_prs'])
+    meaningful=bool(snapshot['items'] or snapshot['conflict_questions'] or snapshot['applied'] or snapshot['source_alerts'] or snapshot['failed_auto_prs'] or abroad)
     if not meaningful:
         snapshot['body']=''
         return state,snapshot

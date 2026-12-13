@@ -11,6 +11,7 @@ from bs4 import BeautifulSoup
 
 # Страницы иностранных организаторов бывают по 4–5 МБ (встроенные картинки и скрипты).
 LIMIT = 8_000_000
+MISSING_DATE = 'На официальной странице нет сверенной даты старта: '
 
 
 def check_profile(profile):
@@ -54,7 +55,7 @@ def daily_proof(text, profile):
     когда карточку добавляют или обновляют (confirm). Пропала дата — источник красный.
     """
     if profile['date_fragment'] not in text:
-        raise ValueError('На официальной странице нет сверенной даты старта: ' + profile['date_fragment'])
+        raise ValueError(MISSING_DATE + profile['date_fragment'])
     return profile['date_fragment']
 
 
