@@ -21,7 +21,7 @@ import tempfile
 import time
 from threading import local
 from urllib.error import HTTPError
-from urllib.parse import quote, urlsplit, parse_qs, urlunsplit
+from urllib.parse import quote, unquote, urlsplit, parse_qs, urlunsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 from xml.etree import ElementTree
 from zipfile import ZipFile
@@ -29,7 +29,8 @@ from zipfile import ZipFile
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
 
-from pilot.check_sources import (MAX_BYTES, ROOT, SOURCE_REGISTRY, SOURCES, MOSCOW_MARATHON_TITLES, configured_sources,
+from pilot.check_sources import (DATE_PATTERN, MAX_BYTES, ROOT, SOURCE_REGISTRY, SOURCES, MOSCOW_MARATHON_TITLES, configured_sources,
+                                 extract_date,
                                  TRANSPORT, is_temporary, make_field, reviewed_regulations, unavailable_field)
 from pilot.source_transport import HostCooldown, batches as transport_batches
 from pilot.document_links import clean_url
@@ -214,6 +215,36 @@ def validate(text,aliases):
     return dict(validation='season_unconfirmed',seasons=sorted(years),reason='Сезон отсутствует или противоречив; даты тарифов и имя файла не являются подтверждением')
 
 
+def cityrun_identity(text, url, race):
+    """Read district identity and event date from the current CITY RUN document."""
+    if urlsplit(url).hostname not in RR_HOSTS:
+        return {}
+    district = (re.fullmatch(r'125 районов-марафонов\s+[—–-]\s+(.+)', race['name'], re.I)
+                or re.fullmatch(r'(.+) марафон', race['name'], re.I))
+    filename = unquote(urlsplit(url).path).split('/')[-2]
+    numbered = re.fullmatch(r'Положение_[1-9]\d*\s+марафон в районе\s+(.+?)_\d{1,2}\s+[^/]+\.docx?', filename, re.I)
+    if not district or not numbered or compact(district[1]) != compact(numbered[1]):
+        return {}
+    header = ' '.join(text.split())[:4000]
+    title = re.match(r'(?:\|\s*)*Положение о проведении легкоатлетического мероприятия\s+'
+                     r'[«"]125 районов-марафонов Москвы[»"] в районе ([^,]+),\s*('+DATE_PATTERN+r')', header, re.I)
+    if (not title or compact(title[1]) != compact(district[1])
+            or not re.search(r'Организатор пробега\s+Беговой проект\s+[«"]CITY RUN[»"]', header, re.I)):
+        return {}
+    body_dates = re.findall(r'(?:Дата,? время и место проведения\s+)Пробег проводится\s+('
+                            +DATE_PATTERN+r')', header, re.I)
+    if len(body_dates) != 1:
+        return {}
+    body, _, _, body_year = body_dates[0]
+    try:
+        if (extract_date(title[2], expected_year=int(title[5])) != race['dates']
+                or extract_date(body, expected_year=int(body_year)) != race['dates']):
+            return dict(validation='event_date_conflict',reason='Дата проведения в положении расходится с карточкой')
+    except ValueError:
+        return {}
+    return dict(validation='valid',season=int(body_year),reason='Район и дата подтверждены по содержимому положения CITY RUN')
+
+
 def inspect_content(data,mime,aliases,*,archive_allowed=True,include_text=False,archive_selection=None):
     if data.startswith(b'PK'):
         with ZipFile(BytesIO(data)) as archive:
@@ -383,6 +414,9 @@ def update(report,baselines,previous,decisions,*,loader=download):
                             if document_key(r['url'])==key]
             info=inspect(url,hosts,aliases,loader,include_text=True)
             text=info.pop('_text',None);pages=info.pop('_page_starts',[])
+            if (text and info['validation']=='identity_unconfirmed' and info['format'] in ('doc','docx')
+                    and key in batches[rid]['origins'].get('russiarunning-commerce-'+rid,{})):
+                info.update(cityrun_identity(text,url,batches[rid]['race']))
             if text and info['validation'] in ('identity_unconfirmed', 'season_unconfirmed'):
                 pinned=[r for r in identity_rules if r['sha256']==info.get('sha256')]
                 if len(pinned)==1:
