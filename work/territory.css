@@ -198,6 +198,7 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
   transition: fill 130ms ease-out;
 }
 .region.covered { fill: #cbd9bc; }
+.country { fill: #e6ebdf; stroke: #bcc6b2; stroke-width: .6; vector-effect: non-scaling-stroke; pointer-events: none; }
 .region.selected, .region.peek, .region:hover, .region:focus-visible {
   fill: var(--map-active);
   stroke: #415536;

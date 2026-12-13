@@ -38,8 +38,9 @@ test('hidden map callbacks perform no geometry, layout or selection DOM work',()
  vm.runInContext('drawMarkers();drawSelection()',context);
 });
 test('map base initializes once and retains its existing regions on subsequent opens',()=>{
- const appended=[];const context=vm.createContext({grid:[[[1,2]]],shapes:[['A','path']],regionPaths:new Map(),
+ const appended=[];const context=vm.createContext({grid:[[[1,2]]],shapes:[['A','path']],nearCountries:[['B','Б','path']],regionPaths:new Map(),
   get:id=>({append:item=>appended.push([id,item])}),svg:(tag,attrs)=>({tag,attrs}),attachPeek(){},activate(){}});
  vm.runInContext('let mapBuilt=false;'+html.slice(html.indexOf('function drawBase()'),html.indexOf('function position(')),context);
- vm.runInContext('drawBase();drawBase()',context);assert.equal(context.regionPaths.size,1);assert.equal(appended.length,2);
+ vm.runInContext('drawBase();drawBase()',context);assert.equal(context.regionPaths.size,1);
+ assert.deepEqual(appended.map(([id])=>id),['grid','countries','regions']);
 });
