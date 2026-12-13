@@ -253,6 +253,13 @@ def rr_inventory(slots,baseline,course_map,*,context=None):
     return inventory_field(records,tracked_ids=[s['id'] for s in baseline['slots'] if 'id' in s])
 
 
+def rr_review_context(payload):
+    description = payload.get('descriptionHtml')
+    return dict(regulation_code=payload.get('termsFileCode'),
+                programme_sha256=hashlib.sha256(description.encode('utf-8')).hexdigest()
+                if isinstance(description, str) else None)
+
+
 def extract_date(text, *, expected_year):
     matches = list(re.finditer(DATE_PATTERN, text.casefold()))
     if len(matches) != 1:
@@ -761,10 +768,7 @@ def parse_russiarunning_api(data, baseline, *, code, course_map=None, now=None):
                        else f'https://reg.russiarunning.com/file/{current_code}/{quote(filename, safe="")}/download')
             fields.append(make_field('regulation_link', current, expected, 'Ссылка на текущее положение на площадке'))
     try:
-        description=payload.get('descriptionHtml')
-        context=dict(regulation_code=payload.get('termsFileCode'),
-                     programme_sha256=hashlib.sha256(description.encode('utf-8')).hexdigest()
-                     if isinstance(description,str) else None)
+        context=rr_review_context(payload)
         fields.extend(inventory_fields(rr_inventory(russiarunning_slots(payload,dates),baseline,course_map,context=context),baseline))
         slots = russiarunning_slots(payload, dates, course_map)
         reviewed_inventory=next(f['observed'] for f in fields if f['field']=='course_inventory')
@@ -1497,12 +1501,23 @@ def parse_reviewed_regulation(data, baseline, *, document):
                                  'Сверено по списку дистанций в положении 2027 года'))
     for fact in document['facts']:
         value = fact['value']
+        measurement = fact['field'] == 'km'
+        day = fact['date'] if measurement else value[:10]
         slots = [slot for slot in baseline['slots']
-                 if type(fact.get('slot_id')) is int and slot['id']==fact['slot_id'] and slot['km'] == fact['km'] and slot.get('date', baseline['dates'][0]) == value[:10]
-                 and ('audience' not in fact or slot.get('audience', 'adult') == fact['audience'])]
-        known = f"{value[:10]} {slots[0]['time']}" if len(slots) == 1 and slots[0].get('time') else None
-        fields.append(dict(make_field(fact['field'], value, known, 'Сверено по программе положения 2027 года',
-                                      f"{fact['km']:g} км"), slot_code=fact['slot'], slot_km=fact['km'],
+                 if type(fact.get('slot_id')) is int and slot['id']==fact['slot_id']
+                 and slot['km'] in (fact['km'], fact.get('previous_km')) and slot.get('date', baseline['dates'][0]) == day
+                 and ('audience' not in fact or slot.get('audience', 'adult') == fact['audience'])
+                 and all(slot.get(key) == expected for key, expected in fact.get('identity', {}).items())]
+        slot = slots[0] if len(slots) == 1 else None
+        if (fact.get('identity') and not slot) or (measurement and not fact.get('identity')):
+            continue
+        known = None
+        if measurement:
+            known = slot['km']
+        elif slot and slot.get('time'):
+            known = f"{day} {slot['time']}"
+        fields.append(dict(make_field(fact['field'], value, known, fact.get('evidence', 'Сверено по программе положения 2027 года'),
+                                      f"{fact['km']:g} км"), slot_code=fact['slot'], slot_km=slot['km'] if slot else fact['km'],
                            slot_audience=fact.get('audience'), slot_id=fact.get('slot_id')))
         if len(slots)==1 and known is None and fact['field']=='slot_start':
             fields[-1]['decision']='candidate'
@@ -1574,6 +1589,7 @@ def configured_sources(baselines):
                partial(parse_reviewed_regulation, document=document),
                ('regulation_revision',) + (('distances_km',) if 'distances_km' in document else ())
                + (('date_range',) if 'dates' in document else ())
+               + (('km',) if any(f['field']=='km' for f in document['facts']) else ())
                + (('course_addition',) if document.get('additions') else ()), timeout=document.get('timeout',20))
         for key, document in reviewed_regulations().items() if int(key) in names
     )

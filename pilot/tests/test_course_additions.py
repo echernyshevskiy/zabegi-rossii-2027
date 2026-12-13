@@ -94,6 +94,16 @@ class CourseAdditionTests(TestCase):
         self.assertEqual(additions.proposals(37,'2027-06-21'),[])
         with self.assertRaises(ValueError):additions.verify_slot(37,self.slot,self.race,'2027-01-01')
 
+    def test_rails_trail_adds_only_the_running_ticket_and_never_a_platform_clock(self):
+        slot, document, _ = additions.proposals(179,'2026-12-13')[0]
+        self.assertEqual((slot['id'],slot['name'],slot['km'],slot['date'],slot['minAge']),
+                         (9,'Рельсы-шпалы',3,'2027-03-28',12))
+        self.assertEqual((slot['price'],slot['priceUntil']),(2000,'2026-12-31'))
+        self.assertEqual(additions.proposals(179,'2027-01-01')[0][0]['price'],3000)
+        self.assertNotIn('time',slot)
+        self.assertEqual(document['facts'],[])
+        self.assertEqual(len(document['additions']),1)
+
     def test_live_confirmation_requires_fresh_pdf_hash_current_link_and_exact_value(self):
         for kind in ['missing_pdf','download_error','wrong_hash','changed_revision','link_removed','link_changed',
                      'wrong_source_url','wrong_value','stale','duplicate','wrong_slot','wrong_race']:
