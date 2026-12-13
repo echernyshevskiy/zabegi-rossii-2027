@@ -85,6 +85,8 @@ def abroad_fields(name, code, detail, countries):
             assert field not in detail, (name, field, 'только для зарубежных стартов')
         assert currency == 'RUB', (name, 'currency', 'у российского старта цены в рублях')
         return {}
+    priced = any('price' in s or s.get('tariffs') for s in [*detail.get('slots', []), *detail.get('retiredSlots', [])])
+    assert not priced or 'currency' in detail, (name, 'currency', 'у зарубежного старта с ценами валюта указывается явно')
     offset = detail.get('utcOffset')
     assert isinstance(offset, str) and re.fullmatch(r'[+-](?:0\d|1[0-4]):(?:00|30|45)', offset), (name, 'utcOffset', offset)
     fields = {'abroad': 'near' if code in NEIGHBOURS else 'world'}

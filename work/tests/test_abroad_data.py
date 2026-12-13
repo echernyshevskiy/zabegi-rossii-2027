@@ -11,7 +11,7 @@ import unittest
 
 WORK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(WORK))
-from abroad_data import (NEIGHBOURS, abroad_fields, check_codes, flag_css, load_countries,  # noqa: E402
+from abroad_data import (NEIGHBOURS, NO_FLAG, abroad_fields, check_codes, flag_css, load_countries,  # noqa: E402
                          load_flag_codes, load_majors)
 
 COUNTRIES = load_countries(WORK/'natural-earth-countries.json')
@@ -38,7 +38,9 @@ class AbroadFieldTests(unittest.TestCase):
                        {**BERLIN, 'lottery': {'season': 2028}},
                        {**BERLIN, 'lottery': {'season': 2028, 'opens': '2027-11-12', 'closes': '2027-10-01'}},
                        {**BERLIN, 'lottery': {'season': 2028, 'opens': '2027-10-01', 'url': 'http://x'}},
-                       {**BERLIN, 'lottery': {'season': 2028, 'opens': '2027-10-01', 'extra': 1}}):
+                       {**BERLIN, 'lottery': {'season': 2028, 'opens': '2027-10-01', 'extra': 1}},
+                       # Цены без валюты на сайте выглядели бы как рубли.
+                       {'utcOffset': '+02:00', 'slots': [{'id': 1, 'km': 42.195, 'price': 215}]}):
             with self.subTest(broken=broken), self.assertRaises(AssertionError):
                 abroad_fields('Марафон', 'W-DEU', broken, COUNTRIES)
 
@@ -127,7 +129,8 @@ class AbroadBuildTests(unittest.TestCase):
                          {race['region'] for race in races.values() if 'abroad' in race})
         self.assertTrue(all(('abroad' in race) == race['region'].startswith('W-') for race in races.values()))
         self.assertEqual((world['flag'], near['flag']), ('de', 'kz'))
-        self.assertTrue(all(('flag' in race) == ('abroad' in race) for race in races.values()))
+        # Флаг у каждого зарубежного старта, кроме Абхазии и Южной Осетии (своего флага в наборе нет).
+        self.assertTrue(all(('flag' in race) == ('abroad' in race and race['region'] not in NO_FLAG) for race in races.values()))
         self.assertTrue(all(race['abroad'] == 'world' for race in races.values() if race.get('major')))
 
     def test_russia_home_view_ignores_foreign_points(self):
