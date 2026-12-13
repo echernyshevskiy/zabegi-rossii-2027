@@ -2,7 +2,8 @@
 
 Сайт считается исправным, если:
 - главная отдаёт ровно ту страницу, что собрала публикация (сверка по SHA-256) — значит выкладка дошла и не застряла в кэше;
-- все файлы оформления, кода и данных, на которые ссылаются страницы, открываются;
+- все файлы оформления, кода и данных, на которые ссылаются страницы, открываются, включая
+  контуры стран мира, которые код карты подключает при отдалении;
 - в опубликованных файлах нет имён частных лиц (организаторов-физлиц);
 - в настоящем браузере список стартов отрисовывается целиком.
 
@@ -28,6 +29,7 @@ sys.path.insert(0, str(ROOT / 'work'))
 from organizer_data import is_person, label  # noqa: E402
 
 DATA_FILES = ('races.json', 'organizer-statistics.json', 'proposal-publications.json')
+WORLD_FILE = re.compile(rb'assets/world\.[0-9a-f]+\.js')
 RACE_ITEM = re.compile(r'<(?:article|li|div)\b[^>]*\bclass="race(?:\s[^"]*)?"')
 
 
@@ -155,6 +157,16 @@ def check(base, *, index_sha=None, races=None, wait=600, render=True):
                     json.loads(content)
                 except ValueError:
                     problems.append(f'{base + page + ref}: данные повреждены (не читаются как JSON)')
+        # Контуры стран мира страница подключает из кода карты, а не ссылкой в HTML.
+        code = b''.join(content or b'' for ref, content in files.items() if ref.endswith('.js'))
+        worlds = sorted({match.decode() for match in WORLD_FILE.findall(code)})
+        if any(ref.endswith('.js') for ref in refs) and len(worlds) != 1:
+            problems.append(f'{base + page}: в коде карты не найден файл контуров мира')
+        for ref in worlds:
+            status, content = fetch(base + page + ref)
+            if status != 200 or not content.startswith(b'zabegiWorld(['):
+                problems.append(f'{base + page + ref}: ответ {status}, контуры мира не открылись или повреждены')
+            files[page + ref] = content
         files[page or 'index.html'] = body
     live_races = None
     if content := files.get('races.json'):

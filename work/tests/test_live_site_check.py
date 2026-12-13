@@ -29,7 +29,8 @@ class LiveSiteCheck(unittest.TestCase):
         self.page = b'<link href="assets/a.css"><script src="assets/a.js"></script>'
         (self.root / 'index.html').write_bytes(self.page)
         (self.root / 'assets/a.css').write_text('body{}', encoding='utf-8')
-        (self.root / 'assets/a.js').write_text('render()', encoding='utf-8')
+        (self.root / 'assets/a.js').write_text('render();const worldSource="assets/world.0a1b.js";', encoding='utf-8')
+        (self.root / 'assets/world.0a1b.js').write_text('zabegiWorld([["CAN","Канада","M0 0l1 1z"]]);', encoding='utf-8')
         (self.root / 'races.json').write_text(json.dumps({'version': 1, 'races': [{'id': 1}, {'id': 2}]}), encoding='utf-8')
         (self.root / 'organizer-statistics.json').write_text('{}', encoding='utf-8')
         (self.root / 'proposal-publications.json').write_text('{}', encoding='utf-8')
@@ -54,6 +55,15 @@ class LiveSiteCheck(unittest.TestCase):
         problems = self.run_check(races=3)
         self.assertTrue(any('assets/a.js' in p for p in problems))
         self.assertTrue(any('стартов 2, а собрано 3' in p for p in problems))
+
+    def test_world_outlines_loaded_by_the_map_code_are_checked(self):
+        world = self.root / 'assets/world.0a1b.js'
+        world.write_text('<html>Not found</html>', encoding='utf-8')
+        self.assertTrue(any('world.0a1b.js' in p and 'повреждены' in p for p in self.run_check(races=2)))
+        world.unlink()
+        self.assertTrue(any('world.0a1b.js' in p for p in self.run_check(races=2)))
+        (self.root / 'assets/a.js').write_text('render()', encoding='utf-8')
+        self.assertTrue(any('файл контуров мира' in p for p in self.run_check(races=2)))
 
     def test_private_person_surname_in_published_code_is_reported(self):
         surname = live.private_surnames()[0]

@@ -499,6 +499,9 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
   .search-panel { padding: 10px; }
   .map-section, .map-section.summary-open { grid-template-columns: minmax(0,1fr); gap: 13px; margin-top: 16px; }
   .map-top,.map-bottom { flex-wrap: wrap; padding: 8px 10px; }
+  /* Подписи источников на телефоне — мелко и в самом низу, чтобы не отвлекали от карты. */
+  .map-credit { order: 2; font-size: .68rem; opacity: .75; }
+  .map-coverage { order: 1; }
   .map-top { grid-template-columns: minmax(0,1fr) auto; gap: 6px 12px; border-bottom: 0; }
   #toggle-summary { grid-column: 2; min-height: 44px; }
   .map-top .legend { grid-column: 1/-1; grid-row: 2; }
