@@ -2147,6 +2147,43 @@
           ]
         }
       ]
+    },
+    "246": {
+      "provider": "reviewed_abroad",
+      "reviewed_on": "2026-12-13",
+      "row": "246|04-04||W-ZAF|-33.9750|18.4650|A|C|Марафон двух океанов|Кейптаун|||Ультрамарафон 56 км вокруг Капского полуострова. Полумарафон — 3 апреля.|https://www.42cal.com/races/totalsports-two-oceans-marathon|https://www.twooceansmarathon.org.za/",
+      "detail": {
+        "originalName": "Totalsports Two Oceans Marathon",
+        "utcOffset": "+02:00",
+        "slots": [
+          {
+            "km": 56,
+            "date": "2027-04-04",
+            "id": 1,
+            "legacyKeys": [
+              [
+                56,
+                ""
+              ]
+            ]
+          }
+        ]
+      },
+      "distance_ids": [
+        1
+      ],
+      "url": "https://www.42cal.com/races/totalsports-two-oceans-marathon",
+      "date_fragment": "Totalsports Two Oceans Marathon April 4, 2027",
+      "pages": [
+        {
+          "url": "https://www.42cal.com/races/totalsports-two-oceans-marathon",
+          "fragments": [
+            "Totalsports Two Oceans Marathon April 4, 2027",
+            "Ultra Marathon (56km)",
+            "Half Marathon Race Day Apr 3, 2027"
+          ]
+        }
+      ]
     }
   }
 }
