@@ -1222,6 +1222,202 @@
           ]
         }
       ]
+    },
+    "223": {
+      "provider": "reviewed_abroad",
+      "reviewed_on": "2026-12-13",
+      "row": "223|04-19||W-USA|42.2287|-71.5226|A|C|Бостонский марафон|Хопкинтон — Бостон|Boston Athletic Association||Участие — по квалификационному нормативу. Старт в Хопкинтоне, финиш на Бойлстон-стрит в Бостоне.|https://www.baa.org/races/boston-marathon/qualify/|https://www.baa.org/races/boston-marathon/",
+      "detail": {
+        "state": "closed",
+        "originalName": "Boston Marathon",
+        "currency": "USD",
+        "utcOffset": "-04:00",
+        "slots": [
+          {
+            "km": 42.195,
+            "date": "2027-04-19",
+            "id": 1,
+            "legacyKeys": [
+              [
+                42.195,
+                ""
+              ]
+            ]
+          }
+        ]
+      },
+      "distance_ids": [
+        1
+      ],
+      "url": "https://www.baa.org/races/boston-marathon/qualify/",
+      "pages": [
+        {
+          "url": "https://www.baa.org/races/boston-marathon/qualify/",
+          "fragments": [
+            "the date of the 2027 Boston Marathon (April 19, 2027)"
+          ]
+        }
+      ]
+    },
+    "224": {
+      "provider": "reviewed_abroad",
+      "reviewed_on": "2026-12-13",
+      "row": "224|04-24|04-25|W-GBR|51.4720|0.0050|A|C|Лондонский марафон|Лондон|London Marathon Events Limited||В 2027 году марафон проходит два дня, 24 и 25 апреля. Старт в Гринвиче и Блэкхите.|https://www.londonmarathonevents.co.uk/london-marathon/event-overview|https://www.londonmarathonevents.co.uk/london-marathon",
+      "detail": {
+        "state": "closed",
+        "originalName": "TCS London Marathon",
+        "currency": "GBP",
+        "utcOffset": "+01:00",
+        "slots": [
+          {
+            "km": 42.195,
+            "price": 275,
+            "id": 1,
+            "legacyKeys": [
+              [
+                42.195,
+                ""
+              ]
+            ]
+          }
+        ]
+      },
+      "distance_ids": [
+        1
+      ],
+      "url": "https://www.londonmarathonevents.co.uk/london-marathon/event-overview",
+      "pages": [
+        {
+          "url": "https://www.londonmarathonevents.co.uk/london-marathon/event-overview",
+          "fragments": [
+            "24 - 25 April 2027 Start Line: Greenwich/Blackheath"
+          ]
+        },
+        {
+          "url": "https://www.londonmarathonevents.co.uk/ballot",
+          "fragments": [
+            "International runners will need to pay the £275 international entry fee"
+          ]
+        }
+      ]
+    },
+    "225": {
+      "provider": "reviewed_abroad",
+      "reviewed_on": "2026-12-13",
+      "row": "225|05-23||W-ZAF|-33.9035|18.4111|A|C|Кейптаунский марафон|Кейптаун|||С 2027 года — восьмой мейджор. Два места старта: у стадиона и на Бич-роуд, финиш на Влей-роуд.|https://capetownmarathon.com/faq/|https://capetownmarathon.com/",
+      "detail": {
+        "state": "closed",
+        "originalName": "Sanlam Cape Town Marathon",
+        "utcOffset": "+02:00",
+        "slots": [
+          {
+            "km": 42.195,
+            "date": "2027-05-23",
+            "id": 1,
+            "legacyKeys": [
+              [
+                42.195,
+                ""
+              ]
+            ]
+          }
+        ]
+      },
+      "distance_ids": [
+        1
+      ],
+      "url": "https://capetownmarathon.com/faq/",
+      "pages": [
+        {
+          "url": "https://capetownmarathon.com/faq/",
+          "fragments": [
+            "The 42.2km Sanlam Cape Town Marathon (23 May 2027) has two starts"
+          ]
+        }
+      ]
+    },
+    "226": {
+      "provider": "reviewed_abroad",
+      "reviewed_on": "2026-12-13",
+      "row": "226|08-29||W-AUS|-33.8390|151.2070|A|C|Сиднейский марафон|Сидней|||Старт на Миллер-стрит в Северном Сиднее, финиш у Сиднейского оперного театра. Лимит 7 часов.|https://www.tcssydneymarathon.com/marathon|https://www.tcssydneymarathon.com/",
+      "detail": {
+        "state": "closed",
+        "originalName": "TCS Sydney Marathon",
+        "utcOffset": "+10:00",
+        "slots": [
+          {
+            "km": 42.195,
+            "date": "2027-08-29",
+            "time": "06:30",
+            "id": 1,
+            "legacyKeys": [
+              [
+                42.195,
+                ""
+              ]
+            ]
+          }
+        ]
+      },
+      "distance_ids": [
+        1
+      ],
+      "url": "https://www.tcssydneymarathon.com/marathon",
+      "pages": [
+        {
+          "url": "https://www.tcssydneymarathon.com/marathon",
+          "fragments": [
+            "DATE Sunday, 29 August 2027",
+            "Mass participation Start 6:30am"
+          ]
+        }
+      ]
+    },
+    "227": {
+      "provider": "reviewed_abroad",
+      "reviewed_on": "2026-12-13",
+      "row": "227|10-10||W-USA|41.8756|-87.6189|A|C|Чикагский марафон|Чикаго, Грант-парк|||Старт и финиш в Грант-парке. Старт первой волны — 7:35, профессионалов — 7:30.|https://www.chicagomarathon.com/apply/|https://www.chicagomarathon.com/",
+      "detail": {
+        "state": "closed",
+        "originalName": "Bank of America Chicago Marathon",
+        "currency": "USD",
+        "utcOffset": "-05:00",
+        "slots": [
+          {
+            "km": 42.195,
+            "date": "2027-10-10",
+            "time": "07:35",
+            "price": 260,
+            "id": 1,
+            "legacyKeys": [
+              [
+                42.195,
+                ""
+              ]
+            ]
+          }
+        ]
+      },
+      "distance_ids": [
+        1
+      ],
+      "url": "https://www.chicagomarathon.com/apply/",
+      "pages": [
+        {
+          "url": "https://www.chicagomarathon.com/apply/",
+          "fragments": [
+            "will take place on Sunday, October 10, 2027.",
+            "Non-U.S. residents, non-charity: $260 (USD)"
+          ]
+        },
+        {
+          "url": "https://www.chicagomarathon.com/event-info/participant-information/",
+          "fragments": [
+            "SUNDAY, OCTOBER 10, 2027 Bank of America Chicago Marathon Grant Park",
+            "Wave 1 Start: 7:35 a.m."
+          ]
+        }
+      ]
     }
   }
 }
