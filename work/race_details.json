@@ -17357,5 +17357,46 @@
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOETUShINOMARAFON"
     }
+  },
+  "Токийский марафон": {
+    "state": "closed",
+    "originalName": "Tokyo Marathon",
+    "currency": "USD",
+    "utcOffset": "+09:00",
+    "slots": [
+      {
+        "km": 42.195,
+        "date": "2027-03-07",
+        "time": "09:10",
+        "price": 230,
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  "Берлинский марафон": {
+    "state": "closed",
+    "originalName": "GENERALI BERLIN-MARATHON",
+    "currency": "EUR",
+    "utcOffset": "+02:00",
+    "slots": [
+      {
+        "km": 42.195,
+        "date": "2027-09-26",
+        "price": 215,
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      }
+    ]
   }
 }
