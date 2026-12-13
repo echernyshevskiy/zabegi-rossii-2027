@@ -1,12 +1,41 @@
 """Keep source course identities and review changes without deleting catalogue IDs."""
 
 from copy import deepcopy
+import re
 
 from pilot.check_sources import make_field, configured_sources
 from pilot.review_queue import classify_field, fingerprint, safe_link, table_cell
 from pilot.field_freshness import timestamp
 from pilot.course_matching import REVIEW_IDENTITY, validated, compare, catalogue_gaps
 from pilot.course_reconciliation import accepted_measurements
+
+
+SHIRT_OPTION = re.compile(r'\s*\+\s*(?:\d+\s+)?футболк[аиуы]\s*$', re.I)
+TEAM_SIZE = re.compile(r'\b(\d+\s+)человека?\b', re.I)
+OTHER_DISCIPLINES = {'каникросс', 'рогейн', 'ориентирование'}
+
+
+def catalogue_options(records):
+    """Keep purchase variants in the inventory but count only running courses in its gaps."""
+    def identity(row, name):
+        name = TEAM_SIZE.sub(r'\1человек', ' '.join(name.casefold().split()))
+        return name, row['km'], row.get('date'), row['relay'], row['audience']
+
+    plain = {}
+    for row in records:
+        if not row.get('mapping_changed') and not SHIRT_OPTION.search(row['name']):
+            key = identity(row, row['name'])
+            plain[key] = plain.get(key, 0) + 1
+
+    def counts(row):
+        if row.get('catalog_id') is not None or row.get('mapping_changed'):
+            return True
+        name = SHIRT_OPTION.sub('', row['name'])
+        if plain.get(identity(row, name)) == 1 and name != row['name']:
+            return False
+        return name.strip().casefold() not in OTHER_DISCIPLINES
+
+    return [row for row in records if counts(row)]
 
 
 def compare_reviewed_reference(reference, records):
@@ -78,7 +107,8 @@ def update_inventory(report,baselines,previous,decisions):
             records = bind_inventory(dict(observed=records), admission, admitted=True)['observed']
             comparison_reference = bind_inventory(dict(observed=reference), admission, admitted=True)['observed']
         records=bind_inventory(dict(observed=records),race)['observed']
-        gap=catalogue_gaps(records,race,scope,rows[0].get('tracked_ids',[]))
+        gap_records=catalogue_options(records) if key.startswith(('russiarunning-', 'new-race-')) and scope=='running_courses' else records
+        gap=catalogue_gaps(gap_records,race,scope,rows[0].get('tracked_ids',[]))
         signature=fingerprint([{k:s.get(k) for k in ('id','name','km','date','audience','disciplineCode')} for s in race['slots']])
         if original and original.get('dismissed_catalog')==signature and original.get('dismissed_source')==fingerprint(records):
             gap={}
