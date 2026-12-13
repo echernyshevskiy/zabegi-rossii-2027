@@ -152,7 +152,7 @@ def classify_field(field, race_id):
 def raw_discoveries(report, baselines):
     dismissed = {(item['date'], event_url_key(item['link'])) for item in SOURCE_REGISTRY['discovery_dismissed']}
     for result in report['sources']:
-        if result['source'] not in DISCOVERY_SOURCES or 'error' in result:
+        if (result['source'] not in DISCOVERY_SOURCES and not result['source'].startswith('lottery-')) or 'error' in result:
             continue
         for field in result.get('fields', ()):
             if field['field'] == 'season_announcement' and field['observed'].get('announced'):
@@ -162,7 +162,7 @@ def raw_discoveries(report, baselines):
                     'category': 'announcement', 'race_id': None, 'race': announcement['organizer'],
                     'start': '', 'field': 'season_announcement', 'subject': 'event', 'current': None,
                     'observations': [dict(source=result['source'], url=announcement['url'],
-                                          value=f"Анонсирован сезон {announcement['season']}", rank=2,
+                                          value=announcement.get('note') or f"Анонсирован сезон {announcement['season']}", rank=2,
                                           evidence=field['evidence'], checked_at=result['checked_at'])],
                 }
             if field['field'] != 'race_lead':

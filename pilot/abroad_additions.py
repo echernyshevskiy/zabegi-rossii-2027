@@ -4,7 +4,12 @@
 добавляют вручную с профилем в race_additions.json: точная строка и карточка плюс
 фрагменты официальных страниц (дата, цена, время), которые проверка находит заново.
 Ежедневная сверка ищет только date_fragment — часть фрагмента первой страницы с датой.
+
+Лотерея следующего сезона: в профиле `lottery_watch` — страница, шаблон блока о лотерее
+и его текущий текст. Блок изменился или пропал — находка «Анонсы организаторов»; карточку
+и профиль обновляют владелец с Claude.
 """
+import re
 from urllib.request import Request, urlopen
 
 from bs4 import BeautifulSoup
@@ -32,6 +37,22 @@ def check_profile(profile):
     if (not isinstance(date, str) or '2027' not in date or len(date.strip()) < 8
             or not any(date in f for f in pages[0]['fragments'])):
         raise ValueError('date_fragment — часть сверенного фрагмента первой страницы с датой 2027 года')
+    if 'lottery_watch' in profile:
+        check_lottery_watch(profile['lottery_watch'])
+
+
+def check_lottery_watch(watch):
+    if (set(watch) != {'season', 'url', 'pattern', 'current'} or type(watch['season']) is not int
+            or watch['season'] < 2028 or not str(watch['url']).startswith('https://')):
+        raise ValueError('lottery_watch: сезон, страница https, шаблон и текущий текст блока о лотерее')
+    if not isinstance(watch['current'], str) or re.fullmatch(watch['pattern'], watch['current']) is None:
+        raise ValueError('lottery_watch: текущий текст блока о лотерее не подходит под шаблон')
+
+
+def lottery_block(text, watch):
+    """Первый блок о лотерее на странице или None."""
+    found = re.search(watch['pattern'], text)
+    return found and found.group(0)
 
 
 def page_text(html):
@@ -57,6 +78,23 @@ def daily_proof(text, profile):
     if profile['date_fragment'] not in text:
         raise ValueError(MISSING_DATE + profile['date_fragment'])
     return profile['date_fragment']
+
+
+def parse_lottery_watch(data, baseline, *, race, watch):
+    """Находка, когда блок о лотерее на официальной странице изменился или пропал.
+
+    Пока текст блока прежний — лотерея следующего сезона не объявлена. Новые даты не
+    переносятся в каталог автоматически: их сверяют владелец с Claude.
+    """
+    block = lottery_block(page_text(data), watch)
+    changed = block != watch['current']
+    note = (f"Лотерея {watch['season']}: блок о лотерее без изменений" if not changed
+            else f"Лотерея {watch['season']}: блок о лотерее на официальной странице изменился" if block
+            else f"Лотерея {watch['season']}: прежний блок о лотерее пропал со страницы")
+    from pilot.check_sources import make_field
+    return [make_field('season_announcement', {'announced': changed, 'organizer': race, 'season': watch['season'],
+                                              'url': watch['url'], 'note': note},
+                       None, block or 'Блок о лотерее не найден')]
 
 
 def request(url):

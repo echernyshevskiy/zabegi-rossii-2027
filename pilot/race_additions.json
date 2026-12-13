@@ -1181,7 +1181,13 @@
             "7 hours(Start: 9:10 a.m. / Finish: 4:10 p.m.)"
           ]
         }
-      ]
+      ],
+      "lottery_watch": {
+        "season": 2028,
+        "url": "https://www.marathon.tokyo/en/participants/guideline/",
+        "pattern": "\\(2\\) Application period: .{0,200}?, \\d{4} \\(JST\\)",
+        "current": "(2) Application period: 2-1) ONE TOKYO Premium Member Entry (Domestic) - From 11:00 a.m. on July 31(Fri.) until 5:00 p.m. on August 13(Thu.), 2026 (JST)"
+      }
     },
     "222": {
       "provider": "reviewed_abroad",
@@ -1225,7 +1231,13 @@
             "Participation fee 215 €"
           ]
         }
-      ]
+      ],
+      "lottery_watch": {
+        "season": 2028,
+        "url": "https://www.generali-berlin-marathon.com/en/registration/run",
+        "pattern": "Registration period for the lottery: .{0,120}?results: [A-Z][a-z]+ \\d{1,2}, \\d{4}",
+        "current": "Registration period for the lottery: October 1, 2026 to November 12, 2026 Announcement of lottery results: December 3, 2026"
+      }
     },
     "223": {
       "provider": "reviewed_abroad",
@@ -1305,7 +1317,13 @@
             "International runners will need to pay the £275 international entry fee"
           ]
         }
-      ]
+      ],
+      "lottery_watch": {
+        "season": 2028,
+        "url": "https://www.londonmarathonevents.co.uk/ballot",
+        "pattern": "The ballot for the \\d{4}[^!]{0,60}!",
+        "current": "The ballot for the 2027 Double TCS London Marathon has been drawn!"
+      }
     },
     "225": {
       "provider": "reviewed_abroad",
@@ -1341,7 +1359,13 @@
             "The 42.2km Sanlam Cape Town Marathon (23 May 2027) has two starts"
           ]
         }
-      ]
+      ],
+      "lottery_watch": {
+        "season": 2028,
+        "url": "https://capetownmarathon.com/",
+        "pattern": "\\d{4} BALLOT [A-Z]+",
+        "current": "2027 BALLOT CLOSED"
+      }
     },
     "226": {
       "provider": "reviewed_abroad",
@@ -1379,7 +1403,13 @@
             "Mass participation Start 6:30am"
           ]
         }
-      ]
+      ],
+      "lottery_watch": {
+        "season": 2028,
+        "url": "https://www.tcssydneymarathon.com/marathon",
+        "pattern": "\\d{4} BALLOT ENTRY",
+        "current": "2027 BALLOT ENTRY"
+      }
     },
     "227": {
       "provider": "reviewed_abroad",
@@ -1426,7 +1456,13 @@
             "Wave 1 Start: 7:35 a.m."
           ]
         }
-      ]
+      ],
+      "lottery_watch": {
+        "season": 2028,
+        "url": "https://www.chicagomarathon.com/apply/",
+        "pattern": "The application window for the \\d{4} Bank of America Chicago Marathon is \\w+",
+        "current": "The application window for the 2027 Bank of America Chicago Marathon is closed"
+      }
     },
     "228": {
       "provider": "reviewed_abroad",
@@ -1776,7 +1812,13 @@
             "START - 7:35 AM PDT"
           ]
         }
-      ]
+      ],
+      "lottery_watch": {
+        "season": 2028,
+        "url": "https://www.bigsurmarathon.org/races/marathon/",
+        "pattern": "Key Registration Dates for the \\d{4} Race",
+        "current": "Key Registration Dates for the 2027 Race"
+      }
     },
     "233": {
       "provider": "reviewed_abroad",

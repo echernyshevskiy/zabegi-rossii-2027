@@ -4,7 +4,7 @@ from unittest.mock import patch
 import json
 import unittest
 
-from pilot.abroad_additions import check_profile
+from pilot.abroad_additions import check_lottery_watch, check_profile, parse_lottery_watch
 from pilot.abroad_date_alerts import update as date_alerts
 from pilot.race_additions import confirm, definitions, parse_announcement, prepare, profiles, verify_structure
 from pilot.validate_draft_courses import catalogue
@@ -150,7 +150,7 @@ class AbroadAdditionTests(unittest.TestCase):
         ids = {r['id'] for r in baselines.values()}
         expected = {'announcement-' + rid for rid in profiles() if int(rid) in ids}
         self.assertGreater(len(expected), len(self.abroad))
-        self.assertEqual({s.key for s in definitions(baselines)}, expected)
+        self.assertEqual({s.key for s in definitions(baselines) if s.key.startswith('announcement-')}, expected)
 
     def test_profile_never_checks_a_start_with_the_same_number_and_another_name(self):
         rid, profile = next(iter(self.abroad.items()))
@@ -163,6 +163,69 @@ class AbroadAdditionTests(unittest.TestCase):
                               since='2026-12-13', race=name)}
         self.assertIn(rid, date_alerts({'input': 'saved'}, own, self.abroad, previous))
         self.assertEqual(date_alerts({'input': 'saved'}, other, self.abroad, previous), {})
+
+
+class LotteryWatchTests(unittest.TestCase):
+    """Лотерея следующего сезона: находка, когда блок о лотерее изменился или пропал."""
+
+    def setUp(self):
+        self.watched = {rid: p for rid, p in profiles().items()
+                        if p.get('provider') == 'reviewed_abroad' and 'lottery_watch' in p}
+
+    def test_watched_profiles_and_broken_settings(self):
+        self.assertGreaterEqual(len(self.watched), 5)
+        for profile in self.watched.values():
+            check_lottery_watch(profile['lottery_watch'])
+        watch = next(iter(self.watched.values()))['lottery_watch']
+        for change in (lambda w: w.update(current='Совсем другой текст'), lambda w: w.update(season=2027),
+                       lambda w: w.update(url='http://example.org/'), lambda w: w.update(extra=1),
+                       lambda w: w.pop('current')):
+            broken = deepcopy(watch)
+            change(broken)
+            with self.assertRaises(ValueError):
+                check_lottery_watch(broken)
+
+    def observe(self, watch, *texts):
+        field, = parse_lottery_watch(page(*texts), None, race='Старт', watch=watch)
+        self.assertEqual(field['field'], 'season_announcement')
+        return field['observed']
+
+    def test_same_block_is_quiet_changed_or_missing_block_is_a_finding(self):
+        for rid, profile in self.watched.items():
+            with self.subTest(rid=rid):
+                watch = profile['lottery_watch']
+                quiet = self.observe(watch, 'Шапка сайта', watch['current'], 'Подвал')
+                self.assertFalse(quiet['announced'])
+                self.assertIn('без изменений', quiet['note'])
+                # Тот же блок, но с новым годом (так выглядит объявление лотереи следующего сезона).
+                changed = watch['current'].replace('2027', '2028').replace('2026', '2027')
+                self.assertNotEqual(changed, watch['current'])
+                found = self.observe(watch, changed)
+                self.assertTrue(found['announced'])
+                self.assertIn('изменился', found['note'])
+                self.assertEqual((found['season'], found['url']), (2028, watch['url']))
+                missing = self.observe(watch, 'Страницу переписали')
+                self.assertTrue(missing['announced'])
+                self.assertIn('пропал', missing['note'])
+
+    def test_lottery_sources_go_to_announcements_queue(self):
+        from pilot.review_queue import raw_discoveries
+        rid, profile = next(iter(self.watched.items()))
+        name = profile['row'].split('|')[8]
+        sources = {s.key: s for s in definitions({name: {'id': int(rid)}})}
+        self.assertIn('lottery-' + rid, sources)
+        self.assertNotIn('lottery-' + rid, [s.key for s in definitions({'Чужой забег': {'id': int(rid)}})])
+        source = sources['lottery-' + rid]
+        watch = profile['lottery_watch']
+        result = dict(source=source.key, url=source.url, checked_at='2027-10-01T06:00:00+00:00',
+                      fields=source.parse(page(watch['current'].replace('2026', '2027').replace('2027 ', '2028 ')), None))
+        items = list(raw_discoveries(dict(sources=[result]), {}))
+        self.assertEqual(len(items), 1)
+        key, item = items[0]
+        self.assertEqual((key, item['category'], item['race']), (f'announcement:lottery-{rid}:2028', 'announcement', name))
+        self.assertIn('Лотерея 2028', item['observations'][0]['value'])
+        quiet = dict(result, fields=source.parse(page(watch['current']), None))
+        self.assertEqual(list(raw_discoveries(dict(sources=[quiet]), {})), [])
 
 
 if __name__ == '__main__':
