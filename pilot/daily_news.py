@@ -179,6 +179,8 @@ def render(snapshot,question_rows,repo,detail_limit=15):
         lines += [change_line(r).replace('- ','- ⚠ Резкое изменение цены: ',1) for r in prices[:detail_limit]]
         if len(prices)>detail_limit:lines += [f'- Остальные резкие изменения: {len(prices)-detail_limit}. [Полный список]({full}).']
         lines += ['']
+    from pilot.abroad_date_alerts import render as render_abroad_date_alerts
+    lines.extend(render_abroad_date_alerts(snapshot.get('abroad_date_alerts', {})))
     if question_rows or conflicts:
         lines += ['**Вопросы**','']
         for c in conflicts:

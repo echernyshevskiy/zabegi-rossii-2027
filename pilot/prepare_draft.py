@@ -258,6 +258,10 @@ def main():
     before_inventory=json.loads(args.previous_inventory.read_text(encoding='utf-8')) if args.previous_inventory.exists() else {}
     inventory=update_inventory(report,baselines,before_inventory,decisions)
     queue, fresh = update_queue(report, baselines, previous, decisions)
+    from pilot.abroad_date_alerts import update as update_abroad_date_alerts
+    from pilot.race_additions import profiles as addition_profiles
+    queue['abroad_date_alerts'] = update_abroad_date_alerts(
+        report, baselines, addition_profiles(), previous.get('abroad_date_alerts', {}))
     from pilot.executor_review import route_queue
     route_queue(queue,report,baselines)
     from pilot.executor_review import render as render_executor
