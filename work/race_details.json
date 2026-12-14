@@ -8310,7 +8310,9 @@
             6.706,
             "Backyard Ultra · круг 6,706 км"
           ]
-        ]
+        ],
+        "price": 7000,
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=ce2465a1-085f-45ba-919f-6723557ce282"
       },
       {
         "km": 6.706,
@@ -8324,7 +8326,9 @@
             6.706,
             "Дневной спутник · 6,706 км"
           ]
-        ]
+        ],
+        "price": 3000,
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=ce2465a1-085f-45ba-919f-6723557ce282"
       },
       {
         "km": 10,
@@ -8338,7 +8342,9 @@
             10,
             "Ночной забег · 10 км"
           ]
-        ]
+        ],
+        "price": 3000,
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=ce2465a1-085f-45ba-919f-6723557ce282"
       }
     ],
     "trailTerrain": {
