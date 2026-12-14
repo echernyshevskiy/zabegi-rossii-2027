@@ -476,6 +476,12 @@ def update_queue(report, baselines, previous, decisions):
     revisions = document_revisions(report, configured, previous.get('document_revisions', {}))
     verified = {int(key) for key, document in reviewed_regulations().items() if revisions.get(key) == document['sha256']}
     groups = review_entries(report, baselines, configured, verified, entries, decisions)
+    from pilot.scope_policy import entry_out_of_scope, RESOLVED_BY
+    # Отключённые решением владельца вопросы не создаются, прежние открытые закрываются.
+    groups = {key: item for key, item in groups.items() if not entry_out_of_scope(item, baselines)}
+    for key, item in list(entries.items()):
+        if item.get('status') == 'pending' and key not in decisions and entry_out_of_scope(item, baselines):
+            entries[key] = dict(item, status='resolved', resolved_by=RESOLVED_BY)
     fresh = set()
     checked_prices = set()
     unavailable = {result['source'] for result in observations(report) if 'error' in result}

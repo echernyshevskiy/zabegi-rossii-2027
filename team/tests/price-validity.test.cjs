@@ -10,7 +10,7 @@ function context(now) {
     append(...items){this.children.push(...items);},setAttribute(key,value){this.attrs[key]=value;}});
   const ctx=vm.createContext({registrationNow:new Date(now),nf:new Intl.NumberFormat('ru-RU'),
     make,dateLabel:date=>date,link:(url,text)=>make('a',{href:url},text)});
-  vm.runInContext(['showPrice','priceValidity','priceUntilLabel','priceElement'].map(script).join('\n'),ctx);
+  vm.runInContext(['showPrice','priceValidity','priceElement'].map(script).join('\n'),ctx);
   return ctx;
 }
 function text(node) {return typeof node==='string'?node:(node.children||[]).map(text).join(' ');}
@@ -25,16 +25,16 @@ test('цена действует включительно до конца ук�
   assert.equal(ctx.priceValidity({price:0,priceUntil:'2026-12-06'}).expired,true);
 });
 
-test('после срока реальный компонент сохраняет цену и срок текстом, показывает предупреждение, ссылок нет',()=>{
+test('показывается только текущая цена; после срока — предупреждение, срок и ссылки не выводятся',()=>{
   const ctx=context('2027-02-01T08:00:00Z');
   const component=ctx.priceElement({price:4700,priceUntil:'2027-01-31',priceSource:'https://example.org/prices'});
   assert.match(text(component),/4\s*700 ₽/);
   assert.match(text(component),/Цена могла измениться, проверьте у организатора/);
-  assert.match(text(component),/По 2027-01-31 включительно/);
+  assert.doesNotMatch(text(component),/включительно/);
   // В карточке остаётся только ссылка на сайт забега в названии.
   assert.equal(component.children.some(n=>n?.tag==='a'),false);
   const current=context('2027-01-31T08:00:00Z').priceElement({price:4700,priceUntil:'2027-01-31'});
-  assert.doesNotMatch(text(current),/Цена могла измениться/);
+  assert.doesNotMatch(text(current),/Цена могла измениться|включительно/);
 });
 
 test('открытая страница обновляет предупреждение в полночь без изменения регистрации',()=>{

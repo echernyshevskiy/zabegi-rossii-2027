@@ -11,6 +11,7 @@ from pilot.check_sources import (
     russiarunning_lineup_change, russiarunning_slots, reviewed_regulations,
 )
 from pilot.review_queue import service_time_reason, update_queue
+from pilot.scope_policy import legacy_scope
 
 
 class Review23Tests(unittest.TestCase):
@@ -60,6 +61,7 @@ class Review23Tests(unittest.TestCase):
             self.assertNotEqual(parse_myrace(text, race, event=event)[0]['decision'], 'review')
         self.assertEqual(parse_myrace(sample.replace('24 апреля 2027', '24 апреля 2026'), race, event=event)[0]['decision'], 'review')
 
+    @legacy_scope()  # проверка сохранённого, но выключенного правилом 14.12.2026 поведения
     def test_service_time_exclusion_requires_the_exact_verified_document_and_value(self):
         sources = {s.key: s for s in configured_sources(self.baselines)}
         for rid, code, km, old, observed in [
@@ -91,6 +93,7 @@ class Review23Tests(unittest.TestCase):
             after, _ = update_queue(dict(sources=[platform, changed]), self.baselines, before, {})
             self.assertEqual(after['entries'][key]['status'], 'pending')
 
+    @legacy_scope()  # проверка сохранённого, но выключенного правилом 14.12.2026 поведения
     def test_four_original_questions_resolve_on_saved_fresh_observations_without_owner_decisions(self):
         fixture = json.loads(gzip.decompress(
             (Path(__file__).parent/'fixtures/review23-replay.json.gz').read_bytes()))

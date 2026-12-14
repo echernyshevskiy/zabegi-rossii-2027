@@ -451,22 +451,13 @@ function priceValidity(option,now=registrationNow) {
   const expired=option?.price!==undefined&&Boolean(until)&&today>until;
   return {until,expired,warning:expired?'Цена могла измениться, проверьте у организатора':''};
 }
-function priceUntilLabel(option) {
-  return make('span',{class:'price-validity'},'По '+dateLabel(option.priceUntil,true)+' включительно');
-}
-// Если у всех цен один и тот же срок и источник, пишем его один раз над таблицей, а не под каждой ценой.
-function sharedPriceUntil(slots) {
-  const priced=slots.filter(option=>option.price!==undefined&&option.price!==null);
-  if (priced.length<2||priced.some(option=>!option.priceUntil||priceValidity(option).expired)) return null;
-  const first=priced[0];
-  return priced.every(option=>option.priceUntil===first.priceUntil&&(option.priceSource||'')===(first.priceSource||''))?first:null;
-}
-function priceElement(option,sharedUntil=false) {
+// Показываем только текущую цену: срок ступени и будущие повышения не отслеживаются (решение 14.12.2026).
+// Если в данных остался истёкший срок, предупреждаем, что цена могла измениться.
+function priceElement(option) {
   const wrapper=make('span',{class:'price-value'},showPrice(option.price,option.currency));
   // Рубли у иностранной цены — справочно, по курсу ЦБ на день сборки (дата — над таблицей).
   if (option.priceRub!==undefined) wrapper.append(make('span',{class:'price-rub'},'≈ '+nf.format(option.priceRub)+' ₽'));
   const status=priceValidity(option);
-  if (status.until&&!sharedUntil) wrapper.append(priceUntilLabel(option));
   if (status.warning) wrapper.append(make('span',{class:'price-validity price-warning'},status.warning));
   return wrapper;
 }
@@ -546,7 +537,6 @@ function courseDetails(race,slots) {
   const body=make('tbody',{role:'rowgroup'});
   const otherId='course-remaining-'+race.id;
   const other=canCollapse?make('tbody',{role:'rowgroup',id:otherId,hidden:''}):null;
-  const shared=sharedPriceUntil(slots);
   // Одинаковые строки (детские 500 м для мальчиков и для девочек) показываем одной.
   // Если отметка «Купил слот» стоит на повторе — строку оставляем, чтобы отметка не пропала.
   const seen=new Set(),bought=new Set(boughtOptions(race).map(optionKey));
@@ -571,7 +561,7 @@ function courseDetails(race,slots) {
     for (const [title,format] of metrics) {
       const value=format(option);
       const cell=make('td',{role:'cell',class:'course-metric'+(value?'':' is-empty')});
-      if (value) cell.append(title==='Взнос'?priceElement(option,Boolean(shared)):value);
+      if (value) cell.append(title==='Взнос'?priceElement(option):value);
       else cell.append(make('span',{class:'sr-only'},title+': нет данных'));
       row.append(cell);
     }
@@ -659,8 +649,6 @@ function racePlanning(race,slots) {
     const timeZone=!race.abroad&&raceOffset(race)==='+03:00'?'мск':'по местному времени';
     terms.push('приём заявок до '+dateLabel(info.deadline)+(info.deadlineTime?', '+info.deadlineTime+' '+timeZone:''));
   }
-  const shared=sharedPriceUntil(slots);
-  if (shared) terms.push('цены действуют '+priceUntilLabel(shared).textContent.replace(/^По /,'по '));
   for (const term of terms.filter(Boolean)) {
     if (registration.childNodes.length) registration.append(' · ');
     registration.append(registration.childNodes.length?term:term[0].toLocaleUpperCase('ru')+term.slice(1));

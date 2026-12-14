@@ -94,6 +94,8 @@ def normalize(report,races,registry,documents=None,*,include_confirmed=False):
                 inventory.append((result,race,f));continue
             if field not in FIELDS-{'course_addition','source_notes'}:continue
             sid,slot=bind(f,race,result)
+            from pilot.scope_policy import field_out_of_scope
+            if field_out_of_scope(field,slot):continue
             if field in {'registration','date_range','cancellation'}:sid=None
             key=json.dumps([race['id'],field,sid]) if sid is not None or field in {'registration','date_range','cancellation'} else json.dumps([race['id'],field,'unbound',f.get('slot_km'),f.get('subject')])
             old=(slot.get({'price_rub':'price','price_until':'priceUntil','time_limit_min':'limit'}.get(field,'')) if slot else f.get('baseline'))
@@ -120,7 +122,8 @@ def normalize(report,races,registry,documents=None,*,include_confirmed=False):
                 start=race['dates'][0],end=race['dates'][1],slot_id=sid,binding_verified=slot is not None,
                 subject=f.get('subject','event'),old=old,evidence=[]))
             group['evidence'].append(proof)
-            if field=='price_rub' and sid is not None and rank in (1,2) and (f.get('valid_from') or f.get('valid_through')):
+            from pilot.scope_policy import PRICE_LADDER_FIELDS
+            if 'tariff_schedule' not in PRICE_LADDER_FIELDS and field=='price_rub' and sid is not None and rank in (1,2) and (f.get('valid_from') or f.get('valid_through')):
                 schedule_key=json.dumps([race['id'],'tariff_schedule',sid])
                 period=dict(price=f['observed'],url=result['url'])
                 if f.get('valid_from'):period['from']=f['valid_from']
