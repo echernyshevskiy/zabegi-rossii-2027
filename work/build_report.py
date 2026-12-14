@@ -17,6 +17,7 @@ from distance_data import validate_distances, previous_registry, race_catalog
 from team_config import load_team_config
 from web_assets import split_web_assets
 from price_data import validate_price_dates
+from race_description import check_description
 from abroad_data import abroad_fields, check_codes, flag_css, load_countries, load_flag_codes, load_majors
 from font_coverage import validate_font
 from freshness_data import load_freshness,project_freshness
@@ -303,6 +304,10 @@ with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
                 assert kind == 'T' and terrain.get('kind') in terrain_kinds, (name, terrain)
                 assert terrain['source'].startswith('https://'), (name, terrain)
                 record['kind'] = terrain_kinds[terrain['kind']]
+            if 'description' in detail:
+                check_description(name, detail)
+            else:
+                assert 'descriptionSource' not in detail, (name, 'descriptionSource без описания')
             if 'distanceRangeKm' in detail:
                 distance_range = detail['distanceRangeKm']
                 assert isinstance(distance_range, list) and len(distance_range) == 2, (name, distance_range)
