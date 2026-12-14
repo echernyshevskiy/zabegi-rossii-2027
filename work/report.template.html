@@ -639,6 +639,9 @@ function drawMarkers() {
   const ratio=map.getScreenCTM()?.a||.8;
   const radius=5.2/ratio, hitRadius=(coarseMap.matches?22:13)/ratio;
   const cluster=hitRadius*2;
+  // Точки забегов не меняют размер на экране, а флажки с логотипом при приближении
+  // немного растут: до полутора раз к самому крупному масштабу.
+  const flagScale=1.15*Math.min(1.3,1+.08*Math.log2(Math.max(1,homeView[2]/view.w)));
   const key=mapStop?.dataset.mapKey;
   const restoreFocus=markers.contains(document.activeElement);
   const points=[];
@@ -663,13 +666,13 @@ function drawMarkers() {
     const active=items.some(race=>selected.includes(race.id));
     const marker=svg('g',{class:'marker '+category+(approximate===items.length?' area':'')+(active?' chosen':''),role:'button',tabindex:-1,'data-map-key':'race-'+items[0].id,'aria-label':title,'aria-pressed':active,transform:'translate('+x+' '+y+')'});
     marker.append(svg('title',{},title),svg('circle',{r:hitRadius,fill:'transparent'}),
-      svg('circle',{r:(grouped?1.85:team?1.6:1)*radius,class:'mark'}));
+      svg('circle',{r:1.6*radius,class:'mark'}));
     if (grouped) marker.append(svg('text',{'text-anchor':'middle','dominant-baseline':'central','font-size':(items.length>9?8.5:9.5)/ratio},String(items.length)));
     if (team) {
       const badge=svg('g',{class:'map-team-mark','aria-hidden':'true',
-        transform:grouped?'translate('+1.56*radius+' '+(-1.4*radius)+')':'translate(0 0)'});
+        transform:(grouped?'translate('+(.9+flagScale)*radius+' '+(-(.6+flagScale)*radius)+')':'translate(0 0)')+' scale('+flagScale+')'});
       if (teamConfig) {
-        badge.append(svg('rect',{x:-radius,y:-radius,width:3.5*radius,height:2*radius,rx:radius,fill:'var(--trail)',stroke:'var(--white)','stroke-width':.8/ratio}));
+        badge.append(svg('rect',{x:-radius,y:-radius,width:3.5*radius,height:2*radius,rx:radius,fill:'var(--ink)'}));
         badge.append(svg('use',{href:'#territory-mark',x:-.7*radius,y:-.8*radius,width:1.05*radius,height:1.6*radius}),
           svg('text',{x:1.4*radius,'text-anchor':'middle','dominant-baseline':'central','font-size':8.5/ratio},String(teamCount)));
       } else {
@@ -680,7 +683,7 @@ function drawMarkers() {
     }
     if (support) {
       const offsetY=(team&&!grouped?-4.8:-3)*radius;
-      const badge=svg('g',{class:'map-support-mark','aria-hidden':'true',transform:'translate('+(-2.8*radius)+' '+offsetY+')'});
+      const badge=svg('g',{class:'map-support-mark','aria-hidden':'true',transform:'translate('+(-2.8*radius*flagScale)+' '+offsetY*flagScale+') scale('+flagScale+')'});
       badge.append(svg('rect',{width:3.6*radius,height:3.6*radius,rx:.7*radius,fill:'var(--white)'}),
         svg('use',{href:'#territory-mark',x:.8*radius,y:.3*radius,width:2*radius,height:3*radius}));
       marker.append(badge);
