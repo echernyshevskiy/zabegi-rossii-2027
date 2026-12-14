@@ -126,9 +126,9 @@ function drawMonthGrid(list) {
   get('month-next').disabled=calendarMonth===12;
   const empty=get('month-view-empty');
   empty.hidden=Boolean(list.length);
-  empty.textContent=(!races.some(race=>inMonth(race,calendarMonth))&&'Старты в этом месяце ещё собираем.')||
+  empty.textContent=Typography.text((!races.some(race=>inMonth(race,calendarMonth))&&'Старты в этом месяце ещё собираем.')||
     (!matchingWithoutMonth.length&&filterEmptyMessage())||
-    'В этом месяце нет забегов по выбранным фильтрам.';
+    'В этом месяце нет забегов по выбранным фильтрам.');
   get('month-view-hint').hidden=!list.length||Boolean(agendaDay);
   const rows=[];
   for (const week of weeks) {
@@ -169,9 +169,9 @@ function drawCatalog() {
   get('month-agenda').hidden=!agendaOpen;
   if (agendaOpen) get('month-agenda-heading').textContent=dayLabel(agendaDay);
   get('catalog-rows').hidden=monthly&&!agendaOpen;
-  get('result-count').textContent=agendaOpen?dayLabel(agendaDay)+' · '+raceCount(rows.length):
+  get('result-count').textContent=Typography.text(agendaOpen?dayLabel(agendaDay)+' · '+raceCount(rows.length):
     monthly?raceCount(scope.length)+' '+monthLocations[calendarMonth-1]:
-    'Показано '+scope.length+' из '+races.length;
+    'Показано '+scope.length+' из '+races.length);
   const content=catalogMode==='map'?[]:rows.map(raceRow);
   // The shared empty state and recovery actions live above all three views.
   get('races').replaceChildren(...content);

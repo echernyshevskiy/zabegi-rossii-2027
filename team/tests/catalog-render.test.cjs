@@ -3,10 +3,13 @@ const assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const read=name=>fs.readFileSync(path.join(__dirname,'../../work',name),'utf8');
 const source=read('month_calendar.js'),html=read('report.template.html');
+const typographyContext=vm.createContext({});
+vm.runInContext(read('typography.js')+';globalThis.T=Typography',typographyContext);
+const Typography=typographyContext.T;
 function fixture(){
  const elements=new Map(),calls=[];
  const get=id=>{if(!elements.has(id))elements.set(id,{hidden:false,dataset:{},textContent:'',setAttribute(){},replaceChildren(...rows){this.rows=rows;}});return elements.get(id);};
- const context=vm.createContext({get,calls,
+ const context=vm.createContext({get,calls,Typography,
   drawMonths(){calls.push('months');},drawMap(){assert.equal(get('catalog-map').hidden,false);calls.push('map');},
   drawMonthGrid(){calls.push('grid');},drawMonthMatches(){return false;},drawFilterResults(){},
   raceRow:race=>{calls.push('row:'+race.id);return race;},dayLabel:d=>d,raceCount:n=>String(n),

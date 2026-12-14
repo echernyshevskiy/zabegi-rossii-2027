@@ -207,6 +207,7 @@ __CONTACT_FORM__
 
 'use strict';
 __CATALOG_HELPERS_JS__
+__TYPOGRAPHY_JS__
 const races=__RECORDS__;
 const legacyRaceIds=__LEGACY_RACE_IDS__;
 const names=__REGIONS__;
@@ -297,7 +298,8 @@ function dateText(race) {
   const a=Number(race.start.slice(8)), b=Number(race.end.slice(8));
   const m=monthOf(race.start)-1, n=monthOf(race.end)-1;
   if (race.start===race.end) return a+' '+genMonths[m];
-  return m===n ? a+'–'+b+' '+genMonths[m] : a+' '+genMonths[m]+' – '+b+' '+genMonths[n];
+  // Тире не начинает строку: в узкой колонке даты перенос — после него.
+  return m===n ? a+'–'+b+' '+genMonths[m] : a+' '+genMonths[m]+'\u00a0– '+b+' '+genMonths[n];
 }
 function inMonth(race,m) {return monthOf(race.start)<=m && monthOf(race.end)>=m;}
 function distanceIsFiltered() {
@@ -779,7 +781,7 @@ function drawStats() {
     ['Регионов / территорий',regions],...(countries?[['Стран за рубежом',countries]]:[]),['Без точки на карте',visible.filter(race=>!race.xy).length]];
   get('stats').replaceChildren(...entries.map(([label,value])=>{
     const wrapper=make('div');
-    wrapper.append(make('dt',{},label),make('dd',{},String(value)));
+    wrapper.append(make('dt',{},Typography.text(label)),make('dd',{},String(value)));
     return wrapper;
   }));
 }
@@ -888,6 +890,7 @@ function raceRow(race) {
   detail.append(racePlanning(race,options));
   const favorite=makeSaveButton(race);
   function setDetailsOpen(expanded) {
+    if (expanded&&!detail.typeset) {Typography.tree(detail);detail.typeset=true;}
     detail.hidden=!expanded;
     if (!expanded) opened.delete(race.id);
     else opened.add(race.id);
@@ -896,6 +899,11 @@ function raceRow(race) {
   button.onclick=()=>setDetailsOpen(detail.hidden);
   row.append(make('span',{class:'cell-date'},dateText(race)),title,place,km,teamCell,favorite);
   item.append(row,detail);
+  // Неразрывные пробелы (Typography): строке — сразу, карточке — при первом раскрытии,
+  // чтобы не обрабатывать заранее скрытые карточки. Дату не трогаем: в узкой колонке
+  // на телефоне «10 января» переносится на две строки.
+  for (const part of [title,place,km]) Typography.tree(part);
+  if (!detail.hidden) {Typography.tree(detail);detail.typeset=true;}
   if (teamConfig&&teamReadState.hasKey) item.insertBefore(teamWriteFeedback(race.id),detail);
   return item;
 }
@@ -917,8 +925,8 @@ function drawMonths(base) {
     return button;
   }));
   const collecting=months.filter((_,i)=>!races.some(race=>inMonth(race,i+1)));
-  get('months-note').textContent=[collecting.length?collecting.join(', ')+': старты ещё собираем.':'',
-    stats.some((summary,i)=>!summary.n&&races.some(race=>inMonth(race,i+1)))?'0 — нет совпадений по выбранным фильтрам.':''].filter(Boolean).join(' ');
+  get('months-note').textContent=Typography.text([collecting.length?collecting.join(', ')+': старты ещё собираем.':'',
+    stats.some((summary,i)=>!summary.n&&races.some(race=>inMonth(race,i+1)))?'0 — нет совпадений по выбранным фильтрам.':''].filter(Boolean).join(' '));
 }
 function refresh() {
   syncOrganizerLabel();
@@ -942,10 +950,10 @@ function refresh() {
   const coverage=get('map-coverage');
   get('map-area-legend').hidden=approximate===0;
   coverage.hidden=unmapped===0&&approximate===0;
-  coverage.textContent=[
+  coverage.textContent=Typography.text([
     approximate?raceCount(approximate)+' на карте — примерная локация (без точных координат от организатора).':'',
     unmapped?raceCount(unmapped)+' — даже без примерной локации.':'',
-  ].filter(Boolean).join(' ');
+  ].filter(Boolean).join(' '));
   get('reset').disabled=!pointFilter&&!Object.values(controls).some(control=>control.value)&&quickFilters.size===0;
   drawStats();
   drawFilterChips();
@@ -994,7 +1002,7 @@ function drawOrganizerOptions() {
   }
   controls.organizer.replaceChildren(...fragment);
   controls.organizer.value=selected;
-  get('organizer-matches').textContent=matches.length?'Найдено: '+matches.length:'Совпадений нет. Попробуйте другое название.';
+  get('organizer-matches').textContent=Typography.text(matches.length?'Найдено: '+matches.length:'Совпадений нет. Попробуйте другое название.');
 }
 function syncOrganizerLabel() {
   const label=organizerLabels.get(controls.organizer.value)||'Организатор';
@@ -1094,6 +1102,9 @@ __CONTACT_CLIENT_JS__
 __CONTACT_UI_JS__
 document.querySelector('.search-panel').removeAttribute('inert');
 get('catalog-view-controls').removeAttribute('inert');
+// Неизменные тексты страницы (шапка, подсказки, формы) — те же правила, один раз при открытии.
+// Строки списка уже выведены с неразрывными пробелами — их не обходим.
+Typography.tree(document.body,'#races');
 // Список уже на экране — контуры карты качаем в фоне.
 if ('requestIdleCallback' in window) requestIdleCallback(loadMap,{timeout:2000});
 else setTimeout(loadMap,500);

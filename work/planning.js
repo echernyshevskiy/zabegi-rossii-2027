@@ -251,16 +251,16 @@ function drawFilterResults(count,otherMonths) {
   const found='В подборке '+raceCount(count);
   const empty=otherMonths?'По этим фильтрам есть забеги в другие месяцы.':
     filterEmptyMessage()||'По этим фильтрам забегов нет.';
-  const text=!count?empty:count===races.length?found:found+' из '+races.length;
+  const text=Typography.text(!count?empty:count===races.length?found:found+' из '+races.length);
   const status=get('filter-results');
   if (status.textContent!==text) status.textContent=text;
   const noResults=!count&&!otherMonths;
   get('filter-recovery').hidden=!noResults&&!filterUndo;
   get('catalog-empty').hidden=!noResults;
-  get('catalog-empty-message').textContent=empty;
+  get('catalog-empty-message').textContent=Typography.text(empty);
   get('undo-filter').hidden=!noResults||!filterOrder.length;
   get('filter-undo-notice').hidden=!filterUndo;
-  get('filter-undo-message').textContent=filterUndo?'Снят фильтр «'+filterUndo.label+'».':'';
+  get('filter-undo-message').textContent=filterUndo?Typography.text('Снят фильтр «'+filterUndo.label+'».'):'';
 }
 get('undo-filter').onclick=()=>{
   const entry=activeFilters.get(filterOrder.at(-1));
@@ -383,7 +383,7 @@ function toggleSaved(race,option) {
     for (const entry of detail.querySelectorAll('.option-save-feedback')) {
       if (entry!==feedback&&entry.textContent) entry.textContent='';
     }
-    feedback.textContent=message;
+    feedback.textContent=Typography.text(message);
   } else {
     get('save-notice').textContent=race.name+(option?' · '+optionLabel(option):'')+'. '+message;
   }
@@ -589,7 +589,7 @@ function courseDetails(race,slots) {
   if (shared) {
     const note=make('p',{class:'price-shared'},'Цены действуют ');
     const until=priceUntilLabel(shared);
-    until.textContent=until.textContent.replace(/^По /,'по ');
+    until.textContent=until.textContent.replace(/^По[ \u00a0]/,'по\u00a0');
     note.append(until);
     wrapper.append(note);
   }
