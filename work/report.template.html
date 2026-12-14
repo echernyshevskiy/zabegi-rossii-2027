@@ -957,7 +957,7 @@ function refresh() {
   const coverage=get('map-coverage');
   get('map-area-legend').hidden=approximate===0;
   coverage.hidden=unmapped===0&&approximate===0;
-  coverage.textContent=Typography.text('На карте показаны не все забеги — для некоторых пока не известна точная локация');
+  coverage.textContent=Typography.text(unmapped?'На карте показаны не все забеги — для некоторых пока не известна точная локация':'Часть забегов отмечена ориентиром по городу или местности — точное место старта уточняйте у организатора');
   get('reset').disabled=!pointFilter&&!Object.values(controls).some(control=>control.value)&&quickFilters.size===0;
   drawStats();
   drawFilterChips();
