@@ -57,7 +57,7 @@
         "km": 3,
         "price": 1500,
         "date": "2027-01-07",
-        "time": "13:10",
+        "time": "13:00",
         "id": 1,
         "legacyKeys": [
           [
@@ -94,7 +94,16 @@
       }
     ],
     "bib": "Комиссия по допуску работает 6 января с 10:00 до 20:00.",
-    "regulationUrl": "https://reg.russiarunning.com/file/5f9c93eb-f851-4d46-b9c9-abb80e484681/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD-2027.pdf/download"
+    "regulationUrl": "https://reg.russiarunning.com/file/5f9c93eb-f851-4d46-b9c9-abb80e484681/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD-2027.pdf/download",
+    "autopilotNotes": {
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://reg.russiarunning.com/file/5f9c93eb-f851-4d46-b9c9-abb80e484681/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD-2027.pdf/download",
+        "observed": "6baa81b15fb158f7fe0381544ecb81bed8bead6908bb3fa39bba7a86f787dfac"
+      }
+    }
   },
   "Baikal Ice Trail": {
     "state": "closed",
@@ -212,15 +221,7 @@
       "kind": "plain",
       "source": "https://goldenultra.ru/files/regulations/zv_regulation_2027.pdf"
     },
-    "autopilotNotes": {
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://goldenultra.ru/files/regulations/zv_regulation_2027.pdf",
-        "observed": "528ec1e1ade640ea173983998487b483edc9a89f3a00b63a1e4c117f1c67e883"
-      }
-    }
+    "autopilotNotes": {}
   },
   "Ночной забег «Европа — Азия»": {
     "state": "open",
@@ -563,7 +564,16 @@
         ]
       }
     ],
-    "bib": "Выдача на спортивной выставке."
+    "bib": "Выдача на спортивной выставке.",
+    "autopilotNotes": {
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://events.run-rus.com/file/ff0ef46c-22b4-4ea2-ba6b-51ebce633c9d/%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D0%B8%CC%86%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5.pdf/download",
+        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
+      }
+    }
   },
   "Полумарафон Оренбург": {
     "state": "open",
@@ -4065,7 +4075,17 @@
             4.2,
             "Забег на Олимп · 4,2 км"
           ]
-        ]
+        ],
+        "tariffs": [
+          {
+            "price": 4000,
+            "url": "https://goldenultra.ru/wbu/",
+            "from": "2026-10-02",
+            "through": "2027-08-19"
+          }
+        ],
+        "priceUntil": "2027-08-19",
+        "priceSource": "https://goldenultra.ru/wbu/"
       },
       {
         "name": "Закат у Рио · 16 км",
@@ -4080,7 +4100,17 @@
             16,
             "Закат у Рио · 16 км"
           ]
-        ]
+        ],
+        "tariffs": [
+          {
+            "price": 7000,
+            "url": "https://goldenultra.ru/wbu/",
+            "from": "2026-10-02",
+            "through": "2027-08-19"
+          }
+        ],
+        "priceUntil": "2027-08-19",
+        "priceSource": "https://goldenultra.ru/wbu/"
       },
       {
         "name": "Свадебный забег · 2 км",
@@ -4094,7 +4124,17 @@
             2,
             "Свадебный забег · 2 км"
           ]
-        ]
+        ],
+        "tariffs": [
+          {
+            "price": 4000,
+            "url": "https://goldenultra.ru/wbu/",
+            "from": "2026-10-02",
+            "through": "2027-08-19"
+          }
+        ],
+        "priceUntil": "2027-08-19",
+        "priceSource": "https://goldenultra.ru/wbu/"
       },
       {
         "name": "Забег Енотов · 3 км",
@@ -4108,7 +4148,17 @@
             3,
             "Забег Енотов · 3 км"
           ]
-        ]
+        ],
+        "tariffs": [
+          {
+            "price": 3500,
+            "url": "https://goldenultra.ru/wbu/",
+            "from": "2026-10-02",
+            "through": "2027-08-19"
+          }
+        ],
+        "priceUntil": "2027-08-19",
+        "priceSource": "https://goldenultra.ru/wbu/"
       },
       {
         "name": "SUN FUN RUN · 1 км (детский)",
@@ -4122,7 +4172,17 @@
             1,
             "SUN FUN RUN · 1 км (детский)"
           ]
-        ]
+        ],
+        "tariffs": [
+          {
+            "price": 3500,
+            "url": "https://goldenultra.ru/wbu/",
+            "from": "2026-10-02",
+            "through": "2027-08-19"
+          }
+        ],
+        "priceUntil": "2027-08-19",
+        "priceSource": "https://goldenultra.ru/wbu/"
       },
       {
         "name": "L120 · 120,5 км",
@@ -4138,7 +4198,17 @@
             120.5,
             "L120 · 120,5 км"
           ]
-        ]
+        ],
+        "tariffs": [
+          {
+            "price": 14000,
+            "url": "https://goldenultra.ru/wbu/",
+            "from": "2026-10-02",
+            "through": "2027-08-19"
+          }
+        ],
+        "priceUntil": "2027-08-19",
+        "priceSource": "https://goldenultra.ru/wbu/"
       },
       {
         "name": "M70 · 74,3 км",
@@ -4154,7 +4224,17 @@
             74.3,
             "M70 · 74,3 км"
           ]
-        ]
+        ],
+        "tariffs": [
+          {
+            "price": 12000,
+            "url": "https://goldenultra.ru/wbu/",
+            "from": "2026-10-02",
+            "through": "2027-08-19"
+          }
+        ],
+        "priceUntil": "2027-08-19",
+        "priceSource": "https://goldenultra.ru/wbu/"
       },
       {
         "name": "E50 · 56,3 км",
@@ -4169,7 +4249,17 @@
             56.3,
             "E50 · 56,3 км"
           ]
-        ]
+        ],
+        "tariffs": [
+          {
+            "price": 11000,
+            "url": "https://goldenultra.ru/wbu/",
+            "from": "2026-10-02",
+            "through": "2027-08-19"
+          }
+        ],
+        "priceUntil": "2027-08-19",
+        "priceSource": "https://goldenultra.ru/wbu/"
       },
       {
         "name": "S30 · 29,3 км",
@@ -4185,7 +4275,17 @@
             29.3,
             "S30 · 29,3 км"
           ]
-        ]
+        ],
+        "tariffs": [
+          {
+            "price": 9000,
+            "url": "https://goldenultra.ru/wbu/",
+            "from": "2026-10-02",
+            "through": "2027-08-19"
+          }
+        ],
+        "priceUntil": "2027-08-19",
+        "priceSource": "https://goldenultra.ru/wbu/"
       },
       {
         "name": "C15 · 17,5 км",
@@ -4201,12 +4301,31 @@
             17.5,
             "C15 · 17,5 км"
           ]
-        ]
+        ],
+        "tariffs": [
+          {
+            "price": 8000,
+            "url": "https://goldenultra.ru/wbu/",
+            "from": "2026-10-02",
+            "through": "2027-08-19"
+          }
+        ],
+        "priceUntil": "2027-08-19",
+        "priceSource": "https://goldenultra.ru/wbu/"
       }
     ],
     "trailTerrain": {
       "kind": "mountain",
       "source": "https://goldenultra.ru/wbu/"
+    },
+    "autopilotNotes": {
+      "registration:event": {
+        "kind": "review",
+        "field": "registration",
+        "slot_id": null,
+        "url": "https://goldenultra.ru/wbu/",
+        "observed": "35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5"
+      }
     }
   },
   "Golden Ring Ultra Trail 100": {
@@ -5087,15 +5206,7 @@
       "kind": "plain",
       "source": "https://ultras.goldenultra.ru/"
     },
-    "autopilotNotes": {
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://goldenultra.ru/mdc/mdc_regulation_spring_2027.pdf",
-        "observed": "1db59ec69c514c4d108a66f871c32153a64ceb483a591b583a368594e90ddbca"
-      }
-    }
+    "autopilotNotes": {}
   },
   "Осенний Павловский забег": {
     "slots": [
@@ -6427,7 +6538,8 @@
         ],
         "date": "2027-01-23",
         "time": "20:00",
-        "limit": 40
+        "limit": 40,
+        "price": 3500
       },
       {
         "km": 10,
@@ -6440,7 +6552,8 @@
         ],
         "date": "2027-01-24",
         "time": "11:30",
-        "limit": 120
+        "limit": 120,
+        "price": 4500
       },
       {
         "km": 22,
@@ -6453,9 +6566,19 @@
         ],
         "date": "2027-01-24",
         "time": "11:00",
-        "limit": 270
+        "limit": 270,
+        "price": 4700
       }
-    ]
+    ],
+    "autopilotNotes": {
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://docs.google.com/document/d/14B1LuC9FMMmtubtg6TyJoKVE7TzYd6uv/edit?usp=sharing&ouid=116518675824500330081&rtpof=true&sd=true",
+        "observed": "69567cd834982e6a3471ee58991f8f7d99c4b42c5c1a081a44364f8da2caef56"
+      }
+    }
   },
   "Глинтвейновый забег": {
     "state": "open",
@@ -6478,7 +6601,8 @@
             1.6,
             ""
           ]
-        ]
+        ],
+        "price": 2000
       },
       {
         "km": 8,
@@ -6488,7 +6612,8 @@
             8,
             ""
           ]
-        ]
+        ],
+        "price": 5500
       }
     ]
   },
@@ -6756,7 +6881,8 @@
             5,
             ""
           ]
-        ]
+        ],
+        "price": 4000
       },
       {
         "km": 11,
@@ -6776,7 +6902,8 @@
             22,
             ""
           ]
-        ]
+        ],
+        "price": 6000
       },
       {
         "km": 42,
@@ -6786,9 +6913,25 @@
             42,
             ""
           ]
-        ]
+        ],
+        "price": 6500
       }
-    ]
+    ],
+    "state": "open",
+    "registrationCheck": {
+      "on": "2026-12-14",
+      "state": "open",
+      "url": "https://myrace.info/events/2167"
+    },
+    "autopilotNotes": {
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://myrace.info/static/e8bfdd34-303e-48e9-9e23-b0b63b926606.pdf",
+        "observed": "6baa81b15fb158f7fe0381544ecb81bed8bead6908bb3fa39bba7a86f787dfac"
+      }
+    }
   },
   "Vladivostok Ice Run": {
     "regUrl": "https://reg.russiarunning.com/event/ICERUN27",
@@ -7571,6 +7714,23 @@
             6,
             ""
           ]
+        ],
+        "price": 3200,
+        "priceUntil": "2026-12-31",
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=36cdfe01-fdcb-440c-9762-2bc083a1e7a3",
+        "tariffs": [
+          {
+            "price": 3000,
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TWT2027",
+            "from": "2026-11-01",
+            "through": "2026-11-30"
+          },
+          {
+            "price": 3200,
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TWT2027",
+            "from": "2026-12-01",
+            "through": "2026-12-31"
+          }
         ]
       },
       {
@@ -7583,7 +7743,8 @@
             15,
             ""
           ]
-        ]
+        ],
+        "price": 3400
       },
       {
         "km": 0.3,
@@ -7598,7 +7759,9 @@
           ]
         ],
         "date": "2027-01-05",
-        "audience": "kids"
+        "audience": "kids",
+        "time": "12:00",
+        "price": 800
       },
       {
         "km": 0.6,
@@ -7614,7 +7777,9 @@
           ]
         ],
         "date": "2027-01-05",
-        "audience": "kids"
+        "audience": "kids",
+        "time": "12:10",
+        "price": 800
       },
       {
         "km": 1,
@@ -7634,13 +7799,24 @@
           ]
         ],
         "date": "2027-01-05",
-        "audience": "kids"
+        "audience": "kids",
+        "time": "12:20",
+        "price": 800
       }
     ],
     "startPoint": "Лыжный центр «Веденино», пос. Косая Гора, ул. М. Горького, 72.",
     "trailTerrain": {
       "kind": "plain",
       "source": "https://reg.russiarunning.com/file/0ae90ab6-9b3c-4e77-9366-d39000ea65cf/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%A2%D0%97%D0%A2%202027.pdf/download"
+    },
+    "autopilotNotes": {
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://reg.russiarunning.com/file/0ae90ab6-9b3c-4e77-9366-d39000ea65cf/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%A2%D0%97%D0%A2%202027.pdf/download",
+        "observed": "6baa81b15fb158f7fe0381544ecb81bed8bead6908bb3fa39bba7a86f787dfac"
+      }
     }
   },
   "Зимний забег DAGRUN": {
@@ -7691,7 +7867,16 @@
       }
     ],
     "startPoint": "Махачкала, проспект Петра I. Финиш основной дистанции — ТЦ «Волна», Каспийск.",
-    "bib": "6 января, 10:00–20:00. Махачкала, ул. Ярагского, 30, ТЦ «7 Континент», 3-й этаж."
+    "bib": "6 января, 10:00–20:00. Махачкала, ул. Ярагского, 30, ТЦ «7 Континент», 3-й этаж.",
+    "autopilotNotes": {
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://reg.russiarunning.com/file/4d927d40-a939-413d-8f4b-fe600610758b/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%97%D0%B8%D0%BC%D0%BD%D0%B8%D0%B9%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3%20DagRun%202027%20%D1%80%D0%B5%D0%B4.%20%D0%BE%D1%82%2009.12.docx/download",
+        "observed": "6baa81b15fb158f7fe0381544ecb81bed8bead6908bb3fa39bba7a86f787dfac"
+      }
+    }
   },
   "Novgorod ICE": {
     "state": "soldout",
@@ -10952,7 +11137,16 @@
       "url": "https://events.run-rus.com/event/181ProbegMarafonBittsevskayaPryamayaRozhdestvo202710012027"
     },
     "regulationUrl": "https://reg.russiarunning.com/file/ba324824-e588-4805-b4cd-7bcef704ef88/181%20%D0%B1%D0%B8%D1%82%D1%86%D0%B5%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BF%D1%80%D1%8F%D0%BC%D0%B0%D1%8F%2010.01.2027%20rr.pdf/download",
-    "registrationNote": "Повторные старты до 2 миль включительно — 12:30. На 5, 10, 15 км и полумарафоне — 13:00."
+    "registrationNote": "Повторные старты до 2 миль включительно — 12:30. На 5, 10, 15 км и полумарафоне — 13:00.",
+    "autopilotNotes": {
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://reg.russiarunning.com/file/ba324824-e588-4805-b4cd-7bcef704ef88/181%20%D0%B1%D0%B8%D1%82%D1%86%D0%B5%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BF%D1%80%D1%8F%D0%BC%D0%B0%D1%8F%2010.01.2027%20rr.pdf/download",
+        "observed": "6baa81b15fb158f7fe0381544ecb81bed8bead6908bb3fa39bba7a86f787dfac"
+      }
+    }
   },
   "Восточный гороскоп — Год Козы": {
     "state": "open",
@@ -12365,6 +12559,32 @@
       "on": "2026-12-11",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenIzhevsk"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenIzhevsk"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenIzhevsk"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenIzhevsk"
+      },
+      "missing:4": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 4,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenIzhevsk"
+      }
     }
   },
   "О-трейл «Эстафета поколений»": {
@@ -18640,5 +18860,110 @@
         ]
       }
     ]
+  },
+  "X юбилейный полумарафон «Бегущая Вологда»": {
+    "slots": [
+      {
+        "km": 21.097,
+        "name": "21 КМ",
+        "date": "2027-12-12",
+        "time": "10:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            21.097,
+            "21 КМ"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-249",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda",
+          "code": "20287025-489d-402c-91b2-37df5309619a"
+        },
+        "label": "21 км"
+      },
+      {
+        "km": 5,
+        "name": "5 КМ",
+        "date": "2027-12-12",
+        "time": "10:00",
+        "id": 2,
+        "legacyKeys": [
+          [
+            5,
+            "5 КМ"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-249",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda",
+          "code": "3ddc71f1-034c-4216-b4b1-5c0e85697715"
+        },
+        "label": "5 км"
+      },
+      {
+        "km": 10,
+        "name": "10 КМ",
+        "date": "2027-12-12",
+        "time": "10:00",
+        "id": 3,
+        "legacyKeys": [
+          [
+            10,
+            "10 КМ"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-249",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda",
+          "code": "6f2514ad-ddc3-4c17-840c-d504d1d2d281"
+        },
+        "label": "10 км"
+      },
+      {
+        "km": 5,
+        "name": "Северная ходьба",
+        "date": "2027-12-12",
+        "time": "11:00",
+        "id": 4,
+        "legacyKeys": [
+          [
+            5,
+            "Северная ходьба"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-249",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda",
+          "code": "d18d2c77-8069-4f99-9ad3-f2167335d34c"
+        },
+        "label": "Северная ходьба · 5 км"
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/XyubileynyypolumarafonBegushchayaVologda",
+    "addedOn": "2026-12-14",
+    "newUntil": "2026-12-28",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "XyubileynyypolumarafonBegushchayaVologda",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda",
+        "name": "X Юбилейный Полумарафон «Бегущая Вологда»",
+        "place": "Вологда · Вологодская"
+      },
+      "card_digest": "f3228a43fee70f0557e3d7769127980fb727942149a1d649001c989745259dd1",
+      "rules_digest": "d82adc0d799a473cddca9cf949e9c7213e3254f1be5d04dc900a9a948b437cdb",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/b2579c73-dc1e-4afb-8098-dd2f9a744a97/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20X%20%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%91%D0%B5%D0%B3%D1%83%D1%89%D0%B0%D1%8F%20%D0%92%D0%BE%D0%BB%D0%BE%D0%B3%D0%B4%D0%B0.pdf/download",
+    "sourcePlace": "г. Вологда",
+    "registrationCheck": {
+      "on": "2026-12-14",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda"
+    }
   }
 }
