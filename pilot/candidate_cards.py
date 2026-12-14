@@ -24,11 +24,13 @@ def length(name):
     return km if 0<km<=1000 else None
 
 
-def kind(name,discipline=''):
+def kind(name,discipline='',description=''):
     if re.search(r'сити.?трейл|city.?trail',name,re.I):return 'C'
     if discipline in ('trail','trailrun','trail_running') or re.search(r'трейл|trail',name,re.I):return 'T'
     if re.search(r'шоссейн|асфальт|road race',name,re.I):return 'A'
-    return 'U'
+    # Явная строка организатора «Покрытие – асфальт и брусчатка»; по месту покрытие не угадываем.
+    from pilot.surface import surface_kind
+    return surface_kind(description) or 'U'
 
 
 def rub(value,currency):
@@ -39,6 +41,7 @@ def rub(value,currency):
 
 
 def russiarunning(data,route,rules,now):
+    from pilot.surface import rr_text
     from pilot.primary_platforms import russiarunning as core
     from pilot.check_sources import russiarunning_slots,russiarunning_course_starts
     from pilot.registration_status import rr_course,aggregate
@@ -57,7 +60,7 @@ def russiarunning(data,route,rules,now):
         if who=='adult':states.append(dict(state=rr_course(row,now)[0]))
     return dict(facts,provider='russiarunning',source_url=route['url'],source_rank=1,
                 regUrl='https://reg.russiarunning.com/event/'+route['code'],site='https://reg.russiarunning.com/event/'+route['code'],
-                kind=kind(facts['name'],payload.get('disciplineCode')),slots=slots,state=aggregate(states) or 'unknown')
+                kind=kind(facts['name'],payload.get('disciplineCode'),rr_text(payload)),slots=slots,state=aggregate(states) or 'unknown')
 
 
 def racetime(data,route,rules,now):
