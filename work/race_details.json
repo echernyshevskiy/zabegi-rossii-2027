@@ -18557,6 +18557,8 @@
     ]
   },
   "Сиднейский марафон": {
+    "description": "Марафон начинается на Миллер-стрит в Северном Сиднее. Бегуны пересекают мост Харбор-Бридж, проходят через город и финишируют у Сиднейского оперного театра.",
+    "descriptionSource": "https://www.tcssydneymarathon.com/marathon",
     "state": "closed",
     "originalName": "TCS Sydney Marathon",
     "utcOffset": "+10:00",
@@ -18576,6 +18578,8 @@
     ]
   },
   "Чикагский марафон": {
+    "description": "Ровная кольцевая трасса проходит через 29 районов Чикаго и возвращается в Грант-парк, где расположен старт. На этом маршруте неоднократно устанавливали мировые рекорды.",
+    "descriptionSource": "https://www.chicagomarathon.com/event-info/participant-information/course/",
     "state": "closed",
     "originalName": "Bank of America Chicago Marathon",
     "currency": "USD",
@@ -18674,6 +18678,8 @@
     ]
   },
   "Хоббитский полумарафон": {
+    "description": "Трейл проходит через Хоббитон, съёмочную площадку с домиками хоббитов, и выходит на холмистые пастбища региона Уаикато. Последний пункт питания находится у трактира «Зелёный дракон».",
+    "descriptionSource": "https://www.hobbitontours.com/halflingmarathon/lay-of-the-land/",
     "state": "soldout",
     "originalName": "Middle-earth Halfling Marathon",
     "currency": "NZD",
@@ -18969,6 +18975,8 @@
     ]
   },
   "Марафон полуночного солнца": {
+    "description": "Шоссейный марафон проходит в Тромсё за Полярным кругом, среди гор и фьордов. Забег приходится на полярный день, когда в городе даже ночью солнце остаётся над горизонтом.",
+    "descriptionSource": "https://msm.no/midnight-sun-marathon/",
     "originalName": "Midnight Sun Marathon",
     "utcOffset": "+02:00",
     "slots": [
