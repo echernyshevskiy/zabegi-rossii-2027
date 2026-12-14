@@ -80,6 +80,41 @@ class PolicyTests(unittest.TestCase):
             r=p.classify(changes,day=DAY,auto_apply='on');self.assertEqual(bool(r['automatic']),expected);self.assertLessEqual(len(r['automatic']),60);self.assertFalse(r['owner'])
         self.assertFalse(p.classify([change()],day=DAY,auto_apply='off')['automatic'])
 
+    def test_notes_use_only_capacity_left_after_facts_including_facts_for_the_same_race(self):
+        earlier = dict(change(), race_id=1, tier_a=True)
+        later = dict(change(), race_id=2)
+        early_note = dict(change('source_notes', {}, {'note': 1}), race_id=1, slot_id=None, tier_a=True)
+        late_note = dict(change('source_notes', {}, {'note': 2}), race_id=3, slot_id=None)
+        changes = [late_note, early_note, later, earlier]
+        for limit, expected, deferred in [
+            (2, [('price_rub', 1), ('price_rub', 2)], [1, 3]),
+            (3, [('price_rub', 1), ('price_rub', 2), ('source_notes', 1)], [3]),
+        ]:
+            with self.subTest(limit=limit), patch.object(p, 'MAX_RUN', limit):
+                result = p.classify(changes, day=DAY, auto_apply='on')
+                self.assertEqual([(c['field'], c['race_id']) for c in result['automatic']], expected)
+                self.assertEqual([(c['field'], c['race_id']) for c in result['executor']],
+                                 [('source_notes', rid) for rid in deferred])
+                self.assertTrue(all(f'лимит {limit}' in c['reason'] for c in result['executor']))
+
+    def test_tariff_fields_stay_together_when_its_race_also_has_a_note(self):
+        changes = [
+            change('source_notes', {}, {'note': 1}),
+            change('price_rub', 1000, 3000),
+            change('price_until', None, '2027-04-30'),
+            change('tariff_schedule', [], [{'price': 3000, 'through': '2027-04-30'}]),
+        ]
+        facts = ['price_rub', 'price_until', 'tariff_schedule']
+        with patch.object(p, 'MAX_RACE', 1):
+            with patch.object(p, 'MAX_RUN', 3):
+                result = p.classify(changes, day=DAY, auto_apply='on')
+                self.assertEqual([c['field'] for c in result['automatic']], facts)
+                self.assertEqual([c['field'] for c in result['executor']], ['source_notes'])
+            with patch.object(p, 'MAX_RUN', 2):
+                result = p.classify(changes, day=DAY, auto_apply='on')
+                self.assertEqual([c['field'] for c in result['automatic']], ['source_notes'])
+                self.assertEqual([c['field'] for c in result['executor']], facts)
+
     def test_rollback_value_is_vetoed_until_source_value_really_changes(self):
         c=change();state=load_state();state['history']=[dict(c,kind='rollback')]
         self.assertFalse(self.run_change(c,history=state['history'])['automatic'])
