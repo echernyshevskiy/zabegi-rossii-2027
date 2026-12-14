@@ -8238,7 +8238,9 @@
             5,
             "Спартан · 5 км"
           ]
-        ]
+        ],
+        "price": 3000,
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=f439d4f3-277c-4986-b44d-8a0df96faa4d"
       },
       {
         "km": 10,
@@ -8251,7 +8253,9 @@
             10,
             "Звёздочка · вечерние 10 км"
           ]
-        ]
+        ],
+        "price": 3500,
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=f439d4f3-277c-4986-b44d-8a0df96faa4d"
       },
       {
         "km": 10,
@@ -8264,7 +8268,9 @@
             10,
             "Пепин Шафранный · 10 км"
           ]
-        ]
+        ],
+        "price": 4500,
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=f439d4f3-277c-4986-b44d-8a0df96faa4d"
       },
       {
         "km": 21,
@@ -8277,7 +8283,9 @@
             21,
             "Синап Северный · 21 км"
           ]
-        ]
+        ],
+        "price": 4500,
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=f439d4f3-277c-4986-b44d-8a0df96faa4d"
       }
     ],
     "terrain": "Полевые и лесные тропы вокруг Малахова. На маршрутах 10 и 21 км есть водные препятствия.",
