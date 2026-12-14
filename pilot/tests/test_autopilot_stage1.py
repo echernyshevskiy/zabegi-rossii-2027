@@ -80,6 +80,60 @@ class PolicyTests(unittest.TestCase):
             r=p.classify(changes,day=DAY,auto_apply='on');self.assertEqual(bool(r['automatic']),expected);self.assertLessEqual(len(r['automatic']),60);self.assertFalse(r['owner'])
         self.assertFalse(p.classify([change()],day=DAY,auto_apply='off')['automatic'])
 
+    def test_notes_use_only_capacity_left_after_facts_including_facts_for_the_same_race(self):
+        earlier = dict(change(), race_id=1, tier_a=True)
+        later = dict(change(), race_id=2)
+        early_note = dict(change('source_notes', {}, {'note': 1}), race_id=1, slot_id=None, tier_a=True)
+        late_note = dict(change('source_notes', {}, {'note': 2}), race_id=3, slot_id=None)
+        changes = [late_note, early_note, later, earlier]
+        for limit, expected, deferred in [
+            (2, [('price_rub', 1), ('price_rub', 2)], [1, 3]),
+            (3, [('price_rub', 1), ('price_rub', 2), ('source_notes', 1)], [3]),
+        ]:
+            with self.subTest(limit=limit), patch.object(p, 'MAX_RUN', limit):
+                result = p.classify(changes, day=DAY, auto_apply='on')
+                self.assertEqual([(c['field'], c['race_id']) for c in result['automatic']], expected)
+                self.assertEqual([(c['field'], c['race_id']) for c in result['executor']],
+                                 [('source_notes', rid) for rid in deferred])
+                self.assertTrue(all(f'лимит {limit}' in c['reason'] for c in result['executor']))
+
+    def test_tariff_fields_stay_together_when_its_race_also_has_a_note(self):
+        changes = [
+            change('source_notes', {}, {'note': 1}),
+            change('price_rub', 1000, 3000),
+            change('price_until', None, '2027-04-30'),
+            change('tariff_schedule', [], [{'price': 3000, 'through': '2027-04-30'}]),
+        ]
+        facts = ['price_rub', 'price_until', 'tariff_schedule']
+        with patch.object(p, 'MAX_RACE', 1):
+            with patch.object(p, 'MAX_RUN', 3):
+                result = p.classify(changes, day=DAY, auto_apply='on')
+                self.assertEqual([c['field'] for c in result['automatic']], facts)
+                self.assertEqual([c['field'] for c in result['executor']], ['source_notes'])
+            with patch.object(p, 'MAX_RUN', 2):
+                result = p.classify(changes, day=DAY, auto_apply='on')
+                self.assertEqual([c['field'] for c in result['automatic']], ['source_notes'])
+                self.assertEqual([c['field'] for c in result['executor']], facts)
+
+    def test_final_package_reconsiders_notes_when_new_start_leaves_room(self):
+        from pilot.new_races import package_candidates
+        from pilot.tests.test_new_races import NOW, ROUTE, card
+        from pilot.new_races import change as new_race
+
+        facts = [dict(change(), slot_id=sid) for sid in range(1, 4)]
+        note = change('source_notes', {}, {'note': 1})
+        review = dict(change('source_notes', {}, {'note': 2}), race_id=7, reason='Требует разбора')
+        addition = new_race(card(), 2, DAY, ROUTE, NOW.isoformat())
+        with patch.object(p, 'MAX_RUN', 3):
+            first = p.classify([*facts, note], day=DAY, auto_apply='on')
+            self.assertEqual([c['field'] for c in first['automatic']], ['price_rub'] * 3)
+            candidates, pending = package_candidates(first['automatic'], [addition], [*first['executor'], review])
+            final = p.classify(candidates, day=DAY, auto_apply='on')
+        self.assertEqual([c['field'] for c in final['automatic']], ['race_addition', 'source_notes'])
+        self.assertNotIn('deferred_by_run_limit', final['automatic'][1])
+        self.assertEqual(pending, [review])
+        self.assertEqual([c['field'] for c in final['executor']], ['price_rub'] * 3)
+
     def test_rollback_value_is_vetoed_until_source_value_really_changes(self):
         c=change();state=load_state();state['history']=[dict(c,kind='rollback')]
         self.assertFalse(self.run_change(c,history=state['history'])['automatic'])

@@ -3,7 +3,7 @@
 Rank 1 is primary, rank 2 is an aggregator, documents are auxiliary (rank 3).
 Historical version-1 plans retain their original, stricter policy for replay.
 """
-from collections import Counter, defaultdict
+from collections import defaultdict
 from copy import deepcopy
 from datetime import date, datetime, timedelta, timezone
 import json
@@ -250,11 +250,20 @@ def classify(changes,*,day,auto_apply='off',history=()):
             old=c['old'];c['sharp_price']=bool(c['new']==0 or type(old) is int and (old==0 and c['new']>0 or old>0 and (c['new']>2*old or c['new']*2<old)))
             if proof.get('valid_through') and (not proof.get('valid_from') or proof['valid_from']<=str(day)) and proof['valid_through']>=str(day):c['price_until']=proof['valid_through']
         automatic.append(c)
-    counts=Counter(c['race_id'] for c in automatic)
-    bundles=defaultdict(list)
-    for c in automatic:bundles[c['race_id']].append(c)
-    selected=[]
-    ordered=sorted(bundles.values(),key=lambda group:(not any(c['field']=='race_addition' for c in group),group[0]['race_id'] if any(c['field']=='race_addition' for c in group) else 0,not any(c.get('tier_a') for c in group),group[0]['start'],group[0]['race_id']))
+    bundles = defaultdict(list)
+    for c in automatic:
+        bundles[c['race_id'], c['field'] == 'source_notes'].append(c)
+
+    def priority(group):
+        first = group[0]
+        new_race = any(c['field'] == 'race_addition' for c in group)
+        return (first['field'] == 'source_notes', not new_race,
+                first['race_id'] if new_race else 0,
+                not any(c.get('tier_a') for c in group), first['start'], first['race_id'])
+
+    selected = []
+    # Keep each race's facts together, with its notes competing only for any capacity left.
+    ordered = sorted(bundles.values(), key=priority)
     for group in ordered:
         # One course tariff is one business fact: schedule, amount and expiry travel atomically.
         facts={(c.get('slot_id'), 'tariff' if c['field'] in ('price_rub','price_until','tariff_schedule') else c['field']) for c in group if c['field']!='source_notes'}
@@ -262,7 +271,8 @@ def classify(changes,*,day,auto_apply='off',history=()):
             why=f'Превышен лимит {MAX_RACE} фактов на один старт'
             alerts.append(why);executor.extend(dict(c,reason=why) for c in group)
         elif len(selected)+len(group)>MAX_RUN:
-            executor.extend(dict(c,reason=f'Следующая партия: лимит {MAX_RUN} правок за прогон') for c in group)
+            executor.extend(dict(c, reason=f'Следующая партия: лимит {MAX_RUN} правок за прогон',
+                                 deferred_by_run_limit=True) for c in group)
         else:selected.extend(group)
     automatic=selected
     return dict(automatic=automatic,owner=owner,executor=executor,alerts=alerts,applied=0,mode='preview',policy_version=2)
