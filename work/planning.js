@@ -593,9 +593,6 @@ function courseDetails(race,slots) {
     note.append(until);
     wrapper.append(note);
   }
-  if (race.detail?.fxOn&&slots.some(option=>option.priceRub!==undefined)) {
-    wrapper.append(make('p',{class:'price-shared price-fx'},'Цены в рублях — справочно, по курсу ЦБ на '+dateLabel(race.detail.fxOn,true)));
-  }
   if (other) {
     const toggle=make('button',{type:'button',class:'plain-button course-disclosure',
       'aria-expanded':'false','aria-controls':otherId},'Все дистанции');
@@ -608,6 +605,10 @@ function courseDetails(race,slots) {
     table.append(other);
   }
   wrapper.append(table);
+  // Пояснение к рублям — мелко под таблицей, чтобы не отвлекало от цен.
+  if (race.detail?.fxOn&&slots.some(option=>option.priceRub!==undefined)) {
+    wrapper.append(make('p',{class:'price-fx'},'Цены в рублях — справочно, по курсу ЦБ на '+dateLabel(race.detail.fxOn,true)));
+  }
   return wrapper;
 }
 // Неуверенные фразы («уточняется», «уточняйте у организатора», «не опубликовано») не показываем:

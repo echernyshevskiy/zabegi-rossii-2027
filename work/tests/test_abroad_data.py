@@ -212,6 +212,7 @@ class AbroadBuildTests(unittest.TestCase):
         self.assertIn(f'по курсу ЦБ на {day.day} ', result['fx'])
         self.assertIn(str(day.year), result['fx'])
         self.assertEqual(result['russianFx'], 0)
+        self.assertEqual((result['fxBelowTable'], result['fxSmaller'], result['fxMuted']), ('TABLE', True, True))
         # Время: «по местному времени», а в календаре 09:15 по Берлину (UTC+2) — это 07:15 UTC.
         self.assertIn('по местному времени', result['deadline'])
         self.assertNotIn('мск', result['deadline'])
@@ -241,7 +242,11 @@ PROBE = r'''
     const id=__WORLD__,race=races.find(race=>race.id===id),detail=document.getElementById('race-detail-'+id);
     const price=detail.querySelector('.price-value');
     out.price=price.firstChild.textContent;out.rub=price.querySelector('.price-rub')?.textContent;
-    out.fx=detail.querySelector('.price-fx')?.textContent;
+    const fx=detail.querySelector('.price-fx');out.fx=fx?.textContent;
+    // Пояснение — под таблицей, мельче и бледнее цены.
+    out.fxBelowTable=fx?.previousElementSibling?.tagName;
+    out.fxSmaller=parseFloat(getComputedStyle(fx).fontSize)<parseFloat(getComputedStyle(price).fontSize);
+    out.fxMuted=getComputedStyle(fx).color!==getComputedStyle(price).color;
     out.russianFx=races.filter(race=>!race.abroad).map(race=>document.getElementById('race-detail-'+race.id))
       .filter(node=>node&&node.querySelector('.price-rub, .price-fx')).length;
     out.deadline=[...detail.querySelectorAll('.as-of')].map(node=>node.textContent).join(' | ');

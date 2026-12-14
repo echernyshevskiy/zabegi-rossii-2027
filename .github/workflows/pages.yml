@@ -54,7 +54,12 @@ jobs:
         if: steps.verification.outputs.publish == 'true'
         # Рубли у зарубежных цен — только справка: без ответа ЦБ сайт публикуется без них.
         continue-on-error: true
-        run: python work/cbr_rates.py --output .pilot/cbr-rates.json || { rm -f .pilot/cbr-rates.json; echo '::warning::Курс ЦБ не прочитан: сайт собран без справочных цен в рублях.'; exit 1; }
+        run: |
+          if ! python work/cbr_rates.py --output .pilot/cbr-rates.json; then
+            rm -f .pilot/cbr-rates.json
+            echo '::warning::Курс ЦБ не прочитан, сайт собран без справочных цен в рублях.'
+            exit 1
+          fi
       - name: Build calendar and distance catalogue
         if: steps.verification.outputs.publish == 'true'
         env:
