@@ -8125,7 +8125,9 @@
         "label": "Бегом за мечтой · 1 км",
         "minAge": 18,
         "time": "11:35",
-        "date": "2027-06-27"
+        "date": "2027-06-27",
+        "price": 2000,
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=bc2ccc50-4cff-4dea-ab17-09b763a5b37a"
       },
       {
         "km": 5.275,
@@ -8135,7 +8137,9 @@
             5.275,
             ""
           ]
-        ]
+        ],
+        "price": 2800,
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=bc2ccc50-4cff-4dea-ab17-09b763a5b37a"
       },
       {
         "km": 10.55,
@@ -8145,7 +8149,9 @@
             10.55,
             ""
           ]
-        ]
+        ],
+        "price": 3300,
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=bc2ccc50-4cff-4dea-ab17-09b763a5b37a"
       },
       {
         "km": 21.1,
@@ -8155,7 +8161,9 @@
             21.1,
             ""
           ]
-        ]
+        ],
+        "price": 3500,
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=bc2ccc50-4cff-4dea-ab17-09b763a5b37a"
       },
       {
         "km": 42.2,
@@ -8165,7 +8173,9 @@
             42.2,
             ""
           ]
-        ]
+        ],
+        "price": 4000,
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=bc2ccc50-4cff-4dea-ab17-09b763a5b37a"
       },
       {
         "km": 63.3,
@@ -8175,7 +8185,10 @@
             63.3,
             ""
           ]
-        ]
+        ],
+        "time": "09:30",
+        "price": 4200,
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=bc2ccc50-4cff-4dea-ab17-09b763a5b37a"
       },
       {
         "km": 1,
