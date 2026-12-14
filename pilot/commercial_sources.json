@@ -1848,6 +1848,18 @@
           "name": null
         }
       }
+    },
+    "150": {
+      "provider": "ironstar_multi",
+      "url": "https://iron-star.com/event/rosa-run-2027",
+      "title": "ROSA RUN 2027",
+      "courses": {
+        "Peak": "ROSA PEAK",
+        "Carnival": "ROSA CARNIVAL",
+        "Green": "ROSA GREEN TRAIL",
+        "Red": "ROSA RED TRAIL",
+        "Black": "ROSA BLACK TRAIL"
+      }
     }
   }
 }
