@@ -8408,7 +8408,9 @@
             2.6,
             "Двойка · 2,6 км"
           ]
-        ]
+        ],
+        "price": 2400,
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=253bb098-9918-4581-b33b-db7894eb6bda"
       },
       {
         "km": 4.7,
@@ -8422,7 +8424,9 @@
             4.7,
             "Пятёрка · 4,7 км"
           ]
-        ]
+        ],
+        "price": 2900,
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=253bb098-9918-4581-b33b-db7894eb6bda"
       },
       {
         "km": 10,
@@ -8435,7 +8439,9 @@
             10,
             ""
           ]
-        ]
+        ],
+        "price": 3200,
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=253bb098-9918-4581-b33b-db7894eb6bda"
       },
       {
         "km": 21.1,
@@ -8448,7 +8454,9 @@
             21.1,
             ""
           ]
-        ]
+        ],
+        "price": 3500,
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=253bb098-9918-4581-b33b-db7894eb6bda"
       },
       {
         "km": 31.7,
@@ -8462,7 +8470,9 @@
             31.7,
             "Тридцатка · 31,7 км"
           ]
-        ]
+        ],
+        "price": 3600,
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=253bb098-9918-4581-b33b-db7894eb6bda"
       },
       {
         "km": 42.2,
@@ -8475,7 +8485,9 @@
             42.2,
             ""
           ]
-        ]
+        ],
+        "price": 3800,
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=253bb098-9918-4581-b33b-db7894eb6bda"
       },
       {
         "km": 0.5,
@@ -8502,7 +8514,9 @@
           ]
         ],
         "date": "2027-10-09",
-        "time": "15:30"
+        "time": "15:30",
+        "price": 0,
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=253bb098-9918-4581-b33b-db7894eb6bda"
       },
       {
         "km": 42.2,
