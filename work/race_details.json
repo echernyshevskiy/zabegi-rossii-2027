@@ -9166,7 +9166,10 @@
             2.5,
             ""
           ]
-        ]
+        ],
+        "time": "18:00",
+        "price": 1900,
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=c63ef70e-6bc1-4a94-9c1a-e6c350cace01"
       },
       {
         "km": 5,
@@ -9176,7 +9179,9 @@
             5,
             ""
           ]
-        ]
+        ],
+        "price": 2550,
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=c63ef70e-6bc1-4a94-9c1a-e6c350cace01"
       },
       {
         "km": 10,
@@ -9186,7 +9191,9 @@
             10,
             ""
           ]
-        ]
+        ],
+        "price": 3450,
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=c63ef70e-6bc1-4a94-9c1a-e6c350cace01"
       },
       {
         "km": 21.1,
@@ -9196,7 +9203,9 @@
             21.1,
             ""
           ]
-        ]
+        ],
+        "price": 3700,
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=c63ef70e-6bc1-4a94-9c1a-e6c350cace01"
       },
       {
         "km": 42.2,
@@ -9206,7 +9215,9 @@
             42.2,
             ""
           ]
-        ]
+        ],
+        "price": 4000,
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=c63ef70e-6bc1-4a94-9c1a-e6c350cace01"
       },
       {
         "km": 42.2,
@@ -9219,7 +9230,8 @@
           ]
         ],
         "date": "2027-09-05",
-        "disciplineCode": "run-relay"
+        "disciplineCode": "run-relay",
+        "time": "10:00"
       }
     ],
     "regulationUrl": "https://reg.russiarunning.com/file/5a423611-ce7f-4d96-aab2-52596194d239/%D0%A0%D0%95%D0%93%D0%9B%D0%90%D0%9C%D0%95%D0%9D%D0%A2%20%D0%9F%D0%95%D0%A0%D0%9C%D0%A1%D0%9A%D0%98%D0%99%20%D0%9C%D0%90%D0%A0%D0%90%D0%A4%D0%9E%D0%9D%202027.docx/download"
