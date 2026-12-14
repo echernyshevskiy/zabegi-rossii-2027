@@ -169,7 +169,12 @@ class Publication(unittest.TestCase):
         for f in other['fields']:
             if f['field']=='slot_start':f['observed']='2027-05-01 11:00'
         r['document_facts'].append(other)
-        self.assertFalse(any(c['field']=='slot_start' for c in self.normalize(r)))
+        conflicts = [c for c in self.normalize(r) if c['field'] == 'slot_start']
+        self.assertTrue(conflicts)
+        self.assertTrue(all(c['conflict'] and c['selected'] is None for c in conflicts))
+        preview = autopilot.classify(conflicts, day=r['day'], auto_apply='on')
+        self.assertFalse(preview['automatic'])
+        self.assertEqual(len(preview['executor']), len(conflicts))
 
     def test_publication_context_can_omit_links_without_crashing_source_validation(self):
         r=report();monitor(r);b=base();b[NAME].pop('links')

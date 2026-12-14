@@ -34,17 +34,41 @@ def source_rank(key,url,registry):
     return 0
 
 
-def choose(evidence):
+def best_evidence(evidence):
     usable=[e for e in evidence if (e.get('rank') in (1,2) or e.get('rank')==3 and e.get('document_verified')) and not any(e.get(k) for k in ('unavailable','suspicious','service'))
             and e.get('decision')!='review' and trusted_url(e.get('url',''))]
-    if not usable:return None,False
+    if not usable:return []
     rank=min(e['rank'] for e in usable)
-    peers=[e for e in usable if e['rank']==rank]
-    if rank==3 and len({digest(e['value']) for e in peers})!=1:return None,False
-    # Explicit source revision wins over transport time; stable ordering breaks exact ties.
-    selected=max(peers,key=lambda e:(at(e.get('updated_at') or e['checked_at']),e['source'],e['url']))
-    conflict=rank==1 and len({digest(e['value']) for e in peers})>1
-    return selected,conflict
+    return [e for e in usable if e['rank']==rank]
+
+
+def choice_value(value, field):
+    if field == 'tariff_schedule' and isinstance(value, list):
+        # A tariff's link is provenance. Compare the amount and the period.
+        return [{k: v for k, v in period.items() if k != 'url'} for period in value]
+    return value
+
+
+def choose(evidence, *, field=None):
+    peers = best_evidence(evidence)
+    if not peers:
+        return None, False
+    if len({digest(choice_value(e['value'], field)) for e in peers}) > 1:
+        return None, True
+    # Prefer explicit evidence, then choose a stable source and proof independently of transport order.
+    return max(peers, key=lambda e: (
+        bool(e.get('explicit')), e['source'], e['url'],
+        digest({k: v for k, v in e.items() if k != 'checked_at'}),
+        at(e['checked_at']),
+    )), False
+
+
+def describe_conflict(peers):
+    observations = sorted({(e['source'], e['url'], json.dumps(e['value'], ensure_ascii=False, sort_keys=True))
+                           for e in peers})
+    return 'Источники одного ранга расходятся: ' + '; '.join(
+        f'{value} ({source}, {url})' for source, url, value in observations
+    )
 
 
 def bind(field,race,result):
@@ -141,7 +165,10 @@ def normalize(report,races,registry,documents=None,*,include_confirmed=False):
         if group['field']=='price_rub':
             day=report.get('day')
             group['evidence']=[e for e in group['evidence'] if not day or (not e.get('valid_from') or e['valid_from']<=day) and (not e.get('valid_through') or e['valid_through']>=day)]
-        proof,conflict=choose(group['evidence'])
+        proof,conflict=choose(group['evidence'], field=group['field'])
+        if conflict:
+            changes.append(dict(group, new=group['old'], selected=None, conflict=True))
+            continue
         if not proof:
             proof=next((e for e in group['evidence'] if e.get('identity_error')),None)
         if not proof:continue
@@ -154,8 +181,9 @@ def reason(change,*,day,blocked):
     if isinstance(day,str):day=date.fromisoformat(day)
     field=change['field'];new=change['new']
     if field not in FIELDS:return 'Поле не поддерживается автоматикой'
+    proof,conflict=choose(change.get('evidence',[]), field=field)
+    if conflict:return describe_conflict(best_evidence(change['evidence']))
     if value_key(change) in blocked:return 'Это значение откатили; источник ещё не изменил его'
-    proof,conflict=choose(change.get('evidence',[]))
     if proof is None:return 'Нет однозначного источника'
     if proof['value']!=new:return 'Предложение не совпадает с выбранным источником'
     try:
@@ -197,7 +225,6 @@ def reason(change,*,day,blocked):
         try:
             if len(new)!=2 or any(date.fromisoformat(d).year!=2027 for d in new) or new[0]>new[1]:return 'Неверная дата'
         except (ValueError,TypeError):return 'Неверная дата'
-        # The newest primary resolves an enduring disagreement with a visible note.
     if field=='course_addition':
         if proof['rank']!=1:return 'Новая дистанция требует первоисточника'
         if date.fromisoformat(change['start'])-day<=timedelta(days=14):return 'До старта не больше 14 дней'
@@ -209,11 +236,15 @@ def classify(changes,*,day,auto_apply='off',history=()):
     blocked=rollback_blocks(history);automatic=[];owner=[];executor=[];alerts=[]
     for original in changes:
         c=deepcopy(original)
+        proof, conflict = choose(c.get('evidence', []), field=c['field'])
+        if conflict:
+            executor.append(dict(c, new=c['old'], selected=None, conflict=True,
+                                 reason=describe_conflict(best_evidence(c['evidence']))))
+            continue
         if c['old']==c['new']:continue
         why=reason(c,day=day,blocked=blocked)
         if not why and auto_apply!='on':why='AUTO_APPLY выключен или неизвестен'
         if why:executor.append(dict(c,reason=why));continue
-        proof,_=choose(c['evidence'])
         c['selected']=proof
         if c['field']=='price_rub':
             old=c['old'];c['sharp_price']=bool(c['new']==0 or type(old) is int and (old==0 and c['new']>0 or old>0 and (c['new']>2*old or c['new']*2<old)))
@@ -243,16 +274,19 @@ def annotate(changes,report,races,state,day,tier_ids=()):
     state.setdefault('conflicts',{});notes={n:deepcopy(r.get('autopilotNotes',{})) for n,r in races.items()};owner=[];active=set()
     for c in changes:
         key=digest(identity(c));note_key=c['field']+':'+str(c.get('slot_id') or 'event')
-        proof,conflict=choose(c['evidence'])
-        if not proof:continue
+        proof,conflict=choose(c['evidence'], field=c['field'])
+        if not (proof or conflict):continue
         notes[c['race']].pop(note_key,None)
         if conflict:
             active.add(key)
             entry=state['conflicts'].setdefault(key,dict(first_seen=day,race_id=c['race_id']))
             entry['last_seen']=day
-            notes[c['race']][note_key]=dict(kind='conflict',field=c['field'],slot_id=c.get('slot_id'),url=proof['url'],observed=digest(sorted((e['source'],digest(e['value'])) for e in c['evidence'] if e.get('rank')==1)))
-            if c['race_id'] in tier_ids and (date.fromisoformat(day)-date.fromisoformat(entry['first_seen'])).days>7:
-                owner.append(dict(c,conflict_since=entry['first_seen'],reason='Два первоисточника расходятся больше 7 дней у уровня А'))
+            peers = best_evidence(c['evidence'])
+            notes[c['race']][note_key]=dict(kind='conflict',field=c['field'],slot_id=c.get('slot_id'),
+                url=min(e['url'] for e in peers),observed=digest(sorted((e['source'],digest(e['value'])) for e in peers)))
+            if peers[0]['rank']==1 and c['race_id'] in tier_ids and (date.fromisoformat(day)-date.fromisoformat(entry['first_seen'])).days>7:
+                owner.append(dict(c, new=c['old'], selected=None, conflict=True, conflict_since=entry['first_seen'],
+                                  reason=describe_conflict(peers)))
         elif proof['rank']==2:notes[c['race']][note_key]=dict(kind='aggregator',field=c['field'],slot_id=c.get('slot_id'),url=proof['url'],observed=digest(proof['value']))
     for key in list(state['conflicts']):
         # Only a fresh resolving observation clears an old conflict; network errors do not.
