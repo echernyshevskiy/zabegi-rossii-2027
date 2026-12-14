@@ -4,6 +4,9 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 const { test } = require('node:test');
 const source = fs.readFileSync(path.join(__dirname, '../../work/planning.js'), 'utf8');
+const typographyContext = vm.createContext({});
+vm.runInContext(fs.readFileSync(path.join(__dirname, '../../work/typography.js'), 'utf8') + ';globalThis.T=Typography', typographyContext);
+const Typography = typographyContext.T;
 
 // Exercise the shipped filter handlers with a small DOM adapter, without network.
 function harness() {
@@ -19,7 +22,7 @@ function harness() {
   };
   const quickButton = get('quick-run');
   quickButton.dataset = { filter: 'teamRun' };
-  const context = vm.createContext({ get, document: { querySelectorAll: () => [quickButton] },
+  const context = vm.createContext({ get, Typography, document: { querySelectorAll: () => [quickButton] },
     make: (_tag,attrs={},label='') => ({...attrs,textContent:label,append() {}}), crossIcon() {}, focused: null });
   vm.runInContext(`
     const controls={query:{value:''},region:{value:'',selectedOptions:[{textContent:'Регион'}]}};

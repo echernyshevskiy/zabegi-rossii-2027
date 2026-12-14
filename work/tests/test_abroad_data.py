@@ -208,14 +208,15 @@ class AbroadBuildTests(unittest.TestCase):
         # Цена в валюте старта, рядом — справочные рубли по курсу ЦБ с датой курса над таблицей.
         self.assertIn('€', result['price'])
         self.assertNotIn('₽', result['price'])
-        self.assertEqual(result['rub'], '≈ 19\u00a0400 ₽')
+        # Неразрывные пробелы: «≈», число и знак рубля не разрываются.
+        self.assertEqual(result['rub'], '≈\u00a019\u00a0400\u00a0₽')
         day = date.fromisoformat(self.rates['date'])
-        self.assertIn(f'по курсу ЦБ на {day.day} ', result['fx'])
+        self.assertIn(f'по\u00a0курсу ЦБ на\u00a0{day.day}\u00a0', result['fx'])
         self.assertIn(str(day.year), result['fx'])
         self.assertEqual(result['russianFx'], 0)
         self.assertEqual((result['fxBelowTable'], result['fxSmaller'], result['fxMuted']), ('TABLE', True, True))
         # Время: «по местному времени», а в календаре 09:15 по Берлину (UTC+2) — это 07:15 UTC.
-        self.assertIn('по местному времени', result['deadline'])
+        self.assertIn('по местному времени', result['deadline'].replace('\u00a0', ' '))
         self.assertNotIn('мск', result['deadline'])
         self.assertIn('DTSTART:20270926T071500Z', result['calendar'])
 
@@ -241,6 +242,8 @@ PROBE = r'''
     set(controls.query,'istanbul','input');out.istanbul=ids();
     set(controls.query,'','input');
     const id=__WORLD__,race=races.find(race=>race.id===id),detail=document.getElementById('race-detail-'+id);
+    // Карточку раскрываем, как посетитель: неразрывные пробелы в ней ставятся при первом раскрытии.
+    if (detail.hidden) document.getElementById('race-button-'+id).click();
     const price=detail.querySelector('.price-value');
     out.price=price.firstChild.textContent;out.rub=price.querySelector('.price-rub')?.textContent;
     const fx=detail.querySelector('.price-fx');out.fx=fx?.textContent;
