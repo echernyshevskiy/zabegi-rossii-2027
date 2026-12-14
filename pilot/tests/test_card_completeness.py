@@ -27,6 +27,22 @@ class CardCompletenessTests(unittest.TestCase):
         self.assertIn('страница старта', text)
         self.assertNotIn('№ 3', text)
 
+    def test_description_gap_requires_current_review_and_disappears_after_edit(self):
+        row = '1|01-01||MOS|||R|R|Забег|Москва|Клуб|||https://example.org/'
+        details = {'Забег': {'state': 'open', 'slots': [dict(id=1, km=5, price=0, time='12:00')]}}
+        reviewed = {'description_reviews': {'as_of': '2026-12-15', 'through': '2026-12-29',
+                                            'no_text': {'1': 'https://example.org/'}}}
+        current = build(catalogue(row, details), [], {}, day='2026-12-15', reviewed=reviewed)
+        self.assertEqual(current[0]['descriptions_missing'], 1)
+        self.assertEqual(current[0]['required_missing'], 0)
+        self.assertIn('Нет описания: у организатора нет текста о забеге', render(current))
+        stale = build(catalogue(row, details), [], {}, day='2026-12-30', reviewed=reviewed)
+        self.assertEqual(stale[1], [])
+        details['Забег']['description'] = 'Опубликованное описание.'
+        updated = build(catalogue(row, details), [], {}, day='2026-12-15', reviewed=reviewed)
+        self.assertEqual(updated[0]['descriptions'], 1)
+        self.assertEqual(updated[1], [])
+
     def test_dated_reasons_expire_and_fresh_observation_takes_priority(self):
         races = catalogue('1|01-01||MOS|||R|R|Забег|Москва|Клуб|||https://example.org/',
                           {'Забег': {'slots': [dict(id=1, km=5)]}})

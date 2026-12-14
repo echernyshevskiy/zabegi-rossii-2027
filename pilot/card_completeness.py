@@ -11,7 +11,7 @@ from urllib.parse import unquote, urlsplit
 
 from pilot.field_coverage import capabilities
 from pilot.field_freshness import MOSCOW, timestamp
-from pilot.review_queue import table_cell
+from pilot.review_queue import safe_link, table_cell
 from pilot.scope_policy import adult
 from work.organizer_data import OrganizerRegistry
 
@@ -27,6 +27,8 @@ SUMMARY = {
     'times_none': 'Нет времени ни одной взрослой дистанции',
     'registration': 'Указано состояние регистрации',
     'notes': 'Есть примечание',
+    'descriptions': 'Есть описание',
+    'descriptions_missing': 'Нет описания',
     'required_missing': 'Отсутствует хотя бы одно обязательное поле',
 }
 FIELDS = {'distances': 'Дистанции', 'prices': 'Цена', 'times': 'Время', 'registration': 'Регистрация'}
@@ -92,6 +94,13 @@ def build(catalogue, sources, documents, *, day, queue=None, inventory=None, rev
     inventory = (inventory or {}).get('sources', {})
     reviewed = reviewed or {}
     hints = reviewed.get('races', {}) if date.fromisoformat(reviewed.get('as_of', '1900-01-01')) <= day <= date.fromisoformat(reviewed.get('through', '1900-01-01')) else {}
+    description_review = reviewed.get('description_reviews')
+    without_text = {}
+    if description_review:
+        reviewed_on = date.fromisoformat(description_review['as_of'])
+        through = date.fromisoformat(description_review['through'])
+        if reviewed_on <= day <= through:
+            without_text = description_review['no_text']
     organizers = OrganizerRegistry.load()
     counts = Counter(dict.fromkeys(SUMMARY, 0))
     rows = []
@@ -101,6 +110,9 @@ def build(catalogue, sources, documents, *, day, queue=None, inventory=None, rev
             continue
         counts['total'] += 1
         counts['notes'] += bool(row[12].strip())
+        has_description = bool(detail.get('description'))
+        counts['descriptions'] += has_description
+        counts['descriptions_missing'] += not has_description
         slots = adult(detail.get('slots', []))
         lengths = [slot for slot in slots if type(slot.get('km')) in (int, float)
                    and isfinite(slot['km']) and slot['km'] > 0]
@@ -124,6 +136,10 @@ def build(catalogue, sources, documents, *, day, queue=None, inventory=None, rev
                     ('регион', row[3] if row[3] != 'RU' else ''), ('организатор', names), ('страница старта', site)]
                     if not value.strip()]
         gaps = []
+        if not has_description and (url := without_text.get(str(race_id))):
+            source = safe_link(url)
+            gaps.append('Нет описания: у организатора нет текста о забеге с фактами для текущего сезона. '
+                        f'[Страница]({source}), проверено {reviewed_on:%d.%m.%Y}')
         for field, targets in [('distances', [None] if not lengths else []), ('prices', unpriced),
                                ('times', untimed), ('registration', [] if registration else [None])]:
             grouped = defaultdict(list)
@@ -154,7 +170,8 @@ def render(report):
     lines = ['## Полнота карточек российских стартов', '',
              '№ в скобках — постоянный номер дистанции. Бесплатное участие и старт в полночь '
              'учитываются как заполненные поля. Снимок использует каталог и сохранённые наблюдения, '
-             'детские дистанции исключены. Для стартов без дистанций цена и время появятся после добавления состава.', '',
+             'детские дистанции исключены. Для стартов без дистанций цена и время появятся после добавления состава. '
+             'Отметка об отсутствии текста у организатора появляется после ручной проверки источника.', '',
              '| Показатель | Стартов |', '| --- | ---: |']
     lines.extend(f'| {label} | {counts[key]} |' for key, label in SUMMARY.items())
     lines.extend(['', '| Организатор | Домен источника | № | Старт | Пробелы и причины |',
