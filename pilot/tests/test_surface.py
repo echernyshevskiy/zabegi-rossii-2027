@@ -17,6 +17,11 @@ class Surface(unittest.TestCase):
         self.assertIsNone(surface_kind('Покрытие – асфальт. Покрытие – грунт.'))
         self.assertIsNone(classify('разное'))
 
+    def test_odd_platform_description_is_ignored(self):
+        from pilot.surface import rr_text
+        for payload in ({}, {'descriptionHtml': None}, {'descriptionHtml': {'x': 1}}, {'descriptionHtml': 123}, []):
+            self.assertEqual(rr_text(payload), '')
+
     def test_name_keywords_still_win(self):
         self.assertEqual(kind('Лесной трейл', '', 'Покрытие – асфальт.'), 'T')
         self.assertEqual(kind('Марафон района', '', 'Покрытие – асфальт и грунт.'), 'C')

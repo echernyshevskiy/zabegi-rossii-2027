@@ -42,7 +42,11 @@ def surface_kind(text):
 
 
 def rr_text(payload):
-    return ' '.join(BeautifulSoup(payload.get('descriptionHtml') or '', 'html.parser').get_text(' ').split())
+    # Описание — необязательная подсказка: странный ответ площадки не должен откладывать новый старт.
+    html = payload.get('descriptionHtml') if isinstance(payload, dict) else None
+    if not isinstance(html, str):
+        return ''
+    return ' '.join(BeautifulSoup(html, 'html.parser').get_text(' ').split())
 
 
 def rr_code(url):
