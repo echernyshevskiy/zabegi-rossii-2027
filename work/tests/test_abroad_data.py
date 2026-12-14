@@ -219,6 +219,7 @@ class AbroadBuildTests(unittest.TestCase):
         self.assertIn('по местному времени', result['deadline'].replace('\u00a0', ' '))
         self.assertNotIn('мск', result['deadline'])
         self.assertIn('DTSTART:20270926T071500Z', result['calendar'])
+        self.assertEqual((result['cardLinks'], result['aboutBelowTable'], result['cardHeadings']), (0, True, 0))
 
 
 class Quiet(http.server.SimpleHTTPRequestHandler):
@@ -253,7 +254,11 @@ PROBE = r'''
     out.fxMuted=getComputedStyle(fx).color!==getComputedStyle(price).color;
     out.russianFx=races.filter(race=>!race.abroad).map(race=>document.getElementById('race-detail-'+race.id))
       .filter(node=>node&&node.querySelector('.price-rub, .price-fx')).length;
-    out.deadline=[...detail.querySelectorAll('.as-of')].map(node=>node.textContent).join(' | ');
+    out.deadline=detail.querySelector('.reg-summary')?.textContent||'';
+    // Ссылок в карточке нет (сайт — в названии), всё о забеге — под таблицей дистанций, без подзаголовков.
+    out.cardLinks=detail.querySelectorAll('a').length;
+    out.aboutBelowTable=Boolean(detail.querySelector('.course-details').compareDocumentPosition(detail.querySelector('.race-about'))&Node.DOCUMENT_POSITION_FOLLOWING);
+    out.cardHeadings=detail.querySelectorAll('h3,dt').length;
     out.calendar=calendarEvent(race,race.detail.slots[0]);
   } catch (error) {out.error=String(error&&error.stack||error);}
   const pre=document.createElement('pre');pre.id='abroad-probe';pre.textContent=JSON.stringify(out);document.body.append(pre);

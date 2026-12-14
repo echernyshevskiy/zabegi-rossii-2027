@@ -18,8 +18,8 @@ function hideTeamPersonalLink({focus=false}={}) {
 }
 function renderTeamJoinState(state) {
   const entry=state.join||{},form=get('team-join-form');
-  get('team-join').hidden=!entry.found||entry.status==='success';
-  get('team-join-existing').hidden=!state.hasKey;
+  // Вошедшему по персональной ссылке приглашение создать аккаунт не показываем.
+  get('team-join').hidden=state.hasKey||!entry.found||entry.status==='success';
   form.hidden=state.hasKey||!entry.available;
   form.setAttribute('aria-busy',String(entry.status==='saving'));
   get('team-join-nick').disabled=entry.status==='saving';

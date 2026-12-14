@@ -87,6 +87,8 @@
 .save-button.save-error{outline:1px solid var(--ink);outline-offset:-4px}
 .race>.team-write-feedback:not(:empty){padding:8px 12px;border-top:1px solid var(--line)}
 .team-race-summary{display:grid;gap:4px;border-bottom:1px solid var(--line);padding-bottom:10px}
+/* У таблицы дистанций своя верхняя линия — вторая подряд не нужна. */
+.team-race-summary:has(+ .course-details){border-bottom:0;padding-bottom:0}
 .team-group{font-size:.8rem;line-height:1.5;overflow-wrap:anywhere;font-weight:400}
 .race-team-mark.race-team-count{font-size:.8rem;font-weight:700;font-variant-numeric:tabular-nums}
 .race-team-mark.is-empty{visibility:hidden}
@@ -95,11 +97,14 @@
 .source-open{color:var(--trail);font-weight:700}
 .race-planning{display:grid;gap:10px;max-width:900px}
 .race-planning p{margin:0}
-.reg-summary,.route-summary{display:flex;flex-wrap:wrap;gap:3px 14px;align-items:baseline}
-.reg-summary h3{font-size:.86rem;font-weight:700;color:var(--ink);text-align:left}
+.route-summary{display:flex;flex-wrap:wrap;gap:3px 14px;align-items:baseline}
+/* Всё о забеге под дистанциями — абзацами, без подзаголовков и ссылок. */
+.race-about{display:grid;gap:6px;max-width:73ch;font-size:.875rem;line-height:1.5}
+.race-about .registration-reminder{justify-self:start;min-height:36px;font-size:.8rem}
+.reg-summary strong{font-weight:700;color:var(--ink)}
 .reg-summary .source-open{color:var(--trail)}
-.source-state.source-soldout,.reg-summary .source-soldout{width:max-content;max-width:100%;padding:2px 5px;border-radius:4px;background:#f8e5d9;color:#853719;font-weight:700}
-.reg-summary .as-of{font-size:.77rem;color:var(--muted)}
+.source-state.source-soldout,.reg-summary .source-soldout{padding:1px 5px;border-radius:4px;background:#f8e5d9;color:#853719;font-weight:700}
+.race-cancelled-note{font-weight:700}
 .race-planning .subtle{color:var(--muted);font-size:.8rem}
 .course-details .price-fx{margin:6px 0 8px;max-width:none;font-size:.72rem;line-height:1.4;color:var(--muted)}
 .price-rub{display:block;margin-top:2px;font-size:.75rem;line-height:1.4;color:var(--muted);white-space:nowrap}
@@ -128,7 +133,6 @@
 .save-distance[aria-disabled="true"]{opacity:.65;cursor:default}
 .save-distance.is-saving{opacity:.75}
 .save-distance.save-error{outline:1px solid var(--ink);outline-offset:-4px}
-.regulation-link{font-size:.8rem}
 @media (max-width: 750px) {
   .course-details table,.course-details tbody{display:block}
   .course-details tbody tr{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
@@ -140,16 +144,7 @@
   .course-actions .plain-button{min-height:44px;margin:0}
   .race-calendar{width:44px}
 }
-.logistics dl{margin:3px 0 0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:3px 9px}
-.logistics dt{font-weight:600}
-.logistics dd{margin:0;max-width:73ch}
-.race-actions,.calendar-controls{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:end}
-.registration-action{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
-.registration-date{color:var(--muted);font-size:.8rem}
-.race-actions button,.race-actions .cta{min-height:36px;font-size:.8rem}
-.race-actions .cta{display:inline-flex;align-items:center;background:var(--trail);color:white;border:1px solid var(--trail);border-radius:6px;padding:5px 9px;text-decoration:none;font-weight:650}
-.race-actions .cta:hover{background:#283e19}
-@media(max-width:750px){.planning-toolbar{gap:7px}.quick-filter{padding:4px 6px}.logistics dl{grid-template-columns:1fr;gap:1px}.logistics dd+dt{margin-top:4px}.race-actions{align-items:stretch}.race-actions .cta{justify-content:center}}
+@media(max-width:750px){.planning-toolbar{gap:7px}.quick-filter{padding:4px 6px}}
 
 
 
@@ -238,7 +233,6 @@
 .catalog-filterbar .active-filters { margin: 0; }
 .catalog-actions { display: grid; justify-items: end; gap: 4px; margin-inline-start: auto; max-width: 100%; text-align: end; font-size: .83rem; }
 .catalog-proposal { color: var(--ink); text-underline-offset: .2em; }
-.calendar-controls strong { align-self: center; font-size: .8rem; }
 
 .team-diag{margin-block:20px 28px;padding-block:16px;border-block:1px solid var(--line)}
 .team-diag h2{font-size:1.15rem;margin:0 0 8px}
@@ -261,6 +255,4 @@
 #team-my-link[aria-expanded=true] .chevron{transform:rotate(180deg)}
 .race-distance-range{display:block;font-weight:500;white-space:nowrap}
 .race-distance-count{display:block;font-size:.75rem;color:var(--muted)}
-.type.course-kids{margin-inline-start:4px;border:1px solid var(--line);padding:2px 6px;background:var(--white);color:var(--muted);white-space:nowrap}
-.price-shared{margin:8px 0 0;font-size:.78rem;color:var(--muted)}
-.price-shared .price-validity{display:inline;margin:0;max-width:none}
+

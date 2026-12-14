@@ -52,12 +52,11 @@ __INTER_LICENSE__
 <div class="search-panel" inert>
 <form class="filters" id="filters" aria-label="Фильтры календаря">
 <span class="sr-only" id="team-activity-note">Показывает ваши отметки в этом браузере.</span>
-<span class="sr-only" id="registration-check">Дата проверки указана в карточке забега, если она известна.</span>
 <button class="plain-button quick-filter quick-mine" type="button" data-filter="mine" aria-pressed="false" aria-label="Мои забеги: хочу или купил слот" title="Мои забеги: хочу или купил слот"><svg class="heart-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5l-1.1-1C6.7 15.8 4 13.3 4 9.9a4.4 4.4 0 0 1 8-2.6 4.4 4.4 0 0 1 8 2.6c0 3.4-2.7 5.9-6.9 9.6z"/></svg><span class="quick-mine-label">Мои забеги</span></button>
 <button class="plain-button quick-filter quick-team" type="button" id="quick-team-want" data-filter="teamWant" aria-describedby="team-activity-note" aria-pressed="false"><svg class="st-mark" viewBox="0 0 31 46" aria-hidden="true"><use href="#territory-mark"/></svg>Хотят наши атлеты</button>
 <button class="plain-button quick-filter quick-team filter-extra" type="button" id="quick-team-run" data-filter="teamRun" aria-describedby="team-activity-note" aria-pressed="false"><svg class="st-mark" viewBox="0 0 31 46" aria-hidden="true"><use href="#territory-mark"/></svg>Бегут наши атлеты</button>
 <button class="plain-button quick-filter quick-team filter-extra" type="button" id="quick-support-point" data-filter="supportPoint" aria-pressed="false"><svg class="st-mark" viewBox="0 0 31 46" aria-hidden="true"><use href="#territory-mark"/></svg>Точка поддержки</button>
-<button class="plain-button quick-filter filter-extra" type="button" id="quick-registration" data-filter="registration" aria-describedby="registration-check" aria-pressed="false">Регистрация открыта</button>
+<button class="plain-button quick-filter filter-extra" type="button" id="quick-registration" data-filter="registration" aria-pressed="false">Регистрация открыта</button>
 <button class="plain-button quick-filter filter-extra" type="button" id="quick-weekend" data-filter="weekend" aria-pressed="false">В выходные</button>
 <button class="plain-button quick-filter filter-extra" type="button" id="quick-majors" data-filter="majors" aria-pressed="false">Мировые мейджоры</button>
 <span class="filter-break" aria-hidden="true"></span>
@@ -95,7 +94,7 @@ __PROPOSAL_FORM__
     <button type="button" id="catalog-view-map" aria-controls="catalog-map" aria-pressed="false">Карта</button>
     <button type="button" id="catalog-view-month" aria-controls="catalog-list-panel" aria-pressed="false">Календарь</button>
   </div>
-  <p class="catalog-note">Информация о забеге ознакомительная и обновляется нерегулярно, поэтому её лучше уточнять на сайте организатора.</p>
+  <p class="catalog-note">Информация о забеге ознакомительная и обновляется нерегулярно, уточняйте на сайте организатора.</p>
 </div>
 <div class="catalog-filterbar">
   <div id="catalog-filters" class="active-filters" aria-label="Активные фильтры календаря" hidden></div>
@@ -160,8 +159,6 @@ __PROPOSAL_FORM__
 </div></div>
 <div class="map-selection" id="selection" aria-labelledby="selection-title" hidden></div>
 <div class="map-bottom">
-  <span>Выберите регион для фильтрации или точку для списка стартов.</span>
-  <a href="#catalog" id="map-to-catalog">К календарю</a>
   <button class="plain-button map-clear" type="button" id="map-clear" hidden>Сбросить выбор на карте</button>
   <a class="map-credit" href="https://www.naturalearthdata.com/downloads/10m-cultural-vectors/" target="_blank" rel="noopener">Границы · Natural Earth</a>
   <a class="map-credit" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">Точки · © OpenStreetMap</a>
@@ -300,6 +297,16 @@ function dateText(race) {
   if (race.start===race.end) return a+' '+genMonths[m];
   // Тире не начинает строку: в узкой колонке даты перенос — после него.
   return m===n ? a+'–'+b+' '+genMonths[m] : a+' '+genMonths[m]+'\u00a0– '+b+' '+genMonths[n];
+}
+// Дата в списке: у диапазона через два месяца число и месяц не разрываются — «31 июля –» на одной строке,
+// «1 августа» на следующей. На телефоне колонка уже «1 августа»: там каждая половина с новой строки
+// и переносится внутри, как одиночная дата («30 / июля – / 1 / августа»).
+function dateCell(race) {
+  const cell=make('span',{class:'cell-date'});
+  const [first,second]=dateText(race).split('\u00a0– ');
+  if (second===undefined) cell.textContent=first;
+  else cell.append(make('span',{class:'date-part'},first+'\u00a0–'),' ',make('span',{class:'date-part'},second));
+  return cell;
 }
 function inMonth(race,m) {return monthOf(race.start)<=m && monthOf(race.end)>=m;}
 function distanceIsFiltered() {
@@ -897,7 +904,7 @@ function raceRow(race) {
     button.setAttribute('aria-expanded',String(expanded));
   }
   button.onclick=()=>setDetailsOpen(detail.hidden);
-  row.append(make('span',{class:'cell-date'},dateText(race)),title,place,km,teamCell,favorite);
+  row.append(dateCell(race),title,place,km,teamCell,favorite);
   item.append(row,detail);
   // Неразрывные пробелы (Typography): строке — сразу, карточке — при первом раскрытии,
   // чтобы не обрабатывать заранее скрытые карточки. Дату не трогаем: в узкой колонке
@@ -950,10 +957,7 @@ function refresh() {
   const coverage=get('map-coverage');
   get('map-area-legend').hidden=approximate===0;
   coverage.hidden=unmapped===0&&approximate===0;
-  coverage.textContent=Typography.text([
-    approximate?raceCount(approximate)+' на карте — примерная локация (без точных координат от организатора).':'',
-    unmapped?raceCount(unmapped)+' — даже без примерной локации.':'',
-  ].filter(Boolean).join(' '));
+  coverage.textContent=Typography.text('На карте показаны не все забеги — для некоторых пока не известна точная локация');
   get('reset').disabled=!pointFilter&&!Object.values(controls).some(control=>control.value)&&quickFilters.size===0;
   drawStats();
   drawFilterChips();
