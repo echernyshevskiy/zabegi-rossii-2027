@@ -219,6 +219,22 @@ def render(state):
         lines.append('| '+str(e['number'])+' | '+table_cell(e['start'])+' | '+table_cell(e['race']+' · '+e['place'])+' | '+links+' | '+table_cell(e['reason'])+' |')
     return '\n'.join(lines)+'\n'
 
+def package_candidates(changes, additions, executor):
+    """Reconsider capacity-deferred notes when the new starts change the package."""
+    planned_notes = {c['race_id'] for c in changes if c['field'] == 'source_notes'}
+    deferred_notes = {}
+    remaining_executor = []
+    for c in executor:
+        if changes and c['field'] == 'source_notes' and c.get('deferred_by_run_limit'):
+            if c['race_id'] not in planned_notes:
+                deferred_notes[c['race_id']] = {
+                    key: value for key, value in c.items() if key not in ('reason', 'deferred_by_run_limit')
+                }
+        else:
+            remaining_executor.append(c)
+    return [*changes, *additions, *deferred_notes.values()], remaining_executor
+
+
 def prepare():
     from pilot.auto_apply_live import patch_data,plan_id,render_body,git
     from pilot.autopilot import classify
@@ -228,12 +244,15 @@ def prepare():
     queue=load('review-state.json',{});details=json.loads(Path('work/race_details.json').read_text(encoding='utf-8-sig'));races=Path('work/races.txt').read_text(encoding='utf-8-sig')
     state,additions=update(queue,load('previous-new-races.json',{}),races,details)
     auto=load('auto-state.json',{});old=auto.get('current');plan=auto.get('proposals',{}).get(old,{})
-    preview=classify([*plan.get('changes',[]),*additions],day=moscow_day(state['checked_at']),auto_apply=os.environ.get('AUTO_APPLY','off'),history=auto.get('history',[]))
+    candidates, earlier_executor = package_candidates(
+        plan.get('changes', []), additions, load('auto-preview.json', {}).get('executor', [])
+    )
+    preview=classify(candidates,day=moscow_day(state['checked_at']),auto_apply=os.environ.get('AUTO_APPLY','off'),history=auto.get('history',[]))
     from pilot.proposal_validation import partition,write_executor
     from pilot.check_sources import load_baselines
     accepted,refused=partition(load('report.json',{}),preview['automatic'],load_baselines(),details,races)
     preview['automatic']=accepted
-    preview.setdefault('executor',[]).extend(load('auto-preview.json',{}).get('executor',[]))
+    preview.setdefault('executor',[]).extend(earlier_executor)
     preview['executor'].extend(refused)
     write_executor(folder,preview['executor'])
     selected={c['race'] for c in preview['automatic'] if c['field']=='race_addition'}

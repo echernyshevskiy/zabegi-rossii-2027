@@ -271,7 +271,8 @@ def classify(changes,*,day,auto_apply='off',history=()):
             why=f'Превышен лимит {MAX_RACE} фактов на один старт'
             alerts.append(why);executor.extend(dict(c,reason=why) for c in group)
         elif len(selected)+len(group)>MAX_RUN:
-            executor.extend(dict(c,reason=f'Следующая партия: лимит {MAX_RUN} правок за прогон') for c in group)
+            executor.extend(dict(c, reason=f'Следующая партия: лимит {MAX_RUN} правок за прогон',
+                                 deferred_by_run_limit=True) for c in group)
         else:selected.extend(group)
     automatic=selected
     return dict(automatic=automatic,owner=owner,executor=executor,alerts=alerts,applied=0,mode='preview',policy_version=2)

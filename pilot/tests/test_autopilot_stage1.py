@@ -115,6 +115,25 @@ class PolicyTests(unittest.TestCase):
                 self.assertEqual([c['field'] for c in result['automatic']], ['source_notes'])
                 self.assertEqual([c['field'] for c in result['executor']], facts)
 
+    def test_final_package_reconsiders_notes_when_new_start_leaves_room(self):
+        from pilot.new_races import package_candidates
+        from pilot.tests.test_new_races import NOW, ROUTE, card
+        from pilot.new_races import change as new_race
+
+        facts = [dict(change(), slot_id=sid) for sid in range(1, 4)]
+        note = change('source_notes', {}, {'note': 1})
+        review = dict(change('source_notes', {}, {'note': 2}), race_id=7, reason='Требует разбора')
+        addition = new_race(card(), 2, DAY, ROUTE, NOW.isoformat())
+        with patch.object(p, 'MAX_RUN', 3):
+            first = p.classify([*facts, note], day=DAY, auto_apply='on')
+            self.assertEqual([c['field'] for c in first['automatic']], ['price_rub'] * 3)
+            candidates, pending = package_candidates(first['automatic'], [addition], [*first['executor'], review])
+            final = p.classify(candidates, day=DAY, auto_apply='on')
+        self.assertEqual([c['field'] for c in final['automatic']], ['race_addition', 'source_notes'])
+        self.assertNotIn('deferred_by_run_limit', final['automatic'][1])
+        self.assertEqual(pending, [review])
+        self.assertEqual([c['field'] for c in final['executor']], ['price_rub'] * 3)
+
     def test_rollback_value_is_vetoed_until_source_value_really_changes(self):
         c=change();state=load_state();state['history']=[dict(c,kind='rollback')]
         self.assertFalse(self.run_change(c,history=state['history'])['automatic'])
