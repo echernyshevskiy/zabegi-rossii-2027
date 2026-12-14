@@ -177,6 +177,9 @@ def render(data):
         lines.append(f"| {table_cell(r['name'])} | {r['count']} | {r['tier']} | {r['read']}/{r['count']} | {r['prices']} | {r['registration']} |")
     lines += ['', 'Источник подсчёта: work/races.txt, work/race_details.json, pilot/source_registry.json, '
         'профили положений и текущая политика pilot/auto_apply.py. Новые адаптеры и новая политика в этапе 0 не включаются.', '']
+    if 'card_completeness' in data:
+        from pilot.card_completeness import render as render_completeness
+        lines.append(render_completeness(data['card_completeness']))
     return '\n'.join(lines)
 
 
@@ -199,6 +202,13 @@ def generate(output, *, enabled='unknown', state_ref=None, day=None, saved=None)
         saved['tier_health']=assess_tier({},baselines,saved['tier_health'])
     data=build(rows,baselines,(*configured_sources(baselines),*definitions(baselines)),reviewed_regulations(),config,
                day=day or datetime.now(MOSCOW).date().isoformat(),enabled=enabled,queue_sha=sha,**saved)
+    from pilot.card_completeness import build as completeness, load_reviewed
+    from pilot.weekly_digest import catalogue
+    races = catalogue((ROOT/'work/races.txt').read_text(encoding='utf-8-sig'), details)
+    inventory = read_git_json(sha, 'course-inventory.json', {}) if sha else {}
+    data['card_completeness'] = completeness(races, configured_sources(baselines), reviewed_regulations(),
+                                             day=data['day'], queue=data['queue'], inventory=inventory,
+                                             reviewed=load_reviewed(ROOT))
     output.parent.mkdir(parents=True,exist_ok=True)
     output.write_text(render(data),encoding='utf-8')
     return data
