@@ -130,6 +130,10 @@ def validate(report,changes,baselines):
         race=byid.get(change['race_id']);field=change['field'];sid=change['slot_id']
         if not race:
             failures.append(dict(change,reason='Старт отсутствует в доверенной базе main'));continue
+        from pilot.autopilot_validation import conflict_reason, selected
+        choice = selected(report, baselines, race['name'], field, sid=sid)
+        if conflict := conflict_reason(choice):
+            failures.append(dict(change,reason=conflict));continue
         if field=='slot_start' and change['new'] is None:
             slot=next((s for s in race['slots'] if s['id']==sid),None)
             if slot is None or start(slot,race['dates'][0])!=change['old'] or not service_hour(race['id'],sid,change['old']):
@@ -141,10 +145,9 @@ def validate(report,changes,baselines):
             from pilot.course_additions import proposals, same
             reviewed_addition = any(same(slot, change['new']) for slot, _, _ in
                                     proposals(race['id'], report.get('day')))
-        from pilot.autopilot_validation import selected
-        choice = None if reviewed_addition else selected(report, baselines, race['name'], field, sid=sid)
-        if choice is not None:
-            if choice['new']!=change['new']:failures.append(dict(change,reason='Правка расходится с выбранным доверенным источником'))
+        if choice is not None and not reviewed_addition:
+            if choice['new']!=change['new']:
+                failures.append(dict(change,reason='Правка расходится с выбранным доверенным источником'))
             else:evidence.append(dict(change,policy_version=2))
             continue
         if field in ('slot_start','time_limit_min') and 'document_facts' in report:
@@ -192,7 +195,11 @@ def validate(report,changes,baselines):
                 found.append(dict(value=f['observed'],source=source.key,url=result['url'],checked_at=result['checked_at'],
                                   fragment=f.get('fragment') or f['evidence'],page=f.get('page'),document_edition=result.get('document_edition')))
         if rank<=0 or not found or ambiguous or any(v['value']!=change['new'] for v in found):
-            failures.append(dict(change,reason='Нет однозначного свежего подтверждения старшего источника',observations=found))
+            from pilot.autopilot import describe_conflict
+            from pilot.auto_apply import digest
+            why = (describe_conflict(found) if len({digest(v['value']) for v in found}) > 1
+                   else 'Нет однозначного свежего подтверждения старшего источника')
+            failures.append(dict(change,reason=why,observations=found))
         else:evidence.append(dict(change,observations=found))
     return failures,evidence
 
@@ -268,7 +275,9 @@ def main():
     if not changes and not additions and not updates:
         print('No dates, start times, course lengths or durations changed.');return
     baselines=load_baselines();report=collect_with_retry(lambda:collect(changes,baselines)) if changes else {}
-    failures,evidence=validate(report,changes,baselines)
+    from pilot.autopilot_validation import shared_choices
+    with shared_choices(report, baselines):
+        failures,evidence=validate(report,changes,baselines)
     for addition in [*additions,*updates]:
         try:evidence.append(confirm_race(addition))
         except Exception as error:failures.append(dict(race_id=addition['race_id'],slot_id=None,field=addition['field'],reason=str(error)))

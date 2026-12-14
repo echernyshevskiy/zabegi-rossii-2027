@@ -35,10 +35,12 @@ def validate_price_dates(report, changes, baselines):
     failures = []
     for race, sid, km, price, until in changes:
         price_day(until)
-        from pilot.autopilot_validation import selected
+        from pilot.autopilot_validation import conflict_reason, selected
         choice=selected(report,baselines,race,'price_until',sid=sid)
         if choice is not None:
-            if choice['new']!=until:failures.append(f'{race}/{sid}: срок цены расходится с выбранным источником')
+            conflict = conflict_reason(choice)
+            if conflict or choice['new']!=until:
+                failures.append(f'{race}/{sid}: ' + (conflict or 'срок цены расходится с выбранным источником'))
             continue
         if not supports_price_dates(race, baselines) or until < report['day']:
             continue  # Manual source review / an already expired historical price.
@@ -78,10 +80,12 @@ def validate(report, changes, baselines):
             failures.append(label)
             continue
         sid = bound[0]['id']
-        from pilot.autopilot_validation import selected
+        from pilot.autopilot_validation import conflict_reason, selected
         choice=selected(report,baselines,race,'price_rub',sid=sid)
         if choice is not None:
-            if choice['new']!=expected:failures.append(label)
+            conflict = conflict_reason(choice)
+            if conflict or choice['new']!=expected:
+                failures.append(f'{label}: {conflict}' if conflict else label)
             continue
         fields = [field for _, field in observed.get((race, sid), [])
                   if type(field.get('slot_id')) is int and field['slot_id'] == sid]
@@ -89,6 +93,17 @@ def validate(report, changes, baselines):
                 or fields[0]['observed'] != expected
                 or not tariff_allows_price(report, race, sid, expected, baselines)):
             failures.append(label)
+    return failures
+
+
+def validate_tariffs(report, changes, baselines):
+    from pilot.autopilot_validation import conflict_reason, selected
+    failures = []
+    for name, sid, periods in changes:
+        choice = selected(report, baselines, name, 'tariff_schedule', sid=sid)
+        conflict = conflict_reason(choice)
+        if conflict or choice is None or choice['new'] != periods:
+            failures.append(f'{name}/{sid}: ' + (conflict or 'тарифы не подтверждены'))
     return failures
 
 
@@ -128,9 +143,10 @@ def main():
             results = list(executor.map(lambda source: check_source(source, baselines[source.race], None), selected))
         return {'day': datetime.now(MOSCOW).date().isoformat(), 'sources': results}
     report = collect_with_retry(collect)
-    failures = validate(report, changes, baselines) + validate_price_dates(report, dates, baselines)
-    from pilot.autopilot_validation import confirms
-    failures += [f'{name}/{sid}: тарифы' for name,sid,periods in schedules if not confirms(report,baselines,name,'tariff_schedule',periods,sid=sid)]
+    from pilot.autopilot_validation import shared_choices
+    with shared_choices(report, baselines):
+        failures = validate(report, changes, baselines) + validate_price_dates(report, dates, baselines)
+        failures += validate_tariffs(report, schedules, baselines)
     if failures:
         raise ValueError('Цены не подтверждены свежими данными: ' + '; '.join(failures) + '. ' + RECHECK)
     print(f'Confirmed current prices for {len(changes)} courses.')

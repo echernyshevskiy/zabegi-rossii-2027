@@ -3,7 +3,7 @@ from contextlib import contextmanager
 from contextvars import ContextVar
 from copy import deepcopy
 from pilot.check_sources import SOURCE_REGISTRY
-from pilot.autopilot import normalize,reason
+from pilot.autopilot import best_evidence,describe_conflict,normalize,reason
 
 
 _batch=ContextVar('validation_batch',default=None)
@@ -40,11 +40,20 @@ def selected(report,baselines,name,field,sid=None,km=None):
             slots=[s for s in baselines[name]['slots'] if s['id']==sid]
             if len(slots)!=1 or slots[0]['km']!=km:return None
         if len(candidates)!=1:return None
-        c=deepcopy(candidates[0]);day=report.get('day') or c['selected']['checked_at'][:10]
+        c=deepcopy(candidates[0])
+        if c['conflict']:
+            return c
+        day=report.get('day') or c['selected']['checked_at'][:10]
         return c if reason(c,day=day,blocked=set()) is None else None
     except (KeyError,ValueError,TypeError):return None
 
 
 def confirms(report,baselines,name,field,expected,sid=None,km=None):
     choice=selected(report,baselines,name,field,sid=sid,km=km)
-    return choice is not None and choice['new']==expected
+    return choice is not None and not choice['conflict'] and choice['new'] == expected
+
+
+def conflict_reason(choice):
+    if choice is not None and choice['conflict']:
+        return describe_conflict(best_evidence(choice['evidence']))
+    return None

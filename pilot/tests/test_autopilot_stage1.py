@@ -47,10 +47,12 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(len(self.run_change(c)['automatic']),1)
         self.assertEqual(self.run_change(c)['owner'],[])
 
-    def test_fresher_primary_wins_with_conflict(self):
+    def test_primary_disagreement_has_no_selected_proof(self):
         c=change();c['evidence'].append(dict(c['evidence'][0],source='official-1',value=4000,checked_at=DAY+'T11:00:00+03:00'))
-        selected,conflict=p.choose(c['evidence']);self.assertEqual(selected['value'],4000);self.assertTrue(conflict)
-        c['new']=4000;self.assertEqual(len(self.run_change(c)['automatic']),1)
+        self.assertEqual(p.choose(c['evidence']), (None, True))
+        preview = self.run_change(c)
+        self.assertFalse(preview['automatic'])
+        self.assertTrue(preview['executor'][0]['conflict'])
 
     def test_no_deletion_and_cancellation_requires_explicit_primary(self):
         for c in [change('deleted_event',True,None),change('cancellation',False,True,rank=2)]:self.assertFalse(self.run_change(c)['automatic'])

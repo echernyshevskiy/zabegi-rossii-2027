@@ -25,10 +25,12 @@ def validate(report,changes,baselines):
     definitions={s.key:s for s in configured_sources(baselines) if 'registration' in s.checks}
     failures=[]
     for name,expected in changes:
-        from pilot.autopilot_validation import selected
+        from pilot.autopilot_validation import conflict_reason, selected
         choice=selected(report,baselines,name,'registration')
         if choice is not None:
-            if choice['new']!=expected:failures.append(f'{name}: статус расходится с выбранным первоисточником')
+            conflict = conflict_reason(choice)
+            if conflict or choice['new']!=expected:
+                failures.append(f'{name}: ' + (conflict or 'статус расходится с выбранным первоисточником'))
             continue
         eligible=[s for s in definitions.values() if s.race==name]
         rank=max((role_rank('registration',s.key) for s in eligible),default=-1)
@@ -69,7 +71,9 @@ def main():
         with ThreadPoolExecutor(max_workers=4) as executor:
             return {'sources':list(executor.map(lambda s:check_source(s,baselines[s.race],None),selected))}
     report=collect_with_retry(collect)
-    failures=validate(report,changes,baselines)
+    from pilot.autopilot_validation import shared_choices
+    with shared_choices(report, baselines):
+        failures=validate(report,changes,baselines)
     if failures:raise ValueError('Регистрация не подтверждена свежими данными: '+'; '.join(failures)+'. '+RECHECK)
     print(f'Confirmed current registration states for {len(changes)} events.')
 

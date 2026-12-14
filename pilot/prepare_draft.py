@@ -281,6 +281,7 @@ def main():
     races = (ROOT / 'work/races.txt').read_text(encoding='utf-8-sig')
     args.out_dir.mkdir(parents=True, exist_ok=True)
     auto_targets = set()
+    conflict_targets = set()
     auto_summary = ''
     (args.out_dir / 'auto-key.txt').unlink(missing_ok=True)
     if not args.queue_only:
@@ -308,6 +309,8 @@ def main():
             (folder / 'body.md').write_text(render_body(plan, args.run_url), encoding='utf-8')
             auto_key.write_text(plan_id(plan)+'\n', encoding='ascii')
         auto_targets = {(c['race'], c['field'], c.get('slot_id')) for c in preview['automatic']}
+        conflict_targets = {(c['race'], c['field'], c.get('slot_id'))
+                            for c in preview.get('executor', []) if c.get('conflict')}
         auto_summary = ('## Автопринятие\n\n'
             + ('AUTO_APPLY=on. ' if args.auto_apply == 'on' else 'AUTO_APPLY выключен. ')
             + f"Подготовлено автоматических изменений: {len(plan['changes']) if plan else 0}. "
@@ -315,12 +318,15 @@ def main():
             + '[Неподтверждённые правки — исполнителю](preflight-rejections.md).\n\n'
             + '\n\n'.join(table_cell(a) for a in preview['alerts']) + '\n\n')
     if not args.queue_only and preview.get('policy_version') == 2:
-        managed={(c['race_id'],c['field']) for c in [*preview['automatic'],*preview.get('executor',[])]}
+        managed={(c['race_id'],c['field']) for c in [*preview['automatic'],*preview.get('executor',[])]
+                 if not c.get('conflict')}
         conflicts={(c['race_id'],c['field']) for c in preview.get('owner',[])}
         queue['autopilot']=dict(policy_version=2,conflict_questions=preview.get('owner',[]),owner_conflicts=[list(c) for c in sorted(conflicts)],
                                managed=[list(c) for c in sorted(managed)])
         for row in queue['entries'].values():
-            if row['status']=='pending' and row.get('category')=='change' and (row['race_id'],row['field']) in managed-conflicts:
+            target = (row['race'], row['field'], (row.get('proposal_evidence') or {}).get('slot_id'))
+            if (row['status']=='pending' and row.get('category')=='change'
+                    and (row['race_id'],row['field']) in managed-conflicts and target not in conflict_targets):
                 row['status']='resolved'; row['resolved_by']='autopilot-policy-v2'
     from pilot.queue_health import record
     preview_path=args.out_dir/'auto-preview.json'
@@ -341,12 +347,12 @@ def main():
     proposed, blocked = [], []
     if not args.queue_only and report.get('status') not in ('failed', 'skipped'):
         proposed = propose_prices(report, details, queue=queue, baselines=baselines,
-                                  approved_only=args.auto_apply == 'on', exclude=auto_targets)
+                                  approved_only=args.auto_apply == 'on', exclude=auto_targets | conflict_targets)
         manual_queue = deepcopy(queue)
         for item in manual_queue['entries'].values():
             proof = item.get('proposal_evidence') or {}
             target = (item['race'], item['field'], None if item['field'] == 'registration' else proof.get('slot_id'))
-            if target in auto_targets:
+            if target in auto_targets | conflict_targets:
                 item['status'] = 'pending'
         races, approved, blocked = propose_approved(manual_queue, fresh, baselines, races, details)
         priced = {(item['race'], item['km']) for item in proposed}
