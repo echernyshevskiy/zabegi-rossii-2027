@@ -615,6 +615,14 @@ function logistics(info,place='') {
 function noteParagraphs(text) {
   return confidentText(text).split(/(?<=[.!?…])\s+(?=[«"(]?[А-ЯЁA-Z0-9])/u).filter(Boolean);
 }
+// Описание забега — связный текст в 2–4 предложения, идёт первым абзацем блока «о забеге». Если описание
+// есть, короткое примечание не показываем: всё особенное о старте описание уже говорит.
+function raceDescription(info) {
+  return confidentText(info.description);
+}
+function aboutParagraphs(race,info) {
+  return [...(raceDescription(info)?[]:noteParagraphs(race.note)),...logistics(info,race.place)];
+}
 // Лотерея на слот (мейджоры): даты приёма заявок и результатов на сезон, обычно следующий.
 function lotteryDetails(lottery) {
   if (!lottery) return null;
@@ -640,6 +648,8 @@ function racePlanning(race,slots) {
   wrapper.append(courseDetails(race,slots)||calendarButton(race,null));
   const about=make('div',{class:'race-about'});
   if (info.cancelled===true) about.append(make('p',{class:'race-cancelled-note'},'Старт отменён организатором.'));
+  const description=raceDescription(info);
+  if (description) about.append(make('p',{class:'race-description'},description));
   const {state,upcoming,className,label,scheduleNote,reminderDate}=registrationPresentation(race);
   const registration=make('p',{class:'reg-summary'});
   // «Статус регистрации уточняется» не показываем: важно только, когда регистрация откроется.
@@ -663,7 +673,7 @@ function racePlanning(race,slots) {
   if (lottery) about.append(lottery);
   const registrationNote=confidentText(info.registrationNote);
   if (registrationNote) about.append(make('p',{},registrationNote));
-  for (const paragraph of [...noteParagraphs(race.note),...logistics(info,race.place)]) about.append(make('p',{},paragraph));
+  for (const paragraph of aboutParagraphs(race,info)) about.append(make('p',{},paragraph));
   if (about.childElementCount) wrapper.append(about);
   return wrapper;
 }
