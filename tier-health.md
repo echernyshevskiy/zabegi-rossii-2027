@@ -4,12 +4,12 @@
 
 Сбои больше 48 часов — исполнителю, без вопроса владельцу.
 
-- Три вершины: 83 ч · [источник](https://toplist.run/race/3vershiny-2027) · Не прочитаны поддерживаемые поля
-- Горячий лёд Енисея: 83 ч · [источник](https://toplist.run/race/ledovyi-marafon-goryachii-led-eniseya-2027) · Не прочитаны поддерживаемые поля
-- Энгри Бёрдс Трейл: 83 ч · [источник](https://toplist.run/race/engri-berds-treil-2027) · Не прочитаны поддерживаемые поля
-- Закатная миля: 83 ч · [источник](https://toplist.run/race/zakatnaya-milya-2027) · Не прочитаны поддерживаемые поля
-- Охота на Койского мамонта: 83 ч · [источник](https://toplist.run/race/okhota-na-koiskogo-mamonta-2027-2026) · Не прочитаны поддерживаемые поля
-- Зимний вальс. Чаепитие в Коломне: 83 ч · [источник](https://goldenultra.ru/waltz/) · &lt;urlopen error Temporary host cooldown; source not downloaded; retry after 60s&gt;
+- Три вершины: 91 ч · [источник](https://toplist.run/race/3vershiny-2027) · Не прочитаны поддерживаемые поля
+- Горячий лёд Енисея: 91 ч · [источник](https://toplist.run/race/ledovyi-marafon-goryachii-led-eniseya-2027) · Не прочитаны поддерживаемые поля
+- Энгри Бёрдс Трейл: 91 ч · [источник](https://toplist.run/race/engri-berds-treil-2027) · Не прочитаны поддерживаемые поля
+- Закатная миля: 91 ч · [источник](https://toplist.run/race/zakatnaya-milya-2027) · Не прочитаны поддерживаемые поля
+- Охота на Койского мамонта: 91 ч · [источник](https://toplist.run/race/okhota-na-koiskogo-mamonta-2027-2026) · Не прочитаны поддерживаемые поля
+- Зимний вальс. Чаепитие в Коломне: 91 ч · [источник](https://goldenultra.ru/waltz/) · Не прочитаны поддерживаемые поля
 
 ## Что мешает цели 95%
 

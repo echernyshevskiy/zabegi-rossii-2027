@@ -5,6 +5,7 @@
 
 | День | Режим | Результат | Охват стартов | Ошибки источников | Очередь | Новых | Закрыто | Отклонено | Возраст старейшего, дни |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| [2026-12-14](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/49323913031) | scheduled / schedule | partial | 248 / 248 | 8 / 486 | 366 | 346 | 0 | 9 | 5 |
 | [2026-12-14](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/49231827834) | scheduled / schedule | partial | 248 / 248 | 24 / 486 | 365 | 345 | 0 | 9 | 5 |
 | [2026-12-14](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/49191008065) | scheduled / schedule | partial | 248 / 248 | 8 / 486 | 365 | 345 | 0 | 9 | 5 |
 | [2026-12-13](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/49132158602) | manual / workflow_dispatch | partial | 243 / 243 | 20 / 476 | 363 | 344 | 0 | 9 | 4 |
@@ -44,13 +45,12 @@
 | [2026-12-09](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/48289335257) | manual / workflow_dispatch | partial | 149 / 149 | 2 / 189 | 47 | 0 | 0 | 10 | 2 |
 | [2026-12-09](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/48287074338) | manual / workflow_dispatch | partial | 149 / 149 | 10 / 189 | 47 | 4 | 15 | 10 | 2 |
 | [2026-12-08](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/48109246098) | manual / workflow_dispatch | partial | 149 / 149 | 1 / 182 | 59 | 1 | 0 | 10 | 1 |
-| [2026-12-08](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/48093678881) | manual / workflow_dispatch | partial | 149 / 149 | 8 / 182 | 58 | 1 | 2 | 10 | 1 |
 
 ## Текущая очередь по полям
 
 | Поле | Вопросов |
 |---|---:|
-| course_changes | 12 |
+| course_changes | 13 |
 | date_range | 345 |
 | distances_km | 3 |
 | lineup | 4 |
@@ -60,45 +60,45 @@
 
 | Источник | Прогонов с ошибкой | Проверок |
 |---|---:|---:|
-| rules | 48 | 84 |
-| grut | 39 | 84 |
-| regulation-68 | 24 | 52 |
-| official-22 | 24 | 52 |
-| official-67 | 24 | 52 |
-| official-72 | 24 | 52 |
-| official-76 | 24 | 52 |
-| official-77 | 24 | 52 |
-| official-commerce-22 | 8 | 19 |
-| official-commerce-67 | 8 | 19 |
-| official-commerce-72 | 8 | 19 |
-| official-commerce-76 | 8 | 19 |
-| official-commerce-77 | 8 | 19 |
-| myrace-index | 6 | 82 |
-| toplist-114 | 5 | 67 |
-| announcement-231 | 5 | 5 |
-| announcement-233 | 5 | 5 |
-| announcement-235 | 5 | 5 |
-| announcement-241 | 5 | 5 |
-| official-commerce-180 | 4 | 14 |
-| official-commerce-181 | 4 | 14 |
-| official-6 | 3 | 52 |
-| official-102 | 3 | 52 |
-| document-page-6 | 3 | 51 |
-| regulation-67 | 3 | 9 |
-| programme-79 | 2 | 66 |
-| wildtrail | 2 | 84 |
-| announcement-244 | 2 | 2 |
-| announcement-245 | 2 | 2 |
-| announcement-246 | 2 | 2 |
-| announcement-247 | 2 | 2 |
-| tariffs-35 | 1 | 68 |
-| watch-zelrun | 1 | 67 |
-| document-page-36 | 1 | 48 |
-| official-93 | 1 | 52 |
-| official-1 | 1 | 52 |
-| regulation-50 | 1 | 52 |
-| document-page-98 | 1 | 51 |
-| announcement-229 | 1 | 5 |
+| rules | 48 | 85 |
+| grut | 39 | 85 |
+| regulation-68 | 24 | 53 |
+| official-22 | 24 | 53 |
+| official-67 | 24 | 53 |
+| official-72 | 24 | 53 |
+| official-76 | 24 | 53 |
+| official-77 | 24 | 53 |
+| official-commerce-22 | 8 | 20 |
+| official-commerce-67 | 8 | 20 |
+| official-commerce-72 | 8 | 20 |
+| official-commerce-76 | 8 | 20 |
+| official-commerce-77 | 8 | 20 |
+| myrace-index | 6 | 83 |
+| announcement-231 | 6 | 6 |
+| announcement-233 | 6 | 6 |
+| announcement-235 | 6 | 6 |
+| announcement-241 | 6 | 6 |
+| toplist-114 | 5 | 68 |
+| official-commerce-180 | 4 | 15 |
+| official-commerce-181 | 4 | 15 |
+| official-6 | 3 | 53 |
+| official-102 | 3 | 53 |
+| document-page-6 | 3 | 52 |
+| regulation-67 | 3 | 10 |
+| announcement-244 | 3 | 3 |
+| announcement-245 | 3 | 3 |
+| announcement-246 | 3 | 3 |
+| announcement-247 | 3 | 3 |
+| programme-79 | 2 | 67 |
+| wildtrail | 2 | 85 |
+| tariffs-35 | 1 | 69 |
+| watch-zelrun | 1 | 68 |
+| document-page-36 | 1 | 49 |
+| official-93 | 1 | 53 |
+| official-1 | 1 | 53 |
+| regulation-50 | 1 | 53 |
+| document-page-98 | 1 | 52 |
+| announcement-229 | 1 | 6 |
 | announcement-242 | 1 | 1 |
 | announcement-243 | 1 | 1 |
-| programme-8 | 1 | 67 |
+| programme-8 | 1 | 68 |
