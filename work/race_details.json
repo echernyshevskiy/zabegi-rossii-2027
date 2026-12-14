@@ -10575,7 +10575,93 @@
   },
   "ROSA RUN": {
     "state": "planned",
-    "slots": [],
+    "slots": [
+      {
+        "id": 1,
+        "km": 28,
+        "name": "ROSA BLACK TRAIL",
+        "date": "2027-10-10",
+        "legacyKeys": [
+          [
+            28,
+            "ROSA BLACK TRAIL"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "official-commerce-150",
+          "url": "https://iron-star.com/event/rosa-run-2027",
+          "code": "ironstar:black"
+        }
+      },
+      {
+        "id": 2,
+        "km": 2.1,
+        "name": "ROSA CARNIVAL",
+        "date": "2027-10-09",
+        "legacyKeys": [
+          [
+            2.1,
+            "ROSA CARNIVAL"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "official-commerce-150",
+          "url": "https://iron-star.com/event/rosa-run-2027",
+          "code": "ironstar:carnival"
+        }
+      },
+      {
+        "id": 3,
+        "km": 9,
+        "name": "ROSA GREEN TRAIL",
+        "date": "2027-10-10",
+        "legacyKeys": [
+          [
+            9,
+            "ROSA GREEN TRAIL"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "official-commerce-150",
+          "url": "https://iron-star.com/event/rosa-run-2027",
+          "code": "ironstar:green"
+        }
+      },
+      {
+        "id": 4,
+        "km": 7,
+        "name": "ROSA PEAK",
+        "date": "2027-10-08",
+        "legacyKeys": [
+          [
+            7,
+            "ROSA PEAK"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "official-commerce-150",
+          "url": "https://iron-star.com/event/rosa-run-2027",
+          "code": "ironstar:peak"
+        }
+      },
+      {
+        "id": 5,
+        "km": 16,
+        "name": "ROSA RED TRAIL",
+        "date": "2027-10-10",
+        "legacyKeys": [
+          [
+            16,
+            "ROSA RED TRAIL"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "official-commerce-150",
+          "url": "https://iron-star.com/event/rosa-run-2027",
+          "code": "ironstar:red"
+        }
+      }
+    ],
     "registrationCheck": {
       "on": "2026-12-09",
       "state": "planned",
