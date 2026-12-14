@@ -7302,7 +7302,10 @@
           ]
         ],
         "name": "Пять Звёзд · 6 км",
-        "nominalKm": 7
+        "nominalKm": 7,
+        "time": "10:45",
+        "price": 2700,
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=a0a39957-e25f-4e2d-989a-a9e3918d6586"
       },
       {
         "km": 12,
@@ -7312,7 +7315,10 @@
             12,
             ""
           ]
-        ]
+        ],
+        "time": "10:00",
+        "price": 3200,
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=a0a39957-e25f-4e2d-989a-a9e3918d6586"
       },
       {
         "km": 22,
@@ -7328,7 +7334,10 @@
           ]
         ],
         "name": "Хехцир · 22 км",
-        "nominalKm": 20
+        "nominalKm": 20,
+        "time": "09:30",
+        "price": 3600,
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=a0a39957-e25f-4e2d-989a-a9e3918d6586"
       }
     ]
   },
