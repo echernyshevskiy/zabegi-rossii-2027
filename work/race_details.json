@@ -754,6 +754,8 @@
     }
   },
   "Арктический марафон": {
+    "description": "Арктический марафон проходит в Воркуте за полярным кругом. Маршрут ведёт мимо памятника «Воркута — 67-я параллель», а часть марафонской трассы выходит в тундру с видом на Урал. Предусмотрен отдельный зачёт для семей.",
+    "descriptionSource": "https://events.run-rus.com/event/ArcticMarathon_2027",
     "state": "open",
     "regUrl": "https://events.run-rus.com/event/ArcticMarathon_2027",
     "slots": [
@@ -2144,6 +2146,8 @@
     }
   },
   "Бештаугорский Крест": {
+    "description": "Горный трейл на Бештау проходит по тропам и грунтовым дорогам. На подъёмах травянистые склоны сменяются осыпями и выходами скал. С открытых участков видны соседние горы Пятигорья и Главный Кавказский хребет.",
+    "descriptionSource": "https://k-run.ru/beshtaugorskyi-krest",
     "state": "open",
     "slots": [
       {
@@ -2370,6 +2374,8 @@
     }
   },
   "Malidak": {
+    "description": "Malidak — беговой фестиваль в горах Южного Урала. В программу входят маршруты в районе горы Малиновой, от доступных для начинающих до более сложных горных трасс. На площадке фестиваля есть программа для всей семьи.",
+    "descriptionSource": "https://malidak.ru/",
     "state": "open",
     "regUrl": "https://myrace.info/events/2187",
     "slots": [
@@ -2505,6 +2511,8 @@
     }
   },
   "Золотая Чукотка Ультра": {
+    "description": "Летний трейл проходит по открытой тундре у Анадырского лимана. Беговая программа рассчитана на два дня, а поездка на старт может включать переправу через лиман. Для части билетов организаторы предлагают проживание и трансфер.",
+    "descriptionSource": "https://myrace.info/events/2161",
     "state": "open",
     "regUrl": "https://myrace.info/events/2161",
     "regulationUrl": "https://myrace.info/static/236f988c-339f-47c7-a50e-0a06595eac62.pdf",
@@ -2567,6 +2575,8 @@
     }
   },
   "Riekkalansaari Ultra Trail": {
+    "description": "Трейл проходит на острове Риеккалансаари в Ладожских шхерах. На острове леса и луга соседствуют со скальными участками и ущельями. В программу фестиваля входит отдельный ночной забег.",
+    "descriptionSource": "https://startrail.ru/riekkalansaari",
     "state": "open",
     "regUrl": "https://myrace.info/events/2149",
     "regulationUrl": "https://myrace.info/static/99ec5e39-0c4f-4609-99f4-0b82eae8f08b.pdf",
@@ -2688,6 +2698,8 @@
     }
   },
   "Ультрамарафон «Таганай — Тургояк»": {
+    "description": "Длинные маршруты ультратрейла пересекают хребты Таганая и спускаются к Тургояку. На более коротких трассах вдоль озера встречаются лесные участки и броды. Кроме трейла, в программе есть скандинавская ходьба и забег в купальниках.",
+    "descriptionSource": "https://myrace.info/events/2173",
     "state": "open",
     "regUrl": "https://myrace.info/events/2173",
     "slots": [
@@ -3355,6 +3367,8 @@
     }
   },
   "Петербургский марафон «Пушкин — Петербург»": {
+    "description": "Первый пробег из окрестностей Пушкина в Петербург состоялся ещё в двадцатых годах прошлого века. Линейная трасса связывает Пушкин с центром города. Этот выпуск станет сотым в истории пробега.",
+    "descriptionSource": "https://pushkin-run.ru/pushkin-spb-2027",
     "state": "open",
     "regUrl": "https://reg.russiarunning.com/event/100yPeterburgskiyMarafonPushkinPeterburg",
     "slots": [
@@ -3444,6 +3458,8 @@
     }
   },
   "Арена Марафон": {
+    "description": "Петербургский марафон проходит кругами по Крестовскому острову. На маршруте видны стадион и Яхтенный мост, а финиш вынесен с улицы в крытый спортивный комплекс «Арена».",
+    "descriptionSource": "https://pushkin-run.ru/arena2027",
     "state": "open",
     "regUrl": "https://reg.russiarunning.com/event/ArenaMarafon2027",
     "slots": [
@@ -3521,6 +3537,8 @@
     }
   },
   "Царскосельский марафон": {
+    "description": "Шоссейный марафон в Царском Селе проходит среди дворцов и старых парков. Маршруты имеют международную сертификацию AIMS. На этом старте уже проводился чемпионат России по марафону.",
+    "descriptionSource": "https://pushkin-run.ru/tsarskoselsky_marathon_2027",
     "state": "open",
     "regUrl": "https://reg.russiarunning.com/event/TsarskoselskiyMarafon2027",
     "slots": [
@@ -4026,6 +4044,8 @@
     }
   },
   "Бештаугорский Крест — зимний": {
+    "description": "Зимний трейл на Бештау с крутыми подъёмами и спусками. На склонах встречаются лёд, снег и каменные россыпи, а между открытыми участками тропа уходит в лес. На главной вершине работает пункт обогрева с горячим чаем.",
+    "descriptionSource": "https://k-run.ru/beshtaugorskyi-krest-zimniy",
     "slots": [
       {
         "km": 15,
@@ -5227,6 +5247,8 @@
     "autopilotNotes": {}
   },
   "Осенний Павловский забег": {
+    "description": "Осенний забег проходит по аллеям Павловского парка. На маршруте бегуны видят Розовый павильон, Пиль-башню и Висконтиев мост. Трасса даёт возможность рассмотреть парк как часть бывшей императорской резиденции.",
+    "descriptionSource": "https://pushkin-run.ru/pavlovskautumn2027",
     "slots": [
       {
         "km": 3,
@@ -6966,6 +6988,8 @@
     ]
   },
   "Vladivostok Ice Run": {
+    "description": "Ледовый полумарафон проходит в бухте Новик на острове Русском. Основные маршруты проложены по замёрзшей бухте, а смешанный трейл выходит и на берег. В программе есть парный зачёт Love Marathon.",
+    "descriptionSource": "https://icerun.ru/",
     "regUrl": "https://reg.russiarunning.com/event/ICERUN27",
     "trailTerrain": {
       "kind": "plain",
@@ -7061,6 +7085,8 @@
     "regulationUrl": "https://reg.russiarunning.com/file/b5b9a839-8131-4c07-a4e7-408f3b447a2e/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%9B%D0%B5%D0%B4%D0%BE%D0%B2%D1%8B%D0%B8%CC%86_%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD_2027_%D1%81%D0%BA_%D0%B4%D0%BB%D1%8F_%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2_2610-2.pdf/download"
   },
   "Aurora Trail": {
+    "description": "Зимний трейл проходит по сопкам над Белым морем. Линейный маршрут ведёт из Лувеньги в Кандалакшу: участники бегут по морскому льду, затем поднимаются на заснеженные сопки. Есть и более пологий маршрут по тропе здоровья.",
+    "descriptionSource": "https://auroratrail.run/",
     "regulationUrl": "https://auroratrail.run/conditions",
     "trailTerrain": {
       "kind": "mountain",
@@ -7120,6 +7146,8 @@
     ]
   },
   "Alpindustria Elbrus World Race": {
+    "description": "Горный ультратрейл вокруг Эльбруса проходит по высокогорным участкам вдали от населённых пунктов. Затяжные подъёмы ведут почти к четырём тысячам метров. Трасса рассчитана на бегунов с опытом в горах.",
+    "descriptionSource": "https://www.elbrusworldrace.com/elbrus-world-race-2027/",
     "registrationNote": "При регистрации проверяют горный и беговой опыт.",
     "regUrl": "https://alpindustria.ru/competitions/2027.html",
     "regulationUrl": "https://www.elbrusworldrace.com/rules-2027/",
@@ -7251,6 +7279,8 @@
     ]
   },
   "Ультратрейл «Восьмёрка»": {
+    "description": "Линейный ультратрейл следует по восьмому советскому туристскому маршруту. Сначала тропа идёт вдоль Малой Лабы, затем резко набирает высоту к перевалу Аишха. С перевала предстоит длинный спуск в сторону Красной Поляны.",
+    "descriptionSource": "https://k-run.ru/8_marshrut",
     "regUrl": "https://reg.russiarunning.com/event/ultratrailvosmerka2027",
     "trailTerrain": {
       "kind": "mountain",
@@ -7286,6 +7316,8 @@
     }
   },
   "Ультратрейл «Тридцатка»": {
+    "description": "Трейл повторяет тридцатый советский туристский маршрут. Трасса идёт в одном направлении через западную часть Главного Кавказского хребта, мимо Фишта и Оштена. После нескольких перевалов маршрут спускается в сторону Солохаула.",
+    "descriptionSource": "https://k-run.ru/30_marshrut",
     "regUrl": "https://reg.russiarunning.com/event/ULTRATREYLTRIDTsATKA2027",
     "trailTerrain": {
       "kind": "mountain",
@@ -7314,6 +7346,8 @@
     }
   },
   "Хехцир Трейл · весна": {
+    "description": "Весенний трейл в окрестностях Хабаровска проходит по лесным маршрутам Хехцира. На трассах подъёмы чередуются со спусками и переправами через ручьи. Форматы отличаются рельефом и подходят бегунам с разным опытом.",
+    "descriptionSource": "https://trail27.ru/",
     "regUrl": "https://reg.russiarunning.com/event/FernFlower",
     "regulationUrl": "https://reg.russiarunning.com/file/6a2e19fa-1824-4b1d-a5dc-5e9bd0e973c1/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A5%D0%B5%D1%85%D1%86%D0%B8%D1%80%D0%A2%D1%80%D0%B5%D0%B9%D0%BB%2017%2004%202027%20%D1%80%D0%B5%D0%B4%D0%B0%D0%BA%D1%86%D0%B8%D1%8F%201.docx/download",
     "terrain": "Трассы проходят по хребту Хехцир и его окрестностям. На грунтовых тропах встречаются каменистые участки, овраги, ручьи и заболоченные места.",
@@ -7658,6 +7692,8 @@
     ]
   },
   "Крымский зимний ультратрейл": {
+    "description": "Зимние трассы в Крымских горах проходят через Мангуп-Кале, средневековую крепость с пещерами в скалах. На большом круге бегуны проходят через Большой Крымский каньон, поднимаются на яйлу и возвращаются к Мангупу по старой римской дороге.",
+    "descriptionSource": "https://crimeatrail.com/winter-trail",
     "state": "open",
     "regUrl": "https://reg.russiarunning.com/event/cwut27",
     "regulationUrl": "https://reg.russiarunning.com/file/2a41cd3b-1a4f-485b-9a2e-dd5d4889afa0/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20CWUT2027.docx/download",
@@ -10353,6 +10389,8 @@
     "deadline": "2027-04-12"
   },
   "VII горный трейл «Ромашка»": {
+    "description": "Горный трейл проходит по окрестностям Слюдорудника. На размеченных маршрутах бегуны поднимаются на две, три или пять вершин. Короткий вариант подходит для знакомства с горным бегом, длинный рассчитан на опытных участников.",
+    "descriptionSource": "https://myrace.info/events/2174",
     "state": "open",
     "regUrl": "https://myrace.info/events/2174",
     "slots": [
@@ -10671,6 +10709,8 @@
     }
   },
   "Каменск Урбан Трейл": {
+    "description": "Трёхдневный фестиваль в Каменске-Уральском сочетает бег по пересечённой местности с городскими форматами. В программе есть ночной забег с фонарями и рогейн с картой, компасом и контрольными пунктами. Отдельно проводят командную эстафету на мототрассе.",
+    "descriptionSource": "https://myrace.info/events/2256",
     "state": "open",
     "regUrl": "https://myrace.info/events/2256",
     "slots": [
