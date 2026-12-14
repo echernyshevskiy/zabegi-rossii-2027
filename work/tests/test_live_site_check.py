@@ -29,8 +29,10 @@ class LiveSiteCheck(unittest.TestCase):
         self.page = b'<link href="assets/a.css"><script src="assets/a.js"></script>'
         (self.root / 'index.html').write_bytes(self.page)
         (self.root / 'assets/a.css').write_text('body{}', encoding='utf-8')
-        (self.root / 'assets/a.js').write_text('render();const worldSource="assets/world.0a1b.js";', encoding='utf-8')
+        (self.root / 'assets/a.js').write_text('render();const mapSource="assets/map.0c2d.js";const worldSource="assets/world.0a1b.js";',
+                                               encoding='utf-8')
         (self.root / 'assets/world.0a1b.js').write_text('zabegiWorld([["CAN","Канада","M0 0l1 1z"]]);', encoding='utf-8')
+        (self.root / 'assets/map.0c2d.js').write_text('zabegiMap({"shapes":[["MOS","M0 0l1 1z"]],"near":[]});', encoding='utf-8')
         (self.root / 'races.json').write_text(json.dumps({'version': 1, 'races': [{'id': 1}, {'id': 2}]}), encoding='utf-8')
         (self.root / 'organizer-statistics.json').write_text('{}', encoding='utf-8')
         (self.root / 'proposal-publications.json').write_text('{}', encoding='utf-8')
@@ -64,6 +66,15 @@ class LiveSiteCheck(unittest.TestCase):
         self.assertTrue(any('world.0a1b.js' in p for p in self.run_check(races=2)))
         (self.root / 'assets/a.js').write_text('render()', encoding='utf-8')
         self.assertTrue(any('файл контуров мира' in p for p in self.run_check(races=2)))
+
+    def test_map_outlines_loaded_after_the_list_are_checked(self):
+        outlines = self.root / 'assets/map.0c2d.js'
+        outlines.write_text('<html>Not found</html>', encoding='utf-8')
+        self.assertTrue(any('map.0c2d.js' in p and 'повреждены' in p for p in self.run_check(races=2)))
+        outlines.unlink()
+        self.assertTrue(any('map.0c2d.js' in p for p in self.run_check(races=2)))
+        (self.root / 'assets/a.js').write_text('render();const worldSource="assets/world.0a1b.js";', encoding='utf-8')
+        self.assertTrue(any('файл контуров карты' in p for p in self.run_check(races=2)))
 
     def test_private_person_surname_in_published_code_is_reported(self):
         surname = live.private_surnames()[0]

@@ -165,7 +165,8 @@ class AbroadBuildTests(unittest.TestCase):
         x, _ = races[self.ids[0]]['xy']
         russian = [race['xy'][0] for race in races.values() if race['xy'] and 'abroad' not in race]
         self.assertLess(x, min(russian))  # тестовая точка в Берлине — западнее всех российских стартов
-        self.assertEqual(constant(self.abroad, 'shapes'), constant(self.plain, 'shapes'))
+        maps = [next((Path(self.folder.name)/kind/'site'/'assets').glob('map.*.js')).read_bytes() for kind in ('plain', 'abroad')]
+        self.assertEqual(maps[0], maps[1])  # контуры регионов и соседей не зависят от зарубежных стартов
 
     def test_page_in_browser_filters_searches_and_shows_foreign_prices_and_times(self):
         """Настоящая страница в Chrome без окна: фильтры, поиск, валюта и местное время зарубежных стартов."""

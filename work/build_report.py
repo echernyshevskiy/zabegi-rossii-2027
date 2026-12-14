@@ -384,7 +384,20 @@ def world_source(data):
     (folder/name).write_bytes(content)
     return 'assets/'+name
 
-for marker, value in {'__RECORDS__':records,'__LEGACY_RACE_IDS__':legacy_ids,'__TEAM_ACTIVITY__':None,'__TEAM_CONFIG__':team_config,'__REGIONS__':names,'__SHAPES__':shapes,'__GRID__':grid,'__SIZE__':[width,height],'__WORLD_BOX__':world_box,'__PHONE_VIEW__':phone_view(),'__NEAR_COUNTRIES__':near_countries,'__WORLD_SOURCE__':world_source(far_countries)}.items():
+def map_source(data):
+    """Контуры регионов России и соседних стран — почти половина веса страницы, а нужны
+    только карте. На сайте это отдельный файл: страница качает его в фоне, когда список
+    уже показан, поэтому список не ждёт карту. Автономный HTML несёт контуры внутри."""
+    if not args.web_assets:
+        return data
+    content = ('zabegiMap('+js(data)+');\n').encode('utf-8')
+    name = f'map.{hashlib.sha256(content).hexdigest()[:20]}.js'
+    folder = args.output.parent/'assets'
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder/name).write_bytes(content)
+    return 'assets/'+name
+
+for marker, value in {'__RECORDS__':records,'__LEGACY_RACE_IDS__':legacy_ids,'__TEAM_ACTIVITY__':None,'__TEAM_CONFIG__':team_config,'__REGIONS__':names,'__MAP_SOURCE__':map_source({'shapes':shapes,'near':near_countries}),'__GRID__':grid,'__SIZE__':[width,height],'__WORLD_BOX__':world_box,'__PHONE_VIEW__':phone_view(),'__WORLD_SOURCE__':world_source(far_countries)}.items():
     assert text.count(marker)==1, marker
     text=text.replace(marker,js(value))
 account = '''<div id="team-account" class="team-account" aria-label="Участник календаря" hidden>
