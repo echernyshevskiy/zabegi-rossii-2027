@@ -130,8 +130,13 @@ def validate(report,changes,baselines):
         race=byid.get(change['race_id']);field=change['field'];sid=change['slot_id']
         if not race:
             failures.append(dict(change,reason='Старт отсутствует в доверенной базе main'));continue
+        reviewed_addition = False
+        if field == 'course_addition':
+            from pilot.course_additions import proposals, same
+            reviewed_addition = any(same(slot, change['new']) for slot, _, _ in
+                                    proposals(race['id'], report.get('day')))
         from pilot.autopilot_validation import conflict_reason, selected
-        choice = selected(report, baselines, race['name'], field, sid=sid)
+        choice = None if reviewed_addition else selected(report, baselines, race['name'], field, sid=sid)
         if conflict := conflict_reason(choice):
             failures.append(dict(change,reason=conflict));continue
         if field=='slot_start' and change['new'] is None:
@@ -140,12 +145,7 @@ def validate(report,changes,baselines):
                 failures.append(dict(change,reason='Убрать можно только служебное время площадки из реестра main'))
             else:evidence.append(dict(change,service_hour=SOURCE_REGISTRY['service_times'][str(race['id'])]['reason']))
             continue
-        reviewed_addition = False
-        if field == 'course_addition':
-            from pilot.course_additions import proposals, same
-            reviewed_addition = any(same(slot, change['new']) for slot, _, _ in
-                                    proposals(race['id'], report.get('day')))
-        if choice is not None and not reviewed_addition:
+        if choice is not None:
             if choice['new']!=change['new']:
                 failures.append(dict(change,reason='Правка расходится с выбранным доверенным источником'))
             else:evidence.append(dict(change,policy_version=2))
