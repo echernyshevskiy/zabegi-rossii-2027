@@ -324,6 +324,10 @@ def definitions(baselines):
         elif provider=='ironstar':
             from pilot.ironstar_prices import parse as parse_ironstar
             result.append(Source(key_name,names[rid],event['url'],'text/html',partial(parse_ironstar,event=event),('price_rub','registration','date_range'),timeout=30,connect_timeout=10))
+        elif provider=='ironstar_multi':
+            from pilot.ironstar_prices import parse_multi
+            result.append(Source(key_name,names[rid],event['url'],'text/html',partial(parse_multi,event=event),
+                                 ('price_rub','registration','date_range','slot_start','time_limit_min','km','course_inventory'),timeout=30,connect_timeout=10))
         elif provider=='golden':
             result.append(Source(key_name,names[rid],event['url'],'text/html',partial(parse_golden,event=event),('price_rub','registration'),timeout=60,connect_timeout=15))
         else:
