@@ -159,8 +159,6 @@ def patch_data(changes, details, races, registry=None):
         evidence = change['evidence']
         if change['field'] == 'registration':
             proof = next(e for e in evidence if e.get('role') == 'registration' and e.get('explicit'))
-            if change['new'] == 'open' and not race.get('regUrl'):
-                raise ValueError('У открытой регистрации нет ссылки на площадку')
             race.update(state=change['new'], registrationCheck=dict(
                 on=moscow_day(proof['checked_at']).isoformat(), state=change['new'], url=proof['url']))
             continue

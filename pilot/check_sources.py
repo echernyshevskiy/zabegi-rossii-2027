@@ -1910,7 +1910,9 @@ def invalidate_superseded_documents(results, baselines, sources):
 
 def run(fixture_dir=None, *, previous=None, trigger='manual'):
     baselines = load_baselines()
-    from pilot.tier_monitor import prioritize
+    from pilot.tier_monitor import prioritize, fetch_team_priority
+    if fixture_dir is None:
+        print('Приоритет отметок команды:', fetch_team_priority())
     sources = prioritize(configured_sources(baselines),baselines)
     day = datetime.now(MOSCOW).date().isoformat()
     snapshot = snapshot_signature()

@@ -10,6 +10,7 @@ from pilot.document_monitor import inspect,update,compact,document_key
 from pilot.review_queue import update_queue
 from pilot.auto_apply_replay import normalize
 from pilot.auto_apply import classify
+from pilot.scope_policy import legacy_scope
 
 
 class VisualReviewTests(TestCase):
@@ -88,6 +89,7 @@ class ExecutorReviewTests(TestCase):
         deferred=self.run_monitor(report,previous=pending,rules=rules,limit=0)
         self.assertTrue(deferred['races']['900']['question']);self.assertNotIn('executor_review',deferred['races']['900'])
 
+    @legacy_scope()  # проверка сохранённого, но выключенного правилом 14.12.2026 поведения
     def test_document_acknowledgement_keeps_fact_proposals_and_creates_no_owner_decision(self):
         pending=self.run_monitor();report=self.report()
         fact=dict(make_field('slot_start','2027-01-01 09:00',None,'programme','5 км'),decision='candidate',slot_id=1,slot_km=5,slot_code='course-1')

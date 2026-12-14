@@ -11,6 +11,7 @@ from unittest.mock import patch
 
 from pilot import daily_digest as daily, owner_decisions as owner, review_transport as transport
 from pilot.auto_apply import digest
+from pilot.scope_policy import legacy_scope
 
 DAY = '2026-12-08'
 BASE, HEAD = 'a'*40, 'b'*40
@@ -387,6 +388,7 @@ class ExactDecisionTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 owner.build_patch(plan['selected'], plan['action'], files, baselines, plan['comment_url'])
 
+    @legacy_scope()  # проверка сохранённого, но выключенного правилом 14.12.2026 поведения
     def test_real_saved_price_response_is_accepted_only_at_its_exact_revision(self):
         fixture = json.loads(gzip.decompress((Path(__file__).parent/'fixtures/owner-decision-responses.json.gz').read_bytes()))
         selected = list(fixture['queue']['entries'].values())

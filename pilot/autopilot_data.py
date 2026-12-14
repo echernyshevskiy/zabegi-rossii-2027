@@ -58,7 +58,6 @@ def patch(changes,details,races,registry=None,*,rollback=False):
         if field=='source_notes':d['autopilotNotes']=deepcopy(new);continue
         if field=='cancellation':d['cancelled']=new;continue
         if field=='registration':
-            if new=='open' and not d.get('regUrl'):raise ValueError('Нет ссылки регистрации')
             d['state']=new
             if rollback:
                 if c.get('restore_registration_check') is not None:d['registrationCheck']=deepcopy(c['restore_registration_check'])

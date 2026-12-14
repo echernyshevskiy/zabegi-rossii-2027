@@ -10,6 +10,7 @@ from pilot.autopilot_data import patch as patch_data,value
 from pilot.auto_apply import rollback_blocks,value_key,digest
 from pilot.auto_apply_live import source_history,load_state
 from pilot.rollback import build as rollback_build,select as rollback_select
+from pilot.scope_policy import legacy_scope
 
 DAY='2026-12-10'
 NAME='Проверочный старт'
@@ -141,6 +142,7 @@ class PolicyTests(unittest.TestCase):
         different=deepcopy(c);different['new']=4000;different['evidence'][0]['value']=4000
         state=source_history(state,[different],DAY);self.assertFalse(rollback_blocks(state['history']))
 
+    @legacy_scope()  # проверка сохранённого, но выключенного правилом 14.12.2026 поведения
     def test_future_price_is_scheduled_and_not_applied_early(self):
         c=change();c['evidence'][0]['valid_from']='2026-12-20'
         self.assertFalse(self.run_change(c)['automatic'])

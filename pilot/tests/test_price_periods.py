@@ -10,6 +10,7 @@ from pilot.prepare_draft import draft_id, price_observations, propose_prices
 from pilot.review_commands import apply_comment
 from pilot.review_queue import review_bucket, update_queue
 from pilot.validate_draft_prices import changed_price_dates, validate_price_dates, validate
+from pilot.scope_policy import legacy_scope
 
 
 class PricePeriods(TestCase):
@@ -52,6 +53,7 @@ class PricePeriods(TestCase):
         self.assertEqual(item['proposed'], 5500)
         self.assertEqual([e['value'] for e in item['observations']], [5500])
 
+    @legacy_scope()  # проверка сохранённого, но выключенного правилом 14.12.2026 поведения
     def test_same_length_legacy_question_waits_for_both_permanent_tickets(self):
         source = next(s for s in configured_sources(self.baselines) if s.key == 'russiarunning-commerce-8')
         slots = [slot for slot in self.baselines[source.race]['slots'] if slot['km'] == 1]
@@ -136,6 +138,7 @@ class PricePeriods(TestCase):
         self.assertTrue(apply_field(item, [], dict(slots=[slot]), self.race))
         self.assertEqual(slot['priceUntil'], '2026-12-31')
 
+    @legacy_scope()  # проверка сохранённого, но выключенного правилом 14.12.2026 поведения
     def test_an_approved_end_only_updates_its_course_and_keeps_the_amount(self):
         baseline = deepcopy(self.baselines)
         baseline[self.name]['slots'][0]['priceUntil'] = '2026-12-06'

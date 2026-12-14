@@ -175,7 +175,8 @@ class FreshnessEvidence(TestCase):
 
     def test_gaps_retain_unmonitored_and_missing_adult_catalogue_cases(self):
         state=health.update({},B,now=NOW)
-        unknown=next(g for g in state['gaps'] if g['race_id']==150)
+        # Старт 21 — без взрослых дистанций и без разборщика цен (ROSA RUN №150 получил разборщик IRONSTAR).
+        unknown=next(g for g in state['gaps'] if g['race_id']==21)
         self.assertFalse(unknown['adult_ids']);self.assertFalse(unknown['price_reader'])
         text=health.render(state);self.assertIn('Нет точного состава взрослых дистанций',text)
         self.assertEqual(state['fresh_prices_and_registration'],0)

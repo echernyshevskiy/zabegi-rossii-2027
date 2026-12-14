@@ -14,11 +14,13 @@ from pilot.auto_apply_live import patch_data
 from pilot.proposal_validation import failures,partition
 from pilot.validate_draft_prices import changed_prices,validate as validate_prices
 from pilot.validate_draft_courses import catalogue,changed_fields,validate as validate_courses
+from pilot.scope_policy import legacy_scope
 
 DAY='2026-12-11'
 
 
 class WholeCatalogueContract(TestCase):
+    @legacy_scope()  # проверка сохранённого, но выключенного правилом 14.12.2026 поведения
     def test_every_course_price_time_limit_and_every_within_race_permutation(self):
         from pilot.check_sources import configured_sources
         from pilot.document_schedule import definitions

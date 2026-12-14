@@ -7,6 +7,7 @@ from pilot.course_inventory import update_inventory,compare,catalogue_gaps
 from pilot.review_queue import classify_field,fingerprint
 from bs4 import BeautifulSoup
 from datetime import datetime
+from pilot.scope_policy import legacy_scope
 
 
 def course(code,km,name=None,**extra):
@@ -34,6 +35,7 @@ class InventoryChecks(unittest.TestCase):
         self.assertFalse(changes)
         self.assertEqual(len(state['sources']['test']['latest']),2)
 
+    @legacy_scope()  # проверка сохранённого, но выключенного правилом 14.12.2026 поведения
     def test_shirt_options_and_other_disciplines_are_not_missing_running_distances(self):
         key='russiarunning-commerce-900'
         self.source=Source(key,'Example',self.source.url,'application/json',None,('course_inventory',))
@@ -78,6 +80,7 @@ class InventoryChecks(unittest.TestCase):
         _, questions = self.run_update(rows, previous, day=9)
         self.assertEqual(questions[0]['observed']['catalogue_gaps']['unlisted_courses'], [rows[0]])
 
+    @legacy_scope()  # проверка сохранённого, но выключенного правилом 14.12.2026 поведения
     def test_add_remove_length_and_child_changes_are_one_persistent_batch(self):
         first,_=self.run_update(self.rows)
         changed=[course('short',6,'Short'),course('kids',1,'Kids',)]
@@ -91,6 +94,16 @@ class InventoryChecks(unittest.TestCase):
         third,repeated=self.run_update(changed,second,day=9)
         self.assertEqual(repeated[0]['observed'],delta)
         self.assertEqual(first['sources']['test']['reference'],third['sources']['test']['reference'])
+
+    def test_kids_courses_are_informational_and_create_no_questions(self):
+        first,_=self.run_update(self.rows)
+        kids=course('kids',1,'Детский забег') | {'audience':'kids'}
+        second,fields=self.run_update(self.rows+[kids],first,day=8)
+        self.assertFalse(fields)
+        self.assertIn(kids,second['sources']['test']['latest'])  # состав площадки сохраняется целиком
+        self.race['slots'].append({'id':3,'km':0.5,'name':'Детский','audience':'kids'})
+        _,fields=self.run_update(self.rows,first,day=9)
+        self.assertFalse(fields)
 
     def test_empty_invalid_or_failed_response_never_erases_a_snapshot(self):
         first,_=self.run_update(self.rows)

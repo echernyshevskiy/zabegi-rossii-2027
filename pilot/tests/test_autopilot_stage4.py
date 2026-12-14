@@ -13,6 +13,7 @@ from pilot.autopilot_data import patch as patch_data
 from pilot.check_sources import Source,make_field,load_baselines
 from pilot.document_facts import extract
 from pilot.document_monitor import update
+from pilot.scope_policy import legacy_scope
 
 NOW=datetime(2026,12,10,12,tzinfo=timezone.utc)
 NAME='Ясный старт'
@@ -141,6 +142,7 @@ class Publication(unittest.TestCase):
         detail=json.loads(patched['work/race_details.json'])[NAME]
         self.assertEqual(detail['slots'][0]['time'],'10:15');self.assertEqual(detail['slots'][0]['limit'],150)
 
+    @legacy_scope()  # проверка сохранённого, но выключенного правилом 14.12.2026 поведения
     def test_primary_disagreement_wins_and_document_is_executor_work_not_owner_question(self):
         r=report();r['sources'][0]['fields'].append(dict(make_field('slot_start','2027-05-01 11:00','2027-05-01 09:00','Площадка', '10 км'),slot_id=1,slot_km=10))
         monitor(r);preview=autopilot.classify(self.normalize(r),day=r['day'],auto_apply='on')
@@ -155,6 +157,7 @@ class Publication(unittest.TestCase):
             else:r['sources'][0]['fields'][0]['observed']=['2027-05-02']*2
             with self.subTest(kind=kind):self.assertFalse(any(c['field']=='slot_start' for c in self.normalize(r)))
 
+    @legacy_scope()  # проверка сохранённого, но выключенного правилом 14.12.2026 поведения
     def test_unreadable_document_preserves_previous_good_and_primary_updates(self):
         r=report();before=monitor(r);r=report();r['document_checked_at']=(NOW+timedelta(hours=1)).isoformat()
         state=monitor(r,before,ValueError('Unreadable document'))
@@ -192,6 +195,7 @@ class Publication(unittest.TestCase):
         with patch('pilot.check_sources.configured_sources',return_value=sources()):
             self.assertTrue(validate(r,[c],base())[0])
 
+    @legacy_scope()  # проверка сохранённого, но выключенного правилом 14.12.2026 поведения
     def test_wrong_season_never_supplies_facts(self):
         r=report();monitor(r,raw=TEXT.replace('2027','2026'))
         self.assertFalse(r['document_facts']);self.assertTrue(r['executor_documents'])
@@ -206,6 +210,7 @@ class WorkBudget(unittest.TestCase):
         work.new_cycle(entry,NOW+timedelta(days=6));self.assertEqual(entry['spent_seconds'],900)
         work.new_cycle(entry,NOW+timedelta(days=8));self.assertEqual(entry['spent_seconds'],0)
 
+    @legacy_scope()  # проверка сохранённого, но выключенного правилом 14.12.2026 поведения
     def test_deferred_document_does_not_download_but_primary_is_not_skipped(self):
         r=report();state=monitor(r,raw=ValueError('Unreadable'))
         work.charge(state['races']['900']['executor'],900,NOW)

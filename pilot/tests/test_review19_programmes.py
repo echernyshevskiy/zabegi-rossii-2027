@@ -5,6 +5,7 @@ from unittest import TestCase
 
 from pilot.check_sources import SOURCE_REGISTRY, configured_sources, load_baselines, make_field, parse_html_programme, parse_api_programme
 from pilot.review_queue import update_queue
+from pilot.scope_policy import legacy_scope
 
 
 class ReviewedProgrammeTests(TestCase):
@@ -60,6 +61,7 @@ class ReviewedProgrammeTests(TestCase):
             else:p['endDate']='2027-06-28T23:00:00'
             with self.subTest(kind=kind),self.assertRaises(ValueError):parse_api_programme(json.dumps(p),self.r['119'],event=e)
 
+    @legacy_scope()  # проверка сохранённого, но выключенного правилом 14.12.2026 поведения
     def test_legacy_shirt_key_resolves_only_for_same_explicit_id_current_value_and_fresh_programme(self):
         original=self.fixture['legacy7'];key=original['id']
         for kind in ['good','unknown_id','other_id','other_current','older_source','wrong_url']:
