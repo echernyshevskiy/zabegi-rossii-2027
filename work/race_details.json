@@ -146,6 +146,8 @@
     }
   },
   "Зимний вальс. Чаепитие в Коломне": {
+    "description": "Зимний кросс под Коломной входит в серию «Вальс», которая меняет место от гонки к гонке. На финише участников ждёт горячая еда. Финиш в Коломне можно зачесть в сезонную серию для получения трофея.",
+    "descriptionSource": "https://goldenultra.ru/waltz/",
     "state": "soldout",
     "slots": [
       {
@@ -480,6 +482,8 @@
     }
   },
   "СберПрайм Казанский марафон": {
+    "description": "Шоссейный марафон проходит по центру Казани: на маршруте видны Кремль и центр семьи «Казан». На площадке марафона работает спортивная выставка. В семейной программе есть отдельные старты для малышей, которые ещё только ползают.",
+    "descriptionSource": "https://kazan.run/",
     "state": "open",
     "regUrl": "https://events.run-rus.com/event/kazanmarathon2027",
     "deadline": "2027-04-21",
@@ -1073,6 +1077,8 @@
     }
   },
   "Grand Kislovodsk": {
+    "description": "Wild Trail и Kavkaz.Run проводят этот трейл в курортном Кисловодске, где проходят беговые сборы. Часть маршрутов проложена по тропам национального парка. В программе есть варианты для первого трейла и для бегунов с опытом горных стартов.",
+    "descriptionSource": "https://wildtrail.ru/gk",
     "state": "open",
     "registrationCheck": {
       "on": "2026-12-03",
@@ -1169,6 +1175,8 @@
     }
   },
   "Arkhyz Wild Trail": {
+    "description": "Горный фестиваль в Архызе. Трассы идут к высокогорным озёрам и местами требуют уверенного бега по сложному рельефу. Помимо забегов в один день есть форматы, в которых зачёт складывается из двух этапов.",
+    "descriptionSource": "https://wildtrail.ru/awt",
     "state": "open",
     "registrationCheck": {
       "on": "2026-12-03",
@@ -1320,6 +1328,8 @@
     "autopilotNotes": {}
   },
   "Т-Банк Elbrus Wild Trail": {
+    "description": "Горный трейл у подножия Эльбруса. Маршруты проложены по склонам Приэльбрусья, откуда открываются виды на Кавказский хребет. Кроме отдельных забегов, организаторы проводят три двухдневных зачёта.",
+    "descriptionSource": "https://wildtrail.ru/ewt",
     "state": "open",
     "registrationCheck": {
       "on": "2026-12-03",
@@ -1473,6 +1483,8 @@
     }
   },
   "Rosa Wild Fest": {
+    "description": "Фестиваль горного бега на «Розе Хутор» сочетает трейлы с вечерними концертами и лекциями. В программе есть зачёты по итогам двух дней. В забеге с собаками победители предварительных серий выходят в финал.",
+    "descriptionSource": "https://wildtrail.ru/rwt",
     "state": "open",
     "registrationCheck": {
       "on": "2026-12-03",
@@ -1673,6 +1685,8 @@
     }
   },
   "Nikola-Lenivets Winter Wild Trail": {
+    "description": "Зимний фестиваль в арт-парке Никола-Ленивец. Беговая часть проходит по заснеженным тропам и полям, среди которых стоят объекты ленд-арта. Кроме трейла в программу входят лыжные гонки.",
+    "descriptionSource": "https://wildtrail.ru/nlwwt",
     "state": "open",
     "registrationCheck": {
       "on": "2026-12-03",
@@ -1741,6 +1755,8 @@
     }
   },
   "Winter Altai Ultra Trail": {
+    "description": "Зимний горный трейл в сторону Белухи. Часть маршрутов проходит по руслу Аккема, мимо ледопадов. В трёхдневном формате подъём и спуск разделены днём бега под Белухой, а между этапами участники ночуют в горном приюте.",
+    "descriptionSource": "https://www.altai-trail.ru/waut/",
     "state": "open",
     "regUrl": "https://toplist.run/race/winter-altai-ultra-trail-2027",
     "slots": [
@@ -1850,6 +1866,8 @@
     }
   },
   "Сумасшедшая Сова · CrazyOwl50": {
+    "description": "Ночной ультратрейл, для которого каждый год выбирают новую площадку. Нынешняя гонка проходит в Тверской области и посвящена наследию архитектора Николая Львова. Перед стартом по традиции проходит рок-концерт.",
+    "descriptionSource": "https://goldenultra.ru/crazyowl/",
     "state": "soldout",
     "registrationCheck": {
       "on": "2026-12-03",
@@ -1941,6 +1959,8 @@
     "autopilotNotes": {}
   },
   "Воттоваара Ультра · Vottovaara Mountain Race": {
+    "description": "Ультратрейл в карельских лесах вокруг Воттоваары. Длинные маршруты заходят к озеру Пизанец и на горные участки. Отдельные форматы рассчитаны на опытных участников: там нужны навыки ориентирования и встречаются переплывы между островами.",
+    "descriptionSource": "https://goldenultra.ru/vmr/",
     "state": "soldout",
     "slots": [
       {
@@ -2770,6 +2790,8 @@
     }
   },
   "Камчатка Кальдера Трейл": {
+    "description": "Горный трейл среди действующих вулканов Камчатки. Забег проходит в природном парке у вулкана Горелый. Участников доставляют к месту старта на машинах повышенной проходимости, а на случай непогоды предусмотрены резервные дни.",
+    "descriptionSource": "https://calderatrail.com/",
     "state": "open",
     "regUrl": "https://calderatrail.com/regrace",
     "startPoint": "Подножие вулкана Горелый.",
@@ -2891,6 +2913,8 @@
     }
   },
   "City Trail 1 Izmailovo": {
+    "description": "Измайловский этап открывает сезон City Trail. Бег проходит по лесу Измайловского парка, по тропам и грунтовым дорожкам. Есть маршрут для знакомства с трейлом, а на более длинных трассах работают пункты питания.",
+    "descriptionSource": "https://city-trail.ru/1",
     "state": "open",
     "regUrl": "https://myrace.info/events/2234",
     "slots": [
@@ -2961,6 +2985,8 @@
     "profile": "https://city-trail.ru/1"
   },
   "City Trail 2 Volen": {
+    "description": "Подмосковный этап City Trail проходит на Клинско-Дмитровской гряде. Трассы идут вдоль Волгуши и чередуют участки у реки с подъёмами и спусками. Этот старт подойдёт бегунам, которые хотят попробовать трейл на холмистом рельефе.",
+    "descriptionSource": "https://city-trail.ru/2",
     "state": "open",
     "regUrl": "https://myrace.info/events/2236",
     "slots": [
@@ -3029,6 +3055,8 @@
     "profile": "https://city-trail.ru/2"
   },
   "City Trail 3 Bitsa": {
+    "description": "Забег по извилистым тропам Битцевского леса. На более длинных маршрутах набирается заметный для городского парка перепад высот. До места старта можно дойти пешком от метро «Коньково».",
+    "descriptionSource": "https://city-trail.ru/3",
     "state": "open",
     "regUrl": "https://myrace.info/events/2237",
     "slots": [
@@ -3098,6 +3126,8 @@
     "profile": "https://city-trail.ru/3"
   },
   "City Trail 4 Losiny Ostrov": {
+    "description": "Этап City Trail в национальном парке «Лосиный остров». На лесных маршрутах сравнительно небольшой набор высоты. Короткий вариант подойдёт бегунам, которые впервые пробуют сменить асфальт на трейл.",
+    "descriptionSource": "https://city-trail.ru/4",
     "state": "open",
     "regUrl": "https://myrace.info/events/2238",
     "slots": [
@@ -3167,6 +3197,8 @@
     "profile": "https://city-trail.ru/4"
   },
   "City Trail 5 Butovo": {
+    "description": "Бутовский этап City Trail проходит по лесопарку. Маршруты выходят из тени деревьев на открытые участки, и покрытие по ходу забега меняется. Старт рассчитан как на новичков, так и на бегунов с опытом трейлов.",
+    "descriptionSource": "https://city-trail.ru/5",
     "state": "open",
     "regUrl": "https://myrace.info/events/2239",
     "slots": [
@@ -3784,6 +3816,8 @@
     }
   },
   "Altai Ultra-Trail": {
+    "description": "Летний фестиваль горного бега возвращается в Тюнгур, где он проходил до переезда в Акташ. Маршруты ведут по тропам Горного Алтая в сторону Белухи. В программе есть старты и для знакомства с горным бегом, и для опытных ультрабегунов.",
+    "descriptionSource": "https://www.altai-trail.ru/",
     "state": "open",
     "regUrl": "https://myrace.info/events/2246",
     "regulationUrl": "https://altai-trail.ru/aut/rules/",
@@ -4078,6 +4112,8 @@
     }
   },
   "Белая Невеста Геленджик · White Bride Ultra": {
+    "description": "Горный ультратрейл в окрестностях Геленджика. В программе есть линейный маршрут к сухогрузу Rio, а среди горных форматов — короткий взбег с резким набором высоты. Отдельно проводят костюмированный забег на свадебную тему.",
+    "descriptionSource": "https://goldenultra.ru/wbu/",
     "opensOn": "2026-10-01",
     "slots": [
       {
@@ -4347,6 +4383,8 @@
     }
   },
   "Golden Ring Ultra Trail 100": {
+    "description": "Трейловый фестиваль в Суздале. На длинных маршрутах городские участки среди старой застройки сменяются холмами и тропами вдоль Каменки. Программа включает форматы для тех, кто знакомится с кроссом, и для опытных ультрабегунов.",
+    "descriptionSource": "https://goldenultra.ru/grut/ru",
     "state": "soldout",
     "registrationCheck": {
       "on": "2026-12-03",
@@ -4579,6 +4617,8 @@
     "autopilotNotes": {}
   },
   "Baskunchak Ultra Discovery": {
+    "description": "Трейл проходит возле солёного озера Баскунчак. Открытые степные участки здесь перемежаются балками, оврагами и участками с воронками. Организаторы задумали гонку как разовый старт.",
+    "descriptionSource": "https://goldenultra.ru/bud/",
     "opensOn": "2026-04-24",
     "state": "soldout",
     "slots": [
@@ -4783,6 +4823,8 @@
     }
   },
   "HARD TRAIL SNOW": {
+    "description": "Зимний трейл в лесах Зубровника. На небольшом круге чередуются заснеженные тропы и короткие крутые спуски. По тому же маршруту проводят отдельный забег с собаками, а на финише участников угощают оладьями.",
+    "descriptionSource": "https://hardadventure.ru/snow2027",
     "regUrl": "https://reg.russiarunning.com/event/snow2027",
     "regulationUrl": "https://hardadventure.ru/info2027snow",
     "deadline": "2027-01-14",
@@ -4942,6 +4984,8 @@
     }
   },
   "HARD TRAIL STORM": {
+    "description": "Зимний трейл по лесам и озёрам вокруг Токсово. Отдельно проходит четырёхчасовой рогейн со свободным выбором способа передвижения. В программе также есть догтрейл и шуточный забег в купальных костюмах.",
+    "descriptionSource": "https://hardadventure.ru/storm2027",
     "regUrl": "https://reg.russiarunning.com/event/storm2027",
     "regulationUrl": "https://hardadventure.ru/info2027storm",
     "deadline": "2027-03-03",
