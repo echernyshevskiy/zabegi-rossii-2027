@@ -10,6 +10,7 @@ from pilot.auto_apply_live import load_state, prepare
 from pilot.autopilot_validation import confirms
 from pilot.check_sources import SOURCE_REGISTRY, load_baselines
 from pilot.proposal_validation import write_executor
+from pilot.scope_policy import legacy_scope
 
 
 DAY = '2026-12-14'
@@ -40,6 +41,7 @@ def two_sources(name, inputs, *, misordered=False, agreement=False):
 
 
 class EqualRankConflictTests(unittest.TestCase):
+    @legacy_scope()  # проверка сохранённого, но выключенного правилом 14.12.2026 поведения
     def test_pr256_saved_observations_and_reversed_response_order(self):
         details = json.loads((ROOT / 'work/race_details.json').read_bytes())
         races = (ROOT / 'work/races.txt').read_text(encoding='utf-8-sig')
@@ -94,6 +96,7 @@ class EqualRankConflictTests(unittest.TestCase):
                           for i, r in enumerate(fixture)]
         self.assertEqual(replay(list(reversed(reversed_times))), before)
 
+    @legacy_scope()  # проверка сохранённого, но выключенного правилом 14.12.2026 поведения
     def test_price_expiry_registration_and_limit_conflicts_block_each_proposal(self):
         name = 'Контрольный старт'
         day = '2027-05-01'

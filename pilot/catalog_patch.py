@@ -68,8 +68,8 @@ def apply_field(item, columns, detail, race):
                     slot['date'] = new[0]
         return True
     if field == 'registration':
-        if (new not in ('open', 'closed', 'soldout', 'planned') or detail.get('state') != old
-                or (new == 'open' and not detail.get('regUrl'))):
+        # Ссылка на оформление больше не показывается и не требуется (решение 14.12.2026).
+        if new not in ('open', 'closed', 'soldout', 'planned') or detail.get('state') != old:
             return False
         detail['state'] = new
         detail['registrationCheck'] = {'on': evidence['checked_at'][:10], 'state': new, 'url': evidence['url']}

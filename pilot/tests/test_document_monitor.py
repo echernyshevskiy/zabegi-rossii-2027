@@ -12,6 +12,7 @@ from pilot.check_sources import Source,make_field
 from pilot.document_links import clean_url,page_links,rr_link,parse_document_page
 from pilot.document_monitor import update,validate,compact,extract,document_key,allowed_url,inspect_content,cityrun_identity
 from pilot.review_queue import classify_field,fingerprint,field_observations,update_queue
+from pilot.scope_policy import legacy_scope
 
 
 VALID='Snow Valley 2027. Дата проведения мероприятия: 1 мая 2027 года. '+('Правила соревнования. '*20)
@@ -483,6 +484,7 @@ class DocumentControls(TestCase):
         self.assertTrue(second['races']['900']['latest'][self.url]['retryable'])
         self.assertEqual(first['races']['900']['last_good'],second['races']['900']['last_good'])
 
+    @legacy_scope()  # проверка сохранённого, но выключенного правилом 14.12.2026 поведения
     def test_grouped_legacy_questions_are_not_duplicated(self):
         report=self.report();report['sources'][1]['document_monitor_grouped']=True
         report['sources'][1]['fields']=[make_field('regulation_revision','b'*64,'a'*64,'changed'),

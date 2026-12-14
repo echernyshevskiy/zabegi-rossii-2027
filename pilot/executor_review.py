@@ -113,6 +113,8 @@ def tasks(report, documents, baselines):
             spent_seconds=round(work.get('spent_seconds',0),3),budget_seconds=BUDGET_SECONDS,
             review_after=work.get('review_after'),due=due(work,now),first_seen=work['first_seen']))
     output.sort(key=lambda r:(not r['due'],not r['tier_a'],r['start'],r['race_id']))
+    from pilot.scope_policy import DOCUMENT_TASKS
+    if not DOCUMENT_TASKS:output=[]  # положения — только запасной источник данных, без отдельных задач
     report['executor_documents']=output
     report['executor_documents_checked']=checked
     documents['executor_summary']=dict(pending=len(output),due=sum(r['due'] for r in output),deferred=sum(not r['due'] for r in output),owner_questions=0)
