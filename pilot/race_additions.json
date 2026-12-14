@@ -1388,7 +1388,9 @@
               ]
             ]
           }
-        ]
+        ],
+        "description": "Марафон начинается на Миллер-стрит в Северном Сиднее. Бегуны пересекают мост Харбор-Бридж, проходят через город и финишируют у Сиднейского оперного театра.",
+        "descriptionSource": "https://www.tcssydneymarathon.com/marathon"
       },
       "distance_ids": [
         1
@@ -1400,7 +1402,10 @@
           "url": "https://www.tcssydneymarathon.com/marathon",
           "fragments": [
             "DATE Sunday, 29 August 2027",
-            "Mass participation Start 6:30am"
+            "Mass participation Start 6:30am",
+            "Miller Street, North Sydney",
+            "Crossing the Sydney Harbour Bridge",
+            "The Sydney Opera House finish line"
           ]
         }
       ],
@@ -1434,7 +1439,9 @@
               ]
             ]
           }
-        ]
+        ],
+        "description": "Ровная кольцевая трасса проходит через 29 районов Чикаго и возвращается в Грант-парк, где расположен старт. На этом маршруте неоднократно устанавливали мировые рекорды.",
+        "descriptionSource": "https://www.chicagomarathon.com/event-info/participant-information/course/"
       },
       "distance_ids": [
         1
@@ -1454,6 +1461,15 @@
           "fragments": [
             "SUNDAY, OCTOBER 10, 2027 Bank of America Chicago Marathon Grant Park",
             "Wave 1 Start: 7:35 a.m."
+          ]
+        },
+        {
+          "url": "https://www.chicagomarathon.com/event-info/participant-information/course/",
+          "fragments": [
+            "flat and fast course",
+            "starts and finishes in Grant Park",
+            "eight world records",
+            "29 neighborhoods"
           ]
         }
       ],
@@ -1626,7 +1642,9 @@
               ]
             ]
           }
-        ]
+        ],
+        "description": "Трейл проходит через Хоббитон, съёмочную площадку с домиками хоббитов, и выходит на холмистые пастбища региона Уаикато. Последний пункт питания находится у трактира «Зелёный дракон».",
+        "descriptionSource": "https://www.hobbitontours.com/halflingmarathon/lay-of-the-land/"
       },
       "distance_ids": [
         1,
@@ -1643,6 +1661,14 @@
             "21.1km Halfling Marathon $280.00 NZD",
             "11.1km Eleventy-first $230.00 NZD",
             "Eleventy-first Run: 3.10pm"
+          ]
+        },
+        {
+          "url": "https://www.hobbitontours.com/halflingmarathon/lay-of-the-land/",
+          "fragments": [
+            "Journey through Hobbiton",
+            "Waikato farmland",
+            "final aid station"
           ]
         }
       ]
@@ -2124,7 +2150,9 @@
               ]
             ]
           }
-        ]
+        ],
+        "description": "Шоссейный марафон проходит в Тромсё за Полярным кругом, среди гор и фьордов. Забег приходится на полярный день, когда в городе даже ночью солнце остаётся над горизонтом.",
+        "descriptionSource": "https://msm.no/midnight-sun-marathon/"
       },
       "distance_ids": [
         1
@@ -2135,7 +2163,9 @@
         {
           "url": "https://msm.no/midnight-sun-marathon/",
           "fragments": [
-            "19. juni 2027 Midnight sun marathon"
+            "19. juni 2027 Midnight sun marathon",
+            "fjorder",
+            "solen aldri går ned"
           ]
         }
       ]
