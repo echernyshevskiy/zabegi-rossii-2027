@@ -20,6 +20,7 @@ from price_data import validate_price_dates
 from abroad_data import abroad_fields, check_codes, flag_css, load_countries, load_flag_codes, load_majors
 from font_coverage import validate_font
 from freshness_data import load_freshness,project_freshness
+from cbr_rates import check as check_cbr_rates, moscow_today, reference_rub
 from proposal_publications import build_feed as proposal_publications, FILENAME as proposal_publications_filename
 
 WORK = Path(__file__).resolve().parent
@@ -30,8 +31,10 @@ parser.add_argument('--previous-ref', help='Коммит предыдущей п
 parser.add_argument('--verified-on', type=date.fromisoformat, help='Дата последней завершённой сверки источников по Москве.')
 parser.add_argument('--team-config', type=Path, default=WORK/'team_config.json', help='Необязательный файл публичного адреса хранилища.')
 parser.add_argument('--freshness', type=Path, help='Необязательный журнал подтверждений полей из служебной ветки.')
+parser.add_argument('--cbr-rates', type=Path, help='Необязательный файл курсов ЦБ (work/cbr_rates.py): справочные цены зарубежных стартов в рублях.')
 parser.add_argument('--web-assets', action='store_true', help='Небольшой HTML и ресурсы с хешем содержимого для сайта; без флага — автономный HTML.')
 args = parser.parse_args()
+cbr_rates = check_cbr_rates(json.loads(args.cbr_rates.read_text(encoding='utf-8')), moscow_today()) if args.cbr_rates else None
 REGION_NAMES = {
     'RU':'Регион уточняется',
     'AL': 'Республика Алтай', 'ALT': 'Алтайский край',
@@ -335,6 +338,13 @@ with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
             record['detail'] = {k: v for k, v in detail.items() if k != 'organizer'}  # на страницу идёт только итоговое имя
             if detail.get('currency', 'RUB') != 'RUB':  # валюта видна каждой цене дистанции
                 record['detail']['slots'] = [{**slot, 'currency': detail['currency']} for slot in detail.get('slots', [])]
+                if cbr_rates and any('price' in slot for slot in detail.get('slots', [])):
+                    # Справочно: рубли по курсу ЦБ на день сборки; главная цена — в валюте старта.
+                    assert detail['currency'] in cbr_rates['rates'], (name, 'нет курса ЦБ', detail['currency'])
+                    rate = cbr_rates['rates'][detail['currency']]
+                    record['detail']['slots'] = [{**slot, 'priceRub': reference_rub(slot['price'], rate)} if slot.get('price') else slot
+                                                 for slot in record['detail']['slots']]
+                    record['detail']['fxOn'] = cbr_rates['date']
         organizer_registry.apply(record)
         records.append(record)
 assert details.keys() <= {r['name'] for r in records}, details.keys() - {r['name'] for r in records}

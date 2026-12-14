@@ -11,6 +11,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+from datetime import date
 import unittest
 
 WORK = Path(__file__).resolve().parents[1]
@@ -19,6 +20,7 @@ from abroad_data import (NEIGHBOURS, NO_FLAG, abroad_fields, check_codes, flag_c
                          load_flag_codes, load_majors)
 
 import check_live_site  # noqa: E402
+from cbr_rates import moscow_today, reference_rub  # noqa: E402
 
 COUNTRIES = load_countries(WORK/'natural-earth-countries.json')
 BERLIN = {'utcOffset': '+02:00', 'originalName': 'Example City Marathon', 'currency': 'EUR',
@@ -74,9 +76,9 @@ class AbroadFieldTests(unittest.TestCase):
                 abroad_fields('Забег', 'MOS', broken, COUNTRIES)
 
 
-def build(work):
+def build(work, *extra):
     output = work.parent / 'site' / 'index.html'
-    result = subprocess.run([sys.executable, '-S', str(work/'build_report.py'), '--web-assets', '--output', str(output)],
+    result = subprocess.run([sys.executable, '-S', str(work/'build_report.py'), '--web-assets', '--output', str(output), *extra],
                             cwd=work.parent, capture_output=True, encoding='utf-8', env=dict(os.environ, PYTHONIOENCODING='utf-8'))
     assert result.returncode == 0, result.stderr
     return next((output.parent/'assets').glob('calendar.*.js')).read_text(encoding='utf-8')
@@ -115,7 +117,10 @@ class AbroadBuildTests(unittest.TestCase):
         registry = json.loads((abroad/'distance_ids.json').read_text(encoding='utf-8'))
         registry['races'].update({str(cls.ids[0]): [1], str(cls.ids[1]): [1]})
         (abroad/'distance_ids.json').write_text(json.dumps(registry, ensure_ascii=False), encoding='utf-8')
-        cls.plain, cls.abroad = build(plain), build(abroad)
+        # Курс ЦБ «на сегодня» (как при публикации): евро 90 ₽ — справочно 215 € ≈ 19 400 ₽.
+        cls.rates = {'date': moscow_today().isoformat(), 'rates': {'EUR': 90.0, 'USD': 80.0, 'GBP': 105.0, 'NZD': 45.0, 'AUD': 50.0}}
+        (root/'rates.json').write_text(json.dumps(cls.rates), encoding='utf-8')
+        cls.plain, cls.abroad = build(plain), build(abroad, '--cbr-rates', str(root/'rates.json'))
 
     @classmethod
     def tearDownClass(cls):
@@ -129,6 +134,19 @@ class AbroadBuildTests(unittest.TestCase):
         self.assertEqual((near['abroad'], names['W-KAZ']), ('near', 'Казахстан'))
         self.assertEqual(world['detail']['slots'][0]['currency'], 'EUR')
         self.assertNotIn('currency', near['detail']['slots'][0])
+        # Справочные рубли по курсу ЦБ — только у иностранной цены и только со сборки с курсом.
+        self.assertEqual((world['detail']['slots'][0]['priceRub'], world['detail']['fxOn']), (19400, self.rates['date']))
+        self.assertNotIn('fxOn', near['detail'])
+        self.assertFalse(any('priceRub' in slot or 'fxOn' in race.get('detail', {})
+                             for race in races.values() if 'abroad' not in race for slot in race.get('detail', {}).get('slots', [])))
+        plain = constant(self.plain, 'races')
+        self.assertFalse(any('fxOn' in race.get('detail', {}) for race in plain))
+        foreign = [race for race in races.values() if race.get('detail', {}).get('currency', 'RUB') != 'RUB'
+                   and any('price' in slot for slot in race['detail']['slots'])]
+        for race in foreign:
+            rate = self.rates['rates'][race['detail']['currency']]
+            self.assertEqual([slot.get('priceRub') for slot in race['detail']['slots']],
+                             [reference_rub(slot['price'], rate) if slot.get('price') else None for slot in race['detail']['slots']])
         self.assertEqual(world['detail']['utcOffset'], '+02:00')
         self.assertEqual(world['detail']['lottery']['season'], 2028)
         # В фильтр попадают ровно те страны, где есть старты.
@@ -186,9 +204,15 @@ class AbroadBuildTests(unittest.TestCase):
         # Поиск по оригинальному названию и латиницей с диакритикой.
         self.assertEqual(result['original'], [self.ids[0]])
         self.assertIn(246, result['istanbul'])
-        # Цена в валюте старта, не в рублях.
+        # Цена в валюте старта, рядом — справочные рубли по курсу ЦБ с датой курса над таблицей.
         self.assertIn('€', result['price'])
         self.assertNotIn('₽', result['price'])
+        self.assertEqual(result['rub'], '≈ 19\u00a0400 ₽')
+        day = date.fromisoformat(self.rates['date'])
+        self.assertIn(f'по курсу ЦБ на {day.day} ', result['fx'])
+        self.assertIn(str(day.year), result['fx'])
+        self.assertEqual(result['russianFx'], 0)
+        self.assertEqual((result['fxBelowTable'], result['fxSmaller'], result['fxMuted']), ('TABLE', True, True))
         # Время: «по местному времени», а в календаре 09:15 по Берлину (UTC+2) — это 07:15 UTC.
         self.assertIn('по местному времени', result['deadline'])
         self.assertNotIn('мск', result['deadline'])
@@ -216,7 +240,15 @@ PROBE = r'''
     set(controls.query,'istanbul','input');out.istanbul=ids();
     set(controls.query,'','input');
     const id=__WORLD__,race=races.find(race=>race.id===id),detail=document.getElementById('race-detail-'+id);
-    out.price=detail.querySelector('.price-value').textContent;
+    const price=detail.querySelector('.price-value');
+    out.price=price.firstChild.textContent;out.rub=price.querySelector('.price-rub')?.textContent;
+    const fx=detail.querySelector('.price-fx');out.fx=fx?.textContent;
+    // Пояснение — под таблицей, мельче и бледнее цены.
+    out.fxBelowTable=fx?.previousElementSibling?.tagName;
+    out.fxSmaller=parseFloat(getComputedStyle(fx).fontSize)<parseFloat(getComputedStyle(price).fontSize);
+    out.fxMuted=getComputedStyle(fx).color!==getComputedStyle(price).color;
+    out.russianFx=races.filter(race=>!race.abroad).map(race=>document.getElementById('race-detail-'+race.id))
+      .filter(node=>node&&node.querySelector('.price-rub, .price-fx')).length;
     out.deadline=[...detail.querySelectorAll('.as-of')].map(node=>node.textContent).join(' | ');
     out.calendar=calendarEvent(race,race.detail.slots[0]);
   } catch (error) {out.error=String(error&&error.stack||error);}

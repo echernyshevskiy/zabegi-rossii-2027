@@ -473,6 +473,8 @@ function sharedPriceUntil(slots) {
 }
 function priceElement(option,sharedUntil=false) {
   const wrapper=make('span',{class:'price-value'},showPrice(option.price,option.currency));
+  // Рубли у иностранной цены — справочно, по курсу ЦБ на день сборки (дата — над таблицей).
+  if (option.priceRub!==undefined) wrapper.append(make('span',{class:'price-rub'},'≈ '+nf.format(option.priceRub)+' ₽'));
   const status=priceValidity(option);
   if (status.until&&!sharedUntil) {
     const label='По '+dateLabel(status.until,true)+' включительно';
@@ -603,6 +605,10 @@ function courseDetails(race,slots) {
     table.append(other);
   }
   wrapper.append(table);
+  // Пояснение к рублям — мелко под таблицей, чтобы не отвлекало от цен.
+  if (race.detail?.fxOn&&slots.some(option=>option.priceRub!==undefined)) {
+    wrapper.append(make('p',{class:'price-fx'},'Цены в рублях — справочно, по курсу ЦБ на '+dateLabel(race.detail.fxOn,true)));
+  }
   return wrapper;
 }
 // Неуверенные фразы («уточняется», «уточняйте у организатора», «не опубликовано») не показываем:
