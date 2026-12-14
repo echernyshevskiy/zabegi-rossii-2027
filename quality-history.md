@@ -5,6 +5,7 @@
 
 | День | Режим | Результат | Охват стартов | Ошибки источников | Очередь | Новых | Закрыто | Отклонено | Возраст старейшего, дни |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| [2026-12-14](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/49191008065) | scheduled / schedule | partial | 248 / 248 | 8 / 486 | 365 | 345 | 0 | 9 | 5 |
 | [2026-12-13](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/49132158602) | manual / workflow_dispatch | partial | 243 / 243 | 20 / 476 | 363 | 344 | 0 | 9 | 4 |
 | [2026-12-13](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/49130678783) | manual / workflow_dispatch | partial | 241 / 241 | 23 / 471 | 364 | 345 | 0 | 9 | 4 |
 | [2026-12-13](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/49124739942) | manual / workflow_dispatch | partial | 241 / 241 | 4 / 471 | 364 | 345 | 0 | 9 | 4 |
@@ -44,14 +45,13 @@
 | [2026-12-08](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/48109246098) | manual / workflow_dispatch | partial | 149 / 149 | 1 / 182 | 59 | 1 | 0 | 10 | 1 |
 | [2026-12-08](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/48093678881) | manual / workflow_dispatch | partial | 149 / 149 | 8 / 182 | 58 | 1 | 2 | 10 | 1 |
 | [2026-12-08](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/48060999619) | manual / workflow_dispatch | partial | 149 / 149 | 13 / 182 | 59 | 2 | 0 | 10 | 1 |
-| [2026-12-08](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/48059249813) | manual / workflow_dispatch | partial | 149 / 149 | 0 / 182 | 58 | 7 | 4 | 10 | 1 |
 
 ## Текущая очередь по полям
 
 | Поле | Вопросов |
 |---|---:|
 | course_changes | 12 |
-| date_range | 343 |
+| date_range | 345 |
 | distances_km | 3 |
 | lineup | 4 |
 | slot_start | 1 |
@@ -60,40 +60,44 @@
 
 | Источник | Прогонов с ошибкой | Проверок |
 |---|---:|---:|
-| rules | 47 | 82 |
-| grut | 38 | 82 |
-| regulation-68 | 23 | 50 |
-| official-22 | 23 | 50 |
-| official-67 | 23 | 50 |
-| official-72 | 23 | 50 |
-| official-76 | 23 | 50 |
-| official-77 | 23 | 50 |
-| official-commerce-22 | 7 | 17 |
-| official-commerce-67 | 7 | 17 |
-| official-commerce-72 | 7 | 17 |
-| official-commerce-76 | 7 | 17 |
-| official-commerce-77 | 7 | 17 |
-| myrace-index | 6 | 80 |
-| toplist-114 | 5 | 65 |
-| official-commerce-180 | 4 | 12 |
-| official-commerce-181 | 4 | 12 |
-| official-6 | 3 | 50 |
-| official-102 | 3 | 50 |
-| document-page-6 | 3 | 49 |
-| announcement-231 | 3 | 3 |
-| announcement-233 | 3 | 3 |
-| announcement-235 | 3 | 3 |
-| announcement-241 | 3 | 3 |
-| wildtrail | 2 | 82 |
-| regulation-67 | 2 | 7 |
-| tariffs-35 | 1 | 66 |
-| programme-79 | 1 | 64 |
-| watch-zelrun | 1 | 65 |
-| document-page-36 | 1 | 46 |
-| official-93 | 1 | 50 |
-| official-1 | 1 | 50 |
-| regulation-50 | 1 | 50 |
-| document-page-98 | 1 | 49 |
-| announcement-229 | 1 | 3 |
+| rules | 47 | 83 |
+| grut | 38 | 83 |
+| regulation-68 | 23 | 51 |
+| official-22 | 23 | 51 |
+| official-67 | 23 | 51 |
+| official-72 | 23 | 51 |
+| official-76 | 23 | 51 |
+| official-77 | 23 | 51 |
+| official-commerce-22 | 7 | 18 |
+| official-commerce-67 | 7 | 18 |
+| official-commerce-72 | 7 | 18 |
+| official-commerce-76 | 7 | 18 |
+| official-commerce-77 | 7 | 18 |
+| myrace-index | 6 | 81 |
+| toplist-114 | 5 | 66 |
+| official-commerce-180 | 4 | 13 |
+| official-commerce-181 | 4 | 13 |
+| announcement-231 | 4 | 4 |
+| announcement-233 | 4 | 4 |
+| announcement-235 | 4 | 4 |
+| announcement-241 | 4 | 4 |
+| official-6 | 3 | 51 |
+| official-102 | 3 | 51 |
+| document-page-6 | 3 | 50 |
+| wildtrail | 2 | 83 |
+| regulation-67 | 2 | 8 |
+| tariffs-35 | 1 | 67 |
+| programme-79 | 1 | 65 |
+| watch-zelrun | 1 | 66 |
+| document-page-36 | 1 | 47 |
+| official-93 | 1 | 51 |
+| official-1 | 1 | 51 |
+| regulation-50 | 1 | 51 |
+| document-page-98 | 1 | 50 |
+| announcement-229 | 1 | 4 |
 | announcement-242 | 1 | 1 |
 | announcement-243 | 1 | 1 |
+| announcement-244 | 1 | 1 |
+| announcement-245 | 1 | 1 |
+| announcement-246 | 1 | 1 |
+| announcement-247 | 1 | 1 |
