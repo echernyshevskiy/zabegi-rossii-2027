@@ -50,6 +50,11 @@ jobs:
         if: steps.verification.outputs.publish == 'true'
         with:
           python-version: '3.12'
+      - name: Read the Bank of Russia exchange rates
+        if: steps.verification.outputs.publish == 'true'
+        # Рубли у зарубежных цен — только справка: без ответа ЦБ сайт публикуется без них.
+        continue-on-error: true
+        run: python work/cbr_rates.py --output .pilot/cbr-rates.json || { rm -f .pilot/cbr-rates.json; echo '::warning::Курс ЦБ не прочитан: сайт собран без справочных цен в рублях.'; exit 1; }
       - name: Build calendar and distance catalogue
         if: steps.verification.outputs.publish == 'true'
         env:
@@ -58,6 +63,7 @@ jobs:
         run: |
           args=(--web-assets --output dist/index.html --previous-ref "$PREVIOUS_REF" --freshness .pilot/site-freshness.json)
           if [[ -n "$VERIFIED_ON" ]]; then args+=(--verified-on "$VERIFIED_ON"); fi
+          if [[ -s .pilot/cbr-rates.json ]]; then args+=(--cbr-rates .pilot/cbr-rates.json); fi
           python work/build_report.py "${args[@]}"
       - name: Remember what was built for the live check
         id: summary

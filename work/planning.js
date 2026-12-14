@@ -473,6 +473,8 @@ function sharedPriceUntil(slots) {
 }
 function priceElement(option,sharedUntil=false) {
   const wrapper=make('span',{class:'price-value'},showPrice(option.price,option.currency));
+  // Рубли у иностранной цены — справочно, по курсу ЦБ на день сборки (дата — над таблицей).
+  if (option.priceRub!==undefined) wrapper.append(make('span',{class:'price-rub'},'≈ '+nf.format(option.priceRub)+' ₽'));
   const status=priceValidity(option);
   if (status.until&&!sharedUntil) {
     const label='По '+dateLabel(status.until,true)+' включительно';
@@ -590,6 +592,9 @@ function courseDetails(race,slots) {
     until.textContent=until.textContent.replace(/^По /,'по ');
     note.append(until);
     wrapper.append(note);
+  }
+  if (race.detail?.fxOn&&slots.some(option=>option.priceRub!==undefined)) {
+    wrapper.append(make('p',{class:'price-shared price-fx'},'Цены в рублях — справочно, по курсу ЦБ на '+dateLabel(race.detail.fxOn,true)));
   }
   if (other) {
     const toggle=make('button',{type:'button',class:'plain-button course-disclosure',
