@@ -42,14 +42,38 @@ class WorldMapTests(unittest.TestCase):
         cls.world_files = list(assets.glob('world.*.js'))
         cls.size = constant(cls.js, '[width,height]')
         cls.box = constant(cls.js, '[worldX,worldY,worldW,worldH]')
-        cls.near = constant(cls.js, 'nearCountries')
+        cls.map_files = list(assets.glob('map.*.js'))
+        cls.map_source = constant(cls.js, 'mapSource')
+        content = cls.map_files[0].read_text(encoding='utf-8')
+        base = json.loads(content[len('zabegiMap('):-len(');\n')])
+        cls.near = base['near']
         cls.source = constant(cls.js, 'worldSource')
-        cls.shapes = dict(constant(cls.js, 'shapes'))
+        cls.shapes = dict(base['shapes'])
         cls.races = constant(cls.js, 'races')
 
     @classmethod
     def tearDownClass(cls):
         cls.directory.cleanup()
+
+    def test_map_outlines_are_a_separate_file_loaded_after_the_list(self):
+        """Контуры регионов и соседних стран — отдельным файлом: список не ждёт карту."""
+        self.assertEqual(len(self.map_files), 1)
+        self.assertEqual(self.map_source, 'assets/' + self.map_files[0].name)
+        self.assertTrue(self.map_files[0].read_text(encoding='utf-8').startswith('zabegiMap({'))
+        self.assertNotIn('const shapes=', self.js)
+        self.assertNotIn('const nearCountries=', self.js)
+        self.assertIn('let shapes=null,nearCountries=null;', self.js)
+        # Основной скрипт без контуров стал вдвое легче: контуры — отдельно.
+        self.assertLess(len(self.js), 700_000)
+        self.assertGreater(len(self.map_files[0].read_text(encoding='utf-8')), 300_000)
+        html = (WORK/'report.template.html').read_text(encoding='utf-8')
+        draw = html[html.index('function drawMap() {'):html.index('function drawBase() {')]
+        # Карта не рисуется без контуров: показывает надпись и ждёт файл.
+        self.assertLess(draw.index("if (mapState!=='ready') {loadMap();showMapLoading();return;}"), draw.index('drawBase();'))
+        self.assertIn('id="map-loading"', html)
+        # Фоновая загрузка — в самом конце основного скрипта, после того как список готов.
+        tail = html[html.rindex("get('catalog-view-controls').removeAttribute('inert');"):html.rindex('</script>')]
+        self.assertIn('requestIdleCallback(loadMap,{timeout:2000})', tail)
 
     def test_far_countries_are_a_separate_file_loaded_on_demand(self):
         self.assertEqual(len(self.world_files), 1)

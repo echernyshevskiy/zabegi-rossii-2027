@@ -156,6 +156,7 @@ __PROPOSAL_FORM__
 <svg id="map" xmlns="http://www.w3.org/2000/svg" aria-labelledby="map-svg-title" aria-describedby="map-keyboard-help"><title id="map-svg-title">Карта стартов: регионы России, страны мира и точки забегов</title><g id="grid" aria-hidden="true"></g><g id="countries" aria-hidden="true"></g><g id="regions"></g><g id="outline" aria-hidden="true"></g><g id="markers"></g></svg>
 <div id="peek" class="peek-summary" aria-hidden="true" hidden></div>
 <p id="world-loading" class="world-loading" role="status" hidden>Загружаем карту мира…</p>
+<p id="map-loading" class="world-loading" role="status" hidden>Загружаем карту…</p>
 </div></div>
 <div class="map-selection" id="selection" aria-labelledby="selection-title" hidden></div>
 <div class="map-bottom">
@@ -209,11 +210,12 @@ __CATALOG_HELPERS_JS__
 const races=__RECORDS__;
 const legacyRaceIds=__LEGACY_RACE_IDS__;
 const names=__REGIONS__;
-const shapes=__SHAPES__;
+// Контуры регионов и соседних стран приходят отдельным файлом (mapSource) после списка.
+let shapes=null,nearCountries=null;
+const mapSource=__MAP_SOURCE__;
 const grid=__GRID__;
 const [width,height]=__SIZE__;
 const [worldX,worldY,worldW,worldH]=__WORLD_BOX__;
-const nearCountries=__NEAR_COUNTRIES__;
 const worldSource=__WORLD_SOURCE__;
 // Вид при открытии — Россия (0,0,width); отдалить можно до всего мира.
 const minViewW=width/9, maxViewW=Math.max(worldW,worldH*width/height);
@@ -407,6 +409,8 @@ map.addEventListener('keydown',event=>{
 // Карта впервые строится только при открытии её вида.
 function drawMap() {
   if (get('catalog-map').hidden) return;
+  // Контуры ещё не скачаны — надпись о загрузке; карта нарисуется, когда они придут.
+  if (mapState!=='ready') {loadMap();showMapLoading();return;}
   drawBase();
   prefetchWorld();
   syncHome();
@@ -428,6 +432,31 @@ function drawBase() {
     activate(path,()=>regionDetail>0?setRegion(code):showRussia());
     get('regions').append(path);
   }
+}
+// Контуры регионов России и соседних стран не входят в основной скрипт: страница
+// качает их в фоне сразу после показа списка, к открытию карты они обычно готовы.
+let mapState='idle';
+function showMapLoading() {
+  get('map-loading').hidden=!(mapState==='loading'&&!get('catalog-map').hidden);
+}
+function useMap(data) {
+  if (mapState==='ready') return;
+  mapState='ready';
+  shapes=data.shapes;
+  nearCountries=data.near;
+  showMapLoading();
+  drawMap();
+}
+function loadMap() {
+  if (mapState!=='idle') return;
+  if (typeof mapSource!=='string') return useMap(mapSource);
+  mapState='loading';
+  window.zabegiMap=useMap;
+  const script=document.createElement('script');
+  script.src=mapSource;
+  // Не скачалось — при следующем открытии карты попробуем снова.
+  script.onerror=()=>{mapState='idle';script.remove();showMapLoading();};
+  document.head.append(script);
 }
 // Контуры стран мира не входят в основной скрипт: страница качает их в фоне, когда
 // карта уже открыта и отрисована, — к первому отдалению до мира они обычно готовы.
@@ -1065,6 +1094,9 @@ __CONTACT_CLIENT_JS__
 __CONTACT_UI_JS__
 document.querySelector('.search-panel').removeAttribute('inert');
 get('catalog-view-controls').removeAttribute('inert');
+// Список уже на экране — контуры карты качаем в фоне.
+if ('requestIdleCallback' in window) requestIdleCallback(loadMap,{timeout:2000});
+else setTimeout(loadMap,500);
 </script>
 </body>
 </html>

@@ -30,6 +30,7 @@ from organizer_data import is_person, label  # noqa: E402
 
 DATA_FILES = ('races.json', 'organizer-statistics.json', 'proposal-publications.json')
 WORLD_FILE = re.compile(rb'assets/world\.[0-9a-f]+\.js')
+MAP_FILE = re.compile(rb'assets/map\.[0-9a-f]+\.js')
 RACE_ITEM = re.compile(r'<(?:article|li|div)\b[^>]*\bclass="race(?:\s[^"]*)?"')
 
 
@@ -166,6 +167,15 @@ def check(base, *, index_sha=None, races=None, wait=600, render=True):
             status, content = fetch(base + page + ref)
             if status != 200 or not content.startswith(b'zabegiWorld(['):
                 problems.append(f'{base + page + ref}: ответ {status}, контуры мира не открылись или повреждены')
+            files[page + ref] = content
+        # Контуры регионов России и соседей страница тоже подключает из кода — после списка.
+        maps = sorted({match.decode() for match in MAP_FILE.findall(code)})
+        if any(ref.endswith('.js') for ref in refs) and len(maps) != 1:
+            problems.append(f'{base + page}: в коде не найден файл контуров карты')
+        for ref in maps:
+            status, content = fetch(base + page + ref)
+            if status != 200 or not content.startswith(b'zabegiMap({'):
+                problems.append(f'{base + page + ref}: ответ {status}, контуры карты не открылись или повреждены')
             files[page + ref] = content
         files[page or 'index.html'] = body
     live_races = None
