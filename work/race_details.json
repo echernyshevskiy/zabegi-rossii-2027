@@ -11990,7 +11990,9 @@
           "source": "new-race-167",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Kolyvantreyl2027",
           "code": "054bb11f-1c9c-4e54-9d2d-855575485376"
-        }
+        },
+        "price": 1800,
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=a7d72c39-eff8-4a89-a17b-5c71aa840e1d"
       },
       {
         "km": 5,
@@ -12009,7 +12011,9 @@
           "source": "new-race-167",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Kolyvantreyl2027",
           "code": "20884a9b-ad24-4e1d-b89c-4f3490e8f91c"
-        }
+        },
+        "price": 1300,
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=a7d72c39-eff8-4a89-a17b-5c71aa840e1d"
       },
       {
         "km": 30,
@@ -12028,7 +12032,9 @@
           "source": "new-race-167",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Kolyvantreyl2027",
           "code": "99608d34-6c35-4209-9f44-6b53541f009d"
-        }
+        },
+        "price": 3500,
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=a7d72c39-eff8-4a89-a17b-5c71aa840e1d"
       },
       {
         "km": 20,
@@ -12047,7 +12053,9 @@
           "source": "new-race-167",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Kolyvantreyl2027",
           "code": "c928d5e1-0e11-4b8d-8907-42ba190adcc5"
-        }
+        },
+        "price": 2700,
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=a7d72c39-eff8-4a89-a17b-5c71aa840e1d"
       }
     ],
     "state": "open",
