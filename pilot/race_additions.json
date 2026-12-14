@@ -2296,10 +2296,11 @@
     },
     "239": {
       "provider": "reviewed_abroad",
-      "reviewed_on": "2026-12-13",
+      "reviewed_on": "2026-12-14",
       "row": "239|09-04||W-FRA|45.1990|-0.7480|U|C|Медокский марафон|Пойяк, Медок|Association pour le Marathon des Châteaux du Médoc||Среди виноградников и замков Медока. Регистрация откроется в марте 2027. Лимит 6 ч 30 мин.|https://www.marathondumedoc.com/tarifs/|https://www.marathondumedoc.com/",
       "detail": {
         "state": "planned",
+        "opensMonth": "2027-03",
         "originalName": "Marathon des Châteaux du Médoc",
         "currency": "EUR",
         "utcOffset": "+02:00",
@@ -2458,10 +2459,11 @@
     },
     "241": {
       "provider": "reviewed_abroad",
-      "reviewed_on": "2026-12-13",
+      "reviewed_on": "2026-12-14",
       "row": "241|09-11||W-CHE|46.6863|7.8632|T|C|Юнгфрау-марафон|Интерлакен — Эйгерглетчер|Verein Jungfrau-Marathon||Горный марафон: 1953 м набора, финиш у ледника Эйгер на 2320 м. Регистрация откроется 14 февраля 2027 в 8:00 по местному времени.|https://www.jungfrau-marathon.ch/|https://www.jungfrau-marathon.ch/",
       "detail": {
         "state": "planned",
+        "opensOn": "2027-02-14",
         "originalName": "Jungfrau-Marathon",
         "utcOffset": "+02:00",
         "trailTerrain": {
