@@ -4,6 +4,56 @@ from datetime import datetime,timedelta,timezone
 import csv,json
 from pathlib import Path
 
+TEAM_PRIORITY=Path('.pilot/team-priority.json')
+
+
+def team_marked_ids(data):
+    """Старты с отметками команды по публичным счётчикам: хотят, купили слот, точка поддержки."""
+    if not isinstance(data,dict) or data.get('ok') is not True or not isinstance(data.get('races'),dict):
+        raise ValueError('Team marks schema changed')
+    ids=set()
+    for rid,marks in data['races'].items():
+        if not str(rid).isdigit() or not isinstance(marks,dict):continue
+        counts=[(marks.get(k) or {}).get('count',0) for k in ('want','run')]
+        if any(type(c) is int and c>0 for c in counts):ids.add(int(rid))
+    for point in data.get('supportPoints') or []:
+        if isinstance(point,dict) and str(point.get('raceId','')).isdigit():ids.add(int(point['raceId']))
+    return ids
+
+
+def fetch_team_priority(fetch=None,path=TEAM_PRIORITY):
+    """Один анонимный запрос к публичному чтению отметок; ники и ключи не запрашиваются.
+    Сбой не останавливает сверку: приоритет команды на этот прогон просто не добавляется."""
+    try:
+        endpoint=json.loads(Path('work/team_config.json').read_text(encoding='utf-8'))['endpoint']
+        if fetch is None:
+            from urllib.request import Request,urlopen
+            request=Request(endpoint+'?read=pilot',headers={'User-Agent':'zabegi-source-pilot'})
+            for attempt in (1,2):  # Google иногда обрывает первое TLS-соединение
+                try:
+                    with urlopen(request,timeout=40) as response:data=json.loads(response.read(2_000_000))
+                    break
+                except OSError:
+                    if attempt==2:raise
+        else:data=fetch(endpoint)
+        ids=sorted(team_marked_ids(data))
+    except Exception as error:
+        path.unlink(missing_ok=True)
+        return dict(ok=False,error=str(error)[:200])
+    path.parent.mkdir(parents=True,exist_ok=True)
+    path.write_text(json.dumps(dict(race_ids=ids),ensure_ascii=False)+'\n',encoding='utf-8')
+    return dict(ok=True,count=len(ids))
+
+
+def team_ids(baselines,path=TEAM_PRIORITY):
+    """Отмеченные командой старты из файла текущего прогона и точки поддержки из карточек."""
+    known={r['id'] for r in baselines.values()}
+    try:ids={int(x) for x in json.loads(path.read_text(encoding='utf-8')).get('race_ids',[]) if type(x) is int}
+    except (OSError,ValueError,AttributeError):ids=set()
+    ids|={r['id'] for r in baselines.values() if any(s.get('supportPoint') is True for s in r.get('slots',[]))}
+    return ids&known
+
+
 def tier_ids(baselines):
     from pilot.owner_automation import priority_rows
     details=json.loads(Path('work/race_details.json').read_text(encoding='utf-8-sig'))
@@ -11,7 +61,10 @@ def tier_ids(baselines):
     organizers={int(r[0]):r[10] for r in csv.reader(Path('work/races.txt').read_text(encoding='utf-8-sig').splitlines(),delimiter='|') if r and not r[0].startswith('#')}
     for row in rows:row['organizer']=details.get(row['name'],{}).get('organizer',organizers.get(row['id'],''))
     priorities=json.loads(Path('pilot/organizer_priorities.json').read_text(encoding='utf-8'))
-    return {r['id'] for group in priority_rows(rows,priorities,strict=False) if group['tier'] for r in group['races']}
+    organizers={r['id'] for group in priority_rows(rows,priorities,strict=False) if group['tier'] for r in group['races']}
+    # Старты, которые команда отметила (хочу, купил слот, точка поддержки), входят в уровень А:
+    # их проверяют первыми, следят за свежестью цены и регистрации и за сбоями дольше 48 часов.
+    return organizers|team_ids(baselines)
 
 def prioritize(sources,baselines):
     tiers=tier_ids(baselines)
