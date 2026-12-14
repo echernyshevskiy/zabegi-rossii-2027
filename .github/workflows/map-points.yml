@@ -1,0 +1,74 @@
+name: Map points for races without a location
+
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: map-points
+  cancel-in-progress: false
+
+jobs:
+  points:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-pilot.txt
+      - name: Find OpenStreetMap landmarks inside each race region
+        run: python -m pilot.map_points --apply >> "$GITHUB_STEP_SUMMARY"
+      - name: Check that the calendar still builds with the new points
+        run: |
+          if git diff --quiet -- work/map_locations.json; then exit 0; fi
+          mkdir -p .pilot
+          python work/build_report.py --output .pilot/map-check.html > /dev/null
+      - uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3
+        id: app-token
+        with:
+          app-id: ${{ secrets.ZABEGI_APP_ID }}
+          private-key: ${{ secrets.ZABEGI_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - name: Open a points-only PR for the owner
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+        run: |
+          if git diff --quiet -- work/map_locations.json; then exit 0; fi
+          python -m pilot.bot_identity
+          key="$(sha256sum work/map_locations.json | cut -d' ' -f1)"
+          branch="pilot/map-points-$key"
+          prior="$(gh pr list --base main --head "$branch" --state all --json url --jq '.[0].url // empty')"
+          if [[ -n "$prior" ]]; then printf '%s\n' "$prior" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          main="$(git rev-parse HEAD)"
+          if [[ "$(git ls-remote --heads origin refs/heads/main | cut -f1)" != "$main" ]]; then
+            echo 'Main обновилась; точки будут найдены заново в следующем запуске.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          git add -- work/map_locations.json
+          git diff --cached --check
+          git commit -m 'Ориентиры на карте для стартов без точки'
+          actual="$(git ls-remote --heads origin "refs/heads/$branch" | cut -f1)"
+          if [[ -n "$actual" ]]; then
+            git fetch --no-tags origin "$actual"
+            git show FETCH_HEAD:work/map_locations.json | cmp - work/map_locations.json
+            [[ "$(git diff --name-only "$main" FETCH_HEAD)" == work/map_locations.json ]]
+          else
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          mkdir -p .pilot
+          cat > .pilot/map-points-body.md <<'BODY'
+          Сборщик нашёл в OpenStreetMap ориентиры для стартов без точки на карте: по колонке места, только в пределах региона старта. Точки помечены `precision: area` и `auto: true`, у каждой ссылка на объект OSM. Меняется только `work/map_locations.json`. Слияние выполняет владелец.
+          BODY
+          gh pr create --base main --head "$branch" --title 'Ориентиры на карте для стартов без точки' --body-file .pilot/map-points-body.md >> "$GITHUB_STEP_SUMMARY"
