@@ -1786,7 +1786,8 @@
     "official-97": "registration",
     "official-101": "registration",
     "official-106": "organizer",
-    "official-122": "secondary"
+    "official-122": "secondary",
+    "official-24": "organizer"
   },
   "discovery_aliases": {
     "https://marathonec.ru/altai-ultra-trail/": 35,
@@ -3629,7 +3630,20 @@
       "date": {
         "selector": ".main-image-container .date",
         "pattern": "^(?P<date>\\d{2}\\.\\d{2}\\.20\\d{2})\\s+\\d{2}:\\d{2}:\\d{2}$"
-      }
+      },
+      "prices": [
+        {
+          "selector": "body",
+          "start": "Стартовый организационный взнос для участников на дистанции",
+          "end": "На месте",
+          "row": "(?P<from>\\d{2}\\.\\d{2}\\.\\d{4})\\s+до\\s+(?P<through>\\d{2}\\.\\d{2}\\.\\d{4})\\s+(?P<p5>\\d{3,6})\\s+(?P<p10>\\d{3,6})\\s+(?P<p21>\\d{3,6})",
+          "columns": {
+            "p5": 1,
+            "p10": 2,
+            "p21": 3
+          }
+        }
+      ]
     },
     "101": {
       "url": "https://racetime.online/Rutropa/Tropa2027",
@@ -3674,6 +3688,28 @@
         "pattern": "БЕЛЫЙ ТРЕЙЛ"
       },
       "document_selector": "#rules"
+    },
+    "24": {
+      "url": "https://gardenring.runc.run/",
+      "identity": {
+        "selector": "h1",
+        "pattern": "Эстафета по Садовому кольцу"
+      },
+      "date": {
+        "selector": ".run-intro, .run-intro__description, .run-intro__date",
+        "pattern": "(?P<date>\\d{1,2}\\s+мая\\s+2027)"
+      },
+      "prices": [
+        {
+          "selector": "#fee21 .info-content__body",
+          "start": "Для граждан РФ",
+          "end": "Обратите внимание",
+          "row": "с\\s+(?P<from>\\d{2}\\.\\d{2}\\.\\d{4})\\s+по\\s+(?P<through>\\d{2}\\.\\d{2}\\.\\d{4})\\s+[—–-]\\s+(?P<individual>\\d[\\d\\s]{2,7}?)\\s+рублей",
+          "columns": {
+            "individual": 1
+          }
+        }
+      ]
     }
   },
   "hero_api_events": {

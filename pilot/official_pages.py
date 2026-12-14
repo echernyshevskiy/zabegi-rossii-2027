@@ -7,7 +7,64 @@ import re
 from bs4 import BeautifulSoup
 
 
-def parse_page(data, baseline, *, event):
+def page_prices(page, baseline, rule, current_season, today):
+    """Текущая цена из проверенного блока цен организатора.
+
+    `row` — регулярное выражение одной строки тарифа с группами `from`/`through` (необязательны,
+    формат ДД.ММ.ГГГГ, обе даты включительно) и группами цен, которые `columns` сопоставляет
+    постоянным номерам дистанций. Берётся период, в который попадает сегодняшний день; если таких
+    несколько (опечатка в годе у организатора), действует начавшийся последним — как в любой
+    лесенке цен. Разные значения у него или ни одного периода — вопрос, а не цена.
+    """
+    from pilot.check_sources import make_field, unavailable_field, visible_text, price_change_needs_review
+    from pilot.course_identity import slot_by_id
+    from work.course_data import is_relay_course
+    slots={group:slot_by_id(baseline,sid) for group,sid in rule['columns'].items()}
+    if not current_season:
+        return [unavailable_field('price_rub','Сначала нужно подтвердить сезон события',(slot or {}).get('name',group))
+                for group,slot in slots.items()]
+    texts=[visible_text(node) for node in page.select(rule['selector'])]
+    blocks=[]
+    for text in texts:
+        if rule.get('start'):
+            if text.count(rule['start'])!=1:continue
+            text=text.split(rule['start'],1)[1]
+        if rule.get('end') and rule['end'] in text:text=text.split(rule['end'],1)[0]
+        blocks.append(text)
+    fields=[]
+    if len(blocks)!=1:
+        return [unavailable_field('price_rub','Блок цен отсутствует или повторяется',(slot or {}).get('name',group)) for group,slot in slots.items()]
+    rows=[]
+    for match in re.finditer(rule['row'],blocks[0]):
+        try:
+            start=datetime.strptime(match['from'],'%d.%m.%Y').date().isoformat() if 'from' in match.groupdict() else None
+            end=datetime.strptime(match['through'],'%d.%m.%Y').date().isoformat() if 'through' in match.groupdict() else None
+        except ValueError:
+            continue
+        if start and end and start>end:continue
+        rows.append((start,end,match))
+    for group,slot in slots.items():
+        if slot is None:
+            fields.append(unavailable_field('price_rub','Постоянный номер дистанции из реестра не найден',group));continue
+        current=[(start,end,int(re.sub(r'\D','',m[group]))) for start,end,m in rows
+                 if (not start or start<=today) and (not end or today<=end)]
+        latest=max((s or '' for s,_,_ in current),default='')
+        current=[row for row in current if (row[0] or '')==latest]
+        values={price for _,_,price in current}
+        subject=slot.get('name') or f"{slot['km']:g} км"
+        bound=dict(slot_id=slot['id'],slot_km=slot['km'],slot_relay=is_relay_course(slot),slot_audience=slot.get('audience','adult'))
+        if len(values)!=1:
+            fields.append(dict(unavailable_field('price_rub','На сегодня нет одного действующего тарифа',subject),**bound));continue
+        price=values.pop()
+        start=max((s for s,_,_ in current if s),default=None);end=min((e for _,e,_ in current if e),default=None)
+        proof=f"{price} ₽" + (f" с {start}" if start else '') + (f" по {end}" if end else '')
+        fields.append(dict(make_field('price_rub',price,slot.get('price'),proof,subject,
+                                      review=price_change_needs_review(slot.get('price'),price)),
+                           valid_from=start,valid_through=end,**bound))
+    return fields
+
+
+def parse_page(data, baseline, *, event, today=None):
     from pilot.check_sources import SourceError, extract_date, make_field, unavailable_field, visible_text
     page=BeautifulSoup(data,'html.parser')
     for tag in page.select('script,style,template,noscript'):
@@ -17,6 +74,9 @@ def parse_page(data, baseline, *, event):
     if not any(re.fullmatch(identity['pattern'],label,re.I) for label in labels):
         raise SourceError('Organiser page identity does not match the reviewed event')
     fields=[]; current_season=False
+    if today is None:
+        from pilot.check_sources import MOSCOW
+        today=datetime.now(MOSCOW).date().isoformat()
     if rule:=event.get('date'):
         values=set();proofs=[]
         for node in page.select(rule['selector']):
@@ -62,6 +122,8 @@ def parse_page(data, baseline, *, event):
             fields.append(make_field('registration',states.pop(),baseline.get('state'),'Явное состояние в блоке регистрации организатора'))
         else:
             fields.append(unavailable_field('registration','Нет однозначного явного статуса; ссылка на регистрацию не доказывает наличие мест'))
+    for rule in event.get('prices',[]):
+        fields.extend(page_prices(page,baseline,rule,current_season,today))
     if selector:=event.get('document_selector'):
         from pilot.document_links import page_links
         links={r['url']:r for node in page.select(selector) for r in page_links(str(node),event['url'])}

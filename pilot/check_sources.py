@@ -1649,7 +1649,8 @@ def configured_sources(baselines):
     )
     official = (
         Source(f'official-{key}',names[int(key)],event['url'],'text/html',partial(parse_page,event=event),
-               (('date_range',) if 'date' in event else ()) + (('registration',) if 'registration' in event else ()),
+               (('date_range',) if 'date' in event else ()) + (('registration',) if 'registration' in event else ())
+               + (('price_rub',) if event.get('prices') else ()),
                timeout=event.get('timeout',30),connect_timeout=15)
         for key,event in SOURCE_REGISTRY.get('official_events',{}).items() if int(key) in names
     )
