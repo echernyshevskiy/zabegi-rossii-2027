@@ -314,7 +314,8 @@ with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
                 assert all(type(km) in (int, float) and math.isfinite(km) for km in distance_range), (name, distance_range)
                 assert 0 < distance_range[0] < distance_range[1], (name, distance_range)
             assert detail.get('state') in (None,'open','soldout','closed','planned','unknown'), name
-            assert detail.get('state') != 'open' or detail.get('regUrl'), name
+            # «Регистрация открыта» не требует regUrl (решение владельца 14.12.2026, pilot/scope_policy.py):
+            # на сайте кнопка ведёт на regUrl или сайт старта.
             for field in ('regUrl','regulationUrl','dataUrl','profile'):
                 assert field not in detail or detail[field].startswith('https://'), (name,field)
             if check := detail.get('registrationCheck'):
