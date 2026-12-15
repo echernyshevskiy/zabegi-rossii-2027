@@ -18459,6 +18459,8 @@
     }
   },
   "Токийский марафон": {
+    "description": "Трасса начинается у здания правительства Токио и заканчивается у Токийского вокзала. Между этими точками бегуны минуют ворота Каминаримон в Асакусе, район Рёгоку и торговые улицы Гиндзы.",
+    "descriptionSource": "https://www.marathon.tokyo/en/about/outline/",
     "state": "closed",
     "originalName": "Tokyo Marathon",
     "currency": "USD",
@@ -18481,6 +18483,8 @@
     ]
   },
   "Берлинский марафон": {
+    "description": "На ровной шоссейной трассе Берлинского марафона неоднократно устанавливали мировые рекорды. Незадолго до финиша бегуны проходят через Бранденбургские ворота. Вдоль маршрута выступают музыкальные группы.",
+    "descriptionSource": "https://www.generali-berlin-marathon.com/en/race-weekend/about-the-event",
     "state": "closed",
     "originalName": "GENERALI BERLIN-MARATHON",
     "currency": "EUR",
@@ -18501,6 +18505,8 @@
     ]
   },
   "Бостонский марафон": {
+    "description": "Марафон идёт из Хопкинтона через пригороды Бостона и заканчивается на Бойлстон-стрит. В Ньютоне трасса поднимается на холм Хартбрейк. Для квалификационного отбора учитывают результат, показанный на другом марафоне.",
+    "descriptionSource": "https://www.baa.org/races/boston-marathon/info-for-spectators/",
     "state": "closed",
     "originalName": "Boston Marathon",
     "currency": "USD",
@@ -18520,6 +18526,8 @@
     ]
   },
   "Лондонский марафон": {
+    "description": "Из юго-восточного Лондона трасса ведёт мимо клипера «Катти Сарк» и пересекает Темзу по Тауэрскому мосту. Финиш расположен на улице Мэлл у Букингемского дворца.",
+    "descriptionSource": "https://www.londonmarathonevents.co.uk/london-marathon/course",
     "state": "closed",
     "originalName": "TCS London Marathon",
     "currency": "GBP",
@@ -18539,6 +18547,8 @@
     ]
   },
   "Кейптаунский марафон": {
+    "description": "У Кейптаунского марафона две стартовые площадки, у стадиона и на Бич-роуд. Потоки участников сходятся к общему финишу на Влей-роуд. Это первый африканский марафон в серии мировых мейджоров.",
+    "descriptionSource": "https://capetownmarathon.com/faq/",
     "state": "closed",
     "originalName": "Sanlam Cape Town Marathon",
     "utcOffset": "+02:00",
@@ -18601,6 +18611,8 @@
     ]
   },
   "Дубайский марафон": {
+    "description": "Дубайский марафон стартует на улице Умм-Сукейм в прибрежной части города. Стартовые площадки фестиваля расположены в районе комплекса «Мадинат Джумейра» и отеля «Бурдж-эль-Араб».",
+    "descriptionSource": "https://www.dubaimarathon.org/race-info/general-info/",
     "state": "open",
     "originalName": "Dubai Marathon",
     "currency": "USD",
@@ -18647,6 +18659,8 @@
     ]
   },
   "Килиманджаро марафон": {
+    "description": "Беговой фестиваль у подножия Килиманджаро проходит в танзанийском городе Моши. Старт и финиш марафона размещают на стадионе Кооперативного университета Моши. Предстоящий выпуск будет юбилейным, двадцать пятым.",
+    "descriptionSource": "https://www.kilimanjaromarathon.com/registration-race-info/race-info/",
     "state": "soldout",
     "originalName": "Kilimanjaro Marathon",
     "utcOffset": "+03:00",
@@ -18714,6 +18728,8 @@
     ]
   },
   "Парижский марафон": {
+    "description": "Старт Парижского марафона расположен на Елисейских Полях, на оси между площадью Согласия и Триумфальной аркой. Финишная прямая находится на авеню Фош у площади Шарля де Голля.",
+    "descriptionSource": "https://www.asicsmarathondeparis.com/fr/preparer-mon-marathon/le-parcours/",
     "originalName": "ASICS Marathon de Paris",
     "utcOffset": "+02:00",
     "slots": [
@@ -18731,6 +18747,8 @@
     ]
   },
   "Марафон Биг-Сур": {
+    "description": "Марафон ведёт из Биг-Сура в Кармел по калифорнийскому шоссе вдоль Тихого океана. У моста Биксби, примерно на середине пути, для бегунов играет пианист.",
+    "descriptionSource": "https://www.bigsurmarathon.org/races/marathon/",
     "state": "closed",
     "originalName": "Big Sur International Marathon",
     "currency": "USD",
@@ -18804,6 +18822,8 @@
     ]
   },
   "Марафон на Великой Китайской стене": {
+    "description": "Трасса проходит по Великой Китайской стене у Хуанъягуаня и через окрестные деревни. На маршруте чередуются асфальт, грунт и каменные лестницы с 5164 ступенями. Для зарубежных участников старт входит в туристический пакет организатора.",
+    "descriptionSource": "https://great-wall-marathon.com/race",
     "state": "open",
     "originalName": "Great Wall Marathon",
     "utcOffset": "+08:00",
@@ -18845,6 +18865,8 @@
     ]
   },
   "Марафон Великой океанской дороги": {
+    "description": "Шоссейный марафон проходит вдоль побережья штата Виктория. Участники бегут по Великой океанской дороге из Лорна к финишу у гостиницы в Аполло-Бей.",
+    "descriptionSource": "https://greatoceanroadrunfest.com.au/events/marathon/",
     "state": "open",
     "originalName": "Great Ocean Road Marathon",
     "currency": "AUD",
@@ -18945,6 +18967,8 @@
     ]
   },
   "Марафон «Большая пятёрка»": {
+    "description": "Марафон проходит по песчаным и гравийным дорогам заповедника Энтабени в Южной Африке. Для зарубежных участников забег входит в туристический пакет с проживанием в заповеднике.",
+    "descriptionSource": "https://big-five-marathon.com/race",
     "state": "open",
     "originalName": "Big Five Marathon",
     "utcOffset": "+02:00",
@@ -18994,6 +19018,8 @@
     ]
   },
   "Марафон Аутбэк": {
+    "description": "Марафон проходит рядом с Улуру и Ката-Тьютой. Большая часть трассы проложена по грунтовым дорогам и песчаным тропам, местами встречаются дюны. Участие входит в пакет организатора с проживанием и трансфером.",
+    "descriptionSource": "https://australianoutbackmarathon.com/",
     "originalName": "Australian Outback Marathon",
     "utcOffset": "+09:30",
     "slots": [
@@ -19046,6 +19072,8 @@
     ]
   },
   "Рейкьявикский марафон": {
+    "description": "Старт в Рейкьявике расположен на Сэмюндаргата у Университета Исландии, финиш находится на Гейрсгата у городского художественного музея. По пути бегуны проходят через Сельтьяднарнес, район Гранди и центр города.",
+    "descriptionSource": "https://www.rmi.is/en/marathon",
     "state": "open",
     "originalName": "Reykjavíkurmaraþon Íslandsbanka",
     "utcOffset": "+00:00",
@@ -19087,6 +19115,8 @@
     ]
   },
   "Медокский марафон": {
+    "description": "Трасса проходит среди виноградников и замков Медока. Многие участники бегут в костюмах по теме года. Вдоль маршрута работают пункты дегустации с местными продуктами.",
+    "descriptionSource": "https://www.marathondumedoc.com/lesprit-du-medoc/",
     "state": "planned",
     "opensMonth": "2027-03",
     "originalName": "Marathon des Châteaux du Médoc",
@@ -19109,6 +19139,8 @@
     ]
   },
   "Патагонский марафон": {
+    "description": "Марафон проходит по извилистым гравийным дорогам к юго-западу от национального парка Торрес-дель-Пайне. В маршруте есть крутые подъёмы и спуски. До старта участников доставляют автобусами из Пуэрто-Наталеса.",
+    "descriptionSource": "https://www.patagonianinternationalmarathon.com/en/description",
     "state": "open",
     "originalName": "Patagonian International Marathon",
     "currency": "USD",
@@ -19182,6 +19214,8 @@
     ]
   },
   "Юнгфрау-марафон": {
+    "description": "Из Интерлакена трасса идёт вдоль Бриенцского озера, затем поднимается через альпийские деревни. Общий набор высоты составляет 1953 метра. Финиш у ледника Эйгер находится на высоте 2320 метров, у подножия северной стены горы.",
+    "descriptionSource": "https://www.jungfrau-marathon.ch/de/strecke.html",
     "state": "planned",
     "opensOn": "2027-02-14",
     "originalName": "Jungfrau-Marathon",
@@ -19410,6 +19444,8 @@
     }
   },
   "Осакский марафон": {
+    "description": "Марафон начинается у здания правительства префектуры Осака. Финиш расположен в парке Осакского замка. На трассе фиксируют промежуточные результаты, в том числе на отметке полумарафона.",
+    "descriptionSource": "https://www.osaka-lakebiwa-marathon.com/index_e.html",
     "originalName": "Osaka Marathon",
     "utcOffset": "+09:00",
     "slots": [
@@ -19427,6 +19463,8 @@
     ]
   },
   "Марафон Мехико": {
+    "description": "Марафон проходит по улицам Мехико. В предыдущем выпуске бегуны стартовали в университетском городке, проходили по проспекту Пасео-де-ла-Реформа и финишировали на площади Сокало в историческом центре.",
+    "descriptionSource": "https://noticiasc21.cdmx.gob.mx/noticia/ojo-con-tus-traslados-asi-sera-el-operativo-por-el-xliii-maraton-de-la-cdmx-2026",
     "originalName": "Maratón de la Ciudad de México Telcel",
     "utcOffset": "-06:00",
     "slots": [
@@ -19444,6 +19482,8 @@
     ]
   },
   "Стамбульский марафон": {
+    "description": "Стамбульский марафон соединяет азиатскую и европейскую части города. В предыдущем выпуске участники пересекали Босфор по мосту Мучеников 15 Июля и финишировали на площади Султанахмет, в историческом центре.",
+    "descriptionSource": "https://www.sportsinturkiye.com/tr/events/detail/turkiye-is-bankasi-48.-istanbul-maratonu-4436",
     "originalName": "İstanbul Marathon",
     "utcOffset": "+03:00",
     "slots": [
@@ -19461,6 +19501,8 @@
     ]
   },
   "Марафон Ницца — Канны": {
+    "description": "Марафон Лазурного Берега соединяет Ниццу и Канны. Из Ниццы участники отправляются с Английской набережной, бегут вдоль Средиземного моря и финишируют на бульваре Круазет рядом с Дворцом фестивалей.",
+    "descriptionSource": "https://www.marathon06.com/2027/AN/epreuves/marathon/index.htm",
     "originalName": "Marathon des Alpes-Maritimes Nice-Cannes",
     "utcOffset": "+01:00",
     "slots": [
@@ -19478,6 +19520,8 @@
     ]
   },
   "Марафон двух океанов": {
+    "description": "Шоссейный ультрамарафон проходит по Капскому полуострову. В одном из предыдущих выпусков маршрут шёл через Мёйзенберг и Калк-Бей, огибал пик Чапмена и заканчивался у подножия Столовой горы.",
+    "descriptionSource": "https://www.capetown.gov.za/Media-and-news/Two%20Oceans%20Marathon%20Week%20Essential%20logistics%20and%20road%20closures",
     "originalName": "Totalsports Two Oceans Marathon",
     "utcOffset": "+02:00",
     "slots": [
