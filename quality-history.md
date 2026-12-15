@@ -5,6 +5,7 @@
 
 | День | Режим | Результат | Охват стартов | Ошибки источников | Очередь | Новых | Закрыто | Отклонено | Возраст старейшего, дни |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| [2026-12-15](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/49484426759) | scheduled / schedule | partial | 248 / 248 | 8 / 488 | 373 | 346 | 0 | 9 | 6 |
 | [2026-12-15](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/49480657261) | manual / workflow_dispatch | partial | 248 / 248 | 22 / 488 | 373 | 353 | 1 | 9 | 6 |
 | [2026-12-14](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/49323913031) | scheduled / schedule | partial | 248 / 248 | 8 / 486 | 366 | 346 | 0 | 9 | 5 |
 | [2026-12-14](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/49231827834) | scheduled / schedule | partial | 248 / 248 | 24 / 486 | 365 | 345 | 0 | 9 | 5 |
@@ -44,7 +45,6 @@
 | [2026-12-09](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/48310224895) | manual / workflow_dispatch | partial | 149 / 149 | 11 / 189 | 54 | 10 | 0 | 10 | 5 |
 | [2026-12-09](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/48304684781) | scheduled / schedule | partial | 149 / 149 | 2 / 189 | 44 | 2 | 5 | 10 | 2 |
 | [2026-12-09](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/48289335257) | manual / workflow_dispatch | partial | 149 / 149 | 2 / 189 | 47 | 0 | 0 | 10 | 2 |
-| [2026-12-09](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/48287074338) | manual / workflow_dispatch | partial | 149 / 149 | 10 / 189 | 47 | 4 | 15 | 10 | 2 |
 
 ## Текущая очередь по полям
 
@@ -60,45 +60,45 @@
 
 | Источник | Прогонов с ошибкой | Проверок |
 |---|---:|---:|
-| rules | 49 | 86 |
-| grut | 40 | 86 |
-| regulation-68 | 25 | 54 |
-| official-22 | 25 | 54 |
-| official-67 | 25 | 54 |
-| official-72 | 25 | 54 |
-| official-76 | 25 | 54 |
-| official-77 | 25 | 54 |
-| official-commerce-22 | 9 | 21 |
-| official-commerce-67 | 9 | 21 |
-| official-commerce-72 | 9 | 21 |
-| official-commerce-76 | 9 | 21 |
-| official-commerce-77 | 9 | 21 |
-| announcement-231 | 7 | 7 |
-| announcement-233 | 7 | 7 |
-| announcement-235 | 7 | 7 |
-| announcement-241 | 7 | 7 |
-| myrace-index | 6 | 84 |
-| toplist-114 | 5 | 69 |
-| official-commerce-180 | 4 | 16 |
-| official-commerce-181 | 4 | 16 |
-| regulation-67 | 4 | 11 |
-| announcement-244 | 4 | 4 |
-| announcement-245 | 4 | 4 |
-| announcement-246 | 4 | 4 |
-| announcement-247 | 4 | 4 |
-| official-6 | 3 | 54 |
-| official-102 | 3 | 54 |
-| document-page-6 | 3 | 53 |
-| programme-79 | 2 | 68 |
-| wildtrail | 2 | 86 |
-| tariffs-35 | 1 | 70 |
-| watch-zelrun | 1 | 69 |
-| document-page-36 | 1 | 50 |
-| official-93 | 1 | 54 |
-| official-1 | 1 | 54 |
-| regulation-50 | 1 | 54 |
-| document-page-98 | 1 | 53 |
-| announcement-229 | 1 | 7 |
+| rules | 49 | 87 |
+| grut | 40 | 87 |
+| regulation-68 | 25 | 55 |
+| official-22 | 25 | 55 |
+| official-67 | 25 | 55 |
+| official-72 | 25 | 55 |
+| official-76 | 25 | 55 |
+| official-77 | 25 | 55 |
+| official-commerce-22 | 9 | 22 |
+| official-commerce-67 | 9 | 22 |
+| official-commerce-72 | 9 | 22 |
+| official-commerce-76 | 9 | 22 |
+| official-commerce-77 | 9 | 22 |
+| announcement-231 | 8 | 8 |
+| announcement-233 | 8 | 8 |
+| announcement-235 | 8 | 8 |
+| announcement-241 | 8 | 8 |
+| myrace-index | 6 | 85 |
+| toplist-114 | 5 | 70 |
+| announcement-244 | 5 | 5 |
+| announcement-245 | 5 | 5 |
+| announcement-246 | 5 | 5 |
+| announcement-247 | 5 | 5 |
+| official-commerce-180 | 4 | 17 |
+| official-commerce-181 | 4 | 17 |
+| regulation-67 | 4 | 12 |
+| official-6 | 3 | 55 |
+| official-102 | 3 | 55 |
+| document-page-6 | 3 | 54 |
+| programme-79 | 2 | 69 |
+| wildtrail | 2 | 87 |
+| tariffs-35 | 1 | 71 |
+| watch-zelrun | 1 | 70 |
+| document-page-36 | 1 | 51 |
+| official-93 | 1 | 55 |
+| official-1 | 1 | 55 |
+| regulation-50 | 1 | 55 |
+| document-page-98 | 1 | 54 |
+| announcement-229 | 1 | 8 |
 | announcement-242 | 1 | 1 |
 | announcement-243 | 1 | 1 |
-| programme-8 | 1 | 69 |
+| programme-8 | 1 | 70 |
