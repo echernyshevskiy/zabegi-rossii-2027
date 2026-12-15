@@ -96,11 +96,13 @@ def build(catalogue, sources, documents, *, day, queue=None, inventory=None, rev
     hints = reviewed.get('races', {}) if date.fromisoformat(reviewed.get('as_of', '1900-01-01')) <= day <= date.fromisoformat(reviewed.get('through', '1900-01-01')) else {}
     description_review = reviewed.get('description_reviews')
     without_text = {}
+    date_conflicts = {}
     if description_review:
         reviewed_on = date.fromisoformat(description_review['as_of'])
         through = date.fromisoformat(description_review['through'])
         if reviewed_on <= day <= through:
             without_text = description_review['no_text']
+            date_conflicts = description_review.get('date_conflicts', {})
     organizers = OrganizerRegistry.load()
     counts = Counter(dict.fromkeys(SUMMARY, 0))
     rows = []
@@ -136,10 +138,15 @@ def build(catalogue, sources, documents, *, day, queue=None, inventory=None, rev
                     ('регион', row[3] if row[3] != 'RU' else ''), ('организатор', names), ('страница старта', site)]
                     if not value.strip()]
         gaps = []
-        if not has_description and (url := without_text.get(str(race_id))):
-            source = safe_link(url)
-            gaps.append('Нет описания: у организатора нет текста о забеге с фактами для текущего сезона. '
-                        f'[Страница]({source}), проверено {reviewed_on:%d.%m.%Y}')
+        if not has_description:
+            race_key = str(race_id)
+            if url := date_conflicts.get(race_key):
+                reason = 'в тексте организатора и в карточке площадки указаны разные даты старта'
+            elif url := without_text.get(race_key):
+                reason = 'у организатора нет текста о забеге с фактами для текущего сезона'
+            if url:
+                source = safe_link(url)
+                gaps.append(f'Нет описания: {reason}. [Страница]({source}), проверено {reviewed_on:%d.%m.%Y}')
         for field, targets in [('distances', [None] if not lengths else []), ('prices', unpriced),
                                ('times', untimed), ('registration', [] if registration else [None])]:
             grouped = defaultdict(list)
