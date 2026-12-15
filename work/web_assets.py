@@ -8,6 +8,25 @@ import hashlib
 import re
 
 
+EDITORIAL_FIELDS = frozenset({
+    'autopilotNotes',
+    'sourceBinding',
+    'newRaceSource',
+    'regulationUrl',
+    'priceSource',
+    'descriptionSource',
+})
+
+
+def browser_data(value):
+    """Copy the calendar payload without fields used only by the collector and editors."""
+    if isinstance(value, dict):
+        return {key: browser_data(item) for key, item in value.items() if key not in EDITORIAL_FIELDS}
+    if isinstance(value, list):
+        return [browser_data(item) for item in value]
+    return value
+
+
 def split_web_assets(html, directory):
     assets = directory / 'assets'
     assets.mkdir(parents=True, exist_ok=True)
