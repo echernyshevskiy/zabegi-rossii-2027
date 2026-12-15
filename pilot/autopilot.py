@@ -13,6 +13,21 @@ from pilot.auto_apply import digest, identity, value_key, rollback_blocks, trust
 
 MAX_RUN=60
 MAX_RACE=15
+# Поля одной дистанции, которые автоматика меняет: цена (вместе с её сроком), время старта, лимит.
+FACTS_PER_COURSE=3
+
+
+def race_limit(group):
+    """Лимит фактов на старт за прогон: не меньше MAX_RACE, а у крупных — по одному обновлению
+    каждого поля каждой взрослой дистанции плюс регистрация (решение владельца 15.12.2026)."""
+    courses=max((c.get('race_courses') or 0 for c in group),default=0)
+    return max(MAX_RACE,FACTS_PER_COURSE*courses+1)
+
+
+def adult_courses(race):
+    """Число взрослых дистанций — только если оно поднимает лимит (иначе ключ не пишется в правку)."""
+    count=sum(1 for s in race.get('slots',[]) if s.get('audience')!='kids')
+    return count if FACTS_PER_COURSE*count+1>MAX_RACE else None
 FIELDS={'tariff_schedule','registration','price_rub','price_until','slot_start','time_limit_min','date_range','course_addition','source_notes','cancellation','race_addition'}
 
 
@@ -121,6 +136,7 @@ def normalize(report,races,registry,documents=None,*,include_confirmed=False):
             group=groups.setdefault(key,dict(policy_version=2,race=result['race'],race_id=race['id'],field=field,
                 start=race['dates'][0],end=race['dates'][1],slot_id=sid,binding_verified=slot is not None,
                 subject=f.get('subject','event'),old=old,evidence=[]))
+            if adult_courses(race):group['race_courses']=adult_courses(race)
             if field=='slot_start' and slot:group['slot_day']=slot.get('date',race['dates'][0])
             group['evidence'].append(proof)
             from pilot.scope_policy import PRICE_LADDER_FIELDS
@@ -274,8 +290,8 @@ def classify(changes,*,day,auto_apply='off',history=()):
     for group in ordered:
         # One course tariff is one business fact: schedule, amount and expiry travel atomically.
         facts={(c.get('slot_id'), 'tariff' if c['field'] in ('price_rub','price_until','tariff_schedule') else c['field']) for c in group if c['field']!='source_notes'}
-        if len(facts)>MAX_RACE:
-            why=f'Превышен лимит {MAX_RACE} фактов на один старт'
+        if len(facts)>race_limit(group):
+            why=f'Превышен лимит {race_limit(group)} фактов на один старт'
             alerts.append(why);executor.extend(dict(c,reason=why) for c in group)
         elif len(selected)+len(group)>MAX_RUN:
             executor.extend(dict(c, reason=f'Следующая партия: лимит {MAX_RUN} правок за прогон',
