@@ -718,7 +718,7 @@
     "slots": [
       {
         "km": 5,
-        "price": 1500,
+        "price": 2300,
         "id": 1,
         "legacyKeys": [
           [
@@ -729,7 +729,7 @@
       },
       {
         "km": 10,
-        "price": 2200,
+        "price": 2800,
         "id": 2,
         "legacyKeys": [
           [
@@ -740,7 +740,7 @@
       },
       {
         "km": 21.1,
-        "price": 2500,
+        "price": 3400,
         "id": 3,
         "legacyKeys": [
           [
@@ -873,7 +873,7 @@
             ""
           ]
         ],
-        "time": "08:40",
+        "time": "09:00",
         "price": 3390,
         "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=5842d7e2-18c4-43b0-b4e2-3dd726c270f6"
       },
@@ -2427,7 +2427,7 @@
     "slots": [
       {
         "km": 7,
-        "price": 5400,
+        "price": 6000,
         "date": "2027-08-14",
         "time": "10:00",
         "ascent": 650,
@@ -2474,7 +2474,7 @@
       },
       {
         "km": 22,
-        "price": 6900,
+        "price": 7600,
         "date": "2027-08-14",
         "time": "09:00",
         "ascent": 900,
@@ -2489,7 +2489,7 @@
       },
       {
         "km": 36,
-        "price": 7600,
+        "price": 8400,
         "date": "2027-08-14",
         "time": "08:30",
         "ascent": 1500,
@@ -2504,7 +2504,7 @@
       },
       {
         "km": 50,
-        "price": 8300,
+        "price": 9200,
         "date": "2027-08-14",
         "time": "08:00",
         "ascent": 2000,
@@ -2519,7 +2519,7 @@
       },
       {
         "km": 110,
-        "price": 11000,
+        "price": 12100,
         "date": "2027-08-14",
         "time": "04:00",
         "ascent": 4000,
@@ -2534,7 +2534,7 @@
       },
       {
         "km": 160,
-        "price": 17800,
+        "price": 19600,
         "date": "2027-08-13",
         "time": "09:00",
         "ascent": 5500,
@@ -2662,7 +2662,7 @@
       },
       {
         "km": 12,
-        "price": 5500,
+        "price": 6500,
         "date": "2027-08-14",
         "time": "09:45",
         "ascent": 200,
@@ -2677,7 +2677,7 @@
       },
       {
         "km": 25,
-        "price": 6500,
+        "price": 7000,
         "date": "2027-08-14",
         "time": "09:00",
         "ascent": 800,
@@ -2692,7 +2692,7 @@
       },
       {
         "km": 35,
-        "price": 7000,
+        "price": 7500,
         "date": "2027-08-14",
         "time": "07:00",
         "ascent": 1000,
@@ -2707,7 +2707,7 @@
       },
       {
         "km": 55,
-        "price": 7250,
+        "price": 8000,
         "date": "2027-08-14",
         "time": "07:00",
         "ascent": 1500,
@@ -2722,7 +2722,7 @@
       },
       {
         "km": 80,
-        "price": 7500,
+        "price": 8500,
         "date": "2027-08-14",
         "time": "05:30",
         "ascent": 2000,
@@ -2818,7 +2818,8 @@
             3,
             ""
           ]
-        ]
+        ],
+        "price": 2500
       }
     ],
     "terrain": "Горная местность Южного Урала, маршруты вдоль Тургояка и через хребет Таганай.",
@@ -4153,15 +4154,7 @@
       "source": "https://k-run.ru/beshtaugorskyi-krest-zimniy"
     },
     "regulationUrl": "https://reg.russiarunning.com/file/f30a74e1-2204-4c99-ac56-6b6f459ac6ae/19.10.2026%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%91%D0%9A%D0%97%2027%20.pdf/download",
-    "autopilotNotes": {
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/f30a74e1-2204-4c99-ac56-6b6f459ac6ae/19.10.2026%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%91%D0%9A%D0%97%2027%20.pdf/download",
-        "observed": "451fd9073bb15e5e3394425b92aeca4b78ab53a52027efff2c9dba80f60fdddf"
-      }
-    }
+    "autopilotNotes": {}
   },
   "Белая Невеста Геленджик · White Bride Ultra": {
     "description": "Горный ультратрейл в окрестностях Геленджика. В программе есть линейный маршрут к сухогрузу Rio, а среди горных форматов — короткий взбег с резким набором высоты. Отдельно проводят костюмированный забег на свадебную тему.",
@@ -4432,6 +4425,12 @@
         "url": "https://goldenultra.ru/wbu/",
         "observed": "35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5"
       }
+    },
+    "state": "open",
+    "registrationCheck": {
+      "on": "2026-12-15",
+      "state": "open",
+      "url": "https://goldenultra.ru/wbu/"
     }
   },
   "Golden Ring Ultra Trail 100": {
@@ -5219,12 +5218,12 @@
       "source": "https://hardadventure.ru/storm2027"
     },
     "autopilotNotes": {
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://hardadventure.ru/info2027storm",
-        "observed": "2a89c6b703c5ed52c03a3e600cfc00f7185b5c73961f56a9c208fd07ac787fe5"
+      "slot_start:2": {
+        "kind": "conflict",
+        "field": "slot_start",
+        "slot_id": 2,
+        "url": "https://hardadventure.ru/storm2027",
+        "observed": "74c7286103405082f8318753fdbea8eef1e540a351085e32a6a5e68f9427fa6a"
       },
       "slot_start:5": {
         "kind": "conflict",
@@ -5239,13 +5238,6 @@
         "slot_id": 6,
         "url": "https://hardadventure.ru/storm2027",
         "observed": "714f9cad42ee4f5fa3a69014ae8dd1580bbe49ca682d5010ddd545181eea1775"
-      },
-      "slot_start:2": {
-        "kind": "conflict",
-        "field": "slot_start",
-        "slot_id": 2,
-        "url": "https://hardadventure.ru/storm2027",
-        "observed": "74c7286103405082f8318753fdbea8eef1e540a351085e32a6a5e68f9427fa6a"
       }
     }
   },
@@ -7103,7 +7095,13 @@
         "price": 6500,
         "priceSource": "https://myrace.info/events/2167"
       }
-    ]
+    ],
+    "state": "open",
+    "registrationCheck": {
+      "on": "2026-12-15",
+      "state": "open",
+      "url": "https://myrace.info/events/2167"
+    }
   },
   "Vladivostok Ice Run": {
     "description": "Ледовый полумарафон проходит в бухте Новик на острове Русском. Основные маршруты проложены по замёрзшей бухте, а смешанный трейл выходит и на берег. В программе есть парный зачёт Love Marathon.",
@@ -7150,7 +7148,9 @@
           ]
         ],
         "price": 7900,
-        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=1859fb4a-1a46-46af-be53-80c24a959f10"
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=1859fb4a-1a46-46af-be53-80c24a959f10",
+        "date": "2027-02-13",
+        "time": "10:32"
       },
       {
         "km": 21.1,
@@ -7200,7 +7200,13 @@
         "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=1859fb4a-1a46-46af-be53-80c24a959f10"
       }
     ],
-    "regulationUrl": "https://reg.russiarunning.com/file/b5b9a839-8131-4c07-a4e7-408f3b447a2e/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%9B%D0%B5%D0%B4%D0%BE%D0%B2%D1%8B%D0%B8%CC%86_%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD_2027_%D1%81%D0%BA_%D0%B4%D0%BB%D1%8F_%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2_2610-2.pdf/download"
+    "regulationUrl": "https://reg.russiarunning.com/file/b5b9a839-8131-4c07-a4e7-408f3b447a2e/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%9B%D0%B5%D0%B4%D0%BE%D0%B2%D1%8B%D0%B8%CC%86_%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD_2027_%D1%81%D0%BA_%D0%B4%D0%BB%D1%8F_%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2_2610-2.pdf/download",
+    "state": "open",
+    "registrationCheck": {
+      "on": "2026-12-15",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ICERUN27"
+    }
   },
   "Aurora Trail": {
     "description": "Зимний трейл проходит по сопкам над Белым морем. Линейный маршрут ведёт из Лувеньги в Кандалакшу: участники бегут по морскому льду, затем поднимаются на заснеженные сопки. Есть и более пологий маршрут по тропе здоровья.",
@@ -7301,7 +7307,7 @@
       {
         "km": 1,
         "date": "2027-08-22",
-        "time": "12:30",
+        "time": "10:00",
         "id": 1,
         "legacyKeys": [
           [
@@ -7315,7 +7321,7 @@
       {
         "km": 5,
         "date": "2027-08-22",
-        "time": "11:30",
+        "time": "09:30",
         "limit": 45,
         "id": 2,
         "legacyKeys": [
@@ -7330,7 +7336,7 @@
       {
         "km": 10,
         "date": "2027-08-22",
-        "time": "11:00",
+        "time": "09:00",
         "limit": 90,
         "id": 3,
         "legacyKeys": [
@@ -7346,7 +7352,7 @@
         "km": 21.1,
         "name": "Полумарафон · 21,1 км",
         "date": "2027-08-22",
-        "time": "08:00",
+        "time": "08:30",
         "limit": 180,
         "id": 4,
         "legacyKeys": [
@@ -7366,7 +7372,7 @@
         "km": 42.2,
         "name": "Марафон · 42,2 км",
         "date": "2027-08-22",
-        "time": "08:00",
+        "time": "07:00",
         "limit": 360,
         "id": 5,
         "legacyKeys": [
@@ -7396,7 +7402,13 @@
           ]
         ]
       }
-    ]
+    ],
+    "state": "open",
+    "registrationCheck": {
+      "on": "2026-12-15",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Chelyabinskiymarafon2027"
+    }
   },
   "Ультратрейл «Восьмёрка»": {
     "description": "Линейный ультратрейл следует по восьмому советскому туристскому маршруту. Сначала тропа идёт вдоль Малой Лабы, затем резко набирает высоту к перевалу Аишха. С перевала предстоит длинный спуск в сторону Красной Поляны.",
@@ -7528,7 +7540,13 @@
         "price": 3600,
         "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=a0a39957-e25f-4e2d-989a-a9e3918d6586"
       }
-    ]
+    ],
+    "state": "open",
+    "registrationCheck": {
+      "on": "2026-12-15",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=FernFlower"
+    }
   },
   "Трейл «Химкинский лес»": {
     "description": "Юбилейный весенний трейл проходит по лесным и полевым тропам в Химках. В это время на маршруте могут встречаться талая вода, лёд и грязь. Участники начинают и заканчивают забег в спортивном центре «Планерная».",
@@ -7544,7 +7562,10 @@
             7.8,
             ""
           ]
-        ]
+        ],
+        "price": 3000,
+        "priceUntil": "2027-03-14",
+        "priceSource": "https://toplist.run/race/khimkinskii-les-2027-yubilei-2027"
       },
       {
         "km": 13.1,
@@ -7554,7 +7575,10 @@
             13.1,
             ""
           ]
-        ]
+        ],
+        "price": 3800,
+        "priceUntil": "2027-03-14",
+        "priceSource": "https://toplist.run/race/khimkinskii-les-2027-yubilei-2027"
       },
       {
         "km": 27.2,
@@ -7564,7 +7588,10 @@
             27.2,
             ""
           ]
-        ]
+        ],
+        "price": 4500,
+        "priceUntil": "2027-03-14",
+        "priceSource": "https://toplist.run/race/khimkinskii-les-2027-yubilei-2027"
       },
       {
         "km": 1.1,
@@ -8082,7 +8109,7 @@
         "km": 11.5,
         "date": "2027-01-07",
         "time": "09:00",
-        "price": 1500,
+        "price": 2000,
         "id": 1,
         "legacyKeys": [
           [
@@ -8328,7 +8355,9 @@
           ]
         ],
         "price": 2800,
-        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=bc2ccc50-4cff-4dea-ab17-09b763a5b37a"
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=bc2ccc50-4cff-4dea-ab17-09b763a5b37a",
+        "date": "2027-06-27",
+        "time": "09:30"
       },
       {
         "km": 10.55,
@@ -8340,7 +8369,9 @@
           ]
         ],
         "price": 3300,
-        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=bc2ccc50-4cff-4dea-ab17-09b763a5b37a"
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=bc2ccc50-4cff-4dea-ab17-09b763a5b37a",
+        "date": "2027-06-27",
+        "time": "09:30"
       },
       {
         "km": 21.1,
@@ -8352,7 +8383,9 @@
           ]
         ],
         "price": 3500,
-        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=bc2ccc50-4cff-4dea-ab17-09b763a5b37a"
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=bc2ccc50-4cff-4dea-ab17-09b763a5b37a",
+        "date": "2027-06-27",
+        "time": "09:30"
       },
       {
         "km": 42.2,
@@ -8364,7 +8397,9 @@
           ]
         ],
         "price": 4000,
-        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=bc2ccc50-4cff-4dea-ab17-09b763a5b37a"
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=bc2ccc50-4cff-4dea-ab17-09b763a5b37a",
+        "date": "2027-06-27",
+        "time": "09:30"
       },
       {
         "km": 63.3,
@@ -8406,7 +8441,8 @@
           ]
         ],
         "date": "2027-06-27",
-        "time": "11:30"
+        "time": "11:30",
+        "price": 2000
       }
     ],
     "regulationUrl": "https://reg.russiarunning.com/file/ad82a9dc-09af-47d7-9b8b-ce331a53e506/%D0%9C%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%90%D0%BB%D1%8B%D0%B5%20%D0%9F%D0%B0%D1%80%D1%83%D1%81%D0%B0%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%202027.pdf/download"
@@ -8452,7 +8488,7 @@
         "km": 10,
         "name": "Пепин Шафранный · 10 км",
         "date": "2027-07-18",
-        "time": "11:00",
+        "time": "10:00",
         "id": 3,
         "legacyKeys": [
           [
@@ -8761,13 +8797,6 @@
       }
     ],
     "autopilotNotes": {
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://docs.google.com/document/d/1_LhXX00BqH89_8-EV0dSYMLJ_HsURCRrvHs-AoOlu8U/edit?usp=sharing",
-        "observed": "451fd9073bb15e5e3394425b92aeca4b78ab53a52027efff2c9dba80f60fdddf"
-      },
       "date_range:event": {
         "kind": "aggregator",
         "field": "date_range",
@@ -8776,12 +8805,18 @@
         "observed": "71fc0f86e18055be9d6c94d5150da46a199db9e8a40c9d30257462094ebb535d"
       },
       "registration:event": {
-        "kind": "review",
+        "kind": "aggregator",
         "field": "registration",
         "slot_id": null,
         "url": "https://toplist.run/race/blagotvoritelnyi-zabeg-serdtse-gornostaya-2027",
         "observed": "35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5"
       }
+    },
+    "state": "open",
+    "registrationCheck": {
+      "on": "2026-12-15",
+      "state": "open",
+      "url": "https://toplist.run/race/blagotvoritelnyi-zabeg-serdtse-gornostaya-2027"
     }
   },
   "Три вершины": {
@@ -8837,13 +8872,6 @@
       "source": "https://toplist.run/race/3vershiny-2027"
     },
     "autopilotNotes": {
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://docs.google.com/document/d/1n17d3_T_ZK7e5L_6bxw-Go3U39ZtENxvi78sc7-59Ss/edit?usp=drive_link",
-        "observed": "a0048c07eb1ca336a79966b7b1d8fa83140f88fd8dff55282f6563c424e42209"
-      },
       "date_range:event": {
         "kind": "aggregator",
         "field": "date_range",
@@ -9392,7 +9420,9 @@
           ]
         ],
         "price": 2550,
-        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=c63ef70e-6bc1-4a94-9c1a-e6c350cace01"
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=c63ef70e-6bc1-4a94-9c1a-e6c350cace01",
+        "date": "2027-09-05",
+        "time": "08:00"
       },
       {
         "km": 10,
@@ -9404,7 +9434,9 @@
           ]
         ],
         "price": 3450,
-        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=c63ef70e-6bc1-4a94-9c1a-e6c350cace01"
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=c63ef70e-6bc1-4a94-9c1a-e6c350cace01",
+        "date": "2027-09-05",
+        "time": "13:00"
       },
       {
         "km": 21.1,
@@ -9416,7 +9448,9 @@
           ]
         ],
         "price": 3700,
-        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=c63ef70e-6bc1-4a94-9c1a-e6c350cace01"
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=c63ef70e-6bc1-4a94-9c1a-e6c350cace01",
+        "date": "2027-09-05",
+        "time": "09:00"
       },
       {
         "km": 42.2,
@@ -9428,7 +9462,9 @@
           ]
         ],
         "price": 4000,
-        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=c63ef70e-6bc1-4a94-9c1a-e6c350cace01"
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=c63ef70e-6bc1-4a94-9c1a-e6c350cace01",
+        "date": "2027-09-05",
+        "time": "09:00"
       },
       {
         "km": 42.2,
@@ -9500,13 +9536,6 @@
       "source": "https://toplist.run/race/ledovyi-marafon-goryachii-led-eniseya-2027"
     },
     "autopilotNotes": {
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://docs.google.com/document/d/1NJMOV9t5K1gFlpiC9DU8d2zxnj7ziiFwob_YJbh9wyo/edit?usp=drive_link",
-        "observed": "a0048c07eb1ca336a79966b7b1d8fa83140f88fd8dff55282f6563c424e42209"
-      },
       "date_range:event": {
         "kind": "aggregator",
         "field": "date_range",
@@ -10541,7 +10570,7 @@
             "Т5 · около 5 км"
           ]
         ],
-        "price": 2250
+        "price": 2500
       },
       {
         "id": 2,
@@ -10554,7 +10583,7 @@
             "Т10 · около 10 км"
           ]
         ],
-        "price": 2750
+        "price": 3250
       },
       {
         "id": 3,
@@ -10567,7 +10596,7 @@
             "Т15 · около 15 км"
           ]
         ],
-        "price": 2750
+        "price": 3250
       }
     ],
     "regulationUrl": "https://myrace.info/static/35326b61-dda2-4456-bc76-4047623a75d6.pdf",
@@ -11095,7 +11124,7 @@
   "MANSTAR Воронеж": {
     "description": "Мужской шоссейный забег проходит по набережной в центре Воронежа. Это отдельный беговой старт фестиваля IRONSTAR, в программу которого входят и соревнования по триатлону.",
     "descriptionSource": "https://iron-star.com/event/manstar-voronezh-2027",
-    "state": "unknown",
+    "state": "open",
     "slots": [
       {
         "id": 1,
@@ -11119,12 +11148,17 @@
         "url": "https://iron-star.com/event/manstar-voronezh-2027",
         "observed": "35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5"
       }
+    },
+    "registrationCheck": {
+      "on": "2026-12-15",
+      "state": "open",
+      "url": "https://iron-star.com/event/manstar-voronezh-2027"
     }
   },
   "IRONLADY Воронеж": {
     "description": "Женский забег в Воронеже входит в программу фестиваля IRONSTAR. Формат подойдёт как для первого соревнования, так и для попытки обновить личный результат. На финише каждой участнице вручают цветы.",
     "descriptionSource": "https://iron-star.com/event/ironlady-voronezh-2027",
-    "state": "unknown",
+    "state": "open",
     "slots": [
       {
         "id": 1,
@@ -11147,12 +11181,17 @@
         "url": "https://iron-star.com/event/ironlady-voronezh-2027",
         "observed": "35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5"
       }
+    },
+    "registrationCheck": {
+      "on": "2026-12-15",
+      "state": "open",
+      "url": "https://iron-star.com/event/ironlady-voronezh-2027"
     }
   },
   "MANSTAR Нижний Новгород": {
     "description": "Мужской старт фестиваля IRONSTAR проходит на набережной Гребного канала в Нижнем Новгороде. На забег выходят и за самостоятельным результатом, и чтобы проверить форму перед соревнованиями по триатлону.",
     "descriptionSource": "https://iron-star.com/event/manstar-nizhniy-novgorod-2027",
-    "state": "unknown",
+    "state": "open",
     "slots": [
       {
         "id": 1,
@@ -11176,6 +11215,11 @@
         "url": "https://iron-star.com/event/manstar-nizhniy-novgorod-2027",
         "observed": "35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5"
       }
+    },
+    "registrationCheck": {
+      "on": "2026-12-15",
+      "state": "open",
+      "url": "https://iron-star.com/event/manstar-nizhniy-novgorod-2027"
     }
   },
   "Покровские пруды — Рождество": {
@@ -13792,7 +13836,8 @@
         },
         "price": 2000,
         "priceUntil": "2026-12-31",
-        "priceSource": "https://reg.russiarunning.com/file/7511c571-3b56-4ac6-81c0-739863e17c72/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%AE%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%A1%D0%BB%D0%BE%D0%BD%20%D0%A4%D0%B5%D1%81%D1%82%202027.pdf/download"
+        "priceSource": "https://reg.russiarunning.com/file/7511c571-3b56-4ac6-81c0-739863e17c72/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%AE%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%A1%D0%BB%D0%BE%D0%BD%20%D0%A4%D0%B5%D1%81%D1%82%202027.pdf/download",
+        "time": "05:00"
       }
     ],
     "state": "open",
@@ -14013,13 +14058,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SILINOMARAFONZELENOGRAD2027"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/d696007d-eb22-4e84-afad-e1c8c4ee1c29/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_154%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%A1%D0%B8%D0%BB%D0%B8%D0%BD%D0%BE_27%20%D0%BC%D0%B0%D1%80%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_3%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -14129,13 +14167,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VOSTOChNYYMARAFON2027"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/c0f57e40-9bda-4000-87de-a175873634e5/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_170%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%92%D0%BE%D1%81%D1%82%D0%BE%D1%87%D0%BD%D1%8B%D0%B9_28%20%D0%BC%D0%B0%D1%80%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_2%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -14245,13 +14276,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KRYuKOVOMARAFONZELENOGRAD2027"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/8a08f4ac-6d7c-4597-951b-2bf3e53ed3f3/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_150%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%9A%D1%80%D1%8E%D0%BA%D0%BE%D0%B2%D0%BE_3%20%D0%B0%D0%BF%D1%80%D0%B5%D0%BB%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_3%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -14361,13 +14385,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MATUShKINOMARAFONZELENOGRAD2027"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/5a5932d2-81e8-48bd-9a49-8cff8b259f40/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_151%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%9C%D0%B0%D1%82%D1%83%D1%88%D0%BA%D0%B8%D0%BD%D0%BE_4%20%D0%B0%D0%BF%D1%80%D0%B5%D0%BB%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_3%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -14477,13 +14494,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SAVYoLKIMARAFONZELENOGRAD2027"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/a6b54590-b601-44ed-a4eb-e823e1ee6f80/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_152%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%A1%D0%B0%D0%B2%D1%91%D0%BB%D0%BA%D0%B8_10%20%D0%B0%D0%BF%D1%80%D0%B5%D0%BB%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_3%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -19548,5 +19558,110 @@
         ]
       }
     ]
+  },
+  "X юбилейный полумарафон «Бегущая Вологда»": {
+    "slots": [
+      {
+        "km": 21.097,
+        "name": "21 КМ",
+        "date": "2027-12-12",
+        "time": "10:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            21.097,
+            "21 КМ"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-249",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda",
+          "code": "20287025-489d-402c-91b2-37df5309619a"
+        },
+        "label": "21 км"
+      },
+      {
+        "km": 5,
+        "name": "5 КМ",
+        "date": "2027-12-12",
+        "time": "10:00",
+        "id": 2,
+        "legacyKeys": [
+          [
+            5,
+            "5 КМ"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-249",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda",
+          "code": "3ddc71f1-034c-4216-b4b1-5c0e85697715"
+        },
+        "label": "5 км"
+      },
+      {
+        "km": 10,
+        "name": "10 КМ",
+        "date": "2027-12-12",
+        "time": "10:00",
+        "id": 3,
+        "legacyKeys": [
+          [
+            10,
+            "10 КМ"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-249",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda",
+          "code": "6f2514ad-ddc3-4c17-840c-d504d1d2d281"
+        },
+        "label": "10 км"
+      },
+      {
+        "km": 5,
+        "name": "Северная ходьба",
+        "date": "2027-12-12",
+        "time": "11:00",
+        "id": 4,
+        "legacyKeys": [
+          [
+            5,
+            "Северная ходьба"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-249",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda",
+          "code": "d18d2c77-8069-4f99-9ad3-f2167335d34c"
+        },
+        "label": "Северная ходьба · 5 км"
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/XyubileynyypolumarafonBegushchayaVologda",
+    "addedOn": "2026-12-15",
+    "newUntil": "2026-12-29",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "XyubileynyypolumarafonBegushchayaVologda",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda",
+        "name": "X Юбилейный Полумарафон «Бегущая Вологда»",
+        "place": "Вологда · Вологодская"
+      },
+      "card_digest": "f3228a43fee70f0557e3d7769127980fb727942149a1d649001c989745259dd1",
+      "rules_digest": "d82adc0d799a473cddca9cf949e9c7213e3254f1be5d04dc900a9a948b437cdb",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/b2579c73-dc1e-4afb-8098-dd2f9a744a97/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20X%20%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%91%D0%B5%D0%B3%D1%83%D1%89%D0%B0%D1%8F%20%D0%92%D0%BE%D0%BB%D0%BE%D0%B3%D0%B4%D0%B0.pdf/download",
+    "sourcePlace": "г. Вологда",
+    "registrationCheck": {
+      "on": "2026-12-15",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda"
+    }
   }
 }
