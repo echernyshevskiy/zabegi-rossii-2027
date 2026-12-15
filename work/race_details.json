@@ -101,15 +101,7 @@
     ],
     "bib": "Комиссия по допуску работает 6 января с 10:00 до 20:00.",
     "regulationUrl": "https://reg.russiarunning.com/file/5f9c93eb-f851-4d46-b9c9-abb80e484681/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD-2027.pdf/download",
-    "autopilotNotes": {
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/5f9c93eb-f851-4d46-b9c9-abb80e484681/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD-2027.pdf/download",
-        "observed": "6baa81b15fb158f7fe0381544ecb81bed8bead6908bb3fa39bba7a86f787dfac"
-      }
-    }
+    "autopilotNotes": {}
   },
   "Baikal Ice Trail": {
     "description": "Зимний забег по льду Байкала у посёлка Старая Ангасолка на Кругобайкальской железной дороге. Фестиваль длится три дня, массовые старты — во второй. В участие входят проживание, питание и баня с купанием в проруби; есть и однодневный вариант без проживания.",
@@ -7459,7 +7451,44 @@
         "audience": "kids",
         "ascent": 10
       }
-    ]
+    ],
+    "autopilotNotes": {
+      "date_range:event": {
+        "kind": "aggregator",
+        "field": "date_range",
+        "slot_id": null,
+        "url": "https://toplist.run/race/khimkinskii-les-2027-yubilei-2027",
+        "observed": "63361cec77923b7e16fbe5cdf40c9f48e726b89fdc47e8caeca9f88a9276185c"
+      },
+      "price_rub:1": {
+        "kind": "aggregator",
+        "field": "price_rub",
+        "slot_id": 1,
+        "url": "https://toplist.run/race/khimkinskii-les-2027-yubilei-2027",
+        "observed": "a176eeb31e601c3877c87c2843a2f584968975269e369d5c86788b4c2f92d2a2"
+      },
+      "price_rub:2": {
+        "kind": "aggregator",
+        "field": "price_rub",
+        "slot_id": 2,
+        "url": "https://toplist.run/race/khimkinskii-les-2027-yubilei-2027",
+        "observed": "d54f809b260c113249010badffefde4bf0565be9603ad6de383864d8c83b1bcf"
+      },
+      "price_rub:3": {
+        "kind": "aggregator",
+        "field": "price_rub",
+        "slot_id": 3,
+        "url": "https://toplist.run/race/khimkinskii-les-2027-yubilei-2027",
+        "observed": "c746ee2edf45fa00fca8d08045b2575aac17cf3eeb3f2b0da5e5301fae8d1e47"
+      },
+      "registration:event": {
+        "kind": "aggregator",
+        "field": "registration",
+        "slot_id": null,
+        "url": "https://toplist.run/race/khimkinskii-les-2027-yubilei-2027",
+        "observed": "35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5"
+      }
+    }
   },
   "Русская тропа": {
     "description": "Трейл-фестиваль на Лубенце у Гаврилова Посада. На маршрутах открытые поля сменяются лесными участками, а на отдельных трассах встречаются броды. Помимо обычных забегов, есть формат, в котором беговой этап сменяется прохождением участка на сапборде.",
@@ -7936,15 +7965,7 @@
       "kind": "plain",
       "source": "https://reg.russiarunning.com/file/0ae90ab6-9b3c-4e77-9366-d39000ea65cf/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%A2%D0%97%D0%A2%202027.pdf/download"
     },
-    "autopilotNotes": {
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/0ae90ab6-9b3c-4e77-9366-d39000ea65cf/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%A2%D0%97%D0%A2%202027.pdf/download",
-        "observed": "6baa81b15fb158f7fe0381544ecb81bed8bead6908bb3fa39bba7a86f787dfac"
-      }
-    }
+    "autopilotNotes": {}
   },
   "Зимний забег DAGRUN": {
     "description": "Зимний шоссейный пробег клуба DAGRUN соединяет Махачкалу и Каспийск. Бегуны выходят на маршрут с проспекта Петра Первого и финишируют у торгового центра «Волна».",
@@ -7997,15 +8018,7 @@
     ],
     "startPoint": "Махачкала, проспект Петра I. Финиш основной дистанции — ТЦ «Волна», Каспийск.",
     "bib": "6 января, 10:00–20:00. Махачкала, ул. Ярагского, 30, ТЦ «7 Континент», 3-й этаж.",
-    "autopilotNotes": {
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/a3a950d4-db2a-466a-b6a8-062dcb6ed74d/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%97%D0%B8%D0%BC%D0%BD%D0%B8%D0%B9%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3%20DagRun%202027%20%D1%80%D0%B5%D0%B4.%20%D0%BE%D1%82%2009.12.docx/download",
-        "observed": "a73277809e6198d6f03cb84dae0e8a1b8ec5a5cccb1532b227a9727ee94833bf"
-      }
-    }
+    "autopilotNotes": {}
   },
   "Novgorod ICE": {
     "description": "Зимний забег Новгородского бегового клуба в Великом Новгороде. Программа разделена на дневные и ночной старты. У двух маршрутов одинаковой длины раздельные зачёты, поэтому можно выбрать бег при свете дня или в темноте.",
@@ -8798,6 +8811,50 @@
     "trailTerrain": {
       "kind": "mountain",
       "source": "https://toplist.run/race/yugus-2027"
+    },
+    "autopilotNotes": {
+      "date_range:event": {
+        "kind": "aggregator",
+        "field": "date_range",
+        "slot_id": null,
+        "url": "https://toplist.run/race/yugus-2027",
+        "observed": "e12d15a2c50b10699cb46e8fac28e014a656aca3bf49e89496cce4c63b27e93b"
+      },
+      "price_rub:2": {
+        "kind": "aggregator",
+        "field": "price_rub",
+        "slot_id": 2,
+        "url": "https://toplist.run/race/yugus-2027",
+        "observed": "a176eeb31e601c3877c87c2843a2f584968975269e369d5c86788b4c2f92d2a2"
+      },
+      "price_rub:4": {
+        "kind": "aggregator",
+        "field": "price_rub",
+        "slot_id": 4,
+        "url": "https://toplist.run/race/yugus-2027",
+        "observed": "a176eeb31e601c3877c87c2843a2f584968975269e369d5c86788b4c2f92d2a2"
+      },
+      "price_rub:1": {
+        "kind": "aggregator",
+        "field": "price_rub",
+        "slot_id": 1,
+        "url": "https://toplist.run/race/yugus-2027",
+        "observed": "a176eeb31e601c3877c87c2843a2f584968975269e369d5c86788b4c2f92d2a2"
+      },
+      "price_rub:3": {
+        "kind": "aggregator",
+        "field": "price_rub",
+        "slot_id": 3,
+        "url": "https://toplist.run/race/yugus-2027",
+        "observed": "a176eeb31e601c3877c87c2843a2f584968975269e369d5c86788b4c2f92d2a2"
+      },
+      "registration:event": {
+        "kind": "aggregator",
+        "field": "registration",
+        "slot_id": null,
+        "url": "https://toplist.run/race/yugus-2027",
+        "observed": "35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5"
+      }
     }
   },
   "DEBUT Backyard Ultra": {
@@ -8825,6 +8882,22 @@
     "trailTerrain": {
       "kind": "plain",
       "source": "https://toplist.run/race/debut-2027-2026"
+    },
+    "autopilotNotes": {
+      "date_range:event": {
+        "kind": "aggregator",
+        "field": "date_range",
+        "slot_id": null,
+        "url": "https://toplist.run/race/debut-2027-2026",
+        "observed": "27ecb1e4ff879bd9feda6dac83a0a1d948a312278d2b0668ea66d762c059e805"
+      },
+      "registration:event": {
+        "kind": "aggregator",
+        "field": "registration",
+        "slot_id": null,
+        "url": "https://toplist.run/race/debut-2027-2026",
+        "observed": "35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5"
+      }
     }
   },
   "Энгри Бёрдс Трейл": {
@@ -9403,7 +9476,16 @@
         ]
       }
     ],
-    "startPoint": "Центральная аллея парка имени Октября."
+    "startPoint": "Центральная аллея парка имени Октября.",
+    "autopilotNotes": {
+      "date_range:event": {
+        "kind": "aggregator",
+        "field": "date_range",
+        "slot_id": null,
+        "url": "https://toplist.run/race/sport-dlya-vsekh-sport-dlya-zdorovya-2027",
+        "observed": "d1e01174759cfef703f45f1d25b48410a2139e680eb610817024b26bb9439cee"
+      }
+    }
   },
   "Варада трейл": {
     "description": "Трейловый фестиваль в Новороссийске проводит беговой клуб «Ясенец». Программа разбита на два дня, первыми выходят на старт участники ультрадистанций. На длинных маршрутах бегуны набирают более двух тысяч метров высоты.",
@@ -9480,6 +9562,15 @@
     "trailTerrain": {
       "kind": "mountain",
       "source": "https://toplist.run/race/varada-treil-2027"
+    },
+    "autopilotNotes": {
+      "date_range:event": {
+        "kind": "review",
+        "field": "date_range",
+        "slot_id": null,
+        "url": "https://toplist.run/race/varada-treil-2027",
+        "observed": "1097051add5aef1b3267fd06f6c159f0b198ea7462b07ba7f3b1bdce8628ff15"
+      }
     }
   },
   "Кунтаг Ультра Трейл": {
@@ -9535,7 +9626,44 @@
     },
     "regulationUrl": "https://disk.yandex.ru/i/F09FSXaU-_0KGw",
     "state": "open",
-    "regUrl": "https://toplist.run/registration/14286"
+    "regUrl": "https://toplist.run/registration/14286",
+    "autopilotNotes": {
+      "date_range:event": {
+        "kind": "aggregator",
+        "field": "date_range",
+        "slot_id": null,
+        "url": "https://toplist.run/race/kuntag-ultra-treil-2027",
+        "observed": "276f30c52c00388619947b1aa70b8fe48ea970342a1278eb1d89c8d14010047d"
+      },
+      "price_rub:1": {
+        "kind": "aggregator",
+        "field": "price_rub",
+        "slot_id": 1,
+        "url": "https://toplist.run/race/kuntag-ultra-treil-2027",
+        "observed": "889e2fc00981675edd472d82d3a581b0156216501cfcdba3f1dfc87223be85e7"
+      },
+      "price_rub:2": {
+        "kind": "aggregator",
+        "field": "price_rub",
+        "slot_id": 2,
+        "url": "https://toplist.run/race/kuntag-ultra-treil-2027",
+        "observed": "c746ee2edf45fa00fca8d08045b2575aac17cf3eeb3f2b0da5e5301fae8d1e47"
+      },
+      "price_rub:3": {
+        "kind": "aggregator",
+        "field": "price_rub",
+        "slot_id": 3,
+        "url": "https://toplist.run/race/kuntag-ultra-treil-2027",
+        "observed": "d2642c5b5a666062774a9d2834fbbb4aa0d669cfc4342e288f37bf2c5c58bb5f"
+      },
+      "registration:event": {
+        "kind": "aggregator",
+        "field": "registration",
+        "slot_id": null,
+        "url": "https://toplist.run/race/kuntag-ultra-treil-2027",
+        "observed": "35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5"
+      }
+    }
   },
   "Закатная миля": {
     "description": "«Закатная миля» проходит в формате пивной мили. Участник выпивает порцию напитка перед каждым кругом, а после финиша организаторы устраивают встречу участников и зрителей.",
@@ -9621,7 +9749,16 @@
       "kind": "mountain",
       "source": "https://toplist.run/race/tagil-ultra-treil-2027"
     },
-    "regulationUrl": "https://vk.com/doc174899528_693758260?hash=HOf76FbrSRogHxIZw6IlQcqNp40UtTzJ3BZi3ckAEMo&api=1&no_preview=1"
+    "regulationUrl": "https://vk.com/doc174899528_693758260?hash=HOf76FbrSRogHxIZw6IlQcqNp40UtTzJ3BZi3ckAEMo&api=1&no_preview=1",
+    "autopilotNotes": {
+      "date_range:event": {
+        "kind": "aggregator",
+        "field": "date_range",
+        "slot_id": null,
+        "url": "https://toplist.run/race/tagil-ultra-treil-2027",
+        "observed": "c8262549cc7a8e2cfaf3c9b26031705ff4bdb94b1e522a4270d9f040eeffe52e"
+      }
+    }
   },
   "Золотая верста": {
     "description": "Трейл стартует в посёлке Гавриловка под Гурьевском. Маршруты проходят у Гурьевского водохранилища, мимо скал и старого тоннеля. Тропы размечают, на контрольных пунктах организуют питание.",
@@ -9670,7 +9807,16 @@
         ]
       }
     ],
-    "startPoint": "Центр отдыха «Салаирские Плёсы»."
+    "startPoint": "Центр отдыха «Салаирские Плёсы».",
+    "autopilotNotes": {
+      "date_range:event": {
+        "kind": "review",
+        "field": "date_range",
+        "slot_id": null,
+        "url": "https://toplist.run/race/treil-zolotaya-versta-2027",
+        "observed": "aab65891d4b9b7d6b3378bc29901d7f75dbdf5bf9f44cc939c2e95d73858c8cf"
+      }
+    }
   },
   "SkyRunFest": {
     "description": "Фестиваль проходит в природном парке Ергаки в Западных Саянах. В программе нескольких дней есть горные маршруты по перевалам, каменным россыпям и лесным тропам. Среди ориентиров на трассах организаторы называют скалу Парабола и перевал Птица.",
@@ -9729,7 +9875,16 @@
       "kind": "mountain",
       "source": "https://toplist.run/race/skyrunfest-2027"
     },
-    "regulationUrl": "https://disk.yandex.ru/i/WHAO5vo5hao4yA"
+    "regulationUrl": "https://disk.yandex.ru/i/WHAO5vo5hao4yA",
+    "autopilotNotes": {
+      "date_range:event": {
+        "kind": "aggregator",
+        "field": "date_range",
+        "slot_id": null,
+        "url": "https://toplist.run/race/skyrunfest-2027",
+        "observed": "b436eb6ba8cd8026f0cdbd210db3e05928b6d5cc46d3e5515c971f3dbfb4061f"
+      }
+    }
   },
   "Охота на Койского мамонта": {
     "slots": [
@@ -9817,7 +9972,16 @@
           ]
         ]
       }
-    ]
+    ],
+    "autopilotNotes": {
+      "date_range:event": {
+        "kind": "aggregator",
+        "field": "date_range",
+        "slot_id": null,
+        "url": "https://toplist.run/race/krasnoyarskie-mosty-2027",
+        "observed": "e4f18b7bdb2afd9f3c2c0deb81cc8106f323864bbb57edae0f8a42e66b6728f2"
+      }
+    }
   },
   "Ледокол трейл": {
     "description": "Участники трейла стартуют у ледокола «Ангара» в Иркутске. Дальше маршруты идут вдоль заливов Ангары, а варианты трассы различаются протяжённостью и набором высоты.",
@@ -9856,7 +10020,37 @@
     },
     "regulationUrl": "https://disk.yandex.ru/d/tyhFz_CYeonenQ",
     "state": "open",
-    "regUrl": "https://toplist.run/registration/14722"
+    "regUrl": "https://toplist.run/registration/14722",
+    "autopilotNotes": {
+      "date_range:event": {
+        "kind": "aggregator",
+        "field": "date_range",
+        "slot_id": null,
+        "url": "https://toplist.run/race/ledokol-treil-2027-irkutsk-2027",
+        "observed": "66899374b541b24bd1f63aeceec249600908fb8f0e7ed848418d52d1a11e5948"
+      },
+      "price_rub:1": {
+        "kind": "aggregator",
+        "field": "price_rub",
+        "slot_id": 1,
+        "url": "https://toplist.run/race/ledokol-treil-2027-irkutsk-2027",
+        "observed": "202fd26f14d638ccb40975163ab0f05e1acf24c04a30708b3e0abfac44301a08"
+      },
+      "price_rub:2": {
+        "kind": "aggregator",
+        "field": "price_rub",
+        "slot_id": 2,
+        "url": "https://toplist.run/race/ledokol-treil-2027-irkutsk-2027",
+        "observed": "109605b9bd377f6c636831a2a8a5c6f397e5887c28c3071688413a15388066c2"
+      },
+      "registration:event": {
+        "kind": "aggregator",
+        "field": "registration",
+        "slot_id": null,
+        "url": "https://toplist.run/race/ledokol-treil-2027-irkutsk-2027",
+        "observed": "35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5"
+      }
+    }
   },
   "Сосновый рай": {
     "description": "Трейл проходит в сосновом лесу Золотой Бор у Малой Царевщины. На трассах нет пунктов питания. Отдельно от беговых стартов организаторы проводят каникросс.",
@@ -9903,6 +10097,15 @@
     "trailTerrain": {
       "kind": "plain",
       "source": "https://toplist.run/race/sosnovyi-rai-2027-2026"
+    },
+    "autopilotNotes": {
+      "date_range:event": {
+        "kind": "aggregator",
+        "field": "date_range",
+        "slot_id": null,
+        "url": "https://toplist.run/race/sosnovyi-rai-2027-2026",
+        "observed": "3da98d2dda0de14fffc81d9342502bf7f9404315aabee0c9eb0c05b75e9b979c"
+      }
     }
   },
   "Московский полумарафон": {
@@ -11264,15 +11467,7 @@
     },
     "regulationUrl": "https://reg.russiarunning.com/file/51b0be32-3184-4920-94d8-7c7c57983ed5/88%20%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B5%20%D0%9F%D1%80%D1%83%D0%B4%D1%8B%2006.01.2027%20rr.pdf/download",
     "registrationNote": "Повторные старты до 2 миль включительно — 11:30. На 5, 10, 15 км и полумарафоне — 12:00.",
-    "autopilotNotes": {
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/51b0be32-3184-4920-94d8-7c7c57983ed5/88%20%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B5%20%D0%9F%D1%80%D1%83%D0%B4%D1%8B%2006.01.2027%20rr.pdf/download",
-        "observed": "6baa81b15fb158f7fe0381544ecb81bed8bead6908bb3fa39bba7a86f787dfac"
-      }
-    }
+    "autopilotNotes": {}
   },
   "Рождественский забег «А побегать?»": {
     "description": "Клубный рождественский пробег проходит в Перовском сквере у станции Кусково. На ровном круге чередуются асфальт и брусчатка. Результаты длинных дистанций идут в зачёт КЛБ-матча.",
@@ -11545,15 +11740,7 @@
     },
     "regulationUrl": "https://reg.russiarunning.com/file/ba324824-e588-4805-b4cd-7bcef704ef88/181%20%D0%B1%D0%B8%D1%82%D1%86%D0%B5%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BF%D1%80%D1%8F%D0%BC%D0%B0%D1%8F%2010.01.2027%20rr.pdf/download",
     "registrationNote": "Повторные старты до 2 миль включительно — 12:30. На 5, 10, 15 км и полумарафоне — 13:00.",
-    "autopilotNotes": {
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/ba324824-e588-4805-b4cd-7bcef704ef88/181%20%D0%B1%D0%B8%D1%82%D1%86%D0%B5%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BF%D1%80%D1%8F%D0%BC%D0%B0%D1%8F%2010.01.2027%20rr.pdf/download",
-        "observed": "6baa81b15fb158f7fe0381544ecb81bed8bead6908bb3fa39bba7a86f787dfac"
-      }
-    }
+    "autopilotNotes": {}
   },
   "Восточный гороскоп — Год Козы": {
     "description": "Клубный забег в Перовском сквере приурочен к Новому году по лунному календарю. Участники бегут по ровному кругу, на котором асфальт чередуется с брусчаткой.",
@@ -13138,6 +13325,20 @@
       "on": "2026-12-11",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027"
+      }
     }
   },
   "Арктический марафон · Архангельск": {
@@ -13263,6 +13464,38 @@
       "on": "2026-12-11",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IVAKTIChESKIYZABEG"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IVAKTIChESKIYZABEG"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IVAKTIChESKIYZABEG"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IVAKTIChESKIYZABEG"
+      },
+      "missing:4": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 4,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IVAKTIChESKIYZABEG"
+      },
+      "missing:5": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 5,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IVAKTIChESKIYZABEG"
+      }
     }
   },
   "Девочки бегут": {
@@ -13726,6 +13959,56 @@
       "on": "2026-12-11",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST"
+      },
+      "missing:4": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 4,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST"
+      },
+      "missing:5": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 5,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST"
+      },
+      "missing:6": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 6,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST"
+      },
+      "missing:7": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 7,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST"
+      },
+      "missing:8": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 8,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST"
+      }
     }
   },
   "MANSTAR Сириус": {
@@ -19077,6 +19360,32 @@
       "on": "2026-12-13",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BegushchiyNalchik16052027"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BegushchiyNalchik16052027"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BegushchiyNalchik16052027"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BegushchiyNalchik16052027"
+      },
+      "missing:4": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 4,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BegushchiyNalchik16052027"
+      }
     }
   },
   "Осакский марафон": {
@@ -19343,6 +19652,32 @@
       "on": "2026-12-15",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TreylfestMinvody2027"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TreylfestMinvody2027"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TreylfestMinvody2027"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TreylfestMinvody2027"
+      },
+      "missing:4": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 4,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TreylfestMinvody2027"
+      }
     }
   },
   "Кросс Гребени": {
@@ -19403,6 +19738,148 @@
       "on": "2026-12-15",
       "state": "open",
       "url": "https://racetime.online/orenburg/Grebeni2027"
+    }
+  },
+  "Исеть Ультра Трейл": {
+    "slots": [
+      {
+        "km": 0.2,
+        "name": "Дети 0-6",
+        "date": "2027-09-11",
+        "time": "17:30",
+        "id": 1,
+        "legacyKeys": [
+          [
+            0.2,
+            "Дети 0-6"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-252",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=isetultratrail2027",
+          "code": "Deti0-6"
+        },
+        "audience": "kids",
+        "label": "Дети 0–6"
+      },
+      {
+        "km": 0.8,
+        "name": "Дети 7-11",
+        "date": "2027-09-11",
+        "time": "17:50",
+        "id": 2,
+        "legacyKeys": [
+          [
+            0.8,
+            "Дети 7-11"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-252",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=isetultratrail2027",
+          "code": "Deti7-11"
+        },
+        "audience": "kids",
+        "label": "Дети 7–11"
+      },
+      {
+        "km": 7,
+        "name": "Ночной Разгуляй",
+        "date": "2027-09-11",
+        "time": "20:00",
+        "id": 3,
+        "legacyKeys": [
+          [
+            7,
+            "Ночной Разгуляй"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-252",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=isetultratrail2027",
+          "code": "Night"
+        },
+        "label": "Ночной Разгуляй · 7 км"
+      },
+      {
+        "km": 10,
+        "name": "T10",
+        "date": "2027-09-12",
+        "time": "12:30",
+        "id": 4,
+        "legacyKeys": [
+          [
+            10,
+            "T10"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-252",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=isetultratrail2027",
+          "code": "T10"
+        }
+      },
+      {
+        "km": 28,
+        "name": "T30",
+        "date": "2027-09-12",
+        "time": "10:30",
+        "id": 5,
+        "legacyKeys": [
+          [
+            28,
+            "T30"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-252",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=isetultratrail2027",
+          "code": "T30"
+        }
+      },
+      {
+        "km": 54,
+        "name": "T50",
+        "date": "2027-09-12",
+        "time": "08:30",
+        "id": 6,
+        "legacyKeys": [
+          [
+            54,
+            "T50"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-252",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=isetultratrail2027",
+          "code": "T50"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/isetultratrail2027",
+    "addedOn": "2026-12-15",
+    "newUntil": "2026-12-29",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "isetultratrail2027",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=isetultratrail2027",
+        "name": "Ультрамарафон по пересечённой местности «Исеть Ультра Трейл»",
+        "place": "Каменск-Уральский · Свердловская"
+      },
+      "card_digest": "3c3a24cf64eb066a1f321234c1b17621c263b4adc3bef0d9a87c9915fb591483",
+      "rules_digest": "d82adc0d799a473cddca9cf949e9c7213e3254f1be5d04dc900a9a948b437cdb",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/0421ad61-0b64-4ce0-bff1-1ab0276ec05c/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%98%D1%81%D0%B5%D1%82%D1%8C%20%D0%A3%D0%BB%D1%8C%D1%82%D1%80%D0%B0%20%D0%A2%D1%80%D0%B5%D0%B9%D0%BB%202027.pdf/download",
+    "sourcePlace": "Каменск-Уральский, Свердловская область",
+    "registrationCheck": {
+      "on": "2026-12-15",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=isetultratrail2027"
     }
   }
 }
