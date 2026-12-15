@@ -8,6 +8,7 @@ from unittest.mock import MagicMock
 
 from pilot.check_sources import (SOURCE_REGISTRY, SourceError, configured_sources,
                                 fetch_remote, load_baselines, parse_reviewed_regulation, MAX_BYTES)
+from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 from pilot.official_pages import parse_page, parse_hero_city
 from pilot.review_queue import role_rank
 from pilot.field_freshness import report_facts

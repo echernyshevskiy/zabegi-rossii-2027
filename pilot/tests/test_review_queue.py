@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 from pilot.catalog_patch import apply_field, propose_approved
 from pilot.check_sources import ROOT, SOURCE_REGISTRY, configured_sources, load_baselines, make_field, parse_marathonec, parse_reviewed_regulation, reviewed_regulations
+from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 from pilot.review_queue import update_queue
 
 

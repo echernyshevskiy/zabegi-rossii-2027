@@ -6,6 +6,7 @@ from unittest import TestCase
 from unittest.mock import patch
 
 from pilot.check_sources import SOURCE_REGISTRY,Source,load_baselines,make_field,parse_reviewed_regulation,check_source
+from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 from pilot.document_monitor import inspect,update,compact,document_key
 from pilot.review_queue import update_queue
 from pilot.auto_apply_replay import normalize

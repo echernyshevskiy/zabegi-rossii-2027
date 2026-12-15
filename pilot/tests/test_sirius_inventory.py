@@ -4,6 +4,7 @@ import json
 from unittest import TestCase
 
 from pilot.check_sources import load_baselines,parse_russiarunning_api
+from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 from pilot.course_matching import catalogue_gaps
 
 

@@ -7,6 +7,7 @@ from unittest.mock import patch
 import json
 
 from pilot.check_sources import load_baselines,configured_sources,check_source,SOURCE_REGISTRY,parse_reviewed_regulation,make_field
+from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 from pilot.auto_apply_replay import normalize
 from pilot.auto_apply import classify
 from pilot.review_queue import update_queue

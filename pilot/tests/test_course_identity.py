@@ -5,6 +5,7 @@ from pilot.check_sources import (
     HTTPSConnection, ReadTimeoutConnection, SOURCE_REGISTRY, load_baselines,
     parse_html_programme, russiarunning_slots, configured_sources, invalidate_superseded_documents, make_field,
 )
+from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 
 
 class CourseIdentityChecks(unittest.TestCase):

@@ -30,6 +30,15 @@ def data():return {NAME:dict(state='open',regUrl='https://myrace.info/events/1',
 class PolicyTests(unittest.TestCase):
     def run_change(self,c,**kw):return p.classify([c],day=DAY,auto_apply='on',**kw)
 
+    def test_moving_a_course_to_another_programme_day_needs_review(self):
+        # Пермь, 15.12.2026: время старта на второй день программы меняло день дистанции в привязке.
+        two_days=dict(start='2027-09-04',end='2027-09-05')
+        moved=dict(change('slot_start',None,'2027-09-05 09:00'),**two_days,slot_day='2027-09-04')
+        self.assertEqual(p.reason(moved,day=DAY,blocked=set()),'Смена дня дистанции — через проверку')
+        self.assertEqual(self.run_change(moved)['automatic'],[])
+        same_day=dict(moved,slot_day='2027-09-05')
+        self.assertEqual(len(self.run_change(same_day)['automatic']),1)
+
     def test_ranks_toplist_is_aggregator_and_documents_auxiliary(self):
         self.assertEqual(p.source_rank('toplist-1','https://toplist.run/race/1',{}),2)
         self.assertEqual(p.source_rank('myrace-1','https://myrace.info/events/1',{}),1)

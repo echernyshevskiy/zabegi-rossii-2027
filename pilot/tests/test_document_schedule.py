@@ -6,6 +6,7 @@ from unittest import TestCase
 from unittest.mock import patch
 from pilot.tests.course_baseline import before_approved_facts
 from pilot.check_sources import load_baselines,Source,make_field
+from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 from pilot.document_schedule import profiles,extract_schedule,attach,signature
 from pilot.review_queue import update_queue
 from pilot.catalog_patch import apply_field

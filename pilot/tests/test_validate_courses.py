@@ -5,6 +5,7 @@ from unittest import TestCase
 from unittest.mock import patch
 from pilot.tests.course_baseline import before_approved_facts
 from pilot.check_sources import load_baselines,configured_sources,Source,make_field
+from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 from pilot.document_schedule import profiles,extract_schedule,signature
 from pilot.validate_draft_courses import catalogue,changed_fields,validate,collect
 
@@ -98,7 +99,8 @@ class DraftCourseValidation(TestCase):
             self.assertTrue(validate(r,[change],{'Example':race})[0])
     def test_parses_real_rows_and_rejects_duplicate_ids(self):
         text=Path('work/races.txt').read_text(encoding='utf-8-sig');details=json.loads(Path('work/race_details.json').read_text(encoding='utf-8'))
-        self.assertEqual(set(catalogue(text,details)),set(self.r))
+        from pilot.check_sources import load_baselines as live_baselines  # сверка разбора с живыми строками
+        self.assertEqual(set(catalogue(text,details)),{v['id'] for v in live_baselines().values()})
         row=next(s for s in text.splitlines() if s and not s.startswith('#'))
         with self.assertRaises(ValueError):catalogue(text+'\n'+row,details)
     def test_live_collection_records_partial_source_failures(self):

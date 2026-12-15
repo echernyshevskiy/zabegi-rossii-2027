@@ -10,6 +10,7 @@ from bs4 import BeautifulSoup
 
 from pilot import tier_monitor as health
 from pilot.check_sources import configured_sources,load_baselines,Source,check_source,is_temporary,SOURCE_REGISTRY,parse_myrace as legacy_myrace
+from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 from pilot.commercial import parse_myrace,parse_golden
 from pilot.ironstar_prices import parse as ironstar
 from pilot.tests.test_commercial import B,NAMES,NOW,baseline,event,prices

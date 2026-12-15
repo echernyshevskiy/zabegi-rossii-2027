@@ -7,6 +7,7 @@ from unittest.mock import patch
 from zipfile import ZipFile, ZipInfo
 
 from pilot.check_sources import SOURCE_REGISTRY, load_baselines
+from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 from pilot.document_monitor import inspect, inspect_content, compact
 from pilot.document_schedule import extract_schedule, profiles
 from pilot.review_queue import fingerprint, update_queue

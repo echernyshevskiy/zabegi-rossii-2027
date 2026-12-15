@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 from pilot.autopilot_validation import shared_choices
 from pilot.check_sources import COURSE_REVIEWS, SOURCE_REGISTRY, load_baselines, make_field, parse_reviewed_regulation
+from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 from pilot.course_matching import catalogue_gaps
 from pilot.new_race_sources import parse
 from pilot.validate_draft_courses import validate

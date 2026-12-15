@@ -10,6 +10,7 @@ from pilot.check_sources import (
     parse_myrace, parse_russiarunning_api, russiarunning_course_starts,
     russiarunning_lineup_change, russiarunning_slots, reviewed_regulations,
 )
+from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 from pilot.review_queue import service_time_reason, update_queue
 from pilot.scope_policy import legacy_scope
 

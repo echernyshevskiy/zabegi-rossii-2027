@@ -1,5 +1,6 @@
 import unittest
 from pilot.check_sources import configured_sources,load_baselines,make_field
+from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 from pilot.validate_draft_registration import changed_states,validate
 
 

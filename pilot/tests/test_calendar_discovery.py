@@ -5,6 +5,7 @@ from unittest.mock import patch
 
 from pilot.calendar_discovery import URLS, collect, dated, parse
 from pilot.check_sources import configured_sources, fetch, load_baselines
+from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 from pilot.review_queue import classified_discoveries
 
 
