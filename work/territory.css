@@ -174,7 +174,6 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 .dot.mountain-trail { background: var(--trail); }
 .dot.general-trail, .bar .general-trail { background: var(--general-trail); }
 .dot.city { background: var(--city); }
-.dot.area { background: var(--white); border: 1.5px solid var(--ink); }
 
 .map-body { display: grid; grid-template-columns: minmax(0,1fr); }
 .map-viewport { position: relative; grid-area: 1/1; }
@@ -216,19 +215,16 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 .region:focus-visible { stroke: var(--focus); stroke-width: 2.6; }
 .graticule { fill: none; stroke: #d9e1d3; stroke-width: .75; vector-effect: non-scaling-stroke; }
 .marker { --marker-color: var(--road); cursor: pointer; }
-/* Точки без обводки и одного размера; рамка ориентира и выделения не растёт при приближении. */
+/* Точки без обводки и одного размера; рамка выделения не растёт при приближении. */
 .marker .mark { fill: var(--marker-color); stroke: none; }
 .marker.mountain-trail { --marker-color: var(--trail); }
 .marker.general-trail { --marker-color: var(--general-trail); }
 .marker.city { --marker-color: var(--city); }
 .marker.mixed { --marker-color: #2a3322; }
-.marker.area .mark { fill: var(--white); stroke: var(--marker-color); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .marker:hover .mark, .marker:focus-visible .mark, .marker.chosen .mark { stroke: var(--ink); stroke-width: 2; vector-effect: non-scaling-stroke; }
 .marker text { font-weight: 700; fill: white; pointer-events: none; }
-.marker.area text { fill: var(--marker-color); }
 .map-team-mark { color: var(--white); pointer-events: none; }
 .map-team-mark circle { fill: var(--ink); stroke: none; }
-.marker.area .map-team-mark:not(:has(circle)) { color: var(--marker-color); }
 .icon-definitions { position: absolute; pointer-events: none; }
 .map-buttons { grid-area: 1/1; align-self: end; justify-self: end; z-index: 1; display: flex; gap: 4px; margin: 0 10px 10px; }
 .map-buttons button { min-width: 36px; min-height: 36px; padding: 0 7px; }
@@ -447,6 +443,7 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 .race-lottery { margin: 6px 0 0; font-size: .875rem; }
 .race-cancelled { display: block; margin-top: 4px; color: var(--ink); font-size: .75rem; font-weight: 650; }
 .race-format { font-size: .85rem; }
+.race-distance-unknown { color: var(--muted); }
 .cell-date { font-size: .86rem; font-weight: 650; }
 .date-part { white-space: nowrap; }
 .cell-place, .cell-distance { font-size: .85rem; line-height: 1.38; }

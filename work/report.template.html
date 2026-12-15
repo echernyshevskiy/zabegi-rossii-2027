@@ -143,7 +143,7 @@ __PROPOSAL_FORM__
 </div>
 </div>
 <section id="catalog-map" class="map-section" hidden aria-labelledby="map-title">
-<div class="map-card"><div class="map-top"><h2 id="map-title" tabindex="-1">Карта стартов</h2><button type="button" id="toggle-summary" class="plain-button" aria-controls="map-summary" aria-expanded="false">Сводка <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 6 4 4-4 4"/></svg></button><div class="legend"><span><i class="dot"></i>Асфальт</span><span><i class="dot city"></i>Сититрейл</span><span><i class="dot mountain-trail"></i>Горный трейл</span><span><i class="dot general-trail"></i>Трейл</span><span id="map-area-legend" hidden><i class="dot area"></i>Ориентир</span></div></div>
+<div class="map-card"><div class="map-top"><h2 id="map-title" tabindex="-1">Карта стартов</h2><button type="button" id="toggle-summary" class="plain-button" aria-controls="map-summary" aria-expanded="false">Сводка <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 6 4 4-4 4"/></svg></button><div class="legend"><span><i class="dot"></i>Асфальт</span><span><i class="dot city"></i>Сититрейл</span><span><i class="dot mountain-trail"></i>Горный трейл</span><span><i class="dot general-trail"></i>Трейл</span></div></div>
 <p id="map-keyboard-help" class="sr-only">Стрелки переключают точки и регионы. Нажмите Enter для выбора. На увеличенной карте Shift и стрелки перемещают область просмотра.</p>
 <div class="map-body">
 <div class="map-buttons" role="group" aria-label="Масштаб карты">
@@ -641,7 +641,10 @@ function drawMarkers() {
   const cluster=hitRadius*2;
   // Точки забегов не меняют размер на экране, а флажки с логотипом при приближении
   // немного растут: до полутора раз к самому крупному масштабу.
-  const flagScale=1.15*Math.min(1.3,1+.08*Math.log2(Math.max(1,homeView[2]/view.w)));
+  // 15.12.2026 по просьбе дизайнера: одиночные точки вдвое меньше, кружки с числом —
+  // 65% прежнего (число должно читаться), значки с логотипом — 75%. Зона нажатия прежняя.
+  const dotScale=.5, groupScale=.65;
+  const flagScale=.75*1.15*Math.min(1.3,1+.08*Math.log2(Math.max(1,homeView[2]/view.w)));
   const key=mapStop?.dataset.mapKey;
   const restoreFocus=markers.contains(document.activeElement);
   const points=[];
@@ -654,23 +657,21 @@ function drawMarkers() {
   markers.replaceChildren(...groupPoints(points,cluster).map(({x,y,items})=>{
     const types=new Set(items.map(race=>race.kind));
     const grouped=items.length>1;
-    const approximate=items.filter(race=>race.mapPrecision==='area').length;
     const label=grouped?pointLocation(items)+' · '+raceCount(items.length):items[0].name+(items[0].abroad?' · '+placeLabel(items[0]):'');
     const teamCount=items.reduce((sum,race)=>{const marks=teamMarks(race);return sum+(marks.want||0)+(marks.run||0);},0);
     const groupedTeamLabel=teamActivity===null?'В группе есть ваши отметки':'Командных отметок в группе · '+teamCount;
     const team=grouped?(items.some(teamLabel)?groupedTeamLabel:''):teamLabel(items[0]);
-    const locationHint=approximate===0?'':grouped?'Ориентировочных точек: '+approximate:'Ориентир на карте';
     const support=items.some(hasSupportPoint);
-    const title=[label,locationHint,team,support?(grouped?'В группе есть наша точка поддержки':'Наша точка поддержки'):''].filter(Boolean).join('. ');
+    const title=[label,team,support?(grouped?'В группе есть наша точка поддержки':'Наша точка поддержки'):''].filter(Boolean).join('. ');
     const category=types.size>1?'mixed':colors[items[0].kind];
     const active=items.some(race=>selected.includes(race.id));
-    const marker=svg('g',{class:'marker '+category+(approximate===items.length?' area':'')+(active?' chosen':''),role:'button',tabindex:-1,'data-map-key':'race-'+items[0].id,'aria-label':title,'aria-pressed':active,transform:'translate('+x+' '+y+')'});
+    const marker=svg('g',{class:'marker '+category+(active?' chosen':''),role:'button',tabindex:-1,'data-map-key':'race-'+items[0].id,'aria-label':title,'aria-pressed':active,transform:'translate('+x+' '+y+')'});
     marker.append(svg('title',{},title),svg('circle',{r:hitRadius,fill:'transparent'}),
-      svg('circle',{r:1.6*radius,class:'mark'}));
-    if (grouped) marker.append(svg('text',{'text-anchor':'middle','dominant-baseline':'central','font-size':(items.length>9?8.5:9.5)/ratio},String(items.length)));
+      svg('circle',{r:1.6*radius*(grouped?groupScale:dotScale),class:'mark'}));
+    if (grouped) marker.append(svg('text',{'text-anchor':'middle','dominant-baseline':'central','font-size':groupScale*(items.length>9?8.5:9.5)/ratio},String(items.length)));
     if (team) {
       const badge=svg('g',{class:'map-team-mark','aria-hidden':'true',
-        transform:(grouped?'translate('+(.9+flagScale)*radius+' '+(-(.6+flagScale)*radius)+')':'translate(0 0)')+' scale('+flagScale+')'});
+        transform:(grouped?'translate('+groupScale*(.9+flagScale)*radius+' '+(-groupScale*(.6+flagScale)*radius)+')':'translate(0 0)')+' scale('+flagScale+')'});
       if (teamConfig) {
         badge.append(svg('rect',{x:-radius,y:-radius,width:3.5*radius,height:2*radius,rx:radius,fill:'var(--ink)'}));
         badge.append(svg('use',{href:'#territory-mark',x:-.7*radius,y:-.8*radius,width:1.05*radius,height:1.6*radius}),
@@ -726,7 +727,7 @@ function drawSelection() {
   const content=make('ul');
   for (const race of list.slice(0,previewLimit)) {
     const item=make('li');
-    const button=make('button',{type:'button',class:'text-button'},race.name+' · '+dateText(race)+(race.mapPrecision==='area'?' · ориентир':''));
+    const button=make('button',{type:'button',class:'text-button'},race.name+' · '+dateText(race));
     button.onclick=()=>showRace(race.id);
     item.append(button);
     content.append(item);
@@ -894,7 +895,7 @@ function raceRow(race) {
     range.append(make('span',{class:'sr-only'},'Диапазон дистанций '),
       race.detail.distanceRangeKm.map(value=>nf.format(value)).join('–')+'\u00a0км');
     km.append(range);
-  }
+  } else km.append(make('span',{class:'race-format race-distance-unknown'},'Дистанция не объявлена'));  // решение владельца 15.12.2026
   const detail=make('div',{class:'race-detail',id:detailId});
   detail.hidden=!opened.has(race.id);
   detail.append(racePlanning(race,options));
@@ -923,7 +924,7 @@ function drawMonths(base) {
   get('months').replaceChildren(...stats.map((summary,i)=>{
     const key=String(i+1);
     const collecting=!races.some(race=>inMonth(race,i+1));
-    const description=collecting?months[i]+'. Старты ещё собираем.':[months[i],raceCount(summary.n),describeKinds(summary)].filter(Boolean).join('. ');
+    const description=collecting?months[i]:[months[i],raceCount(summary.n),describeKinds(summary)].filter(Boolean).join('. ');
     const button=make('button',{type:'button',class:'month','aria-pressed':catalogMode==='month'?calendarMonth===i+1:controls.month.value===key,'aria-label':description,title:description});
     const bar=make('span',{class:'bar','aria-hidden':'true'});
     bar.append(...[...kindCodes].reverse().map(code=>make('span',{class:colors[code],style:'height:'+100*summary[code]/peak+'%'})));
@@ -934,8 +935,7 @@ function drawMonths(base) {
     };
     return button;
   }));
-  const collecting=months.filter((_,i)=>!races.some(race=>inMonth(race,i+1)));
-  get('months-note').textContent=Typography.text([collecting.length?collecting.join(', ')+': старты ещё собираем.':'',
+  get('months-note').textContent=Typography.text([
     stats.some((summary,i)=>!summary.n&&races.some(race=>inMonth(race,i+1)))?'0 — нет совпадений по выбранным фильтрам.':''].filter(Boolean).join(' '));
 }
 function refresh() {
@@ -956,11 +956,10 @@ function refresh() {
   const location=pointFilter?.label||(region.value?names[region.value]||regionGroups[region.value]:'Все регионы');
   get('result-scope').textContent=[location,organizerLabels.get(organizer.value)].filter(Boolean).join(' · ');
   const unmapped=visible.filter(race=>!race.xy).length;
-  const approximate=visible.filter(race=>race.mapPrecision==='area').length;
   const coverage=get('map-coverage');
-  get('map-area-legend').hidden=approximate===0;
-  coverage.hidden=unmapped===0&&approximate===0;
-  coverage.textContent=Typography.text(unmapped?'На карте показаны не все забеги — для некоторых пока не известна точная локация':'Часть забегов отмечена ориентиром по городу или местности — точное место старта уточняйте у организатора');
+  // Точки по городу или местности рисуются как обычные, по типу трассы (правка дизайнера 15.12.2026).
+  coverage.hidden=unmapped===0;
+  coverage.textContent=Typography.text('На карте показаны не все забеги — для некоторых пока не известна точная локация');
   get('reset').disabled=!pointFilter&&!Object.values(controls).some(control=>control.value)&&quickFilters.size===0;
   drawStats();
   drawFilterChips();
