@@ -192,6 +192,10 @@ def plan_id(plan):
         [identity(c), c['old'], c['new'], c.get('price_until')] for c in plan['changes']]))
 
 
+# GitHub не принимает описание PR длиннее 65 536 знаков; запас — на хвост и ссылки.
+BODY_LIMIT = 60_000
+
+
 def render_body(plan, run_url):
     from pilot.review_queue import FIELD_NAMES, safe_link, table_cell
     labels = {'open': 'открыта', 'planned': 'ожидается', 'soldout': 'лимит исчерпан',
@@ -201,6 +205,7 @@ def render_body(plan, run_url):
     lines = ['# Автообновление календаря', '',
              'Только подтверждённые категории владельца. Слияние выполняет приложение после четырёх зелёных проверок.', '',
              '| Старт · дистанция | Поле | Было → стало | Источник |', '|---|---|---|---|']
+    rows = []
     for c in plan['changes']:
         subject = c['race'] + ((' · ' + c['subject']) if c['subject'] != 'event' else '')
         links = ' · '.join(f'[источник {i+1}]({safe_link(url)})' for i, url in
@@ -209,7 +214,18 @@ def render_body(plan, run_url):
         if c['field']=='race_addition':
             from pilot.new_race_cleanup import addition_summary
             value=c['start']+' · '+table_cell(c['new']['row'].split('|')[9])+' · '+table_cell(addition_summary(c['new']['row']))+' · '+', '.join(str(s['km'])+' км'+(' — '+str(s['price'])+' ₽' if 'price' in s else '') for s in c['new']['detail']['slots'])
-        lines.append(f"| {table_cell(subject)} | {FIELD_NAMES.get(c['field'],c['field'])} | {display(c['old'])} → {value} | {links} |")
+        old = display(c['old'])
+        if c['field'] == 'source_notes':
+            # Служебные пометки — словари на тысячи знаков; в описании хватает их числа.
+            old, value = f"пометок: {len(c['old'] or {})}", f"{len(c['new'] or {})}"
+        rows.append(f"| {table_cell(subject)} | {FIELD_NAMES.get(c['field'],c['field'])} | {old} → {value} | {links} |")
+    size = sum(map(len, lines)) + 1000
+    for i, row in enumerate(rows):
+        if size + len(row) + 1 > BODY_LIMIT:
+            lines.append(f'| … | | ещё строк: {len(rows) - i} — полный список в отчёте прогона | |')
+            break
+        lines.append(row)
+        size += len(row) + 1
     lines.extend(['', f'[Доказательства и ручные находки этого прогона]({safe_link(run_url)})', '',
                   'Красная, пропущенная или неизвестная обязательная проверка блокирует слияние. '
                   'Чтобы выключить автопринятие, установите AUTO_APPLY=off.', ''])
