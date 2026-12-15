@@ -6,24 +6,20 @@
 
 | Кандидат / ID | Результат | Первоисточник |
 |---|---|---|
-| discovery:a7d5aba6fed31e232a23 | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2292) |
-| discovery:c11565db9e8ad7eafe0a | needs_review · RussiaRunning event is not explicitly running | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=6032027) |
-| discovery:6b83eff1565e1166ce5e | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2295) |
-| discovery:846d090e898bc6dab77e | needs_review · Primary city does not match candidate | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Simferopolskiypolumarafon2027) |
-| discovery:437b2b4f0f026c25fbab | needs_review · Primary event name does not match candidate | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BSTUltraTreyl2027) |
-| discovery:1aa36d285dea70cf224f | needs_review · Primary event name does not match candidate | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=38VOLGOGRADMARAFON2027) |
-| discovery:c81f655ff48ce5cebb8c | needs_review · Primary city does not match candidate | [Источник](https://racetime.online/orenburg/StepeVolk2027) |
-| discovery:16de7163d72b9fcb5867 | needs_review · Primary event name does not match candidate | [Источник](https://racetime.online/mstera/ZabegRFMstera2026) |
-| discovery:97d69bfc6f1db78b54b7 | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2296) |
-| discovery:0a37e68c6f27c7759fd1 | needs_review · RussiaRunning dates are outside the explicit 2027 season | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IIIpolumarafonRusskiySever) |
 | Пробег &quot;Крещенские морозы&quot; · 2027-01-19, 2027-01-19 · Ростов-на-Дону | cached | [Источник](https://racetime.online/ti/Morozy2027) |
+| discovery:46145639957ef8baa7f7 | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/1460) |
 | VIII Георгиевский полумарафон · 2027-05-15, 2027-05-15 · Новочеркасск | cached | [Источник](https://racetime.online/ti/GeorgPM2027) |
 | Чарыш трейл 2027 · 2027-05-29, 2027-05-29 · Улица Гагарина, 4 ​с. Красный Партизан, Чарышский район, Алтайский край | cached | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027) |
+| discovery:e7dca9a893c4578e1a02 | needs_review · Primary city does not match candidate | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OTreylDigoriya2027) |
+| discovery:7a62c84b17fd721cbd8a | needs_review · Primary event name does not match candidate | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Soloneshnoetreyl2027) |
 | Качкарский мар 2027 · 2027-09-26, 2027-09-26 · Оренбург | cached | [Источник](https://racetime.online/orenburg/KachkarskiyMar2027) |
 | Трейлфест Минводы 2027 · 2027-10-09, 2027-10-09 · гора Змейка, Минеральные Воды | cached | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TreylfestMinvody2027) |
 | Кросс Гребени · 2027-10-17, 2027-10-17 · Оренбург | cached | [Источник](https://racetime.online/orenburg/Grebeni2027) |
 | X юбилейный полумарафон &quot;Бегущая Вологда&quot; · 2027-12-11, 2027-12-12 · г. Вологда | cached | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda) |
 | ЛОСЬ. ТРЕЙЛ 2027 · 2027-01-09, 2027-01-09 · Калуга | cached | [Источник](https://racetime.online/Kaluga_beg/losi2027) |
+| discovery:7ec72e8fec8523928c75 | needs_review · Primary city does not match candidate | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=56ylegkoatleticheskiyprobegPulkovoPushkin) |
+| discovery:c181e7973f9d32249dd0 | needs_review · Primary event name does not match candidate | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DesyatyyKubokbegovogoklubaChelRunners) |
+| discovery:613944c27d53fb74f47f | needs_review · Primary event name does not match candidate | [Источник](https://racetime.online/ti/Oficermarathon2027) |
 | ЗаБег.РФ · Иркутск · 2027-05-22, 2027-05-22 · Иркутск | cached | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
 | ЗаБег.РФ · Хабаровск · 2027-05-22, 2027-05-22 · Хабаровск | cached | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
 | ЗаБег.РФ · Тверь · 2027-05-22, 2027-05-22 · Тверь | cached | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
@@ -50,8 +46,12 @@
 | ЗаБег.РФ · Ульяновск · 2027-05-22, 2027-05-22 · Ульяновск | cached | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
 | ЗаБег.РФ · Владивосток · 2027-05-22, 2027-05-22 · Владивосток | cached | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
 | ЗаБег.РФ · Воронеж · 2027-05-22, 2027-05-22 · Воронеж | cached | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| discovery:d24e836a28a61ecdf941 | needs_review · Primary city does not match candidate | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=cut2028) |
 | Исеть Ультра Трейл 2027 · 2027-09-11, 2027-09-12 · Каменск-Уральский, Свердловская область | cached | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=isetultratrail2027) |
 | Альфа-Банк Донской марафон · 2027-09-19, 2027-09-19 · Ростов-на-Дону | cached | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Donskoymarafon2026) |
+| discovery:c970d9510ab127fe422b | needs_review · Primary city does not match candidate | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=djeirah2027) |
+| discovery:67fd224cfffba10c59e2 | needs_review · Primary event name does not match candidate | [Источник](https://racetime.online/ti/RostovSotka2027) |
+| discovery:a7d5aba6fed31e232a23 | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2292) |
 
 Найдены ссылки на положения. Содержание и сезон документов этим этапом не подтверждены:
 
