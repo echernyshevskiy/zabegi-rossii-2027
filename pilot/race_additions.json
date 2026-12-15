@@ -1164,7 +1164,9 @@
             ],
             "limit": 420
           }
-        ]
+        ],
+        "description": "Трасса начинается у здания правительства Токио и заканчивается у Токийского вокзала. Между этими точками бегуны минуют ворота Каминаримон в Асакусе, район Рёгоку и торговые улицы Гиндзы.",
+        "descriptionSource": "https://www.marathon.tokyo/en/about/outline/"
       },
       "distance_ids": [
         1
@@ -1179,6 +1181,14 @@
             "International Participants: USD 230",
             "Start: 9:10 a.m.",
             "7 hours(Start: 9:10 a.m. / Finish: 4:10 p.m.)"
+          ]
+        },
+        {
+          "url": "https://www.marathon.tokyo/en/about/outline/",
+          "fragments": [
+            "Asakusa Kaminarimon Gate",
+            "Ginza",
+            "Tokyo Station/Gyoko-dori Ave."
           ]
         }
       ],
@@ -1211,7 +1221,9 @@
               ]
             ]
           }
-        ]
+        ],
+        "description": "На ровной шоссейной трассе Берлинского марафона неоднократно устанавливали мировые рекорды. Незадолго до финиша бегуны проходят через Бранденбургские ворота. Вдоль маршрута выступают музыкальные группы.",
+        "descriptionSource": "https://www.generali-berlin-marathon.com/en/race-weekend/about-the-event"
       },
       "distance_ids": [
         1
@@ -1229,6 +1241,20 @@
           "url": "https://www.generali-berlin-marathon.com/en/registration/run",
           "fragments": [
             "Participation fee 215 €"
+          ]
+        },
+        {
+          "url": "https://www.generali-berlin-marathon.com/en/race-weekend/about-the-event",
+          "fragments": [
+            "A course to set world records",
+            "Brandenburg Gate",
+            "live bands"
+          ]
+        },
+        {
+          "url": "https://www.generali-berlin-marathon.com/en/race-weekend/course",
+          "fragments": [
+            "the flattest of the Abbott World Marathon Majors"
           ]
         }
       ],
@@ -1260,7 +1286,9 @@
               ]
             ]
           }
-        ]
+        ],
+        "description": "Марафон идёт из Хопкинтона через пригороды Бостона и заканчивается на Бойлстон-стрит. В Ньютоне трасса поднимается на холм Хартбрейк. Для квалификационного отбора учитывают результат, показанный на другом марафоне.",
+        "descriptionSource": "https://www.baa.org/races/boston-marathon/info-for-spectators/"
       },
       "distance_ids": [
         1
@@ -1272,6 +1300,20 @@
           "url": "https://www.baa.org/races/boston-marathon/qualify/",
           "fragments": [
             "the date of the 2027 Boston Marathon (April 19, 2027)"
+          ]
+        },
+        {
+          "url": "https://www.baa.org/races/boston-marathon/info-for-spectators/",
+          "fragments": [
+            "point-to-point",
+            "Hopkinton",
+            "Boylston"
+          ]
+        },
+        {
+          "url": "https://www.baa.org/races/boston-marathon/history/",
+          "fragments": [
+            "Heartbreak Hill"
           ]
         }
       ]
@@ -1297,7 +1339,9 @@
               ]
             ]
           }
-        ]
+        ],
+        "description": "Из юго-восточного Лондона трасса ведёт мимо клипера «Катти Сарк» и пересекает Темзу по Тауэрскому мосту. Финиш расположен на улице Мэлл у Букингемского дворца.",
+        "descriptionSource": "https://www.londonmarathonevents.co.uk/london-marathon/course"
       },
       "distance_ids": [
         1
@@ -1315,6 +1359,15 @@
           "url": "https://www.londonmarathonevents.co.uk/ballot",
           "fragments": [
             "International runners will need to pay the £275 international entry fee"
+          ]
+        },
+        {
+          "url": "https://www.londonmarathonevents.co.uk/london-marathon/course",
+          "fragments": [
+            "Cutty Sark",
+            "Tower Bridge",
+            "The Mall",
+            "Buckingham Palace"
           ]
         }
       ],
@@ -1345,7 +1398,9 @@
               ]
             ]
           }
-        ]
+        ],
+        "description": "У Кейптаунского марафона две стартовые площадки, у стадиона и на Бич-роуд. Потоки участников сходятся к общему финишу на Влей-роуд. Это первый африканский марафон в серии мировых мейджоров.",
+        "descriptionSource": "https://capetownmarathon.com/faq/"
       },
       "distance_ids": [
         1
@@ -1356,7 +1411,10 @@
         {
           "url": "https://capetownmarathon.com/faq/",
           "fragments": [
-            "The 42.2km Sanlam Cape Town Marathon (23 May 2027) has two starts"
+            "The 42.2km Sanlam Cape Town Marathon (23 May 2027) has two starts",
+            "The Stadium & Beach Road start",
+            "Finish for all events is on Vlei Road",
+            "1st African Major"
           ]
         }
       ],
@@ -1528,7 +1586,9 @@
               ]
             ]
           }
-        ]
+        ],
+        "description": "Дубайский марафон стартует на улице Умм-Сукейм в прибрежной части города. Стартовые площадки фестиваля расположены в районе комплекса «Мадинат Джумейра» и отеля «Бурдж-эль-Араб».",
+        "descriptionSource": "https://www.dubaimarathon.org/race-info/general-info/"
       },
       "distance_ids": [
         1,
@@ -1550,6 +1610,14 @@
             "42.195km Marathon 18 yrs and over – Start Time – 6.30am 150 USD",
             "10km Road Race 15 yrs and over – Start Time – TBC 85 USD",
             "4km Fun Run Open to all – Start Time – TBC 50 USD"
+          ]
+        },
+        {
+          "url": "https://www.dubaimarathon.org/race-info/general-info/",
+          "fragments": [
+            "Umm Sequim Road",
+            "Madinat Jumeirah",
+            "Burj Al Arab"
           ]
         }
       ]
@@ -1587,7 +1655,9 @@
               ]
             ]
           }
-        ]
+        ],
+        "description": "Беговой фестиваль у подножия Килиманджаро проходит в танзанийском городе Моши. Старт и финиш марафона размещают на стадионе Кооперативного университета Моши. Предстоящий выпуск будет юбилейным, двадцать пятым.",
+        "descriptionSource": "https://www.kilimanjaromarathon.com/registration-race-info/race-info/"
       },
       "distance_ids": [
         1,
@@ -1601,7 +1671,14 @@
           "fragments": [
             "EVENT INFORMATION – 07 February 2027",
             "Full Marathon(Sold Out) – 42.2km – 06h30",
-            "Half Marathon 21.1km(Sold Out) – 07h00"
+            "Half Marathon 21.1km(Sold Out) – 07h00",
+            "MoCU Stadium Grounds in Moshi"
+          ]
+        },
+        {
+          "url": "https://www.kilimanjaromarathon.com/registration-race-info/route-maps/",
+          "fragments": [
+            "Anniversary of the Kilimanjaro Marathon"
           ]
         }
       ]
@@ -1692,7 +1769,9 @@
               ]
             ]
           }
-        ]
+        ],
+        "description": "Старт Парижского марафона расположен на Елисейских Полях, на оси между площадью Согласия и Триумфальной аркой. Финишная прямая находится на авеню Фош у площади Шарля де Голля.",
+        "descriptionSource": "https://www.asicsmarathondeparis.com/fr/preparer-mon-marathon/le-parcours/"
       },
       "distance_ids": [
         1
@@ -1709,7 +1788,9 @@
         {
           "url": "https://www.asicsmarathondeparis.com/fr/preparer-mon-marathon/le-parcours/",
           "fragments": [
-            "Champs-Élysées LE DÉPART SERA DONNÉ SUR LA PLUS BELLE AVENUE DU MONDE"
+            "Champs-Élysées LE DÉPART SERA DONNÉ SUR LA PLUS BELLE AVENUE DU MONDE",
+            "Champs-Élysées",
+            "Avenue Foch"
           ]
         }
       ]
@@ -1789,7 +1870,9 @@
               ]
             ]
           }
-        ]
+        ],
+        "description": "Марафон ведёт из Биг-Сура в Кармел по калифорнийскому шоссе вдоль Тихого океана. У моста Биксби, примерно на середине пути, для бегунов играет пианист.",
+        "descriptionSource": "https://www.bigsurmarathon.org/races/marathon/"
       },
       "distance_ids": [
         1,
@@ -1805,7 +1888,11 @@
           "url": "https://www.bigsurmarathon.org/races/marathon/",
           "fragments": [
             "Race Date April 25, 2027 Start Time 6:45 AM PDT",
-            "2027 Entry Cost (Random Drawing Winners): $325"
+            "2027 Entry Cost (Random Drawing Winners): $325",
+            "Highway 1",
+            "Big Sur to Carmel",
+            "Bixby Bridge",
+            "pianist"
           ]
         },
         {
@@ -1889,7 +1976,9 @@
               ]
             ]
           }
-        ]
+        ],
+        "description": "Трасса проходит по Великой Китайской стене у Хуанъягуаня и через окрестные деревни. На маршруте чередуются асфальт, грунт и каменные лестницы с 5164 ступенями. Для зарубежных участников старт входит в туристический пакет организатора.",
+        "descriptionSource": "https://great-wall-marathon.com/race"
       },
       "distance_ids": [
         1,
@@ -1904,6 +1993,21 @@
           "fragments": [
             "REGISTRATION FOR 2027 IS OPEN! 5,164 Steps. One Unforgettable Adventure. Sign up here Great Wall Marathon 15 May 2027",
             "15 May 2027 5,164 steps into history Register now 42.2k / 21.1k / 8,5K Fun-Run"
+          ]
+        },
+        {
+          "url": "https://great-wall-marathon.com/race",
+          "fragments": [
+            "Huangyaguan",
+            "local villages",
+            "gravel, asphalt and bricks",
+            "5,164 Steps."
+          ]
+        },
+        {
+          "url": "https://great-wall-marathon.com/registration",
+          "fragments": [
+            "must sign up for the tour package"
           ]
         }
       ]
@@ -2010,7 +2114,9 @@
               ]
             ]
           }
-        ]
+        ],
+        "description": "Шоссейный марафон проходит вдоль побережья штата Виктория. Участники бегут по Великой океанской дороге из Лорна к финишу у гостиницы в Аполло-Бей.",
+        "descriptionSource": "https://greatoceanroadrunfest.com.au/events/marathon/"
       },
       "distance_ids": [
         1,
@@ -2034,7 +2140,10 @@
           "url": "https://greatoceanroadrunfest.com.au/events/marathon/",
           "fragments": [
             "Date Sunday 16 May Distance 44km Start Time 8:00am",
-            "Adult: $175 AUD"
+            "Adult: $175 AUD",
+            "Lorne SLSC Car Park",
+            "Apollo Bay Hotel",
+            "Great Ocean Road"
           ]
         },
         {
@@ -2113,7 +2222,9 @@
               ]
             ]
           }
-        ]
+        ],
+        "description": "Марафон проходит по песчаным и гравийным дорогам заповедника Энтабени в Южной Африке. Для зарубежных участников забег входит в туристический пакет с проживанием в заповеднике.",
+        "descriptionSource": "https://big-five-marathon.com/race"
       },
       "distance_ids": [
         1,
@@ -2127,6 +2238,20 @@
           "fragments": [
             "REGISTRATION FOR 2027 IS OPEN! Run the Wild Side of South Africa. Sign up here Big Five Marathon 19 June 2027",
             "19 June 2027 The Wildest Of Them All! Register now 42.2k / 21.1k Entabeni"
+          ]
+        },
+        {
+          "url": "https://big-five-marathon.com/race",
+          "fragments": [
+            "The Entabeni Safari Conservancy",
+            "gravel and sand"
+          ]
+        },
+        {
+          "url": "https://big-five-marathon.com/registration",
+          "fragments": [
+            "must sign up for the tour package",
+            "stay in the heart of Entabeni"
           ]
         }
       ]
@@ -2224,7 +2349,9 @@
               ]
             ]
           }
-        ]
+        ],
+        "description": "Марафон проходит рядом с Улуру и Ката-Тьютой. Большая часть трассы проложена по грунтовым дорогам и песчаным тропам, местами встречаются дюны. Участие входит в пакет организатора с проживанием и трансфером.",
+        "descriptionSource": "https://australianoutbackmarathon.com/"
       },
       "distance_ids": [
         1,
@@ -2238,7 +2365,10 @@
         {
           "url": "https://australianoutbackmarathon.com/",
           "fragments": [
-            "marathon 42KM Event Date: 31 July 2027 Race Starts: 7:45 AM"
+            "marathon 42KM Event Date: 31 July 2027 Race Starts: 7:45 AM",
+            "Kata Tjuta",
+            "unsealed roads, bush tracks and soft-sand trails",
+            "guaranteed race entry"
           ]
         },
         {
@@ -2304,7 +2434,9 @@
               ]
             ]
           }
-        ]
+        ],
+        "description": "Старт в Рейкьявике расположен на Сэмюндаргата у Университета Исландии, финиш находится на Гейрсгата у городского художественного музея. По пути бегуны проходят через Сельтьяднарнес, район Гранди и центр города.",
+        "descriptionSource": "https://www.rmi.is/en/marathon"
       },
       "distance_ids": [
         1,
@@ -2320,6 +2452,14 @@
             "Reykjavíkurmaraþon Íslandsbanka fer fram laugardaginn 21. ágúst 2027.",
             "Rásmarkið er staðsett í Sæmundargötu og marksvæðið í Geirsgötu",
             "Maraþon Hálfmaraþon 10 km Skemmtiskokk"
+          ]
+        },
+        {
+          "url": "https://www.rmi.is/en/marathon",
+          "fragments": [
+            "Seltjarnarnes, Grandi",
+            "Geirsgata by Reykjavík Art Museum",
+            "Sæmundargata by the University of Iceland"
           ]
         }
       ]
@@ -2348,7 +2488,9 @@
               ]
             ]
           }
-        ]
+        ],
+        "description": "Трасса проходит среди виноградников и замков Медока. Многие участники бегут в костюмах по теме года. Вдоль маршрута работают пункты дегустации с местными продуктами.",
+        "descriptionSource": "https://www.marathondumedoc.com/lesprit-du-medoc/"
       },
       "distance_ids": [
         1
@@ -2372,6 +2514,15 @@
           "url": "https://www.marathondumedoc.com/inscription/",
           "fragments": [
             "Ouverture des inscriptions en mars 2027"
+          ]
+        },
+        {
+          "url": "https://www.marathondumedoc.com/lesprit-du-medoc/",
+          "fragments": [
+            "coureurs déguisés",
+            "points de dégustation",
+            "ravitaillements spéciaux",
+            "vignoble de l’appellation Médoc"
           ]
         }
       ]
@@ -2451,7 +2602,9 @@
               ]
             ]
           }
-        ]
+        ],
+        "description": "Марафон проходит по извилистым гравийным дорогам к юго-западу от национального парка Торрес-дель-Пайне. В маршруте есть крутые подъёмы и спуски. До старта участников доставляют автобусами из Пуэрто-Наталеса.",
+        "descriptionSource": "https://www.patagonianinternationalmarathon.com/en/description"
       },
       "distance_ids": [
         1,
@@ -2484,6 +2637,14 @@
             "10K 4 de septiembre 09:30 Cuernos del Paine",
             "30K 5 de septiembre 09:30 Lago Porteño"
           ]
+        },
+        {
+          "url": "https://www.patagonianinternationalmarathon.com/en/description",
+          "fragments": [
+            "vehicular gravel routes",
+            "curves and steep slopes",
+            "official buses will depart"
+          ]
         }
       ]
     },
@@ -2512,7 +2673,9 @@
               ]
             ]
           }
-        ]
+        ],
+        "description": "Из Интерлакена трасса идёт вдоль Бриенцского озера, затем поднимается через альпийские деревни. Общий набор высоты составляет 1953 метра. Финиш у ледника Эйгер находится на высоте 2320 метров, у подножия северной стены горы.",
+        "descriptionSource": "https://www.jungfrau-marathon.ch/de/strecke.html"
       },
       "distance_ids": [
         1
@@ -2530,7 +2693,11 @@
         {
           "url": "https://www.jungfrau-marathon.ch/de/strecke.html",
           "fragments": [
-            "42,195 km, 1953 Höhenmeter"
+            "42,195 km, 1953 Höhenmeter",
+            "Brienzersee entlang",
+            "1953 Höhenmeter",
+            "am Fusse der Eigernordwand",
+            "2'320 m ü. M."
           ]
         }
       ]
@@ -2554,7 +2721,9 @@
               ]
             ]
           }
-        ]
+        ],
+        "description": "Марафон начинается у здания правительства префектуры Осака. Финиш расположен в парке Осакского замка. На трассе фиксируют промежуточные результаты, в том числе на отметке полумарафона.",
+        "descriptionSource": "https://www.osaka-lakebiwa-marathon.com/index_e.html"
       },
       "distance_ids": [
         1
@@ -2566,6 +2735,14 @@
           "url": "https://www.aims-worldrunning.org/races/874.html",
           "fragments": [
             "Osaka Marathon Sun 28 February 2027"
+          ]
+        },
+        {
+          "url": "https://www.osaka-lakebiwa-marathon.com/index_e.html",
+          "fragments": [
+            "Government Building",
+            "Finish in Osaka Castle Park",
+            "half marathon"
           ]
         }
       ]
@@ -2589,7 +2766,9 @@
               ]
             ]
           }
-        ]
+        ],
+        "description": "Марафон проходит по улицам Мехико. В предыдущем выпуске бегуны стартовали в университетском городке, проходили по проспекту Пасео-де-ла-Реформа и финишировали на площади Сокало в историческом центре.",
+        "descriptionSource": "https://noticiasc21.cdmx.gob.mx/noticia/ojo-con-tus-traslados-asi-sera-el-operativo-por-el-xliii-maraton-de-la-cdmx-2026"
       },
       "distance_ids": [
         1
@@ -2601,6 +2780,14 @@
           "url": "https://www.aims-worldrunning.org/races/790.html",
           "fragments": [
             "Maratón de la Ciudad de México Telcel Sun 29 August 2027"
+          ]
+        },
+        {
+          "url": "https://noticiasc21.cdmx.gob.mx/noticia/ojo-con-tus-traslados-asi-sera-el-operativo-por-el-xliii-maraton-de-la-cdmx-2026",
+          "fragments": [
+            "Ciudad Universitaria",
+            "Paseo de la Reforma",
+            "donde se ubicará la meta"
           ]
         }
       ]
@@ -2624,7 +2811,9 @@
               ]
             ]
           }
-        ]
+        ],
+        "description": "Стамбульский марафон соединяет азиатскую и европейскую части города. В предыдущем выпуске участники пересекали Босфор по мосту Мучеников 15 Июля и финишировали на площади Султанахмет, в историческом центре.",
+        "descriptionSource": "https://www.sportsinturkiye.com/tr/events/detail/turkiye-is-bankasi-48.-istanbul-maratonu-4436"
       },
       "distance_ids": [
         1
@@ -2636,6 +2825,13 @@
           "url": "https://www.aims-worldrunning.org/races/882.html",
           "fragments": [
             "İstanbul Marathon Sun 7 November 2027"
+          ]
+        },
+        {
+          "url": "https://www.sportsinturkiye.com/tr/events/detail/turkiye-is-bankasi-48.-istanbul-maratonu-4436",
+          "fragments": [
+            "15 Temmuz Şehitler Köprüsü",
+            "Sultanahmet Meydanı"
           ]
         }
       ]
@@ -2659,7 +2855,9 @@
               ]
             ]
           }
-        ]
+        ],
+        "description": "Марафон Лазурного Берега соединяет Ниццу и Канны. Из Ниццы участники отправляются с Английской набережной, бегут вдоль Средиземного моря и финишируют на бульваре Круазет рядом с Дворцом фестивалей.",
+        "descriptionSource": "https://www.marathon06.com/2027/AN/epreuves/marathon/index.htm"
       },
       "distance_ids": [
         1
@@ -2671,6 +2869,14 @@
           "url": "https://www.aims-worldrunning.org/races/878.html",
           "fragments": [
             "French Riviera Marathon Nice-Cannes Sun 7 November 2027"
+          ]
+        },
+        {
+          "url": "https://www.marathon06.com/2027/AN/epreuves/marathon/index.htm",
+          "fragments": [
+            "Promenade des Anglais in Nice",
+            "Boulevard de la Croisette in Cannes",
+            "Palais des Festivals"
           ]
         }
       ]
@@ -2705,7 +2911,9 @@
               ]
             ]
           }
-        ]
+        ],
+        "description": "Шоссейный ультрамарафон проходит по Капскому полуострову. В одном из предыдущих выпусков маршрут шёл через Мёйзенберг и Калк-Бей, огибал пик Чапмена и заканчивался у подножия Столовой горы.",
+        "descriptionSource": "https://www.capetown.gov.za/Media-and-news/Two%20Oceans%20Marathon%20Week%20Essential%20logistics%20and%20road%20closures"
       },
       "distance_ids": [
         1,
@@ -2720,6 +2928,14 @@
             "Totalsports Two Oceans Marathon April 4, 2027",
             "Ultra Marathon (56km)",
             "Half Marathon Race Day Apr 3, 2027"
+          ]
+        },
+        {
+          "url": "https://www.capetown.gov.za/Media-and-news/Two%20Oceans%20Marathon%20Week%20Essential%20logistics%20and%20road%20closures",
+          "fragments": [
+            "Chapman's Peak and Constantia",
+            "foot of Table Mountain",
+            "Muizenberg, St. James, Kalk Bay"
           ]
         }
       ]
