@@ -15,7 +15,7 @@ from course_data import catalog_distances
 from organizer_data import OrganizerRegistry, statistics as organizer_statistics
 from distance_data import validate_distances, previous_registry, race_catalog
 from team_config import load_team_config
-from web_assets import split_web_assets
+from web_assets import browser_data, split_web_assets
 from price_data import validate_price_dates
 from race_description import check_description
 from abroad_data import abroad_fields, check_codes, flag_css, load_countries, load_flag_codes, load_majors
@@ -403,7 +403,7 @@ def map_source(data):
     (folder/name).write_bytes(content)
     return 'assets/'+name
 
-for marker, value in {'__RECORDS__':records,'__LEGACY_RACE_IDS__':legacy_ids,'__TEAM_ACTIVITY__':None,'__TEAM_CONFIG__':team_config,'__REGIONS__':names,'__MAP_SOURCE__':map_source({'shapes':shapes,'near':near_countries}),'__GRID__':grid,'__SIZE__':[width,height],'__WORLD_BOX__':world_box,'__PHONE_VIEW__':phone_view(),'__WORLD_SOURCE__':world_source(far_countries)}.items():
+for marker, value in {'__RECORDS__':browser_data(records),'__LEGACY_RACE_IDS__':legacy_ids,'__TEAM_ACTIVITY__':None,'__TEAM_CONFIG__':team_config,'__REGIONS__':names,'__MAP_SOURCE__':map_source({'shapes':shapes,'near':near_countries}),'__GRID__':grid,'__SIZE__':[width,height],'__WORLD_BOX__':world_box,'__PHONE_VIEW__':phone_view(),'__WORLD_SOURCE__':world_source(far_countries)}.items():
     assert text.count(marker)==1, marker
     text=text.replace(marker,js(value))
 account = '''<div id="team-account" class="team-account" aria-label="Участник календаря" hidden>
