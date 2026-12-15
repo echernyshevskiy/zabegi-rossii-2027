@@ -288,15 +288,7 @@
       }
     ],
     "regulationUrl": "https://reg.russiarunning.com/file/10ce2b0c-d817-46a5-b3ce-c1c45d5a9d90/3_Polozhenie_Nochnoi_zabeg_Evropa-Aziya_2027.pdf/download",
-    "autopilotNotes": {
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/10ce2b0c-d817-46a5-b3ce-c1c45d5a9d90/3_Polozhenie_Nochnoi_zabeg_Evropa-Aziya_2027.pdf/download",
-        "observed": "6baa81b15fb158f7fe0381544ecb81bed8bead6908bb3fa39bba7a86f787dfac"
-      }
-    }
+    "autopilotNotes": {}
   },
   "Майская гроза": {
     "state": "open",
@@ -346,15 +338,7 @@
       }
     ],
     "regulationUrl": "https://reg.russiarunning.com/file/e0b1da04-0be3-4e41-b7c9-8f72b0603324/1_Polozhenie_Maiskaya_groza_2027.pdf/download",
-    "autopilotNotes": {
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/e0b1da04-0be3-4e41-b7c9-8f72b0603324/1_Polozhenie_Maiskaya_groza_2027.pdf/download",
-        "observed": "6baa81b15fb158f7fe0381544ecb81bed8bead6908bb3fa39bba7a86f787dfac"
-      }
-    }
+    "autopilotNotes": {}
   },
   "Ночной полумарафон «Серые ночи»": {
     "description": "В июне полумарафон серии «Европа-Азия» проходит по центру Екатеринбурга. Организаторы выбрали период коротких светлых ночей. Забег начинается поздним вечером и продолжается после полуночи.",
@@ -411,15 +395,7 @@
         "priceSource": "https://reg.russiarunning.com/file/5663f5dd-a302-4764-98ff-43bd30f27e30/5_Polozhenie_Seryye_nochi_2027.pdf/download"
       }
     ],
-    "autopilotNotes": {
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/5663f5dd-a302-4764-98ff-43bd30f27e30/5_Polozhenie_Seryye_nochi_2027.pdf/download",
-        "observed": "6baa81b15fb158f7fe0381544ecb81bed8bead6908bb3fa39bba7a86f787dfac"
-      }
-    }
+    "autopilotNotes": {}
   },
   "Трейл «Шигирский идол»": {
     "description": "Трейл проходит по лесным тропам в окрестностях Дегтярска. Маршрут проложен по пересечённой местности с подъёмами, для которых организаторы рекомендуют трейловую обувь.",
@@ -483,15 +459,7 @@
       "source": "https://ea-m.org/events/shigirskiy-idol-2027"
     },
     "regulationUrl": "https://reg.russiarunning.com/file/775720f0-9301-4a58-b3aa-42b9ee9e8446/6_Polozhenie_Shigirskiy_idol_2027.pdf/download",
-    "autopilotNotes": {
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/775720f0-9301-4a58-b3aa-42b9ee9e8446/6_Polozhenie_Shigirskiy_idol_2027.pdf/download",
-        "observed": "6baa81b15fb158f7fe0381544ecb81bed8bead6908bb3fa39bba7a86f787dfac"
-      }
-    }
+    "autopilotNotes": {}
   },
   "СберПрайм Казанский марафон": {
     "description": "Шоссейный марафон проходит по центру Казани: на маршруте видны Кремль и центр семьи «Казан». На площадке марафона работает спортивная выставка. В семейной программе есть отдельные старты для малышей, которые ещё только ползают.",
@@ -583,15 +551,7 @@
       }
     ],
     "bib": "Выдача на спортивной выставке.",
-    "autopilotNotes": {
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://events.run-rus.com/file/ff0ef46c-22b4-4ea2-ba6b-51ebce633c9d/%D0%9A%D0%B0%D0%B7%D0%B0%D0%BD%D1%81%D0%BA%D0%B8%D0%B8%CC%86%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5.pdf/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
-      }
-    }
+    "autopilotNotes": {}
   },
   "Полумарафон Оренбург": {
     "description": "Шоссейный полумарафон проходит по центру Оренбурга и набережной Урала. Основной маршрут состоит из двух кругов с выходом к реке. Бегунам помогают держать темп пейсмейкеры.",
@@ -2177,15 +2137,7 @@
       "kind": "mountain",
       "source": "https://goldenultra.ru/vmr/"
     },
-    "autopilotNotes": {
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://goldenultra.ru/files/regulations/vmr_regulation_27.pdf",
-        "observed": "2ed3202ec1f738da071587d597c76f5a2d1da50aaf7967ab0565796f65ec6267"
-      }
-    }
+    "autopilotNotes": {}
   },
   "Бештаугорский Крест": {
     "description": "Горный трейл на Бештау проходит по тропам и грунтовым дорогам. На подъёмах травянистые склоны сменяются осыпями и выходами скал. С открытых участков видны соседние горы Пятигорья и Главный Кавказский хребет.",
@@ -3502,15 +3454,7 @@
     ],
     "startPoint": "30 км и марафон — Пушкин, 10 км — Парк Победы, 5 км — Дворцовая площадь.",
     "regulationUrl": "https://reg.russiarunning.com/file/c51183f8-4c9c-4781-a930-d5bba137a5d4/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%202027.pdf/download",
-    "autopilotNotes": {
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/c51183f8-4c9c-4781-a930-d5bba137a5d4/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%202027.pdf/download",
-        "observed": "6baa81b15fb158f7fe0381544ecb81bed8bead6908bb3fa39bba7a86f787dfac"
-      }
-    }
+    "autopilotNotes": {}
   },
   "Арена Марафон": {
     "description": "Петербургский марафон проходит кругами по Крестовскому острову. На маршруте видны стадион и Яхтенный мост, а финиш вынесен с улицы в крытый спортивный комплекс «Арена».",
@@ -3581,15 +3525,7 @@
     ],
     "startPoint": "Крестовский остров, у стадиона «Газпром Арена».",
     "regulationUrl": "https://reg.russiarunning.com/file/c0e15dc5-d47d-4bf5-98e3-fcc8720efb73/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%90%D1%80%D0%B5%D0%BD%D0%B0%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027.pdf/download",
-    "autopilotNotes": {
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/c0e15dc5-d47d-4bf5-98e3-fcc8720efb73/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%90%D1%80%D0%B5%D0%BD%D0%B0%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027.pdf/download",
-        "observed": "6baa81b15fb158f7fe0381544ecb81bed8bead6908bb3fa39bba7a86f787dfac"
-      }
-    }
+    "autopilotNotes": {}
   },
   "Царскосельский марафон": {
     "description": "Шоссейный марафон в Царском Селе проходит среди дворцов и старых парков. Маршруты имеют международную сертификацию AIMS. На этом старте уже проводился чемпионат России по марафону.",
@@ -3664,15 +3600,7 @@
     ],
     "startPoint": "Петербургское шоссе, перекрёсток с Детскосельским бульваром.",
     "regulationUrl": "https://reg.russiarunning.com/file/3585e9bf-d630-49dd-8db6-76178cbef866/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%A6%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D1%81%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027.pdf/download",
-    "autopilotNotes": {
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/3585e9bf-d630-49dd-8db6-76178cbef866/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%A6%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D1%81%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027.pdf/download",
-        "observed": "2a89c6b703c5ed52c03a3e600cfc00f7185b5c73961f56a9c208fd07ac787fe5"
-      }
-    }
+    "autopilotNotes": {}
   },
   "Балтийский трейл «Белые ночи»": {
     "description": "Маршруты Балтийского трейла начинаются на побережье Финского залива. Основной старт можно совместить с отдельным забегом в пижамах. После финиша организаторы устраивают огненное шоу.",
@@ -3730,15 +3658,7 @@
       "source": "https://pushkin-run.ru/whitenights2027"
     },
     "regulationUrl": "https://reg.russiarunning.com/file/15dc6f07-e55c-4236-b915-7b3a17203836/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%91%D0%B0%D0%BB%D1%82%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9%20%D1%82%D1%80%D0%B5%D0%B9%D0%BB%202027.pdf/download",
-    "autopilotNotes": {
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/15dc6f07-e55c-4236-b915-7b3a17203836/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%91%D0%B0%D0%BB%D1%82%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9%20%D1%82%D1%80%D0%B5%D0%B9%D0%BB%202027.pdf/download",
-        "observed": "6baa81b15fb158f7fe0381544ecb81bed8bead6908bb3fa39bba7a86f787dfac"
-      }
-    }
+    "autopilotNotes": {}
   },
   "ЗаБег.РФ · Зеленоградск": {
     "state": "open",
@@ -3850,15 +3770,7 @@
     ],
     "terrain": "Есть командный зачёт: 3 участника (2 мужчины и 1 женщина), каждый бежит 5 км.",
     "regulationUrl": "https://reg.russiarunning.com/file/9186af9f-eaab-4afc-bee1-a61a81b745b7/23_05_2026_g_Polozhenia_Zabeg_rf_1.docx/download",
-    "autopilotNotes": {
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/9186af9f-eaab-4afc-bee1-a61a81b745b7/23_05_2026_g_Polozhenia_Zabeg_rf_1.docx/download",
-        "observed": "54b4c982d36022f1df4e6669251d2a847d6605fe4998eab3201dd7acd08252c7"
-      }
-    }
+    "autopilotNotes": {}
   },
   "Altai Ultra-Trail": {
     "description": "Летний фестиваль горного бега возвращается в Тюнгур, где он проходил до переезда в Акташ. Маршруты ведут по тропам Горного Алтая в сторону Белухи. В программе есть старты и для знакомства с горным бегом, и для опытных ультрабегунов.",
@@ -4411,15 +4323,7 @@
       "kind": "mountain",
       "source": "https://goldenultra.ru/wbu/"
     },
-    "autopilotNotes": {
-      "registration:event": {
-        "kind": "review",
-        "field": "registration",
-        "slot_id": null,
-        "url": "https://goldenultra.ru/wbu/",
-        "observed": "35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5"
-      }
-    },
+    "autopilotNotes": {},
     "state": "open",
     "registrationCheck": {
       "on": "2026-12-15",
@@ -5382,13 +5286,6 @@
         "slot_id": 1,
         "url": "https://pushkin-run.ru/pavlovskautumn2027",
         "observed": "f37913f2ab43bdc7cba207e70efe136fb61f6589c68ea25e6eaf430bb9695376"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/cc2bcc99-1964-4d53-ba39-ab5a314fa013/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%9E%D1%81%D0%B5%D0%BD%D0%BD%D0%B8%D0%B9%20%D0%9F%D0%B0%D0%B2%D0%BB%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3%202027.pdf/download",
-        "observed": "6baa81b15fb158f7fe0381544ecb81bed8bead6908bb3fa39bba7a86f787dfac"
       }
     }
   },
@@ -5432,15 +5329,7 @@
       }
     ],
     "startPoint": "Старт на Крымском мосту, финиш на улице Крымский Вал.",
-    "autopilotNotes": {
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://runc.run/uploads/page_section_card_files/30112026_GardenRing_2027_Regulations.pdf",
-        "observed": "6baa81b15fb158f7fe0381544ecb81bed8bead6908bb3fa39bba7a86f787dfac"
-      }
-    }
+    "autopilotNotes": {}
   },
   "Белый трейл": {
     "description": "Зимний горный трейл в окрестностях Барангола. Маршруты идут по снежным тропам, а с перевала открывается вид на Катунь. На финише участников угощают горячими пельменями.",
@@ -6133,15 +6022,7 @@
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Myshkin_27"
     },
-    "autopilotNotes": {
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://disk.yandex.ru/i/nKaYZ6G0J-LfRQ",
-        "observed": "2a89c6b703c5ed52c03a3e600cfc00f7185b5c73961f56a9c208fd07ac787fe5"
-      }
-    }
+    "autopilotNotes": {}
   },
   "Переславский марафон «Александровские вёрсты»": {
     "description": "Трасса Переславского марафона проходит в национальном парке «Плещеево озеро». Название забега напоминает об Александре Невском, который родился в Переславле. С озером связана и история флотилии Петра Первого.",
@@ -6282,15 +6163,7 @@
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Kostroma_27"
     },
-    "autopilotNotes": {
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://disk.yandex.ru/i/QckyyISDN63lGg",
-        "observed": "2a89c6b703c5ed52c03a3e600cfc00f7185b5c73961f56a9c208fd07ac787fe5"
-      }
-    }
+    "autopilotNotes": {}
   },
   "Угличский полумарафон «Волжский берег»": {
     "description": "Трасса Угличского полумарафона выходит на волжскую набережную, откуда видна городская ГЭС. «Волжский берег» проводят уже больше десяти лет, и он входит в серию забегов по городам Золотого кольца.",
@@ -6476,15 +6349,7 @@
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Rybinsk_27"
     },
-    "autopilotNotes": {
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://disk.yandex.ru/i/xgx0Pg3WFbnUsw",
-        "observed": "2a89c6b703c5ed52c03a3e600cfc00f7185b5c73961f56a9c208fd07ac787fe5"
-      }
-    }
+    "autopilotNotes": {}
   },
   "Полумарафон «Ростов Великий»": {
     "description": "Ровная трасса Ростовского полумарафона проходит вдоль стен кремля. Именно здесь снимали сцены фильма «Иван Васильевич меняет профессию». Ростовский старт проводится больше десяти лет и входит в серию «Бегом по Золотому кольцу».",
@@ -6638,15 +6503,7 @@
         "price": 3100
       }
     ],
-    "autopilotNotes": {
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/b38c6d11-b757-43ef-9416-5279fa572ca7/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%9D%D0%BE%D1%87%D0%BD%D0%BE%D0%B9%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3%202027.pdf/download",
-        "observed": "6baa81b15fb158f7fe0381544ecb81bed8bead6908bb3fa39bba7a86f787dfac"
-      }
-    }
+    "autopilotNotes": {}
   },
   "Lake Ice Race · Гонка по льду": {
     "description": "Зимний фестиваль на Тургояке. Озёрные маршруты идут по льду к острову Веры, а горный вариант продолжается подъёмом на хребет Заозёрный и спуском по его северному склону. В программе также есть ночной забег с налобными фонарями.",
@@ -7962,15 +7819,7 @@
       "kind": "mountain",
       "source": "https://crimeatrail.com/winter-trail"
     },
-    "autopilotNotes": {
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/2a41cd3b-1a4f-485b-9a2e-dd5d4889afa0/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20CWUT2027.docx/download",
-        "observed": "6baa81b15fb158f7fe0381544ecb81bed8bead6908bb3fa39bba7a86f787dfac"
-      }
-    }
+    "autopilotNotes": {}
   },
   "Тульский зимний трейл": {
     "description": "Зимний трейл открывает сезон серии SWIMSUPRUN. Участники начинают забег у лыжного центра «Веденино» на Косой Горе, на юге Тулы.",
@@ -9044,13 +8893,6 @@
         "slot_id": null,
         "url": "https://toplist.run/race/engri-berds-treil-2027",
         "observed": "4c3b8632d8c5c3e7c2dc25e4f5b094ab6d0c309849d3d82446d23d1c33998cd4"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://docs.google.com/document/d/1er7C34SH61eOv2oQba26boLaAC8zLP4iBOaRJA4Go4Y/edit?usp=sharing",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -9228,33 +9070,12 @@
       "source": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027"
     },
     "autopilotNotes": {
-      "date_range:event": {
-        "kind": "aggregator",
-        "field": "date_range",
-        "slot_id": null,
-        "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
-        "observed": "86762892325f14547ad109914cfa2379b9a1b1caf0de2e2a58f0bd63749739da"
-      },
-      "price_rub:1": {
-        "kind": "aggregator",
-        "field": "price_rub",
-        "slot_id": 1,
-        "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
-        "observed": "10f6b6ad5e069f3b97acb8979dc276b9a1c04beb48dd9fa7c8169a142879474a"
-      },
       "tariff_schedule:1": {
         "kind": "aggregator",
         "field": "tariff_schedule",
         "slot_id": 1,
         "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
         "observed": "6f480b3130d631d3e735b8e1c968092a43ec5e0d6e5f4678788db61d5e945628"
-      },
-      "price_rub:2": {
-        "kind": "aggregator",
-        "field": "price_rub",
-        "slot_id": 2,
-        "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
-        "observed": "b090147020e033534635010c4f7eb6fc270d44e5df67ea9e744a8087df9ca106"
       },
       "tariff_schedule:2": {
         "kind": "aggregator",
@@ -9263,26 +9084,12 @@
         "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
         "observed": "0c2d69d520dd29f963884c57be5025da742981cdd88f019ce9bb82bfd660eabc"
       },
-      "price_rub:3": {
-        "kind": "aggregator",
-        "field": "price_rub",
-        "slot_id": 3,
-        "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
-        "observed": "01375f53651cff383d9aca5da90de6f4d859a2069e920c39f9700fe8a86e463c"
-      },
       "tariff_schedule:3": {
         "kind": "aggregator",
         "field": "tariff_schedule",
         "slot_id": 3,
         "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
         "observed": "e4b00acd3679a1d525c5aefb7efb7f8de0fb261b66af95772d264fc95b310ebb"
-      },
-      "price_rub:4": {
-        "kind": "aggregator",
-        "field": "price_rub",
-        "slot_id": 4,
-        "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
-        "observed": "c4fe6b6dbe94790f232013154cb80fc5dd3ec9106d433492f20f038b1ce25656"
       },
       "tariff_schedule:4": {
         "kind": "aggregator",
@@ -9291,13 +9098,6 @@
         "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
         "observed": "7ced14ace20ff0a2b3e57c4160034a2c8678bd7c5632f14abed4577d6b9522df"
       },
-      "price_rub:5": {
-        "kind": "aggregator",
-        "field": "price_rub",
-        "slot_id": 5,
-        "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
-        "observed": "751965f4d8a6e3fe5fa61c1df1cf71bfb2699dc391ae5dd9e94df1b93a35bf12"
-      },
       "tariff_schedule:5": {
         "kind": "aggregator",
         "field": "tariff_schedule",
@@ -9305,26 +9105,12 @@
         "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
         "observed": "f88ec0c3d17d4544238faed5e1b148fdee2c294ae2da9edfa045b60290d28ef9"
       },
-      "price_rub:6": {
-        "kind": "aggregator",
-        "field": "price_rub",
-        "slot_id": 6,
-        "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
-        "observed": "2c7429d0ac41c4d4161f4fa35002a492cd7b3b9d567d8b18d88bcc9b2d5d7637"
-      },
       "tariff_schedule:6": {
         "kind": "aggregator",
         "field": "tariff_schedule",
         "slot_id": 6,
         "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
         "observed": "3895693231f6bb52316588680d0ddc336066b746c370d627df708694c81fabff"
-      },
-      "registration:event": {
-        "kind": "aggregator",
-        "field": "registration",
-        "slot_id": null,
-        "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
-        "observed": "35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5"
       },
       "price_until:1": {
         "kind": "aggregator",
@@ -9368,12 +9154,61 @@
         "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
         "observed": "7bf6d2e4c96f1e2ce80259d834c6a94f855f14ac85a7a9ed4005c2abe71194c7"
       },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
+      "date_range:event": {
+        "kind": "aggregator",
+        "field": "date_range",
         "slot_id": null,
-        "url": "https://docs.google.com/document/d/1D2DBsU-jDdD7HR6DGEScQcIEq0qV97DBnkTa7XQK02k/edit?usp=sharing",
-        "observed": "6baa81b15fb158f7fe0381544ecb81bed8bead6908bb3fa39bba7a86f787dfac"
+        "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
+        "observed": "86762892325f14547ad109914cfa2379b9a1b1caf0de2e2a58f0bd63749739da"
+      },
+      "price_rub:1": {
+        "kind": "aggregator",
+        "field": "price_rub",
+        "slot_id": 1,
+        "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
+        "observed": "10f6b6ad5e069f3b97acb8979dc276b9a1c04beb48dd9fa7c8169a142879474a"
+      },
+      "price_rub:2": {
+        "kind": "aggregator",
+        "field": "price_rub",
+        "slot_id": 2,
+        "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
+        "observed": "b090147020e033534635010c4f7eb6fc270d44e5df67ea9e744a8087df9ca106"
+      },
+      "price_rub:3": {
+        "kind": "aggregator",
+        "field": "price_rub",
+        "slot_id": 3,
+        "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
+        "observed": "01375f53651cff383d9aca5da90de6f4d859a2069e920c39f9700fe8a86e463c"
+      },
+      "price_rub:4": {
+        "kind": "aggregator",
+        "field": "price_rub",
+        "slot_id": 4,
+        "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
+        "observed": "c4fe6b6dbe94790f232013154cb80fc5dd3ec9106d433492f20f038b1ce25656"
+      },
+      "price_rub:5": {
+        "kind": "aggregator",
+        "field": "price_rub",
+        "slot_id": 5,
+        "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
+        "observed": "751965f4d8a6e3fe5fa61c1df1cf71bfb2699dc391ae5dd9e94df1b93a35bf12"
+      },
+      "price_rub:6": {
+        "kind": "aggregator",
+        "field": "price_rub",
+        "slot_id": 6,
+        "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
+        "observed": "2c7429d0ac41c4d4161f4fa35002a492cd7b3b9d567d8b18d88bcc9b2d5d7637"
+      },
+      "registration:event": {
+        "kind": "aggregator",
+        "field": "registration",
+        "slot_id": null,
+        "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
+        "observed": "35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5"
       }
     }
   },
@@ -9726,13 +9561,6 @@
         "slot_id": null,
         "url": "https://toplist.run/race/zakatnaya-milya-2027",
         "observed": "c8262549cc7a8e2cfaf3c9b26031705ff4bdb94b1e522a4270d9f040eeffe52e"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://disk.yandex.ru/d/DUy42CMU4POTag",
-        "observed": "a0048c07eb1ca336a79966b7b1d8fa83140f88fd8dff55282f6563c424e42209"
       }
     }
   },
@@ -11142,6 +10970,38 @@
       "on": "2026-12-15",
       "state": "open",
       "url": "https://iron-star.com/event/rosa-run-2027"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://iron-star.com/event/rosa-run-2027"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://iron-star.com/event/rosa-run-2027"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://iron-star.com/event/rosa-run-2027"
+      },
+      "missing:4": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 4,
+        "url": "https://iron-star.com/event/rosa-run-2027"
+      },
+      "missing:5": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 5,
+        "url": "https://iron-star.com/event/rosa-run-2027"
+      }
     }
   },
   "MANSTAR Воронеж": {
@@ -11163,15 +11023,7 @@
         "price": 2500
       }
     ],
-    "autopilotNotes": {
-      "registration:event": {
-        "kind": "review",
-        "field": "registration",
-        "slot_id": null,
-        "url": "https://iron-star.com/event/manstar-voronezh-2027",
-        "observed": "35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5"
-      }
-    },
+    "autopilotNotes": {},
     "registrationCheck": {
       "on": "2026-12-15",
       "state": "open",
@@ -11196,15 +11048,7 @@
         "price": 2500
       }
     ],
-    "autopilotNotes": {
-      "registration:event": {
-        "kind": "review",
-        "field": "registration",
-        "slot_id": null,
-        "url": "https://iron-star.com/event/ironlady-voronezh-2027",
-        "observed": "35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5"
-      }
-    },
+    "autopilotNotes": {},
     "registrationCheck": {
       "on": "2026-12-15",
       "state": "open",
@@ -11230,15 +11074,7 @@
         "price": 2500
       }
     ],
-    "autopilotNotes": {
-      "registration:event": {
-        "kind": "review",
-        "field": "registration",
-        "slot_id": null,
-        "url": "https://iron-star.com/event/manstar-nizhniy-novgorod-2027",
-        "observed": "35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5"
-      }
-    },
+    "autopilotNotes": {},
     "registrationCheck": {
       "on": "2026-12-15",
       "state": "open",
@@ -12737,13 +12573,6 @@
         "field": "course",
         "slot_id": 4,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/9023a322-f42d-4f3c-844a-44e6ca868152/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%97%D0%B0%D0%B1%D0%B5%D0%B3%202027.doc/download",
-        "observed": "6baa81b15fb158f7fe0381544ecb81bed8bead6908bb3fa39bba7a86f787dfac"
       }
     }
   },
@@ -14747,13 +14576,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KRYLATSKOEMARAFON6zabeg"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/8e66ac33-89be-4d00-8f63-c3db07e33048/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_155%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%9A%D1%80%D1%8B%D0%BB%D0%B0%D1%82%D1%81%D0%BA%D0%BE%D0%B5_6%20%D0%BC%D0%B0%D1%8F%202026%20%D0%B3%D0%BE%D0%B4%D0%B0_6%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -14863,13 +14685,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=AEROPORTMARAFON2zabeg"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/294aad9d-1f39-4b50-b62c-4b2893af5985/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_156%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%90%D1%8D%D1%80%D0%BE%D0%BF%D0%BE%D1%80%D1%82_13%20%D0%BC%D0%B0%D1%8F%202026%20%D0%B3%D0%BE%D0%B4%D0%B0_2%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -14979,13 +14794,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=FILYoVSKIYPARKMARAFON"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/96759477-8aef-4216-9c31-faddbf320b4c/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_107%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%A4%D0%B8%D0%BB%D1%91%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D0%9F%D0%B0%D1%80%D0%BA_25%20%D0%BC%D0%B0%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0.doc/download",
-        "observed": "6baa81b15fb158f7fe0381544ecb81bed8bead6908bb3fa39bba7a86f787dfac"
       }
     }
   },
@@ -15095,13 +14903,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ALEKSEEVSKIYMARAFON2027"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/5724bac2-10ca-4e9e-a049-baaf20de0259/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_159%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B5%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_27%20%D0%BC%D0%B0%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_2%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -15212,13 +15013,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOETUShINOMARAFON2027"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/5032fb3e-dc8b-4bc2-861d-799e6679d1c7/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_121%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%AE%D0%B6%D0%BD%D0%BE%D0%B5%20%D0%A2%D1%83%D1%88%D0%B8%D0%BD%D0%BE_7%20%D1%81%D0%B5%D0%BD%D1%82%D1%8F%D0%B1%D1%80%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -15329,13 +15123,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOEMARAFON"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/acb83fe8-1938-40cf-956e-47ac6b0f268b/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_173%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%9A%D0%B0%D0%BF%D0%BE%D1%82%D0%BD%D1%8F_9%20%D1%81%D0%B5%D0%BD%D1%82%D1%8F%D0%B1%D1%80%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_3%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -15446,13 +15233,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YaKIMANKAMARAFON"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/dcf5ffc8-e363-4bfd-a776-07adabf1640a/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_123%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%AF%D0%BA%D0%B8%D0%BC%D0%B0%D0%BD%D0%BA%D0%B0_14%20%D1%81%D0%B5%D0%BD%D1%82%D1%8F%D0%B1%D1%80%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -15563,13 +15343,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=RAMENKIMARAFON2027"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/a3beaada-59d7-4a26-afce-189158e972d1/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_174%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%A0%D0%B0%D0%BC%D0%B5%D0%BD%D0%BA%D0%B8_16%20%D1%81%D0%B5%D0%BD%D1%82%D1%8F%D0%B1%D1%80%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_3%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -15680,13 +15453,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YaROSLAVSKIYMARAFON"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/053fc0d1-c682-48c8-8221-2732393577ff/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_124%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%AF%D1%80%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_21%20%D1%81%D0%B5%D0%BD%D1%82%D1%8F%D0%B1%D1%80%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -15797,13 +15563,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=FILIDAVYDKOVOMARAFON"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/fc8515bb-b4c9-4d1d-89d1-66c633743c34/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_108%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%A4%D0%B8%D0%BB%D0%B8-%D0%94%D0%B0%D0%B2%D1%8B%D0%B4%D0%BA%D0%BE%D0%B2%D0%BE_1%20%D0%B8%D1%8E%D0%BD%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0.doc/download",
-        "observed": "6baa81b15fb158f7fe0381544ecb81bed8bead6908bb3fa39bba7a86f787dfac"
       }
     }
   },
@@ -15914,13 +15673,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ARBATSKIYMARAFON2027"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/25bb0493-f228-4fe5-827c-31f00b7b9618/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_160%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%90%D1%80%D0%B1%D0%B0%D1%82_3%20%D0%B8%D1%8E%D0%BD%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -16031,13 +15783,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ALTUFEVSKIYMARAFON2027"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/0c208532-902f-4b65-a7c0-5275acf23623/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_161%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%90%D0%BB%D1%82%D1%83%D1%84%D1%8C%D0%B5%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_8%20%D0%B8%D1%8E%D0%BD%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_2%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -16148,13 +15893,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KhAMOVNIKIMARAFON"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/67e011d6-cdcd-4d6b-8128-c85a1ea07d80/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_162%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%A5%D0%B0%D0%BC%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA%D0%B8_10%20%D0%B8%D1%8E%D0%BD%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -16265,13 +16003,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KhOVRINOMARAFON"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/3299c423-0944-4a0f-87a0-4ea610e6f748/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_162%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%A5%D0%B0%D0%BC%D0%BE%D0%B2%D0%BD%D0%B8%D0%BA%D0%B8_10%20%D0%B8%D1%8E%D0%BD%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -16382,13 +16113,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KhOROShYoVOMNYoVNIKIMARAFON"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/b45fd15e-56e6-4b64-974e-fbbecdc9e7c9/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_111%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%A5%D0%BE%D1%80%D0%BE%D1%88%D1%91%D0%B2%D0%BE-%D0%9C%D0%BD%D1%91%D0%B2%D0%BD%D0%B8%D0%BA%D0%B8_22%20%D0%B8%D1%8E%D0%BD%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -16499,13 +16223,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BESKUDNIKOVSKIYZABEG2026"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/49a269f2-37f7-44e7-8984-5a1cb89a3f39/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_163%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%91%D0%B5%D1%81%D0%BA%D1%83%D0%B4%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_24%20%D0%B8%D1%8E%D0%BD%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_2%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -16616,13 +16333,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KhOROShYoVSKIYMARAFON"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/4b434c1c-e0f4-4ea9-a094-7a5e1f0e02e3/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_112%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%A5%D0%BE%D1%80%D0%BE%D1%88%D1%91%D0%B2%D1%81%D0%BA%D0%B8%D0%B9_29%20%D0%B8%D1%8E%D0%BD%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -16733,13 +16443,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BASMANNYYMARAFON2027"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/efbe5c42-6d12-4065-9d4e-e7234300a9de/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_164%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%91%D0%B0%D1%81%D0%BC%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9_1%20%D0%B8%D1%8E%D0%BB%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_2%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -16850,13 +16553,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TsARITsYNOMARAFON"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/f07489ad-8393-4c3b-b8e1-bba20a5b8f29/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_113%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%A6%D0%B0%D1%80%D0%B8%D1%86%D0%B8%D0%BD%D0%BE_6%20%D0%B8%D1%8E%D0%BB%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -16967,13 +16663,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BEGOVOYMARAFON2027"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/ad94e9f8-3a88-4a2b-b0bc-b299cb46f5c7/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_165%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%91%D0%B5%D0%B3%D0%BE%D0%B2%D0%BE%D0%B9_8%20%D0%B8%D1%8E%D0%BB%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_2%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -17084,13 +16773,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ChERYoMUShKIMARAFON"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/39d00b70-e1e0-4ee2-8f3b-2d0c73ee86f0/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_114%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%A7%D0%B5%D1%80%D1%91%D0%BC%D1%83%D1%88%D0%BA%D0%B8_13%20%D0%B8%D1%8E%D0%BB%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -17201,13 +16883,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BIBIREVOMARAFON2027"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/5440fea8-fca3-4e36-8864-0b69e4008257/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_166%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%91%D0%B8%D0%B1%D0%B8%D1%80%D0%B5%D0%B2%D0%BE_15%20%D0%B8%D1%8E%D0%BB%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_2%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -17318,13 +16993,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ChERTANOVOSEVERNOEMARAFON"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/049b8855-8ac9-43d4-9acc-676f549f51fe/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_115%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%A7%D0%B5%D1%80%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BE%20%D0%A1%D0%B5%D0%B2%D0%B5%D1%80%D0%BD%D0%BE%D0%B5_20%20%D0%B8%D1%8E%D0%BB%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -17435,13 +17103,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BRATEEVOMARAFON2027"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/d51323d3-df3c-4e67-b0d2-f04306147695/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_167%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%91%D1%80%D0%B0%D1%82%D0%B5%D0%B5%D0%B2%D0%BE_22%20%D0%B8%D1%8E%D0%BB%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_2%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -17552,13 +17213,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ChERTANOVOTsENTRALNOEMARAFON"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/0fb61aa8-7642-4647-a668-eb40a47963e3/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_116%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%A7%D0%B5%D1%80%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BE%20%D0%A6%D0%B5%D0%BD%D1%82%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%BE%D0%B5_27%20%D0%B8%D1%8E%D0%BB%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -17669,13 +17323,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MARINOMARAFON2027"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/8bf3fb08-dfac-483a-b949-abf783371e84/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_100%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%A1%D1%82%D1%80%D0%BE%D0%B3%D0%B8%D0%BD%D0%BE_27%20%D0%B8%D1%8E%D0%BB%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -17786,13 +17433,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ChERTANOVOYuZhNOEMARAFON"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/c367b293-cb66-49dd-9332-77fc5995ddc5/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_117%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%A7%D0%B5%D1%80%D1%82%D0%B0%D0%BD%D0%BE%D0%B2%D0%BE%20%D0%AE%D0%B6%D0%BD%D0%BE%D0%B5_3%20%D0%B0%D0%B2%D0%B3%D1%83%D1%81%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -17901,13 +17541,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IZMAYLOVOMARAFON2027"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/de0397f2-184e-498d-84f7-0f1c768f67cf/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_168%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%98%D0%B7%D0%BC%D0%B0%D0%B9%D0%BB%D0%BE%D0%B2%D0%BE_7%20%D0%B0%D0%B2%D0%B3%D1%83%D1%81%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_3%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -18018,13 +17651,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ShchUKINOMARAFON"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/99ec1c0d-fb79-4441-85e3-08c60e112084/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_118%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%A9%D1%83%D0%BA%D0%B8%D0%BD%D0%BE_10%20%D0%B0%D0%B2%D0%B3%D1%83%D1%81%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -18135,13 +17761,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=METROGORODOKMARAFON2027"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/230ba4c5-3c1c-4cfc-962e-d180fa6d9067/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_169%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%9C%D0%B5%D1%82%D1%80%D0%BE%D0%B3%D0%BE%D1%80%D0%BE%D0%B4%D0%BE%D0%BA_12%20%D0%B0%D0%B2%D0%B3%D1%83%D1%81%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_2%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -18252,13 +17871,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOEMEDVEDKOVOMARAFON"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/6d521a46-cdbd-4759-aad9-3dbf77a54279/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_120%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%AE%D0%B6%D0%BD%D0%BE%D0%B5%20%D0%9C%D0%B5%D0%B4%D0%B2%D0%B5%D0%B4%D0%BA%D0%BE%D0%B2%D0%BE_24%20%D0%B0%D0%B2%D0%B3%D1%83%D1%81%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -18369,13 +17981,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MOZhAYSKIYMARAFON2027"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/56884b17-588d-4173-904a-2abdbd52c607/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_60%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%9C%D0%BE%D0%B6%D0%B0%D0%B9%D1%81%D0%BA%D0%B8%D0%B9_26%20%D0%B0%D0%B2%D0%B3%D1%83%D1%81%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
@@ -18486,13 +18091,6 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOETUShINOMARAFON"
-      },
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/file/ecf7af82-3f1a-4c1c-979c-f7343906bcc3/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_171%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%9E%D1%80%D0%B5%D1%85%D0%BE%D0%B2%D0%BE_%D0%91%D0%BE%D1%80%D0%B8%D1%81%D0%BE%D0%B2%D0%BE%20%D0%AE%D0%B6%D0%BD%D0%BE%D0%B5_31%20%D0%B0%D0%B2%D0%B3%D1%83%D1%81%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_2%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.doc/download",
-        "observed": "8e62739ad3c588e241b6b2778f2bc2376c7084709954ad099e066a94f5829bcd"
       }
     }
   },
