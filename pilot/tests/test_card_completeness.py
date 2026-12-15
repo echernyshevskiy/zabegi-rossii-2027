@@ -43,6 +43,22 @@ class CardCompletenessTests(unittest.TestCase):
         self.assertEqual(updated[0]['descriptions'], 1)
         self.assertEqual(updated[1], [])
 
+    def test_description_gap_can_report_conflicting_dates(self):
+        row = '1|01-01||MOS|||R|R|Забег|Москва|Клуб|||https://example.org/'
+        detail = {'state': 'open', 'slots': [dict(id=1, km=5, price=0, time='12:00')]}
+        reviewed = {'description_reviews': {'as_of': '2026-12-15', 'through': '2026-12-29',
+                                            'no_text': {}, 'date_conflicts': {'1': 'https://example.org/'}}}
+        current = render(build(catalogue(row, {'Забег': detail}), [], {},
+                               day='2026-12-15', reviewed=reviewed))
+        self.assertIn('в тексте организатора и в карточке площадки указаны разные даты старта', current)
+        self.assertIn('https://example.org/', current)
+        self.assertNotIn('у организатора нет текста', current)
+        stale = build(catalogue(row, {'Забег': detail}), [], {}, day='2026-12-30', reviewed=reviewed)
+        self.assertEqual(stale[1], [])
+        detail['description'] = 'Опубликованное описание.'
+        filled = build(catalogue(row, {'Забег': detail}), [], {}, day='2026-12-15', reviewed=reviewed)
+        self.assertEqual(filled[1], [])
+
     def test_dated_reasons_expire_and_fresh_observation_takes_priority(self):
         races = catalogue('1|01-01||MOS|||R|R|Забег|Москва|Клуб|||https://example.org/',
                           {'Забег': {'slots': [dict(id=1, km=5)]}})
