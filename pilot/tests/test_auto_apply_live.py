@@ -121,6 +121,17 @@ class PatchTests(unittest.TestCase):
         for text in ['Взнос', '1000 → 1500', '2026-12-31', 'https://myrace.info/events/1', 'AUTO_APPLY=off']:
             self.assertIn(text, body)
 
+    def test_body_fits_github_limit_and_summarizes_source_notes(self):
+        plan, _ = plan_for()
+        note = {f'n{i}': {'kind': 'review', 'url': 'https://example.org/' + 'x' * 200} for i in range(20)}
+        base = dict(plan['changes'][0], field='source_notes', subject='event', old=note, new={})
+        plan['changes'] = [dict(base, race=f'Старт {i}') for i in range(1500)]
+        body = live.render_body(plan, 'https://github.com/owner/repo/actions/runs/1')
+        self.assertLess(len(body), 65_536)
+        self.assertIn('пометок: 20 → 0', body)
+        self.assertIn('полный список в отчёте прогона', body)
+        self.assertIn('AUTO_APPLY=off', body)
+
     def test_real_saved_responses_generate_only_times_that_do_not_change_dates(self):
         samples = json.loads(gzip.decompress((Path(__file__).parent / 'fixtures/auto-apply-responses.json.gz').read_bytes()))
         sample = samples[1]
