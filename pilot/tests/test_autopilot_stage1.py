@@ -125,6 +125,25 @@ class PolicyTests(unittest.TestCase):
                 self.assertEqual([c['field'] for c in result['automatic']], ['source_notes'])
                 self.assertEqual([c['field'] for c in result['executor']], facts)
 
+    def test_race_limit_grows_with_the_number_of_adult_courses(self):
+        # ROSA RUN, 15.12.2026: 5 дистанций × (цена, время, лимит) + регистрация = 16 фактов.
+        def rosa(courses):
+            group=[]
+            for sid in range(1,6):
+                for field,old,new in (('price_rub',None,7000),('slot_start',None,'2027-05-01 09:00'),('time_limit_min',None,120)):
+                    group.append(dict(change(field,old,new),slot_id=sid,**({'race_courses':courses} if courses else {})))
+            group.append(dict(change('registration','planned','open'),slot_id=None,**({'race_courses':courses} if courses else {})))
+            return group
+        self.assertEqual(p.race_limit(rosa(5)),16)
+        self.assertEqual(len(p.classify(rosa(5),day=DAY,auto_apply='on')['automatic']),16)
+        blocked=p.classify(rosa(None),day=DAY,auto_apply='on')
+        self.assertEqual(blocked['automatic'],[])
+        self.assertIn('Превышен лимит 15 фактов на один старт',blocked['alerts'])
+        # Маленький старт сохраняет прежнюю страховку; ключ в правке пишется только у крупных.
+        self.assertIsNone(p.adult_courses(dict(slots=[dict(id=i) for i in range(4)])))
+        self.assertEqual(p.adult_courses(dict(slots=[dict(id=i) for i in range(5)]+[dict(id=9,audience='kids')])),5)
+        self.assertEqual(p.race_limit([dict(race_courses=13)]),40)
+
     def test_final_package_reconsiders_notes_when_new_start_leaves_room(self):
         from pilot.new_races import package_candidates
         from pilot.tests.test_new_races import NOW, ROUTE, card

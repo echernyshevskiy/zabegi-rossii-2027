@@ -13,6 +13,37 @@ WORK = Path(__file__).resolve().parents[1]
 
 
 class WebBuildTests(unittest.TestCase):
+    def test_browser_data_excludes_only_editorial_fields(self):
+        from work.web_assets import browser_data
+
+        details = {
+            'description': 'Race description',
+            'autopilotNotes': ['note'],
+            'newRaceSource': {'url': 'https://example.org/race'},
+            'regulationUrl': 'https://example.org/rules',
+            'descriptionSource': 'https://example.org/route',
+            'registrationNote': 'Registration details',
+            'slots': [{
+                'id': 1,
+                'price': 0,
+                'time': '09:00',
+                'sourceBinding': {'url': 'https://example.org/course'},
+                'priceSource': 'https://example.org/price',
+                'priceUntil': '2027-04-01',
+            }],
+        }
+        records = [{'id': 1, 'source': 'https://example.org/race', 'detail': details}, {'id': 2}]
+        original = json.loads(json.dumps(records))
+        self.assertEqual(browser_data(records), [
+            {'id': 1, 'source': 'https://example.org/race', 'detail': {
+                'description': 'Race description',
+                'registrationNote': 'Registration details',
+                'slots': [{'id': 1, 'price': 0, 'time': '09:00', 'priceUntil': '2027-04-01'}],
+            }},
+            {'id': 2},
+        ])
+        self.assertEqual(records, original)
+
     def test_html_tag_case_does_not_hide_an_extra_script_or_leave_main_inline(self):
         sys.path.insert(0, str(WORK))
         from web_assets import split_web_assets
@@ -56,6 +87,11 @@ class WebBuildTests(unittest.TestCase):
             self.assertEqual((output.parent/'assets'/font_name).read_bytes(), (WORK/'territory-inter.woff2').read_bytes())
             js = contents['.js'].decode('utf-8')
             self.assertIn('const races=', js)
+            race_payload = re.search(r'const races=(.*?);\n', js)[1]
+            self.assertNotRegex(
+                race_payload,
+                r'"(?:autopilotNotes|sourceBinding|newRaceSource|regulationUrl|priceSource|descriptionSource)":',
+            )
             self.assertIn('teamPendingMarksHandler=applyPendingTeamMarks', js)
             self.assertIn('contact-open', js)
             self.assertNotIn('const TeamRead=', js)
