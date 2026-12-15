@@ -11,7 +11,14 @@
    и расписания повышений.
 
 Тексты источников по-прежнему читаются: правило отсекает только вопросы и правки.
+
+Дополнение от 15 декабря 2026 года (с согласия владельца): при сверке состава дистанций
+детскими считаются и старты площадки без пометки «детский» — по названию (мальчики, девочки,
+юноши, девушки, «для детей») и по длине до 1 км, если площадка не привязала их к взрослой
+дистанции каталога. Эстафеты в составе не сверяются: их отсутствие или появление на площадке
+не создаёт вопроса (цены, время и прочие поля эстафет проверяются как раньше).
 """
+import re
 
 DECIDED = '2026-12-14'
 RESOLVED_BY = 'scope-policy-' + DECIDED
@@ -25,6 +32,10 @@ RETIRED_FIELDS = DOCUMENT_FIELDS | PRICE_LADDER_FIELDS
 KIDS_EXCLUDED_FIELDS = frozenset({'price_rub', 'slot_start', 'time_limit_min', 'km', 'course_binding',
                                   'course_addition'} | PRICE_LADDER_FIELDS)
 DOCUMENT_TASKS = False
+# Сверять ли эстафеты при сравнении состава площадки с каталогом.
+RELAY_COMPOSITION = False
+KIDS_NAME = re.compile(r'детск|для\s+детей|мальчик|девочк|юнош|девушк|\bkids\b', re.I)
+KIDS_MAX_KM = 1
 
 
 def is_kids(slot):
@@ -36,6 +47,49 @@ def adult(rows):
     if not KIDS_EXCLUDED_FIELDS:
         return list(rows)
     return [row for row in rows if not is_kids(row)]
+
+
+def likely_kids(row):
+    """Строка площадки — детский старт, даже без пометки audience: по названию или длине до 1 км.
+
+    Строка, привязанная к дистанции каталога, судится по этой дистанции (см. composition).
+    """
+    if is_kids(row):
+        return True
+    if not isinstance(row, dict) or row.get('catalog_id') is not None or row.get('audience') == 'adult':
+        return False
+    if KIDS_NAME.search(row.get('name') or ''):
+        return True
+    km = row.get('km')
+    return type(km) in (int, float) and 0 < km <= KIDS_MAX_KM
+
+
+def composition_slots(slots):
+    """Дистанции каталога для сверки состава: без детских и, по правилу, без эстафет."""
+    from work.course_data import is_relay_course
+    return [s for s in adult(slots) if RELAY_COMPOSITION or not is_relay_course(s)]
+
+
+def composition(rows, slots=None):
+    """Строки площадки для сверки состава: без детских (в том числе без пометки) и без эстафет.
+
+    Строка, привязанная к детской или эстафетной дистанции каталога, уходит вместе с ней;
+    привязанная к взрослой — остаётся.
+    """
+    if not KIDS_EXCLUDED_FIELDS:
+        return list(rows)
+    kept = {s.get('id') for s in composition_slots(slots)} if slots is not None else None
+    result = []
+    for row in rows:
+        bound = row.get('catalog_id') if isinstance(row, dict) else None
+        if bound is not None and kept is not None:
+            if bound in kept:
+                result.append(row)
+            continue
+        if likely_kids(row) or (not RELAY_COMPOSITION and row.get('relay')):
+            continue
+        result.append(row)
+    return result
 
 
 def field_out_of_scope(field, slot=None):
@@ -66,4 +120,4 @@ def legacy_scope():
     """Прежняя полная проверка — для тестов кода, который выключен правилом, но сохранён."""
     from unittest.mock import patch
     return patch.multiple(__name__, RETIRED_FIELDS=frozenset(), KIDS_EXCLUDED_FIELDS=frozenset(),
-                          PRICE_LADDER_FIELDS=frozenset(), DOCUMENT_TASKS=True)
+                          PRICE_LADDER_FIELDS=frozenset(), DOCUMENT_TASKS=True, RELAY_COMPOSITION=True)

@@ -11011,7 +11011,7 @@
   "ROSA RUN": {
     "description": "Трёхдневный фестиваль горного бега на курорте «Роза Хутор» в долине Мзымты. В первый день — короткий старт с набором больше километра высоты, во второй — карнавальный забег, в третий — три трейла разной сложности. Можно выбрать один старт или бежать несколько дней подряд.",
     "descriptionSource": "https://iron-star.com/event/rosa-run-2027",
-    "state": "planned",
+    "state": "open",
     "slots": [
       {
         "id": 1,
@@ -11028,7 +11028,10 @@
           "source": "official-commerce-150",
           "url": "https://iron-star.com/event/rosa-run-2027",
           "code": "ironstar:black"
-        }
+        },
+        "time": "08:30",
+        "limit": 540,
+        "price": 11000
       },
       {
         "id": 2,
@@ -11045,7 +11048,10 @@
           "source": "official-commerce-150",
           "url": "https://iron-star.com/event/rosa-run-2027",
           "code": "ironstar:carnival"
-        }
+        },
+        "time": "10:00",
+        "limit": 90,
+        "price": 2500
       },
       {
         "id": 3,
@@ -11062,7 +11068,10 @@
           "source": "official-commerce-150",
           "url": "https://iron-star.com/event/rosa-run-2027",
           "code": "ironstar:green"
-        }
+        },
+        "time": "09:30",
+        "limit": 120,
+        "price": 7000
       },
       {
         "id": 4,
@@ -11079,7 +11088,10 @@
           "source": "official-commerce-150",
           "url": "https://iron-star.com/event/rosa-run-2027",
           "code": "ironstar:peak"
-        }
+        },
+        "time": "14:00",
+        "limit": 180,
+        "price": 7000
       },
       {
         "id": 5,
@@ -11096,13 +11108,16 @@
           "source": "official-commerce-150",
           "url": "https://iron-star.com/event/rosa-run-2027",
           "code": "ironstar:red"
-        }
+        },
+        "time": "09:00",
+        "limit": 390,
+        "price": 9000
       }
     ],
     "registrationCheck": {
-      "on": "2026-12-09",
-      "state": "planned",
-      "url": "https://t.me/ironstar_official/10741"
+      "on": "2026-12-15",
+      "state": "open",
+      "url": "https://iron-star.com/event/rosa-run-2027"
     }
   },
   "MANSTAR Воронеж": {
