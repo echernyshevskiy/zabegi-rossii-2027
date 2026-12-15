@@ -4,6 +4,7 @@ from pathlib import Path
 from unittest import TestCase
 
 from pilot.check_sources import SOURCE_REGISTRY, configured_sources, load_baselines, make_field, parse_html_programme, parse_api_programme
+from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 from pilot.review_queue import update_queue
 from pilot.scope_policy import legacy_scope
 

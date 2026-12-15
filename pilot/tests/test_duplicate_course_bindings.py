@@ -13,6 +13,7 @@ from pilot.check_sources import (
     source_checks, invalidate_superseded_documents,
     myrace_inventory,
 )
+from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 from pilot.field_freshness import update_freshness
 from pilot.course_matching import catalogue_gaps
 from pilot.review_queue import service_time_reason, update_queue

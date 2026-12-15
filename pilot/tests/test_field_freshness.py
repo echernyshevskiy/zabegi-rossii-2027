@@ -2,6 +2,7 @@ import unittest
 from datetime import date
 
 from pilot.check_sources import configured_sources, load_baselines, make_field
+from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 from pilot.field_freshness import confirmations, race_cells, render_freshness, update_freshness
 
 

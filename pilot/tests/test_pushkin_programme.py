@@ -3,6 +3,7 @@ from unittest import TestCase
 
 from pilot.autopilot import normalize
 from pilot.check_sources import SOURCE_REGISTRY, configured_sources, load_baselines, make_field, parse_html_programme
+from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 
 CHECKED = '2026-12-12T12:00:00+03:00'
 SERVICE = '2027-09-05 08:00'

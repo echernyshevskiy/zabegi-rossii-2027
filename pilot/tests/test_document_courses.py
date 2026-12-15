@@ -5,6 +5,7 @@ from pathlib import Path
 from unittest import TestCase
 from pilot.tests.course_baseline import before_approved_facts
 from pilot.check_sources import load_baselines
+from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 from pilot.document_schedule import profiles,extract_schedule,signature
 from pilot.document_courses import minutes
 from pilot.review_queue import update_queue

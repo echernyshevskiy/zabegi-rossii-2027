@@ -5,6 +5,7 @@ import json,unittest
 from pathlib import Path
 from unittest.mock import patch
 from pilot.check_sources import load_baselines,configured_sources,check_source
+from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 from pilot.commercial import config,parse_rr_fresh,parse_myrace,parse_golden,rr_prices,matrix,price_fields
 from pilot import tier_monitor as health
 from pilot.autopilot import normalize

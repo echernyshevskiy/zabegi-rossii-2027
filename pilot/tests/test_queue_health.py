@@ -120,6 +120,7 @@ class DocumentIdentityTests(unittest.TestCase):
     def test_three_reviewed_names_confirm_only_identity_and_year_and_do_not_approve_facts(self):
         from pilot.document_monitor import aliases_for,validate
         from pilot.check_sources import load_baselines
+        from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
         root=Path(__file__).parents[1]/'tests/fixtures/stage5-document-identities.json'
         fixture=json.loads(root.read_text(encoding='utf-8'))
         baselines=load_baselines();races={str(r['id']):dict(r,name=n) for n,r in baselines.items()}

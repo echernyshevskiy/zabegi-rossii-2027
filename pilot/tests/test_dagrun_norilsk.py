@@ -11,6 +11,7 @@ from zipfile import ZipFile
 from bs4 import BeautifulSoup
 from pilot.check_sources import (SOURCE_REGISTRY,load_baselines,configured_sources,make_field,
     myrace_prices,myrace_inventory,SourceError,parse_russiarunning_api)
+from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 from pilot.document_schedule import profiles,extract_schedule
 from pilot.document_monitor import update
 from pilot.review_queue import update_queue

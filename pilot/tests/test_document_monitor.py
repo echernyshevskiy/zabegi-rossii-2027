@@ -41,6 +41,7 @@ class DocumentControls(TestCase):
 
     def test_real_regulation_text_corpus(self):
         from pilot.check_sources import load_baselines
+        from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
         from pilot.document_monitor import aliases_for
         baselines=load_baselines()
         byid={r['id']:dict(r,name=name) for name,r in baselines.items()}
@@ -367,6 +368,7 @@ class DocumentControls(TestCase):
 
     def test_replacement_registry_has_event_scoped_proof_sources_and_pinned_editions(self):
         from pilot.check_sources import SOURCE_REGISTRY,configured_sources,load_baselines
+        from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
         baselines=load_baselines();sources={s.key:s for s in configured_sources(baselines)}
         for rid,rules in SOURCE_REGISTRY['document_replacements'].items():
             for rule in rules:
@@ -554,6 +556,7 @@ class DocumentControls(TestCase):
 
     def test_reviewed_christmas_document_has_scoped_identity_not_a_series_wide_alias(self):
         from pilot.check_sources import SOURCE_REGISTRY,load_baselines
+        from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
         from pilot.document_monitor import aliases_for
         spec=SOURCE_REGISTRY['document_identity']['155'];self.assertNotIn('aliases',spec)
         self.assertEqual(len(spec['documents']),1);rule=spec['documents'][0]

@@ -6,6 +6,7 @@ from unittest.mock import patch
 
 from pilot import course_additions as additions, owner_decisions as owner, daily_digest as daily
 from pilot.check_sources import SOURCE_REGISTRY, configured_sources, load_baselines, make_field, parse_reviewed_regulation
+from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 from pilot.review_queue import update_queue
 from pilot.validate_draft_courses import changed_fields, validate
 

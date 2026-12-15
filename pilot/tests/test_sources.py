@@ -12,6 +12,7 @@ from pilot.check_sources import (
     parse_grut_rules, parse_heroleague, parse_kazan, parse_marathonec, parse_myrace, parse_myrace_index, parse_russiarunning,
     parse_russiarunning_api, parse_runningcommunity, parse_wildtrail, run, source_checks,
 )
+from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 
 
 GRUT_PAGE = '<div id="about"><div class="story-text"><div class="story-left"><h2>{date}</h2></div>' \
@@ -239,7 +240,8 @@ class SourceChecks(unittest.TestCase):
             (fixtures / 'grut.source').write_text(
                 GRUT_PAGE.format(date='23–25 июля 2027', registration='Регистрация открыта'), encoding='utf-8')
             report = run(fixtures)
-        source_count = len(configured_sources(self.baselines))
+        from pilot.check_sources import load_baselines as live_baselines  # run() читает живой каталог
+        source_count = len(configured_sources(live_baselines()))
         self.assertEqual(report['failed'], source_count - 1)
         self.assertEqual(report['decisions'], {'unchanged': 1, 'candidate': 1})
         self.assertIn('empty response', report['sources'][0]['error'])

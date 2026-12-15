@@ -5,6 +5,7 @@ import json
 from unittest import TestCase
 
 from pilot.check_sources import SOURCE_REGISTRY, configured_sources, load_baselines, make_field, parse_tariff_schedule
+from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 from pilot.catalog_patch import apply_field, propose_approved
 from pilot.prepare_draft import draft_id, price_observations, propose_prices
 from pilot.review_commands import apply_comment

@@ -95,6 +95,7 @@ class DraftChecks(unittest.TestCase):
 
     def test_first_price_needs_editorial_approval_and_fresh_matching_value(self):
         from pilot.check_sources import load_baselines
+        from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
         from pilot.review_queue import update_queue
         baselines = load_baselines()
         baselines[MYRACE.race]['prices'][5.8] = None

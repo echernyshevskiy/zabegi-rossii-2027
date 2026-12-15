@@ -9,6 +9,7 @@ from pilot import autopilot, validate_draft_courses, validate_draft_prices, vali
 from pilot.auto_apply_live import load_state, prepare
 from pilot.autopilot_validation import confirms
 from pilot.check_sources import SOURCE_REGISTRY, load_baselines
+from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 from pilot.proposal_validation import write_executor
 from pilot.scope_policy import legacy_scope
 

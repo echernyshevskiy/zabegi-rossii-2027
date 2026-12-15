@@ -4,6 +4,7 @@ from unittest import TestCase
 
 from pilot.autopilot import normalize
 from pilot.check_sources import SOURCE_REGISTRY, configured_sources, load_baselines, make_field
+from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 from pilot.validate_draft_courses import changed_fields, service_hour, validate
 
 DAY = '2026-12-12'

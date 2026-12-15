@@ -7,6 +7,7 @@ from pathlib import Path
 from unittest import TestCase
 
 from pilot.check_sources import load_baselines
+from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 from pilot.document_schedule import extract_schedule, profiles, signature
 from pilot.review_commands import apply_comment
 from pilot.review_queue import update_queue

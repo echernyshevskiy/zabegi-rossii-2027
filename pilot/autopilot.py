@@ -121,6 +121,7 @@ def normalize(report,races,registry,documents=None,*,include_confirmed=False):
             group=groups.setdefault(key,dict(policy_version=2,race=result['race'],race_id=race['id'],field=field,
                 start=race['dates'][0],end=race['dates'][1],slot_id=sid,binding_verified=slot is not None,
                 subject=f.get('subject','event'),old=old,evidence=[]))
+            if field=='slot_start' and slot:group['slot_day']=slot.get('date',race['dates'][0])
             group['evidence'].append(proof)
             from pilot.scope_policy import PRICE_LADDER_FIELDS
             if 'tariff_schedule' not in PRICE_LADDER_FIELDS and field=='price_rub' and sid is not None and rank in (1,2) and (f.get('valid_from') or f.get('valid_through')):
@@ -223,6 +224,9 @@ def reason(change,*,day,blocked):
         try:
             stamp=datetime.strptime(new,'%Y-%m-%d %H:%M')
             if not change['start']<=stamp.date().isoformat()<=change['end']:return 'Время вне программы'
+            # День дистанции входит в её привязку (course_bindings): перенос на другой день программы
+            # меняет, какую дистанцию узнаёт сборщик, поэтому только через проверку (15.12.2026, Пермь).
+            if change.get('slot_day') and stamp.date().isoformat()!=change['slot_day']:return 'Смена дня дистанции — через проверку'
         except (ValueError,TypeError):return 'Неверное время'
     if field=='date_range':
         try:

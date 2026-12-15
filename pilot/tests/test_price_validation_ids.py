@@ -2,6 +2,7 @@
 from copy import deepcopy
 from unittest import TestCase
 from pilot.check_sources import load_baselines,configured_sources
+from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 from pilot.validate_draft_prices import changed_prices,validate,validate_price_dates
 
 

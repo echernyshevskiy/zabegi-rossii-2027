@@ -11,6 +11,7 @@ from pilot import autopilot
 from pilot.auto_apply import digest
 from pilot.autopilot_data import patch as patch_data
 from pilot.check_sources import Source,make_field,load_baselines
+from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 from pilot.document_facts import extract
 from pilot.document_monitor import update
 from pilot.scope_policy import legacy_scope

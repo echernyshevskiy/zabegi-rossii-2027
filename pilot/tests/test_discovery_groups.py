@@ -2,6 +2,7 @@ from copy import deepcopy
 from unittest import TestCase
 
 from pilot.check_sources import load_baselines, make_field
+from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 from pilot.review_queue import classified_discoveries, update_queue
 
 

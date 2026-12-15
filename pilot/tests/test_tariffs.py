@@ -2,6 +2,7 @@ import unittest
 from datetime import date
 
 from pilot.check_sources import SOURCE_REGISTRY, SourceError, load_baselines, parse_tariff_schedule
+from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 from pilot.prepare_draft import tariff_allows_price
 
 

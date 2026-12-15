@@ -5,6 +5,7 @@ from pathlib import Path
 import unittest
 
 from pilot.check_sources import COURSE_REVIEWS, SOURCE_REGISTRY, inventory_field, inventory_fields, load_baselines, parse_russiarunning_api
+from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 from pilot.course_matching import apply_reviews, catalogue_gaps, compare
 from work.course_data import catalog_distances
 
