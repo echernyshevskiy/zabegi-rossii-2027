@@ -443,6 +443,7 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 .race-lottery { margin: 6px 0 0; font-size: .875rem; }
 .race-cancelled { display: block; margin-top: 4px; color: var(--ink); font-size: .75rem; font-weight: 650; }
 .race-format { font-size: .85rem; }
+.race-distance-unknown { color: var(--muted); }
 .cell-date { font-size: .86rem; font-weight: 650; }
 .date-part { white-space: nowrap; }
 .cell-place, .cell-distance { font-size: .85rem; line-height: 1.38; }

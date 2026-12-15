@@ -895,7 +895,7 @@ function raceRow(race) {
     range.append(make('span',{class:'sr-only'},'Диапазон дистанций '),
       race.detail.distanceRangeKm.map(value=>nf.format(value)).join('–')+'\u00a0км');
     km.append(range);
-  }
+  } else km.append(make('span',{class:'race-format race-distance-unknown'},'Дистанция не объявлена'));  // решение владельца 15.12.2026
   const detail=make('div',{class:'race-detail',id:detailId});
   detail.hidden=!opened.has(race.id);
   detail.append(racePlanning(race,options));
