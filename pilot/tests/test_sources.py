@@ -465,9 +465,15 @@ class SourceChecks(unittest.TestCase):
 
         unknown = observations(dict(relay, distance=0))
         self.assertFalse(any(field.get('slot_code') == 'relay' for field in unknown))
+        # С 15.12 эстафета, которую не удалось сопоставить, не делает состав неполным (scope_policy).
+        self.assertEqual(unknown[-1]['field'], 'registration')
+        self.assertNotEqual(unknown[-1]['decision'], 'review')
+        self.assertTrue(any(field.get('slot_code') == 'solo' for field in unknown))
+        from pilot.scope_policy import legacy_scope
+        with legacy_scope():
+            unknown = observations(dict(relay, distance=0))
         self.assertEqual(unknown[-1]['decision'], 'review')
         self.assertIn('12 (эстафета)', unknown[-1]['evidence'])
-        self.assertTrue(any(field.get('slot_code') == 'solo' for field in unknown))
 
     def test_retry_is_limited_to_transient_errors(self):
         source = SOURCES[0]

@@ -107,14 +107,15 @@ def update_inventory(report,baselines,previous,decisions):
             records = bind_inventory(dict(observed=records), admission, admitted=True)['observed']
             comparison_reference = bind_inventory(dict(observed=reference), admission, admitted=True)['observed']
         records=bind_inventory(dict(observed=records),race)['observed']
-        from pilot.scope_policy import adult
+        from pilot.scope_policy import adult,composition,composition_slots
         gap_records=catalogue_options(records) if key.startswith(('russiarunning-', 'new-race-')) and scope=='running_courses' else records
         # Детские старты не сверяются: их появление, исчезновение и пробелы не создают вопросов.
-        gap=catalogue_gaps(adult(gap_records),dict(race,slots=adult(race['slots'])),scope,rows[0].get('tracked_ids',[]))
+        # С 15.12 — и детские без пометки (название, до 1 км), и эстафеты: см. pilot/scope_policy.py.
+        gap=catalogue_gaps(composition(gap_records,race['slots']),dict(race,slots=composition_slots(race['slots'])),scope,rows[0].get('tracked_ids',[]))
         signature=fingerprint([{k:s.get(k) for k in ('id','name','km','date','audience','disciplineCode')} for s in race['slots']])
         if original and original.get('dismissed_catalog')==signature and original.get('dismissed_source')==fingerprint(records):
             gap={}
-        changes=compare(adult(compare_reviewed_reference(comparison_reference, records)), adult(records))
+        changes=compare(composition(compare_reviewed_reference(comparison_reference, records),race['slots']), composition(records,race['slots']))
         if gap:changes['catalogue_gaps']=gap
         confirmed = deepcopy(changes) if accepted_measurements(changes,reference,records,race,decisions) else None
         if confirmed:

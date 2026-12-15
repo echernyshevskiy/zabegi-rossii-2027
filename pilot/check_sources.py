@@ -643,6 +643,10 @@ def russiarunning_slots(payload, dates, course_map=None):
 
 def russiarunning_lineup_change(slots, known_slots, catalog_distances):
     detailed = {slot['km'] for slot in known_slots}
+    from pilot import scope_policy
+    if not scope_policy.RELAY_COMPOSITION:
+        # Эстафета, которой нет среди слотов площадки, не делает состав «неполным» (15.12.2026).
+        known_slots = [slot for slot in known_slots if not is_relay_course(slot)]
     known = Counter((slot['km'], is_relay_course(slot)) for slot in known_slots)
     known.update((km, False) for km in catalog_distances if km not in detailed)
     missing = known - Counter((km, is_relay_course(row)) for row, _, km in slots)
