@@ -1,6 +1,6 @@
 # Как пользоваться общими отметками
 
-Календарь: [Забеги России 2027](https://echernyshevskiy.github.io/zabegi-rossii-2027/).
+Календарь: [Старты 2027](https://echernyshevskiy.github.io/zabegi-rossii-2027/).
 
 ## Как вступить
 
