@@ -20024,6 +20024,32 @@
       "on": "2026-12-16",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda"
+      },
+      "missing:4": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 4,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda"
+      }
     }
   }
 }
