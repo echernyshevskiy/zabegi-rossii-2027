@@ -122,32 +122,48 @@ function setupTeamSupportPoints() {
     if (!book || book.getId() !== config.bookId) throw Error('Откройте рабочую таблицу календаря.');
     const catalog = teamCatalog_(config, Date.now(), true);
     if (!catalog) throw Error('Каталог сейчас недоступен. Прежние списки и точки сохранены. Повторите позже.');
-    const name = 'Каталог для точек', headers = ['Старты — выбор для столбца A', 'Дистанции — выбор для столбца B'];
-    const list = book.getSheetByName(name) || book.insertSheet(name);
-    if (list.getLastRow() && JSON.stringify(list.getRange(1, 1, 1, 2).getValues()[0]) !== JSON.stringify(headers)) throw Error('Проверьте заголовки листа «Каталог для точек». Данные не изменены.');
-    const starts = [], distances = [];
-    for (const race of catalog.races) {
-      starts.push(race.id + ' · ' + race.name.replace(/[\r\n]/g, ' '));
-      for (const distance of race.distances) distances.push(race.id + ' / ' + distance.id + ' · ' + race.name.replace(/[\r\n]/g, ' ') + ' · ' + distance.name.replace(/[\r\n]/g, ' '));
-    }
-    const length = Math.max(starts.length, distances.length, list.getLastRow() - 1, 1);
-    teamEnsureRows_(list, length + 1);
-    list.getRange(1, 1, 1, 2).setValues([headers]).setFontWeight('bold');list.setFrozenRows(1);
-    list.getRange(2, 1, length, 2).setValues(Array.from({ length }, (_, i) => [starts[i] || '', distances[i] || '']));
-    const description = 'Забеги: каталог для выбора точек';
-    const protection = list.getProtections(SpreadsheetApp.ProtectionType.SHEET).find(p => p.getDescription() === description) || list.protect().setDescription(description);
-    protection.setWarningOnly(true);protection.setUnprotectedRanges([]);
-    const points = teamSheet_(book, 'points'), count = points.getMaxRows() - 1;
-    // Старые числовые номера остаются допустимыми; новые строки удобнее выбирать по названию.
-    points.getRange(2, 1, count, 1).setDataValidation(SpreadsheetApp.newDataValidation()
-      .requireValueInRange(list.getRange(2, 1, starts.length, 1), true).setAllowInvalid(true).build());
-    if (distances.length) points.getRange(2, 2, count, 1).setDataValidation(SpreadsheetApp.newDataValidation()
-      .requireValueInRange(list.getRange(2, 2, distances.length, 1), true).setAllowInvalid(true).build());
-    points.getRange(2, 7, count, 1).setDataValidation(SpreadsheetApp.newDataValidation()
-      .requireValueInList(['да', 'нет'], true).setAllowInvalid(false).build());
-    teamInvalidate_();SpreadsheetApp.flush();
-    return 'Списки точек поддержки обновлены. Пустая дистанция — точка для всего забега.';
+    teamWriteSupportLists_(book, catalog);teamSupportTrigger_();
+    return 'Списки точек поддержки обновлены и дальше обновляются сами каждое утро. Пустая дистанция — точка для всего забега.';
   });
+}
+// Ежедневный запуск: новые старты сайта попадают в списки без кнопки. Каталог недоступен —
+// прежние списки остаются, следующая попытка завтра; ошибка не шлёт владельцу письмо каждый день.
+function refreshTeamSupportPointsDaily() {
+  return teamLocked_(function () {
+    const config = teamConfig_(), catalog = teamCatalog_(config, Date.now(), true);
+    if (catalog) teamWriteSupportLists_(teamBook_(config), catalog);
+  });
+}
+function teamSupportTrigger_() {
+  const triggers = ScriptApp.getProjectTriggers().filter(t => t.getHandlerFunction() === 'refreshTeamSupportPointsDaily');
+  if (!triggers.length) ScriptApp.newTrigger('refreshTeamSupportPointsDaily').timeBased().atHour(6).everyDays(1).inTimezone('Europe/Moscow').create();
+  for (const duplicate of triggers.slice(1)) ScriptApp.deleteTrigger(duplicate);
+}
+function teamWriteSupportLists_(book, catalog) {
+  const name = 'Каталог для точек', headers = ['Старты — выбор для столбца A', 'Дистанции — выбор для столбца B'];
+  const list = book.getSheetByName(name) || book.insertSheet(name);
+  if (list.getLastRow() && JSON.stringify(list.getRange(1, 1, 1, 2).getValues()[0]) !== JSON.stringify(headers)) throw Error('Проверьте заголовки листа «Каталог для точек». Данные не изменены.');
+  const starts = [], distances = [];
+  for (const race of catalog.races) {
+    starts.push(race.id + ' · ' + race.name.replace(/[\r\n]/g, ' '));
+    for (const distance of race.distances) distances.push(race.id + ' / ' + distance.id + ' · ' + race.name.replace(/[\r\n]/g, ' ') + ' · ' + distance.name.replace(/[\r\n]/g, ' '));
+  }
+  const length = Math.max(starts.length, distances.length, list.getLastRow() - 1, 1);
+  teamEnsureRows_(list, length + 1);
+  list.getRange(1, 1, 1, 2).setValues([headers]).setFontWeight('bold');list.setFrozenRows(1);
+  list.getRange(2, 1, length, 2).setValues(Array.from({ length }, (_, i) => [starts[i] || '', distances[i] || '']));
+  const description = 'Забеги: каталог для выбора точек';
+  const protection = list.getProtections(SpreadsheetApp.ProtectionType.SHEET).find(p => p.getDescription() === description) || list.protect().setDescription(description);
+  protection.setWarningOnly(true);protection.setUnprotectedRanges([]);
+  const points = teamSheet_(book, 'points'), count = points.getMaxRows() - 1;
+  // Старые числовые номера остаются допустимыми; новые строки удобнее выбирать по названию.
+  points.getRange(2, 1, count, 1).setDataValidation(SpreadsheetApp.newDataValidation()
+    .requireValueInRange(list.getRange(2, 1, starts.length, 1), true).setAllowInvalid(true).build());
+  if (distances.length) points.getRange(2, 2, count, 1).setDataValidation(SpreadsheetApp.newDataValidation()
+    .requireValueInRange(list.getRange(2, 2, distances.length, 1), true).setAllowInvalid(true).build());
+  points.getRange(2, 7, count, 1).setDataValidation(SpreadsheetApp.newDataValidation()
+    .requireValueInList(['да', 'нет'], true).setAllowInvalid(false).build());
+  teamInvalidate_();SpreadsheetApp.flush();
 }
 function issueTeamLink() {
   // Получить UI ДО изменения ключа. При запуске из неподходящего контекста доступ не теряется.
