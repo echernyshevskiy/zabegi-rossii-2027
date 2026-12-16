@@ -2939,6 +2939,81 @@
           ]
         }
       ]
+    },
+    "254": {
+      "provider": "reviewed_abroad",
+      "reviewed_on": "2026-12-16",
+      "row": "254|09-04||W-JOR|30.3222|35.4518|T|C|Пустынный марафон в Петре|Петра|||Участие — только с турпакетом организатора.|https://petra-desert-marathon.com/|https://petra-desert-marathon.com/",
+      "detail": {
+        "state": "open",
+        "originalName": "Petra Desert Marathon",
+        "utcOffset": "+03:00",
+        "regUrl": "https://petra-desert-marathon.com/registration",
+        "slots": [
+          {
+            "km": 42.195,
+            "date": "2027-09-04",
+            "time": "06:30",
+            "id": 1,
+            "legacyKeys": [
+              [
+                42.195,
+                ""
+              ]
+            ],
+            "limit": 420
+          },
+          {
+            "km": 25,
+            "date": "2027-09-04",
+            "time": "06:30",
+            "id": 2,
+            "legacyKeys": [
+              [
+                25,
+                ""
+              ]
+            ],
+            "limit": 420
+          }
+        ],
+        "description": "Старт — в древнем городе Петра: трасса проходит мимо высеченных в скалах гробниц и храмов и уходит в пустыню с затяжными подъёмами. Покрытие — грунтовые и асфальтовые дороги, песок. Участвовать можно только с турпакетом организатора, отдельного стартового взноса нет.",
+        "descriptionSource": "https://petra-desert-marathon.com/"
+      },
+      "distance_ids": [
+        1,
+        2
+      ],
+      "url": "https://petra-desert-marathon.com/",
+      "date_fragment": "Petra Desert Marathon 04 September 2027",
+      "pages": [
+        {
+          "url": "https://petra-desert-marathon.com/",
+          "fragments": [
+            "Petra Desert Marathon 04 September 2027",
+            "42.2k / 25k Petra, Jordan",
+            "Starting in the heart of the ancient city of Petra",
+            "past rock-carved tombs and temples",
+            "terrain of the Jordanian desert, with challenging climbs"
+          ]
+        },
+        {
+          "url": "https://petra-desert-marathon.com/race",
+          "fragments": [
+            "The Petra Desert Marathon kicks off at 06.30, and all distances have 7 hours to finish the race.",
+            "Full marathon - 42.195km/26.2 mi",
+            "Ultra Half marathon - 25 kilometres/15.5 mi",
+            "Gravel roads, paved roads, sand."
+          ]
+        },
+        {
+          "url": "https://petra-desert-marathon.com/registration",
+          "fragments": [
+            "REGISTRATION FOR 2027 IS OPEN",
+            "all international runners must sign up for the tour package"
+          ]
+        }
+      ]
     }
   }
 }
