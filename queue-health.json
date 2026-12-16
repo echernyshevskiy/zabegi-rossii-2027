@@ -838,7 +838,7 @@
     },
     "2026-12-16": {
       "day": "2026-12-16",
-      "checked_at": "2026-12-16T08:07:21.508617+00:00",
+      "checked_at": "2026-12-16T12:27:20.734208+00:00",
       "pending": 20,
       "ready": 0,
       "executor": 20,
@@ -848,27 +848,27 @@
       "complete": false,
       "source_errors": 8,
       "sources": {
-        "russiarunning-commerce-107": 5,
-        "russiarunning-9": 1,
-        "regulation-9": 1,
-        "russiarunning-commerce-252": 1,
-        "toplist-139": 1,
-        "new-race-179": 1,
-        "russiarunning-commerce-253": 1,
-        "russiarunning-commerce-3": 1,
-        "regulation-107": 5,
-        "russiarunning-commerce-169": 1,
-        "regulation-3": 1,
         "russiarunning-commerce-177": 1,
-        "russiarunning-107": 5,
-        "new-race-173": 1,
-        "russiarunning-3": 1,
-        "toplist-134": 1,
-        "russiarunning-commerce-9": 1,
-        "new-race-171": 1,
+        "russiarunning-9": 1,
+        "russiarunning-commerce-3": 1,
+        "russiarunning-commerce-252": 1,
+        "regulation-9": 1,
+        "toplist-139": 1,
+        "russiarunning-commerce-169": 1,
         "russiarunning-commerce-176": 1,
         "russiarunning-commerce-174": 1,
+        "new-race-179": 1,
+        "russiarunning-107": 5,
+        "russiarunning-commerce-107": 5,
+        "new-race-173": 1,
+        "toplist-134": 1,
+        "regulation-3": 1,
+        "russiarunning-commerce-9": 1,
+        "russiarunning-3": 1,
         "myrace-87": 1,
+        "new-race-171": 1,
+        "russiarunning-commerce-253": 1,
+        "regulation-107": 5,
         "russiarunning-commerce-170": 1
       },
       "source_labels": {
@@ -897,9 +897,9 @@
       },
       "old_sources": {},
       "fields": {
-        "distances_km": 3,
         "slot_start": 7,
-        "course_changes": 10
+        "course_changes": 10,
+        "distances_km": 3
       }
     }
   }

@@ -1,6 +1,6 @@
 # Покрытие проверок по полям
 
-На 2026-12-16 (мск), стартов — **253**. Настройка разборщика не означает подтверждение данных.
+На 2026-12-16 (мск), стартов — **254**. Настройка разборщика не означает подтверждение данных.
 Свежими считаются подтверждения не старше 7 дней. Для дистанций показаны взрослые старты; время и цены учитывают все опубликованные варианты, включая детские. Неопубликованные значения остаются пробелами.
 Ручная проверка и сигнал регистрации не входят в автоматические подтверждения. «Файл прочитан» не означает проверку всех фактов положения. Изменённая редакция требует сверки. Учтённые редактором расхождения помечены отдельно и не означают новую открытую задачу. «Сопоставлено» означает, что площадка содержит известные дистанции; наличие новых дистанций эта проверка не исключает.
 
@@ -8,13 +8,13 @@
 
 | Поле | Настроено, стартов | Подтверждено | Частично | Сопоставлено | Давно | Расхождение / вопрос | Нет автоматики | Нет данных | Нет подтверждений | Файл прочитан |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Даты | 249/253 | 234 | 0 | 0 | 0 | 5 | 4 | 0 | 10 | 0 |
-| Дистанции взрослых | 193/253 | 130 | 0 | 0 | 0 | 15 | 60 | 3 | 45 | 0 |
-| Цены | 188/253 | 84 | 25 | 0 | 0 | 0 | 65 | 70 | 9 | 0 |
-| Регистрация | 192/253 | 173 | 0 | 0 | 0 | 0 | 61 | 17 | 2 | 0 |
-| Время старта | 108/253 | 69 | 5 | 0 | 0 | 17 | 145 | 15 | 2 | 0 |
-| Лимиты времени | 6/253 | 4 | 1 | 0 | 0 | 1 | 247 | 0 | 0 | 0 |
-| Положение | 31/253 | 27 | 0 | 0 | 0 | 3 | 222 | 0 | 0 | 1 |
+| Даты | 250/254 | 235 | 0 | 0 | 0 | 5 | 4 | 0 | 10 | 0 |
+| Дистанции взрослых | 193/254 | 130 | 0 | 0 | 0 | 15 | 61 | 3 | 45 | 0 |
+| Цены | 188/254 | 84 | 25 | 0 | 0 | 0 | 66 | 70 | 9 | 0 |
+| Регистрация | 192/254 | 173 | 0 | 0 | 0 | 0 | 62 | 17 | 2 | 0 |
+| Время старта | 108/254 | 69 | 5 | 0 | 0 | 17 | 146 | 15 | 2 | 0 |
+| Лимиты времени | 6/254 | 4 | 1 | 0 | 0 | 1 | 248 | 0 | 0 | 0 |
+| Положение | 31/254 | 27 | 0 | 0 | 0 | 3 | 223 | 0 | 0 | 1 |
 
 Числа в статусах — количество стартов. В ячейках ниже указаны доли по отдельным значениям. Если состав дистанций неизвестен, учитывается один пробел без предположения о числе дистанций.
 
@@ -22,13 +22,13 @@
 
 | Поле | В базе полностью, стартов | Частично | Нет значений | Свежих значений / всего | Нет автоматического подтверждения |
 |---|---:|---:|---:|---:|---:|
-| Даты | 253 | 0 | 0 | 236/253 | 17 |
-| Дистанции взрослых | 243 | 0 | 10 | 435/795 | 360 |
-| Цены | 108 | 24 | 121 | 441/896 | 455 |
-| Регистрация | 199 | 0 | 54 | 173/253 | 80 |
-| Время старта | 136 | 16 | 101 | 315/896 | 581 |
-| Лимиты времени | 27 | 27 | 199 | 20/896 | 876 |
-| Положение | 124 | 0 | 129 | 28/253 | 223 |
+| Даты | 254 | 0 | 0 | 237/254 | 17 |
+| Дистанции взрослых | 244 | 0 | 10 | 435/797 | 362 |
+| Цены | 108 | 24 | 122 | 441/898 | 457 |
+| Регистрация | 200 | 0 | 54 | 173/254 | 81 |
+| Время старта | 137 | 16 | 101 | 315/898 | 583 |
+| Лимиты времени | 28 | 27 | 199 | 20/898 | 878 |
+| Положение | 124 | 0 | 130 | 28/254 | 224 |
 
 ## По каждому забегу
 
@@ -246,6 +246,7 @@
 | 2027-09-04 · #239 · Медокский марафон | Подтверждено · 2026-12-16 · [announcement-239](https://www.marathondumedoc.com/) | Нет автоматики | Нет автоматики | Нет автоматики | Нет автоматики | Нет автоматики · нет значения в базе | Нет автоматики · нет значения в базе |
 | 2027-09-04 · #240 · Патагонский марафон | Подтверждено · 2026-12-16 · [announcement-240](https://www.patagonianinternationalmarathon.com/registration-2027) | Нет автоматики · свежие 0/5, в базе 5/5 | Нет автоматики · свежие 0/5, в базе 5/5 | Нет автоматики | Нет автоматики · свежие 0/5, в базе 4/5 | Нет автоматики · свежие 0/5, в базе 0/5 | Нет автоматики · нет значения в базе |
 | 2027-09-04 · #128 · Пермский марафон | Подтверждено · 2026-12-16 · [russiarunning-128](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Permskiymarafon2027) | Подтверждено · 2026-12-16 · свежие 5/5, в базе 5/5 · известные дистанции 5/5 · 2026-12-16 · состав отслеживается · 2026-12-16 · [russiarunning-128](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Permskiymarafon2027) [russiarunning-commerce-128](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Permskiymarafon2027) | Частично · 2026-12-16 · свежие 5/7, в базе 5/7 · [russiarunning-commerce-128](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Permskiymarafon2027) | Подтверждено · 2026-12-16 · [russiarunning-128](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Permskiymarafon2027) [russiarunning-commerce-128](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Permskiymarafon2027) | Частично · 2026-12-16 · свежие 2/7, в базе 2/7 · [russiarunning-128](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Permskiymarafon2027) | Нет автоматики · свежие 0/7, в базе 0/7 | Нет автоматики · ссылка есть |
+| 2027-09-04 · #254 · Пустынный марафон в Петре | Подтверждено · 2026-12-16 · [announcement-254](https://petra-desert-marathon.com/) | Нет автоматики · свежие 0/2, в базе 2/2 | Нет автоматики · свежие 0/2, в базе 0/2 | Нет автоматики | Нет автоматики · свежие 0/2, в базе 2/2 | Нет автоматики · свежие 0/2, в базе 2/2 | Нет автоматики · нет значения в базе |
 | 2027-09-05 · #56 · Петербургский марафон «Пушкин — Петербург» | Подтверждено · 2026-12-16 · [russiarunning-56](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=100yPeterburgskiyMarafonPushkinPeterburg) [programme-56](https://pushkin-run.ru/pushkin-spb-2027) | Подтверждено · 2026-12-16 · свежие 4/4, в базе 4/4 · известные дистанции 4/4 · 2026-12-16 · состав отслеживается · 2026-12-16 · [russiarunning-56](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=100yPeterburgskiyMarafonPushkinPeterburg) [russiarunning-commerce-56](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=100yPeterburgskiyMarafonPushkinPeterburg) | Частично · 2026-12-16 · свежие 4/5, в базе 4/5 · [russiarunning-commerce-56](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=100yPeterburgskiyMarafonPushkinPeterburg) | Подтверждено · 2026-12-16 · [russiarunning-56](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=100yPeterburgskiyMarafonPushkinPeterburg) [russiarunning-commerce-56](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=100yPeterburgskiyMarafonPushkinPeterburg) | Расхождение · 2026-12-16 · свежие 5/5, в базе 5/5 · [russiarunning-56](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=100yPeterburgskiyMarafonPushkinPeterburg) [regulation-56](https://reg.russiarunning.com/file/c51183f8-4c9c-4781-a930-d5bba137a5d4/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%202027.pdf/download) [programme-56](https://pushkin-run.ru/pushkin-spb-2027) | Нет автоматики · свежие 0/5, в базе 0/5 | Подтверждено · чтение 2026-12-16 · [regulation-56](https://reg.russiarunning.com/file/c51183f8-4c9c-4781-a930-d5bba137a5d4/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%9F%D1%83%D1%88%D0%BA%D0%B8%D0%BD-%D0%9F%D0%B5%D1%82%D0%B5%D1%80%D0%B1%D1%83%D1%80%D0%B3%202027.pdf/download) |
 | 2027-09-05 · #57 · Ярославский полумарафон «Золотое кольцо» | Подтверждено · 2026-12-16 · [russiarunning-57](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Yaroslavl_27) | Подтверждено · 2026-12-16 · свежие 4/4, в базе 4/4 · известные дистанции 4/4 · 2026-12-16 · состав отслеживается · 2026-12-16 · [russiarunning-57](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Yaroslavl_27) [russiarunning-commerce-57](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Yaroslavl_27) | Подтверждено · 2026-12-16 · свежие 4/4, в базе 4/4 · [russiarunning-commerce-57](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Yaroslavl_27) | Подтверждено · 2026-12-16 · вручную 2026-12-13 · [russiarunning-57](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Yaroslavl_27) [russiarunning-commerce-57](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Yaroslavl_27) | Нет данных · свежие 0/4, в базе 0/4 · [russiarunning-57](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Yaroslavl_27) | Нет автоматики · свежие 0/4, в базе 0/4 | Нет автоматики · ссылка есть |
 | 2027-09-07 · #192 · 125 районов-марафонов — Южное Тушино | Подтверждено · 2026-12-16 · [new-race-192](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOETUShINOMARAFON2027) | Подтверждено · 2026-12-16 · свежие 3/3, в базе 3/3 · известные дистанции 3/3 · 2026-12-16 · состав отслеживается · 2026-12-16 · [new-race-192](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOETUShINOMARAFON2027) [russiarunning-commerce-192](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOETUShINOMARAFON2027) | Нет данных · свежие 0/3, в базе 0/3 · [new-race-192](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOETUShINOMARAFON2027) [russiarunning-commerce-192](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOETUShINOMARAFON2027) | Подтверждено · 2026-12-16 · вручную 2026-12-11 · [new-race-192](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOETUShINOMARAFON2027) [russiarunning-commerce-192](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOETUShINOMARAFON2027) | Подтверждено · 2026-12-16 · свежие 3/3, в базе 3/3 · [new-race-192](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOETUShINOMARAFON2027) | Нет автоматики · свежие 0/3, в базе 0/3 | Нет автоматики · ссылка есть |

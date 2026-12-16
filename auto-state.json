@@ -272501,6 +272501,908 @@
       "files": {
         "work/race_details.json": "90d9a64a1667136cce3781f8b3568eec47ea2c9f98801487087549f7e29d2426",
         "work/races.txt": "86c224fade09e14d61807a605387b82ef4ce4f48cdf8610305938c31cd67c5d4"
+      },
+      "outcome": "merged",
+      "merge_sha": "027bcda16868601158a66723d308ca9e61fce0c1",
+      "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/325",
+      "merged_at": "2026-12-16T08:15:58Z"
+    },
+    "24842d6e82486ce76ab64817a7e101e5b2a92175085fefeeacbbc723fad31cc1": {
+      "base_sha": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31",
+      "changes": [
+        {
+          "source_card": {
+            "name": "Чарыш трейл 2027",
+            "dates": [
+              "2027-05-29",
+              "2027-05-29"
+            ],
+            "place": "Улица Гагарина, 4  ​с. Красный Партизан, Чарышский район, Алтайский край",
+            "organizer": "ИП Логинов Артем Максимович",
+            "distances_km": [],
+            "regulation_links": [
+              "https://reg.russiarunning.com/file/e19e48a0-d51f-4b47-9fec-008a0af43421/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A7%D0%B0%D1%80%D1%8B%D1%88%20%D1%82%D1%80%D0%B5%D0%B9%D0%BB%202027.docx/download"
+            ],
+            "provider": "russiarunning",
+            "source_url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+            "source_rank": 1,
+            "regUrl": "https://reg.russiarunning.com/event/Charyshtreyl2027",
+            "site": "https://reg.russiarunning.com/event/Charyshtreyl2027",
+            "kind": "T",
+            "slots": [
+              {
+                "code": "054bb11f-1c9c-4e54-9d2d-855575485376",
+                "km": 10,
+                "name": "M",
+                "date": "2027-05-29",
+                "audience": "adult",
+                "time": "08:00"
+              },
+              {
+                "code": "20884a9b-ad24-4e1d-b89c-4f3490e8f91c",
+                "km": 5,
+                "name": "S",
+                "date": "2027-05-29",
+                "audience": "adult",
+                "time": "08:00"
+              },
+              {
+                "code": "99608d34-6c35-4209-9f44-6b53541f009d",
+                "km": 30,
+                "name": "XL",
+                "date": "2027-05-29",
+                "audience": "adult",
+                "time": "08:00"
+              },
+              {
+                "code": "c928d5e1-0e11-4b8d-8907-42ba190adcc5",
+                "km": 20,
+                "name": "L",
+                "date": "2027-05-29",
+                "audience": "adult",
+                "time": "08:00"
+              }
+            ],
+            "state": "open"
+          },
+          "policy_version": 2,
+          "race": "Чарыш трейл",
+          "race_id": 255,
+          "slot_id": null,
+          "subject": "event",
+          "field": "race_addition",
+          "old": null,
+          "new": {
+            "row": "255|05-29||ALT|||T|C|Чарыш трейл|село Красный Партизан, Чарышский район||||https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027|https://reg.russiarunning.com/event/Charyshtreyl2027",
+            "detail": {
+              "slots": [
+                {
+                  "km": 10,
+                  "name": "M",
+                  "date": "2027-05-29",
+                  "time": "08:00",
+                  "id": 1,
+                  "legacyKeys": [
+                    [
+                      10,
+                      "M"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-255",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                    "code": "054bb11f-1c9c-4e54-9d2d-855575485376"
+                  },
+                  "label": "M · 10 км"
+                },
+                {
+                  "km": 5,
+                  "name": "S",
+                  "date": "2027-05-29",
+                  "time": "08:00",
+                  "id": 2,
+                  "legacyKeys": [
+                    [
+                      5,
+                      "S"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-255",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                    "code": "20884a9b-ad24-4e1d-b89c-4f3490e8f91c"
+                  },
+                  "label": "S · 5 км"
+                },
+                {
+                  "km": 30,
+                  "name": "XL",
+                  "date": "2027-05-29",
+                  "time": "08:00",
+                  "id": 3,
+                  "legacyKeys": [
+                    [
+                      30,
+                      "XL"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-255",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                    "code": "99608d34-6c35-4209-9f44-6b53541f009d"
+                  },
+                  "label": "XL · 30 км"
+                },
+                {
+                  "km": 20,
+                  "name": "L",
+                  "date": "2027-05-29",
+                  "time": "08:00",
+                  "id": 4,
+                  "legacyKeys": [
+                    [
+                      20,
+                      "L"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-255",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                    "code": "c928d5e1-0e11-4b8d-8907-42ba190adcc5"
+                  },
+                  "label": "L · 20 км"
+                }
+              ],
+              "state": "open",
+              "regUrl": "https://reg.russiarunning.com/event/Charyshtreyl2027",
+              "addedOn": "2026-12-16",
+              "newUntil": "2026-12-30",
+              "newRaceSource": {
+                "route": {
+                  "provider": "russiarunning",
+                  "code": "Charyshtreyl2027",
+                  "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                  "name": "Трейл «Чарыш-Трейл»",
+                  "place": "Красный Партизан · Алтайский край"
+                },
+                "card_digest": "89873a593dbf096924208117074e841b2e96d595822dd92a6b87e078f8d82c2e",
+                "rules_digest": "d82adc0d799a473cddca9cf949e9c7213e3254f1be5d04dc900a9a948b437cdb",
+                "owner": false,
+                "identity_version": 2
+              },
+              "useSlotDistances": true,
+              "regulationUrl": "https://reg.russiarunning.com/file/e19e48a0-d51f-4b47-9fec-008a0af43421/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A7%D0%B0%D1%80%D1%8B%D1%88%20%D1%82%D1%80%D0%B5%D0%B9%D0%BB%202027.docx/download",
+              "sourcePlace": "Улица Гагарина, 4  ​с. Красный Партизан, Чарышский район, Алтайский край",
+              "registrationCheck": {
+                "on": "2026-12-16",
+                "state": "open",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027"
+              }
+            },
+            "distance_ids": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "start": "2027-05-29",
+          "end": "2027-05-29",
+          "evidence": [
+            {
+              "source": "new-race-255",
+              "rank": 1,
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+              "checked_at": "2026-12-16T12:27:05.807416+00:00",
+              "value": {
+                "row": "255|05-29||ALT|||T|C|Чарыш трейл|село Красный Партизан, Чарышский район||||https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027|https://reg.russiarunning.com/event/Charyshtreyl2027",
+                "detail": {
+                  "slots": [
+                    {
+                      "km": 10,
+                      "name": "M",
+                      "date": "2027-05-29",
+                      "time": "08:00",
+                      "id": 1,
+                      "legacyKeys": [
+                        [
+                          10,
+                          "M"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-255",
+                        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                        "code": "054bb11f-1c9c-4e54-9d2d-855575485376"
+                      },
+                      "label": "M · 10 км"
+                    },
+                    {
+                      "km": 5,
+                      "name": "S",
+                      "date": "2027-05-29",
+                      "time": "08:00",
+                      "id": 2,
+                      "legacyKeys": [
+                        [
+                          5,
+                          "S"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-255",
+                        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                        "code": "20884a9b-ad24-4e1d-b89c-4f3490e8f91c"
+                      },
+                      "label": "S · 5 км"
+                    },
+                    {
+                      "km": 30,
+                      "name": "XL",
+                      "date": "2027-05-29",
+                      "time": "08:00",
+                      "id": 3,
+                      "legacyKeys": [
+                        [
+                          30,
+                          "XL"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-255",
+                        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                        "code": "99608d34-6c35-4209-9f44-6b53541f009d"
+                      },
+                      "label": "XL · 30 км"
+                    },
+                    {
+                      "km": 20,
+                      "name": "L",
+                      "date": "2027-05-29",
+                      "time": "08:00",
+                      "id": 4,
+                      "legacyKeys": [
+                        [
+                          20,
+                          "L"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-255",
+                        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                        "code": "c928d5e1-0e11-4b8d-8907-42ba190adcc5"
+                      },
+                      "label": "L · 20 км"
+                    }
+                  ],
+                  "state": "open",
+                  "regUrl": "https://reg.russiarunning.com/event/Charyshtreyl2027",
+                  "addedOn": "2026-12-16",
+                  "newUntil": "2026-12-30",
+                  "newRaceSource": {
+                    "route": {
+                      "provider": "russiarunning",
+                      "code": "Charyshtreyl2027",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                      "name": "Трейл «Чарыш-Трейл»",
+                      "place": "Красный Партизан · Алтайский край"
+                    },
+                    "card_digest": "89873a593dbf096924208117074e841b2e96d595822dd92a6b87e078f8d82c2e",
+                    "rules_digest": "d82adc0d799a473cddca9cf949e9c7213e3254f1be5d04dc900a9a948b437cdb",
+                    "owner": false,
+                    "identity_version": 2
+                  },
+                  "useSlotDistances": true,
+                  "regulationUrl": "https://reg.russiarunning.com/file/e19e48a0-d51f-4b47-9fec-008a0af43421/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A7%D0%B0%D1%80%D1%8B%D1%88%20%D1%82%D1%80%D0%B5%D0%B9%D0%BB%202027.docx/download",
+                  "sourcePlace": "Улица Гагарина, 4  ​с. Красный Партизан, Чарышский район, Алтайский край",
+                  "registrationCheck": {
+                    "on": "2026-12-16",
+                    "state": "open",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027"
+                  }
+                },
+                "distance_ids": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              "decision": "candidate"
+            }
+          ],
+          "selected": {
+            "source": "new-race-255",
+            "rank": 1,
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+            "checked_at": "2026-12-16T12:27:05.807416+00:00",
+            "value": {
+              "row": "255|05-29||ALT|||T|C|Чарыш трейл|село Красный Партизан, Чарышский район||||https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027|https://reg.russiarunning.com/event/Charyshtreyl2027",
+              "detail": {
+                "slots": [
+                  {
+                    "km": 10,
+                    "name": "M",
+                    "date": "2027-05-29",
+                    "time": "08:00",
+                    "id": 1,
+                    "legacyKeys": [
+                      [
+                        10,
+                        "M"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-255",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                      "code": "054bb11f-1c9c-4e54-9d2d-855575485376"
+                    },
+                    "label": "M · 10 км"
+                  },
+                  {
+                    "km": 5,
+                    "name": "S",
+                    "date": "2027-05-29",
+                    "time": "08:00",
+                    "id": 2,
+                    "legacyKeys": [
+                      [
+                        5,
+                        "S"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-255",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                      "code": "20884a9b-ad24-4e1d-b89c-4f3490e8f91c"
+                    },
+                    "label": "S · 5 км"
+                  },
+                  {
+                    "km": 30,
+                    "name": "XL",
+                    "date": "2027-05-29",
+                    "time": "08:00",
+                    "id": 3,
+                    "legacyKeys": [
+                      [
+                        30,
+                        "XL"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-255",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                      "code": "99608d34-6c35-4209-9f44-6b53541f009d"
+                    },
+                    "label": "XL · 30 км"
+                  },
+                  {
+                    "km": 20,
+                    "name": "L",
+                    "date": "2027-05-29",
+                    "time": "08:00",
+                    "id": 4,
+                    "legacyKeys": [
+                      [
+                        20,
+                        "L"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-255",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                      "code": "c928d5e1-0e11-4b8d-8907-42ba190adcc5"
+                    },
+                    "label": "L · 20 км"
+                  }
+                ],
+                "state": "open",
+                "regUrl": "https://reg.russiarunning.com/event/Charyshtreyl2027",
+                "addedOn": "2026-12-16",
+                "newUntil": "2026-12-30",
+                "newRaceSource": {
+                  "route": {
+                    "provider": "russiarunning",
+                    "code": "Charyshtreyl2027",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                    "name": "Трейл «Чарыш-Трейл»",
+                    "place": "Красный Партизан · Алтайский край"
+                  },
+                  "card_digest": "89873a593dbf096924208117074e841b2e96d595822dd92a6b87e078f8d82c2e",
+                  "rules_digest": "d82adc0d799a473cddca9cf949e9c7213e3254f1be5d04dc900a9a948b437cdb",
+                  "owner": false,
+                  "identity_version": 2
+                },
+                "useSlotDistances": true,
+                "regulationUrl": "https://reg.russiarunning.com/file/e19e48a0-d51f-4b47-9fec-008a0af43421/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A7%D0%B0%D1%80%D1%8B%D1%88%20%D1%82%D1%80%D0%B5%D0%B9%D0%BB%202027.docx/download",
+                "sourcePlace": "Улица Гагарина, 4  ​с. Красный Партизан, Чарышский район, Алтайский край",
+                "registrationCheck": {
+                  "on": "2026-12-16",
+                  "state": "open",
+                  "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027"
+                }
+              },
+              "distance_ids": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "decision": "candidate"
+          },
+          "tier_a": false
+        },
+        {
+          "source_card": {
+            "name": "Фестиваль бега \"Южный ветер\"- V Открытый чемпионат г. Ростова-на-Дону по марафону",
+            "dates": [
+              "2027-06-13",
+              "2027-06-13"
+            ],
+            "place": "Ростов-на-Дону",
+            "organizer": "Техно-Инновация",
+            "distances_km": [],
+            "regulation_links": [],
+            "provider": "racetime",
+            "source_url": "https://racetime.online/ti/SouthwindRun2027",
+            "source_rank": 1,
+            "regUrl": "https://racetime.online/ti/SouthwindRun2027",
+            "site": "https://racetime.online/ti/SouthwindRun2027",
+            "kind": "U",
+            "slots": [
+              {
+                "code": "distance:0.5",
+                "km": 0.5,
+                "name": "Детский старт 500 м несоревновательный (до 10 лет)",
+                "date": "2027-06-13",
+                "audience": "kids"
+              },
+              {
+                "code": "distance:1.0",
+                "km": 1.0,
+                "name": "Детский старт 1000 м ( до 13 лет)",
+                "date": "2027-06-13",
+                "audience": "kids"
+              },
+              {
+                "code": "distance:12.12",
+                "km": 12.12,
+                "name": "12120 м",
+                "date": "2027-06-13",
+                "audience": "adult"
+              },
+              {
+                "code": "distance:24.24",
+                "km": 24.24,
+                "name": "24240 м",
+                "date": "2027-06-13",
+                "audience": "adult"
+              },
+              {
+                "code": "distance:6.06",
+                "km": 6.06,
+                "name": "6060 м",
+                "date": "2027-06-13",
+                "audience": "adult"
+              }
+            ],
+            "state": "open"
+          },
+          "policy_version": 2,
+          "race": "Фестиваль бега «Южный ветер»- V Открытый чемпионат г. Ростова-на-Дону по марафону",
+          "race_id": 256,
+          "slot_id": null,
+          "subject": "event",
+          "field": "race_addition",
+          "old": null,
+          "new": {
+            "row": "256|06-13||ROS|||U|C|Фестиваль бега «Южный ветер»- V Открытый чемпионат г. Ростова-на-Дону по марафону|Ростов-на-Дону|Техно-Инновация|||https://racetime.online/ti/SouthwindRun2027|https://racetime.online/ti/SouthwindRun2027",
+            "detail": {
+              "slots": [
+                {
+                  "km": 0.5,
+                  "name": "Детский старт 500 м несоревновательный (до 10 лет)",
+                  "date": "2027-06-13",
+                  "id": 1,
+                  "legacyKeys": [
+                    [
+                      0.5,
+                      "Детский старт 500 м несоревновательный (до 10 лет)"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-256",
+                    "url": "https://racetime.online/ti/SouthwindRun2027",
+                    "code": "distance:0.5"
+                  },
+                  "audience": "kids",
+                  "label": "Детский старт 500 м несоревновательный",
+                  "maxAge": 10
+                },
+                {
+                  "km": 1.0,
+                  "name": "Детский старт 1000 м ( до 13 лет)",
+                  "date": "2027-06-13",
+                  "id": 2,
+                  "legacyKeys": [
+                    [
+                      1.0,
+                      "Детский старт 1000 м ( до 13 лет)"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-256",
+                    "url": "https://racetime.online/ti/SouthwindRun2027",
+                    "code": "distance:1.0"
+                  },
+                  "audience": "kids",
+                  "label": "Детский старт 1000 м",
+                  "maxAge": 13
+                },
+                {
+                  "km": 12.12,
+                  "name": "12120 м",
+                  "date": "2027-06-13",
+                  "id": 3,
+                  "legacyKeys": [
+                    [
+                      12.12,
+                      "12120 м"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-256",
+                    "url": "https://racetime.online/ti/SouthwindRun2027",
+                    "code": "distance:12.12"
+                  }
+                },
+                {
+                  "km": 24.24,
+                  "name": "24240 м",
+                  "date": "2027-06-13",
+                  "id": 4,
+                  "legacyKeys": [
+                    [
+                      24.24,
+                      "24240 м"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-256",
+                    "url": "https://racetime.online/ti/SouthwindRun2027",
+                    "code": "distance:24.24"
+                  }
+                },
+                {
+                  "km": 6.06,
+                  "name": "6060 м",
+                  "date": "2027-06-13",
+                  "id": 5,
+                  "legacyKeys": [
+                    [
+                      6.06,
+                      "6060 м"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-256",
+                    "url": "https://racetime.online/ti/SouthwindRun2027",
+                    "code": "distance:6.06"
+                  }
+                }
+              ],
+              "state": "open",
+              "regUrl": "https://racetime.online/ti/SouthwindRun2027",
+              "addedOn": "2026-12-16",
+              "newUntil": "2026-12-30",
+              "newRaceSource": {
+                "route": {
+                  "provider": "racetime",
+                  "url": "https://racetime.online/ti/SouthwindRun2027",
+                  "name": "II Фестиваль бега «Южный ветер»- V Открытый чемпионат г. Ростова-на-Дону по марафону.",
+                  "place": "Ростов-на-Дону · Ростовская"
+                },
+                "card_digest": "70d12be0fc24bd9eb0d1715a77cd3352d88098ee3d53cfc013d76152f67d312b",
+                "rules_digest": "d82adc0d799a473cddca9cf949e9c7213e3254f1be5d04dc900a9a948b437cdb",
+                "owner": false,
+                "identity_version": 2
+              },
+              "useSlotDistances": true,
+              "registrationCheck": {
+                "on": "2026-12-16",
+                "state": "open",
+                "url": "https://racetime.online/ti/SouthwindRun2027"
+              }
+            },
+            "distance_ids": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "start": "2027-06-13",
+          "end": "2027-06-13",
+          "evidence": [
+            {
+              "source": "new-race-256",
+              "rank": 1,
+              "url": "https://racetime.online/ti/SouthwindRun2027",
+              "checked_at": "2026-12-16T12:27:05.807416+00:00",
+              "value": {
+                "row": "256|06-13||ROS|||U|C|Фестиваль бега «Южный ветер»- V Открытый чемпионат г. Ростова-на-Дону по марафону|Ростов-на-Дону|Техно-Инновация|||https://racetime.online/ti/SouthwindRun2027|https://racetime.online/ti/SouthwindRun2027",
+                "detail": {
+                  "slots": [
+                    {
+                      "km": 0.5,
+                      "name": "Детский старт 500 м несоревновательный (до 10 лет)",
+                      "date": "2027-06-13",
+                      "id": 1,
+                      "legacyKeys": [
+                        [
+                          0.5,
+                          "Детский старт 500 м несоревновательный (до 10 лет)"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-256",
+                        "url": "https://racetime.online/ti/SouthwindRun2027",
+                        "code": "distance:0.5"
+                      },
+                      "audience": "kids",
+                      "label": "Детский старт 500 м несоревновательный",
+                      "maxAge": 10
+                    },
+                    {
+                      "km": 1.0,
+                      "name": "Детский старт 1000 м ( до 13 лет)",
+                      "date": "2027-06-13",
+                      "id": 2,
+                      "legacyKeys": [
+                        [
+                          1.0,
+                          "Детский старт 1000 м ( до 13 лет)"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-256",
+                        "url": "https://racetime.online/ti/SouthwindRun2027",
+                        "code": "distance:1.0"
+                      },
+                      "audience": "kids",
+                      "label": "Детский старт 1000 м",
+                      "maxAge": 13
+                    },
+                    {
+                      "km": 12.12,
+                      "name": "12120 м",
+                      "date": "2027-06-13",
+                      "id": 3,
+                      "legacyKeys": [
+                        [
+                          12.12,
+                          "12120 м"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-256",
+                        "url": "https://racetime.online/ti/SouthwindRun2027",
+                        "code": "distance:12.12"
+                      }
+                    },
+                    {
+                      "km": 24.24,
+                      "name": "24240 м",
+                      "date": "2027-06-13",
+                      "id": 4,
+                      "legacyKeys": [
+                        [
+                          24.24,
+                          "24240 м"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-256",
+                        "url": "https://racetime.online/ti/SouthwindRun2027",
+                        "code": "distance:24.24"
+                      }
+                    },
+                    {
+                      "km": 6.06,
+                      "name": "6060 м",
+                      "date": "2027-06-13",
+                      "id": 5,
+                      "legacyKeys": [
+                        [
+                          6.06,
+                          "6060 м"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-256",
+                        "url": "https://racetime.online/ti/SouthwindRun2027",
+                        "code": "distance:6.06"
+                      }
+                    }
+                  ],
+                  "state": "open",
+                  "regUrl": "https://racetime.online/ti/SouthwindRun2027",
+                  "addedOn": "2026-12-16",
+                  "newUntil": "2026-12-30",
+                  "newRaceSource": {
+                    "route": {
+                      "provider": "racetime",
+                      "url": "https://racetime.online/ti/SouthwindRun2027",
+                      "name": "II Фестиваль бега «Южный ветер»- V Открытый чемпионат г. Ростова-на-Дону по марафону.",
+                      "place": "Ростов-на-Дону · Ростовская"
+                    },
+                    "card_digest": "70d12be0fc24bd9eb0d1715a77cd3352d88098ee3d53cfc013d76152f67d312b",
+                    "rules_digest": "d82adc0d799a473cddca9cf949e9c7213e3254f1be5d04dc900a9a948b437cdb",
+                    "owner": false,
+                    "identity_version": 2
+                  },
+                  "useSlotDistances": true,
+                  "registrationCheck": {
+                    "on": "2026-12-16",
+                    "state": "open",
+                    "url": "https://racetime.online/ti/SouthwindRun2027"
+                  }
+                },
+                "distance_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              },
+              "decision": "candidate"
+            }
+          ],
+          "selected": {
+            "source": "new-race-256",
+            "rank": 1,
+            "url": "https://racetime.online/ti/SouthwindRun2027",
+            "checked_at": "2026-12-16T12:27:05.807416+00:00",
+            "value": {
+              "row": "256|06-13||ROS|||U|C|Фестиваль бега «Южный ветер»- V Открытый чемпионат г. Ростова-на-Дону по марафону|Ростов-на-Дону|Техно-Инновация|||https://racetime.online/ti/SouthwindRun2027|https://racetime.online/ti/SouthwindRun2027",
+              "detail": {
+                "slots": [
+                  {
+                    "km": 0.5,
+                    "name": "Детский старт 500 м несоревновательный (до 10 лет)",
+                    "date": "2027-06-13",
+                    "id": 1,
+                    "legacyKeys": [
+                      [
+                        0.5,
+                        "Детский старт 500 м несоревновательный (до 10 лет)"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-256",
+                      "url": "https://racetime.online/ti/SouthwindRun2027",
+                      "code": "distance:0.5"
+                    },
+                    "audience": "kids",
+                    "label": "Детский старт 500 м несоревновательный",
+                    "maxAge": 10
+                  },
+                  {
+                    "km": 1.0,
+                    "name": "Детский старт 1000 м ( до 13 лет)",
+                    "date": "2027-06-13",
+                    "id": 2,
+                    "legacyKeys": [
+                      [
+                        1.0,
+                        "Детский старт 1000 м ( до 13 лет)"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-256",
+                      "url": "https://racetime.online/ti/SouthwindRun2027",
+                      "code": "distance:1.0"
+                    },
+                    "audience": "kids",
+                    "label": "Детский старт 1000 м",
+                    "maxAge": 13
+                  },
+                  {
+                    "km": 12.12,
+                    "name": "12120 м",
+                    "date": "2027-06-13",
+                    "id": 3,
+                    "legacyKeys": [
+                      [
+                        12.12,
+                        "12120 м"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-256",
+                      "url": "https://racetime.online/ti/SouthwindRun2027",
+                      "code": "distance:12.12"
+                    }
+                  },
+                  {
+                    "km": 24.24,
+                    "name": "24240 м",
+                    "date": "2027-06-13",
+                    "id": 4,
+                    "legacyKeys": [
+                      [
+                        24.24,
+                        "24240 м"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-256",
+                      "url": "https://racetime.online/ti/SouthwindRun2027",
+                      "code": "distance:24.24"
+                    }
+                  },
+                  {
+                    "km": 6.06,
+                    "name": "6060 м",
+                    "date": "2027-06-13",
+                    "id": 5,
+                    "legacyKeys": [
+                      [
+                        6.06,
+                        "6060 м"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-256",
+                      "url": "https://racetime.online/ti/SouthwindRun2027",
+                      "code": "distance:6.06"
+                    }
+                  }
+                ],
+                "state": "open",
+                "regUrl": "https://racetime.online/ti/SouthwindRun2027",
+                "addedOn": "2026-12-16",
+                "newUntil": "2026-12-30",
+                "newRaceSource": {
+                  "route": {
+                    "provider": "racetime",
+                    "url": "https://racetime.online/ti/SouthwindRun2027",
+                    "name": "II Фестиваль бега «Южный ветер»- V Открытый чемпионат г. Ростова-на-Дону по марафону.",
+                    "place": "Ростов-на-Дону · Ростовская"
+                  },
+                  "card_digest": "70d12be0fc24bd9eb0d1715a77cd3352d88098ee3d53cfc013d76152f67d312b",
+                  "rules_digest": "d82adc0d799a473cddca9cf949e9c7213e3254f1be5d04dc900a9a948b437cdb",
+                  "owner": false,
+                  "identity_version": 2
+                },
+                "useSlotDistances": true,
+                "registrationCheck": {
+                  "on": "2026-12-16",
+                  "state": "open",
+                  "url": "https://racetime.online/ti/SouthwindRun2027"
+                }
+              },
+              "distance_ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "decision": "candidate"
+          },
+          "tier_a": false
+        }
+      ],
+      "files": {
+        "work/race_details.json": "2154b982407fdc2c2424e04760af8a684cd7c3ac40688911b578b0fcc67f15d5",
+        "work/races.txt": "b4bfba2f137437a51b7b823cb32db07fab2f0d2afdf75ab3a7137f748764b129",
+        "work/distance_ids.json": "555fbbdb0ffbb87a412bbbb155a48fdabb45818b6aaf163bbf6a859fa3f55697"
       }
     }
   },
@@ -300797,7 +301699,7 @@
         "suspicious": false,
         "new": "2027-04-04 08:00"
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[4, \"price_rub\", 2]": {
       "change": {
@@ -300859,7 +301761,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[5, \"tariff_schedule\", 4]": {
       "change": {
@@ -300958,7 +301860,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[5, \"tariff_schedule\", 2]": {
       "change": {
@@ -301057,7 +301959,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[5, \"tariff_schedule\", 3]": {
       "change": {
@@ -301156,7 +302058,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[5, \"tariff_schedule\", 1]": {
       "change": {
@@ -301255,7 +302157,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[65, \"tariff_schedule\", 5]": {
       "change": {
@@ -301379,7 +302281,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[65, \"tariff_schedule\", 6]": {
       "change": {
@@ -301503,7 +302405,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[65, \"tariff_schedule\", 1]": {
       "change": {
@@ -301627,7 +302529,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[65, \"tariff_schedule\", 2]": {
       "change": {
@@ -301751,7 +302653,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[65, \"tariff_schedule\", 3]": {
       "change": {
@@ -301875,7 +302777,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[65, \"tariff_schedule\", 4]": {
       "change": {
@@ -301999,7 +302901,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[65, \"price_until\", 5]": {
       "change": {
@@ -302080,7 +302982,7 @@
         "tier_a": true,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[65, \"price_until\", 6]": {
       "change": {
@@ -302161,7 +303063,7 @@
         "tier_a": true,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[65, \"price_until\", 1]": {
       "change": {
@@ -302242,7 +303144,7 @@
         "tier_a": true,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[65, \"price_until\", 2]": {
       "change": {
@@ -302323,7 +303225,7 @@
         "tier_a": true,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[65, \"price_until\", 3]": {
       "change": {
@@ -302404,7 +303306,7 @@
         "tier_a": true,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[65, \"price_until\", 4]": {
       "change": {
@@ -302485,7 +303387,7 @@
         "tier_a": true,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[66, \"source_notes\", null]": {
       "change": {
@@ -302650,7 +303552,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[8, \"slot_start\", 7]": {
       "change": {
@@ -302733,7 +303635,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[8, \"slot_start\", 4]": {
       "change": {
@@ -302816,7 +303718,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[8, \"tariff_schedule\", 5]": {
       "change": {
@@ -302897,7 +303799,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[8, \"tariff_schedule\", 6]": {
       "change": {
@@ -302978,7 +303880,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[8, \"tariff_schedule\", 7]": {
       "change": {
@@ -303059,7 +303961,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[8, \"tariff_schedule\", 3]": {
       "change": {
@@ -303140,7 +304042,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[8, \"tariff_schedule\", 2]": {
       "change": {
@@ -303221,7 +304123,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[8, \"tariff_schedule\", 4]": {
       "change": {
@@ -303302,7 +304204,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[8, \"tariff_schedule\", 1]": {
       "change": {
@@ -303383,7 +304285,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[10, \"price_rub\", 3]": {
       "change": {
@@ -303445,7 +304347,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[10, \"price_rub\", 4]": {
       "change": {
@@ -303507,7 +304409,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[10, \"price_rub\", 5]": {
       "change": {
@@ -303569,7 +304471,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[10, \"price_rub\", 2]": {
       "change": {
@@ -303631,7 +304533,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[10, \"price_rub\", 1]": {
       "change": {
@@ -303693,7 +304595,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[15, \"slot_start\", 1]": {
       "change": {
@@ -303755,7 +304657,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[15, \"slot_start\", 2]": {
       "change": {
@@ -303817,7 +304719,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[16, \"price_rub\", 3]": {
       "change": {
@@ -303879,7 +304781,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[178, \"race_addition\", null]": {
       "change": {
@@ -304054,7 +304956,7 @@
         },
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[67, \"tariff_schedule\", 3]": {
       "change": {
@@ -304135,7 +305037,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[67, \"tariff_schedule\", 2]": {
       "change": {
@@ -304216,7 +305118,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[67, \"tariff_schedule\", 1]": {
       "change": {
@@ -304297,7 +305199,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[67, \"price_until\", 3]": {
       "change": {
@@ -304358,7 +305260,7 @@
         "tier_a": true,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[67, \"price_until\", 2]": {
       "change": {
@@ -304419,7 +305321,7 @@
         "tier_a": true,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[67, \"price_until\", 1]": {
       "change": {
@@ -304480,7 +305382,7 @@
         "tier_a": true,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[7, \"price_rub\", 1]": {
       "change": {
@@ -304562,7 +305464,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[7, \"price_rub\", 2]": {
       "change": {
@@ -304644,7 +305546,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[7, \"price_rub\", 3]": {
       "change": {
@@ -304726,7 +305628,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[7, \"price_rub\", 4]": {
       "change": {
@@ -304808,7 +305710,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[12, \"slot_start\", 1]": {
       "change": {
@@ -304891,7 +305793,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[12, \"slot_start\", 2]": {
       "change": {
@@ -304974,7 +305876,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[12, \"slot_start\", 3]": {
       "change": {
@@ -305057,7 +305959,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[15, \"price_rub\", 4]": {
       "change": {
@@ -305139,7 +306041,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[18, \"registration\", null]": {
       "change": {
@@ -305220,7 +306122,7 @@
         "tier_a": true,
         "old_registration_check": null
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[18, \"price_rub\", 1]": {
       "change": {
@@ -305282,7 +306184,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[18, \"price_rub\", 2]": {
       "change": {
@@ -305344,7 +306246,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[18, \"price_rub\", 3]": {
       "change": {
@@ -305406,7 +306308,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[18, \"price_rub\", 4]": {
       "change": {
@@ -305468,7 +306370,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[19, \"price_rub\", 6]": {
       "change": {
@@ -305550,7 +306452,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[19, \"price_rub\", 5]": {
       "change": {
@@ -305632,7 +306534,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[19, \"price_rub\", 4]": {
       "change": {
@@ -305714,7 +306616,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[19, \"price_rub\", 3]": {
       "change": {
@@ -305796,7 +306698,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[19, \"price_rub\", 2]": {
       "change": {
@@ -305878,7 +306780,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[19, \"price_rub\", 1]": {
       "change": {
@@ -305960,7 +306862,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[22, \"tariff_schedule\", 7]": {
       "change": {
@@ -306041,7 +306943,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[22, \"tariff_schedule\", 6]": {
       "change": {
@@ -306122,7 +307024,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[22, \"tariff_schedule\", 5]": {
       "change": {
@@ -306203,7 +307105,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[22, \"tariff_schedule\", 4]": {
       "change": {
@@ -306284,7 +307186,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[22, \"tariff_schedule\", 1]": {
       "change": {
@@ -306365,7 +307267,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[22, \"tariff_schedule\", 2]": {
       "change": {
@@ -306446,7 +307348,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[22, \"tariff_schedule\", 3]": {
       "change": {
@@ -306527,7 +307429,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[22, \"price_until\", 7]": {
       "change": {
@@ -306588,7 +307490,7 @@
         "tier_a": true,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[22, \"price_until\", 6]": {
       "change": {
@@ -306649,7 +307551,7 @@
         "tier_a": true,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[22, \"price_until\", 5]": {
       "change": {
@@ -306710,7 +307612,7 @@
         "tier_a": true,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[22, \"price_until\", 4]": {
       "change": {
@@ -306771,7 +307673,7 @@
         "tier_a": true,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[22, \"price_until\", 1]": {
       "change": {
@@ -306832,7 +307734,7 @@
         "tier_a": true,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[22, \"price_until\", 2]": {
       "change": {
@@ -306893,7 +307795,7 @@
         "tier_a": true,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[22, \"price_until\", 3]": {
       "change": {
@@ -306954,7 +307856,7 @@
         "tier_a": true,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[26, \"registration\", null]": {
       "change": {
@@ -307035,7 +307937,7 @@
         "tier_a": true,
         "old_registration_check": null
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[26, \"price_rub\", 1]": {
       "change": {
@@ -307097,7 +307999,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[26, \"price_rub\", 2]": {
       "change": {
@@ -307159,7 +308061,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[26, \"price_rub\", 3]": {
       "change": {
@@ -307221,7 +308123,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[26, \"price_rub\", 4]": {
       "change": {
@@ -307283,7 +308185,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[27, \"slot_start\", 1]": {
       "change": {
@@ -307366,7 +308268,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[27, \"slot_start\", 5]": {
       "change": {
@@ -307449,7 +308351,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[27, \"slot_start\", 6]": {
       "change": {
@@ -307532,7 +308434,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[27, \"slot_start\", 4]": {
       "change": {
@@ -307615,7 +308517,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[27, \"price_rub\", 2]": {
       "change": {
@@ -307677,7 +308579,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[27, \"price_rub\", 1]": {
       "change": {
@@ -307739,7 +308641,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[27, \"price_rub\", 5]": {
       "change": {
@@ -307801,7 +308703,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[27, \"price_rub\", 6]": {
       "change": {
@@ -307863,7 +308765,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[27, \"price_rub\", 4]": {
       "change": {
@@ -307925,7 +308827,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[27, \"price_rub\", 3]": {
       "change": {
@@ -307987,7 +308889,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[29, \"registration\", null]": {
       "change": {
@@ -308068,7 +308970,7 @@
         "tier_a": true,
         "old_registration_check": null
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[29, \"price_rub\", 1]": {
       "change": {
@@ -308130,7 +309032,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[29, \"price_rub\", 2]": {
       "change": {
@@ -308192,7 +309094,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[29, \"price_rub\", 3]": {
       "change": {
@@ -308254,7 +309156,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[29, \"price_rub\", 5]": {
       "change": {
@@ -308316,7 +309218,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[65, \"source_notes\", null]": {
       "change": {
@@ -308940,7 +309842,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[8, \"slot_start\", 3]": {
       "change": {
@@ -309026,7 +309928,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[8, \"slot_start\", 1]": {
       "change": {
@@ -309112,7 +310014,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[32, \"registration\", null]": {
       "change": {
@@ -309196,7 +310098,7 @@
         "tier_a": true,
         "old_registration_check": null
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[32, \"price_rub\", 1]": {
       "change": {
@@ -309260,7 +310162,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[32, \"price_rub\", 2]": {
       "change": {
@@ -309324,7 +310226,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[32, \"price_rub\", 3]": {
       "change": {
@@ -309388,7 +310290,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[32, \"price_rub\", 4]": {
       "change": {
@@ -309452,7 +310354,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[72, \"price_rub\", 3]": {
       "change": {
@@ -309517,7 +310419,7 @@
         "price_until": "2027-05-09",
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[72, \"tariff_schedule\", 3]": {
       "change": {
@@ -309600,7 +310502,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[72, \"price_rub\", 2]": {
       "change": {
@@ -309665,7 +310567,7 @@
         "price_until": "2027-05-09",
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[72, \"tariff_schedule\", 2]": {
       "change": {
@@ -309748,7 +310650,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[72, \"price_rub\", 1]": {
       "change": {
@@ -309813,7 +310715,7 @@
         "price_until": "2027-05-09",
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[72, \"tariff_schedule\", 1]": {
       "change": {
@@ -309896,7 +310798,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[37, \"slot_start\", 3]": {
       "change": {
@@ -309982,7 +310884,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[37, \"slot_start\", 1]": {
       "change": {
@@ -310068,7 +310970,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[37, \"slot_start\", 2]": {
       "change": {
@@ -310154,7 +311056,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[136, \"source_notes\", null]": {
       "change": {
@@ -310214,7 +311116,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[198, \"race_addition\", null]": {
       "change": {
@@ -310579,7 +311481,7 @@
         },
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[199, \"race_addition\", null]": {
       "change": {
@@ -310944,7 +311846,7 @@
         },
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[200, \"race_addition\", null]": {
       "change": {
@@ -311309,7 +312211,7 @@
         },
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[201, \"race_addition\", null]": {
       "change": {
@@ -311674,7 +312576,7 @@
         },
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[203, \"race_addition\", null]": {
       "change": {
@@ -312039,7 +312941,7 @@
         },
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[204, \"race_addition\", null]": {
       "change": {
@@ -312404,7 +313306,7 @@
         },
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[205, \"race_addition\", null]": {
       "change": {
@@ -312769,7 +313671,7 @@
         },
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[206, \"race_addition\", null]": {
       "change": {
@@ -313134,7 +314036,7 @@
         },
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[207, \"race_addition\", null]": {
       "change": {
@@ -313499,7 +314401,7 @@
         },
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[208, \"race_addition\", null]": {
       "change": {
@@ -313864,7 +314766,7 @@
         },
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[155, \"price_rub\", 1]": {
       "change": {
@@ -313928,7 +314830,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[155, \"price_rub\", 2]": {
       "change": {
@@ -313992,7 +314894,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[155, \"price_rub\", 3]": {
       "change": {
@@ -314056,7 +314958,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[155, \"price_rub\", 4]": {
       "change": {
@@ -314120,7 +315022,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[4, \"price_rub\", 1]": {
       "change": {
@@ -314184,7 +315086,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[5, \"source_notes\", null]": {
       "change": {
@@ -314301,7 +315203,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[157, \"price_rub\", 1]": {
       "change": {
@@ -314365,7 +315267,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[157, \"price_rub\", 2]": {
       "change": {
@@ -314429,7 +315331,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[157, \"price_rub\", 3]": {
       "change": {
@@ -314493,7 +315395,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[157, \"price_rub\", 4]": {
       "change": {
@@ -314557,7 +315459,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[158, \"price_rub\", 1]": {
       "change": {
@@ -314621,7 +315523,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[158, \"price_rub\", 2]": {
       "change": {
@@ -314685,7 +315587,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[158, \"price_rub\", 3]": {
       "change": {
@@ -314749,7 +315651,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[158, \"price_rub\", 4]": {
       "change": {
@@ -314813,7 +315715,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[35, \"tariff_schedule\", 1]": {
       "change": {
@@ -314896,7 +315798,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[35, \"tariff_schedule\", 2]": {
       "change": {
@@ -314979,7 +315881,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[35, \"tariff_schedule\", 3]": {
       "change": {
@@ -315062,7 +315964,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[35, \"tariff_schedule\", 4]": {
       "change": {
@@ -315145,7 +316047,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[35, \"tariff_schedule\", 5]": {
       "change": {
@@ -315228,7 +316130,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[35, \"tariff_schedule\", 6]": {
       "change": {
@@ -315311,7 +316213,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[35, \"tariff_schedule\", 7]": {
       "change": {
@@ -315394,7 +316296,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[35, \"tariff_schedule\", 8]": {
       "change": {
@@ -315477,7 +316379,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[35, \"tariff_schedule\", 9]": {
       "change": {
@@ -315560,7 +316462,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[38, \"price_rub\", 3]": {
       "change": {
@@ -315624,7 +316526,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[39, \"registration\", null]": {
       "change": {
@@ -315708,7 +316610,7 @@
         "tier_a": true,
         "old_registration_check": null
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[39, \"price_rub\", 1]": {
       "change": {
@@ -315772,7 +316674,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[39, \"price_rub\", 2]": {
       "change": {
@@ -315836,7 +316738,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[39, \"price_rub\", 3]": {
       "change": {
@@ -315900,7 +316802,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[39, \"price_rub\", 4]": {
       "change": {
@@ -315964,7 +316866,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[41, \"registration\", null]": {
       "change": {
@@ -316048,7 +316950,7 @@
         "tier_a": true,
         "old_registration_check": null
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[41, \"price_rub\", 2]": {
       "change": {
@@ -316112,7 +317014,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[41, \"price_rub\", 3]": {
       "change": {
@@ -316176,7 +317078,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[41, \"price_rub\", 4]": {
       "change": {
@@ -316240,7 +317142,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[42, \"price_rub\", 3]": {
       "change": {
@@ -316304,7 +317206,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[103, \"registration\", null]": {
       "change": {
@@ -316388,7 +317290,7 @@
         "tier_a": true,
         "old_registration_check": null
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[103, \"price_rub\", 1]": {
       "change": {
@@ -316452,7 +317354,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[103, \"source_notes\", null]": {
       "change": {
@@ -316510,7 +317412,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[209, \"race_addition\", null]": {
       "change": {
@@ -316875,7 +317777,7 @@
         },
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[210, \"race_addition\", null]": {
       "change": {
@@ -317240,7 +318142,7 @@
         },
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[211, \"race_addition\", null]": {
       "change": {
@@ -317605,7 +318507,7 @@
         },
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[213, \"race_addition\", null]": {
       "change": {
@@ -317970,7 +318872,7 @@
         },
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[215, \"race_addition\", null]": {
       "change": {
@@ -318335,7 +319237,7 @@
         },
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[216, \"race_addition\", null]": {
       "change": {
@@ -318700,7 +319602,7 @@
         },
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[217, \"race_addition\", null]": {
       "change": {
@@ -319065,7 +319967,7 @@
         },
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[219, \"race_addition\", null]": {
       "change": {
@@ -319430,7 +320332,7 @@
         },
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[10, \"slot_start\", 3]": {
       "change": {
@@ -319538,7 +320440,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[10, \"slot_start\", 4]": {
       "change": {
@@ -319646,7 +320548,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[10, \"slot_start\", 2]": {
       "change": {
@@ -319754,7 +320656,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[10, \"slot_start\", 1]": {
       "change": {
@@ -319862,7 +320764,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[10, \"source_notes\", null]": {
       "change": {
@@ -319906,7 +320808,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[23, \"slot_start\", 2]": {
       "change": {
@@ -320014,7 +320916,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[23, \"slot_start\", 1]": {
       "change": {
@@ -320122,7 +321024,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[36, \"source_notes\", null]": {
       "change": {
@@ -320166,7 +321068,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[75, \"slot_start\", 1]": {
       "change": {
@@ -320252,7 +321154,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[75, \"slot_start\", 2]": {
       "change": {
@@ -320338,7 +321240,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[75, \"price_rub\", 1]": {
       "change": {
@@ -320402,7 +321304,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[75, \"price_rub\", 2]": {
       "change": {
@@ -320466,7 +321368,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[49, \"registration\", null]": {
       "change": {
@@ -320550,7 +321452,7 @@
         "tier_a": true,
         "old_registration_check": null
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[49, \"price_rub\", 1]": {
       "change": {
@@ -320614,7 +321516,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[49, \"price_rub\", 2]": {
       "change": {
@@ -320678,7 +321580,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[49, \"price_rub\", 3]": {
       "change": {
@@ -320742,7 +321644,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[49, \"price_rub\", 4]": {
       "change": {
@@ -320806,7 +321708,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[127, \"tariff_schedule\", 1]": {
       "change": {
@@ -320933,7 +321835,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[127, \"tariff_schedule\", 2]": {
       "change": {
@@ -321060,7 +321962,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[127, \"tariff_schedule\", 3]": {
       "change": {
@@ -321187,7 +322089,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[127, \"tariff_schedule\", 4]": {
       "change": {
@@ -321314,7 +322216,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[127, \"tariff_schedule\", 5]": {
       "change": {
@@ -321441,7 +322343,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[127, \"tariff_schedule\", 6]": {
       "change": {
@@ -321568,7 +322470,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[127, \"price_until\", 1]": {
       "change": {
@@ -321652,7 +322554,7 @@
         "tier_a": true,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[127, \"price_until\", 2]": {
       "change": {
@@ -321736,7 +322638,7 @@
         "tier_a": true,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[127, \"price_until\", 3]": {
       "change": {
@@ -321820,7 +322722,7 @@
         "tier_a": true,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[127, \"price_until\", 4]": {
       "change": {
@@ -321904,7 +322806,7 @@
         "tier_a": true,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[127, \"price_until\", 5]": {
       "change": {
@@ -321988,7 +322890,7 @@
         "tier_a": true,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[127, \"price_until\", 6]": {
       "change": {
@@ -322072,7 +322974,7 @@
         "tier_a": true,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[153, \"price_rub\", 1]": {
       "change": {
@@ -322136,7 +323038,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[161, \"price_rub\", 1]": {
       "change": {
@@ -322200,7 +323102,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[161, \"registration\", null]": {
       "change": {
@@ -322263,7 +323165,7 @@
         "tier_a": true,
         "old_registration_check": null
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[220, \"race_addition\", null]": {
       "change": {
@@ -322628,7 +323530,7 @@
         },
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[170, \"source_notes\", null]": {
       "change": {
@@ -322747,7 +323649,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[157, \"source_notes\", null]": {
       "change": {
@@ -322791,7 +323693,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[158, \"source_notes\", null]": {
       "change": {
@@ -322835,7 +323737,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[72, \"source_notes\", null]": {
       "change": {
@@ -322879,7 +323781,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[44, \"source_notes\", null]": {
       "change": {
@@ -322923,7 +323825,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[52, \"registration\", null]": {
       "change": {
@@ -323007,7 +323909,7 @@
         "tier_a": true,
         "old_registration_check": null
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[52, \"price_rub\", 1]": {
       "change": {
@@ -323071,7 +323973,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[52, \"price_rub\", 2]": {
       "change": {
@@ -323135,7 +324037,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[52, \"price_rub\", 3]": {
       "change": {
@@ -323199,7 +324101,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[52, \"price_rub\", 4]": {
       "change": {
@@ -323263,7 +324165,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[162, \"price_rub\", 1]": {
       "change": {
@@ -323327,7 +324229,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[162, \"registration\", null]": {
       "change": {
@@ -323390,7 +324292,7 @@
         "tier_a": true,
         "old_registration_check": null
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[163, \"price_rub\", 1]": {
       "change": {
@@ -323454,7 +324356,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[163, \"registration\", null]": {
       "change": {
@@ -323517,7 +324419,7 @@
         "tier_a": true,
         "old_registration_check": null
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[76, \"price_rub\", 8]": {
       "change": {
@@ -323582,7 +324484,7 @@
         "price_until": "2027-08-07",
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[76, \"tariff_schedule\", 8]": {
       "change": {
@@ -323665,7 +324567,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[76, \"price_rub\", 7]": {
       "change": {
@@ -323730,7 +324632,7 @@
         "price_until": "2027-08-07",
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[76, \"tariff_schedule\", 7]": {
       "change": {
@@ -323813,7 +324715,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[76, \"price_rub\", 6]": {
       "change": {
@@ -323878,7 +324780,7 @@
         "price_until": "2027-08-07",
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[76, \"tariff_schedule\", 6]": {
       "change": {
@@ -323961,7 +324863,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[76, \"price_rub\", 5]": {
       "change": {
@@ -324026,7 +324928,7 @@
         "price_until": "2027-08-07",
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[76, \"tariff_schedule\", 5]": {
       "change": {
@@ -324109,7 +325011,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[76, \"price_rub\", 4]": {
       "change": {
@@ -324174,7 +325076,7 @@
         "price_until": "2027-08-07",
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[76, \"tariff_schedule\", 4]": {
       "change": {
@@ -324257,7 +325159,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[76, \"price_rub\", 3]": {
       "change": {
@@ -324322,7 +325224,7 @@
         "price_until": "2027-08-07",
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[76, \"tariff_schedule\", 3]": {
       "change": {
@@ -324405,7 +325307,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[76, \"price_rub\", 2]": {
       "change": {
@@ -324470,7 +325372,7 @@
         "price_until": "2027-08-07",
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[76, \"tariff_schedule\", 2]": {
       "change": {
@@ -324553,7 +325455,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[76, \"price_rub\", 1]": {
       "change": {
@@ -324618,7 +325520,7 @@
         "price_until": "2027-08-07",
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[76, \"tariff_schedule\", 1]": {
       "change": {
@@ -324701,7 +325603,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[242, \"race_addition\", null]": {
       "change": {
@@ -325092,7 +325994,7 @@
         },
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[243, \"race_addition\", null]": {
       "change": {
@@ -325522,7 +326424,7 @@
         },
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[18, \"source_notes\", null]": {
       "change": {
@@ -325566,7 +326468,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[22, \"source_notes\", null]": {
       "change": {
@@ -325626,7 +326528,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[29, \"price_rub\", 4]": {
       "change": {
@@ -325690,7 +326592,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[29, \"source_notes\", null]": {
       "change": {
@@ -325734,7 +326636,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[39, \"source_notes\", null]": {
       "change": {
@@ -325778,7 +326680,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[52, \"source_notes\", null]": {
       "change": {
@@ -325822,7 +326724,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[57, \"registration\", null]": {
       "change": {
@@ -325906,7 +326808,7 @@
         "tier_a": true,
         "old_registration_check": null
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[57, \"price_rub\", 1]": {
       "change": {
@@ -325970,7 +326872,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[57, \"price_rub\", 2]": {
       "change": {
@@ -326034,7 +326936,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[57, \"price_rub\", 3]": {
       "change": {
@@ -326098,7 +327000,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[57, \"price_rub\", 4]": {
       "change": {
@@ -326162,7 +327064,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[109, \"slot_start\", 1]": {
       "change": {
@@ -326248,7 +327150,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[109, \"registration\", null]": {
       "change": {
@@ -326332,7 +327234,7 @@
         "tier_a": true,
         "old_registration_check": null
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[109, \"price_rub\", 1]": {
       "change": {
@@ -326396,7 +327298,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[58, \"price_rub\", 3]": {
       "change": {
@@ -326460,7 +327362,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[84, \"price_rub\", 1]": {
       "change": {
@@ -326545,7 +327447,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[180, \"price_rub\", 1]": {
       "change": {
@@ -326609,7 +327511,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[180, \"registration\", null]": {
       "change": {
@@ -326672,7 +327574,7 @@
         "tier_a": true,
         "old_registration_check": null
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[181, \"price_rub\", 1]": {
       "change": {
@@ -326736,7 +327638,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[181, \"registration\", null]": {
       "change": {
@@ -326799,7 +327701,7 @@
         "tier_a": true,
         "old_registration_check": null
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[61, \"registration\", null]": {
       "change": {
@@ -326883,7 +327785,7 @@
         "tier_a": true,
         "old_registration_check": null
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[61, \"price_rub\", 1]": {
       "change": {
@@ -326947,7 +327849,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[61, \"price_rub\", 2]": {
       "change": {
@@ -327011,7 +327913,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[61, \"price_rub\", 3]": {
       "change": {
@@ -327075,7 +327977,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[64, \"slot_start\", 1]": {
       "change": {
@@ -327161,7 +328063,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[64, \"slot_start\", 2]": {
       "change": {
@@ -327247,7 +328149,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[64, \"slot_start\", 3]": {
       "change": {
@@ -327377,7 +328279,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[64, \"slot_start\", 4]": {
       "change": {
@@ -327463,7 +328365,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[168, \"source_notes\", null]": {
       "change": {
@@ -327574,7 +328476,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[111, \"slot_start\", 6]": {
       "change": {
@@ -327682,7 +328584,7 @@
         "conflict": false,
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[111, \"price_rub\", 5]": {
       "change": {
@@ -327746,7 +328648,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[111, \"price_rub\", 4]": {
       "change": {
@@ -327810,7 +328712,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[111, \"price_rub\", 3]": {
       "change": {
@@ -327874,7 +328776,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[111, \"price_rub\", 2]": {
       "change": {
@@ -327938,7 +328840,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[111, \"price_rub\", 1]": {
       "change": {
@@ -328002,7 +328904,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[111, \"price_rub\", 6]": {
       "change": {
@@ -328066,7 +328968,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[171, \"source_notes\", null]": {
       "change": {
@@ -328159,7 +329061,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[67, \"source_notes\", null]": {
       "change": {
@@ -328203,7 +329105,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[68, \"source_notes\", null]": {
       "change": {
@@ -328247,7 +329149,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[12, \"price_rub\", 1]": {
       "change": {
@@ -328311,7 +329213,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[12, \"price_rub\", 2]": {
       "change": {
@@ -328375,7 +329277,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[12, \"price_rub\", 3]": {
       "change": {
@@ -328439,7 +329341,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[77, \"tariff_schedule\", 6]": {
       "change": {
@@ -328522,7 +329424,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[77, \"tariff_schedule\", 7]": {
       "change": {
@@ -328605,7 +329507,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[77, \"tariff_schedule\", 8]": {
       "change": {
@@ -328688,7 +329590,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[77, \"tariff_schedule\", 9]": {
       "change": {
@@ -328771,7 +329673,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[77, \"tariff_schedule\", 10]": {
       "change": {
@@ -328854,7 +329756,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[77, \"tariff_schedule\", 2]": {
       "change": {
@@ -328937,7 +329839,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[77, \"tariff_schedule\", 1]": {
       "change": {
@@ -329020,7 +329922,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[77, \"tariff_schedule\", 3]": {
       "change": {
@@ -329103,7 +330005,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[77, \"tariff_schedule\", 4]": {
       "change": {
@@ -329186,7 +330088,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[77, \"tariff_schedule\", 5]": {
       "change": {
@@ -329269,7 +330171,7 @@
         "conflict": false,
         "tier_a": true
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[77, \"price_until\", 6]": {
       "change": {
@@ -329332,7 +330234,7 @@
         "tier_a": true,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[77, \"price_until\", 7]": {
       "change": {
@@ -329395,7 +330297,7 @@
         "tier_a": true,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[77, \"price_until\", 8]": {
       "change": {
@@ -329458,7 +330360,7 @@
         "tier_a": true,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[77, \"price_until\", 9]": {
       "change": {
@@ -329521,7 +330423,7 @@
         "tier_a": true,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[77, \"price_until\", 10]": {
       "change": {
@@ -329584,7 +330486,7 @@
         "tier_a": true,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[77, \"price_until\", 2]": {
       "change": {
@@ -329647,7 +330549,7 @@
         "tier_a": true,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[77, \"price_until\", 1]": {
       "change": {
@@ -329710,7 +330612,7 @@
         "tier_a": true,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[77, \"price_until\", 3]": {
       "change": {
@@ -329773,7 +330675,7 @@
         "tier_a": true,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[77, \"price_until\", 4]": {
       "change": {
@@ -329836,7 +330738,7 @@
         "tier_a": true,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[77, \"price_until\", 5]": {
       "change": {
@@ -329899,7 +330801,7 @@
         "tier_a": true,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[112, \"slot_start\", 3]": {
       "change": {
@@ -329985,7 +330887,7 @@
         "conflict": false,
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[112, \"slot_start\", 4]": {
       "change": {
@@ -330071,7 +330973,7 @@
         "conflict": false,
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[112, \"slot_start\", 5]": {
       "change": {
@@ -330157,7 +331059,7 @@
         "conflict": false,
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[112, \"price_rub\", 2]": {
       "change": {
@@ -330221,7 +331123,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[112, \"price_rub\", 1]": {
       "change": {
@@ -330286,7 +331188,7 @@
         "price_until": "2026-12-31",
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[112, \"tariff_schedule\", 1]": {
       "change": {
@@ -330387,7 +331289,7 @@
         "conflict": false,
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[112, \"price_rub\", 3]": {
       "change": {
@@ -330451,7 +331353,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[112, \"price_rub\", 4]": {
       "change": {
@@ -330515,7 +331417,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[112, \"price_rub\", 5]": {
       "change": {
@@ -330579,7 +331481,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[3, \"slot_start\", 1]": {
       "change": {
@@ -330687,7 +331589,7 @@
         "conflict": false,
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[173, \"source_notes\", null]": {
       "change": {
@@ -330798,7 +331700,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[86, \"price_rub\", 2]": {
       "change": {
@@ -330862,7 +331764,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[86, \"price_rub\", 3]": {
       "change": {
@@ -330926,7 +331828,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[86, \"price_rub\", 1]": {
       "change": {
@@ -330990,7 +331892,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[86, \"source_notes\", null]": {
       "change": {
@@ -331050,7 +331952,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[87, \"price_rub\", 2]": {
       "change": {
@@ -331114,7 +332016,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[87, \"price_rub\", 1]": {
       "change": {
@@ -331178,7 +332080,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[249, \"race_addition\", null]": {
       "change": {
@@ -331429,7 +332331,7 @@
         },
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[250, \"race_addition\", null]": {
       "change": {
@@ -331844,7 +332746,7 @@
         },
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[251, \"race_addition\", null]": {
       "change": {
@@ -332110,7 +333012,7 @@
         },
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[114, \"registration\", null]": {
       "change": {
@@ -332194,7 +333096,7 @@
         "tier_a": true,
         "old_registration_check": null
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[151, \"registration\", null]": {
       "change": {
@@ -332257,7 +333159,7 @@
         "tier_a": true,
         "old_registration_check": null
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[152, \"registration\", null]": {
       "change": {
@@ -332320,7 +333222,7 @@
         "tier_a": true,
         "old_registration_check": null
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[153, \"registration\", null]": {
       "change": {
@@ -332383,7 +333285,7 @@
         "tier_a": true,
         "old_registration_check": null
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[77, \"registration\", null]": {
       "change": {
@@ -332467,7 +333369,7 @@
         "tier_a": true,
         "old_registration_check": null
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[113, \"price_rub\", 1]": {
       "change": {
@@ -332531,7 +333433,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[89, \"slot_start\", 3]": {
       "change": {
@@ -332618,7 +333520,7 @@
         "conflict": false,
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[89, \"registration\", null]": {
       "change": {
@@ -332702,7 +333604,7 @@
         "tier_a": false,
         "old_registration_check": null
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[90, \"registration\", null]": {
       "change": {
@@ -332786,7 +333688,7 @@
         "tier_a": false,
         "old_registration_check": null
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[142, \"price_rub\", 3]": {
       "change": {
@@ -332871,7 +333773,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[142, \"price_rub\", 2]": {
       "change": {
@@ -332956,7 +333858,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[142, \"price_rub\", 1]": {
       "change": {
@@ -333041,7 +333943,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[179, \"slot_start\", 9]": {
       "change": {
@@ -333106,7 +334008,7 @@
         "conflict": false,
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[9, \"slot_start\", 2]": {
       "change": {
@@ -333215,7 +334117,7 @@
         "conflict": false,
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[95, \"price_rub\", 1]": {
       "change": {
@@ -333301,7 +334203,7 @@
         "price_until": "2027-03-14",
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[95, \"price_rub\", 2]": {
       "change": {
@@ -333387,7 +334289,7 @@
         "price_until": "2027-03-14",
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[95, \"price_rub\", 3]": {
       "change": {
@@ -333473,7 +334375,7 @@
         "price_until": "2027-03-14",
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[96, \"registration\", null]": {
       "change": {
@@ -333557,7 +334459,7 @@
         "tier_a": false,
         "old_registration_check": null
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[25, \"price_rub\", 3]": {
       "change": {
@@ -333642,7 +334544,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[25, \"price_rub\", 2]": {
       "change": {
@@ -333727,7 +334629,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[25, \"price_rub\", 1]": {
       "change": {
@@ -333812,7 +334714,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[33, \"price_rub\", 6]": {
       "change": {
@@ -333876,7 +334778,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[119, \"slot_start\", 2]": {
       "change": {
@@ -333963,7 +334865,7 @@
         "conflict": false,
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[119, \"slot_start\", 3]": {
       "change": {
@@ -334050,7 +334952,7 @@
         "conflict": false,
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[119, \"slot_start\", 4]": {
       "change": {
@@ -334137,7 +335039,7 @@
         "conflict": false,
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[119, \"slot_start\", 5]": {
       "change": {
@@ -334224,7 +335126,7 @@
         "conflict": false,
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[119, \"price_rub\", 8]": {
       "change": {
@@ -334288,7 +335190,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[120, \"slot_start\", 3]": {
       "change": {
@@ -334375,7 +335277,7 @@
         "conflict": false,
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[47, \"price_rub\", 7]": {
       "change": {
@@ -334460,7 +335362,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[47, \"price_rub\", 6]": {
       "change": {
@@ -334545,7 +335447,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[47, \"price_rub\", 5]": {
       "change": {
@@ -334630,7 +335532,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[47, \"price_rub\", 4]": {
       "change": {
@@ -334715,7 +335617,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[47, \"price_rub\", 3]": {
       "change": {
@@ -334800,7 +335702,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[48, \"price_rub\", 8]": {
       "change": {
@@ -334885,7 +335787,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[48, \"price_rub\", 7]": {
       "change": {
@@ -334970,7 +335872,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[48, \"price_rub\", 6]": {
       "change": {
@@ -335055,7 +335957,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[48, \"price_rub\", 5]": {
       "change": {
@@ -335140,7 +336042,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[48, \"price_rub\", 4]": {
       "change": {
@@ -335225,7 +336127,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[48, \"price_rub\", 1]": {
       "change": {
@@ -335310,7 +336212,7 @@
         "sharp_price": false,
         "old_tariff": {}
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[107, \"slot_start\", 5]": {
       "change": {
@@ -335419,7 +336321,7 @@
         "conflict": false,
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[107, \"slot_start\", 4]": {
       "change": {
@@ -335528,7 +336430,7 @@
         "conflict": false,
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[107, \"slot_start\", 3]": {
       "change": {
@@ -335637,7 +336539,7 @@
         "conflict": false,
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[107, \"slot_start\", 2]": {
       "change": {
@@ -335746,7 +336648,7 @@
         "conflict": false,
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[107, \"slot_start\", 1]": {
       "change": {
@@ -335855,7 +336757,7 @@
         "conflict": false,
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[107, \"registration\", null]": {
       "change": {
@@ -335939,7 +336841,7 @@
         "tier_a": false,
         "old_registration_check": null
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[4, \"source_notes\", null]": {
       "change": {
@@ -335983,7 +336885,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[114, \"source_notes\", null]": {
       "change": {
@@ -336086,7 +336988,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[115, \"source_notes\", null]": {
       "change": {
@@ -336161,7 +337063,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[8, \"source_notes\", null]": {
       "change": {
@@ -336292,7 +337194,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[117, \"source_notes\", null]": {
       "change": {
@@ -336367,7 +337269,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[182, \"source_notes\", null]": {
       "change": {
@@ -336486,7 +337388,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[183, \"source_notes\", null]": {
       "change": {
@@ -336605,7 +337507,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[184, \"source_notes\", null]": {
       "change": {
@@ -336724,7 +337626,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[185, \"source_notes\", null]": {
       "change": {
@@ -336843,7 +337745,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[186, \"source_notes\", null]": {
       "change": {
@@ -336962,7 +337864,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[12, \"source_notes\", null]": {
       "change": {
@@ -337006,7 +337908,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[187, \"source_notes\", null]": {
       "change": {
@@ -337125,7 +338027,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[16, \"source_notes\", null]": {
       "change": {
@@ -337169,7 +338071,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[17, \"source_notes\", null]": {
       "change": {
@@ -337213,7 +338115,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[188, \"source_notes\", null]": {
       "change": {
@@ -337332,7 +338234,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[23, \"source_notes\", null]": {
       "change": {
@@ -337376,7 +338278,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[189, \"source_notes\", null]": {
       "change": {
@@ -337495,7 +338397,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[24, \"source_notes\", null]": {
       "change": {
@@ -337539,7 +338441,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[26, \"source_notes\", null]": {
       "change": {
@@ -337583,7 +338485,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[27, \"source_notes\", null]": {
       "change": {
@@ -337627,7 +338529,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[190, \"source_notes\", null]": {
       "change": {
@@ -337746,7 +338648,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[191, \"source_notes\", null]": {
       "change": {
@@ -337865,7 +338767,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[197, \"source_notes\", null]": {
       "change": {
@@ -337984,7 +338886,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[198, \"source_notes\", null]": {
       "change": {
@@ -338103,7 +339005,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[132, \"source_notes\", null]": {
       "change": {
@@ -338178,7 +339080,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[151, \"source_notes\", null]": {
       "change": {
@@ -338222,7 +339124,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[152, \"source_notes\", null]": {
       "change": {
@@ -338266,7 +339168,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[199, \"source_notes\", null]": {
       "change": {
@@ -338385,7 +339287,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[200, \"source_notes\", null]": {
       "change": {
@@ -338504,7 +339406,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[32, \"source_notes\", null]": {
       "change": {
@@ -338548,7 +339450,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[201, \"source_notes\", null]": {
       "change": {
@@ -338667,7 +339569,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[202, \"source_notes\", null]": {
       "change": {
@@ -338786,7 +339688,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[203, \"source_notes\", null]": {
       "change": {
@@ -338905,7 +339807,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[37, \"source_notes\", null]": {
       "change": {
@@ -338949,7 +339851,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[38, \"source_notes\", null]": {
       "change": {
@@ -338993,7 +339895,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[204, \"source_notes\", null]": {
       "change": {
@@ -339112,7 +340014,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[205, \"source_notes\", null]": {
       "change": {
@@ -339231,7 +340133,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[206, \"source_notes\", null]": {
       "change": {
@@ -339350,7 +340252,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[207, \"source_notes\", null]": {
       "change": {
@@ -339469,7 +340371,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[126, \"source_notes\", null]": {
       "change": {
@@ -339544,7 +340446,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[42, \"source_notes\", null]": {
       "change": {
@@ -339588,7 +340490,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[208, \"source_notes\", null]": {
       "change": {
@@ -339707,7 +340609,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[209, \"source_notes\", null]": {
       "change": {
@@ -339826,7 +340728,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[210, \"source_notes\", null]": {
       "change": {
@@ -339945,7 +340847,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[211, \"source_notes\", null]": {
       "change": {
@@ -340064,7 +340966,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[75, \"source_notes\", null]": {
       "change": {
@@ -340108,7 +341010,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[212, \"source_notes\", null]": {
       "change": {
@@ -340227,7 +341129,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[213, \"source_notes\", null]": {
       "change": {
@@ -340346,7 +341248,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[214, \"source_notes\", null]": {
       "change": {
@@ -340465,7 +341367,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[215, \"source_notes\", null]": {
       "change": {
@@ -340584,7 +341486,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[216, \"source_notes\", null]": {
       "change": {
@@ -340703,7 +341605,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[217, \"source_notes\", null]": {
       "change": {
@@ -340822,7 +341724,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[49, \"source_notes\", null]": {
       "change": {
@@ -340866,7 +341768,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[127, \"source_notes\", null]": {
       "change": {
@@ -341473,7 +342375,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[153, \"source_notes\", null]": {
       "change": {
@@ -341517,7 +342419,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[218, \"source_notes\", null]": {
       "change": {
@@ -341636,7 +342538,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[219, \"source_notes\", null]": {
       "change": {
@@ -341755,7 +342657,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[220, \"source_notes\", null]": {
       "change": {
@@ -341874,7 +342776,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[76, \"source_notes\", null]": {
       "change": {
@@ -341918,7 +342820,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[56, \"source_notes\", null]": {
       "change": {
@@ -341962,7 +342864,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[192, \"source_notes\", null]": {
       "change": {
@@ -342081,7 +342983,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[193, \"source_notes\", null]": {
       "change": {
@@ -342200,7 +343102,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[194, \"source_notes\", null]": {
       "change": {
@@ -342319,7 +343221,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[195, \"source_notes\", null]": {
       "change": {
@@ -342438,7 +343340,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[58, \"source_notes\", null]": {
       "change": {
@@ -342482,7 +343384,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[196, \"source_notes\", null]": {
       "change": {
@@ -342601,7 +343503,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[77, \"source_notes\", null]": {
       "change": {
@@ -342645,7 +343547,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[79, \"source_notes\", null]": {
       "change": {
@@ -342748,7 +343650,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[150, \"source_notes\", null]": {
       "change": {
@@ -342877,7 +343779,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[64, \"source_notes\", null]": {
       "change": {
@@ -342921,7 +343823,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[169, \"source_notes\", null]": {
       "change": {
@@ -343064,7 +343966,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[111, \"source_notes\", null]": {
       "change": {
@@ -343108,7 +344010,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[252, \"race_addition\", null]": {
       "change": {
@@ -343668,7 +344570,7 @@
         },
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[112, \"source_notes\", null]": {
       "change": {
@@ -343712,7 +344614,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[154, \"source_notes\", null]": {
       "change": {
@@ -343756,7 +344658,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[3, \"source_notes\", null]": {
       "change": {
@@ -343800,7 +344702,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[113, \"source_notes\", null]": {
       "change": {
@@ -343844,7 +344746,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[156, \"source_notes\", null]": {
       "change": {
@@ -343888,7 +344790,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[174, \"source_notes\", null]": {
       "change": {
@@ -343963,7 +344865,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[175, \"source_notes\", null]": {
       "change": {
@@ -344092,7 +344994,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[129, \"source_notes\", null]": {
       "change": {
@@ -344152,7 +345054,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[124, \"source_notes\", null]": {
       "change": {
@@ -344317,7 +345219,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[179, \"source_notes\", null]": {
       "change": {
@@ -344500,7 +345402,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[95, \"source_notes\", null]": {
       "change": {
@@ -344644,7 +345546,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[130, \"source_notes\", null]": {
       "change": {
@@ -344704,7 +345606,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[131, \"source_notes\", null]": {
       "change": {
@@ -344848,7 +345750,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[243, \"source_notes\", null]": {
       "change": {
@@ -344959,7 +345861,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[133, \"source_notes\", null]": {
       "change": {
@@ -345019,7 +345921,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[125, \"source_notes\", null]": {
       "change": {
@@ -345100,7 +346002,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[134, \"source_notes\", null]": {
       "change": {
@@ -345160,7 +346062,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[135, \"source_notes\", null]": {
       "change": {
@@ -345220,7 +346122,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[137, \"source_notes\", null]": {
       "change": {
@@ -345280,7 +346182,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[138, \"source_notes\", null]": {
       "change": {
@@ -345403,7 +346305,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[250, \"source_notes\", null]": {
       "change": {
@@ -345514,7 +346416,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[139, \"source_notes\", null]": {
       "change": {
@@ -345574,7 +346476,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[253, \"race_addition\", null]": {
       "change": {
@@ -346001,7 +346903,7 @@
         },
         "tier_a": false
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[15, \"source_notes\", null]": {
       "change": {
@@ -346045,7 +346947,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[116, \"source_notes\", null]": {
       "change": {
@@ -346105,7 +347007,7 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     },
     "[252, \"source_notes\", null]": {
       "change": {
@@ -346252,10 +347154,121 @@
           "decision": "candidate"
         }
       },
-      "since": "52b94d5fe5cfb26cfa6a5204b74acd609cc6c400"
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
+    },
+    "[253, \"source_notes\", null]": {
+      "change": {
+        "policy_version": 2,
+        "race": "X юбилейный полумарафон «Бегущая Вологда»",
+        "race_id": 253,
+        "field": "source_notes",
+        "old": {},
+        "new": {
+          "missing:1": {
+            "kind": "missing",
+            "field": "course",
+            "slot_id": 1,
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda"
+          },
+          "missing:2": {
+            "kind": "missing",
+            "field": "course",
+            "slot_id": 2,
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda"
+          },
+          "missing:3": {
+            "kind": "missing",
+            "field": "course",
+            "slot_id": 3,
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda"
+          },
+          "missing:4": {
+            "kind": "missing",
+            "field": "course",
+            "slot_id": 4,
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda"
+          }
+        },
+        "slot_id": null,
+        "subject": "event",
+        "start": "2027-12-11",
+        "end": "2027-12-12",
+        "evidence": [
+          {
+            "source": "derived-notes",
+            "rank": 1,
+            "role": "primary",
+            "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027",
+            "value": {
+              "missing:1": {
+                "kind": "missing",
+                "field": "course",
+                "slot_id": 1,
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda"
+              },
+              "missing:2": {
+                "kind": "missing",
+                "field": "course",
+                "slot_id": 2,
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda"
+              },
+              "missing:3": {
+                "kind": "missing",
+                "field": "course",
+                "slot_id": 3,
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda"
+              },
+              "missing:4": {
+                "kind": "missing",
+                "field": "course",
+                "slot_id": 4,
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda"
+              }
+            },
+            "checked_at": "2026-12-16T12:00:00+03:00",
+            "decision": "candidate"
+          }
+        ],
+        "tier_a": false,
+        "selected": {
+          "source": "derived-notes",
+          "rank": 1,
+          "role": "primary",
+          "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027",
+          "value": {
+            "missing:1": {
+              "kind": "missing",
+              "field": "course",
+              "slot_id": 1,
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda"
+            },
+            "missing:2": {
+              "kind": "missing",
+              "field": "course",
+              "slot_id": 2,
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda"
+            },
+            "missing:3": {
+              "kind": "missing",
+              "field": "course",
+              "slot_id": 3,
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda"
+            },
+            "missing:4": {
+              "kind": "missing",
+              "field": "course",
+              "slot_id": 4,
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda"
+            }
+          },
+          "checked_at": "2026-12-16T12:00:00+03:00",
+          "decision": "candidate"
+        }
+      },
+      "since": "b5b3acdc554febf93126563ec0f5f6f78c9c2d31"
     }
   },
-  "current": "3392baadac284390405c3c765a2aaa96d660db7261bcbdf14db7a65be43b9ee7",
+  "current": "24842d6e82486ce76ab64817a7e101e5b2a92175085fefeeacbbc723fad31cc1",
   "conflicts": {
     "b3e19722184b5517e0f02e3cc174c3aee64c34d3195beba15e39138f8d1e17db": {
       "first_seen": "2026-12-10",
