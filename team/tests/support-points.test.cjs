@@ -84,3 +84,19 @@ test('сбой чтения объясняется как недоступнос
   const c=pageContext();assert.equal(vm.runInContext('supportPointEmptyMessage()',c),'Точки поддержки пока не отмечены.');
   c.teamReadState={phase:'unavailable',snapshot:null};assert.equal(vm.runInContext('filterEmptyMessage()',c),'Данные о точках поддержки временно недоступны');
 });
+test('списки владельца: кнопка ставит одно ежедневное обновление; оно подхватывает новые старты без кнопки',()=>{
+  const h=harness();h.props.TEAM_MODE='live';let races=[{id:1,name:'Первый',distances:[{id:1,name:'10 км'}]}];
+  h.state.fetch=()=>({getResponseCode:()=>200,getContentText:()=>JSON.stringify({version:1,races})});
+  h.ctx.setupTeamSupportPoints();h.ctx.setupTeamSupportPoints();
+  const daily=h.triggers.filter(t=>t.getHandlerFunction()==='refreshTeamSupportPointsDaily');
+  assert.equal(daily.length,1);assert.equal(daily[0].hour,6);assert.equal(daily[0].days,1);assert.equal(daily[0].timezone,'Europe/Moscow');
+  races=[...races,{id:2,name:'Новый',distances:[{id:1,name:'21,1 км'}]}];
+  h.ctx.refreshTeamSupportPointsDaily();
+  const list=h.sheets.get('Каталог для точек');assert.equal(list.cells[2][0],'2 · Новый');assert.equal(list.cells[2][1],'2 / 1 · Новый · 21,1 км');
+});
+test('списки владельца: ежедневное обновление при недоступном каталоге молча оставляет прежние списки',()=>{
+  const h=harness();h.ctx.setupTeamSupportPoints();const before=JSON.stringify(h.sheets.get('Каталог для точек').cells);
+  h.props.TEAM_MODE='live';h.state.fetch=()=>({getResponseCode:()=>503,getContentText:()=>''});
+  assert.doesNotThrow(()=>h.ctx.refreshTeamSupportPointsDaily());
+  assert.equal(JSON.stringify(h.sheets.get('Каталог для точек').cells),before);
+});
