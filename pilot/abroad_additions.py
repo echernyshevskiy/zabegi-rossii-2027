@@ -17,11 +17,17 @@ from bs4 import BeautifulSoup
 # Страницы иностранных организаторов бывают по 4–5 МБ (встроенные картинки и скрипты).
 LIMIT = 8_000_000
 MISSING_DATE = 'На официальной странице нет сверенной даты старта: '
+# reviewed_pages — та же сверка по фрагментам для российского старта, у которого нет площадки
+# и разборщика сайта (например, фестиваль на собственном сайте организатора, 16.12.2026).
+PAGE_PROVIDERS = ('reviewed_abroad', 'reviewed_pages')
 
 
 def check_profile(profile):
     row = profile['row'].split('|')
-    if not row[3].startswith('W-'):
+    if profile.get('provider') == 'reviewed_pages':
+        if row[3].startswith('W-') or not re.fullmatch(r'[A-Z]{2,3}', row[3]):
+            raise ValueError('Профиль reviewed_pages — только для российского региона; зарубежный — reviewed_abroad')
+    elif not row[3].startswith('W-'):
         raise ValueError('Профиль зарубежного старта — только для кода страны W-…')
     pages = profile.get('pages')
     if not isinstance(pages, list) or not pages:

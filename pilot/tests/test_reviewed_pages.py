@@ -1,0 +1,77 @@
+"""Российский старт без площадки и разборщика: сверка по фрагментам официальных страниц (16.12.2026)."""
+from copy import deepcopy
+import unittest
+from unittest.mock import patch
+
+from pilot import race_additions
+from pilot.abroad_additions import check_profile
+from pilot.tests.test_reserved_race_ids import RACES, auto_addition, profile, verify
+
+URL = 'https://summer.example.ru/'
+DATE = 'Фестиваль 12–14 июня 2027'
+
+
+def domestic(rid):
+    """Профиль reviewed_pages: как зарубежный, но с российским регионом."""
+    base = profile(rid)
+    columns = base['row'].split('|')
+    columns[3], columns[8], columns[14] = 'KLU', f'Летний фестиваль {rid}', URL
+    return dict(provider='reviewed_pages', row='|'.join(columns), detail=dict(state='planned'),
+                distance_ids=[], url=URL, date_fragment=DATE, pages=[dict(url=URL, fragments=[DATE, 'TRAIL 50 48,2 км'])])
+
+
+def page(*fragments):
+    return ('<html><body><p>' + '</p><p>'.join(fragments) + '</p></body></html>').encode()
+
+
+class ReviewedPagesTests(unittest.TestCase):
+    def test_profile_is_only_for_russian_regions_and_abroad_only_for_foreign(self):
+        check_profile(domestic(2))
+        foreign = domestic(2)
+        foreign['row'] = foreign['row'].replace('|KLU|', '|W-FRA|')
+        with self.assertRaisesRegex(ValueError, 'российского региона'):
+            check_profile(foreign)
+        abroad = deepcopy(domestic(2))
+        abroad['provider'] = 'reviewed_abroad'
+        with self.assertRaisesRegex(ValueError, 'зарубежного'):
+            check_profile(abroad)
+        for change in (lambda p: p.update(pages=[]), lambda p: p.update(date_fragment='2027'),
+                       lambda p: p['pages'][0].update(url='http://summer.example.ru/')):
+            broken = domestic(2)
+            change(broken)
+            with self.assertRaises(ValueError):
+                check_profile(broken)
+
+    def test_number_is_reserved_and_data_must_match_profile(self):
+        known = {'2': domestic(2)}
+        self.assertEqual(race_additions.reserved_race_ids({1}, known=known), {2})
+        self.assertEqual(race_additions.next_race_id({1}, known=known), 3)
+        self.assertEqual([a['race_id'] for a in verify(RACES, [known['2']], known)], [2])
+        changed = deepcopy(known['2'])
+        changed['detail'] = dict(state='open')
+        with self.assertRaisesRegex(ValueError, 'не совпадает'):
+            verify(RACES, [changed], known)
+        self.assertEqual([a['race_id'] for a in verify(RACES, [auto_addition(3)['new']], known)], [3])
+
+    def test_pages_are_read_again_and_daily_check_uses_date_fragment(self):
+        p = domestic(2)
+        proof = race_additions.confirm(dict(race_id=2, profile=p), lambda url: page(DATE, 'TRAIL 50 48,2 км'))
+        self.assertEqual(proof['pages'][0]['url'], URL)
+        with self.assertRaises(ValueError):
+            race_additions.confirm(dict(race_id=2, profile=p), lambda url: page(DATE))
+        baseline = dict(dates=['2027-05-01', '2027-05-01'])
+        fields = race_additions.parse_announcement(page(DATE), baseline, profile=p)
+        self.assertEqual(fields[0]['field'], 'date_range')
+
+    def test_autopilot_never_adds_it_and_daily_source_exists(self):
+        p = domestic(2)
+        with patch.object(race_additions, 'profiles', return_value={'2': p}):
+            result = race_additions.prepare(dict(active=[], entries={}), RACES, {}, {'races': {'1': []}})
+            self.assertEqual((result['additions'], result['blocked']), ([], []))
+            name = p['row'].split('|')[8]
+            sources = race_additions.definitions({name: dict(id=2)})
+        self.assertEqual([s.key for s in sources], ['announcement-2'])
+
+
+if __name__ == '__main__':
+    unittest.main()

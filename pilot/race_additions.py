@@ -6,6 +6,8 @@ from urllib.request import Request,urlopen
 from bs4 import BeautifulSoup
 
 PROFILES=Path(__file__).with_name('race_additions.json')
+# Профили со сверкой по фрагментам официальных страниц: зарубежные и российские без разборщика.
+PAGE_PROVIDERS=('reviewed_abroad','reviewed_pages')
 
 
 def profiles():
@@ -15,11 +17,11 @@ def profiles():
 
 
 def reserved_race_ids(catalogue_ids, *, known=None):
-    """Numbers held by trusted foreign profiles until the start enters the catalogue."""
+    """Numbers held by trusted page-checked profiles until the start enters the catalogue."""
     if known is None:
         known = profiles()
     reserved = {int(profile['row'].split('|', 1)[0])
-                for profile in known.values() if profile.get('provider') == 'reviewed_abroad'}
+                for profile in known.values() if profile.get('provider') in PAGE_PROVIDERS}
     return reserved.difference(catalogue_ids)
 
 
@@ -52,7 +54,7 @@ def verify_structure(base,head,before,after):
             result.append(dict(race_id=rid,slot_id=None,field='race_addition',old=None,new=after[rid],profile=dict(provider='autopilot',url=new['detail']['newRaceSource']['route']['url'],card=new)))
             expected += 1
             continue
-        fills_reservation = profile and profile.get('provider') == 'reviewed_abroad' and rid in reserved
+        fills_reservation = profile and profile.get('provider') in PAGE_PROVIDERS and rid in reserved
         if not profile or (not fills_reservation and rid != expected):
             raise ValueError('Нет точного проверенного профиля нового старта в доверенном коде')
         name=after[rid]['name']
@@ -70,7 +72,7 @@ def verify_structure(base,head,before,after):
         elif profile.get('provider')=='reviewed_html':
             if not profile.get('review_sha256') or profile.get('html_kind') not in ('volgograd_calendar','otime'):
                 raise ValueError('Нет проверенной схемы HTML-первоисточника')
-        elif profile.get('provider')=='reviewed_abroad':
+        elif profile.get('provider') in PAGE_PROVIDERS:
             from pilot.abroad_additions import check_profile
             check_profile(profile)
         elif after[rid]['slots'] or profile['detail'].get('state')!='planned':
@@ -152,7 +154,7 @@ def confirm(addition,fetch=None):
         card=profile['card']
         if card['detail']['newRaceSource']['owner']:raise ValueError('Owner addition needs exact consent validation')
         return verify(card,addition['race_id'],**({'fetch':fetch} if fetch else {}))
-    if profile.get('provider')=='reviewed_abroad':
+    if profile.get('provider') in PAGE_PROVIDERS:
         from pilot.abroad_additions import confirm as confirm_abroad
         return dict(race_id=addition['race_id'],field=addition.get('field','race_addition'),url=url,
                     checked_at=datetime.now(timezone.utc).isoformat(),pages=confirm_abroad(profile,fetch=fetch))
@@ -209,7 +211,7 @@ def parse_announcement(data,baseline,*,profile):
         return [make_field('date_range',facts['dates'],baseline['dates'],'Дата в карточке и разметке события'),
                 make_field('distances_km',facts['distances_km'],baseline['distances'],'Явное поле дистанции на странице организатора')]
     try:
-        if profile.get('provider')=='reviewed_abroad':
+        if profile.get('provider') in PAGE_PROVIDERS:
             from pilot.abroad_additions import daily_proof,page_text
             fragment=daily_proof(page_text(data),profile)
         else:fragment=extract(data,profile)
@@ -240,7 +242,7 @@ def definitions(baselines):
             # Лотерея следующего сезона: находка в «Анонсах организаторов», карточка не меняется.
             *(Source('lottery-'+rid,None,profile['lottery_watch']['url'],'text/html',
                      partial(parse_lottery_watch,race=names[int(rid)],watch=profile['lottery_watch']),('season_announcement',))
-              for rid,profile in known if profile.get('provider')=='reviewed_abroad' and 'lottery_watch' in profile)]
+              for rid,profile in known if profile.get('provider') in PAGE_PROVIDERS and 'lottery_watch' in profile)]
 
 
 def applies(profile,rid,names):
@@ -267,7 +269,7 @@ def prepare(state,rows,details,registry,*,now=None):
             if profile.get('provider')=='ironstar_primary' and names_by_id[int(rid)]!=profile['row'].split('|')[8]:
                 blocked.append(dict(race_id=int(rid),reason='Постоянный номер уже занят другим стартом'));break
             continue
-        if profile.get('provider')=='reviewed_abroad':continue  # добавляют вручную отдельным PR данных
+        if profile.get('provider') in PAGE_PROVIDERS:continue  # добавляют вручную отдельным PR данных
         if profile.get('provider') in ('reviewed_platform','reviewed_html') and not any(
                 state.get('entries',{}).get(key,{}).get('latest',{}).get('url')==profile['url'] for key in state.get('active',[])):
             continue
