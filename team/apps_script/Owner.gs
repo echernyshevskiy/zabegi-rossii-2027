@@ -120,8 +120,8 @@ function setupTeamSupportPoints() {
   return teamLocked_(function () {
     const config = teamConfig_(), book = SpreadsheetApp.getActiveSpreadsheet();
     if (!book || book.getId() !== config.bookId) throw Error('Откройте рабочую таблицу календаря.');
-    const catalog = teamCatalog_(config, Date.now());
-    if (!catalog) throw Error('Каталог сейчас недоступен. Прежние списки и точки сохранены. Повторите через час.');
+    const catalog = teamCatalog_(config, Date.now(), true);
+    if (!catalog) throw Error('Каталог сейчас недоступен. Прежние списки и точки сохранены. Повторите позже.');
     const name = 'Каталог для точек', headers = ['Старты — выбор для столбца A', 'Дистанции — выбор для столбца B'];
     const list = book.getSheetByName(name) || book.insertSheet(name);
     if (list.getLastRow() && JSON.stringify(list.getRange(1, 1, 1, 2).getValues()[0]) !== JSON.stringify(headers)) throw Error('Проверьте заголовки листа «Каталог для точек». Данные не изменены.');

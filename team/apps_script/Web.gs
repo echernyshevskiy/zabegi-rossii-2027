@@ -75,9 +75,14 @@ function teamPoints_(book) {
   });
 }
 function teamInvalidate_() { teamProps_().setProperty('TEAM_CACHE_VERSION', Utilities.getUuid()); }
-function teamPutCache_(key, value, seconds) {
+function teamPutCache_(key, value, seconds, maxBytes) {
   // Кэш необязателен: сбой или слишком большой ответ не ломает чтение и запись.
-  try { const json = JSON.stringify(value); if (json.length < 30000) CacheService.getScriptCache().put(key, json, seconds); } catch (_) {}
+  // maxBytes — для крупных значений (каталог): предел CacheService — 100 КБ на значение.
+  try {
+    const json = JSON.stringify(value);
+    const fits = maxBytes ? unescape(encodeURIComponent(json)).length < maxBytes : json.length < 30000;
+    if (fits) CacheService.getScriptCache().put(key, json, seconds);
+  } catch (_) {}
 }
 function teamGetCache_(key) {
   try { const value = CacheService.getScriptCache().get(key); return value ? JSON.parse(value) : null; } catch (_) { return null; }
@@ -86,17 +91,18 @@ function teamTestCatalog_() {
   return { version: 1, races: [{ id: 900001, name: 'Проверка этапа 1 — вымышленный забег',
     distances: [{ id: 11, name: 'Тестовая дистанция А' }, { id: 12, name: 'Тестовая дистанция Б' }] }] };
 }
-function teamCatalog_(config, now) {
+// fresh — явное действие владельца: скачать каталог сейчас, без часовой паузы между попытками.
+function teamCatalog_(config, now, fresh) {
   if (config.mode === 'test') return teamTestCatalog_();
   if (!/^https:\/\/[^\s?#]+\/races\.json$/.test(config.catalogUrl)) TeamCore.fail('not_configured');
   const source = teamHash_(config.catalogUrl, 'catalog');
   const cacheKey = 'catalog:' + source;
   const cached = teamGetCache_(cacheKey);
-  if (cached) { try { return TeamCore.catalog(cached); } catch (_) {} }
+  if (cached && !fresh) { try { return TeamCore.catalog(cached); } catch (_) {} }
   const p = teamProps_();
   const last = Number(p.getProperty('TEAM_CATALOG_ATTEMPT_AT'));
   // Время последней попытки долговечно: раннее вытеснение кэша не вызывает повторных загрузок.
-  if (p.getProperty('TEAM_CATALOG_SOURCE') === source && last && now - last < 3600000) return null;
+  if (!fresh && p.getProperty('TEAM_CATALOG_SOURCE') === source && last && now - last < 3600000) return null;
   p.setProperties({ TEAM_CATALOG_SOURCE: source, TEAM_CATALOG_ATTEMPT_AT: String(now) });
   try {
     const response = UrlFetchApp.fetch(config.catalogUrl, { muteHttpExceptions: true, followRedirects: true });
@@ -104,7 +110,7 @@ function teamCatalog_(config, now) {
     const text = response.getContentText();
     if (text.length > 250000) return null;
     const catalog = TeamCore.catalog(JSON.parse(text));
-    teamPutCache_(cacheKey, catalog, 3600);
+    teamPutCache_(cacheKey, catalog, 3600, 95000);
     return catalog;
   } catch (_) { return null; }
 }
