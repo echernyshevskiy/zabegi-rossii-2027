@@ -20087,5 +20087,227 @@
     ],
     "description": "Старт — в древнем городе Петра: трасса проходит мимо высеченных в скалах гробниц и храмов и уходит в пустыню с затяжными подъёмами. Покрытие — грунтовые и асфальтовые дороги, песок. Участвовать можно только с турпакетом организатора, отдельного стартового взноса нет.",
     "descriptionSource": "https://petra-desert-marathon.com/"
+  },
+  "Чарыш трейл": {
+    "slots": [
+      {
+        "km": 10,
+        "name": "M",
+        "date": "2027-05-29",
+        "time": "08:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            10,
+            "M"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-255",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+          "code": "054bb11f-1c9c-4e54-9d2d-855575485376"
+        },
+        "label": "M · 10 км"
+      },
+      {
+        "km": 5,
+        "name": "S",
+        "date": "2027-05-29",
+        "time": "08:00",
+        "id": 2,
+        "legacyKeys": [
+          [
+            5,
+            "S"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-255",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+          "code": "20884a9b-ad24-4e1d-b89c-4f3490e8f91c"
+        },
+        "label": "S · 5 км"
+      },
+      {
+        "km": 30,
+        "name": "XL",
+        "date": "2027-05-29",
+        "time": "08:00",
+        "id": 3,
+        "legacyKeys": [
+          [
+            30,
+            "XL"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-255",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+          "code": "99608d34-6c35-4209-9f44-6b53541f009d"
+        },
+        "label": "XL · 30 км"
+      },
+      {
+        "km": 20,
+        "name": "L",
+        "date": "2027-05-29",
+        "time": "08:00",
+        "id": 4,
+        "legacyKeys": [
+          [
+            20,
+            "L"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-255",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+          "code": "c928d5e1-0e11-4b8d-8907-42ba190adcc5"
+        },
+        "label": "L · 20 км"
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/Charyshtreyl2027",
+    "addedOn": "2026-12-16",
+    "newUntil": "2026-12-30",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "Charyshtreyl2027",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+        "name": "Трейл «Чарыш-Трейл»",
+        "place": "Красный Партизан · Алтайский край"
+      },
+      "card_digest": "89873a593dbf096924208117074e841b2e96d595822dd92a6b87e078f8d82c2e",
+      "rules_digest": "d82adc0d799a473cddca9cf949e9c7213e3254f1be5d04dc900a9a948b437cdb",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/e19e48a0-d51f-4b47-9fec-008a0af43421/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A7%D0%B0%D1%80%D1%8B%D1%88%20%D1%82%D1%80%D0%B5%D0%B9%D0%BB%202027.docx/download",
+    "sourcePlace": "Улица Гагарина, 4  ​с. Красный Партизан, Чарышский район, Алтайский край",
+    "registrationCheck": {
+      "on": "2026-12-16",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027"
+    }
+  },
+  "Фестиваль бега «Южный ветер»- V Открытый чемпионат г. Ростова-на-Дону по марафону": {
+    "slots": [
+      {
+        "km": 0.5,
+        "name": "Детский старт 500 м несоревновательный (до 10 лет)",
+        "date": "2027-06-13",
+        "id": 1,
+        "legacyKeys": [
+          [
+            0.5,
+            "Детский старт 500 м несоревновательный (до 10 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-256",
+          "url": "https://racetime.online/ti/SouthwindRun2027",
+          "code": "distance:0.5"
+        },
+        "audience": "kids",
+        "label": "Детский старт 500 м несоревновательный",
+        "maxAge": 10
+      },
+      {
+        "km": 1.0,
+        "name": "Детский старт 1000 м ( до 13 лет)",
+        "date": "2027-06-13",
+        "id": 2,
+        "legacyKeys": [
+          [
+            1.0,
+            "Детский старт 1000 м ( до 13 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-256",
+          "url": "https://racetime.online/ti/SouthwindRun2027",
+          "code": "distance:1.0"
+        },
+        "audience": "kids",
+        "label": "Детский старт 1000 м",
+        "maxAge": 13
+      },
+      {
+        "km": 12.12,
+        "name": "12120 м",
+        "date": "2027-06-13",
+        "id": 3,
+        "legacyKeys": [
+          [
+            12.12,
+            "12120 м"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-256",
+          "url": "https://racetime.online/ti/SouthwindRun2027",
+          "code": "distance:12.12"
+        }
+      },
+      {
+        "km": 24.24,
+        "name": "24240 м",
+        "date": "2027-06-13",
+        "id": 4,
+        "legacyKeys": [
+          [
+            24.24,
+            "24240 м"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-256",
+          "url": "https://racetime.online/ti/SouthwindRun2027",
+          "code": "distance:24.24"
+        }
+      },
+      {
+        "km": 6.06,
+        "name": "6060 м",
+        "date": "2027-06-13",
+        "id": 5,
+        "legacyKeys": [
+          [
+            6.06,
+            "6060 м"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-256",
+          "url": "https://racetime.online/ti/SouthwindRun2027",
+          "code": "distance:6.06"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://racetime.online/ti/SouthwindRun2027",
+    "addedOn": "2026-12-16",
+    "newUntil": "2026-12-30",
+    "newRaceSource": {
+      "route": {
+        "provider": "racetime",
+        "url": "https://racetime.online/ti/SouthwindRun2027",
+        "name": "II Фестиваль бега «Южный ветер»- V Открытый чемпионат г. Ростова-на-Дону по марафону.",
+        "place": "Ростов-на-Дону · Ростовская"
+      },
+      "card_digest": "70d12be0fc24bd9eb0d1715a77cd3352d88098ee3d53cfc013d76152f67d312b",
+      "rules_digest": "d82adc0d799a473cddca9cf949e9c7213e3254f1be5d04dc900a9a948b437cdb",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "registrationCheck": {
+      "on": "2026-12-16",
+      "state": "open",
+      "url": "https://racetime.online/ti/SouthwindRun2027"
+    }
   }
 }
