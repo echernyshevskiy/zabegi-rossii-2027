@@ -34,6 +34,17 @@ test('списки владельца: содержат названия, свя
   assert.equal(validation.value.range.sheet,list);assert.equal(validation.value.allowInvalid,true);
   assert.equal(JSON.stringify(h.sheets.get('Точки поддержки').cells),before);
 });
+test('списки владельца: меню качает свежий каталог даже сразу после чужой попытки; большой каталог кэшируется',()=>{
+  const h=harness();h.props.TEAM_MODE='live';
+  const races=Array.from({length:260},(_,i)=>({id:i+1,name:'Забег номер '+(i+1)+' — длинное название для объёма',distances:[{id:1,name:'42,2 км'},{id:2,name:'21,1 км'},{id:3,name:'10 км'}]}));
+  const text=JSON.stringify({version:1,races});assert.ok(text.length>30000);
+  h.state.fetch=()=>({getResponseCode:()=>200,getContentText:()=>text});
+  h.props.TEAM_CATALOG_SOURCE=h.ctx.teamHash_(h.ctx.teamConfig_().catalogUrl,'catalog');h.props.TEAM_CATALOG_ATTEMPT_AT=String(h.state.now);
+  assert.equal(h.ctx.teamCatalog_(h.ctx.teamConfig_(),h.state.now),null);  // обычный запрос ждёт час
+  h.ctx.setupTeamSupportPoints();
+  const list=h.sheets.get('Каталог для точек');assert.match(list.cells[260][0],/^260 · /);
+  const fetches=h.state.fetches.length;assert.ok(h.ctx.teamCatalog_(h.ctx.teamConfig_(),h.state.now));assert.equal(h.state.fetches.length,fetches);
+});
 test('списки владельца: ошибка загрузки live-каталога сохраняет прежний список и точки',()=>{
   const h=harness();h.ctx.setupTeamSupportPoints();const before=JSON.stringify(h.sheets.get('Каталог для точек').cells);h.props.TEAM_MODE='live';
   assert.throws(()=>h.ctx.setupTeamSupportPoints(),/Каталог сейчас недоступен/);
