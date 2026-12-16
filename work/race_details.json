@@ -652,15 +652,7 @@
       "state": "open",
       "url": "https://myrace.info/events/2255"
     },
-    "autopilotNotes": {
-      "executor:document": {
-        "kind": "review",
-        "field": "document",
-        "slot_id": null,
-        "url": "https://springrun.ru/upload/uf/66b/Polozhenie-Vesenniy-2027-draft.pdf",
-        "observed": "6baa81b15fb158f7fe0381544ecb81bed8bead6908bb3fa39bba7a86f787dfac"
-      }
-    }
+    "autopilotNotes": {}
   },
   "Галичское Заозерье · городской полумарафон": {
     "description": "Городской полумарафон проходит в старой части Галича и входит в календарь «Галичского Заозерья». Этот старт дополняют городские экскурсии и концерт. Летний трейловый фестиваль у озера проводят отдельно.",
@@ -8106,7 +8098,16 @@
         ]
       }
     ],
-    "terrain": "Маршруты от Кремля к Витославлицам и Юрьеву монастырю, вдоль Волхова и озера Мячино."
+    "terrain": "Маршруты от Кремля к Витославлицам и Юрьеву монастырю, вдоль Волхова и озера Мячино.",
+    "autopilotNotes": {
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://reg.russiarunning.com/file/3aec38fa-59da-4f10-a53c-7f097fa3d4ef/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20Novgorod%20ICE-2027.pdf/download",
+        "observed": "724d24167ddc63b569f03dbcc360d75c7a8ea7177001dd9f486db9d0965fa970"
+      }
+    }
   },
   "Аргамак Трейл": {
     "description": "Трейл проходит в археологическом парке «Аргамач» в долине реки Пальны. Местность вокруг трасс изрезана ущельями, на склонах видны выходы скальных пород. Рядом с открытыми степными участками растут дубравы.",
@@ -19880,6 +19881,149 @@
       "on": "2026-12-15",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=isetultratrail2027"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=isetultratrail2027"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=isetultratrail2027"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=isetultratrail2027"
+      },
+      "missing:4": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 4,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=isetultratrail2027"
+      },
+      "missing:5": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 5,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=isetultratrail2027"
+      },
+      "missing:6": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 6,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=isetultratrail2027"
+      }
+    }
+  },
+  "X юбилейный полумарафон «Бегущая Вологда»": {
+    "slots": [
+      {
+        "km": 21.097,
+        "name": "21 КМ",
+        "date": "2027-12-12",
+        "time": "10:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            21.097,
+            "21 КМ"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-253",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda",
+          "code": "20287025-489d-402c-91b2-37df5309619a"
+        },
+        "label": "21 км"
+      },
+      {
+        "km": 5,
+        "name": "5 КМ",
+        "date": "2027-12-12",
+        "time": "10:00",
+        "id": 2,
+        "legacyKeys": [
+          [
+            5,
+            "5 КМ"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-253",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda",
+          "code": "3ddc71f1-034c-4216-b4b1-5c0e85697715"
+        },
+        "label": "5 км"
+      },
+      {
+        "km": 10,
+        "name": "10 КМ",
+        "date": "2027-12-12",
+        "time": "10:00",
+        "id": 3,
+        "legacyKeys": [
+          [
+            10,
+            "10 КМ"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-253",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda",
+          "code": "6f2514ad-ddc3-4c17-840c-d504d1d2d281"
+        },
+        "label": "10 км"
+      },
+      {
+        "km": 5,
+        "name": "Северная ходьба",
+        "date": "2027-12-12",
+        "time": "11:00",
+        "id": 4,
+        "legacyKeys": [
+          [
+            5,
+            "Северная ходьба"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-253",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda",
+          "code": "d18d2c77-8069-4f99-9ad3-f2167335d34c"
+        },
+        "label": "Северная ходьба · 5 км"
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/XyubileynyypolumarafonBegushchayaVologda",
+    "addedOn": "2026-12-16",
+    "newUntil": "2026-12-30",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "XyubileynyypolumarafonBegushchayaVologda",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda",
+        "name": "X Юбилейный Полумарафон «Бегущая Вологда»",
+        "place": "Вологда · Вологодская"
+      },
+      "card_digest": "f3228a43fee70f0557e3d7769127980fb727942149a1d649001c989745259dd1",
+      "rules_digest": "d82adc0d799a473cddca9cf949e9c7213e3254f1be5d04dc900a9a948b437cdb",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/b2579c73-dc1e-4afb-8098-dd2f9a744a97/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20X%20%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%91%D0%B5%D0%B3%D1%83%D1%89%D0%B0%D1%8F%20%D0%92%D0%BE%D0%BB%D0%BE%D0%B3%D0%B4%D0%B0.pdf/download",
+    "sourcePlace": "г. Вологда",
+    "registrationCheck": {
+      "on": "2026-12-16",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda"
     }
   }
 }
