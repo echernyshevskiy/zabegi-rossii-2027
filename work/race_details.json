@@ -20051,5 +20051,41 @@
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda"
       }
     }
+  },
+  "Пустынный марафон в Петре": {
+    "state": "open",
+    "originalName": "Petra Desert Marathon",
+    "utcOffset": "+03:00",
+    "regUrl": "https://petra-desert-marathon.com/registration",
+    "slots": [
+      {
+        "km": 42.195,
+        "date": "2027-09-04",
+        "time": "06:30",
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ],
+        "limit": 420
+      },
+      {
+        "km": 25,
+        "date": "2027-09-04",
+        "time": "06:30",
+        "id": 2,
+        "legacyKeys": [
+          [
+            25,
+            ""
+          ]
+        ],
+        "limit": 420
+      }
+    ],
+    "description": "Старт — в древнем городе Петра: трасса проходит мимо высеченных в скалах гробниц и храмов и уходит в пустыню с затяжными подъёмами. Покрытие — грунтовые и асфальтовые дороги, песок. Участвовать можно только с турпакетом организатора, отдельного стартового взноса нет.",
+    "descriptionSource": "https://petra-desert-marathon.com/"
   }
 }
