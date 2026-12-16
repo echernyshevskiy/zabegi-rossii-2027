@@ -23,6 +23,28 @@ class ToplistChecks(unittest.TestCase):
                     'prices': {7.8: 2900}}
         return parse_toplist(self.sample(**kwargs), baseline, url=self.url,course_ids={'7.8 км / +145 м':1,'10 км':2}, today=date.fromisoformat(day))
 
+    def test_unpublished_offer_requires_explicit_platform_sentinels(self):
+        html = self.sample().split('<div class="distance-registration-card__price"')[0] + '</div>'
+        pool = []
+        def ref(value):
+            pool.append(value)
+            return len(pool) - 1
+        tariff = ref(dict(type=ref(None), scenarios=ref([])))
+        course = dict(id=ref(1), length=ref(7.8), distanceDate=ref('2027-04-11'),
+                      isRegistrationOpen=ref(0), slotNumber=ref(0), registrationsCount=ref(None),
+                      slotPrice=ref(-1), slotPriceScenario=tariff, isArbitrarySlotPrice=ref(0))
+        distances = ref([ref(course)])
+        ref(dict(id=ref(1), name=ref('Пример 2027'), slug=ref('example-2027'),
+                 beginDate=ref('2027-04-11'), endDate=ref('2027-04-11'),
+                 isRegistrationOpen=ref(0), distances=distances))
+        baseline = dict(dates=['2027-04-11'] * 2, slots=[dict(id=1, km=7.8)], prices={})
+        def read():
+            page = html + '<script type="application/json" id="__NUXT_DATA__">' + json.dumps(pool) + '</script>'
+            return parse_toplist(page, baseline, url=self.url, today=date(2026, 12, 16))
+        self.assertEqual({f['field'] for f in read() if f.get('not_published')}, {'price_rub', 'registration'})
+        del course['slotPrice']
+        self.assertFalse(any(f.get('not_published') for f in read()))
+
     def test_current_price_and_next_price_are_not_confused(self):
         field = self.parse('2027-03-14')[1]
         self.assertEqual(field['observed'], 3000)

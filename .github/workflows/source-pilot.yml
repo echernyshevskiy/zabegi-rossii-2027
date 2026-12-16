@@ -233,7 +233,7 @@ jobs:
         with:
           name: source-pilot-report
           path: .pilot
-      - name: Create issue after repeated source failures
+      - name: Track repeated source failures and recovery
         env:
           GH_TOKEN: ${{ github.token }}
         run: python -m pilot.source_unavailability --repo "$GITHUB_REPOSITORY" --report .pilot/report.json

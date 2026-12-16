@@ -1116,6 +1116,7 @@ def parse_toplist(data, baseline, *, url, today=None, course_ids=None):
         fields.append(unavailable_field('price_rub', 'TopList has duplicate distances with different purchase options'))
     else:
         fields.extend(amounts);fields.extend(future_tariffs)
+    unpublished = False
     try:
         embedded=read_toplist_event(page,url,event,nonrunning_options=
             SOURCE_REGISTRY.get('toplist_nonrunning_options',{}).get(str(baseline.get('id')),()))
@@ -1136,11 +1137,23 @@ def parse_toplist(data, baseline, *, url, today=None, course_ids=None):
             if state:
                 fields.append(dict(make_field('registration',state,baseline.get('state'),
                                               'Статусы регистрации и лимиты слотов в данных TopList'),course_states=states))
-            else:
-                fields.append(unavailable_field('registration','Регистрация недоступна: причина и дата открытия не подтверждены'))
             cards=page.select('.race-distance-card')
             if len(cards)!=len(embedded['distances']):
                 raise SourceError('TopList course cards do not match embedded identities')
+            # The event's offer settings are independent of how distance
+            # lengths are rounded for display in the inventory below.
+            flag = embedded['isRegistrationOpen']
+            courses = [c for c in embedded['distances'] if not c.get('nonrunning')]
+            unpublished = (not state and today.isoformat() < dates[0]
+                           and type(flag) in (int, bool) and flag == 0 and courses
+                           and all(c.get('offer_unpublished') for c in courses)
+                           and not page.select('.distance-registration-card__price, .distance-price-notice__item'))
+            if unpublished:
+                proof = 'TopList: запись выключена, цены и тарифы ещё не опубликованы'
+                fields.extend(dict(unavailable_field(field, proof), not_published=True)
+                              for field in ('registration', 'price_rub'))
+            elif not state:
+                fields.append(unavailable_field('registration','Регистрация недоступна: причина и дата открытия не подтверждены'))
             inventory=[]
             for course,card in zip(embedded['distances'],cards):
                 if course.get('nonrunning'):continue
@@ -1157,7 +1170,8 @@ def parse_toplist(data, baseline, *, url, today=None, course_ids=None):
             if excluded:snapshot['excluded_nonrunning']=excluded
             fields.extend(inventory_fields(snapshot,baseline))
     except (ValueError,KeyError,TypeError) as error:
-        fields.append(unavailable_field('registration',error))
+        name = 'course_inventory' if unpublished else 'registration'
+        fields.append(unavailable_field(name,error))
     from pilot.price_periods import price_deadline_fields
     return price_deadline_fields(fields, baseline, today)
 

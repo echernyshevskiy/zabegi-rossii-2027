@@ -1,16 +1,31 @@
-"""Open an issue only after the same source fails in consecutive full scans."""
+"""Track outages and recovery across consecutive full scans."""
 
 import argparse
 import json
 import os
+import re
 import subprocess
+from itertools import chain
 from pathlib import Path
 
 from pilot.reliability_history import github, load_report
 
 
+MARKER = re.compile(r'\A<!-- source-unavailable:([a-z0-9-]+):(\d+) -->\r?(?:\n|$)')
+
+
+def full_scan(report):
+    return (report is not None and report.get('trigger') == 'scheduled'
+            and report.get('input') == 'live' and report.get('recovery') != 'selective'
+            and report.get('status') != 'skipped')
+
+
+def source_identity(row):
+    return row['source'], row['url'], row.get('race')
+
+
 def failed_sources(report):
-    return {(row['source'], row['url'], row.get('race')): row
+    return {source_identity(row): row
             for row in report.get('sources', [])
             if row.get('status') == 'error' or 'error' in row}
 
@@ -27,12 +42,11 @@ def failure_streaks(current, previous):
     for run_id, report in previous:
         if not open_keys:
             break
-        if report is None or report.get('trigger') != 'scheduled':
+        if not full_scan(report):
             break
         errors = failed_sources(report)
-        identities = {(row['source'], row['url'], row.get('race')) for row in report.get('sources', [])}
         for key in list(open_keys):
-            if key not in identities or key not in errors:
+            if key not in errors:
                 open_keys.remove(key)
             else:
                 count, _, row = active[key]
@@ -43,17 +57,67 @@ def failure_streaks(current, previous):
 def recent_reports(repo, current_id):
     response = json.loads(github(f'repos/{repo}/actions/workflows/source-pilot.yml/runs',
                                  branch='main', event='schedule', per_page=100))
-    for run in response['workflow_runs']:
-        if run['id'] == current_id or run['status'] != 'completed':
+    runs = response['workflow_runs']
+    current = next((run for run in runs if run['id'] == current_id), None)
+    if current is None:
+        return
+    # Never count a queued or newer run when an older attempt is rerun.
+    for run in sorted(runs, key=lambda row: row['run_number'], reverse=True):
+        if run['run_number'] >= current['run_number']:
             continue
+        if run['status'] != 'completed':
+            yield run['id'], None
+            break
         yield run['id'], load_report(repo, run['id'])
 
 
-def existing_markers(repo):
+def existing_issues(repo):
     result = subprocess.run(['gh', 'issue', 'list', '--repo', repo, '--state', 'all',
-                             '--limit', '200', '--json', 'body'],
-                            capture_output=True, text=True, check=True, timeout=30)
-    return '\n'.join((issue.get('body') or '') for issue in json.loads(result.stdout))
+                             '--limit', '1000', '--json', 'body,number,state'],
+                            capture_output=True, encoding='utf-8', check=True, timeout=30)
+    return [issue for issue in json.loads(result.stdout) if MARKER.match(issue.get('body') or '')]
+
+
+def read_sources(report):
+    if not full_scan(report):
+        return set()
+    attempted = report.get('attempted_sources')
+    return {source_identity(row) for row in report.get('sources', [])
+            if (attempted is None or row['source'] in attempted)
+            and not any(row.get(key) for key in ('primary_error', 'evening_error', 'reused', 'deferred'))
+            and 'error' not in row and row.get('regulation_current') is not False
+            and (row.get('status') == 'observed'
+                 or row.get('status') == 'partial'
+                 and any(item in ('observed', 'signal') for item in row.get('checks', {}).values()))}
+
+
+def close_issues(repo, current, previous, issues, *, runner=None):
+    if previous is None:
+        return []
+    previous_id, previous_report = previous
+    if previous_id == current['run_id']:
+        return []
+    recovered = read_sources(current) & read_sources(previous_report)
+    runner = runner or subprocess.run
+    closed = []
+    for issue in issues:
+        body = issue.get('body') or ''
+        marker = MARKER.match(body)
+        if issue.get('state') != 'OPEN' or not marker or int(marker[2]) >= previous_id:
+            continue
+        lines = set(body.splitlines())
+        if not any(source == marker[1] and f'- URL: {url}' in lines
+                   and f'- Забег: {race or "общий источник"}' in lines
+                   for source, url, race in recovered):
+            continue
+        comment = ('Источник прочитан в двух полных плановых проверках подряд. '
+                   f'[Первая](https://github.com/{repo}/actions/runs/{previous_id}), '
+                   f'[вторая](https://github.com/{repo}/actions/runs/{current["run_id"]}).')
+        number = issue['number']
+        runner(['gh', 'issue', 'close', str(number), '--repo', repo, '--reason', 'completed',
+                '--comment', comment], check=True, timeout=30)
+        closed.append(number)
+    return closed
 
 
 def create_issues(repo, current, previous, existing, *, runner=None):
@@ -85,11 +149,15 @@ def main():
     parser.add_argument('--report', type=Path, required=True)
     args = parser.parse_args()
     current = json.loads(args.report.read_text(encoding='utf-8'))
-    if current.get('trigger') != 'scheduled' or current.get('input') != 'live':
+    if not full_scan(current):
         return
     current['run_id'] = int(os.environ['GITHUB_RUN_ID'])
-    create_issues(args.repo, current, recent_reports(args.repo, current['run_id']),
-                  existing_markers(args.repo))
+    issues = existing_issues(args.repo)
+    previous = recent_reports(args.repo, current['run_id'])
+    preceding = next(previous, None)
+    close_issues(args.repo, current, preceding, issues)
+    history = chain((preceding,), previous) if preceding else ()
+    create_issues(args.repo, current, history, '\n'.join(issue['body'] for issue in issues))
 
 
 if __name__ == '__main__':

@@ -113,13 +113,18 @@ def parse_page(data, baseline, *, event, today=None):
             return fields
         texts=[visible_text(node).casefold() for node in page.select(rule['selector'])]
         states=set()
+        registration_unpublished = False
         for text in texts:
-            if re.search(r'регистрация[^.!?]{0,160}закрыта по достижению лимита участников',text):
+            if re.search(r'регистрация(?:[^.!?«»]|«[^»]+»){0,160}закрыта по достижению лимита участников',text):
                 states.add('soldout')
             elif re.search(r'\bрегистрация\s+закрыта\b',text):states.add('closed')
             elif re.search(r'\bрегистрация\s+открыта\b',text):states.add('open')
-        if len(states)==1:
+            if re.search(r'\bрегистрация\s+(?:ещ[её] не открыта|скоро откроется)\b', text):
+                registration_unpublished = True
+        if len(states)==1 and not registration_unpublished:
             fields.append(make_field('registration',states.pop(),baseline.get('state'),'Явное состояние в блоке регистрации организатора'))
+        elif not states and registration_unpublished:
+            fields.append(dict(unavailable_field('registration','Организатор сообщает, что регистрация ещё не открыта'), not_published=True))
         else:
             fields.append(unavailable_field('registration','Нет однозначного явного статуса; ссылка на регистрацию не доказывает наличие мест'))
     for rule in event.get('prices',[]):

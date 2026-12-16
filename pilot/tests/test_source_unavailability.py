@@ -2,7 +2,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock
 
-from pilot.source_unavailability import create_issues, failure_streaks
+from pilot.source_unavailability import close_issues, create_issues, failure_streaks
 
 
 def report(run_id, status, *, trigger='scheduled', url='https://example.org/source'):
@@ -46,6 +46,38 @@ class SourceUnavailabilityTests(unittest.TestCase):
         previous = [(3, report(3, 'observed')), (2, report(2, 'error'))]
         streak = failure_streaks(current, previous)
         self.assertEqual(next(iter(streak.values()))[:2], (1, 4))
+
+    def test_outage_recovers_after_two_successes_and_only_closes_matching_issues(self):
+        runner = Mock()
+        create_issues('owner/repo', report(2, 'error'), [(1, report(1, 'error'))], '', runner=runner)
+        body = runner.call_args.args[0][-1]
+        issue = dict(number=10, state='OPEN', body=body)
+        runner.reset_mock()
+        wrong_identity = dict(issue, number=11, body=body.replace('example.org', 'other.example'))
+        missing_marker = dict(issue, number=12, body=body.split('\n', 1)[1])
+        already_closed = dict(issue, number=13, state='CLOSED')
+        self.assertEqual(close_issues('owner/repo', report(3, 'observed'), (2, report(2, 'error')),
+                                      [issue], runner=runner), [])
+        runner.assert_not_called()
+        self.assertEqual(close_issues('owner/repo', report(4, 'observed'), (3, report(3, 'observed')),
+                                      [issue, wrong_identity, missing_marker, already_closed], runner=runner), [10])
+        runner.assert_called_once()
+        command = runner.call_args.args[0]
+        self.assertEqual(command[:4], ['gh', 'issue', 'close', '10'])
+        self.assertIn('/actions/runs/3', command[-1])
+        self.assertIn('/actions/runs/4', command[-1])
+
+    def test_incomplete_coverage_does_not_count_toward_recovery(self):
+        current = report(4, 'observed')
+        body = '<!-- source-unavailable:source-1:1 -->\n- Забег: Забег\n- URL: https://example.org/source'
+        issue = dict(number=10, state='OPEN', body=body)
+        runner = Mock()
+        for changes in (dict(primary_error='timeout'), dict(reused=True), dict(status='partial')):
+            previous = report(3, 'observed')
+            previous['sources'][0].update(changes)
+            self.assertEqual(close_issues('owner/repo', current, (3, previous), [issue], runner=runner), [])
+        self.assertEqual(close_issues('owner/repo', current, (3, None), [issue], runner=runner), [])
+        runner.assert_not_called()
 
     def test_scheduled_notifier_requires_report_but_does_not_hide_test_failure(self):
         source=(Path(__file__).parents[2]/'.github/workflows/source-pilot.yml').read_text(encoding='utf-8')
