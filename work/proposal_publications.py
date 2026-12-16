@@ -59,20 +59,34 @@ def introduced(root,resolution):
     return dict(commit=commit,race_name=name,introduced_race_hash=hashlib.sha256(raw.encode()).hexdigest())
 
 
+def profile_links(root):
+    """Заявки, указанные в профилях ручного добавления (pilot/race_additions.json, поле proposal).
+
+    Профиль сливается первым PR, данные — вторым; связь пишут сразу в профиль, а номер PR
+    с данными находится сам, как у автодобавления.
+    """
+    path=Path(root)/'pilot/race_additions.json'
+    if not path.exists():return {}
+    races=json.loads(path.read_text(encoding='utf-8-sig')).get('races',{})
+    return {int(rid):profile['proposal'] for rid,profile in races.items()
+            if str(rid).isdigit() and isinstance(profile,dict) and 'proposal' in profile}
+
+
 def automatic(root,known):
-    """Старты, которые сборщик добавил по заявке участника (newRaceSource.route.proposal).
+    """Старты, добавленные по заявке участника: сборщиком (newRaceSource.route.proposal)
+    или вручную по профилю с полем proposal.
 
     PR берётся из темы коммита, который ввёл номер старта («… (#310)»). Это только подсказка:
     pilot/proposal_completion.py до закрытия заявки сверяет, что этот PR слит именно этим коммитом.
     """
     path=Path(root)/'work/race_details.json'
     if not path.exists():return []
-    details=json.loads(path.read_text(encoding='utf-8-sig'))
+    details=json.loads(path.read_text(encoding='utf-8-sig'));profiles=profile_links(root)
     text=(Path(root)/'work/races.txt').read_text(encoding='utf-8-sig');result=[]
     for line in text.splitlines():
         parts=line.split('|')
         if len(parts)<9 or not parts[0].isdigit():continue
-        link=details.get(parts[8],{}).get('newRaceSource',{}).get('route',{}).get('proposal')
+        link=details.get(parts[8],{}).get('newRaceSource',{}).get('route',{}).get('proposal') or profiles.get(int(parts[0]))
         if not isinstance(link,dict) or link.get('issue') in known:continue
         proof=introduced(root,dict(race_id=int(parts[0])))
         if not proof:continue

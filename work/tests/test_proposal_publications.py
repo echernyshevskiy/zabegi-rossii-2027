@@ -41,5 +41,30 @@ class PublicationReceipts(unittest.TestCase):
         with patch('subprocess.run',return_value=SimpleNamespace(returncode=0)),patch('subprocess.check_output',side_effect=outputs) as run:
             self.assertEqual(introduced('.',r)['commit'],'b'*40)
             self.assertIn('--first-parent',run.call_args_list[0].args[0])
+    def test_manual_profile_links_proposal_and_finds_data_pr(self):
+        """Профиль с полем proposal сливается первым PR; квитанция берёт номер PR с данными из истории."""
+        import subprocess
+        link=dict(issue=324,request_id='01a27dcc-4d31-731f-8d29-2fea360d240a',proposal_digest='d'*64)
+        row='254|09-04||W-JOR|30.3222|35.4518|T|C|Петра|Петра||||https://example.org/|https://example.org/'
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);(root/'work').mkdir();(root/'pilot').mkdir()
+            def git(*args):subprocess.run(['git','-c','user.name=t','-c','user.email=t@t',*args],cwd=root,check=True,capture_output=True)
+            put=lambda name,data:(root/name).write_text(data,encoding='utf-8')
+            put('work/races.txt','');put('work/race_details.json','{}');put('work/distance_ids.json','{"version":1,"races":{}}')
+            put('pilot/race_additions.json',json.dumps(dict(version=1,races={'254':dict(provider='reviewed_abroad',row=row,proposal=link)})))
+            git('init','-q');git('add','.');git('commit','-qm','Профиль (#327)')
+            put('work/races.txt',row+'\n');put('work/race_details.json','{"Петра":{"slots":[]}}');put('work/distance_ids.json','{"version":1,"races":{"254":[1]}}')
+            git('commit','-qam','Данные (#328)')
+            feed=build_feed(root)['publications']
+            self.assertEqual([(p['issue'],p['pr'],p['race_id']) for p in feed],[(324,328,254)])
+            put('work/proposal_resolutions.json',json.dumps(dict(version=1,resolutions=[dict(link,race_id=254,pr=328)])))
+            self.assertEqual(len(build_feed(root)['publications']),1)  # явная запись не дублирует квитанцию
+    def test_real_profile_links_are_well_formed(self):
+
+        from work.proposal_publications import profile_links
+        for rid,link in profile_links(Path(__file__).resolve().parents[2]).items():
+            self.assertEqual(set(link),{'issue','request_id','proposal_digest'},rid)
+            self.assertTrue(type(link['issue']) is int and link['issue']>0,rid)
+            self.assertRegex(link['request_id'],r'^[a-f0-9-]{36}$');self.assertRegex(link['proposal_digest'],r'^[a-f0-9]{64}$')
 
 if __name__=='__main__':unittest.main()
