@@ -126,9 +126,9 @@
   Текущая строка тарифа из проверенного блока цен. Подключены Медовый забег (№97) и
   Эстафета по Садовому кольцу (№24, индивидуальный зачёт).
 
-**Задачи от владельца:** единый состав карточки и отчёт о пробелах —
-`reviews/card-completeness-task-2026-12-14.md`; описания забегов —
-`reviews/race-descriptions-task-2026-12-15.md`.
+**Задачи от владельца:** состав карточки — `reviews/card-completeness-task-2026-12-14.md`;
+описания — `reviews/race-descriptions-task-2026-12-15.md`; тревоги источников —
+`reviews/source-alerts-task-2026-12-16.md`.
 
 **Тесты на снимке каталога (15.12).** Тесты в `pilot/tests` читают каталог из
 `pilot/tests/fixtures/catalogue-snapshot.json.gz` (`pilot.catalogue_snapshot`), а не из живых данных, —
