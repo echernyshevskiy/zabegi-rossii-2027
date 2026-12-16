@@ -20309,5 +20309,110 @@
       "state": "open",
       "url": "https://racetime.online/ti/SouthwindRun2027"
     }
+  },
+  "Summer Wild Fest": {
+    "state": "planned",
+    "opensOn": "2026-12-18",
+    "regUrl": "https://myrace.info/events/2300",
+    "slots": [
+      {
+        "name": "TRAIL NIGHT · 3,6 км",
+        "km": 3.6,
+        "date": "2027-06-12",
+        "time": "22:45",
+        "price": 12000,
+        "ascent": 50,
+        "limit": 60,
+        "id": 1,
+        "legacyKeys": [
+          [
+            3.6,
+            "TRAIL NIGHT · 3,6 км"
+          ]
+        ]
+      },
+      {
+        "name": "TRAIL 100 · 103,7 км",
+        "km": 103.7,
+        "date": "2027-06-13",
+        "time": "22:45",
+        "price": 12000,
+        "ascent": 800,
+        "limit": 1080,
+        "id": 2,
+        "legacyKeys": [
+          [
+            103.7,
+            "TRAIL 100 · 103,7 км"
+          ]
+        ]
+      },
+      {
+        "name": "TRAIL 50 · 48,2 км",
+        "km": 48.2,
+        "date": "2027-06-14",
+        "time": "08:30",
+        "price": 12000,
+        "ascent": 400,
+        "limit": 570,
+        "id": 3,
+        "legacyKeys": [
+          [
+            48.2,
+            "TRAIL 50 · 48,2 км"
+          ]
+        ]
+      },
+      {
+        "name": "TRAIL 35 · 34,6 км",
+        "km": 34.6,
+        "date": "2027-06-14",
+        "time": "09:00",
+        "price": 12000,
+        "ascent": 300,
+        "limit": 420,
+        "id": 4,
+        "legacyKeys": [
+          [
+            34.6,
+            "TRAIL 35 · 34,6 км"
+          ]
+        ]
+      },
+      {
+        "name": "TRAIL 17 · 17 км",
+        "km": 17,
+        "date": "2027-06-14",
+        "time": "09:50",
+        "price": 12000,
+        "ascent": 170,
+        "limit": 300,
+        "id": 5,
+        "legacyKeys": [
+          [
+            17,
+            "TRAIL 17 · 17 км"
+          ]
+        ]
+      },
+      {
+        "name": "TRAIL 10 · 9,4 км",
+        "km": 9.4,
+        "date": "2027-06-14",
+        "time": "09:30",
+        "price": 12000,
+        "ascent": 100,
+        "limit": 210,
+        "id": 6,
+        "legacyKeys": [
+          [
+            9.4,
+            "TRAIL 10 · 9,4 км"
+          ]
+        ]
+      }
+    ],
+    "description": "Летний фестиваль в арт-парке Никола-Ленивец: трейлы идут по лесным тропам и полям среди арт-объектов и пейзажей нацпарка «Угра». Кроме забегов в программе велозаезды, заплывы, гонка на SUP-досках, ориентирование и рогейн.",
+    "descriptionSource": "https://summer.wildtrail.ru/trail"
   }
 }
