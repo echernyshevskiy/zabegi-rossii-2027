@@ -838,37 +838,38 @@
     },
     "2026-12-16": {
       "day": "2026-12-16",
-      "checked_at": "2026-12-16T04:39:49.363980+00:00",
-      "pending": 19,
+      "checked_at": "2026-12-16T08:07:21.508617+00:00",
+      "pending": 20,
       "ready": 0,
-      "executor": 19,
+      "executor": 20,
       "documents": 0,
       "older_than_14": 0,
       "unknown_age": 0,
       "complete": false,
       "source_errors": 8,
       "sources": {
-        "new-race-171": 1,
-        "new-race-173": 1,
-        "new-race-179": 1,
-        "russiarunning-commerce-170": 1,
-        "russiarunning-commerce-176": 1,
-        "russiarunning-commerce-177": 1,
-        "regulation-3": 1,
-        "russiarunning-commerce-3": 1,
-        "russiarunning-3": 1,
-        "russiarunning-commerce-9": 1,
-        "regulation-9": 1,
-        "russiarunning-9": 1,
         "russiarunning-commerce-107": 5,
-        "russiarunning-107": 5,
-        "regulation-107": 5,
-        "toplist-134": 1,
+        "russiarunning-9": 1,
+        "regulation-9": 1,
+        "russiarunning-commerce-252": 1,
         "toplist-139": 1,
+        "new-race-179": 1,
+        "russiarunning-commerce-253": 1,
+        "russiarunning-commerce-3": 1,
+        "regulation-107": 5,
         "russiarunning-commerce-169": 1,
+        "regulation-3": 1,
+        "russiarunning-commerce-177": 1,
+        "russiarunning-107": 5,
+        "new-race-173": 1,
+        "russiarunning-3": 1,
+        "toplist-134": 1,
+        "russiarunning-commerce-9": 1,
+        "new-race-171": 1,
+        "russiarunning-commerce-176": 1,
         "russiarunning-commerce-174": 1,
         "myrace-87": 1,
-        "russiarunning-commerce-252": 1
+        "russiarunning-commerce-170": 1
       },
       "source_labels": {
         "new-race-171": "Пельменный кубок · 2 этап",
@@ -891,13 +892,14 @@
         "russiarunning-commerce-169": "Новогодний забег · Нефтекамск",
         "russiarunning-commerce-174": "О-трейл «Эстафета поколений»",
         "myrace-87": "Глинтвейновый забег",
-        "russiarunning-commerce-252": "Исеть Ультра Трейл"
+        "russiarunning-commerce-252": "Исеть Ультра Трейл",
+        "russiarunning-commerce-253": "X юбилейный полумарафон «Бегущая Вологда»"
       },
       "old_sources": {},
       "fields": {
         "distances_km": 3,
-        "course_changes": 9,
-        "slot_start": 7
+        "slot_start": 7,
+        "course_changes": 10
       }
     }
   }

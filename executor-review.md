@@ -365,7 +365,7 @@
 | Пробег «Grom 10k IzMyLove» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-11-20 ([источник](https://probeg.org/event/86280/)) | discovery:50b7bce4ebef3af450fa |
 | Соревнования «Скорость» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-11-20 ([источник](https://runc.run/#marathonItem16)) | discovery:3321ac869cce6880d259 |
 | Ежемесячные соревнования по бегу на 2 мили «Самопреодоление» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-11-21 ([источник](https://probeg.org/event/106456/)) | discovery:bb17f7537c642b4b0980 |
-| X Юбилейный Полумарафон «Бегущая Вологда» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-12-11 ([источник](https://probeg.org/event/108964/)) | discovery:83c4c95a9d310cbe588d |
+| X юбилейный полумарафон «Бегущая Вологда» | Изменения дистанций и вариантов | Разбирается автоматикой; вопрос владельцу не требуется | Без изменений | Нет в календаре: 1 (2028 М) ([источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda)) | 253:course_changes:inventory russiarunning commerce 253 s5 99c10698d652 |
 | Новогодний марафон «Сосновка» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-12-12 ([источник](https://probeg.org/event/106829/)) | discovery:7c6288e5e3c2445af401 |
 | Mad Fox Ultra | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-12-17 ([источник](https://probeg.org/event/106413/)) | discovery:d198bfc7ba9ec7a4ccf6 |
 | «Новогодний забег» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-12-18 ([источник](https://probeg.org/event/82253/)) | discovery:e31b3467bb3a59044b10 |
@@ -570,4 +570,9 @@
 | Исеть Ультра Трейл / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=isetultratrail2027) |
 | Исеть Ультра Трейл / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=isetultratrail2027) |
 | Исеть Ультра Трейл / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=isetultratrail2027) |
+| X юбилейный полумарафон «Бегущая Вологда» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda) |
+| X юбилейный полумарафон «Бегущая Вологда» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda) |
+| X юбилейный полумарафон «Бегущая Вологда» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda) |
+| X юбилейный полумарафон «Бегущая Вологда» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda) |
+| X юбилейный полумарафон «Бегущая Вологда» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda) |
 | Novgorod ICE / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/file/3aec38fa-59da-4f10-a53c-7f097fa3d4ef/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20Novgorod%20ICE-2027.pdf/download) |

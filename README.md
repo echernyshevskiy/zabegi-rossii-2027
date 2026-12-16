@@ -1,12 +1,12 @@
 # Очередь проверки календаря
 
-Требуют решения — **19**. Готово принять — **0**. Проверить документ — **0**. Расхождение источников — **19**.
+Требуют решения — **20**. Готово принять — **0**. Проверить документ — **0**. Расхождение источников — **20**.
 
-В ежедневной очереди — **19**. Ещё **0** документов находятся в [еженедельной сводке](weekly-review.md).
+В ежедневной очереди — **20**. Ещё **0** документов находятся в [еженедельной сводке](weekly-review.md).
 
 Внутри групп старты отсортированы по дате. Детские старты показаны отдельно с низким приоритетом.
 
-## Расхождение источников · 19
+## Расхождение источников · 20
 
 | Старт | Поле | Сейчас | Источники | Сверка | ID |
 |---|---|---|---|---|---|
@@ -29,6 +29,7 @@
 | 2027-08-22 · Челябинский марафон | Время старта · Марафон 42,2 км. | 2027-08-22 07:00 | 2027-08-22 07:00 ([russiarunning-107](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Chelyabinskiymarafon2027)) · 42km: 42.2 км, raceDate=2027-08-22T07:00:00<br>2027-08-22 07:00 ([russiarunning-commerce-107](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Chelyabinskiymarafon2027)) · 42km: 42.2 км, raceDate=2027-08-22T07:00:00<br>2027-08-22 08:00 ([regulation-107](https://reg.russiarunning.com/file/6a53c27d-2cd0-4bf9-b231-778274a22b5b/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A7%D0%B5%D0%BB%D1%8F%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027%20%D1%81.pdf/download)) · Сверено по программе положения 2027 года | 2026-12-16 | 107:slot_start:course-5 |
 | 2027-09-11 · Исеть Ультра Трейл | Изменения дистанций и вариантов · inventory:russiarunning-commerce-252:s5:9fcfa21d256f | Без изменений | Нет в календаре: 1 (Подростки 12-14) ([russiarunning-commerce-252](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=isetultratrail2027)) · Изменения состава и вариантов площадки | 2026-12-16 | 252:course_changes:inventory russiarunning commerce 252 s5 9fcfa21d256f |
 | 2027-10-16 · Сосновый рай | Изменения дистанций и вариантов · inventory:toplist-139:s5:941f3bbec966 | Без изменений | Нет в календаре: 1 (7 км / +50 м / Трек по Сосновому лесу без пункта питания. Угощения на финише.) ([toplist-139](https://toplist.run/race/sosnovyi-rai-2027-2026)) · Изменения состава и вариантов площадки | 2026-12-16 | 139:course_changes:inventory toplist 139 s5 941f3bbec966 |
+| 2027-12-11 · X юбилейный полумарафон «Бегущая Вологда» | Изменения дистанций и вариантов · inventory:russiarunning-commerce-253:s5:99c10698d652 | Без изменений | Нет в календаре: 1 (2028 М) ([russiarunning-commerce-253](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda)) · Изменения состава и вариантов площадки | 2026-12-16 | 253:course_changes:inventory russiarunning commerce 253 s5 99c10698d652 |
 
 ## Одобрено · 2
 
@@ -52,7 +53,7 @@
 | 2027-10-08 · ROSA RUN | Изменения дистанций и вариантов · inventory:official-commerce-150:s5:d7354917a113 | Без изменений | Изменено: 5 (ROSA BLACK TRAIL, ROSA CARNIVAL, ROSA GREEN TRAIL, ROSA PEAK, ROSA RED TRAIL) ([official-commerce-150](https://iron-star.com/event/rosa-run-2027)) · Изменения состава и вариантов площадки<br>Состав ROSA RUN не менялся: пять дистанций впервые привязаны к каталогу по sourceBinding (catalog_id null → ID). Решение 15.12.2026. · [Сверка](https://iron-star.com/event/rosa-run-2027) | 2026-12-15 | 150:course_changes:inventory official commerce 150 s5 d7354917a113 |
 | 2027-10-10 · Dilijan Trail Run 2027 | Даты забега | — | 2027-10-10 ([myrace-index](https://myrace.info/events/2264)) · Dilijan<br>Дилижан, Армения: событие вне географии календаря «Забеги России». · [Сверка](https://myrace.info/events/2264) | 2026-12-16 | discovery:c0ae39b1fdbda82b5c5b |
 
-## Сверено с календарём · 1705
+## Сверено с календарём · 1712
 
 | Старт | Поле | Сейчас | Источники | Сверка | ID |
 |---|---|---|---|---|---|
@@ -1756,6 +1757,13 @@
 | 2027-11-21 · Забег в парке Александрино | Изменения и проверка положений | Без изменений | Без изменений ([announcement-160](https://reg.o-time.ru/race/27050)) · Контроль ссылок, редакций, названия и сезона положения | 2026-12-10 | 160:regulation_changes:event |
 | 2027-11-21 · Легкоатлетический пробег &quot;Память&quot; &quot;Калач-на-Дону – Пятиморск&quot; | Даты забега | — | 2027-11-21 ([probeg-index](https://probeg.org/event/107619/)) · Калач-на-Дону · Волгоградская · 10 км | 2026-12-09 | discovery:564f14ad1aae56e754d9 |
 | 2027-12-11 · X Юбилейный Полумарафон «Бегущая Вологда» | Даты забега | — | 2027-12-11 ([probeg-index](https://probeg.org/event/108964/)) · Вологда · Вологодская · полумарафон, 10 км, 5 км | 2026-12-16 | discovery:83c4c95a9d310cbe588d |
+| 2027-12-11 · X юбилейный полумарафон «Бегущая Вологда» | Неоднозначная привязка дистанции · 5 КМ | — | Требуется привязка: 5 КМ, 2027-12-12; варианты календаря: №2, №4 ([russiarunning-commerce-253](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda)) · Код 3ddc71f1-034c-4216-b4b1-5c0e85697715; кандидаты: 2, 4 | 2026-12-16 | 253:course_binding:3ddc71f1-034c-4216-b4b1-5c0e85697715 |
+| 2027-12-11 · X юбилейный полумарафон «Бегущая Вологда» | Неоднозначная привязка дистанции · Северная ходьба | — | Требуется привязка: Северная ходьба, 2027-12-12; варианты календаря: №2, №4 ([russiarunning-commerce-253](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda)) · Код d18d2c77-8069-4f99-9ad3-f2167335d34c; кандидаты: 2, 4 | 2026-12-16 | 253:course_binding:d18d2c77-8069-4f99-9ad3-f2167335d34c |
+| 2027-12-11 · X юбилейный полумарафон «Бегущая Вологда» | Время старта · 21 КМ | — | 2027-12-12 10:00 ([russiarunning-commerce-253](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda)) · 20287025-489d-402c-91b2-37df5309619a: 21.097 км, raceDate=2027-12-12T10:00:00 | 2026-12-16 | 253:slot_start:20287025-489d-402c-91b2-37df5309619a |
+| 2027-12-11 · X юбилейный полумарафон «Бегущая Вологда» | Время старта · 2028 М | — | 2027-12-12 11:30 ([russiarunning-commerce-253](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda)) · 548e79c2-340e-4449-9cb4-24dd0759c1bf: 2.028 км, raceDate=2027-12-12T11:30:00 | 2026-12-16 | 253:slot_start:548e79c2-340e-4449-9cb4-24dd0759c1bf |
+| 2027-12-11 · X юбилейный полумарафон «Бегущая Вологда» | Время старта · 500 М | — | 2027-12-11 14:30 ([russiarunning-commerce-253](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda)) · 5dc5489b-16da-4e6d-ac46-b59b01075838: 0.5 км, raceDate=2027-12-11T14:30:00 | 2026-12-16 | 253:slot_start:5dc5489b-16da-4e6d-ac46-b59b01075838 |
+| 2027-12-11 · X юбилейный полумарафон «Бегущая Вологда» | Время старта · 10 КМ | — | 2027-12-12 10:00 ([russiarunning-commerce-253](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda)) · 6f2514ad-ddc3-4c17-840c-d504d1d2d281: 10 км, raceDate=2027-12-12T10:00:00 | 2026-12-16 | 253:slot_start:6f2514ad-ddc3-4c17-840c-d504d1d2d281 |
+| 2027-12-11 · X юбилейный полумарафон «Бегущая Вологда» | Время старта · 1 КМ | — | 2027-12-11 14:30 ([russiarunning-commerce-253](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda)) · b7de4e7e-cd98-4322-864f-f92c018386df: 1 км, raceDate=2027-12-11T14:30:00 | 2026-12-16 | 253:slot_start:b7de4e7e-cd98-4322-864f-f92c018386df |
 | 2027-12-12 · Новогодний марафон «Сосновка» | Даты забега | — | 2027-12-12 ([probeg-index](https://probeg.org/event/106829/)) · Санкт-Петербург · 63300 м, марафон, полумарафон, 10550 м, 5275 м, 3 км, эстафета 4х5275м | 2026-12-16 | discovery:7c6288e5e3c2445af401 |
 | 2027-12-17 · Mad Fox Ultra | Даты забега | — | 2027-12-17 ([probeg-index](https://probeg.org/event/106413/)) · Переславль-Залесский · Ярославская · 165 км (Valhalla Race 100 miles), 89300 м (50M), 75 км (K70), 40200 м (K40), 31900 м (K30), 21100 м (K20), 13100 м (К10), 3 км (Teen Ice Race 3К), 2 км (Snowman Fun Trail 2К), 1 км (Fun Run) | 2026-12-16 | discovery:d198bfc7ba9ec7a4ccf6 |
 | 2027-12-18 · «Новогодний забег» | Даты забега | — | 2027-12-18 ([probeg-index](https://probeg.org/event/82253/)) · Кемерово · Кемеровская · 15 км · Новогодний забег «Первый старт», Новогодний забег · Нефтекамск, Новогодний забег · Перовский сквер | 2026-12-16 | discovery:e31b3467bb3a59044b10 |
