@@ -59,9 +59,38 @@ def introduced(root,resolution):
     return dict(commit=commit,race_name=name,introduced_race_hash=hashlib.sha256(raw.encode()).hexdigest())
 
 
+def automatic(root,known):
+    """Старты, которые сборщик добавил по заявке участника (newRaceSource.route.proposal).
+
+    PR берётся из темы коммита, который ввёл номер старта («… (#310)»). Это только подсказка:
+    pilot/proposal_completion.py до закрытия заявки сверяет, что этот PR слит именно этим коммитом.
+    """
+    path=Path(root)/'work/race_details.json'
+    if not path.exists():return []
+    details=json.loads(path.read_text(encoding='utf-8-sig'))
+    text=(Path(root)/'work/races.txt').read_text(encoding='utf-8-sig');result=[]
+    for line in text.splitlines():
+        parts=line.split('|')
+        if len(parts)<9 or not parts[0].isdigit():continue
+        link=details.get(parts[8],{}).get('newRaceSource',{}).get('route',{}).get('proposal')
+        if not isinstance(link,dict) or link.get('issue') in known:continue
+        proof=introduced(root,dict(race_id=int(parts[0])))
+        if not proof:continue
+        try:subject=subprocess.check_output(['git','log','-1','--format=%s',proof['commit']],cwd=root,stderr=subprocess.DEVNULL).decode('utf-8').strip()
+        except (OSError,subprocess.CalledProcessError):continue
+        pr=re.search(r'\(#([1-9][0-9]*)\)$',subject)
+        if not pr:continue
+        row=dict(issue=link['issue'],request_id=link['request_id'],proposal_digest=link['proposal_digest'],race_id=int(parts[0]),pr=int(pr[1]))
+        if (type(row['issue']) is not int or row['issue']<=0 or not re.fullmatch(r'[a-f0-9-]{36}',str(row['request_id']))
+                or not re.fullmatch(r'[a-f0-9]{64}',str(row['proposal_digest']))):continue
+        result.append(row)
+    return result
+
+
 def build_feed(root,visible_ids=None):
     root=Path(root);text=(root/'work/races.txt').read_text(encoding='utf-8-sig');publications=[]
-    for resolution in mapping(root):
+    explicit=mapping(root)
+    for resolution in [*explicit,*automatic(root,{r['issue'] for r in explicit})]:
         rid=resolution['race_id']
         if not race_row(text,rid) or (visible_ids is not None and rid not in visible_ids):continue
         proof=introduced(root,resolution)

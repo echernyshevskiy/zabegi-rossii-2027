@@ -32,6 +32,7 @@ jobs:
       contents: read
       actions: read
       pull-requests: read
+      issues: read
     outputs:
       draft_id: ${{ steps.prepare.outputs.draft_id }}
       queue_ready: ${{ steps.prepare.outputs.queue_ready }}
@@ -151,6 +152,13 @@ jobs:
           if [[ -s .pilot/auto-key.txt ]]; then
             printf 'auto_id=%s\n' "$(cat .pilot/auto-key.txt)" >> "$GITHUB_OUTPUT"
           fi
+      - name: Read open participant proposals
+        if: steps.prepare.outcome == 'success' && !cancelled()
+        continue-on-error: true
+        timeout-minutes: 3
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python -m pilot.proposal_queue fetch
       - name: Verify complete cards and route new races
         id: discovery_primary
         if: steps.prepare.outcome == 'success' && !cancelled()

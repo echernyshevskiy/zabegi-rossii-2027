@@ -181,6 +181,8 @@ def render(snapshot,question_rows,repo,detail_limit=15):
         lines += ['']
     from pilot.abroad_date_alerts import render as render_abroad_date_alerts
     lines.extend(render_abroad_date_alerts(snapshot.get('abroad_date_alerts', {})))
+    from pilot.proposal_queue import render as render_proposals
+    lines.extend(render_proposals(snapshot.get('pending_proposals', []), repo))
     if question_rows or conflicts:
         lines += ['**Вопросы**','']
         for c in conflicts:

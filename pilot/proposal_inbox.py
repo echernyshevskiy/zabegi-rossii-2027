@@ -144,9 +144,14 @@ def catalogue_digest(races):
 
 
 def comment_body(result):
+    step=('Следующий шаг: ссылка ведёт на площадку, которую сборщик читает сам. Старт добавится автоматически '
+          'при ближайшей проверке источников, если карточка на площадке полная и совпадают название и город; '
+          'иначе заявка перейдёт в ручной разбор. Данные сайта пока не изменены.'
+          if result.get('automatic') else
+          'Следующий шаг: ручной разбор — проверить первоисточник и подготовить редакторский PR. '
+          'Заявка видна в ежедневной сводке, пока её не разберут. Данные сайта не изменены.')
     lines=[RESULT,'','**Автоматическая первичная проверка — без ИИ.**',
-           f"Проверено: {result['checked_at']}",'',
-           'Следующий шаг: проверить первоисточник и подготовить редакторский PR. Данные сайта не изменены.']
+           f"Проверено: {result['checked_at']}",'',step]
     if result['matches']:
         lines+=['','**Возможный дубль:**']+[f"- Старт №{r['id']}: "+', '.join(r['reasons']) for r in result['matches']]
     else:lines+=['','Точных совпадений названия или ссылки в каталоге не найдено. Это не гарантия отсутствия дубля.']
@@ -182,6 +187,8 @@ def prepare(repo,number=0):
             except (ValueError,KeyError,TypeError):pass
         result=evaluate(proposal,races)
         result['catalogue_digest']=snapshot
+        from pilot.proposal_queue import platform
+        result['automatic']=bool(platform(proposal['data']['source']))
         plans.append(dict(issue=issue['number'],body=comment_body(result),result=result,comment_id=comment_id))
         if len(plans)>=10:break
     return plans
@@ -199,6 +206,11 @@ def publish(repo,plans):
         path=f'repos/{repo}/issues/comments/{comment_id}' if comment_id else f'repos/{repo}/issues/{plan["issue"]}/comments'
         subprocess.run(['gh','api','--method','PATCH' if comment_id else 'POST',path,'--input','-'],
             input=json.dumps(dict(body=plan['body']),ensure_ascii=False),text=True,encoding='utf-8',capture_output=True,check=True,timeout=60)
+        # Метка показывает, кто дальше: сборщик или ручной разбор (решение владельца 16.12.2026).
+        from pilot.proposal_queue import AUTOMATIC_LABEL,MANUAL_LABEL
+        label=AUTOMATIC_LABEL if plan['result'].get('automatic') else MANUAL_LABEL
+        subprocess.run(['gh','api','--method','POST',f'repos/{repo}/issues/{plan["issue"]}/labels','--input','-'],
+            input=json.dumps(dict(labels=[label]),ensure_ascii=False),text=True,encoding='utf-8',capture_output=True,check=False,timeout=60)
 
 
 def main():

@@ -373,7 +373,7 @@ def _prepare_numbered(queue, before, day, *, applied=(), attention=(), failures=
     return state, snapshot
 
 
-def prepare(queue,before,day,*,repo=None,**options):
+def prepare(queue,before,day,*,repo=None,proposals=(),**options):
     """Keep exact question/rollback allocation; render only new snapshots as news."""
     from pilot.daily_news import render,full_document
     from datetime import date
@@ -389,9 +389,10 @@ def prepare(queue,before,day,*,repo=None,**options):
     snapshot['source_alerts']=[deepcopy(a) for a in options.get('attention',[]) if isinstance(a,dict) and a.get('source_outage') and a.get('hours',0)>48]
     if abroad := queue.get('abroad_date_alerts'):
         snapshot['abroad_date_alerts'] = deepcopy(abroad)
+    if proposals:snapshot['pending_proposals']=deepcopy(list(proposals))  # открытые заявки участников
     # Preserve the already preflighted canonical question rows and permanent IDs.
     question_rows=[line for line in snapshot['body'].splitlines() if line.startswith(('| № |','| --- |','| **'))]
-    meaningful=bool(snapshot['items'] or snapshot['conflict_questions'] or snapshot['applied'] or snapshot['source_alerts'] or snapshot['failed_auto_prs'] or abroad)
+    meaningful=bool(snapshot['items'] or snapshot['conflict_questions'] or snapshot['applied'] or snapshot['source_alerts'] or snapshot['failed_auto_prs'] or abroad or proposals)
     if not meaningful:
         snapshot['body']=''
         return state,snapshot
@@ -536,8 +537,10 @@ def main():
         from pilot.owner_decisions import base_data
         files, baselines = base_data('HEAD')
         preview = read('auto-preview.json', {})
+        from pilot.proposal_queue import load as load_proposals, pending
         state, snapshot = prepare(read('review-state.json', {}), previous_digests,
             report['day'],repo=args.repo, applied=applied, attention=attention,
+            proposals=pending(load_proposals(folder / 'proposals.json'), now, read('new-races.json', {})),
             failures=sorted(r['url'] for r in report['sources'] if 'error' in r),
             last_scheduled=last_run,
             files=files, baselines=baselines, automatic=preview.get('automatic', []),

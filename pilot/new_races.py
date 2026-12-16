@@ -162,11 +162,34 @@ def verify(new,rid,*,fetch=request,owner=False):
     return verify_card(new,rid,card,owner=owner)
 
 
-def update(queue,previous,races,details,*,fetch=request,now=None):
+def proposal_rows(proposals):
+    """Заявки со ссылкой на знакомую площадку в формате строк очереди находок."""
+    from pilot.calendar_discovery import dated
+    rows = []
+    for p in proposals:
+        from pilot.proposal_queue import platform
+        if not platform(p['source']):
+            continue
+        start = dated(p['date'])
+        rows.append(dict(id='proposal:' + p['request_id'], revision=p['proposal_digest'], category='new',
+                         field='date_range', status='pending', race=p['name'],
+                         start=start or '',
+                         proposal=dict(issue=p['issue'], request_id=p['request_id'],
+                                       proposal_digest=p['proposal_digest']),
+                         discovery_members=[dict(source='proposal', url=p['source'], name=p['name'],
+                                                 place=p['place'], date=p['date'])]))
+    return rows
+
+
+def update(queue,previous,races,details,*,fetch=request,now=None,proposals=()):
     now=now or datetime.now(timezone.utc);stamp=now.isoformat();day=moscow_day(stamp).isoformat();config=rules()
     state=deepcopy(previous or dict(version=1,next_number=1,entries={}))
     existing=rows(races);rid=next_race_id(int(r[0]) for r in existing)-1;changes=[]
     candidates=[r for r in queue['entries'].values() if r.get('category') in ('new','ambiguous') and r.get('field')=='date_range' and (r.get('status')=='pending' or r['id'] in state['entries'])]
+    # Заявки участников со ссылкой на знакомую площадку — те же правила, что у находок (16.12.2026).
+    from_proposals=proposal_rows(proposals);candidates+=from_proposals
+    # Закрытая или изменённая заявка больше не висит в недельном списке.
+    for key in [k for k in state['entries'] if k.startswith('proposal:') and k not in {r['id'] for r in from_proposals}]:del state['entries'][key]
     for row in candidates:
         entry=state['entries'].setdefault(row['id'],dict(number=state['next_number'],id=row['id']))
         if entry['number']==state['next_number']:state['next_number']+=1
@@ -175,6 +198,8 @@ def update(queue,previous,races,details,*,fetch=request,now=None):
     routes={};keys=[]
     for row in selected:
         route=target(row);entry=state['entries'][row['id']]
+        # Связь с заявкой едет в newRaceSource.route: по ней сайт выдаёт подтверждение и задача закрывается.
+        if route and row.get('proposal'):route=dict(route,proposal=deepcopy(row['proposal']))
         if route and route['provider']=='children':entry.update(disposition='closed',reason='Только детский старт');continue
         if route and route['provider'] in config['automatic_providers']+config['tier_a_providers'] and len(routes)<config['max_requests']:
             routes[row['id']]=route;keys.append(row['id'])
@@ -242,7 +267,8 @@ def prepare():
     def load(name,default):
         p=folder/name;return json.loads(p.read_text(encoding='utf-8')) if p.exists() else default
     queue=load('review-state.json',{});details=json.loads(Path('work/race_details.json').read_text(encoding='utf-8-sig'));races=Path('work/races.txt').read_text(encoding='utf-8-sig')
-    state,additions=update(queue,load('previous-new-races.json',{}),races,details)
+    from pilot.proposal_queue import load as load_proposals
+    state,additions=update(queue,load('previous-new-races.json',{}),races,details,proposals=load_proposals(folder/'proposals.json'))
     auto=load('auto-state.json',{});old=auto.get('current');plan=auto.get('proposals',{}).get(old,{})
     candidates, earlier_executor = package_candidates(
         plan.get('changes', []), additions, load('auto-preview.json', {}).get('executor', [])
