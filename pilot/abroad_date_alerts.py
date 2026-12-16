@@ -1,6 +1,6 @@
 """Carry confirmed missing date fragments between source checks."""
 
-from pilot.abroad_additions import MISSING_DATE
+from pilot.abroad_additions import MISSING_DATE, PAGE_PROVIDERS
 from pilot.auto_apply import moscow_day
 from pilot.check_sources import normalize
 from pilot.field_freshness import timestamp
@@ -9,7 +9,7 @@ from pilot.review_queue import safe_link, table_cell
 
 def update(report, baselines, profiles, previous):
     abroad = {str(race['id']): name for name, race in baselines.items()
-              if profiles.get(str(race['id']), {}).get('provider') == 'reviewed_abroad'
+              if profiles.get(str(race['id']), {}).get('provider') in PAGE_PROVIDERS
               and profiles[str(race['id'])]['row'].split('|')[8] == name}  # номер мог занять другой старт
     active = {}
     for rid, prior in previous.items():
