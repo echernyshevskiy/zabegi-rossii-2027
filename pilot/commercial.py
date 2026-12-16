@@ -207,7 +207,12 @@ def parse_golden(data,baseline,*,event,today=None):
     if not any(f['field']=='date_range' and f.get('decision')!='review' for f in fields):raise ValueError('Organizer season is not confirmed')
     page=BeautifulSoup(data,'html.parser');body=text(page)
     parts=re.split(r'Размер регистрационного взноса составляет\s*:',body,maxsplit=1,flags=re.I)
-    if len(parts)!=2:return [*fields,dict(unavailable_field('price_rub','Организатор ещё не опубликовал взносы'),not_published=True)]
+    if len(parts)!=2:
+        pending = any(f['field']=='registration' and f.get('not_published') for f in fields)
+        fee = unavailable_field('price_rub', 'Раздел действующих регистрационных взносов отсутствует')
+        if pending:
+            fee['not_published'] = True
+        return [*fields, fee]
     preceding=parts[0][-700:]
     dates=re.findall(r'(\d{1,2})\s+('+'|'.join(MONTHS)+r')\s+(20\d{2})',preceding,re.I)
     if len(dates)<2:raise ValueError('Explicit registration-price window missing')
@@ -223,7 +228,10 @@ def parse_golden(data,baseline,*,event,today=None):
         rule=matches[0];slot=course(label,rule['km'],baseline,sid=rule['id'])
         if slot is None or slot.get('name')!=rule['name']:raise ValueError('Organizer course binding changed')
         observations.append((slot,amount,dict(valid_from=(first+timedelta(days=1)).isoformat(),valid_through=(last-timedelta(days=1)).isoformat())))
-    fields+=price_fields(observations,baseline,proof='Опубликованный индивидуальный взнос организатора; корпоративный и Экспо-тарифы исключены')
+    if not observations:
+        fields.append(unavailable_field('price_rub', 'Действующий тариф есть, но цены дистанций не подтверждены'))
+    else:
+        fields+=price_fields(observations,baseline,proof='Опубликованный индивидуальный взнос организатора; корпоративный и Экспо-тарифы исключены')
     if re.search(r'регистрация\s+открыта',body,re.I) and not any(re.search(r'20(?!27)\d{2}',a['href']) for a in page.select('a[href*="register-slot"]')):
         fields.append(dict(make_field('registration','open',baseline.get('state'),'Явное открытие регистрации организатором в текущем периоде'),explicit=True))
     return fields
@@ -276,7 +284,9 @@ def parse_toplist_public(data,baseline,*,event):
             from pilot.course_identity import reviewed_slot
             slot=reviewed_slot(baseline,'price_rub',field['subject'])
             if slot:field['slot_id']=slot['id']
-    if not any(f['field']=='price_rub' for f in fields):fields.append(dict(unavailable_field('price_rub','Площадка ещё не опубликовала однозначные цены для дистанций календаря'),not_published=True))
+    for field in ('price_rub', 'registration'):
+        if not any(f['field']==field for f in fields):
+            fields.append(unavailable_field(field, 'TopList: нет однозначных данных коммерческого блока'))
     return fields
 
 

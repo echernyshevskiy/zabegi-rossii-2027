@@ -75,6 +75,25 @@ class PublicFees(unittest.TestCase):
         self.assertTrue(all(f['valid_through']=='2027-01-30' for f in prices(fields)))
         self.assertFalse(prices(parse_golden((FIX/'golden-67.source').read_bytes(),baseline(67),event=event(67),today=date(2027,2,1))))
 
+    def test_golden_distinguishes_unpublished_offer_missing_block_and_soldout(self):
+        from pilot.check_sources import SOURCE_REGISTRY
+        from pilot.official_pages import parse_page
+        page = BeautifulSoup((FIX/'golden-67.source').read_bytes(), 'html.parser')
+        registration = page.select_one('#registration')
+        # No fee heading and an explicit announcement in the current event's block.
+        registration.clear()
+        registration.append('Регистрация ещё не открыта')
+        raw = str(page).replace('Размер регистрационного взноса составляет', 'Тарифы')
+        def read(raw):
+            return parse_golden(raw, baseline(67), event=event(67), today=NOW.date())
+        self.assertEqual({f['field'] for f in read(raw) if f.get('not_published')},
+                         {'price_rub', 'registration'})
+        self.assertFalse(any(f.get('not_published') for f in read(raw.replace('Регистрация ещё не открыта', 'Регистрация'))))
+        registration.clear()
+        registration.append('Регистрация на гонку «Зимний вальс. Чаепитие в Коломне» закрыта по достижению лимита участников!')
+        fields = parse_page(str(page), baseline(67), event=SOURCE_REGISTRY['official_events']['67'])
+        self.assertEqual(next(f['observed'] for f in fields if f['field']=='registration'), 'soldout')
+
     def test_explicit_matrix_rejects_overlap_and_preserves_future_period(self):
         b=dict(slots=[dict(id=1,km=10,name='10 км')],dates=['2027-05-01']*2)
         html='<table><tr><th>Период</th><th>10 км</th></tr><tr><td>2026-12-01 — 2026-12-31</td><td>1000 руб</td></tr><tr><td>2027-01-01 — 2027-04-30</td><td>1500 руб</td></tr></table>'
@@ -93,6 +112,20 @@ class TierHealth(unittest.TestCase):
         self.assertEqual(later['alerts'][0]['hours'],49)
         fixed=health.update(self.report(False,NOW+timedelta(days=12,hours=2)),B,later,now=NOW+timedelta(days=12,hours=2))
         self.assertFalse(fixed['alerts'])
+
+    def test_previously_read_price_still_alerts_when_registration_is_readable(self):
+        before = health.update(self.report(), B, now=NOW)
+        checked = NOW + timedelta(hours=1)
+        def unpublished(checked):
+            report = self.report(checked=checked)
+            report['sources'][0]['fields'][1:] = [dict(field='price_rub', decision='review',
+                                                        observed=None, not_published=True)]
+            return report
+        failing = health.update(unpublished(checked), B, before, now=checked)
+        later = checked + timedelta(hours=49)
+        state = health.update(unpublished(later), B, failing, now=later)
+        self.assertIn('Пропали ранее прочитанные цены', state['alerts'][0]['error'])
+        self.assertFalse(health.update(self.report(checked=later), B, state, now=later)['alerts'])
 
     def test_fixture_or_partial_prices_do_not_claim_full_three_day_read(self):
         report=self.report();report['input']='fixtures'

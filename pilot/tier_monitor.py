@@ -97,12 +97,32 @@ def update(report,baselines,previous=None,*,now=None):
         usable=[f for f in supported if f.get('decision')!='review' and not f.get('suspicious')]
         # An explicit 'not published' outcome is not a network/parser outage.
         failed=failed or bool(supported and not usable and not all(f.get('not_published') for f in supported))
-        if not fresh:failed=True
+        active_prices = {
+            f['slot_id']: f.get('valid_through') for f in usable
+            if f['field']=='price_rub' and type(f.get('slot_id')) is int
+            and type(f.get('observed')) is int and f['observed'] >= 0
+            and (not f.get('valid_from') or f['valid_from'] <= today)
+            and (not f.get('valid_through') or f['valid_through'] >= today)
+        }
+        price_history = entry.get('price_history', {})
+        missing_prices = {
+            s['id'] for s in baselines[name]['slots']
+            if 'price_rub' in source.checks and (
+                str(s['id']) in price_history
+                and (not price_history[str(s['id'])] or price_history[str(s['id'])] >= today)
+                or s.get('priceSource') == source.url and type(s.get('price')) is int
+                and (not s.get('priceUntil') or s['priceUntil'] >= today)
+            )
+        } - active_prices.keys()
+        if not fresh or missing_prices:failed=True
+        if fresh and active_prices:
+            entry['price_history'] = {**price_history, **{str(sid): until for sid, until in active_prices.items()}}
         entry['url']=result.get('companion_url',source.url) if result.get('error_phase')=='companion' else source.url
         entry['last_attempt']=now.isoformat()
         if failed:
             entry.setdefault('failure_since',checked.isoformat())
-            entry['error']=str(result.get('error') or result.get('primary_error') or 'Не прочитаны поддерживаемые поля')[:240]
+            missing_note = 'Пропали ранее прочитанные цены дистанций ' + ', '.join(map(str, sorted(missing_prices))) if missing_prices else None
+            entry['error']=str(result.get('error') or result.get('primary_error') or missing_note or 'Не прочитаны поддерживаемые поля')[:240]
         else:
             entry['last_success']=checked.isoformat();entry.pop('failure_since',None);entry.pop('error',None)
             for f in usable:

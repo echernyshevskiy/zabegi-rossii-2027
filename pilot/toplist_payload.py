@@ -40,6 +40,22 @@ def read_event(page, url, event, *, nonrunning_options=()):
                 or not isfinite(course['length'])
                 or not data['beginDate']<=course['distanceDate']<=data['endDate']):
             raise ValueError('Invalid TopList course identity, distance or date')
+        # These explicit sentinel values are how TopList represents an offer
+        # that has not been published. Missing or changed keys prove nothing.
+        if {'slotPrice', 'slotPriceScenario', 'isArbitrarySlotPrice'} <= raw.keys():
+            tariff = value(raw['slotPriceScenario'])
+            price = value(raw['slotPrice'])
+            arbitrary = value(raw['isArbitrarySlotPrice'])
+            course['offer_unpublished'] = (
+                type(price) is int and price == -1
+                and type(arbitrary) in (int, bool) and arbitrary == 0
+                and isinstance(tariff, dict) and {'type', 'scenarios'} <= tariff.keys()
+                and value(tariff['type']) is None and value(tariff['scenarios']) == []
+                and type(course['isRegistrationOpen']) in (int, bool) and course['isRegistrationOpen'] == 0
+                and type(course['slotNumber']) is int and course['slotNumber'] == 0
+                and (course['registrationsCount'] is None
+                     or type(course['registrationsCount']) is int and course['registrationsCount'] == 0)
+            )
         reviewed=[rule for rule in nonrunning_options if rule['course_id']==course['id']]
         if reviewed:
             if len(reviewed)!=1:
