@@ -835,6 +835,70 @@
         "slot_start": 7,
         "distances_km": 3
       }
+    },
+    "2026-12-16": {
+      "day": "2026-12-16",
+      "checked_at": "2026-12-16T04:39:49.363980+00:00",
+      "pending": 19,
+      "ready": 0,
+      "executor": 19,
+      "documents": 0,
+      "older_than_14": 0,
+      "unknown_age": 0,
+      "complete": false,
+      "source_errors": 8,
+      "sources": {
+        "new-race-171": 1,
+        "new-race-173": 1,
+        "new-race-179": 1,
+        "russiarunning-commerce-170": 1,
+        "russiarunning-commerce-176": 1,
+        "russiarunning-commerce-177": 1,
+        "regulation-3": 1,
+        "russiarunning-commerce-3": 1,
+        "russiarunning-3": 1,
+        "russiarunning-commerce-9": 1,
+        "regulation-9": 1,
+        "russiarunning-9": 1,
+        "russiarunning-commerce-107": 5,
+        "russiarunning-107": 5,
+        "regulation-107": 5,
+        "toplist-134": 1,
+        "toplist-139": 1,
+        "russiarunning-commerce-169": 1,
+        "russiarunning-commerce-174": 1,
+        "myrace-87": 1,
+        "russiarunning-commerce-252": 1
+      },
+      "source_labels": {
+        "new-race-171": "Пельменный кубок · 2 этап",
+        "new-race-173": "Пельменный кубок · 3 этап",
+        "new-race-179": "Трейлфест «Южный слон»",
+        "russiarunning-commerce-170": "Новогодний забег · Перовский сквер",
+        "russiarunning-commerce-176": "Девочки бегут",
+        "russiarunning-commerce-177": "Девочки снова бегут",
+        "russiarunning-3": "Рождественский полумарафон",
+        "russiarunning-commerce-3": "Рождественский полумарафон",
+        "regulation-3": "Рождественский полумарафон",
+        "russiarunning-9": "Сириус Автодром",
+        "russiarunning-commerce-9": "Сириус Автодром",
+        "regulation-9": "Сириус Автодром",
+        "russiarunning-107": "Челябинский марафон",
+        "russiarunning-commerce-107": "Челябинский марафон",
+        "regulation-107": "Челябинский марафон",
+        "toplist-134": "Золотая верста",
+        "toplist-139": "Сосновый рай",
+        "russiarunning-commerce-169": "Новогодний забег · Нефтекамск",
+        "russiarunning-commerce-174": "О-трейл «Эстафета поколений»",
+        "myrace-87": "Глинтвейновый забег",
+        "russiarunning-commerce-252": "Исеть Ультра Трейл"
+      },
+      "old_sources": {},
+      "fields": {
+        "distances_km": 3,
+        "course_changes": 9,
+        "slot_start": 7
+      }
     }
   }
 }
