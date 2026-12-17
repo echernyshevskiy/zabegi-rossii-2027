@@ -13,13 +13,6 @@ from pilot.runc_pages import event_link, follow, other_day_link, page_url, parse
 FIXTURES = Path(__file__).parent / 'fixtures'
 CALENDAR = (FIXTURES / 'runc-calendar-2027.html').read_text(encoding='utf-8')
 PAGE = (FIXTURES / 'moscow-half-2027.html').read_text(encoding='utf-8')
-PAGE = (PAGE.replace('<h1>Московский полумарафон 21,1 км</h1>',
-                     '<h1>Московский полумарафон 21,1 км</h1>'
-                     '<div class="run-intro-distances__item">21,1 км</div>')
-        .replace('<div class="info-content" id="fee21">',
-                 '<div class="info-content" id="fee21">'
-                 '<div class="info-content__heading">Стоимость</div>')
-        .replace('  </div>\n</body>', '  </div>\n  <div class="info-content" id="card-3670"></div>\n</body>'))
 HALF = dict(titles=('Московский полумарафон',), occurrence=None)
 APRIL = dict(titles=('Забег «Апрель»',), occurrence=None)
 TILES = ('<div class="day-tiles-list"><a class="day-tiles-item" href="https://moscowhalf5km.runc.run">17</a>'
