@@ -271,7 +271,6 @@ def classify(changes,*,day,auto_apply='off',history=()):
         c['selected']=proof
         if c['field']=='price_rub':
             old=c['old'];c['sharp_price']=bool(c['new']==0 or type(old) is int and (old==0 and c['new']>0 or old>0 and (c['new']>2*old or c['new']*2<old)))
-            if proof.get('valid_through') and (not proof.get('valid_from') or proof['valid_from']<=str(day)) and proof['valid_through']>=str(day):c['price_until']=proof['valid_through']
         automatic.append(c)
     bundles = defaultdict(list)
     for c in automatic:
