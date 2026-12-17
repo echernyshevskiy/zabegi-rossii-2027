@@ -212,10 +212,14 @@ class ReviewQueueChecks(unittest.TestCase):
         approved, fresh = self.update(source, previous=first, decisions=decision)
         races_text = (ROOT / 'work/races.txt').read_text(encoding='utf-8')
         copy = deepcopy(details)
+        # Базовая линия — из снимка, карточка — живая: выравниваем слот по снимку, иначе честная
+        # правка времени этого старта в данных роняет тест (PR #374, 17.12.2026).
+        live = next(s for s in copy['Рождественский полумарафон']['slots'] if s['id'] == slot['id'])
+        live.update(date=slot['date'], time=slot['time'])
         _, draft, blocked = propose_approved(approved, fresh, self.baselines, races_text, copy)
         self.assertFalse(blocked)
         self.assertEqual(draft[0]['new'], new)
-        self.assertEqual(copy['Рождественский полумарафон']['slots'][0]['time'], '06:35')
+        self.assertEqual(live['time'], '06:35')
         self.assertEqual(propose_approved(approved, set(), self.baselines, races_text, details)[1], [])
 
     def test_catalog_patch_can_save_date_distances_and_registration(self):
