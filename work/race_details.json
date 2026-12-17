@@ -20474,7 +20474,16 @@
           ]
         ]
       }
-    ]
+    ],
+    "autopilotNotes": {
+      "date_range:event": {
+        "kind": "aggregator",
+        "field": "date_range",
+        "slot_id": null,
+        "url": "https://probeg.org/event/109287/",
+        "observed": "8735379d5de2cd1379f6beda38f3f9448a3bb2c2b470276f6b85acfae5dd8b00"
+      }
+    }
   },
   "Максима Кросс": {
     "state": "unknown",
@@ -20518,7 +20527,16 @@
       }
     ],
     "description": "Кросс по конно-кроссовой трассе Максима Парка под Дмитровом: луга, быстрые грунтовые участки, лес, подъёмы и спуски. Круг — пять километров, эстафету бегут вдвоём.",
-    "descriptionSource": "https://reg.place/events/maxima-cross-2026"
+    "descriptionSource": "https://reg.place/events/maxima-cross-2026",
+    "autopilotNotes": {
+      "date_range:event": {
+        "kind": "aggregator",
+        "field": "date_range",
+        "slot_id": null,
+        "url": "https://probeg.org/event/109289/",
+        "observed": "a68b7ed9a3a21a5fb2368e2207b730a934b8e835d0858b91cf0f3aee15a619d2"
+      }
+    }
   },
   "Зелран 5К": {
     "state": "unknown",
@@ -20536,7 +20554,16 @@
           ]
         ]
       }
-    ]
+    ],
+    "autopilotNotes": {
+      "date_range:event": {
+        "kind": "aggregator",
+        "field": "date_range",
+        "slot_id": null,
+        "url": "https://probeg.org/event/109288/",
+        "observed": "d68913dd77ce564a2add53ed2971a4cc6574b7ead39e195435022b8f547cf73c"
+      }
+    }
   },
   "Максима Кросс Классик": {
     "state": "unknown",
@@ -20591,7 +20618,16 @@
           ]
         ]
       }
-    ]
+    ],
+    "autopilotNotes": {
+      "date_range:event": {
+        "kind": "aggregator",
+        "field": "date_range",
+        "slot_id": null,
+        "url": "https://probeg.org/event/109290/",
+        "observed": "f31f362c095d92908a6bae02152f59acc45629dd1ccd768a04b2c0f182aadf22"
+      }
+    }
   },
   "Кросс «Спутник»": {
     "state": "open",
