@@ -85,7 +85,7 @@ def role_rank(field, source):
         role = 'regulation'
     if source.startswith('russiarunning-'):
         role = 'registration'
-    elif source.startswith(('myrace-', 'toplist-')):
+    elif source.startswith(('myrace-', 'toplist-', 'regplace-')):
         role = 'registration'
     elif source.startswith(('runningcommunity-', 'heroleague-', 'programme-')):
         role = 'organizer'

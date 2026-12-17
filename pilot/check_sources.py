@@ -1197,9 +1197,11 @@ def parse_hard_calendar(data, baseline, *, title):
             make_field('regulation_links',sorted(links.values(),key=lambda r:r['url']),None,'Ссылки в карточке выбранного этапа')]
 
 
-def parse_season_watch(data, baseline, *, title, url):
+def parse_season_watch(data, baseline, *, title, url, aliases=()):
     page = BeautifulSoup(data, 'html.parser')
-    require_title(visible_text(page.title), title)
+    # Организатор может писать имя в заголовке по-разному: «ЗЕЛРАН» и «ZELRUN 2027».
+    heading = visible_text(page.title)
+    require_title(heading, next((name for name in aliases if name.casefold() in heading.casefold()), title))
     candidates = [visible_text(page.title)]
     candidates.extend(visible_text(node) for node in page.select('h1,h2,h3,.tn-atom')
                       if len(visible_text(node)) < 100)
@@ -1685,12 +1687,14 @@ def configured_sources(baselines):
     from pilot.race_additions import definitions as announcement_definitions
     from pilot.new_race_sources import definitions as new_definitions
     from pilot.commercial import definitions as commercial_definitions
+    from pilot.regplace import definitions as regplace_definitions
     calendars = (Source(key, None, url, 'application/json' if key == 'zabeg-index' else 'text/html',
                         partial(parse_calendar, key=key), (), timeout=60, connect_timeout=15)
                  for key, url in CALENDAR_URLS.items())
     return (*SOURCES, *calendars, *russiarunning, *regulations, *myrace, *community, *hero_cities, *tariffs, *programmes,
             *api_programmes, *toplist, *hard_calendar, *watches, *official, *hero_api, *document_pages,
-            *announcement_definitions(baselines),*new_definitions(baselines),*commercial_definitions(baselines))
+            *announcement_definitions(baselines),*new_definitions(baselines),*commercial_definitions(baselines),
+            *regplace_definitions(baselines))
 
 
 from pilot.source_transport import HostCooldown, Transport, batches as transport_batches

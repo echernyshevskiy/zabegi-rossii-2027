@@ -80,7 +80,7 @@ def describe(sample,state):
                       f"вопросов старше 14 суток — {sample['older_than_14']}.")
         leaders=sorted(sample['sources'].items(),key=lambda pair:(-pair[1],pair[0]))[:5]
         def source_name(source):
-            for prefix,label in [('russiarunning-','RussiaRunning'),('myrace-','MyRace'),('toplist-','TopList'),
+            for prefix,label in [('russiarunning-','RussiaRunning'),('myrace-','MyRace'),('toplist-','TopList'),('regplace-','REGPLACE'),
                                  ('programme-','Программа организатора'),('regulation-','Положение'),('tariffs-','Тарифы организатора')]:
                 if source.startswith(prefix):
                     race=sample.get('source_labels',{}).get(source)

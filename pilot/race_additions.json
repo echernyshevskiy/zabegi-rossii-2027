@@ -3174,6 +3174,236 @@
         "request_id": "01a2803e-7025-774d-9f03-ed0fa904ee12",
         "proposal_digest": "eee2138f435f22192b1cc571f2edc7e6efa329073a21d8273ba33a22917d500f"
       }
+    },
+    "258": {
+      "provider": "reviewed_pages",
+      "reviewed_on": "2026-12-17",
+      "row": "258|06-06||MOS|||A|C|XXX Зеленоградский полумарафон|Зеленоград|ZELRUN|||https://probeg.org/event/109287/|https://zelrun.com/",
+      "detail": {
+        "state": "unknown",
+        "slots": [
+          {
+            "km": 21.1,
+            "name": "Полумарафон",
+            "date": "2027-06-06",
+            "id": 1,
+            "legacyKeys": [[21.1, "Полумарафон"]]
+          },
+          {
+            "km": 10,
+            "name": "10 км",
+            "date": "2027-06-06",
+            "id": 2,
+            "legacyKeys": [[10, "10 км"]]
+          }
+        ]
+      },
+      "distance_ids": [1, 2],
+      "url": "https://probeg.org/event/109287/",
+      "date_fragment": "Когда 6 июня 2027",
+      "pages": [
+        {
+          "url": "https://probeg.org/event/109287/",
+          "fragments": [
+            "Когда 6 июня 2027",
+            "г. Москва, Зеленоград",
+            "полумарафон",
+            "10 км"
+          ]
+        }
+      ]
+    },
+    "259": {
+      "provider": "reviewed_pages",
+      "reviewed_on": "2026-12-17",
+      "row": "259|06-27||MOW|||T|C|Максима Кросс|Горки Сухаревские, Максима Парк|ZELRUN|||https://probeg.org/event/109289/|https://zelrun.com/",
+      "detail": {
+        "state": "unknown",
+        "slots": [
+          {
+            "km": 10,
+            "name": "10 км",
+            "date": "2027-06-27",
+            "id": 1,
+            "legacyKeys": [[10, "10 км"]]
+          },
+          {
+            "km": 5,
+            "name": "5 км",
+            "date": "2027-06-27",
+            "id": 2,
+            "legacyKeys": [[5, "5 км"]]
+          },
+          {
+            "km": 10,
+            "name": "Эстафета · 2 × 5 км",
+            "date": "2027-06-27",
+            "disciplineCode": "run-relay",
+            "id": 3,
+            "legacyKeys": [[10, "Эстафета · 2 × 5 км"]]
+          }
+        ],
+        "description": "Кросс по конно-кроссовой трассе Максима Парка под Дмитровом: луга, быстрые грунтовые участки, лес, подъёмы и спуски. Круг — пять километров, эстафету бегут вдвоём.",
+        "descriptionSource": "https://reg.place/events/maxima-cross-2026"
+      },
+      "distance_ids": [1, 2, 3],
+      "url": "https://probeg.org/event/109289/",
+      "date_fragment": "Когда 27 июня 2027",
+      "pages": [
+        {
+          "url": "https://probeg.org/event/109289/",
+          "fragments": [
+            "Когда 27 июня 2027",
+            "Московская область, Дмитровский район, д. Горки Сухаревские",
+            "10 км",
+            "5 км",
+            "эстафета"
+          ]
+        }
+      ]
+    },
+    "260": {
+      "provider": "reviewed_pages",
+      "reviewed_on": "2026-12-17",
+      "row": "260|08-21||MOS|||A|C|Зелран 5К|Зеленоград, Центральная площадь|ZELRUN|||https://probeg.org/event/109288/|https://zelrun.com/",
+      "detail": {
+        "state": "unknown",
+        "slots": [
+          {
+            "km": 5,
+            "name": "5 км",
+            "date": "2027-08-21",
+            "time": "20:00",
+            "id": 1,
+            "legacyKeys": [[5, "5 км"]]
+          }
+        ]
+      },
+      "distance_ids": [1],
+      "url": "https://probeg.org/event/109288/",
+      "date_fragment": "Когда 21 августа 2027",
+      "pages": [
+        {
+          "url": "https://probeg.org/event/109288/",
+          "fragments": [
+            "Когда 21 августа 2027, 20:00",
+            "г. Москва, Зеленоград",
+            "5 км"
+          ]
+        }
+      ]
+    },
+    "261": {
+      "provider": "reviewed_pages",
+      "reviewed_on": "2026-12-17",
+      "row": "261|10-17||MOW|||T|C|Максима Кросс Классик|Горки Сухаревские, Максима Парк|ZELRUN|||https://probeg.org/event/109290/|https://zelrun.com/",
+      "detail": {
+        "state": "unknown",
+        "slots": [
+          {
+            "km": 15,
+            "name": "15 км",
+            "date": "2027-10-17",
+            "id": 1,
+            "legacyKeys": [[15, "15 км"]]
+          },
+          {
+            "km": 7.5,
+            "name": "7,5 км",
+            "date": "2027-10-17",
+            "id": 2,
+            "legacyKeys": [[7.5, "7,5 км"]]
+          },
+          {
+            "km": 15,
+            "name": "Эстафета · 2 × 7,5 км",
+            "date": "2027-10-17",
+            "disciplineCode": "run-relay",
+            "id": 3,
+            "legacyKeys": [[15, "Эстафета · 2 × 7,5 км"]]
+          },
+          {
+            "km": 0.5,
+            "name": "Детский забег · 500 м",
+            "date": "2027-10-17",
+            "audience": "kids",
+            "id": 4,
+            "legacyKeys": [[0.5, "Детский забег · 500 м"]]
+          }
+        ]
+      },
+      "distance_ids": [1, 2, 3, 4],
+      "url": "https://probeg.org/event/109290/",
+      "date_fragment": "Когда 17 октября 2027",
+      "pages": [
+        {
+          "url": "https://probeg.org/event/109290/",
+          "fragments": [
+            "Когда 17 октября 2027",
+            "Московская область, Дмитровский район, д. Горки Сухаревские",
+            "15 км",
+            "7500 м",
+            "эстафеты 2*7,5 км",
+            "500 м (дети)"
+          ]
+        }
+      ]
+    },
+    "262": {
+      "provider": "reviewed_pages",
+      "reviewed_on": "2026-12-17",
+      "row": "262|04-25||MOS|||T|C|Кросс «Спутник»|Зеленоград, лыжероллерная трасса|ZELRUN|||https://probeg.org/event/109281/|https://reg.place/events/sputnik-2027",
+      "detail": {
+        "state": "open",
+        "slots": [
+          {
+            "km": 15,
+            "name": "15 км",
+            "date": "2027-04-25",
+            "time": "12:00",
+            "price": 2105,
+            "id": 1,
+            "legacyKeys": [[15, "15 км"]]
+          },
+          {
+            "km": 5,
+            "name": "5 км",
+            "date": "2027-04-25",
+            "time": "12:00",
+            "price": 2105,
+            "id": 2,
+            "legacyKeys": [[5, "5 км"]]
+          }
+        ],
+        "deadline": "2027-04-22",
+        "deadlineTime": "23:59",
+        "regUrl": "https://reg.place/events/sputnik-2027",
+        "description": "Весенний кросс по лесной трассе в Зеленограде с подъёмами, спусками и грязью. Обе дистанции, 5 и 15 км, бегут в один круг, старт общий.",
+        "descriptionSource": "https://reg.place/events/sputnik-2027"
+      },
+      "distance_ids": [1, 2],
+      "url": "https://probeg.org/event/109281/",
+      "date_fragment": "Когда 25 апреля 2027",
+      "pages": [
+        {
+          "url": "https://probeg.org/event/109281/",
+          "fragments": [
+            "Когда 25 апреля 2027",
+            "г. Москва, Зеленоград",
+            "15 км",
+            "5 км"
+          ]
+        },
+        {
+          "url": "https://reg.place/events/sputnik-2027",
+          "fragments": [
+            "25.04.2027 Кросс Спутник 2027",
+            "12:00 Старт забега",
+            "Регистрация до 2027-04-22 23:59",
+            "Зарегистрироваться · От 2 105,26 ₽"
+          ]
+        }
+      ]
     }
   }
 }

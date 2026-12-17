@@ -166,7 +166,7 @@ def build(catalogue, sources, documents, *, day, queue=None, inventory=None, rev
             gaps.append('В карточке отсутствуют обязательные поля: ' + ', '.join(required))
         if gaps:
             host = next((urlsplit(s.url).hostname for s in active[row[8]]
-                         if s.key.startswith(('myrace-', 'russiarunning-', 'toplist-', 'ironstar-'))), None)
+                         if s.key.startswith(('myrace-', 'russiarunning-', 'toplist-', 'regplace-', 'ironstar-'))), None)
             rows.append((names or 'Без публичного организатора', host or urlsplit(site).hostname or '—',
                          race_id, row[8], '<br>'.join(gaps)))
     return counts, sorted(rows, key=lambda row: (row[0].casefold(), row[1], row[2]))
