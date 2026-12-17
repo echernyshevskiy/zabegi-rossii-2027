@@ -145,6 +145,8 @@
 | HARD TRAIL STORM / event | slot_start | Нет однозначного источника | [источник](https://hardadventure.ru/storm2027) |
 | HARD TRAIL STORM / event | slot_start | Нет однозначного источника | [источник](https://hardadventure.ru/storm2027) |
 | HARD TRAIL STORM / event | slot_start | Нет однозначного источника | [источник](https://hardadventure.ru/storm2027) |
+| Сириус Автодром / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SiriusAutodrom2027) |
+| Сириус Автодром / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SiriusAutodrom2027) |
 | Колывань трейл / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Kolyvantreyl2027) |
 | Пельменный кубок · 1 этап / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenGlazov) |
 | Пельменный кубок · 1 этап / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenGlazov) |
