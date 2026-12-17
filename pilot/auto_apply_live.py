@@ -389,6 +389,44 @@ def finish(repo, slug, state, enabled):
             print(f"Результат автопринятия: {completed['state']} — {pr['url']}")
 
 
+def already_applied(main, head):
+    """True, только если слияние head в main не изменит ни одного файла.
+
+    git merge-tree считает слияние без рабочей копии и без исполнения кода PR.
+    Конфликт (код 1) означает, что данные разошлись: такой PR решает человек.
+    """
+    paths = set(git('diff', '--name-only', git('merge-base', main, head), head).splitlines())
+    if not paths or not paths <= {*FILES, 'work/distance_ids.json'}:
+        return False
+    merged = subprocess.run(['git', 'merge-tree', '--write-tree', main, head],
+                            capture_output=True, text=True, encoding='utf-8', timeout=60)
+    if merged.returncode == 1:
+        return False
+    merged.check_returncode()
+    return merged.stdout.strip() == git('rev-parse', main + '^{tree}')
+
+
+def close_applied(repo, slug, enabled):
+    """Закрыть автоматические PR от старой main, все правки которых в ней уже есть."""
+    if enabled != 'on':
+        return
+    prs = json.loads(command('gh', 'pr', 'list', '--repo', repo, '--state', 'open', '--base', 'main',
+                             '--limit', '100', '--json', PR_FIELDS))
+    for initial in prs:
+        if not bot_pr(initial, slug):
+            continue
+        main = git('ls-remote', '--heads', 'origin', 'refs/heads/main').split()[0]
+        head = initial['headRefOid']
+        git('fetch', '--no-tags', 'origin', main, head)
+        if not already_applied(main, head):
+            continue
+        latest = view(repo, initial['number'])
+        if not bot_pr(latest, slug, initial['headRefName']) or latest['headRefOid'] != head:
+            continue
+        command('gh', 'pr', 'close', str(initial['number']), '--repo', repo)
+        print(f"Закрыт: все правки уже в main — {initial['url']}")
+
+
 def publish(repo, slug, directory, state, key, enabled):
     if enabled != 'on':
         print('AUTO_APPLY выключен; автоматический PR не создаётся.')
@@ -435,10 +473,13 @@ def publish(repo, slug, directory, state, key, enabled):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('mode', choices=['publish', 'finish'])
+    parser.add_argument('mode', choices=['publish', 'finish', 'close-applied'])
     parser.add_argument('--state', type=Path, default=Path('.pilot/auto-state.json'))
     parser.add_argument('--key', default='')
     args = parser.parse_args()
+    if args.mode == 'close-applied':
+        close_applied(os.environ['GITHUB_REPOSITORY'], os.environ['APP_SLUG'], os.environ.get('AUTO_APPLY', 'off'))
+        return
     state = json.loads(args.state.read_text(encoding='utf-8'))
     params = dict(repo=os.environ['GITHUB_REPOSITORY'], slug=os.environ['APP_SLUG'], state=state,
                   enabled=os.environ.get('AUTO_APPLY', 'off'))
