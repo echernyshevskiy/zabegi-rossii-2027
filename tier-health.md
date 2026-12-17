@@ -4,7 +4,7 @@
 
 Сбои больше 48 часов — исполнителю, без вопроса владельцу.
 
-- Зимний вальс. Чаепитие в Коломне: 155 ч · [источник](https://goldenultra.ru/waltz/) · &lt;urlopen error Temporary host cooldown; source not downloaded; retry after 60s&gt;
+- Зимний вальс. Чаепитие в Коломне: 156 ч · [источник](https://goldenultra.ru/waltz/) · &lt;urlopen error Temporary host cooldown; source not downloaded; retry after 60s&gt;
 
 ## Что мешает цели 95%
 
