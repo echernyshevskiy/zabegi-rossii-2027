@@ -63,7 +63,7 @@
         "km": 3,
         "price": 1500,
         "date": "2027-01-07",
-        "time": "13:00",
+        "time": "13:10",
         "id": 1,
         "legacyKeys": [
           [
@@ -6599,6 +6599,25 @@
           ]
         ],
         "price": 5500
+      },
+      {
+        "id": 3,
+        "name": "Тепло - 4км",
+        "label": "Тепло · 4 км",
+        "km": 4,
+        "date": "2027-01-24",
+        "minAge": 14,
+        "legacyKeys": [
+          [
+            4,
+            "Тепло - 4км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "myrace-87",
+          "url": "https://myrace.info/events/2156",
+          "code": "тепло - 4км"
+        }
       }
     ]
   },
@@ -12732,6 +12751,66 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
           "code": "030112"
         }
+      },
+      {
+        "id": 5,
+        "name": "2 км мужской старт",
+        "label": "2 км, мужской старт",
+        "km": 2,
+        "date": "2027-01-03",
+        "time": "10:00",
+        "minAge": 8,
+        "legacyKeys": [
+          [
+            2,
+            "2 км мужской старт"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "russiarunning-commerce-169",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
+          "code": "030107"
+        }
+      },
+      {
+        "id": 6,
+        "name": "2 км женский старт",
+        "label": "2 км, женский старт",
+        "km": 2,
+        "date": "2027-01-03",
+        "time": "10:00",
+        "minAge": 8,
+        "legacyKeys": [
+          [
+            2,
+            "2 км женский старт"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "russiarunning-commerce-169",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
+          "code": "030108"
+        }
+      },
+      {
+        "id": 7,
+        "name": "4 километра",
+        "label": "4 км",
+        "km": 4,
+        "date": "2027-01-03",
+        "time": "10:05",
+        "minAge": 16,
+        "legacyKeys": [
+          [
+            4,
+            "4 километра"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "russiarunning-commerce-169",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
+          "code": "030109"
+        }
       }
     ],
     "state": "open",
@@ -12846,6 +12925,26 @@
           "source": "new-race-170",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027",
           "code": "5"
+        }
+      },
+      {
+        "id": 4,
+        "name": "3 км (с 10 лет)",
+        "label": "3 км",
+        "km": 3,
+        "date": "2027-01-03",
+        "time": "10:00",
+        "minAge": 10,
+        "legacyKeys": [
+          [
+            3,
+            "3 км (с 10 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "russiarunning-commerce-170",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027",
+          "code": "3"
         }
       }
     ],
@@ -13322,6 +13421,46 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027",
           "code": "fbe84123-b826-4fcd-9b31-fd13afb8c733"
         }
+      },
+      {
+        "id": 5,
+        "name": "Индивидуальная гонка 2 км",
+        "label": "Индивидуальная гонка · 2 км",
+        "km": 2,
+        "date": "2027-02-20",
+        "time": "12:00",
+        "minAge": 6,
+        "legacyKeys": [
+          [
+            2,
+            "Индивидуальная гонка 2 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "russiarunning-commerce-174",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027",
+          "code": "7e10e3f7-bcbe-4d56-867e-c6c7d810e32e"
+        }
+      },
+      {
+        "id": 6,
+        "name": "Индивидуальная гонка 4 км",
+        "label": "Индивидуальная гонка · 4 км",
+        "km": 4,
+        "date": "2027-02-20",
+        "time": "12:00",
+        "minAge": 12,
+        "legacyKeys": [
+          [
+            4,
+            "Индивидуальная гонка 4 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "russiarunning-commerce-174",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027",
+          "code": "870063c2-52d2-4e32-90d8-b36f5e8f2bc5"
+        }
       }
     ],
     "state": "open",
@@ -13582,6 +13721,26 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKIBEGUT2027",
           "code": "5"
         }
+      },
+      {
+        "id": 4,
+        "name": "3 км (с 10 лет)",
+        "label": "3 км",
+        "km": 3,
+        "date": "2027-03-07",
+        "time": "10:30",
+        "minAge": 10,
+        "legacyKeys": [
+          [
+            3,
+            "3 км (с 10 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "russiarunning-commerce-176",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKIBEGUT2027",
+          "code": "3"
+        }
       }
     ],
     "state": "open",
@@ -13690,6 +13849,26 @@
           "source": "new-race-177",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKISNOVABEGUT2027",
           "code": "5"
+        }
+      },
+      {
+        "id": 4,
+        "name": "3 км (с 10 лет)",
+        "label": "3 км",
+        "km": 3,
+        "date": "2027-03-08",
+        "time": "10:30",
+        "minAge": 10,
+        "legacyKeys": [
+          [
+            3,
+            "3 км (с 10 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "russiarunning-commerce-177",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKISNOVABEGUT2027",
+          "code": "3"
         }
       }
     ],
