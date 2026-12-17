@@ -129,7 +129,9 @@ def normalize(report,races,registry,documents=None,*,include_confirmed=False):
                 proof['explicit']=bool(f.get('explicit') or explicit_status(result,f) or result['source'].startswith('official-'))
             if field=='slot_start':
                 rules=registry.get('service_times',{}).get(str(race['id']),{})
+                from pilot.review_queue import slot_code
                 platform_placeholder = (f['observed'] in rules.get('values', [])
+                                        and ('slots' not in rules or slot_code(f) in rules['slots'])
                                         and not (auxiliary and rules.get('platform_only') is True))
                 proof['service'] = (isinstance(f['observed'], str) and f['observed'].endswith(' 00:00')
                                     or platform_placeholder or len(f.get('shared_start_ids', [])) > 1)

@@ -72,6 +72,27 @@ def reviewed_sequence(race, day=None):
         yield slot, document, evidence, None
 
 
+def page_sources(names):
+    from functools import partial
+    from pilot.check_sources import Source, reviewed_regulations
+
+    return [Source(f'course-addition-page-{rid}', names[int(rid)], proof['url'], 'text/html',
+                   partial(read_organizer_proof, proof=proof), ('course_addition_proof',))
+            for rid, doc in reviewed_regulations().items()
+            if int(rid) in names and (proof := doc.get('addition_proof'))]
+
+
+def read_organizer_proof(data, baseline, *, proof):
+    from pilot.abroad_additions import page_text
+    from pilot.check_sources import make_field
+
+    text = page_text(data)
+    fragments = proof['fragments']
+    if not fragments or not all(fragment in text for fragment in fragments):
+        raise ValueError('В программе организатора изменились факты о новой дистанции')
+    return [make_field('course_addition_proof', fragments, fragments, 'Точная программа организатора')]
+
+
 def confirm(report, race, slot):
     """A complete current regulation and its current platform link must both match."""
     from pilot.check_sources import configured_sources
@@ -88,7 +109,10 @@ def confirm(report, race, slot):
     key = 'regulation-'+str(race['id'])
     definition = definitions.get(key)
     proofs = []
+    profile = document.get('addition_proof')
+    binding = slot.get('sourceBinding', {})
     current_link = False
+    current_ticket = organizer_proof = not profile
     for source in report.get('sources', []):
         known = definitions.get(source.get('source'))
         try:
@@ -99,9 +123,22 @@ def confirm(report, race, slot):
                 or source.get('race') != race['name'] or 'error' in source
                 or not fresh):
             continue
-        if source['source'].startswith('russiarunning-'):
+        if profile:
+            listing = source['source'] == profile['listing']
+        else:
+            listing = (source['source'].startswith('russiarunning-')
+                       or source['source'] == f"new-race-{race['id']}" and source['url'] == binding.get('url'))
+        organizer = profile and source['source'] == f"course-addition-page-{race['id']}"
+        if listing or organizer:
             current_link |= any(f['field'] == 'regulation_links' and any(
                 link['url'] == document['url'] for link in f['observed']) for f in source.get('fields', []))
+            if profile and binding.get('source') == source['source'] and binding.get('url') == source['url']:
+                current_ticket |= any(f['field'] == 'course_inventory' and f['decision'] == 'observed_only'
+                    and sum(row['code'] == binding['code'] and row['name'] == slot['name']
+                            for row in f['observed']) == 1 for f in source.get('fields', []))
+        if organizer:
+            organizer_proof |= any(f['field'] == 'course_addition_proof' and f['decision'] == 'unchanged'
+                and f['observed'] == profile['fragments'] for f in source.get('fields', []))
         if (source['source'] != key or definition is None or source.get('regulation_current') is False
                 or source.get('sha256') != document['sha256']):
             continue
@@ -115,6 +152,10 @@ def confirm(report, race, slot):
                    and f.get('slot_id') == slot['id']]
     if not current_link or len(proofs) != 1:
         raise ValueError('Новая дистанция не подтверждена свежим полным положением и его текущей ссылкой')
+    if not current_ticket or not organizer_proof:
+        raise ValueError('Новая дистанция не подтверждена текущим билетом и программой организатора')
+    if profile:
+        proofs.append(dict(url=profile['url'], fragment=' … '.join(profile['fragments'])))
     return proofs
 
 

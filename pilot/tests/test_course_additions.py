@@ -142,6 +142,13 @@ class CourseAdditionTests(TestCase):
             else:changed[37]['slots'][-1]['price']=999
             with self.subTest(kind=kind),self.assertRaises(ValueError):changed_fields(before,changed)
 
+    def test_primary_organizer_proof_requires_every_pinned_fragment(self):
+        proof = dict(fragments=['Тепло — 4 км', 'Старт в 14:00'])
+        page = '<p>Тепло — 4 км</p><p>Старт в 14:00</p>'
+        self.assertEqual(additions.read_organizer_proof(page, {}, proof=proof)[0]['decision'], 'unchanged')
+        with self.assertRaisesRegex(ValueError, 'изменились факты'):
+            additions.read_organizer_proof(page.replace('14:00', '14:30'), {}, proof=proof)
+
     def test_wrong_pdf_bytes_do_not_emit_an_addition(self):
         fields=parse_reviewed_regulation(b'%PDF unverified bytes',self.race,document=self.document)
         self.assertEqual([f['field'] for f in fields],['regulation_revision'])

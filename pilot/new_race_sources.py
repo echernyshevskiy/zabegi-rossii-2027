@@ -28,6 +28,30 @@ def reviewed_russiarunning_rows(data, route, baseline):
     return reviewed
 
 
+def comparison_lengths(data, route, baseline, card, reviewed):
+    from pilot.scope_policy import composition, composition_slots
+    from work.course_data import is_relay_course
+
+    rows = [dict(slot, relay=is_relay_course(slot)) for slot in card['slots']]
+    observed = {reviewed.get(s['code'], s)['km'] for s in composition(rows)}
+    known_slots = composition_slots(baseline.get('slots', []))
+    detailed = {s['km'] for s in baseline.get('slots', [])}
+    known = {s['km'] for s in known_slots} | (set(baseline['distances']) - detailed)
+    if route['provider'] == 'russiarunning':
+        from pilot.check_sources import normalize, russiarunning_slots
+        # Admission excludes some short distances. A later explicit binding
+        # proves the exact same course, including the ones added by an editor.
+        raw = {r['code']: (normalize(r['name']), start.date().isoformat(), km)
+               for r, start, km in russiarunning_slots(json.loads(data), baseline['dates'])}
+        for slot in known_slots:
+            binding = slot.get('sourceBinding', {})
+            if (binding.get('url') == route['url'] and
+                    raw.get(binding.get('code')) == (normalize(slot.get('name', '')),
+                        slot.get('date', baseline['dates'][0]), slot['km'])):
+                observed.add(slot['km'])
+    return sorted(observed), sorted(known)
+
+
 def parse(data,baseline,*,route,identity_version=None):
     from pilot.candidate_cards import extract
     from pilot.new_races import rules
@@ -37,9 +61,11 @@ def parse(data,baseline,*,route,identity_version=None):
         from pilot.new_races import canonical_card
         card=canonical_card(card)
     reviewed = reviewed_russiarunning_rows(data, route, baseline)
-    lengths = {reviewed.get(s['code'], s)['km'] for s in card['slots'] if s.get('audience')!='kids'}
-    # Детские старты не входят в сводку дистанций каталога, поэтому и здесь сравниваем только взрослые.
-    fields=[make_field('date_range',card['dates'],baseline['dates'],'Карточка первоисточника'),make_field('distances_km',sorted(lengths),baseline['distances'],'Очные беговые дистанции')]
+    lengths, known_lengths = comparison_lengths(data, route, baseline, card, reviewed)
+    fields=[make_field('date_range',card['dates'],baseline['dates'],'Карточка первоисточника'),make_field('distances_km',lengths,known_lengths,'Очные беговые дистанции')]
+    if route['provider'] == 'russiarunning':
+        from pilot.document_links import rr_link
+        fields.append(make_field('regulation_links', rr_link(json.loads(data)), None, 'Ссылка площадки на положение'))
     if card['state']!='unknown':fields.append(dict(make_field('registration',card['state'],baseline.get('state'),'Явный статус площадки'),explicit=True))
     inventory=[]
     for s in card['slots']:
