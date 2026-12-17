@@ -644,9 +644,7 @@ def russiarunning_slots(payload, dates, course_map=None):
 def russiarunning_lineup_change(slots, known_slots, catalog_distances):
     detailed = {slot['km'] for slot in known_slots}
     from pilot import scope_policy
-    if not scope_policy.RELAY_COMPOSITION:
-        # Эстафета, которой нет среди слотов площадки, не делает состав «неполным» (15.12.2026).
-        known_slots = [slot for slot in known_slots if not is_relay_course(slot)]
+    known_slots = scope_policy.composition_slots(known_slots)
     known = Counter((slot['km'], is_relay_course(slot)) for slot in known_slots)
     known.update((km, False) for km in catalog_distances if km not in detailed)
     missing = known - Counter((km, is_relay_course(row)) for row, _, km in slots)
@@ -1619,6 +1617,7 @@ def configured_sources(baselines):
                                 event.get('html_identity'), event.get('course_map'))
         for key, event in SOURCE_REGISTRY['platform_events'].items() if int(key) in names
     )
+    from pilot.course_additions import page_sources
     regulations = (
         Source(f'regulation-{key}', names[int(key)], document['url'], document.get('media_type', 'application/pdf'),
                partial(parse_reviewed_regulation, document=document),
@@ -1708,7 +1707,7 @@ def configured_sources(baselines):
     calendars = (Source(key, None, url, 'application/json' if key == 'zabeg-index' else 'text/html',
                         partial(parse_calendar, key=key), (), timeout=60, connect_timeout=15)
                  for key, url in CALENDAR_URLS.items())
-    return (*SOURCES, *calendars, *russiarunning, *regulations, *myrace, *community, *hero_cities, *tariffs, *programmes,
+    return (*SOURCES, *calendars, *russiarunning, *regulations, *page_sources(names), *myrace, *community, *hero_cities, *tariffs, *programmes,
             *api_programmes, *toplist, *hard_calendar, *watches, *official, *hero_api, *document_pages,
             *announcement_definitions(baselines),*new_definitions(baselines),*commercial_definitions(baselines),
             *regplace_definitions(baselines),*runc_definitions(baselines))
@@ -1721,7 +1720,8 @@ TRANSPORT = Transport()
 
 def fetch_remote(source, opener):
     accepted_types = {source.media_type}
-    if source.media_type in ('application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'):
+    if source.media_type in ('application/pdf', 'application/msword',
+                             'application/vnd.openxmlformats-officedocument.wordprocessingml.document'):
         accepted_types.add('application/octet-stream')
     request = Request(source.url, headers={'User-Agent': 'ZabegiRossii2027SourceCheck/0.1',
                                            'Accept': ', '.join(sorted(accepted_types))})
@@ -1781,6 +1781,8 @@ def fetch(source, opener, fixture_dir):
         raise SourceError('empty response or resource exceeds size limit')
     if source.media_type == 'application/pdf' and not data.startswith(b'%PDF-'):
         raise SourceError('response is not a PDF')
+    if source.media_type == 'application/msword' and not data.startswith(bytes.fromhex('d0cf11e0a1b11ae1')):
+        raise SourceError('response is not a legacy Word document')
     if source.media_type == 'application/vnd.openxmlformats-officedocument.wordprocessingml.document' and not data.startswith(b'PK'):
         raise SourceError('response is not a DOCX')
     return data

@@ -34,7 +34,7 @@ KIDS_EXCLUDED_FIELDS = frozenset({'price_rub', 'slot_start', 'time_limit_min', '
 DOCUMENT_TASKS = False
 # Сверять ли эстафеты при сравнении состава площадки с каталогом.
 RELAY_COMPOSITION = False
-KIDS_NAME = re.compile(r'детск|для\s+детей|мальчик|девочк|юнош|девушк|\bkids\b', re.I)
+KIDS_NAME = re.compile(r'детск|для\s+детей|мальчик|девочк|юнош|девушк|\bkids\b|\bподростки\s+\d{1,2}\s*[-–]\s*(?:1[0-7]|[1-9])\b', re.I)
 KIDS_MAX_KM = 1
 
 
