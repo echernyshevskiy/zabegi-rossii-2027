@@ -115,6 +115,16 @@ class ToplistChecks(unittest.TestCase):
             field = parse_season_watch(text, {}, title='Open Band', url='https://openband.run/')[0]
             self.assertEqual(field['observed']['announced'], 'Сезон 2027' in text)
 
+    def test_season_watch_accepts_reviewed_spelling_of_the_same_organizer(self):
+        # 17.12.2026 zelrun.com сменил заголовок «ЗЕЛРАН» на «ZELRUN 2027», и источник покраснел.
+        from pilot.check_sources import SOURCE_REGISTRY
+        event = SOURCE_REGISTRY['season_watches']['zelrun']
+        for heading, announced in (('ZELRUN 2027', True), ('ЗЕЛРАН 2027', True), ('ZELRUN', False), ('ЗЕЛРАН 2026', False)):
+            field = parse_season_watch(f'<title>{heading}</title>', {}, **event)[0]
+            self.assertEqual((field['observed']['organizer'], field['observed']['announced']), ('ЗЕЛРАН', announced))
+        with self.assertRaises(ValueError):
+            parse_season_watch('<title>Другой сайт 2027</title>', {}, **event)
+
     def test_price_recheck_uses_permanent_ids_and_rejects_combined_length_changes(self):
         before = {'Race': {'slots': [{'id': 4, 'km': 10, 'price': 4000}]}}
         after = {'Race': {'slots': [{'id': 4, 'km': 10, 'price': 4500}]}}

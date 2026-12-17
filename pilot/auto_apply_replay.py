@@ -48,7 +48,7 @@ def context(sha):
 def role(source, registry):
     if source.startswith(('regulation-', 'tariffs-')):
         return 'regulation'
-    if source.startswith(('myrace', 'russiarunning', 'toplist')):
+    if source.startswith(('myrace', 'russiarunning', 'toplist', 'regplace')):
         return 'registration'
     return registry.get('source_roles', {}).get(source, 'unknown')
 
@@ -64,6 +64,9 @@ def explicit_status(result, field):
     if source.startswith('toplist'):
         # Old TopList soldout was derived from counts alone.
         return field['observed'] == 'open' and bool(states)
+    if source.startswith('regplace'):
+        # Открыто только при кнопке регистрации, доступной дисциплине и непрошедшем сроке.
+        return field['observed'] == 'open' and bool(states) and all(s.get('state') == 'open' for s in states)
     return False
 
 

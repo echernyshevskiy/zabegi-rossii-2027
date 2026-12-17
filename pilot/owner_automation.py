@@ -23,7 +23,7 @@ FIELDS = {'dates':'Даты', 'registration':'Регистрация', 'prices':
 KINDS = {'dates':'date_range','distances':'course_inventory','registration':'registration', 'prices':'price_rub', 'times':'slot_start', 'limits':'time_limit_min'}
 PLATFORMS = {'events.run-rus.com':'RussiaRunning', 'reg.russiarunning.com':'RussiaRunning',
              'reg.topliga.ru':'RussiaRunning', 'myrace.info':'MyRace', 'toplist.run':'TopList',
-             'racetime.online':'Limetime', 'reg.o-time.ru':'O-time'}
+             'racetime.online':'Limetime', 'reg.o-time.ru':'O-time', 'reg.place':'REGPLACE'}
 
 
 def platform(url):
