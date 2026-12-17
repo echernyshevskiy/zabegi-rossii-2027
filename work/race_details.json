@@ -10127,7 +10127,12 @@
             5,
             ""
           ]
-        ]
+        ],
+        "date": "2027-04-17",
+        "time": "10:00",
+        "price": 3500,
+        "priceUntil": "2027-01-18",
+        "priceSource": "https://moscowhalf5km.runc.run/"
       },
       {
         "km": 21.1,
@@ -10137,9 +10142,18 @@
             21.1,
             ""
           ]
-        ]
+        ],
+        "date": "2027-04-18",
+        "time": "09:00",
+        "price": 4500,
+        "priceUntil": "2027-01-18",
+        "priceSource": "https://moscowhalf.runc.run/"
       }
-    ]
+    ],
+    "state": "open",
+    "opensOn": "2026-12-17",
+    "regUrl": "https://runc.run/race/249/",
+    "regulationUrl": "https://cdn.runc.run/uploads/page_section_card_files/17122026_MHM2027_Regulations.pdf"
   },
   "HARD TRAIL MUD": {
     "description": "Весенний этап серии Hard Trail на Карельском перешейке. Помимо обычного трейла в программе есть отдельный зачёт для тех, кто проходит маршрут вместе с собакой. На финишах этапов организаторы предлагают горячее питание.",
