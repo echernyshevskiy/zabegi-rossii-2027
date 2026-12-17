@@ -6599,6 +6599,26 @@
           ]
         ],
         "price": 5500
+      },
+      {
+        "id": 3,
+        "name": "Тепло - 4км",
+        "label": "Тепло · 4 км",
+        "km": 4,
+        "date": "2027-01-24",
+        "time": "14:00",
+        "minAge": 14,
+        "legacyKeys": [
+          [
+            4,
+            "Тепло - 4км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "myrace-87",
+          "url": "https://myrace.info/events/2156",
+          "code": "тепло - 4км"
+        }
       }
     ]
   },
