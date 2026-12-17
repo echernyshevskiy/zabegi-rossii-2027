@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from pilot.catalogue_snapshot import load_baselines
 from pilot.check_sources import ROOT, SOURCES, make_field
 from pilot.prepare_draft import draft_id, main, propose_prices, render_summary, render_draft_body
 
@@ -37,7 +38,7 @@ class DraftChecks(unittest.TestCase):
         self.assertTrue(body.endswith('\n'))
 
     def setUp(self):
-        self.details = json.loads((ROOT / 'work/race_details.json').read_text(encoding='utf-8-sig'))
+        self.details = load_baselines()  # снимок каталога, не живые данные
         self.report = report_for()
 
     def test_summary_reports_registration_signals_separately(self):
@@ -94,8 +95,6 @@ class DraftChecks(unittest.TestCase):
                          exclude={(MYRACE.race, 'price_rub', sid)}), [])
 
     def test_first_price_needs_editorial_approval_and_fresh_matching_value(self):
-        from pilot.check_sources import load_baselines
-        from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
         from pilot.review_queue import update_queue
         baselines = load_baselines()
         baselines[MYRACE.race]['prices'][5.8] = None
@@ -140,6 +139,10 @@ class DraftChecks(unittest.TestCase):
     def test_cli_writes_a_separate_snapshot_and_refuses_saved_responses(self):
         baseline = ROOT / 'work/race_details.json'
         expected = baseline.read_bytes()
+        # main() читает живой каталог, поэтому цену берём оттуда, а не константой.
+        slots = json.loads(expected.decode('utf-8-sig'))[MYRACE.race]['slots']
+        current = next(slot['price'] for slot in slots if slot['id'] == 1)
+        self.report = report_for(old=current, new=current + 500)
         with tempfile.TemporaryDirectory() as directory:
             path = Path(directory)
             report_file = path / 'input.json'
@@ -155,7 +158,7 @@ class DraftChecks(unittest.TestCase):
             self.assertIn('Рабочая очередь исполнителя', executor.read_text(encoding='utf-8'))
             self.assertNotIn('Устаревшая строка', executor.read_text(encoding='utf-8'))
             self.assertFalse((path / 'daily-digest.md').exists())
-            report_file.write_text(json.dumps(report_for(new=4000)), encoding='utf-8')
+            report_file.write_text(json.dumps(report_for(old=current, new=current)), encoding='utf-8')
             with patch('sys.argv', argv):
                 main()
             self.assertFalse((path / 'draft-key.txt').exists())
