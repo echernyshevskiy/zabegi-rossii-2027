@@ -37,10 +37,14 @@ def at(value):
     return result
 
 
+# Агрегаторы: их сведения — второй ранг, а не первоисточник (и не первая страница профиля reviewed_pages).
+AGGREGATOR_HOSTS=frozenset({'toplist.run','probeg.org','marathonec.ru'})
+
+
 def source_rank(key,url,registry):
     host=(urlsplit(url).hostname or '').removeprefix('www.')
     if key.startswith('regulation-') or key=='rules':return 3
-    if host in {'toplist.run','probeg.org','marathonec.ru'} or key.startswith(('toplist','probeg','marathonec')):return 2
+    if host in AGGREGATOR_HOSTS or key.startswith(('toplist','probeg','marathonec')):return 2
     if key.startswith(('tariffs-','new-race-','official-commerce-','limetime-commerce-')):return 1
     from pilot.auto_apply_replay import role
     kind=role(key,registry)
