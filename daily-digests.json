@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "next_number": 633,
+  "next_number": 635,
   "numbers": {
     "b55586265373af43244c16f20366207d359be2bbb9c54b030f603ee76010f42a": 1,
     "02a42fe4424d5c55923d18ff2be346d4c04325a1e369e30ced007dbef880078c": 2,
@@ -633,7 +633,9 @@
     "rollback:0f1b5ef5cc929f736f6c1f2f32908b42e9ee88ae961371a174d63bc5e802414d": 629,
     "rollback:341330909ff6f6c344724ce86510c60d04be8c546b07a4e0b99051a537ecfbbb": 630,
     "rollback:3cd5ecc3c37bab4ef2ff2dd8cf9069ff8ca63d21d9c48a28979b77b466194099": 631,
-    "rollback:fc914ebf0759ce728c44c5de582e23bc6d27ad6a50e6fd7389c860e253a7fbb2": 632
+    "rollback:fc914ebf0759ce728c44c5de582e23bc6d27ad6a50e6fd7389c860e253a7fbb2": 632,
+    "rollback:1a91a956af6c2136612a9c5dfab6cf959bd98d968df31318740e01321b454e1a": 633,
+    "rollback:6d2e017303a97c5a37579adf742e3b3c6e75d4c960ac2505efcec53bf8f16724": 634
   },
   "days": {
     "2026-12-08": {
@@ -218107,6 +218109,2334 @@
       "full_changes_path": "daily-changes/2026-12-16.md",
       "full_changes_text": "# Все внесённые в main изменения за 2026-12-16\n\nНомера автоматических правок совпадают с ежедневной сводкой; команда в #41 — `откатить 3, 5`. Это фактически слитые правки. Подготовленные планы сюда не входят.\n\n## Автоматически\n\n- **№605** · Исеть Ультра Трейл · Новый старт: нет в календаре → Каменск-Уральский · 0.2 км, 0.8 км, 7 км, 10 км, 28 км, 54 км. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/320)\n- **№606** · Тульский зимний трейл · Пометки источников: 1 пометок → 0 пометок. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/320)\n- **№607** · Покровские пруды — Рождество · Пометки источников: 1 пометок → 0 пометок. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/320)\n- **№608** · Рождественский полумарафон · Пометки источников: 1 пометок → 0 пометок. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/320)\n- **№609** · Зимний забег DAGRUN · Пометки источников: 1 пометок → 0 пометок. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/320)\n- **№610** · Битцевская прямая — Рождество · Пометки источников: 1 пометок → 0 пометок. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/320)\n- **№611** · О-трейл «Эстафета поколений» · Пометки источников: 0 пометок → 2 пометок. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/320)\n- **№612** · Арктический марафон · Архангельск · Пометки источников: 0 пометок → 5 пометок. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/320)\n- **№613** · Спорт для всех, спорт для здоровья · Пометки источников: 0 пометок → 1 пометок. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/320)\n- **№614** · Фестиваль скайраннинга «Югус» · Пометки источников: 0 пометок → 6 пометок. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/320)\n- **№615** · Трейлфест «Южный слон» · Пометки источников: 0 пометок → 8 пометок. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/320)\n- **№616** · Трейл «Химкинский лес» · Пометки источников: 0 пометок → 5 пометок. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/320)\n- **№617** · Варада трейл · Пометки источников: 0 пометок → 1 пометок. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/320)\n- **№618** · Кунтаг Ультра Трейл · Пометки источников: 0 пометок → 5 пометок. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/320)\n- **№619** · Бегущий Нальчик · Пометки источников: 0 пометок → 4 пометок. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/320)\n- **№620** · Тагил ультра трейл · Пометки источников: 0 пометок → 1 пометок. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/320)\n- **№621** · DEBUT Backyard Ultra · Пометки источников: 0 пометок → 2 пометок. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/320)\n- **№622** · Золотая верста · Пометки источников: 0 пометок → 1 пометок. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/320)\n- **№623** · SkyRunFest · Пометки источников: 0 пометок → 1 пометок. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/320)\n- **№624** · Красноярские мосты · Пометки источников: 0 пометок → 1 пометок. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/320)\n- **№625** · Ледокол трейл · Пометки источников: 0 пометок → 4 пометок. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/320)\n- **№626** · Трейлфест Минводы · Пометки источников: 0 пометок → 4 пометок. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/320)\n- **№627** · Сосновый рай · Пометки источников: 0 пометок → 1 пометок. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/320)\n- **№628** · X юбилейный полумарафон «Бегущая Вологда» · Новый старт: нет в календаре → Вологда · 21.097 км, 5 км, 10 км, 5 км. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/322)\n- **№629** · Новосибирский весенний полумарафон · Пометки источников: 1 пометок → 0 пометок. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/322)\n- **№630** · Novgorod ICE · Пометки источников: 0 пометок → 1 пометок. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/322)\n- **№631** · Исеть Ультра Трейл · Пометки источников: 0 пометок → 6 пометок. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/322)\n- **№632** · X юбилейный полумарафон «Бегущая Вологда» · Пометки источников: 0 пометок → 4 пометок. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/325)\n\n## Вручную\n\n- Пустынный марафон в Петре · Новый старт: нет в календаре → Петра · 42.195 км, 25 км. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/328)\n\n",
       "full_changes_digest": "15d4a930b1bf8ebb61abb3c76737b2c1a4accaaffe1c6ae20c582808ff722e19"
+    },
+    "2026-12-17": {
+      "day": "2026-12-17",
+      "items": {},
+      "automatic_items": {
+        "633": {
+          "source_card": {
+            "name": "Чарыш трейл 2027",
+            "dates": [
+              "2027-05-29",
+              "2027-05-29"
+            ],
+            "place": "Улица Гагарина, 4  ​с. Красный Партизан, Чарышский район, Алтайский край",
+            "organizer": "ИП Логинов Артем Максимович",
+            "distances_km": [],
+            "regulation_links": [
+              "https://reg.russiarunning.com/file/e19e48a0-d51f-4b47-9fec-008a0af43421/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A7%D0%B0%D1%80%D1%8B%D1%88%20%D1%82%D1%80%D0%B5%D0%B9%D0%BB%202027.docx/download"
+            ],
+            "provider": "russiarunning",
+            "source_url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+            "source_rank": 1,
+            "regUrl": "https://reg.russiarunning.com/event/Charyshtreyl2027",
+            "site": "https://reg.russiarunning.com/event/Charyshtreyl2027",
+            "kind": "T",
+            "slots": [
+              {
+                "code": "054bb11f-1c9c-4e54-9d2d-855575485376",
+                "km": 10,
+                "name": "M",
+                "date": "2027-05-29",
+                "audience": "adult",
+                "time": "08:00"
+              },
+              {
+                "code": "20884a9b-ad24-4e1d-b89c-4f3490e8f91c",
+                "km": 5,
+                "name": "S",
+                "date": "2027-05-29",
+                "audience": "adult",
+                "time": "08:00"
+              },
+              {
+                "code": "99608d34-6c35-4209-9f44-6b53541f009d",
+                "km": 30,
+                "name": "XL",
+                "date": "2027-05-29",
+                "audience": "adult",
+                "time": "08:00"
+              },
+              {
+                "code": "c928d5e1-0e11-4b8d-8907-42ba190adcc5",
+                "km": 20,
+                "name": "L",
+                "date": "2027-05-29",
+                "audience": "adult",
+                "time": "08:00"
+              }
+            ],
+            "state": "open"
+          },
+          "policy_version": 2,
+          "race": "Чарыш трейл",
+          "race_id": 255,
+          "slot_id": null,
+          "subject": "event",
+          "field": "race_addition",
+          "old": null,
+          "new": {
+            "row": "255|05-29||ALT|||T|C|Чарыш трейл|село Красный Партизан, Чарышский район||||https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027|https://reg.russiarunning.com/event/Charyshtreyl2027",
+            "detail": {
+              "slots": [
+                {
+                  "km": 10,
+                  "name": "M",
+                  "date": "2027-05-29",
+                  "time": "08:00",
+                  "id": 1,
+                  "legacyKeys": [
+                    [
+                      10,
+                      "M"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-255",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                    "code": "054bb11f-1c9c-4e54-9d2d-855575485376"
+                  },
+                  "label": "M · 10 км"
+                },
+                {
+                  "km": 5,
+                  "name": "S",
+                  "date": "2027-05-29",
+                  "time": "08:00",
+                  "id": 2,
+                  "legacyKeys": [
+                    [
+                      5,
+                      "S"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-255",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                    "code": "20884a9b-ad24-4e1d-b89c-4f3490e8f91c"
+                  },
+                  "label": "S · 5 км"
+                },
+                {
+                  "km": 30,
+                  "name": "XL",
+                  "date": "2027-05-29",
+                  "time": "08:00",
+                  "id": 3,
+                  "legacyKeys": [
+                    [
+                      30,
+                      "XL"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-255",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                    "code": "99608d34-6c35-4209-9f44-6b53541f009d"
+                  },
+                  "label": "XL · 30 км"
+                },
+                {
+                  "km": 20,
+                  "name": "L",
+                  "date": "2027-05-29",
+                  "time": "08:00",
+                  "id": 4,
+                  "legacyKeys": [
+                    [
+                      20,
+                      "L"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-255",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                    "code": "c928d5e1-0e11-4b8d-8907-42ba190adcc5"
+                  },
+                  "label": "L · 20 км"
+                }
+              ],
+              "state": "open",
+              "regUrl": "https://reg.russiarunning.com/event/Charyshtreyl2027",
+              "addedOn": "2026-12-16",
+              "newUntil": "2026-12-30",
+              "newRaceSource": {
+                "route": {
+                  "provider": "russiarunning",
+                  "code": "Charyshtreyl2027",
+                  "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                  "name": "Трейл «Чарыш-Трейл»",
+                  "place": "Красный Партизан · Алтайский край"
+                },
+                "card_digest": "89873a593dbf096924208117074e841b2e96d595822dd92a6b87e078f8d82c2e",
+                "rules_digest": "d82adc0d799a473cddca9cf949e9c7213e3254f1be5d04dc900a9a948b437cdb",
+                "owner": false,
+                "identity_version": 2
+              },
+              "useSlotDistances": true,
+              "regulationUrl": "https://reg.russiarunning.com/file/e19e48a0-d51f-4b47-9fec-008a0af43421/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A7%D0%B0%D1%80%D1%8B%D1%88%20%D1%82%D1%80%D0%B5%D0%B9%D0%BB%202027.docx/download",
+              "sourcePlace": "Улица Гагарина, 4  ​с. Красный Партизан, Чарышский район, Алтайский край",
+              "registrationCheck": {
+                "on": "2026-12-16",
+                "state": "open",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027"
+              }
+            },
+            "distance_ids": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "start": "2027-05-29",
+          "end": "2027-05-29",
+          "evidence": [
+            {
+              "source": "new-race-255",
+              "rank": 1,
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+              "checked_at": "2026-12-16T12:27:05.807416+00:00",
+              "value": {
+                "row": "255|05-29||ALT|||T|C|Чарыш трейл|село Красный Партизан, Чарышский район||||https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027|https://reg.russiarunning.com/event/Charyshtreyl2027",
+                "detail": {
+                  "slots": [
+                    {
+                      "km": 10,
+                      "name": "M",
+                      "date": "2027-05-29",
+                      "time": "08:00",
+                      "id": 1,
+                      "legacyKeys": [
+                        [
+                          10,
+                          "M"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-255",
+                        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                        "code": "054bb11f-1c9c-4e54-9d2d-855575485376"
+                      },
+                      "label": "M · 10 км"
+                    },
+                    {
+                      "km": 5,
+                      "name": "S",
+                      "date": "2027-05-29",
+                      "time": "08:00",
+                      "id": 2,
+                      "legacyKeys": [
+                        [
+                          5,
+                          "S"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-255",
+                        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                        "code": "20884a9b-ad24-4e1d-b89c-4f3490e8f91c"
+                      },
+                      "label": "S · 5 км"
+                    },
+                    {
+                      "km": 30,
+                      "name": "XL",
+                      "date": "2027-05-29",
+                      "time": "08:00",
+                      "id": 3,
+                      "legacyKeys": [
+                        [
+                          30,
+                          "XL"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-255",
+                        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                        "code": "99608d34-6c35-4209-9f44-6b53541f009d"
+                      },
+                      "label": "XL · 30 км"
+                    },
+                    {
+                      "km": 20,
+                      "name": "L",
+                      "date": "2027-05-29",
+                      "time": "08:00",
+                      "id": 4,
+                      "legacyKeys": [
+                        [
+                          20,
+                          "L"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-255",
+                        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                        "code": "c928d5e1-0e11-4b8d-8907-42ba190adcc5"
+                      },
+                      "label": "L · 20 км"
+                    }
+                  ],
+                  "state": "open",
+                  "regUrl": "https://reg.russiarunning.com/event/Charyshtreyl2027",
+                  "addedOn": "2026-12-16",
+                  "newUntil": "2026-12-30",
+                  "newRaceSource": {
+                    "route": {
+                      "provider": "russiarunning",
+                      "code": "Charyshtreyl2027",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                      "name": "Трейл «Чарыш-Трейл»",
+                      "place": "Красный Партизан · Алтайский край"
+                    },
+                    "card_digest": "89873a593dbf096924208117074e841b2e96d595822dd92a6b87e078f8d82c2e",
+                    "rules_digest": "d82adc0d799a473cddca9cf949e9c7213e3254f1be5d04dc900a9a948b437cdb",
+                    "owner": false,
+                    "identity_version": 2
+                  },
+                  "useSlotDistances": true,
+                  "regulationUrl": "https://reg.russiarunning.com/file/e19e48a0-d51f-4b47-9fec-008a0af43421/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A7%D0%B0%D1%80%D1%8B%D1%88%20%D1%82%D1%80%D0%B5%D0%B9%D0%BB%202027.docx/download",
+                  "sourcePlace": "Улица Гагарина, 4  ​с. Красный Партизан, Чарышский район, Алтайский край",
+                  "registrationCheck": {
+                    "on": "2026-12-16",
+                    "state": "open",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027"
+                  }
+                },
+                "distance_ids": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              "decision": "candidate"
+            }
+          ],
+          "selected": {
+            "source": "new-race-255",
+            "rank": 1,
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+            "checked_at": "2026-12-16T12:27:05.807416+00:00",
+            "value": {
+              "row": "255|05-29||ALT|||T|C|Чарыш трейл|село Красный Партизан, Чарышский район||||https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027|https://reg.russiarunning.com/event/Charyshtreyl2027",
+              "detail": {
+                "slots": [
+                  {
+                    "km": 10,
+                    "name": "M",
+                    "date": "2027-05-29",
+                    "time": "08:00",
+                    "id": 1,
+                    "legacyKeys": [
+                      [
+                        10,
+                        "M"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-255",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                      "code": "054bb11f-1c9c-4e54-9d2d-855575485376"
+                    },
+                    "label": "M · 10 км"
+                  },
+                  {
+                    "km": 5,
+                    "name": "S",
+                    "date": "2027-05-29",
+                    "time": "08:00",
+                    "id": 2,
+                    "legacyKeys": [
+                      [
+                        5,
+                        "S"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-255",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                      "code": "20884a9b-ad24-4e1d-b89c-4f3490e8f91c"
+                    },
+                    "label": "S · 5 км"
+                  },
+                  {
+                    "km": 30,
+                    "name": "XL",
+                    "date": "2027-05-29",
+                    "time": "08:00",
+                    "id": 3,
+                    "legacyKeys": [
+                      [
+                        30,
+                        "XL"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-255",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                      "code": "99608d34-6c35-4209-9f44-6b53541f009d"
+                    },
+                    "label": "XL · 30 км"
+                  },
+                  {
+                    "km": 20,
+                    "name": "L",
+                    "date": "2027-05-29",
+                    "time": "08:00",
+                    "id": 4,
+                    "legacyKeys": [
+                      [
+                        20,
+                        "L"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-255",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                      "code": "c928d5e1-0e11-4b8d-8907-42ba190adcc5"
+                    },
+                    "label": "L · 20 км"
+                  }
+                ],
+                "state": "open",
+                "regUrl": "https://reg.russiarunning.com/event/Charyshtreyl2027",
+                "addedOn": "2026-12-16",
+                "newUntil": "2026-12-30",
+                "newRaceSource": {
+                  "route": {
+                    "provider": "russiarunning",
+                    "code": "Charyshtreyl2027",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                    "name": "Трейл «Чарыш-Трейл»",
+                    "place": "Красный Партизан · Алтайский край"
+                  },
+                  "card_digest": "89873a593dbf096924208117074e841b2e96d595822dd92a6b87e078f8d82c2e",
+                  "rules_digest": "d82adc0d799a473cddca9cf949e9c7213e3254f1be5d04dc900a9a948b437cdb",
+                  "owner": false,
+                  "identity_version": 2
+                },
+                "useSlotDistances": true,
+                "regulationUrl": "https://reg.russiarunning.com/file/e19e48a0-d51f-4b47-9fec-008a0af43421/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A7%D0%B0%D1%80%D1%8B%D1%88%20%D1%82%D1%80%D0%B5%D0%B9%D0%BB%202027.docx/download",
+                "sourcePlace": "Улица Гагарина, 4  ​с. Красный Партизан, Чарышский район, Алтайский край",
+                "registrationCheck": {
+                  "on": "2026-12-16",
+                  "state": "open",
+                  "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027"
+                }
+              },
+              "distance_ids": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "decision": "candidate"
+          },
+          "tier_a": false,
+          "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/329",
+          "origin": "automatic",
+          "merged_at": "2026-12-16T12:37:04Z",
+          "auto_key": "24842d6e82486ce76ab64817a7e101e5b2a92175085fefeeacbbc723fad31cc1",
+          "change_digest": "866eb5ce75b176ff8e9099743a30e1fa044bba207568d360a0bb5fbdd44e15aa",
+          "number": 633
+        },
+        "634": {
+          "source_card": {
+            "name": "Фестиваль бега \"Южный ветер\"- V Открытый чемпионат г. Ростова-на-Дону по марафону",
+            "dates": [
+              "2027-06-13",
+              "2027-06-13"
+            ],
+            "place": "Ростов-на-Дону",
+            "organizer": "Техно-Инновация",
+            "distances_km": [],
+            "regulation_links": [],
+            "provider": "racetime",
+            "source_url": "https://racetime.online/ti/SouthwindRun2027",
+            "source_rank": 1,
+            "regUrl": "https://racetime.online/ti/SouthwindRun2027",
+            "site": "https://racetime.online/ti/SouthwindRun2027",
+            "kind": "U",
+            "slots": [
+              {
+                "code": "distance:0.5",
+                "km": 0.5,
+                "name": "Детский старт 500 м несоревновательный (до 10 лет)",
+                "date": "2027-06-13",
+                "audience": "kids"
+              },
+              {
+                "code": "distance:1.0",
+                "km": 1.0,
+                "name": "Детский старт 1000 м ( до 13 лет)",
+                "date": "2027-06-13",
+                "audience": "kids"
+              },
+              {
+                "code": "distance:12.12",
+                "km": 12.12,
+                "name": "12120 м",
+                "date": "2027-06-13",
+                "audience": "adult"
+              },
+              {
+                "code": "distance:24.24",
+                "km": 24.24,
+                "name": "24240 м",
+                "date": "2027-06-13",
+                "audience": "adult"
+              },
+              {
+                "code": "distance:6.06",
+                "km": 6.06,
+                "name": "6060 м",
+                "date": "2027-06-13",
+                "audience": "adult"
+              }
+            ],
+            "state": "open"
+          },
+          "policy_version": 2,
+          "race": "Фестиваль бега «Южный ветер»- V Открытый чемпионат г. Ростова-на-Дону по марафону",
+          "race_id": 256,
+          "slot_id": null,
+          "subject": "event",
+          "field": "race_addition",
+          "old": null,
+          "new": {
+            "row": "256|06-13||ROS|||U|C|Фестиваль бега «Южный ветер»- V Открытый чемпионат г. Ростова-на-Дону по марафону|Ростов-на-Дону|Техно-Инновация|||https://racetime.online/ti/SouthwindRun2027|https://racetime.online/ti/SouthwindRun2027",
+            "detail": {
+              "slots": [
+                {
+                  "km": 0.5,
+                  "name": "Детский старт 500 м несоревновательный (до 10 лет)",
+                  "date": "2027-06-13",
+                  "id": 1,
+                  "legacyKeys": [
+                    [
+                      0.5,
+                      "Детский старт 500 м несоревновательный (до 10 лет)"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-256",
+                    "url": "https://racetime.online/ti/SouthwindRun2027",
+                    "code": "distance:0.5"
+                  },
+                  "audience": "kids",
+                  "label": "Детский старт 500 м несоревновательный",
+                  "maxAge": 10
+                },
+                {
+                  "km": 1.0,
+                  "name": "Детский старт 1000 м ( до 13 лет)",
+                  "date": "2027-06-13",
+                  "id": 2,
+                  "legacyKeys": [
+                    [
+                      1.0,
+                      "Детский старт 1000 м ( до 13 лет)"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-256",
+                    "url": "https://racetime.online/ti/SouthwindRun2027",
+                    "code": "distance:1.0"
+                  },
+                  "audience": "kids",
+                  "label": "Детский старт 1000 м",
+                  "maxAge": 13
+                },
+                {
+                  "km": 12.12,
+                  "name": "12120 м",
+                  "date": "2027-06-13",
+                  "id": 3,
+                  "legacyKeys": [
+                    [
+                      12.12,
+                      "12120 м"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-256",
+                    "url": "https://racetime.online/ti/SouthwindRun2027",
+                    "code": "distance:12.12"
+                  }
+                },
+                {
+                  "km": 24.24,
+                  "name": "24240 м",
+                  "date": "2027-06-13",
+                  "id": 4,
+                  "legacyKeys": [
+                    [
+                      24.24,
+                      "24240 м"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-256",
+                    "url": "https://racetime.online/ti/SouthwindRun2027",
+                    "code": "distance:24.24"
+                  }
+                },
+                {
+                  "km": 6.06,
+                  "name": "6060 м",
+                  "date": "2027-06-13",
+                  "id": 5,
+                  "legacyKeys": [
+                    [
+                      6.06,
+                      "6060 м"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-256",
+                    "url": "https://racetime.online/ti/SouthwindRun2027",
+                    "code": "distance:6.06"
+                  }
+                }
+              ],
+              "state": "open",
+              "regUrl": "https://racetime.online/ti/SouthwindRun2027",
+              "addedOn": "2026-12-16",
+              "newUntil": "2026-12-30",
+              "newRaceSource": {
+                "route": {
+                  "provider": "racetime",
+                  "url": "https://racetime.online/ti/SouthwindRun2027",
+                  "name": "II Фестиваль бега «Южный ветер»- V Открытый чемпионат г. Ростова-на-Дону по марафону.",
+                  "place": "Ростов-на-Дону · Ростовская"
+                },
+                "card_digest": "70d12be0fc24bd9eb0d1715a77cd3352d88098ee3d53cfc013d76152f67d312b",
+                "rules_digest": "d82adc0d799a473cddca9cf949e9c7213e3254f1be5d04dc900a9a948b437cdb",
+                "owner": false,
+                "identity_version": 2
+              },
+              "useSlotDistances": true,
+              "registrationCheck": {
+                "on": "2026-12-16",
+                "state": "open",
+                "url": "https://racetime.online/ti/SouthwindRun2027"
+              }
+            },
+            "distance_ids": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "start": "2027-06-13",
+          "end": "2027-06-13",
+          "evidence": [
+            {
+              "source": "new-race-256",
+              "rank": 1,
+              "url": "https://racetime.online/ti/SouthwindRun2027",
+              "checked_at": "2026-12-16T12:27:05.807416+00:00",
+              "value": {
+                "row": "256|06-13||ROS|||U|C|Фестиваль бега «Южный ветер»- V Открытый чемпионат г. Ростова-на-Дону по марафону|Ростов-на-Дону|Техно-Инновация|||https://racetime.online/ti/SouthwindRun2027|https://racetime.online/ti/SouthwindRun2027",
+                "detail": {
+                  "slots": [
+                    {
+                      "km": 0.5,
+                      "name": "Детский старт 500 м несоревновательный (до 10 лет)",
+                      "date": "2027-06-13",
+                      "id": 1,
+                      "legacyKeys": [
+                        [
+                          0.5,
+                          "Детский старт 500 м несоревновательный (до 10 лет)"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-256",
+                        "url": "https://racetime.online/ti/SouthwindRun2027",
+                        "code": "distance:0.5"
+                      },
+                      "audience": "kids",
+                      "label": "Детский старт 500 м несоревновательный",
+                      "maxAge": 10
+                    },
+                    {
+                      "km": 1.0,
+                      "name": "Детский старт 1000 м ( до 13 лет)",
+                      "date": "2027-06-13",
+                      "id": 2,
+                      "legacyKeys": [
+                        [
+                          1.0,
+                          "Детский старт 1000 м ( до 13 лет)"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-256",
+                        "url": "https://racetime.online/ti/SouthwindRun2027",
+                        "code": "distance:1.0"
+                      },
+                      "audience": "kids",
+                      "label": "Детский старт 1000 м",
+                      "maxAge": 13
+                    },
+                    {
+                      "km": 12.12,
+                      "name": "12120 м",
+                      "date": "2027-06-13",
+                      "id": 3,
+                      "legacyKeys": [
+                        [
+                          12.12,
+                          "12120 м"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-256",
+                        "url": "https://racetime.online/ti/SouthwindRun2027",
+                        "code": "distance:12.12"
+                      }
+                    },
+                    {
+                      "km": 24.24,
+                      "name": "24240 м",
+                      "date": "2027-06-13",
+                      "id": 4,
+                      "legacyKeys": [
+                        [
+                          24.24,
+                          "24240 м"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-256",
+                        "url": "https://racetime.online/ti/SouthwindRun2027",
+                        "code": "distance:24.24"
+                      }
+                    },
+                    {
+                      "km": 6.06,
+                      "name": "6060 м",
+                      "date": "2027-06-13",
+                      "id": 5,
+                      "legacyKeys": [
+                        [
+                          6.06,
+                          "6060 м"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-256",
+                        "url": "https://racetime.online/ti/SouthwindRun2027",
+                        "code": "distance:6.06"
+                      }
+                    }
+                  ],
+                  "state": "open",
+                  "regUrl": "https://racetime.online/ti/SouthwindRun2027",
+                  "addedOn": "2026-12-16",
+                  "newUntil": "2026-12-30",
+                  "newRaceSource": {
+                    "route": {
+                      "provider": "racetime",
+                      "url": "https://racetime.online/ti/SouthwindRun2027",
+                      "name": "II Фестиваль бега «Южный ветер»- V Открытый чемпионат г. Ростова-на-Дону по марафону.",
+                      "place": "Ростов-на-Дону · Ростовская"
+                    },
+                    "card_digest": "70d12be0fc24bd9eb0d1715a77cd3352d88098ee3d53cfc013d76152f67d312b",
+                    "rules_digest": "d82adc0d799a473cddca9cf949e9c7213e3254f1be5d04dc900a9a948b437cdb",
+                    "owner": false,
+                    "identity_version": 2
+                  },
+                  "useSlotDistances": true,
+                  "registrationCheck": {
+                    "on": "2026-12-16",
+                    "state": "open",
+                    "url": "https://racetime.online/ti/SouthwindRun2027"
+                  }
+                },
+                "distance_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              },
+              "decision": "candidate"
+            }
+          ],
+          "selected": {
+            "source": "new-race-256",
+            "rank": 1,
+            "url": "https://racetime.online/ti/SouthwindRun2027",
+            "checked_at": "2026-12-16T12:27:05.807416+00:00",
+            "value": {
+              "row": "256|06-13||ROS|||U|C|Фестиваль бега «Южный ветер»- V Открытый чемпионат г. Ростова-на-Дону по марафону|Ростов-на-Дону|Техно-Инновация|||https://racetime.online/ti/SouthwindRun2027|https://racetime.online/ti/SouthwindRun2027",
+              "detail": {
+                "slots": [
+                  {
+                    "km": 0.5,
+                    "name": "Детский старт 500 м несоревновательный (до 10 лет)",
+                    "date": "2027-06-13",
+                    "id": 1,
+                    "legacyKeys": [
+                      [
+                        0.5,
+                        "Детский старт 500 м несоревновательный (до 10 лет)"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-256",
+                      "url": "https://racetime.online/ti/SouthwindRun2027",
+                      "code": "distance:0.5"
+                    },
+                    "audience": "kids",
+                    "label": "Детский старт 500 м несоревновательный",
+                    "maxAge": 10
+                  },
+                  {
+                    "km": 1.0,
+                    "name": "Детский старт 1000 м ( до 13 лет)",
+                    "date": "2027-06-13",
+                    "id": 2,
+                    "legacyKeys": [
+                      [
+                        1.0,
+                        "Детский старт 1000 м ( до 13 лет)"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-256",
+                      "url": "https://racetime.online/ti/SouthwindRun2027",
+                      "code": "distance:1.0"
+                    },
+                    "audience": "kids",
+                    "label": "Детский старт 1000 м",
+                    "maxAge": 13
+                  },
+                  {
+                    "km": 12.12,
+                    "name": "12120 м",
+                    "date": "2027-06-13",
+                    "id": 3,
+                    "legacyKeys": [
+                      [
+                        12.12,
+                        "12120 м"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-256",
+                      "url": "https://racetime.online/ti/SouthwindRun2027",
+                      "code": "distance:12.12"
+                    }
+                  },
+                  {
+                    "km": 24.24,
+                    "name": "24240 м",
+                    "date": "2027-06-13",
+                    "id": 4,
+                    "legacyKeys": [
+                      [
+                        24.24,
+                        "24240 м"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-256",
+                      "url": "https://racetime.online/ti/SouthwindRun2027",
+                      "code": "distance:24.24"
+                    }
+                  },
+                  {
+                    "km": 6.06,
+                    "name": "6060 м",
+                    "date": "2027-06-13",
+                    "id": 5,
+                    "legacyKeys": [
+                      [
+                        6.06,
+                        "6060 м"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-256",
+                      "url": "https://racetime.online/ti/SouthwindRun2027",
+                      "code": "distance:6.06"
+                    }
+                  }
+                ],
+                "state": "open",
+                "regUrl": "https://racetime.online/ti/SouthwindRun2027",
+                "addedOn": "2026-12-16",
+                "newUntil": "2026-12-30",
+                "newRaceSource": {
+                  "route": {
+                    "provider": "racetime",
+                    "url": "https://racetime.online/ti/SouthwindRun2027",
+                    "name": "II Фестиваль бега «Южный ветер»- V Открытый чемпионат г. Ростова-на-Дону по марафону.",
+                    "place": "Ростов-на-Дону · Ростовская"
+                  },
+                  "card_digest": "70d12be0fc24bd9eb0d1715a77cd3352d88098ee3d53cfc013d76152f67d312b",
+                  "rules_digest": "d82adc0d799a473cddca9cf949e9c7213e3254f1be5d04dc900a9a948b437cdb",
+                  "owner": false,
+                  "identity_version": 2
+                },
+                "useSlotDistances": true,
+                "registrationCheck": {
+                  "on": "2026-12-16",
+                  "state": "open",
+                  "url": "https://racetime.online/ti/SouthwindRun2027"
+                }
+              },
+              "distance_ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "decision": "candidate"
+          },
+          "tier_a": false,
+          "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/329",
+          "origin": "automatic",
+          "merged_at": "2026-12-16T12:37:04Z",
+          "auto_key": "24842d6e82486ce76ab64817a7e101e5b2a92175085fefeeacbbc723fad31cc1",
+          "change_digest": "70db7a67d4237fda04d16788b3e6da4b3eb29dbf6f86bc4dbb42527617b32e1b",
+          "number": 634
+        }
+      },
+      "applied": [
+        {
+          "source_card": {
+            "name": "Чарыш трейл 2027",
+            "dates": [
+              "2027-05-29",
+              "2027-05-29"
+            ],
+            "place": "Улица Гагарина, 4  ​с. Красный Партизан, Чарышский район, Алтайский край",
+            "organizer": "ИП Логинов Артем Максимович",
+            "distances_km": [],
+            "regulation_links": [
+              "https://reg.russiarunning.com/file/e19e48a0-d51f-4b47-9fec-008a0af43421/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A7%D0%B0%D1%80%D1%8B%D1%88%20%D1%82%D1%80%D0%B5%D0%B9%D0%BB%202027.docx/download"
+            ],
+            "provider": "russiarunning",
+            "source_url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+            "source_rank": 1,
+            "regUrl": "https://reg.russiarunning.com/event/Charyshtreyl2027",
+            "site": "https://reg.russiarunning.com/event/Charyshtreyl2027",
+            "kind": "T",
+            "slots": [
+              {
+                "code": "054bb11f-1c9c-4e54-9d2d-855575485376",
+                "km": 10,
+                "name": "M",
+                "date": "2027-05-29",
+                "audience": "adult",
+                "time": "08:00"
+              },
+              {
+                "code": "20884a9b-ad24-4e1d-b89c-4f3490e8f91c",
+                "km": 5,
+                "name": "S",
+                "date": "2027-05-29",
+                "audience": "adult",
+                "time": "08:00"
+              },
+              {
+                "code": "99608d34-6c35-4209-9f44-6b53541f009d",
+                "km": 30,
+                "name": "XL",
+                "date": "2027-05-29",
+                "audience": "adult",
+                "time": "08:00"
+              },
+              {
+                "code": "c928d5e1-0e11-4b8d-8907-42ba190adcc5",
+                "km": 20,
+                "name": "L",
+                "date": "2027-05-29",
+                "audience": "adult",
+                "time": "08:00"
+              }
+            ],
+            "state": "open"
+          },
+          "policy_version": 2,
+          "race": "Чарыш трейл",
+          "race_id": 255,
+          "slot_id": null,
+          "subject": "event",
+          "field": "race_addition",
+          "old": null,
+          "new": {
+            "row": "255|05-29||ALT|||T|C|Чарыш трейл|село Красный Партизан, Чарышский район||||https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027|https://reg.russiarunning.com/event/Charyshtreyl2027",
+            "detail": {
+              "slots": [
+                {
+                  "km": 10,
+                  "name": "M",
+                  "date": "2027-05-29",
+                  "time": "08:00",
+                  "id": 1,
+                  "legacyKeys": [
+                    [
+                      10,
+                      "M"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-255",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                    "code": "054bb11f-1c9c-4e54-9d2d-855575485376"
+                  },
+                  "label": "M · 10 км"
+                },
+                {
+                  "km": 5,
+                  "name": "S",
+                  "date": "2027-05-29",
+                  "time": "08:00",
+                  "id": 2,
+                  "legacyKeys": [
+                    [
+                      5,
+                      "S"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-255",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                    "code": "20884a9b-ad24-4e1d-b89c-4f3490e8f91c"
+                  },
+                  "label": "S · 5 км"
+                },
+                {
+                  "km": 30,
+                  "name": "XL",
+                  "date": "2027-05-29",
+                  "time": "08:00",
+                  "id": 3,
+                  "legacyKeys": [
+                    [
+                      30,
+                      "XL"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-255",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                    "code": "99608d34-6c35-4209-9f44-6b53541f009d"
+                  },
+                  "label": "XL · 30 км"
+                },
+                {
+                  "km": 20,
+                  "name": "L",
+                  "date": "2027-05-29",
+                  "time": "08:00",
+                  "id": 4,
+                  "legacyKeys": [
+                    [
+                      20,
+                      "L"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-255",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                    "code": "c928d5e1-0e11-4b8d-8907-42ba190adcc5"
+                  },
+                  "label": "L · 20 км"
+                }
+              ],
+              "state": "open",
+              "regUrl": "https://reg.russiarunning.com/event/Charyshtreyl2027",
+              "addedOn": "2026-12-16",
+              "newUntil": "2026-12-30",
+              "newRaceSource": {
+                "route": {
+                  "provider": "russiarunning",
+                  "code": "Charyshtreyl2027",
+                  "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                  "name": "Трейл «Чарыш-Трейл»",
+                  "place": "Красный Партизан · Алтайский край"
+                },
+                "card_digest": "89873a593dbf096924208117074e841b2e96d595822dd92a6b87e078f8d82c2e",
+                "rules_digest": "d82adc0d799a473cddca9cf949e9c7213e3254f1be5d04dc900a9a948b437cdb",
+                "owner": false,
+                "identity_version": 2
+              },
+              "useSlotDistances": true,
+              "regulationUrl": "https://reg.russiarunning.com/file/e19e48a0-d51f-4b47-9fec-008a0af43421/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A7%D0%B0%D1%80%D1%8B%D1%88%20%D1%82%D1%80%D0%B5%D0%B9%D0%BB%202027.docx/download",
+              "sourcePlace": "Улица Гагарина, 4  ​с. Красный Партизан, Чарышский район, Алтайский край",
+              "registrationCheck": {
+                "on": "2026-12-16",
+                "state": "open",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027"
+              }
+            },
+            "distance_ids": [
+              1,
+              2,
+              3,
+              4
+            ]
+          },
+          "start": "2027-05-29",
+          "end": "2027-05-29",
+          "evidence": [
+            {
+              "source": "new-race-255",
+              "rank": 1,
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+              "checked_at": "2026-12-16T12:27:05.807416+00:00",
+              "value": {
+                "row": "255|05-29||ALT|||T|C|Чарыш трейл|село Красный Партизан, Чарышский район||||https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027|https://reg.russiarunning.com/event/Charyshtreyl2027",
+                "detail": {
+                  "slots": [
+                    {
+                      "km": 10,
+                      "name": "M",
+                      "date": "2027-05-29",
+                      "time": "08:00",
+                      "id": 1,
+                      "legacyKeys": [
+                        [
+                          10,
+                          "M"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-255",
+                        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                        "code": "054bb11f-1c9c-4e54-9d2d-855575485376"
+                      },
+                      "label": "M · 10 км"
+                    },
+                    {
+                      "km": 5,
+                      "name": "S",
+                      "date": "2027-05-29",
+                      "time": "08:00",
+                      "id": 2,
+                      "legacyKeys": [
+                        [
+                          5,
+                          "S"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-255",
+                        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                        "code": "20884a9b-ad24-4e1d-b89c-4f3490e8f91c"
+                      },
+                      "label": "S · 5 км"
+                    },
+                    {
+                      "km": 30,
+                      "name": "XL",
+                      "date": "2027-05-29",
+                      "time": "08:00",
+                      "id": 3,
+                      "legacyKeys": [
+                        [
+                          30,
+                          "XL"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-255",
+                        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                        "code": "99608d34-6c35-4209-9f44-6b53541f009d"
+                      },
+                      "label": "XL · 30 км"
+                    },
+                    {
+                      "km": 20,
+                      "name": "L",
+                      "date": "2027-05-29",
+                      "time": "08:00",
+                      "id": 4,
+                      "legacyKeys": [
+                        [
+                          20,
+                          "L"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-255",
+                        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                        "code": "c928d5e1-0e11-4b8d-8907-42ba190adcc5"
+                      },
+                      "label": "L · 20 км"
+                    }
+                  ],
+                  "state": "open",
+                  "regUrl": "https://reg.russiarunning.com/event/Charyshtreyl2027",
+                  "addedOn": "2026-12-16",
+                  "newUntil": "2026-12-30",
+                  "newRaceSource": {
+                    "route": {
+                      "provider": "russiarunning",
+                      "code": "Charyshtreyl2027",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                      "name": "Трейл «Чарыш-Трейл»",
+                      "place": "Красный Партизан · Алтайский край"
+                    },
+                    "card_digest": "89873a593dbf096924208117074e841b2e96d595822dd92a6b87e078f8d82c2e",
+                    "rules_digest": "d82adc0d799a473cddca9cf949e9c7213e3254f1be5d04dc900a9a948b437cdb",
+                    "owner": false,
+                    "identity_version": 2
+                  },
+                  "useSlotDistances": true,
+                  "regulationUrl": "https://reg.russiarunning.com/file/e19e48a0-d51f-4b47-9fec-008a0af43421/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A7%D0%B0%D1%80%D1%8B%D1%88%20%D1%82%D1%80%D0%B5%D0%B9%D0%BB%202027.docx/download",
+                  "sourcePlace": "Улица Гагарина, 4  ​с. Красный Партизан, Чарышский район, Алтайский край",
+                  "registrationCheck": {
+                    "on": "2026-12-16",
+                    "state": "open",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027"
+                  }
+                },
+                "distance_ids": [
+                  1,
+                  2,
+                  3,
+                  4
+                ]
+              },
+              "decision": "candidate"
+            }
+          ],
+          "selected": {
+            "source": "new-race-255",
+            "rank": 1,
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+            "checked_at": "2026-12-16T12:27:05.807416+00:00",
+            "value": {
+              "row": "255|05-29||ALT|||T|C|Чарыш трейл|село Красный Партизан, Чарышский район||||https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027|https://reg.russiarunning.com/event/Charyshtreyl2027",
+              "detail": {
+                "slots": [
+                  {
+                    "km": 10,
+                    "name": "M",
+                    "date": "2027-05-29",
+                    "time": "08:00",
+                    "id": 1,
+                    "legacyKeys": [
+                      [
+                        10,
+                        "M"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-255",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                      "code": "054bb11f-1c9c-4e54-9d2d-855575485376"
+                    },
+                    "label": "M · 10 км"
+                  },
+                  {
+                    "km": 5,
+                    "name": "S",
+                    "date": "2027-05-29",
+                    "time": "08:00",
+                    "id": 2,
+                    "legacyKeys": [
+                      [
+                        5,
+                        "S"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-255",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                      "code": "20884a9b-ad24-4e1d-b89c-4f3490e8f91c"
+                    },
+                    "label": "S · 5 км"
+                  },
+                  {
+                    "km": 30,
+                    "name": "XL",
+                    "date": "2027-05-29",
+                    "time": "08:00",
+                    "id": 3,
+                    "legacyKeys": [
+                      [
+                        30,
+                        "XL"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-255",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                      "code": "99608d34-6c35-4209-9f44-6b53541f009d"
+                    },
+                    "label": "XL · 30 км"
+                  },
+                  {
+                    "km": 20,
+                    "name": "L",
+                    "date": "2027-05-29",
+                    "time": "08:00",
+                    "id": 4,
+                    "legacyKeys": [
+                      [
+                        20,
+                        "L"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-255",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                      "code": "c928d5e1-0e11-4b8d-8907-42ba190adcc5"
+                    },
+                    "label": "L · 20 км"
+                  }
+                ],
+                "state": "open",
+                "regUrl": "https://reg.russiarunning.com/event/Charyshtreyl2027",
+                "addedOn": "2026-12-16",
+                "newUntil": "2026-12-30",
+                "newRaceSource": {
+                  "route": {
+                    "provider": "russiarunning",
+                    "code": "Charyshtreyl2027",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+                    "name": "Трейл «Чарыш-Трейл»",
+                    "place": "Красный Партизан · Алтайский край"
+                  },
+                  "card_digest": "89873a593dbf096924208117074e841b2e96d595822dd92a6b87e078f8d82c2e",
+                  "rules_digest": "d82adc0d799a473cddca9cf949e9c7213e3254f1be5d04dc900a9a948b437cdb",
+                  "owner": false,
+                  "identity_version": 2
+                },
+                "useSlotDistances": true,
+                "regulationUrl": "https://reg.russiarunning.com/file/e19e48a0-d51f-4b47-9fec-008a0af43421/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A7%D0%B0%D1%80%D1%8B%D1%88%20%D1%82%D1%80%D0%B5%D0%B9%D0%BB%202027.docx/download",
+                "sourcePlace": "Улица Гагарина, 4  ​с. Красный Партизан, Чарышский район, Алтайский край",
+                "registrationCheck": {
+                  "on": "2026-12-16",
+                  "state": "open",
+                  "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027"
+                }
+              },
+              "distance_ids": [
+                1,
+                2,
+                3,
+                4
+              ]
+            },
+            "decision": "candidate"
+          },
+          "tier_a": false,
+          "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/329",
+          "origin": "automatic",
+          "merged_at": "2026-12-16T12:37:04Z",
+          "auto_key": "24842d6e82486ce76ab64817a7e101e5b2a92175085fefeeacbbc723fad31cc1",
+          "change_digest": "866eb5ce75b176ff8e9099743a30e1fa044bba207568d360a0bb5fbdd44e15aa",
+          "number": 633,
+          "currently_unavailable": false,
+          "public_url": "https://reg.russiarunning.com/event/Charyshtreyl2027"
+        },
+        {
+          "source_card": {
+            "name": "Фестиваль бега \"Южный ветер\"- V Открытый чемпионат г. Ростова-на-Дону по марафону",
+            "dates": [
+              "2027-06-13",
+              "2027-06-13"
+            ],
+            "place": "Ростов-на-Дону",
+            "organizer": "Техно-Инновация",
+            "distances_km": [],
+            "regulation_links": [],
+            "provider": "racetime",
+            "source_url": "https://racetime.online/ti/SouthwindRun2027",
+            "source_rank": 1,
+            "regUrl": "https://racetime.online/ti/SouthwindRun2027",
+            "site": "https://racetime.online/ti/SouthwindRun2027",
+            "kind": "U",
+            "slots": [
+              {
+                "code": "distance:0.5",
+                "km": 0.5,
+                "name": "Детский старт 500 м несоревновательный (до 10 лет)",
+                "date": "2027-06-13",
+                "audience": "kids"
+              },
+              {
+                "code": "distance:1.0",
+                "km": 1.0,
+                "name": "Детский старт 1000 м ( до 13 лет)",
+                "date": "2027-06-13",
+                "audience": "kids"
+              },
+              {
+                "code": "distance:12.12",
+                "km": 12.12,
+                "name": "12120 м",
+                "date": "2027-06-13",
+                "audience": "adult"
+              },
+              {
+                "code": "distance:24.24",
+                "km": 24.24,
+                "name": "24240 м",
+                "date": "2027-06-13",
+                "audience": "adult"
+              },
+              {
+                "code": "distance:6.06",
+                "km": 6.06,
+                "name": "6060 м",
+                "date": "2027-06-13",
+                "audience": "adult"
+              }
+            ],
+            "state": "open"
+          },
+          "policy_version": 2,
+          "race": "Фестиваль бега «Южный ветер»- V Открытый чемпионат г. Ростова-на-Дону по марафону",
+          "race_id": 256,
+          "slot_id": null,
+          "subject": "event",
+          "field": "race_addition",
+          "old": null,
+          "new": {
+            "row": "256|06-13||ROS|||U|C|Фестиваль бега «Южный ветер»- V Открытый чемпионат г. Ростова-на-Дону по марафону|Ростов-на-Дону|Техно-Инновация|||https://racetime.online/ti/SouthwindRun2027|https://racetime.online/ti/SouthwindRun2027",
+            "detail": {
+              "slots": [
+                {
+                  "km": 0.5,
+                  "name": "Детский старт 500 м несоревновательный (до 10 лет)",
+                  "date": "2027-06-13",
+                  "id": 1,
+                  "legacyKeys": [
+                    [
+                      0.5,
+                      "Детский старт 500 м несоревновательный (до 10 лет)"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-256",
+                    "url": "https://racetime.online/ti/SouthwindRun2027",
+                    "code": "distance:0.5"
+                  },
+                  "audience": "kids",
+                  "label": "Детский старт 500 м несоревновательный",
+                  "maxAge": 10
+                },
+                {
+                  "km": 1.0,
+                  "name": "Детский старт 1000 м ( до 13 лет)",
+                  "date": "2027-06-13",
+                  "id": 2,
+                  "legacyKeys": [
+                    [
+                      1.0,
+                      "Детский старт 1000 м ( до 13 лет)"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-256",
+                    "url": "https://racetime.online/ti/SouthwindRun2027",
+                    "code": "distance:1.0"
+                  },
+                  "audience": "kids",
+                  "label": "Детский старт 1000 м",
+                  "maxAge": 13
+                },
+                {
+                  "km": 12.12,
+                  "name": "12120 м",
+                  "date": "2027-06-13",
+                  "id": 3,
+                  "legacyKeys": [
+                    [
+                      12.12,
+                      "12120 м"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-256",
+                    "url": "https://racetime.online/ti/SouthwindRun2027",
+                    "code": "distance:12.12"
+                  }
+                },
+                {
+                  "km": 24.24,
+                  "name": "24240 м",
+                  "date": "2027-06-13",
+                  "id": 4,
+                  "legacyKeys": [
+                    [
+                      24.24,
+                      "24240 м"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-256",
+                    "url": "https://racetime.online/ti/SouthwindRun2027",
+                    "code": "distance:24.24"
+                  }
+                },
+                {
+                  "km": 6.06,
+                  "name": "6060 м",
+                  "date": "2027-06-13",
+                  "id": 5,
+                  "legacyKeys": [
+                    [
+                      6.06,
+                      "6060 м"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-256",
+                    "url": "https://racetime.online/ti/SouthwindRun2027",
+                    "code": "distance:6.06"
+                  }
+                }
+              ],
+              "state": "open",
+              "regUrl": "https://racetime.online/ti/SouthwindRun2027",
+              "addedOn": "2026-12-16",
+              "newUntil": "2026-12-30",
+              "newRaceSource": {
+                "route": {
+                  "provider": "racetime",
+                  "url": "https://racetime.online/ti/SouthwindRun2027",
+                  "name": "II Фестиваль бега «Южный ветер»- V Открытый чемпионат г. Ростова-на-Дону по марафону.",
+                  "place": "Ростов-на-Дону · Ростовская"
+                },
+                "card_digest": "70d12be0fc24bd9eb0d1715a77cd3352d88098ee3d53cfc013d76152f67d312b",
+                "rules_digest": "d82adc0d799a473cddca9cf949e9c7213e3254f1be5d04dc900a9a948b437cdb",
+                "owner": false,
+                "identity_version": 2
+              },
+              "useSlotDistances": true,
+              "registrationCheck": {
+                "on": "2026-12-16",
+                "state": "open",
+                "url": "https://racetime.online/ti/SouthwindRun2027"
+              }
+            },
+            "distance_ids": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ]
+          },
+          "start": "2027-06-13",
+          "end": "2027-06-13",
+          "evidence": [
+            {
+              "source": "new-race-256",
+              "rank": 1,
+              "url": "https://racetime.online/ti/SouthwindRun2027",
+              "checked_at": "2026-12-16T12:27:05.807416+00:00",
+              "value": {
+                "row": "256|06-13||ROS|||U|C|Фестиваль бега «Южный ветер»- V Открытый чемпионат г. Ростова-на-Дону по марафону|Ростов-на-Дону|Техно-Инновация|||https://racetime.online/ti/SouthwindRun2027|https://racetime.online/ti/SouthwindRun2027",
+                "detail": {
+                  "slots": [
+                    {
+                      "km": 0.5,
+                      "name": "Детский старт 500 м несоревновательный (до 10 лет)",
+                      "date": "2027-06-13",
+                      "id": 1,
+                      "legacyKeys": [
+                        [
+                          0.5,
+                          "Детский старт 500 м несоревновательный (до 10 лет)"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-256",
+                        "url": "https://racetime.online/ti/SouthwindRun2027",
+                        "code": "distance:0.5"
+                      },
+                      "audience": "kids",
+                      "label": "Детский старт 500 м несоревновательный",
+                      "maxAge": 10
+                    },
+                    {
+                      "km": 1.0,
+                      "name": "Детский старт 1000 м ( до 13 лет)",
+                      "date": "2027-06-13",
+                      "id": 2,
+                      "legacyKeys": [
+                        [
+                          1.0,
+                          "Детский старт 1000 м ( до 13 лет)"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-256",
+                        "url": "https://racetime.online/ti/SouthwindRun2027",
+                        "code": "distance:1.0"
+                      },
+                      "audience": "kids",
+                      "label": "Детский старт 1000 м",
+                      "maxAge": 13
+                    },
+                    {
+                      "km": 12.12,
+                      "name": "12120 м",
+                      "date": "2027-06-13",
+                      "id": 3,
+                      "legacyKeys": [
+                        [
+                          12.12,
+                          "12120 м"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-256",
+                        "url": "https://racetime.online/ti/SouthwindRun2027",
+                        "code": "distance:12.12"
+                      }
+                    },
+                    {
+                      "km": 24.24,
+                      "name": "24240 м",
+                      "date": "2027-06-13",
+                      "id": 4,
+                      "legacyKeys": [
+                        [
+                          24.24,
+                          "24240 м"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-256",
+                        "url": "https://racetime.online/ti/SouthwindRun2027",
+                        "code": "distance:24.24"
+                      }
+                    },
+                    {
+                      "km": 6.06,
+                      "name": "6060 м",
+                      "date": "2027-06-13",
+                      "id": 5,
+                      "legacyKeys": [
+                        [
+                          6.06,
+                          "6060 м"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-256",
+                        "url": "https://racetime.online/ti/SouthwindRun2027",
+                        "code": "distance:6.06"
+                      }
+                    }
+                  ],
+                  "state": "open",
+                  "regUrl": "https://racetime.online/ti/SouthwindRun2027",
+                  "addedOn": "2026-12-16",
+                  "newUntil": "2026-12-30",
+                  "newRaceSource": {
+                    "route": {
+                      "provider": "racetime",
+                      "url": "https://racetime.online/ti/SouthwindRun2027",
+                      "name": "II Фестиваль бега «Южный ветер»- V Открытый чемпионат г. Ростова-на-Дону по марафону.",
+                      "place": "Ростов-на-Дону · Ростовская"
+                    },
+                    "card_digest": "70d12be0fc24bd9eb0d1715a77cd3352d88098ee3d53cfc013d76152f67d312b",
+                    "rules_digest": "d82adc0d799a473cddca9cf949e9c7213e3254f1be5d04dc900a9a948b437cdb",
+                    "owner": false,
+                    "identity_version": 2
+                  },
+                  "useSlotDistances": true,
+                  "registrationCheck": {
+                    "on": "2026-12-16",
+                    "state": "open",
+                    "url": "https://racetime.online/ti/SouthwindRun2027"
+                  }
+                },
+                "distance_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5
+                ]
+              },
+              "decision": "candidate"
+            }
+          ],
+          "selected": {
+            "source": "new-race-256",
+            "rank": 1,
+            "url": "https://racetime.online/ti/SouthwindRun2027",
+            "checked_at": "2026-12-16T12:27:05.807416+00:00",
+            "value": {
+              "row": "256|06-13||ROS|||U|C|Фестиваль бега «Южный ветер»- V Открытый чемпионат г. Ростова-на-Дону по марафону|Ростов-на-Дону|Техно-Инновация|||https://racetime.online/ti/SouthwindRun2027|https://racetime.online/ti/SouthwindRun2027",
+              "detail": {
+                "slots": [
+                  {
+                    "km": 0.5,
+                    "name": "Детский старт 500 м несоревновательный (до 10 лет)",
+                    "date": "2027-06-13",
+                    "id": 1,
+                    "legacyKeys": [
+                      [
+                        0.5,
+                        "Детский старт 500 м несоревновательный (до 10 лет)"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-256",
+                      "url": "https://racetime.online/ti/SouthwindRun2027",
+                      "code": "distance:0.5"
+                    },
+                    "audience": "kids",
+                    "label": "Детский старт 500 м несоревновательный",
+                    "maxAge": 10
+                  },
+                  {
+                    "km": 1.0,
+                    "name": "Детский старт 1000 м ( до 13 лет)",
+                    "date": "2027-06-13",
+                    "id": 2,
+                    "legacyKeys": [
+                      [
+                        1.0,
+                        "Детский старт 1000 м ( до 13 лет)"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-256",
+                      "url": "https://racetime.online/ti/SouthwindRun2027",
+                      "code": "distance:1.0"
+                    },
+                    "audience": "kids",
+                    "label": "Детский старт 1000 м",
+                    "maxAge": 13
+                  },
+                  {
+                    "km": 12.12,
+                    "name": "12120 м",
+                    "date": "2027-06-13",
+                    "id": 3,
+                    "legacyKeys": [
+                      [
+                        12.12,
+                        "12120 м"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-256",
+                      "url": "https://racetime.online/ti/SouthwindRun2027",
+                      "code": "distance:12.12"
+                    }
+                  },
+                  {
+                    "km": 24.24,
+                    "name": "24240 м",
+                    "date": "2027-06-13",
+                    "id": 4,
+                    "legacyKeys": [
+                      [
+                        24.24,
+                        "24240 м"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-256",
+                      "url": "https://racetime.online/ti/SouthwindRun2027",
+                      "code": "distance:24.24"
+                    }
+                  },
+                  {
+                    "km": 6.06,
+                    "name": "6060 м",
+                    "date": "2027-06-13",
+                    "id": 5,
+                    "legacyKeys": [
+                      [
+                        6.06,
+                        "6060 м"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-256",
+                      "url": "https://racetime.online/ti/SouthwindRun2027",
+                      "code": "distance:6.06"
+                    }
+                  }
+                ],
+                "state": "open",
+                "regUrl": "https://racetime.online/ti/SouthwindRun2027",
+                "addedOn": "2026-12-16",
+                "newUntil": "2026-12-30",
+                "newRaceSource": {
+                  "route": {
+                    "provider": "racetime",
+                    "url": "https://racetime.online/ti/SouthwindRun2027",
+                    "name": "II Фестиваль бега «Южный ветер»- V Открытый чемпионат г. Ростова-на-Дону по марафону.",
+                    "place": "Ростов-на-Дону · Ростовская"
+                  },
+                  "card_digest": "70d12be0fc24bd9eb0d1715a77cd3352d88098ee3d53cfc013d76152f67d312b",
+                  "rules_digest": "d82adc0d799a473cddca9cf949e9c7213e3254f1be5d04dc900a9a948b437cdb",
+                  "owner": false,
+                  "identity_version": 2
+                },
+                "useSlotDistances": true,
+                "registrationCheck": {
+                  "on": "2026-12-16",
+                  "state": "open",
+                  "url": "https://racetime.online/ti/SouthwindRun2027"
+                }
+              },
+              "distance_ids": [
+                1,
+                2,
+                3,
+                4,
+                5
+              ]
+            },
+            "decision": "candidate"
+          },
+          "tier_a": false,
+          "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/329",
+          "origin": "automatic",
+          "merged_at": "2026-12-16T12:37:04Z",
+          "auto_key": "24842d6e82486ce76ab64817a7e101e5b2a92175085fefeeacbbc723fad31cc1",
+          "change_digest": "70db7a67d4237fda04d16788b3e6da4b3eb29dbf6f86bc4dbb42527617b32e1b",
+          "number": 634,
+          "currently_unavailable": false,
+          "public_url": "https://racetime.online/ti/SouthwindRun2027"
+        },
+        {
+          "race": "Summer Wild Fest",
+          "race_id": 257,
+          "slot_id": null,
+          "subject": "event",
+          "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/341",
+          "merged_at": "2026-12-16T20:03:45Z",
+          "origin": "manual",
+          "start": "2027-06-12",
+          "field": "race_addition",
+          "old": null,
+          "new": {
+            "row": "257|06-12|06-14|KLU|54.7615|35.6017|T|C|Summer Wild Fest|Арт-парк Никола-Ленивец|Wild Trail||Участие — по билету участника фестиваля: он открывает любую дистанцию.|https://summer.wildtrail.ru/trail|https://summer.wildtrail.ru/",
+            "detail": {
+              "state": "planned",
+              "opensOn": "2026-12-18",
+              "regUrl": "https://myrace.info/events/2300",
+              "slots": [
+                {
+                  "name": "TRAIL NIGHT · 3,6 км",
+                  "km": 3.6,
+                  "date": "2027-06-12",
+                  "time": "22:45",
+                  "price": 12000,
+                  "ascent": 50,
+                  "limit": 60,
+                  "id": 1,
+                  "legacyKeys": [
+                    [
+                      3.6,
+                      "TRAIL NIGHT · 3,6 км"
+                    ]
+                  ]
+                },
+                {
+                  "name": "TRAIL 100 · 103,7 км",
+                  "km": 103.7,
+                  "date": "2027-06-13",
+                  "time": "22:45",
+                  "price": 12000,
+                  "ascent": 800,
+                  "limit": 1080,
+                  "id": 2,
+                  "legacyKeys": [
+                    [
+                      103.7,
+                      "TRAIL 100 · 103,7 км"
+                    ]
+                  ]
+                },
+                {
+                  "name": "TRAIL 50 · 48,2 км",
+                  "km": 48.2,
+                  "date": "2027-06-14",
+                  "time": "08:30",
+                  "price": 12000,
+                  "ascent": 400,
+                  "limit": 570,
+                  "id": 3,
+                  "legacyKeys": [
+                    [
+                      48.2,
+                      "TRAIL 50 · 48,2 км"
+                    ]
+                  ]
+                },
+                {
+                  "name": "TRAIL 35 · 34,6 км",
+                  "km": 34.6,
+                  "date": "2027-06-14",
+                  "time": "09:00",
+                  "price": 12000,
+                  "ascent": 300,
+                  "limit": 420,
+                  "id": 4,
+                  "legacyKeys": [
+                    [
+                      34.6,
+                      "TRAIL 35 · 34,6 км"
+                    ]
+                  ]
+                },
+                {
+                  "name": "TRAIL 17 · 17 км",
+                  "km": 17,
+                  "date": "2027-06-14",
+                  "time": "09:50",
+                  "price": 12000,
+                  "ascent": 170,
+                  "limit": 300,
+                  "id": 5,
+                  "legacyKeys": [
+                    [
+                      17,
+                      "TRAIL 17 · 17 км"
+                    ]
+                  ]
+                },
+                {
+                  "name": "TRAIL 10 · 9,4 км",
+                  "km": 9.4,
+                  "date": "2027-06-14",
+                  "time": "09:30",
+                  "price": 12000,
+                  "ascent": 100,
+                  "limit": 210,
+                  "id": 6,
+                  "legacyKeys": [
+                    [
+                      9.4,
+                      "TRAIL 10 · 9,4 км"
+                    ]
+                  ]
+                }
+              ],
+              "description": "Летний фестиваль в арт-парке Никола-Ленивец: трейлы идут по лесным тропам и полям среди арт-объектов и пейзажей нацпарка «Угра». Кроме забегов в программе велозаезды, заплывы, гонка на SUP-досках, ориентирование и рогейн.",
+              "descriptionSource": "https://summer.wildtrail.ru/trail"
+            }
+          },
+          "currently_unavailable": false,
+          "public_url": "https://myrace.info/events/2300"
+        }
+      ],
+      "failures": [
+        "https://goldenultra.ru/bud/",
+        "https://goldenultra.ru/bud/",
+        "https://goldenultra.ru/crazyowl/",
+        "https://goldenultra.ru/crazyowl/",
+        "https://goldenultra.ru/files/regulations/grut_regulation.pdf",
+        "https://goldenultra.ru/files/regulations/zv_regulation_2027.pdf",
+        "https://goldenultra.ru/grut/ru",
+        "https://goldenultra.ru/mdc/mdc_regulation_spring_2027.pdf",
+        "https://goldenultra.ru/vmr/",
+        "https://goldenultra.ru/vmr/",
+        "https://goldenultra.ru/waltz/",
+        "https://goldenultra.ru/waltz/",
+        "https://goldenultra.ru/wbu/",
+        "https://goldenultra.ru/wbu/"
+      ],
+      "last_scheduled": {
+        "id": 49998846332,
+        "name": "Check pilot sources",
+        "node_id": "WFR_kwLOWF7N9M8AAAALpCnZfA",
+        "head_branch": "main",
+        "head_sha": "519f0a37ca352069bf0223de61ee306ba308ec5c",
+        "path": ".github/workflows/source-pilot.yml",
+        "display_title": "Check pilot sources",
+        "run_number": 126,
+        "event": "schedule",
+        "status": "in_progress",
+        "conclusion": null,
+        "workflow_id": 440066081,
+        "check_suite_id": 135138719954,
+        "check_suite_node_id": "CS_kwDOWF7N9M8AAAAfduU40g",
+        "url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/actions/runs/49998846332",
+        "html_url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/49998846332",
+        "pull_requests": [],
+        "created_at": "2026-12-17T07:14:02Z",
+        "updated_at": "2026-12-17T07:14:05Z",
+        "actor": {
+          "login": "echernyshevskiy",
+          "id": 17114173,
+          "node_id": "MDQ6VXNlcjE3MTE0MTcz",
+          "avatar_url": "https://avatars.githubusercontent.com/u/17114173?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/echernyshevskiy",
+          "html_url": "https://github.com/echernyshevskiy",
+          "followers_url": "https://api.github.com/users/echernyshevskiy/followers",
+          "following_url": "https://api.github.com/users/echernyshevskiy/following{/other_user}",
+          "gists_url": "https://api.github.com/users/echernyshevskiy/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/echernyshevskiy/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/echernyshevskiy/subscriptions",
+          "organizations_url": "https://api.github.com/users/echernyshevskiy/orgs",
+          "repos_url": "https://api.github.com/users/echernyshevskiy/repos",
+          "events_url": "https://api.github.com/users/echernyshevskiy/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/echernyshevskiy/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "run_attempt": 1,
+        "referenced_workflows": [],
+        "run_started_at": "2026-12-17T07:14:02Z",
+        "triggering_actor": {
+          "login": "echernyshevskiy",
+          "id": 17114173,
+          "node_id": "MDQ6VXNlcjE3MTE0MTcz",
+          "avatar_url": "https://avatars.githubusercontent.com/u/17114173?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/echernyshevskiy",
+          "html_url": "https://github.com/echernyshevskiy",
+          "followers_url": "https://api.github.com/users/echernyshevskiy/followers",
+          "following_url": "https://api.github.com/users/echernyshevskiy/following{/other_user}",
+          "gists_url": "https://api.github.com/users/echernyshevskiy/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/echernyshevskiy/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/echernyshevskiy/subscriptions",
+          "organizations_url": "https://api.github.com/users/echernyshevskiy/orgs",
+          "repos_url": "https://api.github.com/users/echernyshevskiy/repos",
+          "events_url": "https://api.github.com/users/echernyshevskiy/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/echernyshevskiy/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "jobs_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/actions/runs/49998846332/jobs",
+        "logs_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/actions/runs/49998846332/logs",
+        "check_suite_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/check-suites/135138719954",
+        "artifacts_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/actions/runs/49998846332/artifacts",
+        "cancel_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/actions/runs/49998846332/cancel",
+        "rerun_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/actions/runs/49998846332/rerun",
+        "previous_attempt_url": null,
+        "workflow_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/actions/workflows/440066081",
+        "head_commit": {
+          "id": "519f0a37ca352069bf0223de61ee306ba308ec5c",
+          "tree_id": "b6c3662ba0f716d78d14e77b7e61364fc6de603a",
+          "message": "Старты 2027: название сайта и актуальный README (#342)\n\nЗаголовок вкладки, памятка участникам и README: календарь охватывает\nРоссию и избранные зарубежные старты. README приведён к текущему сайту:\nкарта мира и фильтры стран, мейджоры, кнопка «Предложить», «Дистанция не\nобъявлена», точки без «ориентира», справочные рубли, автодобавление заявок.\n\nCo-authored-by: Claude Opus 5.5 <noreply@anthropic.com>",
+          "timestamp": "2026-12-16T20:25:19Z",
+          "author": {
+            "name": "Evgeny Chernyshevskiy",
+            "email": "chernishevskij@gmail.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "email": "noreply@github.com"
+          }
+        },
+        "repository": {
+          "id": 1482608116,
+          "node_id": "R_kgDOWF7N9A",
+          "name": "zabegi-rossii-2027",
+          "full_name": "echernyshevskiy/zabegi-rossii-2027",
+          "private": false,
+          "owner": {
+            "login": "echernyshevskiy",
+            "id": 17114173,
+            "node_id": "MDQ6VXNlcjE3MTE0MTcz",
+            "avatar_url": "https://avatars.githubusercontent.com/u/17114173?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/echernyshevskiy",
+            "html_url": "https://github.com/echernyshevskiy",
+            "followers_url": "https://api.github.com/users/echernyshevskiy/followers",
+            "following_url": "https://api.github.com/users/echernyshevskiy/following{/other_user}",
+            "gists_url": "https://api.github.com/users/echernyshevskiy/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/echernyshevskiy/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/echernyshevskiy/subscriptions",
+            "organizations_url": "https://api.github.com/users/echernyshevskiy/orgs",
+            "repos_url": "https://api.github.com/users/echernyshevskiy/repos",
+            "events_url": "https://api.github.com/users/echernyshevskiy/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/echernyshevskiy/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "html_url": "https://github.com/echernyshevskiy/zabegi-rossii-2027",
+          "description": "Календарь любительских забегов 2027 для Power of Running",
+          "fork": false,
+          "url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027",
+          "forks_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/forks",
+          "keys_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/keys{/key_id}",
+          "collaborators_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/collaborators{/collaborator}",
+          "teams_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/teams",
+          "hooks_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/hooks",
+          "issue_events_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/issues/events{/number}",
+          "events_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/events",
+          "assignees_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/assignees{/user}",
+          "branches_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/branches{/branch}",
+          "tags_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/tags",
+          "blobs_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/git/blobs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/git/tags{/sha}",
+          "git_refs_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/git/refs{/sha}",
+          "trees_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/git/trees{/sha}",
+          "statuses_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/statuses/{sha}",
+          "languages_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/languages",
+          "stargazers_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/stargazers",
+          "contributors_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/contributors",
+          "subscribers_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/subscribers",
+          "subscription_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/subscription",
+          "commits_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/commits{/sha}",
+          "git_commits_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/git/commits{/sha}",
+          "comments_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/comments{/number}",
+          "issue_comment_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/issues/comments{/number}",
+          "contents_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/contents/{+path}",
+          "compare_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/compare/{base}...{head}",
+          "merges_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/merges",
+          "archive_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/{archive_format}{/ref}",
+          "downloads_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/downloads",
+          "issues_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/issues{/number}",
+          "pulls_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/pulls{/number}",
+          "milestones_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/notifications{?since,all,participating}",
+          "labels_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/labels{/name}",
+          "releases_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/releases{/id}",
+          "deployments_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/deployments"
+        },
+        "head_repository": {
+          "id": 1482608116,
+          "node_id": "R_kgDOWF7N9A",
+          "name": "zabegi-rossii-2027",
+          "full_name": "echernyshevskiy/zabegi-rossii-2027",
+          "private": false,
+          "owner": {
+            "login": "echernyshevskiy",
+            "id": 17114173,
+            "node_id": "MDQ6VXNlcjE3MTE0MTcz",
+            "avatar_url": "https://avatars.githubusercontent.com/u/17114173?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/echernyshevskiy",
+            "html_url": "https://github.com/echernyshevskiy",
+            "followers_url": "https://api.github.com/users/echernyshevskiy/followers",
+            "following_url": "https://api.github.com/users/echernyshevskiy/following{/other_user}",
+            "gists_url": "https://api.github.com/users/echernyshevskiy/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/echernyshevskiy/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/echernyshevskiy/subscriptions",
+            "organizations_url": "https://api.github.com/users/echernyshevskiy/orgs",
+            "repos_url": "https://api.github.com/users/echernyshevskiy/repos",
+            "events_url": "https://api.github.com/users/echernyshevskiy/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/echernyshevskiy/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "html_url": "https://github.com/echernyshevskiy/zabegi-rossii-2027",
+          "description": "Календарь любительских забегов 2027 для Power of Running",
+          "fork": false,
+          "url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027",
+          "forks_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/forks",
+          "keys_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/keys{/key_id}",
+          "collaborators_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/collaborators{/collaborator}",
+          "teams_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/teams",
+          "hooks_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/hooks",
+          "issue_events_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/issues/events{/number}",
+          "events_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/events",
+          "assignees_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/assignees{/user}",
+          "branches_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/branches{/branch}",
+          "tags_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/tags",
+          "blobs_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/git/blobs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/git/tags{/sha}",
+          "git_refs_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/git/refs{/sha}",
+          "trees_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/git/trees{/sha}",
+          "statuses_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/statuses/{sha}",
+          "languages_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/languages",
+          "stargazers_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/stargazers",
+          "contributors_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/contributors",
+          "subscribers_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/subscribers",
+          "subscription_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/subscription",
+          "commits_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/commits{/sha}",
+          "git_commits_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/git/commits{/sha}",
+          "comments_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/comments{/number}",
+          "issue_comment_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/issues/comments{/number}",
+          "contents_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/contents/{+path}",
+          "compare_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/compare/{base}...{head}",
+          "merges_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/merges",
+          "archive_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/{archive_format}{/ref}",
+          "downloads_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/downloads",
+          "issues_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/issues{/number}",
+          "pulls_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/pulls{/number}",
+          "milestones_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/notifications{?since,all,participating}",
+          "labels_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/labels{/name}",
+          "releases_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/releases{/id}",
+          "deployments_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/deployments"
+        }
+      },
+      "executor_items": {
+        "169:course_changes:inventory russiarunning commerce 169 s5 ee58cb7413f4": "Разбирается автоматикой; вопрос владельцу не требуется",
+        "170:course_changes:inventory russiarunning commerce 170 s5 f21a584d2921": "Разбирается автоматикой; вопрос владельцу не требуется",
+        "171:distances_km:event": "Разбирается автоматикой; вопрос владельцу не требуется",
+        "173:distances_km:event": "Разбирается автоматикой; вопрос владельцу не требуется",
+        "3:slot_start:course-1": "Разбирается автоматикой; вопрос владельцу не требуется",
+        "87:course_changes:inventory myrace 87 s5 9556e72053ad": "Разбирается автоматикой; вопрос владельцу не требуется",
+        "174:course_changes:inventory russiarunning commerce 174 s5 92712aa4dd25": "Разбирается автоматикой; вопрос владельцу не требуется",
+        "176:course_changes:inventory russiarunning commerce 176 s5 df4dc195019a": "Разбирается автоматикой; вопрос владельцу не требуется",
+        "177:course_changes:inventory russiarunning commerce 177 s5 4ed9fa7a2e3b": "Разбирается автоматикой; вопрос владельцу не требуется",
+        "179:distances_km:event": "Разбирается автоматикой; вопрос владельцу не требуется",
+        "9:slot_start:course-2": "Разбирается автоматикой; вопрос владельцу не требуется",
+        "134:course_changes:inventory toplist 134 s5 4547a665b3b2": "Разбирается автоматикой; вопрос владельцу не требуется",
+        "discovery:9556b82499cc0aaf86ae": "Разбирается автоматикой; вопрос владельцу не требуется",
+        "107:slot_start:course-1": "Разбирается автоматикой; вопрос владельцу не требуется",
+        "107:slot_start:course-2": "Разбирается автоматикой; вопрос владельцу не требуется",
+        "107:slot_start:course-3": "Разбирается автоматикой; вопрос владельцу не требуется",
+        "107:slot_start:course-4": "Разбирается автоматикой; вопрос владельцу не требуется",
+        "107:slot_start:course-5": "Разбирается автоматикой; вопрос владельцу не требуется",
+        "252:course_changes:inventory russiarunning commerce 252 s5 9fcfa21d256f": "Разбирается автоматикой; вопрос владельцу не требуется",
+        "139:course_changes:inventory toplist 139 s5 941f3bbec966": "Разбирается автоматикой; вопрос владельцу не требуется",
+        "253:course_changes:inventory russiarunning commerce 253 s5 99c10698d652": "Разбирается автоматикой; вопрос владельцу не требуется"
+      },
+      "ready_count": 0,
+      "deferred_items": {},
+      "body": "<!-- catalog-digest:d590a68406021223a2c405826d20e736a99184bff54108a1ea2b240c0da3ab68 -->\n\nКалендарь: новости за 2026-12-17\n\n**Новое**\n\n- **Новый старт:** Чарыш трейл · 2027-05-29 · село Красный Партизан, Чарышский район · Алтайский край · организатор: не указан. 10 км, 5 км, 30 км, 20 км. [Регистрация и подробности](https://reg.russiarunning.com/event/Charyshtreyl2027).\n- **Новый старт:** Фестиваль бега «Южный ветер»- V Открытый чемпионат г. Ростова-на-Дону по марафону · 2027-06-13 · Ростов-на-Дону · Ростовская область · организатор: Техно-Инновация. 0.5 км, 1.0 км, 12.12 км, 24.24 км, 6.06 км. [Регистрация и подробности](https://racetime.online/ti/SouthwindRun2027).\n- **Новый старт:** Summer Wild Fest · 2027-06-12 · Арт-парк Никола-Ленивец · Калужская область · организатор: Wild Trail. 3.6 км, 103.7 км, 48.2 км, 34.6 км, 17 км, 9.4 км. [Регистрация и подробности](https://myrace.info/events/2300).\n\n**Обновлено автоматически: 2**\n\nНовый старт: 2.\n\n- **№633** · Чарыш трейл · Новый старт: нет в календаре → село Красный Партизан, Чарышский район · 10 км, 5 км, 30 км, 20 км. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/329)\n- **№634** · Фестиваль бега «Южный ветер»- V Открытый чемпионат г. Ростова-на-Дону по марафону · Новый старт: нет в календаре → Ростов-на-Дону · 0.5 км, 1.0 км, 12.12 км, 24.24 км, 6.06 км. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/329)\n\nОткат: `откатить 3, 5` — укажите номера правок. Бот подготовит PR отката.\n\nДругие опубликованные правки: по вашему решению — 0, вручную — 1, без подтверждённого происхождения — 0. [Полный список](https://github.com/echernyshevskiy/zabegi-rossii-2027/blob/pilot/review-state/daily-changes/2026-12-17.md).\n\n**Требует внимания**\n\n- Не прошёл автоматический PR: [открыть PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/357) · build-and-test. Исполнителю — проверить причину; слияние заблокировано.\n- Сбой источника уровня А: Зимний вальс. Чаепитие в Коломне, не читается 155 ч. [Источник](https://goldenultra.ru/waltz/).\n",
+      "snapshot_id": "d590a68406021223a2c405826d20e736a99184bff54108a1ea2b240c0da3ab68",
+      "format_version": 3,
+      "conflict_questions": [],
+      "question_count": 0,
+      "failed_auto_prs": [
+        {
+          "author": {
+            "is_bot": true,
+            "login": "app/echernyshevskiy-zabegi-bot"
+          },
+          "mergedAt": null,
+          "mergedBy": null,
+          "state": "OPEN",
+          "statusCheckRollup": [
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-16T23:36:46Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/49932727448/job/153900237569",
+              "name": "security / security",
+              "startedAt": "2026-12-16T23:33:41Z",
+              "status": "COMPLETED",
+              "workflowName": "Build and test pull request"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-16T23:34:23Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/49932722483/job/153900229626",
+              "name": "Analyze (actions)",
+              "startedAt": "2026-12-16T23:33:41Z",
+              "status": "COMPLETED",
+              "workflowName": "CodeQL"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-16T23:34:02Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/49932727464/job/153900238566",
+              "name": "prices",
+              "startedAt": "2026-12-16T23:33:42Z",
+              "status": "COMPLETED",
+              "workflowName": "Validate draft prices"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-16T23:34:17Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/49932722483/job/153900229187",
+              "name": "Analyze (javascript-typescript)",
+              "startedAt": "2026-12-16T23:33:40Z",
+              "status": "COMPLETED",
+              "workflowName": "CodeQL"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-16T23:34:47Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/49932722483/job/153900229678",
+              "name": "Analyze (python)",
+              "startedAt": "2026-12-16T23:33:41Z",
+              "status": "COMPLETED",
+              "workflowName": "CodeQL"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-16T23:40:54Z",
+              "conclusion": "FAILURE",
+              "detailsUrl": "https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/49932727448/job/153902069690",
+              "name": "build-and-test",
+              "startedAt": "2026-12-16T23:36:48Z",
+              "status": "COMPLETED",
+              "workflowName": "Build and test pull request"
+            },
+            {
+              "__typename": "CheckRun",
+              "completedAt": "2026-12-16T23:34:14Z",
+              "conclusion": "SUCCESS",
+              "detailsUrl": "https://github.com/echernyshevskiy/zabegi-rossii-2027/runs/153900532459",
+              "name": "CodeQL",
+              "startedAt": "2026-12-16T23:34:09Z",
+              "status": "COMPLETED",
+              "workflowName": ""
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "Current catalogue prices",
+              "startedAt": "2026-12-17T03:29:44Z",
+              "state": "SUCCESS",
+              "targetUrl": "https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/49967997102"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "Current registration status",
+              "startedAt": "2026-12-17T03:29:44Z",
+              "state": "SUCCESS",
+              "targetUrl": "https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/49967997102"
+            },
+            {
+              "__typename": "StatusContext",
+              "context": "Current schedule and course facts",
+              "startedAt": "2026-12-17T03:29:45Z",
+              "state": "SUCCESS",
+              "targetUrl": "https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/49967997102"
+            }
+          ],
+          "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/357",
+          "failed_checks": [
+            "build-and-test"
+          ],
+          "automatic_pr": true
+        }
+      ],
+      "source_alerts": [
+        {
+          "race": "Зимний вальс. Чаепитие в Коломне",
+          "race_id": 67,
+          "url": "https://goldenultra.ru/waltz/",
+          "last_attempt": "2026-12-17T07:19:38.448095+00:00",
+          "failure_since": "2026-12-10T19:50:53.572253+00:00",
+          "error": "<urlopen error Temporary host cooldown; source not downloaded; retry after 60s>",
+          "hours": 155,
+          "source_outage": true
+        }
+      ],
+      "full_changes_path": "daily-changes/2026-12-17.md",
+      "full_changes_text": "# Все внесённые в main изменения за 2026-12-17\n\nНомера автоматических правок совпадают с ежедневной сводкой; команда в #41 — `откатить 3, 5`. Это фактически слитые правки. Подготовленные планы сюда не входят.\n\n## Автоматически\n\n- **№633** · Чарыш трейл · Новый старт: нет в календаре → село Красный Партизан, Чарышский район · 10 км, 5 км, 30 км, 20 км. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/329)\n- **№634** · Фестиваль бега «Южный ветер»- V Открытый чемпионат г. Ростова-на-Дону по марафону · Новый старт: нет в календаре → Ростов-на-Дону · 0.5 км, 1.0 км, 12.12 км, 24.24 км, 6.06 км. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/329)\n\n## Вручную\n\n- Summer Wild Fest · Новый старт: нет в календаре → Арт-парк Никола-Ленивец · 3.6 км, 103.7 км, 48.2 км, 34.6 км, 17 км, 9.4 км. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/341)\n\n",
+      "full_changes_digest": "9c9cf10d765ae24e38c4d48ff6fc830be7923f2f7004bc60d65b360c7dc8b672"
     }
   },
   "reported_automatic": [
@@ -218117,6 +220447,7 @@
     "01c17f847fcfa23d3eabaf5cb1319f95789eaee9a9e58d0b2634bf379412bbe7",
     "01da794ad4d297dd137806b81e0712bd53c3e014b28b8606c0fcf20101a56b2f",
     "01f1b754c8b4d1bb31f327e935fb79367d4474263df122e44c85254bc86a361b",
+    "02b16069314f57b1c7bff93e938ddc2d3f6d2079106011032be511a56f54ce78",
     "039222b841ecffec0e7861b1ac9ce7137baed0630b56cec32fcf5b86a64608fb",
     "03e7d3d2cd6bab3ad7701222716162a160873c347c2489efcdee247d7d0ce5c6",
     "04b7e53c7d9e52182f45934686c5bf1685a5996fe99bd7c13b09b5fd776307b8",
@@ -218139,6 +220470,7 @@
     "0a735a7612b6db96341e8b182d493fa12adafc26d0079c6eb023985dac2d5c92",
     "0afed89e4773e39566c50df1b22314e93102f9ed95f19dcbeb8b051204c4d71f",
     "0b6989a1c7aa232b19a3e18c123a95d31ef3eb1a79e6b2d637ad05f70617a280",
+    "0c095f454b67e24e607236e6277486de32dc2367b1312be8481b3f31a20e5550",
     "0d3fb9bf3a1cf8d80956435ff6fb39825b1e65eb5d5da3fb68c5b23001f9720b",
     "0d444a0ee216d6810492aafbda167139bfbeb6ec08e4cbb3905775e9b5b73832",
     "0dac8be86ac398e4d737b7949d8a5be46283ae35e6e3f0461f1fe20ed8dcf59f",
@@ -218147,6 +220479,7 @@
     "0ec7ff07b4b35e9ffd381bea4cfc4520bb8f58ebc4dc128b5ff306a317aa2984",
     "0ee0d3f39a800dbe9c0d75c2d2b29a534d9f224533aae99b3b1655c4b1ea583f",
     "0f1811a2f08dc70f42f83b7d3b9ceef708525e5e162419960c22a1f698a288aa",
+    "0f1b5ef5cc929f736f6c1f2f32908b42e9ee88ae961371a174d63bc5e802414d",
     "0f38953db0f47e43c7b7bdf7ec682a6f85e9eabfa3a3759e61d498b212a091ac",
     "0f906362b3a191dc58cde94393066077613b81f25e7b6b78c1a2582af9050584",
     "0fa6c25bca7a811823d81fa5dc493806e7bc08103620d16775e54da1c8c43908",
@@ -218178,6 +220511,7 @@
     "1ad6f0fbc3124a3c7a3b5c2824a9968b2b5aba6a50783d25952b4767a4af0375",
     "1ae2fef9ac4732bc9e57a69e64b9a2155d1b2d5a335c5abe1ef0f217da991b53",
     "1afc223de412c67e606da10c53ffc221d1a1861dee5d08efe8769cd3c6d72135",
+    "1b9a29c6cbde0a13c1c1c23ce3fde277b1074302e883cc4d5db4cbb937107b72",
     "1ce6773d355572432de980e6d284f066b663500ef10b6060ef6d3e0e70051147",
     "1de9948a46551d68306d41ca82f3046f2f595552e276b112e29ae0c18b7517b5",
     "1e67f74d0aab12fe3066f06eba46d9ba6be22021efdfd2c2970c637b77950975",
@@ -218197,6 +220531,7 @@
     "24dd8ce43c836b21202f6a211545a3b5ae9340cb66fad39ad43096ef6db1d550",
     "258fa5937888d14ae8dc3088e4f15fd926d391185298c11fb029dc582d91afac",
     "25fb495d8c0e0af99685589a24c379a374bc2ac7b3bf9e593af8d837544edd7b",
+    "263e9e257742231145198d92c3966426f7e3ad3ab5944d91a7f996da2d650821",
     "2643f86d3fa5f8ccb153ef6ca1e3c3aae2cbcfee4940375050dd97aa5100df50",
     "265fcb9acb223a182ca2323688c1666b543c7b0b26faa378bc052736331faeba",
     "26874fb814ccdf1b49b7da120ca18f2a5dacf2516e1745c75cd3d4a99fd38654",
@@ -218225,6 +220560,7 @@
     "32978c7071b3f89221a33fee71c537faa97e87d2190155501b44b1e285587006",
     "32a8f06aa966dc7721dd0b87f8c169385631db3f06df6ada5acb769d4766320a",
     "32cb896c2e1270a683c83257bcb8c10efebcea91f1e8881eed3fd3e3b377eb23",
+    "341330909ff6f6c344724ce86510c60d04be8c546b07a4e0b99051a537ecfbbb",
     "341f5b938c0c7ffeebc9ce09082b0177671fefa92997c6de09a66bb1ba31e45a",
     "34565d387d28e091b25dbec1031c2973f73875c90d644f46393bab9185788180",
     "348053eb769827e636553e378d40974e76a46fadea56d9cebaa730a69277371f",
@@ -218239,9 +220575,11 @@
     "37a46802b27984361dd2591bc29a1a312db31720d8c78ecfa4ec10fcae1e43e7",
     "388b4eac02e78334c01eafdb10a3a4d868bffff0385d59f3e9e2a914badb01b3",
     "39c9ca6ac135929332b8ca4bbe6c2a4d40d900041d6d7f02b94912d02a850db2",
+    "3ab79c4422964dceaae35d31a3855de80ae858c6b4e34eaaa919afbedb114da3",
     "3abd501396a709682d8f4178a52fe00a28c05a76f90d0b5a44c0bcd162a326dc",
     "3af6a7a74285198c95b5feb0e67e2754bb6d89c336ac762629d36e42d815a973",
     "3bff001d2d31d21629afddf7f199e7d46ab15ec0530d3f53249b635de2dd3f31",
+    "3cd5ecc3c37bab4ef2ff2dd8cf9069ff8ca63d21d9c48a28979b77b466194099",
     "3cf7c19a82b258889fcf02814203fc0777fdf042bcf59e434c18b3b9399b7d02",
     "3d0d3f871a2980b6437988edaf9b679ca4c9f6e7b4962bd08d50bfd3ac25a9e8",
     "3daeff6a5a64c7195294c6e3d86203104d1e5fc5f0db19eca4b93a632beb4f7c",
@@ -218277,6 +220615,7 @@
     "4728a261d331e2ce609b80ba08c2606827b2c6cdef798e5cfb89d6abae7b6bfa",
     "4758924c0c9454f207d87407591ef7259056a8327839c7c226bf4d198566ce2b",
     "47a34273f663c7be774d15e0558b9c0d2a1ffd54adef1d958b77e0a98cfbf2c7",
+    "481794a91b505dd219251da21ccfed46c027ae0b9fc716a97d0066eaa49b1cd7",
     "49e3da6d196638b929a534e4b4d0f1f7f88320e51a82afbc77fdccaa22cc7e2d",
     "49facbaeb4d3d306ef9da23b0158a1a1937bce001f04b9daf913bc7a3b38a688",
     "4a5fee66612defb4c87b7b58b82e23e115254f124f05b389c9a954c94d3015d8",
@@ -218314,6 +220653,7 @@
     "58a55addc1579440f1b0c50f266b8e7adb7a92fd04ed5f69941cedbe8b990b9e",
     "58fbe610148aca74eebc7c0e936b4b47488b0c299783ffa7c2e76717c5141c4f",
     "5c3047612e344c3944d46e8d8ae361cb37e26b88337e5ab800f2afef524cd673",
+    "5d01e5abd35a4a1a64b30c9ab10ec64de6af880faf8db0cfdd534d33d55807dc",
     "5d5679f232c7fea14b3ebbc696bedfa27e16ce6484f05d998d8ebc3e04e0a80f",
     "5db58e6c10af26708101adf637c339a1a04b2c3a36a68ecf9f1cbef257c46bf8",
     "5dded76f14b4b7e55561bd10f4adaf99eeef8691664150e25cf1e5a0df014d9e",
@@ -218324,12 +220664,15 @@
     "60522bb32c089dcc4665022d12b708fe785f29d9f70ab531597de2479e9bb8c4",
     "608564d0f7410ff14bf92ec0a44c23524b5f23b90254aac88403035beeed2f8f",
     "60b3e987e49a311a44bb217671e9f95dc7000e77b4841c6190c0c7c397483e4c",
+    "60b465df9405828c81c3ca9fdaae0943a753c4bb3219de2c10cbe5cab62914d4",
     "60f91b99609a1c1c97aaf9f085fd7973d717dd5107648ea0032b3c2487bf086a",
+    "61a6bcbe20cc270c143297a8412b559a65b5278714dc703aabf7904f0a01ad37",
     "62a92fff4955c4e922c1d6184c97fe61c9cb7de24d471bd12889cab3bc9c0242",
     "641e3d0c5a73875aacc0b0823a5b8576a2e206eff3fe366a62c0e257697d8fe9",
     "64a7484982748fbe8ebc0e400e547fa8d5e7c4ac736fbd29158591b7fe59d62a",
     "64ebf54e4153da5e5394f10edd3c7200ddf0b1faa7e504d3ab3c77e5eb77d0b2",
     "6509bb7b8180ff5d3530dc16834e263a943b1628cbcad53838e18cec9cdbe3dd",
+    "6534b48490b543dd7e3575c7dd87a07ebef354c2e17fd298379bc965a3f84cf7",
     "65498d68c35756c2ad8a47f0d42ba55224702bed2a262445f44e3300073e5fa7",
     "65a224870b8f8e9ad6ccb97a0edce398d471a55bd392b966f6983597d40b000d",
     "65ed812b92997c783bb6e99346273290c526077ad034007613f8ec80dee2525b",
@@ -218380,8 +220723,11 @@
     "7ba70d770616ddfae81954e0fe0a8ad2576513e214f5b0aade825bb22b410f54",
     "7bd2d302b68036f7dca68ba46bfa19784135ce24aa3a6b4268b67c40031356f4",
     "7c0a9ec929836a80d7a53bd0e2d9f562a70b2687345cabe06deacc1c25133c21",
+    "7dfaf9e7ebdc977558100a289759c5ac52702f19605b857efa96d6482834332c",
+    "7eb9256512f4a48b932756f0f9f0e2e09610a3c21f66942823da987716bece19",
     "7ecb8ea960becc769aa94a44c4f2fbbb6b9408cb45371a6cae47f1c40ff1439c",
     "7ed2a51a7a6955b0d9e914827500f5be60670bfec4fb0ccb29b756fa5ded9452",
+    "7ee243054bd11e192bb5ac8fb6b85a5eb7220bc368e2a478b012532c6cde243d",
     "7f3f92f6b34b02b8b59bf7ffb02c9598846223b1eeb6be8605b7f6527cc9d229",
     "7f482d90fe5b3b6e489566a89ecf87e5379d60a7eb1989ed7edf45e4c094b88c",
     "7fb0413393f396887b151d6722028299de387a82cc61d023b7c3793985f68a39",
@@ -218398,6 +220744,7 @@
     "826bd064188c917188a3a654b12fd08e78bc7f939c9100a1957367a8151e4efe",
     "82d1f511798fff2b9db9b5d1d11d5beb5001d10183e80bcd75f7756fe104b20e",
     "836aac434f1bc8e8ff6cc36d4c79278db99550b0e6b4f6357eab8a6d223032a7",
+    "837bfd94a5c2daaf8a09ebb7f95e3603aa3243a94d6db74747512d30811af04e",
     "83b1b3dcac9bb92ad14d0b76be83baf592d4682998576fbd41f06d7f48105de9",
     "83c187c79ebf55e6c3dedde6d72e74808645e15a08bd502a7e3510151e392f36",
     "840969a1e2bbb8bf9fa79e000c53ab51055c05bc079d68c57c5d98b1b4ddcf0f",
@@ -218412,6 +220759,7 @@
     "875001bdf005358142940dca1f8e15333e7e034e9eefbd93ac93a88416cc19fd",
     "8775ea984fe8b6d4c302798b0271cc27a406c3c44da0d0c79a8050277b47c260",
     "87787e71af7d1b243f42cf9faee8007639166afda9fa7f57470992eb82eb060a",
+    "87f58fb90cdab29e5d389b6599c7284220cdb90799f5f86aba8dadcde8cabf53",
     "8804644ce2a123d98b43f01858b718195eee7769ec8587b40b7fd6a878fecbe2",
     "883559bdc79bf5391977711c65ebe63efdd00f09402603ec3d7b5bb57308257a",
     "883ccd8b6a31a01900bcc555ac57c60f3721d53de5ce449e950d83a895e70c84",
@@ -218422,10 +220770,12 @@
     "892d3fedc83c7f521fc51f1fa108b28619c9ada94df1b931db8adc9c1ca3251b",
     "8959eb988959c3e1feae163c677c4cfa9da5631f00135b7e5c5a7afae6556fcc",
     "89cc55da023227b6a32080e3d823e9db0e2b38fd8dc5527f0e24279da37ae134",
+    "8a167913fb571f07e0322c3c98aa30d49d24790db51ebd006209235e048428d9",
     "8b4fbd86ba61d9867800dac9b598a3dd4d4134db7d872f5843f46622cb0b0c4c",
     "8bc0c6f5268f0dc5c6536001fb7f922ac0d2c7eb2d912f34cf2f5115350d4afb",
     "8cf28246098de21b0a9d67cf27a0d2695836b12676fe04d677dcf1c23a72f383",
     "8d1cf0201004e44c58617e9afef988974a1a73709ac0ec7012fec7145d5e2f2f",
+    "8d4285fde7891eb7f5c1a8a4fbcf8eea3ccaa0c06ba9c39e221c5c243bdb07f0",
     "8d53a6557ddd821c48994098cd6cfef9b9cfd8c746ca77210cf76f2d70ae16d9",
     "8df5e656bb350d6d984f730b05750c1b8226973cbae70af68a03d55aea0bfe91",
     "8e0b000b46b3ddd3c41bcdd037b0cac86b5639fac7754cda6625e19fe69b0512",
@@ -218433,6 +220783,7 @@
     "8ee75f3395a158955bdaf2d9b44aef0cac062bb3c5885b6aa35bd64c5be5cb93",
     "8fe3d200800ba2a8f06f43c6811fe51bd100a40197b7aa2b4f5eb37e912e858a",
     "904c47670f5a6fec3834f8d05d8d88e18dfc57157414c06c0ad1cf629310126f",
+    "90faffd5fa6a856ac750c0bac044c1754b166cb44acc877b0d9a184ab3823ac7",
     "916e95cd29c51d8011915bfae1d0266247298e5d0def4140b6591d69ff28bcbf",
     "91726384f0655a6b81167147f5bac9ab20a6de25f37aea0c13f682f8b9999163",
     "91a0b467b563bde5ebc58eb07cf621d1449fc3a6072ea42977c398e66df2cd5b",
@@ -218458,6 +220809,7 @@
     "9c318731cea41fa76b28d0c20ddf913d8cf449e24b1957d7be4dda75ee0ce1e9",
     "9d040d19aa7ed43d599b1f25466765d7f90ed56b8302fa8871f93393796b5f5b",
     "9d043910180dd53cb3a44021cd9886eae554c3ab398762626163b2d052fa75c5",
+    "9d60262396ba542636c5776231cc01910ec308606882033987b03098709c1b91",
     "9d60cc21595ee073be37cec1aa75ec55fee4d88c66a44b5172c48945db5df9cc",
     "9da931f9d4160c1db2e61abcbacbf8908aae8959778bc65f56503a97c9d411a3",
     "9db5551d4ed2b11418db606dbeec9d12a77e9f88a26ed9291a628b6c485f0d5e",
@@ -218488,11 +220840,13 @@
     "a59f832643f47344d7538080c79added7cf2629c485bb293ee33bc6b1c038fca",
     "a5c6fb250c173a4e727c790c2d279a519eef50586513a44448e8ad7fd05b4b4e",
     "a5dcb045b78334e75f72585882a3d5513eb44b652503f05dec1856970e0f82c5",
+    "a5e645ab3afde5f6fb372024250d6cc7164846a9ebe5fd9383653673d055e5ed",
     "a5edd15ae802c3602c16419e6cc2a4ee277c55cc011ce05e77c80b43f00170c6",
     "a6c6cd703df0af9dda0cce26724b33b0e3c6231ec265efb2707f99a65223c66e",
     "a6c78c426b3b0cf9a5403ff92a7ef4a208eada828005a6fc1d496cea49d927d4",
     "a6fb897eec05c2573b3126991d905ace1dcf48de69247c0fa4f16cc15c8dee6c",
     "a7e7dc82735a80c8b7a9889219b796c26dc700f88998c971043b923b88ffafa5",
+    "a824df8031102191e388a1f42a563e00d8fa03201fb1e8f51e4439583b138fae",
     "aa9b2da4672eb48a7b2fb6f27d007f0344b10ee64bd6214f6ab5fd5eb8392bb0",
     "ab15e5e769e0a1296937321054dfee38ef750a86cb3ffcb8e7d29a508d4305f7",
     "ab28c08487d6499091d077fe81c8da891a30e92bcaf76150397731d49f8a2c8b",
@@ -218508,6 +220862,7 @@
     "afe8fdca0dd8944a5a6aead80e08c0f8d13ca1893f16e7019b708422ebf51c5a",
     "b00d3e5ebc8be55a9892e4dced55f9b678e2e586136c8053e6b6bee3d1dd1a73",
     "b04322638f51f8a27267a02dfa927dcc8bf80c015e1c280f8a10323fe9f02e00",
+    "b1991ff1ac76b9a14c6dfd87923c1e619a17f2047710ef0acf30d259e2cb0419",
     "b19fd61f5fb2d8d6a6b54ef0431965c8a6bef35f2c7024f6ddc5648026ac02b4",
     "b21e1b681f3e99286a4f9c39baaa316d1d8398c2e7e728eb664b91c623cdcc01",
     "b2b3bc7708e120e0a6737106a621c77294279b5acdda92d5ee8054ad3535a477",
@@ -218524,6 +220879,7 @@
     "b99d0f0689dc96e7450eb79990d12a0caf0f7d54898116393767a50dd4af1edb",
     "ba201a6304f6bb2cf8bbb6f3bfdf70b7b21ee765aef000630c8113dfc30d638b",
     "ba287e8b51771b07bad9318b0ea67f4065819be1112a3acb9348bdb87d4b7c1f",
+    "ba4f195bc6adfac36a42ac9c62472b923db6c2b11ea81fec52c9bcbc4a6352e5",
     "bab495ee41c8385575610d063dbe175c706d82d8a9237ae3c34684f13fb8b5b3",
     "bad0576f93268d60b4c58ab931da1b388369817b5c45f8f3b26e60be2907cf43",
     "badcf90bcfa99db52cd6cf88ee653ec6943f2cbca8fe4cdb26f89005385ce84a",
@@ -218621,6 +220977,7 @@
     "e44cb2f7496f2b3346e04ac1f9e94a1819943fdde865ea850cd2621e9ed7eb47",
     "e4a5930e5bb3c543997fa355b2defdf36478c81673c91dde258ca695bdd246bc",
     "e4c8469522b2721192b2054a0cb4208136ccfdd6d5e522936e4fed33104f9044",
+    "e4f5c69d40422c07d41d5d97dcd9534c0348342bafdd9fb1b1978fe3e7b98190",
     "e61b68aab840c32e7725d46f7102c66fdc07f3884c1f6c331be5f320558ef748",
     "e62375de9f3ad55a2eea26edf5983ce96d0e563e2750ba42dd4271a0d447f20f",
     "e77eb044f93ddb9824aced78eaf84c3321b39432363dd9b83fd23e9b000e04d8",
@@ -218672,6 +221029,7 @@
     "fa52e43c01131e8ec4613a977818697ffae63061836178fa50b46f6aad9d1401",
     "fb7878e62cb54ff5d0ce03d898aad3beb9ee8b900e786baa133aa66459379742",
     "fc875082a9ad7fa67ef43e55f81a72495de468eaacd5804d75755d60d492518f",
+    "fc914ebf0759ce728c44c5de582e23bc6d27ad6a50e6fd7389c860e253a7fbb2",
     "fd0567f1a520468a8fc2eb0c3cc1c481efa4f2ac1e4da1be3d22bd8bc23a62d8",
     "fd555ed456da54052e1ddccce955b9c549bda685cbde7902b5eca8d5626e450a",
     "fe40c4e1356d9a27d04419be4002fb4178c5eb068427982c6528f4015b8216e5",
@@ -218684,6 +221042,7 @@
     "7c39429f9772c4b16091ec31632b5e8a1af128724c8d31913b2016c881afd914",
     "a491bdee2abbb4f8ed717ac09039f4278244b68d9ce974bd28d10b57e548d390",
     "bd51dd843025a0c8628692d0ab5e970065d56d1c45cfdd90314d59bcab909e82",
+    "c9a6751bfd585e925f21bb29351d8a32b302291d7595fe9eb926deba5d630130",
     "de74ac97f3c249f8cf0a8c50a5372cbd5f7472482d02aa0693879af11ab5d338"
   ]
 }
