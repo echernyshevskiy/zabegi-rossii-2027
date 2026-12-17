@@ -1,4 +1,5 @@
 from copy import deepcopy
+from contextlib import nullcontext
 import json
 from unittest import TestCase
 from unittest.mock import patch
@@ -8,6 +9,7 @@ from pilot.check_sources import COURSE_REVIEWS, SOURCE_REGISTRY, load_baselines,
 from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 from pilot.course_matching import catalogue_gaps
 from pilot.new_race_sources import parse
+from pilot.scope_policy import legacy_scope
 from pilot.validate_draft_courses import validate
 
 
@@ -67,15 +69,18 @@ class OtreylReviewedPlan(TestCase):
         card=dict(dates=self.race['dates'],slots=cards,state='unknown')
         metadata=next(iter(rules.values()))['conditions']
         route=dict(provider='russiarunning',url=self.url)
-        with patch('pilot.candidate_cards.extract',return_value=card), \
-                patch('pilot.check_sources.rr_review_context',return_value=metadata) as context:
-            fields=parse(json.dumps({'races':races}),self.race,route=route,identity_version=1)
-            self.assertEqual(fields[1]['observed'],[7,13])
-            rows=next(f['observed'] for f in fields if f['field']=='course_inventory')
-            self.assertEqual({r['catalog_id']:r['km'] for r in rows if r['code'] in rules},{2:15,4:15})
-            self.assertEqual(catalogue_gaps(rows,self.race,'running_courses',[1,2,3,4]),{})
-            context.return_value=dict(metadata,regulation_code='new-edition')
-            fields=parse(json.dumps({'races':races}),self.race,route=route,identity_version=1)
-            self.assertEqual(fields[1]['observed'],[7,15])
-            rows=next(f['observed'] for f in fields if f['field']=='course_inventory')
-            self.assertTrue(all(r['mapping_changed'] for r in rows if r['code'] in rules))
+        for scope, reviewed_lengths, changed_lengths in (
+                (nullcontext(), [7], [7]), (legacy_scope(), [7,13], [7,15])):
+            with self.subTest(reviewed_lengths=reviewed_lengths), scope, \
+                    patch('pilot.candidate_cards.extract',return_value=card), \
+                    patch('pilot.check_sources.rr_review_context',return_value=metadata) as context:
+                fields=parse(json.dumps({'races':races}),self.race,route=route,identity_version=1)
+                self.assertEqual(fields[1]['observed'],reviewed_lengths)
+                rows=next(f['observed'] for f in fields if f['field']=='course_inventory')
+                self.assertEqual({r['catalog_id']:r['km'] for r in rows if r['code'] in rules},{2:15,4:15})
+                self.assertEqual(catalogue_gaps(rows,self.race,'running_courses',[1,2,3,4]),{})
+                context.return_value=dict(metadata,regulation_code='new-edition')
+                fields=parse(json.dumps({'races':races}),self.race,route=route,identity_version=1)
+                self.assertEqual(fields[1]['observed'],changed_lengths)
+                rows=next(f['observed'] for f in fields if f['field']=='course_inventory')
+                self.assertTrue(all(r['mapping_changed'] for r in rows if r['code'] in rules))
