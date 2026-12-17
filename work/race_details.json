@@ -20592,5 +20592,43 @@
         ]
       }
     ]
+  },
+  "Кросс «Спутник»": {
+    "state": "open",
+    "slots": [
+      {
+        "km": 15,
+        "name": "15 км",
+        "date": "2027-04-25",
+        "time": "12:00",
+        "price": 2105,
+        "id": 1,
+        "legacyKeys": [
+          [
+            15,
+            "15 км"
+          ]
+        ]
+      },
+      {
+        "km": 5,
+        "name": "5 км",
+        "date": "2027-04-25",
+        "time": "12:00",
+        "price": 2105,
+        "id": 2,
+        "legacyKeys": [
+          [
+            5,
+            "5 км"
+          ]
+        ]
+      }
+    ],
+    "deadline": "2027-04-22",
+    "deadlineTime": "23:59",
+    "regUrl": "https://reg.place/events/sputnik-2027",
+    "description": "Весенний кросс по лесной трассе в Зеленограде с подъёмами, спусками и грязью. Обе дистанции, 5 и 15 км, бегут в один круг, старт общий.",
+    "descriptionSource": "https://reg.place/events/sputnik-2027"
   }
 }
