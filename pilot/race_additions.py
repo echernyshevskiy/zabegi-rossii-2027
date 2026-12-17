@@ -89,6 +89,9 @@ def verify_structure(base,head,before,after):
 def reviewed_updates(base,head,before,after):
     """Изменения уже добавленных зарубежных стартов: только точь-в-точь по профилю из main.
 
+    Российский старт с профилем reviewed_pages редактор правит так же (два PR, данные точь-в-точь
+    по профилю); другие правки такого старта идут обычными российскими проверками (18.12.2026).
+
     Робот не читает иностранные страницы, поэтому зарубежную карточку (дистанции, цены,
     время, регистрацию) меняют в два PR: сначала профиль reviewed_abroad с новой карточкой
     и фрагментами страниц, потом данные. Данные должны совпасть с профилем полностью; тогда
@@ -106,13 +109,20 @@ def reviewed_updates(base,head,before,after):
         name=after[rid]['name'];old_name=before[rid]['name']
         old=(old_rows[rid],old_details.get(old_name),old_ids.get(str(rid)))
         new=(rows[rid],details.get(name),ids.get(str(rid)))
-        if old==new or not (old_rows[rid].split('|')[3].startswith('W-') or rows[rid].split('|')[3].startswith('W-')):
+        if old==new:
             continue
         profile=known.get(str(rid))
-        if not profile or profile.get('provider')!='reviewed_abroad':
+        domestic=not (old_rows[rid].split('|')[3].startswith('W-') or rows[rid].split('|')[3].startswith('W-'))
+        if domestic:
+            # Российский старт с профилем reviewed_pages: правка редактора точь-в-точь по обновлённому
+            # профилю (название — тоже по профилю) сверяется его страницами. Иначе — обычные проверки.
+            if (not profile or profile.get('provider')!='reviewed_pages'
+                    or new!=(profile['row'],profile['detail'],profile.get('distance_ids'))):
+                continue
+        elif not profile or profile.get('provider')!='reviewed_abroad':
             raise ValueError(f'{rid}: зарубежная карточка меняется только по сверенному профилю в main')
         check_profile(profile)
-        if (name!=old_name or rows[rid]!=profile['row'] or details.get(name)!=profile['detail']
+        if (name!=old_name and not domestic or rows[rid]!=profile['row'] or details.get(name)!=profile['detail']
                 or ids.get(str(rid))!=profile.get('distance_ids')):
             raise ValueError(f'{rid}: изменение зарубежной карточки не совпадает со сверенным профилем')
         kept={s['id']:s for s in [*profile['detail'].get('slots',[]),*profile['detail'].get('retiredSlots',[])]}

@@ -37,10 +37,14 @@ def at(value):
     return result
 
 
+# Агрегаторы: их сведения — второй ранг, а не первоисточник (и не первая страница профиля reviewed_pages).
+AGGREGATOR_HOSTS=frozenset({'toplist.run','probeg.org','marathonec.ru'})
+
+
 def source_rank(key,url,registry):
     host=(urlsplit(url).hostname or '').removeprefix('www.')
     if key.startswith('regulation-') or key=='rules':return 3
-    if host in {'toplist.run','probeg.org','marathonec.ru'} or key.startswith(('toplist','probeg','marathonec')):return 2
+    if host in AGGREGATOR_HOSTS or key.startswith(('toplist','probeg','marathonec')):return 2
     if key.startswith(('tariffs-','new-race-','official-commerce-','limetime-commerce-')):return 1
     from pilot.auto_apply_replay import role
     kind=role(key,registry)
@@ -129,7 +133,9 @@ def normalize(report,races,registry,documents=None,*,include_confirmed=False):
                 proof['explicit']=bool(f.get('explicit') or explicit_status(result,f) or result['source'].startswith('official-'))
             if field=='slot_start':
                 rules=registry.get('service_times',{}).get(str(race['id']),{})
+                from pilot.review_queue import slot_code
                 platform_placeholder = (f['observed'] in rules.get('values', [])
+                                        and ('slots' not in rules or slot_code(f) in rules['slots'])
                                         and not (auxiliary and rules.get('platform_only') is True))
                 proof['service'] = (isinstance(f['observed'], str) and f['observed'].endswith(' 00:00')
                                     or platform_placeholder or len(f.get('shared_start_ids', [])) > 1)

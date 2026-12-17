@@ -20,6 +20,11 @@ MISSING_DATE = 'На официальной странице нет сверен
 # reviewed_pages — та же сверка по фрагментам для российского старта, у которого нет площадки
 # и разборщика сайта (например, фестиваль на собственном сайте организатора, 16.12.2026).
 PAGE_PROVIDERS = ('reviewed_abroad', 'reviewed_pages')
+# Первая страница профиля reviewed_pages (дата 2027 и ежедневная сверка) — официальная страница
+# организатора или его площадки регистрации, не агрегатор: сверка анонса идёт первым рангом.
+# Исключения — старты ZELRUN, добавленные 17.12.2026 до этого правила: официальных страниц сезона
+# 2027 у организатора ещё нет. Когда появятся, профиль переводят на них и убирают старт отсюда.
+AGGREGATOR_EXCEPTIONS = {'259': 'Максима Кросс', '260': 'Зелран 5К', '261': 'Максима Кросс Классик'}
 
 
 def check_profile(profile):
@@ -27,6 +32,11 @@ def check_profile(profile):
     if profile.get('provider') == 'reviewed_pages':
         if row[3].startswith('W-') or not re.fullmatch(r'[A-Z]{2,3}', row[3]):
             raise ValueError('Профиль reviewed_pages — только для российского региона; зарубежный — reviewed_abroad')
+        from urllib.parse import urlsplit
+        from pilot.autopilot import AGGREGATOR_HOSTS
+        first = (urlsplit(str((profile.get('pages') or [{}])[0].get('url', ''))).hostname or '').removeprefix('www.')
+        if first in AGGREGATOR_HOSTS and AGGREGATOR_EXCEPTIONS.get(row[0]) != row[8]:
+            raise ValueError('Первая страница профиля reviewed_pages — официальная страница организатора, не агрегатор')
     elif not row[3].startswith('W-'):
         raise ValueError('Профиль зарубежного старта — только для кода страны W-…')
     pages = profile.get('pages')

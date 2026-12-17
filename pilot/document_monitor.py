@@ -629,7 +629,17 @@ def update(report,baselines,previous,decisions,*,loader=download):
                              for origin,before in old.get('origins',{}).items())
             uncertain_link=any(set(before)-ignored and any(r['source']==origin and 'error' in r for r in report['sources'])
                                for origin,before in old.get('origins',{}).items())
-            if lost_link or uncertain_link or (active and expected not in active) or (info and info['validation']!='valid'):
+            reviewed = reviewed_regulations().get(rid, {})
+            # The exact Word file has already been checked by an editor. Its
+            # fresh digest and current link still prove the reviewed additions
+            # when the optional text reader cannot identify the document.
+            pinned_word = (reviewed.get('media_type') == 'application/msword' and reviewed.get('additions')
+                           and expected in active and document_key(reviewed['url']) == expected
+                           and result['source'] == f'regulation-{rid}' and 'error' not in result
+                           and not result.get('reused') and result.get('sha256') == reviewed['sha256']
+                           and (not info or info.get('sha256') in (None, reviewed['sha256'])))
+            if (lost_link or uncertain_link or (active and expected not in active)
+                    or (info and info['validation'] != 'valid' and not pinned_word)):
                 result['regulation_current']=False
                 result['fields']=[unavailable_field('regulation_revision','Положение требует сверки названия, сезона или текущей ссылки')]
         if changes or old.get('changes') or executor_review:batch['result'].setdefault('fields',[]).append(field)

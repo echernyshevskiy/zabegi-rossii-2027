@@ -2089,6 +2089,54 @@
           },
           "evidence": "Раздел 4 и таблица взносов: один участник проходит три этапа 2 + 4 + 7 км, всего 13 км."
         }
+      ],
+      "additions": [
+        {
+          "slot": {
+            "id": 5,
+            "name": "Индивидуальная гонка 2 км",
+            "label": "Индивидуальная гонка · 2 км",
+            "km": 2,
+            "date": "2027-02-20",
+            "time": "12:00",
+            "minAge": 6,
+            "legacyKeys": [
+              [
+                2,
+                "Индивидуальная гонка 2 км"
+              ]
+            ],
+            "sourceBinding": {
+              "source": "russiarunning-commerce-174",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027",
+              "code": "7e10e3f7-bcbe-4d56-867e-c6c7d810e32e"
+            }
+          },
+          "evidence": "Положение 2027: Индивидуальная гонка · 2 км, от 6 лет, 2027-02-20, старт 12:00. Подтверждён отдельный очный билет."
+        },
+        {
+          "slot": {
+            "id": 6,
+            "name": "Индивидуальная гонка 4 км",
+            "label": "Индивидуальная гонка · 4 км",
+            "km": 4,
+            "date": "2027-02-20",
+            "time": "12:00",
+            "minAge": 12,
+            "legacyKeys": [
+              [
+                4,
+                "Индивидуальная гонка 4 км"
+              ]
+            ],
+            "sourceBinding": {
+              "source": "russiarunning-commerce-174",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027",
+              "code": "870063c2-52d2-4e32-90d8-b36f5e8f2bc5"
+            }
+          },
+          "evidence": "Положение 2027: Индивидуальная гонка · 4 км, от 12 лет, 2027-02-20, старт 12:00. Подтверждён отдельный очный билет."
+        }
       ]
     },
     "156": {
@@ -2886,6 +2934,238 @@
           "evidence": "Разделы 3, 4 и 6 положения: три участника бегут свои этапы, команда подаёт расстановку; отдельный командный взнос 4 200 ₽."
         }
       ]
+    },
+    "169": {
+      "url": "https://reg.russiarunning.com/file/9023a322-f42d-4f3c-844a-44e6ca868152/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%97%D0%B0%D0%B1%D0%B5%D0%B3%202027.doc/download",
+      "sha256": "44ea232813996b990517eb7023dec4ff7f715f00286508233797eb06b76532b6",
+      "media_type": "application/msword",
+      "dates": [
+        "2027-01-03",
+        "2027-01-03"
+      ],
+      "facts": [],
+      "reviewed_on": "2026-12-17",
+      "additions": [
+        {
+          "slot": {
+            "id": 5,
+            "name": "2 км мужской старт",
+            "label": "2 км, мужской старт",
+            "km": 2,
+            "date": "2027-01-03",
+            "time": "10:00",
+            "minAge": 8,
+            "legacyKeys": [
+              [
+                2,
+                "2 км мужской старт"
+              ]
+            ],
+            "sourceBinding": {
+              "source": "russiarunning-commerce-169",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
+              "code": "030107"
+            }
+          },
+          "evidence": "Положение 2027: 2 км, мужской старт, от 8 лет, 2027-01-03, старт 10:00. Подтверждён отдельный очный билет."
+        },
+        {
+          "slot": {
+            "id": 6,
+            "name": "2 км женский старт",
+            "label": "2 км, женский старт",
+            "km": 2,
+            "date": "2027-01-03",
+            "time": "10:00",
+            "minAge": 8,
+            "legacyKeys": [
+              [
+                2,
+                "2 км женский старт"
+              ]
+            ],
+            "sourceBinding": {
+              "source": "russiarunning-commerce-169",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
+              "code": "030108"
+            }
+          },
+          "evidence": "Положение 2027: 2 км, женский старт, от 8 лет, 2027-01-03, старт 10:00. Подтверждён отдельный очный билет."
+        },
+        {
+          "slot": {
+            "id": 7,
+            "name": "4 километра",
+            "label": "4 км",
+            "km": 4,
+            "date": "2027-01-03",
+            "time": "10:05",
+            "minAge": 16,
+            "legacyKeys": [
+              [
+                4,
+                "4 километра"
+              ]
+            ],
+            "sourceBinding": {
+              "source": "russiarunning-commerce-169",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
+              "code": "030109"
+            }
+          },
+          "evidence": "Положение 2027: 4 км, от 16 лет, 2027-01-03, старт 10:05. Подтверждён отдельный очный билет."
+        }
+      ]
+    },
+    "170": {
+      "url": "https://reg.russiarunning.com/file/88267b25-545f-4994-8598-1c4bc662e769/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_75%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_3%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%9D%D0%9E%D0%92%D0%9E%D0%93%D0%9E%D0%94%D0%9D%D0%98%D0%99.doc/download",
+      "sha256": "f610e05085bdfdf63aae568376e7ce541b84014d3ab6985c7731066851197741",
+      "media_type": "application/msword",
+      "dates": [
+        "2027-01-03",
+        "2027-01-03"
+      ],
+      "facts": [],
+      "reviewed_on": "2026-12-17",
+      "additions": [
+        {
+          "slot": {
+            "id": 4,
+            "name": "3 км (с 10 лет)",
+            "label": "3 км",
+            "km": 3,
+            "date": "2027-01-03",
+            "time": "10:00",
+            "minAge": 10,
+            "legacyKeys": [
+              [
+                3,
+                "3 км (с 10 лет)"
+              ]
+            ],
+            "sourceBinding": {
+              "source": "russiarunning-commerce-170",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027",
+              "code": "3"
+            }
+          },
+          "evidence": "Положение 2027: 3 км, от 10 лет, 2027-01-03, старт 10:00. Подтверждён отдельный очный билет."
+        }
+      ]
+    },
+    "176": {
+      "url": "https://reg.russiarunning.com/file/c43bf9bf-b9f9-49b0-adf8-194e2af52c9f/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_143%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_7%20%D0%BC%D0%B0%D1%80%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%94%D0%95%D0%92%D0%9E%D0%A7%D0%9A%D0%98%20%D0%91%D0%95%D0%93%D0%A3%D0%A2.doc/download",
+      "sha256": "92c27e84d230e10e674ae7795ec289a6292d6fe02ce23bf342b42dd21da573bc",
+      "media_type": "application/msword",
+      "dates": [
+        "2027-03-07",
+        "2027-03-07"
+      ],
+      "facts": [],
+      "reviewed_on": "2026-12-17",
+      "additions": [
+        {
+          "slot": {
+            "id": 4,
+            "name": "3 км (с 10 лет)",
+            "label": "3 км",
+            "km": 3,
+            "date": "2027-03-07",
+            "time": "10:30",
+            "minAge": 10,
+            "legacyKeys": [
+              [
+                3,
+                "3 км (с 10 лет)"
+              ]
+            ],
+            "sourceBinding": {
+              "source": "russiarunning-commerce-176",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKIBEGUT2027",
+              "code": "3"
+            }
+          },
+          "evidence": "Положение 2027: 3 км, от 10 лет, 2027-03-07, старт 10:30. Подтверждён отдельный очный билет."
+        }
+      ]
+    },
+    "177": {
+      "url": "https://reg.russiarunning.com/file/9da59b12-41bd-4040-92a1-308264a09373/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_144%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_8%20%D0%BC%D0%B0%D1%80%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%94%D0%B5%D0%B2%D0%BE%D1%87%D0%BA%D0%B8%20%D1%81%D0%BD%D0%BE%D0%B2%D0%B0%20%D0%B1%D0%B5%D0%B3%D1%83%D1%82.doc/download",
+      "sha256": "37493e08bd56cab8954ea95a046ab438c6698e7007db9203739faeba0404d38f",
+      "media_type": "application/msword",
+      "dates": [
+        "2027-03-08",
+        "2027-03-08"
+      ],
+      "facts": [],
+      "reviewed_on": "2026-12-17",
+      "additions": [
+        {
+          "slot": {
+            "id": 4,
+            "name": "3 км (с 10 лет)",
+            "label": "3 км",
+            "km": 3,
+            "date": "2027-03-08",
+            "time": "10:30",
+            "minAge": 10,
+            "legacyKeys": [
+              [
+                3,
+                "3 км (с 10 лет)"
+              ]
+            ],
+            "sourceBinding": {
+              "source": "russiarunning-commerce-177",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKISNOVABEGUT2027",
+              "code": "3"
+            }
+          },
+          "evidence": "Положение 2027: 3 км, от 10 лет, 2027-03-08, старт 10:30. Подтверждён отдельный очный билет."
+        }
+      ]
+    },
+    "87": {
+      "url": "https://myrace.info/static/ddb6a3e8-669d-4de3-a72d-6551fa3ef693.pdf",
+      "sha256": "444313a92ed9c70234541964c50385a2372915e2f163040abcc52866634840f1",
+      "dates": [
+        "2027-01-24",
+        "2027-01-24"
+      ],
+      "facts": [],
+      "reviewed_on": "2026-12-17",
+      "addition_proof": {
+        "listing": "myrace-87",
+        "url": "https://winerunning.ru/glintwein",
+        "fragments": [
+          "24 января 2027 года.",
+          "«Тепло» — 4 км для участников с 14 лет"
+        ]
+      },
+      "additions": [
+        {
+          "slot": {
+            "id": 3,
+            "name": "Тепло - 4км",
+            "label": "Тепло · 4 км",
+            "km": 4,
+            "date": "2027-01-24",
+            "minAge": 14,
+            "legacyKeys": [
+              [
+                4,
+                "Тепло - 4км"
+              ]
+            ],
+            "sourceBinding": {
+              "source": "myrace-87",
+              "url": "https://myrace.info/events/2156",
+              "code": "тепло - 4км"
+            }
+          },
+          "evidence": "Положение подтверждает 4 км 24 января. Текущее название и допуск с 14 лет подтверждает программа ВинРан, билет «Тепло - 4км» опубликован на MyRace."
+        }
+      ]
     }
   },
   "service_times": {
@@ -3167,6 +3447,15 @@
         "2027-09-05 07:00"
       ],
       "reason": "Площадка ставит всем дистанциям начало мероприятия: в положении 2027 «время проведения с 07:00 до 17:00», старты дистанций там не указаны"
+    },
+    "3": {
+      "values": [
+        "2027-01-07 13:00"
+      ],
+      "slots": [
+        "3"
+      ],
+      "reason": "В программе 10 км и полумарафон стартуют в 13:00; для 3 км площадка показывает это же общее время, а программа и положение дают 13:10."
     }
   },
   "discovery_dismissed": [
@@ -3191,6 +3480,11 @@
       "reason": "30 апреля относится к детской программе и ЭКСПО; первичная карточка и программа взрослых дистанций подтверждают 1–3 мая",
       "evidence_url": "https://events.run-rus.com/event/kazanmarathon2027",
       "checked_at": "2026-12-08"
+    },
+    {
+      "date": "2027-07-04",
+      "link": "https://probeg.org/event/108980/",
+      "reason": "Дубль Чарыш трейл №255. Карточка организатора и положение Чарыш трейл 2027 подтверждают 29 мая в Красном Партизане."
     }
   ],
   "html_programmes": {
@@ -3388,6 +3682,29 @@
               "name": ""
             },
             "pattern": "(?P<time>\\d{1,2}:\\d{2})\\s*[-–—]\\s*Старт бег взрослые\\b"
+          }
+        ]
+      }
+    },
+    "3": {
+      "url": "https://events.run-rus.com/event/ICE2027",
+      "title": "Рождественский полумарафон",
+      "date_selector": ".event-date",
+      "schedule_selector": ".schedule",
+      "identity_markers": [
+        "Омск"
+      ],
+      "profile": {
+        "times": [
+          {
+            "slot_id": 1,
+            "identity": {
+              "km": 3,
+              "audience": "adult"
+            },
+            "code": "3",
+            "block": "(?P<date>7 января)(?P<body>.*)",
+            "pattern": "(?P<time>\\d{2}:\\d{2})\\s+Старт забега на дистанции 3 км\\b"
           }
         ]
       }
