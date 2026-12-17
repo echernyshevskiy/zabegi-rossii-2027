@@ -29,7 +29,8 @@ def page_prices(page, baseline, rule, current_season, today):
         if rule.get('start'):
             if text.count(rule['start'])!=1:continue
             text=text.split(rule['start'],1)[1]
-        if rule.get('end') and rule['end'] in text:text=text.split(rule['end'],1)[0]
+        ends=[rule['end']] if isinstance(rule.get('end'),str) else rule.get('end') or []
+        text=text[:min([text.index(end) for end in ends if end in text],default=len(text))]
         blocks.append(text)
     fields=[]
     if len(blocks)!=1:
@@ -88,7 +89,7 @@ def page_starts(page, baseline, rules, dates):
         if slot is None:
             fields.append(unavailable_field('slot_start','Постоянный номер дистанции из реестра не найден'));continue
         subject=slot.get('name') or f"{slot['km']:g} км"
-        day,found=None,set()
+        day,found=dates[0] if dates[0]==dates[1] else None,set()
         for node in page.select(rule['selector']):
             text=visible_text(node)
             if heading:=re.fullmatch(r'(?:понедельник|вторник|среда|четверг|пятница|суббота|воскресенье), (\d{1,2} [а-яё]+)',text,re.I):
