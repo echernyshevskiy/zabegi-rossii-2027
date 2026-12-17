@@ -31,6 +31,7 @@ class OfficialPages(unittest.TestCase):
         fixtures=json.loads(gzip.decompress((FIXTURES/'official-pages.json.gz').read_bytes()))
         baselines={v['id']:v for v in load_baselines().values()}
         for key,event in SOURCE_REGISTRY['official_events'].items():
+            if key in ('13','13-5km'):continue  # своя копия страницы: test_moscow_half.py
             fields=parse_page(fixtures[key],baselines[int(key)],event=event)
             if 'date' not in event:
                 self.assertEqual(key,'65')

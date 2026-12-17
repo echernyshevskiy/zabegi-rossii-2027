@@ -1594,6 +1594,11 @@ def load_baselines():
     return result
 
 
+def official_race(key):
+    """Номер старта из ключа official_events: «13» или «13-5km», если у дистанций свои страницы."""
+    return int(key.split('-', 1)[0])
+
+
 def configured_sources(baselines):
     from pilot.calendar_discovery import parse as parse_calendar
     from pilot.official_pages import parse_page, parse_hero_city
@@ -1668,11 +1673,12 @@ def configured_sources(baselines):
         for key, event in SOURCE_REGISTRY.get('season_watches', {}).items()
     )
     official = (
-        Source(f'official-{key}',names[int(key)],event['url'],'text/html',partial(parse_page,event=event),
+        Source(f'official-{key}',names[official_race(key)],event['url'],'text/html',partial(parse_page,event=event),
                (('date_range',) if 'date' in event else ()) + (('registration',) if 'registration' in event else ())
-               + (('price_rub',) if event.get('prices') else ()),
+               + (('price_rub',) if event.get('prices') else ())
+               + (('slot_start',) if event.get('starts') else ()),
                timeout=event.get('timeout',30),connect_timeout=15)
-        for key,event in SOURCE_REGISTRY.get('official_events',{}).items() if int(key) in names
+        for key,event in SOURCE_REGISTRY.get('official_events',{}).items() if official_race(key) in names
     )
     hero_api = (
         Source(f'heroleague-api-{key}',names[int(key)],event['url'],'application/json',
