@@ -1787,7 +1787,9 @@
     "official-101": "registration",
     "official-106": "organizer",
     "official-122": "secondary",
-    "official-24": "organizer"
+    "official-24": "organizer",
+    "official-13": "organizer",
+    "official-13-5km": "organizer"
   },
   "discovery_aliases": {
     "https://probeg.org/event/109288/": 260,
@@ -3412,6 +3414,72 @@
     }
   },
   "official_events": {
+    "13": {
+      "url": "https://moscowhalf.runc.run/",
+      "identity": {
+        "selector": "h1",
+        "pattern": "Московский полумарафон 21,1 км"
+      },
+      "date": {
+        "selector": ".run-intro__date",
+        "pattern": "(?P<first>\\d{1,2}\\s+[а-яё]+)\\s*[-–—]\\s*(?P<date>\\d{1,2}\\s+[а-яё]+\\s+2027)"
+      },
+      "prices": [
+        {
+          "selector": ".info-content__body",
+          "start": "Для граждан РФ и иностранных граждан",
+          "end": "Для юношей и девушек",
+          "row": "(?:с\\s+)?(?P<from>\\d{2}\\.\\d{2}\\.\\d{4})\\s+по\\s+(?P<through>\\d{2}\\.\\d{2}\\.\\d{4})\\s+[—–-]\\s+(?P<fee>\\d[\\d\\s]{2,7}?)\\s+рублей",
+          "columns": {
+            "fee": 2
+          }
+        }
+      ],
+      "starts": [
+        {
+          "selector": "#Schedule tr",
+          "id": 2,
+          "pattern": "(?P<time>\\d{2}:\\d{2}) Старт забега на 21,1 км.*"
+        }
+      ],
+      "registration": {
+        "selector": ".run-intro",
+        "button": {
+          "selector": ".run-intro-botton-buttons a.btn",
+          "text": "Зарегистрироваться",
+          "href": "https://runc\\.run/race/\\d+/"
+        }
+      }
+    },
+    "13-5km": {
+      "url": "https://moscowhalf5km.runc.run/",
+      "identity": {
+        "selector": "h1",
+        "pattern": "Московский полумарафон 5 км"
+      },
+      "date": {
+        "selector": ".run-intro__date",
+        "pattern": "(?P<first>\\d{1,2}\\s+[а-яё]+)\\s*[-–—]\\s*(?P<date>\\d{1,2}\\s+[а-яё]+\\s+2027)"
+      },
+      "prices": [
+        {
+          "selector": ".info-content__body",
+          "start": "Для граждан РФ и иностранных граждан",
+          "end": "Для юношей и девушек",
+          "row": "(?:с\\s+)?(?P<from>\\d{2}\\.\\d{2}\\.\\d{4})\\s+по\\s+(?P<through>\\d{2}\\.\\d{2}\\.\\d{4})\\s+[—–-]\\s+(?P<fee>\\d[\\d\\s]{2,7}?)\\s+рублей",
+          "columns": {
+            "fee": 1
+          }
+        }
+      ],
+      "starts": [
+        {
+          "selector": "#Schedule tr",
+          "id": 1,
+          "pattern": "(?P<time>\\d{2}:\\d{2}) Старт забега на дистанцию 5 км.*"
+        }
+      ]
+    },
     "1": {
       "url": "https://newyear.sport.mos.ru/",
       "identity": {

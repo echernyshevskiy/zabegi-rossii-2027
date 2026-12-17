@@ -64,6 +64,46 @@ def page_prices(page, baseline, rule, current_season, today):
     return fields
 
 
+def page_button(page, rule, prices):
+    """Кнопка регистрации доказывает открытую продажу только вместе с тарифом, действующим сегодня.
+
+    Бывает, что кнопку оставляют на странице после закрытия, а цены публикуют до открытия. Поэтому
+    нужны и одна кнопка с точной ссылкой на площадку, и период цен, в который попадает сегодня.
+    """
+    from pilot.check_sources import displayed, visible_text
+    links={node.get('href','') for node in page.select(rule['selector'])
+           if visible_text(node)==rule['text'] and displayed(node)}
+    if len(links)!=1 or not re.fullmatch(rule['href'],next(iter(links))):return None
+    active=[f for f in prices if f['field']=='price_rub' and f['decision']!='review' and f.get('valid_from') and f.get('valid_through')]
+    return f"«{rule['text']}» {links.pop()}; тариф {active[0]['evidence']}" if active else None
+
+
+def page_starts(page, baseline, rules, dates):
+    """Время старта из строк расписания: `day` — заголовок дня, `pattern` — строка именно этой дистанции."""
+    from pilot.check_sources import extract_date, make_field, unavailable_field, visible_text
+    from pilot.course_identity import slot_by_id
+    fields=[]
+    for rule in rules:
+        slot=slot_by_id(baseline,rule['id'])
+        if slot is None:
+            fields.append(unavailable_field('slot_start','Постоянный номер дистанции из реестра не найден'));continue
+        subject=slot.get('name') or f"{slot['km']:g} км"
+        day,found=None,set()
+        for node in page.select(rule['selector']):
+            text=visible_text(node)
+            if heading:=re.fullmatch(r'(?:понедельник|вторник|среда|четверг|пятница|суббота|воскресенье), (\d{1,2} [а-яё]+)',text,re.I):
+                day=extract_date(heading[1]+' 2027',expected_year=2027)[0]
+            elif (match:=re.fullmatch(rule['pattern'],text,re.I)) and day:
+                found.add(f"{day} {match['time']}")
+        if len(found)!=1 or not dates[0]<=next(iter(found))[:10]<=dates[1]:
+            fields.append(dict(unavailable_field('slot_start','Старт дистанции не найден в расписании однозначно',subject),slot_id=slot['id'],slot_km=slot['km']))
+            continue
+        value=found.pop()
+        old=f"{slot.get('date',baseline['dates'][0])} {slot['time']}" if slot.get('time') else None
+        fields.append(dict(make_field('slot_start',value,old,f'Расписание организатора: {value}',subject),slot_id=slot['id'],slot_km=slot['km']))
+    return fields
+
+
 def parse_page(data, baseline, *, event, today=None):
     from pilot.check_sources import SourceError, extract_date, make_field, unavailable_field, visible_text
     page=BeautifulSoup(data,'html.parser')
@@ -94,6 +134,9 @@ def parse_page(data, baseline, *, event, today=None):
                         dates=(day.isoformat(),)*2
                     else:
                         dates=tuple(extract_date(value,expected_year=2027))
+                        if first:=match.groupdict().get('first'):  # «17 апреля - 18 апреля 2027»
+                            dates=(extract_date(first+' 2027',expected_year=2027)[0],dates[1])
+                            if dates[0]>dates[1]:raise ValueError('Invalid event date range')
                     values.add(dates);proofs.append(match.group())
                 except ValueError as error:
                     raise SourceError(f'Invalid organiser event date: {error}') from error
@@ -107,6 +150,7 @@ def parse_page(data, baseline, *, event, today=None):
                                          review=event.get('secondary',False)))
         else:
             fields.append(unavailable_field('date_range','Дата отсутствует либо выбранный блок содержит противоречивые даты'))
+    prices=[field for rule in event.get('prices',[]) for field in page_prices(page,baseline,rule,current_season,today)]
     if rule:=event.get('registration'):
         if not current_season:
             fields.append(unavailable_field('registration','Сначала нужно подтвердить сезон события'))
@@ -125,10 +169,13 @@ def parse_page(data, baseline, *, event, today=None):
             fields.append(make_field('registration',states.pop(),baseline.get('state'),'Явное состояние в блоке регистрации организатора'))
         elif not states and registration_unpublished:
             fields.append(dict(unavailable_field('registration','Организатор сообщает, что регистрация ещё не открыта'), not_published=True))
+        elif not states and rule.get('button') and (proof:=page_button(page,rule['button'],prices)):
+            fields.append(make_field('registration','open',baseline.get('state'),proof))
         else:
             fields.append(unavailable_field('registration','Нет однозначного явного статуса; ссылка на регистрацию не доказывает наличие мест'))
-    for rule in event.get('prices',[]):
-        fields.extend(page_prices(page,baseline,rule,current_season,today))
+    fields.extend(prices)
+    if event.get('starts') and current_season:
+        fields.extend(page_starts(page,baseline,event['starts'],dates))
     if selector:=event.get('document_selector'):
         from pilot.document_links import page_links
         links={r['url']:r for node in page.select(selector) for r in page_links(str(node),event['url'])}
