@@ -1256,9 +1256,8 @@ def community_dates(card):
     return extract_date(f'{day} {russian_month} 2027', expected_year=2027)
 
 
-def parse_runningcommunity(data, baseline, *, titles=MOSCOW_MARATHON_TITLES, occurrence=None, distances=True):
-    from pilot.document_links import page_links
-    page = BeautifulSoup(data, 'html.parser')
+def community_card(page, titles, occurrence=None):
+    """Карточка выбранного старта в календаре runc.run и её раскрывающаяся панель."""
     names = {race_name_key(name) for name in titles}
     matching = [card for card in page.select('.marathon-tiles-item')
                 if race_name_key(visible_text(card.select_one('.marathon-tiles-item__name'))) in names
@@ -1272,12 +1271,23 @@ def parse_runningcommunity(data, baseline, *, titles=MOSCOW_MARATHON_TITLES, occ
                 community_dates(matching[1])[0] < '2027-07-01'):
             raise SourceError('Running Community spring and autumn editions are ambiguous')
     card = matching[occurrence or 0]
+    target = card.get('href', '')
+    panel = page.select_one(target) if re.fullmatch(r'#marathonItem\d+', target) else None
+    if panel is not None and race_name_key(visible_text(panel.select_one('.big-slider-item__info-name'))) not in names:
+        panel = None
+    return card, panel
+
+
+def parse_runningcommunity(data, baseline, *, titles=MOSCOW_MARATHON_TITLES, occurrence=None, distances=True):
+    from pilot.document_links import page_links
+    page = BeautifulSoup(data, 'html.parser')
+    names = {race_name_key(name) for name in titles}
+    card, panel = community_card(page, titles, occurrence)
     fields = [make_field('date_range', community_dates(card), baseline['dates'], 'Календарь Бегового сообщества')]
     documents=make_field('regulation_links',[],None,'Положение выбранного события Бегового сообщества')
     target = card.get('href', '')
     if not re.fullmatch(r'#marathonItem\d+', target):
         return fields + ([unavailable_field('distances_km', 'Running Community details panel link is missing')] if distances else [])+[documents]
-    panel = page.select_one(target)
     if panel is not None and race_name_key(visible_text(panel.select_one('.big-slider-item__info-name'))) in names:
         documents['observed']=page_links(str(panel),COMMUNITY_URL)
     if distances:
@@ -1694,13 +1704,14 @@ def configured_sources(baselines):
     from pilot.new_race_sources import definitions as new_definitions
     from pilot.commercial import definitions as commercial_definitions
     from pilot.regplace import definitions as regplace_definitions
+    from pilot.runc_pages import definitions as runc_definitions
     calendars = (Source(key, None, url, 'application/json' if key == 'zabeg-index' else 'text/html',
                         partial(parse_calendar, key=key), (), timeout=60, connect_timeout=15)
                  for key, url in CALENDAR_URLS.items())
     return (*SOURCES, *calendars, *russiarunning, *regulations, *myrace, *community, *hero_cities, *tariffs, *programmes,
             *api_programmes, *toplist, *hard_calendar, *watches, *official, *hero_api, *document_pages,
             *announcement_definitions(baselines),*new_definitions(baselines),*commercial_definitions(baselines),
-            *regplace_definitions(baselines))
+            *regplace_definitions(baselines),*runc_definitions(baselines))
 
 
 from pilot.source_transport import HostCooldown, Transport, batches as transport_batches
@@ -1816,7 +1827,7 @@ def source_checks(source, result):
 
 def snapshot_signature():
     paths = ('work/races.txt', 'work/race_details.json', 'work/course_data.py',
-             'pilot/source_registry.json', 'pilot/check_sources.py', 'pilot/official_pages.py',
+             'pilot/source_registry.json', 'pilot/check_sources.py', 'pilot/official_pages.py', 'pilot/runc_pages.py', 'pilot/regplace.py',
              'pilot/race_additions.py','pilot/race_additions.json','pilot/reviewed_additions.py','pilot/late_season_sources.py','pilot/calendar_discovery.py',
              'pilot/discovery_groups.py','pilot/review_queue.py',
              'pilot/discovery_primary.py',
@@ -1863,9 +1874,18 @@ def check_source(source, baseline, fixture_dir, *, shared=None):
         if source.companion:
             stage='companion'
             paired=source.companion(data) if callable(source.companion) else source.companion
-            result['companion_url']=paired.url
-            companion=fetch(paired,source_opener(paired),fixture_dir)
-            result['companion']=dict(url=paired.url,sha256=hashlib.sha256(companion).hexdigest())
+            companion=None
+            while paired:
+                result['companion_url']=paired.url
+                companion=fetch(paired,source_opener(paired),fixture_dir)
+                result['companion']=dict(url=paired.url,sha256=hashlib.sha256(companion).hexdigest())
+                if not paired.companion:
+                    break
+                paired=paired.companion(companion)
+                companion=None
+            if companion is None:
+                result.pop('companion_url',None)
+                result.pop('companion',None)
             stage='parse'
             result['fields']=source.parse(data,baseline,companion=companion)
         else:
