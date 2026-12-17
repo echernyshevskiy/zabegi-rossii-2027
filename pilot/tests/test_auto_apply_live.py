@@ -297,6 +297,97 @@ class FinishTests(unittest.TestCase):
         self.assertTrue(any('--disable-auto' in c for c in self.calls))
 
 
+class CloseAppliedTests(unittest.TestCase):
+    """Настоящая история git: решение зависит от содержимого, а не от номера PR."""
+    DATA = 'work/race_details.json'
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        previous = os.getcwd()
+        self.addCleanup(os.chdir, previous)
+        os.chdir(folder.name)
+        self.run_git('init', '-q', '-b', 'main')
+        self.base = self.commit({'a': 4000, 'b': 5000})
+        self.head = self.branch({'a': 4500, 'b': 5000})
+        plan, _ = plan_for()
+        self.pr = dict(pr_for(plan), headRefOid=self.head)
+
+    def run_git(self, *args):
+        return subprocess.run(['git', '-c', 'user.name=t', '-c', 'user.email=t@example.org', *args],
+                              check=True, capture_output=True, text=True).stdout.strip()
+
+    def commit(self, prices, extra=None):
+        for path, text in {self.DATA: json.dumps(prices, indent=2) + '\n', **(extra or {})}.items():
+            Path(path).parent.mkdir(parents=True, exist_ok=True)
+            Path(path).write_text(text, encoding='utf-8')
+        self.run_git('add', '-A')
+        self.run_git('commit', '-q', '--allow-empty', '-m', 'x')
+        return self.run_git('rev-parse', 'HEAD')
+
+    def branch(self, prices, extra=None):
+        self.run_git('checkout', '-q', '--detach', self.base)
+        head = self.commit(prices, extra)
+        self.run_git('checkout', '-q', 'main')
+        return head
+
+    def closed(self, pr=None, later=None, enabled='on'):
+        pr, calls = pr or self.pr, []
+        def command(*args):
+            calls.append(args)
+            return json.dumps([pr]) if args[:3] == ('gh', 'pr', 'list') else ''
+        def git(*args):
+            if args[0] == 'ls-remote':
+                return self.run_git('rev-parse', 'main') + '\trefs/heads/main'
+            return '' if args[0] == 'fetch' else self.run_git(*args)
+        with patch.object(live, 'command', side_effect=command), patch.object(live, 'git', side_effect=git), \
+             patch.object(live, 'view', return_value=later or pr):
+            live.close_applied('owner/repo', 'catalog-bot', enabled)
+        self.calls = calls
+        return [c for c in calls if c[:3] == ('gh', 'pr', 'close')]
+
+    def test_pr_is_closed_when_main_already_has_all_its_edits(self):
+        # PR №357 и №361, 17.12.2026: те же цены влились другим PR от свежей main.
+        self.commit({'a': 4500, 'b': 5000}, {'pilot/code.py': 'changed = True\n'})
+        self.assertEqual(self.closed(), [('gh', 'pr', 'close', '1', '--repo', 'owner/repo')])
+
+    def test_pr_stays_open_while_main_lacks_or_contradicts_any_edit(self):
+        self.assertEqual(self.closed(), [])                      # ещё не влит
+        self.commit({'a': 4700, 'b': 5000})
+        self.assertEqual(self.closed(), [])                      # в main другая цена
+        self.commit({'a': 4500, 'b': 5000})
+        self.commit({'a': 4000, 'b': 5000})
+        self.assertEqual(self.closed(), [])                      # правку откатили
+
+    def test_partly_applied_pr_stays_open(self):
+        head = self.branch({'a': 4500, 'b': 5500})
+        self.commit({'a': 4500, 'b': 5000})
+        self.assertEqual(self.closed(dict(self.pr, headRefOid=head)), [])
+
+    def test_files_outside_the_calendar_and_empty_prs_stay_open(self):
+        extra = {'pilot/code.py': 'changed = True\n'}
+        head = self.branch({'a': 4500, 'b': 5000}, extra)
+        self.commit({'a': 4500, 'b': 5000}, extra)
+        self.assertEqual(self.closed(dict(self.pr, headRefOid=head)), [])
+        self.assertEqual(self.closed(dict(self.pr, headRefOid=self.base)), [])
+
+    def test_other_authors_branches_forks_and_changed_heads_stay_open(self):
+        self.commit({'a': 4500, 'b': 5000})
+        for changes in [dict(author={'login': 'owner', 'is_bot': False}),
+                        dict(author={'login': 'app/other-bot', 'is_bot': True}),
+                        dict(headRefName='pilot/owner-1-' + 'a' * 64), dict(isCrossRepository=True),
+                        dict(baseRefName='develop'), dict(isDraft=True)]:
+            self.assertEqual(self.closed(dict(self.pr, **changes)), [], changes)
+        self.assertEqual(self.closed(later=dict(self.pr, headRefOid='c' * 40)), [])
+        self.assertEqual(self.closed(later=dict(self.pr, state='MERGED')), [])
+
+    def test_switch_off_never_accesses_github(self):
+        self.commit({'a': 4500, 'b': 5000})
+        for enabled in ['off', '', None, 'ON']:
+            self.assertEqual(self.closed(enabled=enabled), [])
+            self.assertEqual(self.calls, [])
+
+
 class PublishTests(unittest.TestCase):
     def test_saved_price_and_status_proposals_create_only_bot_data_branches(self):
         for category in ['price', 'registration']:
@@ -463,6 +554,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn('permission-contents: write', source)
         self.assertIn('permission-pull-requests: write', source)
         self.assertIn('pilot.auto_apply_live finish', source)
+        self.assertLess(source.index('pilot.auto_apply_live finish'), source.index('pilot.auto_apply_live close-applied'))
         install=source.index('python -m pip install -r requirements-pilot.txt')
         self.assertLess(source.index('ref: main'),install)
         self.assertLess(install,source.index('id: app-token'))

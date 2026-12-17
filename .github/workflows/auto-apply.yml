@@ -57,6 +57,13 @@ jobs:
           APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
           AUTO_APPLY: ${{ vars.AUTO_APPLY }}
         run: python -m pilot.auto_apply_live finish >> "$GITHUB_STEP_SUMMARY"
+      - name: Close automatic PRs whose edits are already in main
+        if: ${{ always() && !cancelled() && steps.app-token.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+          AUTO_APPLY: ${{ vars.AUTO_APPLY }}
+        run: python -m pilot.auto_apply_live close-applied >> "$GITHUB_STEP_SUMMARY"
       - name: Finish exact owner decisions independently of unrelated automatic proposals
         if: ${{ always() && !cancelled() && steps.app-token.outcome == 'success' }}
         env:
