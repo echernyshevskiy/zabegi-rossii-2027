@@ -56,7 +56,7 @@
 | 2027-10-08 · ROSA RUN | Изменения дистанций и вариантов · inventory:official-commerce-150:s5:d7354917a113 | Без изменений | Изменено: 5 (ROSA BLACK TRAIL, ROSA CARNIVAL, ROSA GREEN TRAIL, ROSA PEAK, ROSA RED TRAIL) ([official-commerce-150](https://iron-star.com/event/rosa-run-2027)) · Изменения состава и вариантов площадки<br>Состав ROSA RUN не менялся: пять дистанций впервые привязаны к каталогу по sourceBinding (catalog_id null → ID). Решение 15.12.2026. · [Сверка](https://iron-star.com/event/rosa-run-2027) | 2026-12-15 | 150:course_changes:inventory official commerce 150 s5 d7354917a113 |
 | 2027-10-10 · Dilijan Trail Run 2027 | Даты забега | — | 2027-10-10 ([myrace-index](https://myrace.info/events/2264)) · Dilijan<br>Дилижан, Армения: событие вне географии календаря «Забеги России». · [Сверка](https://myrace.info/events/2264) | 2026-12-17 | discovery:c0ae39b1fdbda82b5c5b |
 
-## Сверено с календарём · 1772
+## Сверено с календарём · 1773
 
 | Старт | Поле | Сейчас | Источники | Сверка | ID |
 |---|---|---|---|---|---|
@@ -685,6 +685,7 @@
 | 2027-04-10 · Алтайский Полумарафон 2027 | Даты забега | — | 2027-04-10 ([probeg-index](https://probeg.org/event/107187/)) · Баюновские Ключи · Алтайский край · полумарафон, 10 км | 2026-12-17 | discovery:287f535c050fcd24696c |
 | 2027-04-10 · Кросс «Весенний вальс» | Даты забега | — | 2027-04-10 ([probeg-index](https://probeg.org/event/106410/)) · Серпухов · Московская · 29600 м, 20 км, 12200 м · Зимний вальс. Чаепитие в Коломне | 2026-12-17 | discovery:970cd78832ab9d872af2 |
 | 2027-04-10 · Пробег «125 районов-марафонов — Савёлки марафон» _ 3 забег | Даты забега | — | 2027-04-10 ([probeg-index](https://probeg.org/event/108879/)) · Москва · полумарафон, 10 км, 5 км · САВЁЛКИ МАРАФОН (ЗЕЛЕНОГРАД) | 2026-12-11 | discovery:5996c104a8184f87bf84 |
+| 2027-04-10 · Стерлитамакский полумарафон | Даты забега | — | 2027-04-10 ([myrace-index](https://myrace.info/events/2309)) · Sterlitamak | 2026-12-17 | discovery:f87f7235c0878fb6785a |
 | 2027-04-10 · Эстафета «Grom Relay Весна 2027» | Даты забега | — | 2027-04-10 ([probeg-index](https://probeg.org/event/86281/)) · Москва · 4200 м, 4200 м (этап эстафеты 5х4,2км) · Эстафета по Садовому кольцу | 2026-12-17 | discovery:0b23bdba98c1a3e9b7c6 |
 | 2027-04-11 · 125 районов-марафонов — Старое Крюково | Изменения дистанций и вариантов · inventory:russiarunning-commerce-187:s5:fed363f6f898 | Без изменений | Без изменений ([russiarunning-commerce-187](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=STAROEKRYuKOVOMARAFONZELENOGRAD2027)) · Изменения состава и вариантов площадки | 2026-12-12 | 187:course_changes:inventory russiarunning commerce 187 s5 fed363f6f898 |
 | 2027-04-11 · 125 районов-марафонов — Старое Крюково | Изменения и проверка положений | Без изменений | Требует проверки: 1 (Название события не найдено в заголовке или вводной части) ([new-race-187](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=STAROEKRYuKOVOMARAFONZELENOGRAD2027)) · Контроль ссылок, редакций, названия и сезона положения | 2026-12-14 | 187:regulation_changes:event |
