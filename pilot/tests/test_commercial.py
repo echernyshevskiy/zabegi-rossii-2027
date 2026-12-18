@@ -69,6 +69,19 @@ class PublicFees(unittest.TestCase):
         self.assertFalse(any(f['observed']==0 for f in prices(fields)))
         self.assertFalse(any(f.get('slot_km')==40 for f in prices(fields)))
 
+    def test_fury_toplist_confirms_registration_but_does_not_price_different_courses(self):
+        source = next(s for s in configured_sources(B) if s.key == 'toplist-commerce-122')
+        raw = (FIX / 'toplist-122.html').read_bytes()
+        with patch('pilot.check_sources.fetch', return_value=raw):
+            result = check_source(source, baseline(122), None)
+        self.assertNotIn('error', result)
+        self.assertEqual(next(f['observed'] for f in result['fields'] if f['field'] == 'registration'), 'open')
+        fee = next(f for f in result['fields'] if f['field'] == 'price_rub')
+        self.assertEqual(fee['decision'], 'review')
+        self.assertNotIn('not_published', fee)
+        courses = next(f['observed'] for f in result['fields'] if f['field'] == 'course_inventory')
+        self.assertEqual({c['km'] for c in courses}, {0.6, 1.3, 5, 6, 12.7, 22.4})
+
     def test_golden_current_individual_fee_excludes_corporate_and_transfer(self):
         fields=parse_golden((FIX/'golden-67.source').read_bytes(),baseline(67),event=event(67),today=date(2026,12,10))
         self.assertEqual({f['slot_km']:f['observed'] for f in prices(fields)},{10:3000,20:4000,30:5000})
