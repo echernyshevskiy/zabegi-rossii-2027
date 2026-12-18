@@ -21014,5 +21014,741 @@
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguOsenniyzabeg2027"
     }
+  },
+  "Open Band Трейлы «Буран»": {
+    "state": "open",
+    "slots": [
+      {
+        "km": 20,
+        "name": "M",
+        "label": "M · 20 км",
+        "date": "2027-01-31",
+        "time": "12:00",
+        "price": 4737,
+        "minAge": 16,
+        "id": 1,
+        "legacyKeys": [
+          [
+            20,
+            "M"
+          ]
+        ]
+      },
+      {
+        "km": 10,
+        "name": "S",
+        "label": "S · 10 км",
+        "date": "2027-01-31",
+        "time": "12:15",
+        "price": 4211,
+        "minAge": 16,
+        "id": 2,
+        "legacyKeys": [
+          [
+            10,
+            "S"
+          ]
+        ]
+      },
+      {
+        "km": 5,
+        "name": "XS",
+        "label": "XS · 5 км",
+        "date": "2027-01-31",
+        "time": "12:30",
+        "price": 3684,
+        "minAge": 12,
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "XS"
+          ]
+        ]
+      },
+      {
+        "km": 2,
+        "name": "Комета",
+        "label": "Комета · 2 км",
+        "date": "2027-01-31",
+        "time": "11:00",
+        "price": 1579,
+        "audience": "kids",
+        "minAge": 9,
+        "maxAge": 14,
+        "id": 4,
+        "legacyKeys": [
+          [
+            2,
+            "Комета"
+          ]
+        ]
+      },
+      {
+        "km": 0.5,
+        "name": "Ураган",
+        "label": "Ураган · 500 м",
+        "date": "2027-01-31",
+        "time": "10:45",
+        "price": 1579,
+        "audience": "kids",
+        "minAge": 5,
+        "maxAge": 8,
+        "id": 5,
+        "legacyKeys": [
+          [
+            0.5,
+            "Ураган"
+          ]
+        ]
+      },
+      {
+        "km": 0.5,
+        "name": "Тучка",
+        "label": "Тучка · 500 м",
+        "date": "2027-01-31",
+        "time": "10:30",
+        "price": 1579,
+        "audience": "kids",
+        "minAge": 0,
+        "maxAge": 5,
+        "id": 6,
+        "legacyKeys": [
+          [
+            0.5,
+            "Тучка"
+          ]
+        ]
+      }
+    ],
+    "deadline": "2027-01-29",
+    "deadlineTime": "23:59",
+    "regUrl": "https://reg.place/events/buran2027",
+    "description": "Первый этап серии Open Band Трейлы — зимний трейл по снежным тропам лесопарка Кузьминки. Стартовый городок стоит на поляне у Верхнего Кузьминского пруда. Кроме взрослых дистанций, есть детские забеги для нескольких возрастов, а пока родители на трассе, с детьми занимается «Дино-клуб».",
+    "descriptionSource": "https://openband.run/buran"
+  },
+  "Open Band Трейлы «Лёд»": {
+    "state": "open",
+    "slots": [
+      {
+        "km": 20,
+        "name": "M",
+        "label": "M · 20 км",
+        "date": "2027-03-14",
+        "price": 4737,
+        "minAge": 16,
+        "id": 1,
+        "legacyKeys": [
+          [
+            20,
+            "M"
+          ]
+        ]
+      },
+      {
+        "km": 10,
+        "name": "S",
+        "label": "S · 10 км",
+        "date": "2027-03-14",
+        "price": 4211,
+        "minAge": 16,
+        "id": 2,
+        "legacyKeys": [
+          [
+            10,
+            "S"
+          ]
+        ]
+      },
+      {
+        "km": 5,
+        "name": "XS",
+        "label": "XS · 5 км",
+        "date": "2027-03-14",
+        "price": 3684,
+        "minAge": 12,
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "XS"
+          ]
+        ]
+      },
+      {
+        "km": 2,
+        "name": "Комета",
+        "label": "Комета · 2 км",
+        "date": "2027-03-14",
+        "price": 1579,
+        "audience": "kids",
+        "minAge": 9,
+        "maxAge": 14,
+        "id": 4,
+        "legacyKeys": [
+          [
+            2,
+            "Комета"
+          ]
+        ]
+      },
+      {
+        "km": 0.5,
+        "name": "Ураган",
+        "label": "Ураган · 500 м",
+        "date": "2027-03-14",
+        "price": 1579,
+        "audience": "kids",
+        "minAge": 5,
+        "maxAge": 8,
+        "id": 5,
+        "legacyKeys": [
+          [
+            0.5,
+            "Ураган"
+          ]
+        ]
+      },
+      {
+        "km": 0.5,
+        "name": "Тучка",
+        "label": "Тучка · 500 м",
+        "date": "2027-03-14",
+        "price": 1579,
+        "audience": "kids",
+        "minAge": 0,
+        "maxAge": 5,
+        "id": 6,
+        "legacyKeys": [
+          [
+            0.5,
+            "Тучка"
+          ]
+        ]
+      }
+    ],
+    "deadline": "2027-03-12",
+    "deadlineTime": "23:59",
+    "regUrl": "https://reg.place/events/led2027"
+  },
+  "Open Band Трейлы «Мгла»": {
+    "state": "open",
+    "slots": [
+      {
+        "km": 20,
+        "name": "M",
+        "label": "M · 20 км",
+        "date": "2027-04-17",
+        "price": 4737,
+        "minAge": 16,
+        "id": 1,
+        "legacyKeys": [
+          [
+            20,
+            "M"
+          ]
+        ]
+      },
+      {
+        "km": 10,
+        "name": "S",
+        "label": "S · 10 км",
+        "date": "2027-04-17",
+        "price": 4211,
+        "minAge": 16,
+        "id": 2,
+        "legacyKeys": [
+          [
+            10,
+            "S"
+          ]
+        ]
+      },
+      {
+        "km": 5,
+        "name": "XS",
+        "label": "XS · 5 км",
+        "date": "2027-04-17",
+        "price": 3684,
+        "minAge": 12,
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "XS"
+          ]
+        ]
+      },
+      {
+        "km": 2,
+        "name": "Комета",
+        "label": "Комета · 2 км",
+        "date": "2027-04-17",
+        "price": 1579,
+        "audience": "kids",
+        "minAge": 9,
+        "maxAge": 14,
+        "id": 4,
+        "legacyKeys": [
+          [
+            2,
+            "Комета"
+          ]
+        ]
+      },
+      {
+        "km": 0.5,
+        "name": "Ураган",
+        "label": "Ураган · 500 м",
+        "date": "2027-04-17",
+        "price": 1579,
+        "audience": "kids",
+        "minAge": 5,
+        "maxAge": 8,
+        "id": 5,
+        "legacyKeys": [
+          [
+            0.5,
+            "Ураган"
+          ]
+        ]
+      },
+      {
+        "km": 0.5,
+        "name": "Тучка",
+        "label": "Тучка · 500 м",
+        "date": "2027-04-17",
+        "price": 1579,
+        "audience": "kids",
+        "minAge": 0,
+        "maxAge": 5,
+        "id": 6,
+        "legacyKeys": [
+          [
+            0.5,
+            "Тучка"
+          ]
+        ]
+      }
+    ],
+    "deadline": "2027-04-15",
+    "deadlineTime": "23:59",
+    "regUrl": "https://reg.place/events/mgla2027"
+  },
+  "Open Band Трейлы «Шторм»": {
+    "state": "open",
+    "slots": [
+      {
+        "km": 20,
+        "name": "M",
+        "label": "M · 20 км",
+        "date": "2027-06-06",
+        "price": 4737,
+        "minAge": 16,
+        "id": 1,
+        "legacyKeys": [
+          [
+            20,
+            "M"
+          ]
+        ]
+      },
+      {
+        "km": 10,
+        "name": "S",
+        "label": "S · 10 км",
+        "date": "2027-06-06",
+        "price": 4211,
+        "minAge": 16,
+        "id": 2,
+        "legacyKeys": [
+          [
+            10,
+            "S"
+          ]
+        ]
+      },
+      {
+        "km": 5,
+        "name": "XS",
+        "label": "XS · 5 км",
+        "date": "2027-06-06",
+        "price": 3684,
+        "minAge": 12,
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "XS"
+          ]
+        ]
+      },
+      {
+        "km": 2,
+        "name": "Комета",
+        "label": "Комета · 2 км",
+        "date": "2027-06-06",
+        "price": 1579,
+        "audience": "kids",
+        "minAge": 9,
+        "maxAge": 14,
+        "id": 4,
+        "legacyKeys": [
+          [
+            2,
+            "Комета"
+          ]
+        ]
+      },
+      {
+        "km": 0.5,
+        "name": "Ураган",
+        "label": "Ураган · 500 м",
+        "date": "2027-06-06",
+        "price": 1579,
+        "audience": "kids",
+        "minAge": 5,
+        "maxAge": 8,
+        "id": 5,
+        "legacyKeys": [
+          [
+            0.5,
+            "Ураган"
+          ]
+        ]
+      },
+      {
+        "km": 0.5,
+        "name": "Тучка",
+        "label": "Тучка · 500 м",
+        "date": "2027-06-06",
+        "price": 1579,
+        "audience": "kids",
+        "minAge": 0,
+        "maxAge": 5,
+        "id": 6,
+        "legacyKeys": [
+          [
+            0.5,
+            "Тучка"
+          ]
+        ]
+      }
+    ],
+    "deadline": "2027-06-04",
+    "deadlineTime": "23:59",
+    "regUrl": "https://reg.place/events/shtorm2027"
+  },
+  "Open Band Трейлы «Ливень»": {
+    "state": "open",
+    "slots": [
+      {
+        "km": 20,
+        "name": "M",
+        "label": "M · 20 км",
+        "date": "2027-09-05",
+        "price": 4737,
+        "minAge": 16,
+        "id": 1,
+        "legacyKeys": [
+          [
+            20,
+            "M"
+          ]
+        ]
+      },
+      {
+        "km": 10,
+        "name": "S",
+        "label": "S · 10 км",
+        "date": "2027-09-05",
+        "price": 4211,
+        "minAge": 16,
+        "id": 2,
+        "legacyKeys": [
+          [
+            10,
+            "S"
+          ]
+        ]
+      },
+      {
+        "km": 5,
+        "name": "XS",
+        "label": "XS · 5 км",
+        "date": "2027-09-05",
+        "price": 3684,
+        "minAge": 12,
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "XS"
+          ]
+        ]
+      },
+      {
+        "km": 2,
+        "name": "Комета",
+        "label": "Комета · 2 км",
+        "date": "2027-09-05",
+        "price": 1579,
+        "audience": "kids",
+        "minAge": 9,
+        "maxAge": 14,
+        "id": 4,
+        "legacyKeys": [
+          [
+            2,
+            "Комета"
+          ]
+        ]
+      },
+      {
+        "km": 0.5,
+        "name": "Ураган",
+        "label": "Ураган · 500 м",
+        "date": "2027-09-05",
+        "price": 1579,
+        "audience": "kids",
+        "minAge": 5,
+        "maxAge": 8,
+        "id": 5,
+        "legacyKeys": [
+          [
+            0.5,
+            "Ураган"
+          ]
+        ]
+      },
+      {
+        "km": 0.5,
+        "name": "Тучка",
+        "label": "Тучка · 500 м",
+        "date": "2027-09-05",
+        "price": 1579,
+        "audience": "kids",
+        "minAge": 0,
+        "maxAge": 5,
+        "id": 6,
+        "legacyKeys": [
+          [
+            0.5,
+            "Тучка"
+          ]
+        ]
+      }
+    ],
+    "deadline": "2027-09-03",
+    "deadlineTime": "23:59",
+    "regUrl": "https://reg.place/events/liven2027"
+  },
+  "Open Band Трейлы «Туман»": {
+    "state": "open",
+    "slots": [
+      {
+        "km": 20,
+        "name": "M",
+        "label": "M · 20 км",
+        "date": "2027-10-09",
+        "price": 4737,
+        "minAge": 16,
+        "id": 1,
+        "legacyKeys": [
+          [
+            20,
+            "M"
+          ]
+        ]
+      },
+      {
+        "km": 10,
+        "name": "S",
+        "label": "S · 10 км",
+        "date": "2027-10-09",
+        "price": 4211,
+        "minAge": 16,
+        "id": 2,
+        "legacyKeys": [
+          [
+            10,
+            "S"
+          ]
+        ]
+      },
+      {
+        "km": 5,
+        "name": "XS",
+        "label": "XS · 5 км",
+        "date": "2027-10-09",
+        "price": 3684,
+        "minAge": 12,
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "XS"
+          ]
+        ]
+      },
+      {
+        "km": 2,
+        "name": "Комета",
+        "label": "Комета · 2 км",
+        "date": "2027-10-09",
+        "price": 1579,
+        "audience": "kids",
+        "minAge": 9,
+        "maxAge": 14,
+        "id": 4,
+        "legacyKeys": [
+          [
+            2,
+            "Комета"
+          ]
+        ]
+      },
+      {
+        "km": 0.5,
+        "name": "Ураган",
+        "label": "Ураган · 500 м",
+        "date": "2027-10-09",
+        "price": 1579,
+        "audience": "kids",
+        "minAge": 5,
+        "maxAge": 8,
+        "id": 5,
+        "legacyKeys": [
+          [
+            0.5,
+            "Ураган"
+          ]
+        ]
+      },
+      {
+        "km": 0.5,
+        "name": "Тучка",
+        "label": "Тучка · 500 м",
+        "date": "2027-10-09",
+        "price": 1579,
+        "audience": "kids",
+        "minAge": 0,
+        "maxAge": 5,
+        "id": 6,
+        "legacyKeys": [
+          [
+            0.5,
+            "Тучка"
+          ]
+        ]
+      }
+    ],
+    "deadline": "2027-10-07",
+    "deadlineTime": "23:59",
+    "regUrl": "https://reg.place/events/tuman2027"
+  },
+  "Open Band Трейлы «Буря»": {
+    "state": "open",
+    "slots": [
+      {
+        "km": 20,
+        "name": "M",
+        "label": "M · 20 км",
+        "date": "2027-11-14",
+        "price": 4737,
+        "minAge": 16,
+        "id": 1,
+        "legacyKeys": [
+          [
+            20,
+            "M"
+          ]
+        ]
+      },
+      {
+        "km": 10,
+        "name": "S",
+        "label": "S · 10 км",
+        "date": "2027-11-14",
+        "price": 4211,
+        "minAge": 16,
+        "id": 2,
+        "legacyKeys": [
+          [
+            10,
+            "S"
+          ]
+        ]
+      },
+      {
+        "km": 5,
+        "name": "XS",
+        "label": "XS · 5 км",
+        "date": "2027-11-14",
+        "price": 3684,
+        "minAge": 12,
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "XS"
+          ]
+        ]
+      },
+      {
+        "km": 2,
+        "name": "Комета",
+        "label": "Комета · 2 км",
+        "date": "2027-11-14",
+        "price": 1579,
+        "audience": "kids",
+        "minAge": 9,
+        "maxAge": 14,
+        "id": 4,
+        "legacyKeys": [
+          [
+            2,
+            "Комета"
+          ]
+        ]
+      },
+      {
+        "km": 0.5,
+        "name": "Ураган",
+        "label": "Ураган · 500 м",
+        "date": "2027-11-14",
+        "price": 1579,
+        "audience": "kids",
+        "minAge": 5,
+        "maxAge": 8,
+        "id": 5,
+        "legacyKeys": [
+          [
+            0.5,
+            "Ураган"
+          ]
+        ]
+      },
+      {
+        "km": 0.5,
+        "name": "Тучка",
+        "label": "Тучка · 500 м",
+        "date": "2027-11-14",
+        "price": 1579,
+        "audience": "kids",
+        "minAge": 0,
+        "maxAge": 5,
+        "id": 6,
+        "legacyKeys": [
+          [
+            0.5,
+            "Тучка"
+          ]
+        ]
+      }
+    ],
+    "deadline": "2027-11-12",
+    "deadlineTime": "23:59",
+    "regUrl": "https://reg.place/events/burya2027"
   }
 }
