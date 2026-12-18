@@ -1494,6 +1494,15 @@
         "46927": {"id":4,"catalogue":{"km":42,"name":null,"date":null,"audience":null},"observed":{"name":"42 км / +70 м","km":42,"date":"2027-03-06","relay":false,"audience":"unknown","variants":[{"code":"46927","name":"42 км / +70 м"}]}}
       }
     },
+    "toplist-commerce-122": {
+      "race_id": 122,
+      "url": "https://toplist.run/race/fury-trail-2027-2026",
+      "fields": {
+        "price_rub|12.7 км / +405 м": {"id":2,"catalogue":{"km":12,"name":null,"date":"2027-08-22","audience":null},"observed":{"code":"46204","km":12.7,"date":"2027-08-22"}},
+        "price_rub|22.4 км / +550 м": {"id":3,"catalogue":{"km":22.3,"name":null,"date":"2027-08-22","audience":null},"observed":{"code":"46205","km":22.4,"date":"2027-08-22"}}
+      },
+      "inventory": {}
+    },
     "toplist-commerce-127": {
       "race_id": 127,
       "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",

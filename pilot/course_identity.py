@@ -90,12 +90,12 @@ def adapter_entries(race):
     return [entry for entry in bindings().values() if entry.get('race_id')==race.get('id')]
 
 
-def reviewed_slot(race,field,selector):
+def reviewed_slot(race,field,selector,*,observed=None):
     """Exact migrated adapter selector; no lookup by a mutable value or length."""
     candidates=[]
     for entry in adapter_entries(race):
         rule=entry.get('fields',{}).get(field+'|'+str(selector))
-        if rule:
+        if rule and rule.get('observed')==observed:
             slot=slot_by_id(race,rule['id'])
             if slot and catalogue_matches(slot,rule['catalogue'],race):candidates.append(slot)
     ids={s['id'] for s in candidates}

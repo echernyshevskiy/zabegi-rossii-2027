@@ -109,18 +109,21 @@ class PublicFees(unittest.TestCase):
         self.assertFalse(any(f['observed']==0 for f in prices(fields)))
         self.assertFalse(any(f.get('slot_km')==40 for f in prices(fields)))
 
-    def test_fury_toplist_confirms_registration_but_does_not_price_different_courses(self):
+    def test_fury_toplist_prices_only_reviewed_in_person_tickets(self):
         source = next(s for s in configured_sources(B) if s.key == 'toplist-commerce-122')
         raw = (FIX / 'toplist-122.html').read_bytes()
         with patch('pilot.check_sources.fetch', return_value=raw):
             result = check_source(source, baseline(122), None)
         self.assertNotIn('error', result)
         self.assertEqual(next(f['observed'] for f in result['fields'] if f['field'] == 'registration'), 'open')
-        fee = next(f for f in result['fields'] if f['field'] == 'price_rub')
-        self.assertEqual(fee['decision'], 'review')
-        self.assertNotIn('not_published', fee)
+        self.assertEqual({f['slot_id']: (f['slot_km'], f['observed']) for f in prices(result['fields'])},
+                         {2: (12, 2250), 3: (22.3, 2400)})
         courses = next(f['observed'] for f in result['fields'] if f['field'] == 'course_inventory')
         self.assertEqual({c['km'] for c in courses}, {0.6, 1.3, 5, 6, 12.7, 22.4})
+        for changed in (raw.replace(b'46204', b'56204'), raw.replace(b'+405', b'+410')):
+            with patch('pilot.check_sources.fetch', return_value=changed):
+                result = check_source(source, baseline(122), None)
+            self.assertEqual({f['slot_id']: f['observed'] for f in prices(result['fields'])}, {3: 2400})
 
     def test_golden_current_individual_fee_excludes_corporate_and_transfer(self):
         fields=parse_golden((FIX/'golden-67.source').read_bytes(),baseline(67),event=event(67),today=date(2026,12,10))
