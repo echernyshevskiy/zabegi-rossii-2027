@@ -42,13 +42,65 @@ def start(slot,day):
     return f"{slot.get('date',day)} {slot['time']}" if slot.get('time') else None
 
 
+def retirements(rid,old,new,old_slots,new_slots):
+    """Снятие дистанции, которую площадка больше не показывает (18.12.2026).
+
+    Номер и прежние ключи уходят в retiredSlots без изменений, с причиной и заменой (действующий номер
+    или null). Сама пропажа кода подтверждается свежим чтением площадки в validate."""
+    gone=set(old_slots)-set(new_slots)
+    if not gone:return []
+    known={s['id'] for s in old.get('retiredSlots',[])}
+    if [s for s in old.get('retiredSlots',[])]!=[s for s in new.get('retiredSlots',[]) if s['id'] in known]:
+        raise ValueError(f'{rid}: изменены прежние снятые дистанции')
+    added={s['id']:s for s in new.get('retiredSlots',[]) if s['id'] not in known}
+    if set(added)!=gone:raise ValueError(f'{rid}: удалены постоянные номера дистанций')
+    changes=[]
+    for sid in sorted(gone):
+        slot,entry=old_slots[sid],added[sid]
+        binding=slot.get('sourceBinding')
+        if not isinstance(binding,dict) or not binding.get('code') or not binding.get('url'):
+            raise ValueError(f'{rid}/{sid}: снять можно только дистанцию с кодом площадки')
+        if {k:v for k,v in entry.items() if k not in ('replacedBy','reason')}!=slot:
+            raise ValueError(f'{rid}/{sid}: снятая дистанция должна сохраниться без изменений')
+        if not isinstance(entry.get('reason'),str) or not entry['reason'].strip():
+            raise ValueError(f'{rid}/{sid}: нужна причина снятия')
+        if entry.get('replacedBy') is not None and entry['replacedBy'] not in new_slots:
+            raise ValueError(f'{rid}/{sid}: замена должна быть действующей дистанцией')
+        if entry.get('replacedBy') is not None and entry['replacedBy'] not in old_slots:
+            raise ValueError(f'{rid}/{sid}: замена должна уже быть в main')
+        changes.append(dict(race_id=rid,slot_id=sid,field='course_retirement',old=slot,new=entry))
+    return changes
+
+
+def confirm_retirement(report,race,change):
+    """Свежее чтение площадки: снятого кода нет, код замены есть."""
+    binding=change['old']['sourceBinding']
+    codes=None
+    for result in report.get('sources',[]):
+        if result.get('source')!=binding.get('source') or result.get('url')!=binding['url'] or 'error' in result:continue
+        for f in result.get('fields',[]):
+            if f['field']=='course_inventory' and isinstance(f.get('observed'),list):
+                codes={v['code'] for row in f['observed'] for v in [row,*row.get('variants',[])] if v.get('code')}
+    if codes is None:raise ValueError('Нет свежего списка дистанций площадки')
+    if binding['code'] in codes:raise ValueError('Площадка всё ещё показывает снимаемую дистанцию')
+    replacement=change['new'].get('replacedBy')
+    if replacement is not None:
+        slot=next((s for s in race['slots'] if s['id']==replacement),None)
+        other=(slot or {}).get('sourceBinding') or {}
+        if other.get('url')!=binding['url'] or other.get('code') not in codes:
+            raise ValueError('Площадка не показывает дистанцию-замену')
+    return dict(url=binding['url'],gone=binding['code'],checked_at=next((r['checked_at'] for r in report.get('sources',[]) if r.get('url')==binding['url']),None))
+
+
 def changed_fields(before,after):
     changes=[]
     if set(before)!=set(after):raise ValueError('Добавление/удаление стартов требует отдельного сопоставления источников')
     for rid,old in before.items():
         new=after[rid]
         old_slots={s['id']:s for s in old['slots']};new_slots={s['id']:s for s in new['slots']}
-        if set(old_slots)-set(new_slots):raise ValueError(f'{rid}: удалены постоянные номера дистанций')
+        retired_now=retirements(rid,old,new,old_slots,new_slots)
+        changes+=retired_now
+        old_slots={sid:s for sid,s in old_slots.items() if sid not in {c['slot_id'] for c in retired_now}}
         if set(new_slots)-set(old_slots):
             from pilot.course_additions import verify_slot
             existing=dict(deepcopy(old),dates=new['dates'])
@@ -130,6 +182,10 @@ def validate(report,changes,baselines):
         race=byid.get(change['race_id']);field=change['field'];sid=change['slot_id']
         if not race:
             failures.append(dict(change,reason='Старт отсутствует в доверенной базе main'));continue
+        if field=='course_retirement':
+            try:evidence.append(dict(change,observations=confirm_retirement(report,race,change)))
+            except (ValueError,KeyError,TypeError) as error:failures.append(dict(change,reason=str(error)))
+            continue
         reviewed_addition = False
         if field == 'course_addition':
             from pilot.course_additions import proposals, same
