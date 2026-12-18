@@ -363,7 +363,9 @@ def krasmarafon_catalogue(data, *, event, key, race):
     if not block or sum(identity in s.get_text() for s in block.select('script')) != 1:
         raise ValueError('Красмарафон: на странице изменился каталог билетов')
     url = f"https://store.tildaapi.com/api/getproductslist/?storepartuid={event['part']}"
-    return Source(key+'-catalogue', race, url, 'application/json', None, (), timeout=25, connect_timeout=10)
+    # Tilda serves this public JSON endpoint as text/html.
+    return Source(key+'-catalogue', race, url, 'application/json', None, (), timeout=25, connect_timeout=10,
+                  extra_media_types=('text/html',))
 
 
 def parse_krasmarafon(data, baseline, *, event, companion, today=None):
@@ -381,7 +383,7 @@ def parse_krasmarafon(data, baseline, *, event, companion, today=None):
     if not isinstance(payload, dict) or payload.get('partuid') != event['part']:
         raise ValueError('Красмарафон: каталог относится к другому событию')
     products = payload.get('products')
-    if (not isinstance(products, list) or any(not isinstance(p, dict) for p in products)
+    if (not isinstance(products, list) or any(not isinstance(p, dict) or type(p.get('uid')) is not int for p in products)
             or payload.get('total') != len(products) or payload.get('nextslice')
             or len({p.get('uid') for p in products}) != len(products)):
         raise ValueError('Красмарафон: список билетов неполон или неоднозначен')
@@ -390,7 +392,10 @@ def parse_krasmarafon(data, baseline, *, event, companion, today=None):
         rule = event['bindings'].get(str(product.get('uid')))
         if not rule or rule['title'] != product.get('title'):
             continue
-        url = urlsplit(product.get('url') or '')
+        product_url = product.get('url')
+        if not isinstance(product_url, str):
+            continue
+        url = urlsplit(product_url)
         event_url = urlsplit(event['url'])
         if (url.scheme != 'https' or url.netloc.removeprefix('www.') != event_url.netloc.removeprefix('www.')
                 or not url.path.startswith(f"{event_url.path}/tproduct/{event['record']}-{product['uid']}-")):

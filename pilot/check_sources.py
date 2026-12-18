@@ -1495,6 +1495,7 @@ class Source:
     fallback: 'Source | None' = None
     connect_timeout: int | None = None
     companion: 'Source | Callable[[bytes], Source] | None' = None
+    extra_media_types: tuple[str, ...] = ()
 
 
 def parse_registration_page(data, baseline, *, identity):
@@ -1727,7 +1728,7 @@ TRANSPORT = Transport()
 
 
 def fetch_remote(source, opener):
-    accepted_types = {source.media_type}
+    accepted_types = {source.media_type, *source.extra_media_types}
     if source.media_type in ('application/pdf', 'application/msword',
                              'application/vnd.openxmlformats-officedocument.wordprocessingml.document'):
         accepted_types.add('application/octet-stream')
@@ -1980,7 +1981,7 @@ def run(fixture_dir=None, *, previous=None, trigger='manual'):
 
     groups = defaultdict(list)
     for source in selected:
-        key = source.key if fixture_dir is not None else (source.url, source.media_type)
+        key = source.key if fixture_dir is not None else (source.url, source.media_type, source.extra_media_types)
         groups[key].append(source)
     TRANSPORT.reset()
     scheduled = transport_batches(groups.values()) if fixture_dir is None else [[group] for group in groups.values()]
