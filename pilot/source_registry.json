@@ -4122,6 +4122,14 @@
         "selector": ".run-intro, .run-intro__description, .run-intro__date",
         "pattern": "(?P<date>\\d{1,2}\\s+мая\\s+2027)"
       },
+      "registration": {
+        "selector": ".run-intro",
+        "button": {
+          "selector": ".run-intro-botton-buttons a.btn",
+          "text": "Зарегистрироваться",
+          "href": "https://runc\\.run/race/247/"
+        }
+      },
       "prices": [
         {
           "selector": "#fee21 .info-content__body",
@@ -4130,6 +4138,18 @@
           "row": "с\\s+(?P<from>\\d{2}\\.\\d{2}\\.\\d{4})\\s+по\\s+(?P<through>\\d{2}\\.\\d{2}\\.\\d{4})\\s+[—–-]\\s+(?P<individual>\\d[\\d\\s]{2,7}?)\\s+рублей",
           "columns": {
             "individual": 1
+          }
+        },
+        {
+          "selector": "#card-3520 .info-content__body",
+          "start": "Регистрационный взнос для участия в открытой эстафете",
+          "end": [
+            "При дополнительной регистрации",
+            "Регистрационный взнос для участия в корпоративной эстафете"
+          ],
+          "row": "с\\s+(?P<from>\\d{2}\\.\\d{2}\\.\\d{4})\\s+по\\s+(?P<through>\\d{2}\\.\\d{2}\\.\\d{4})\\s+[—–-]\\s+(?P<team>\\d[\\d\\s]{2,7}?)\\s+рублей",
+          "columns": {
+            "team": 2
           }
         }
       ]
