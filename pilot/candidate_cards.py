@@ -113,7 +113,7 @@ def myrace(data,route,rules,now):
     name=visible_text(headings[0]);dates=myrace_dates(visible_text(header.select_one('a.text-large')))
     if dates[0]!=dates[1]:raise ValueError('Multi-day event needs explicit course days')
     place=visible_text(header.select_one('.event-location,[itemprop="location"],a[href*="maps"]'))
-    identity(name,place,route)
+    place=identity(name,place,route)
     baseline=dict(slots=[],distances=[],dates=dates)
     records=myrace_inventory(page,baseline,dict(price_slots={}))['observed'];slots=[]
     amounts={}

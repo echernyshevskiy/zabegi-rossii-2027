@@ -89,6 +89,28 @@ class PrimaryPlatformTests(TestCase):
                                                         source='myrace-index', url=lime_expected()['url'], primary_urls=[])])
         self.assertNotIn('direct', target(own))  # находка с самой площадки — обычная сверка названия
 
+    def test_direct_link_with_other_city_spelling_needs_region_and_exact_name(self):
+        from pilot.primary_platforms import identity
+        def check(name, place, candidate, where):
+            return identity(name, place, dict(name=candidate, place=where, direct=True))
+        # Тот же регион, другой населённый пункт площадки: место — с площадки, название сверяется строго.
+        self.assertEqual(check('Степной Волк 2027', 'Оренбург', 'Трейловый забег «Степной Волк»', 'Андреевка · Оренбургская'), 'Оренбург')
+        self.assertEqual(check('Trail "Дикая Коза"', 'Звягинки, Орловская обл', 'Трейл «Дикая Коза»', 'Орел · Орловская'),
+                         'Звягинки, Орловская обл')
+        # У площадки нет своего города: место — из карточки агрегатора с полным названием региона.
+        self.assertEqual(check('Симферопольский полумарафон 2027', 'Парк имени Ю.А. Гагарина', 'Симферопольский полумарафон', 'Симферополь · Крым'),
+                         'Симферополь, Республика Крым')
+        self.assertEqual(check('ДИГОРИЯ УЛЬТРА ТРЕЙЛ 2027', 'РСО-Алания', 'Трейл-забег «O-Trail. Дигория Ультра Трейл»',
+                               'Камата · Северная Осетия-Алания'), 'Камата, Северная Осетия')
+        for args in [('Пулково — Пушкин', 'г. Пушкин', 'Пробег «Пулково — Пушкин»', 'Пулково · Санкт-Петербург'),  # другой город
+                     ('Trail "Дикая Коза"', 'Тула', 'Трейл «Дикая Коза»', 'Орел · Орловская'),  # другой регион
+                     ('Другой забег', 'Звягинки, Орловская обл', 'Трейл «Дикая Коза»', 'Орел · Орловская'),  # другое название
+                     ('VII горный трейл «Ромашка»', '', 'VII Трейловый забег «Ромашка»', 'Слюдорудник · Челябинская')]:
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                check(*args)
+        with self.assertRaises(ValueError):  # без прямой ссылки город обязателен
+            identity('Степной Волк 2027', 'Оренбург', dict(name='Трейловый забег «Степной Волк»', place='Андреевка · Оренбургская'))
+
     def test_rr_requires_exact_code_running_explicit_year_name_and_city(self):
         expected = dict(code='ROZhDESTVENSKIYZABEG2027', name='Пробег «А побегать?» — «Рождественский»', place='Москва')
         facts = russiarunning(data('rr-rozhdestvo'), expected)
