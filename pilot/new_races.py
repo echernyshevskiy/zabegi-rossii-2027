@@ -11,6 +11,20 @@ from pilot.candidate_cards import extract
 from pilot.race_additions import next_race_id
 
 RULES=Path(__file__).with_name('new_race_rules.json')
+# Серии, которые владелец решил не добавлять по дням (решение 18.12.2026). Вне new_race_rules.json:
+# правка правил меняет rules_digest и ломает проверку уже добавленных карточек.
+EXCLUDED_SERIES = {
+    # На площадке «ФЕСТИВАЛЬ БЕГА _ ВЕРНЁМСЯ В НУЛЕВЫЕ _ 7 день», у ProBEG «Серия забегов «Фестиваль бега 2027» _ 7 день».
+    r'фестиваль бега\b.*(?:\bнулевые|\b\d+\s*день\b)': 'Ежедневная серия «Фестиваль бега — вернёмся в нулевые» не добавляется по дням (решение владельца 18.12.2026)',
+}
+
+
+def excluded_series(*names):
+    import re
+    return next((reason for pattern, reason in EXCLUDED_SERIES.items()
+                 if any(re.search(pattern, name or '', re.I) for name in names)), None)
+
+
 def rules():
     value=json.loads(RULES.read_text(encoding='utf-8'))
     if value.get('version')!=1 or not 1<=value['max_additions_per_run']<=60 or not 1<=value['max_requests']<=100:raise ValueError('Invalid new-race rules')
@@ -198,6 +212,8 @@ def update(queue,previous,races,details,*,fetch=request,now=None,proposals=()):
     routes={};keys=[]
     for row in selected:
         route=target(row);entry=state['entries'][row['id']]
+        if reason:=excluded_series(row.get('race'),*(m.get('name') for m in row.get('discovery_members',[]))):
+            entry.update(disposition='closed',reason=reason);continue
         # Связь с заявкой едет в newRaceSource.route: по ней сайт выдаёт подтверждение и задача закрывается.
         if route and row.get('proposal'):route=dict(route,proposal=deepcopy(row['proposal']))
         if route and route['provider']=='children':entry.update(disposition='closed',reason='Только детский старт');continue
@@ -218,6 +234,7 @@ def update(queue,previous,races,details,*,fetch=request,now=None,proposals=()):
         entry=state['entries'][key];entry.update(last_attempt=stamp,route=routes[key])
         if error:entry.update(disposition='weekly',reason=error);entry.pop('card',None);continue
         entry['card']=card
+        if reason:=excluded_series(card['name']):entry.update(disposition='closed',reason=reason);continue
         if routes[key].get('direct') and card['dates'][0]!=routes[key].get('date'):
             entry.update(disposition='weekly',reason='Дата на площадке расходится с карточкой агрегатора');continue
         matches=[r for r in existing if equivalent(card,r,details.get(r[8],{}))]

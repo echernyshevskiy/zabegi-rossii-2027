@@ -86,6 +86,17 @@ class Queue(unittest.TestCase):
         with patch.object(n,'target',return_value=None):again,_=n.update(q,state,RACES,{},now=NOW)
         self.assertEqual(again['next_number'],3);self.assertEqual(again['entries']['a']['number'],1)
 
+    def test_owner_excluded_series_is_closed_before_and_after_reading(self):
+        # Решение владельца 18.12.2026: «Фестиваль бега» в Косинском парке не добавляется по дням.
+        q=dict(entries={'a':dict(candidate('a'),race='Серия забегов «Фестиваль бега 2027» _ 7 день')})
+        with patch.object(n,'target',return_value=None):state,changes=n.update(q,{},RACES,{},now=NOW)
+        self.assertEqual(state['entries']['a']['disposition'],'closed');self.assertFalse(changes)
+        p=payload();p['title']='ФЕСТИВАЛЬ БЕГА _ ВЕРНЁМСЯ В НУЛЕВЫЕ _ 7 день'
+        q=dict(entries={'b':candidate('b')})
+        with patch.object(n,'target',return_value=dict(ROUTE,direct=True,date='2027-01-20')):state,changes=n.update(q,{},RACES,{},now=NOW,fetch=lambda url:raw(p))
+        self.assertEqual(state['entries']['b']['disposition'],'closed');self.assertFalse(changes)
+        self.assertIsNone(n.excluded_series('Большой фестиваль бега'))
+
     def test_later_primary_auto_adds_and_duplicate_source_does_not_duplicate_card(self):
         q=dict(entries={'a':candidate('a'),'b':candidate('b')})
         with patch.object(n,'target',return_value=ROUTE):state,changes=n.update(q,{},RACES,{},fetch=lambda _:raw(),now=NOW)
