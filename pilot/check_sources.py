@@ -1203,7 +1203,8 @@ def parse_season_watch(data, baseline, *, title, url, aliases=()):
     candidates = [visible_text(page.title)]
     candidates.extend(visible_text(node) for node in page.select('h1,h2,h3,.tn-atom')
                       if len(visible_text(node)) < 100)
-    pattern = rf'\b(?:сезон|календарь|забеги|трейлы)\s+{SOURCE_REGISTRY["season"]}\b'
+    # Между словом и годом бывает короткое имя серии: «сезон OBT 2027» (Open Band, 18.12.2026).
+    pattern = rf'\b(?:сезон|календарь|забеги|трейлы)\s+(?:(?-i:[A-ZА-ЯЁ]{{2,5}})\s+)?{SOURCE_REGISTRY["season"]}\b'
     proof = next((text for text in candidates if re.search(pattern, text, re.I)), '')
     if str(SOURCE_REGISTRY['season']) in candidates[0]:
         proof = candidates[0]
