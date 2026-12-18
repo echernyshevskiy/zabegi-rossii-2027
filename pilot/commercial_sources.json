@@ -1657,6 +1657,69 @@
       "provider": "russiarunning",
       "code": "BZK_Pereslavl_27"
     },
+    "93": {
+      "provider": "krasmarafon",
+      "url": "https://krasmarafon.ru/nightrun",
+      "record": "835093039",
+      "part": 987733058101,
+      "bindings": {
+        "626750983811": {"id": 1, "km": 2, "title": "2 км Ночной забег 2027", "sku": "night2-2027"},
+        "474017983551": {"id": 2, "km": 5, "title": "5 км Ночной забег 2027", "sku": "night5-2027"}
+      }
+    },
+    "99": {
+      "provider": "krasmarafon",
+      "url": "https://krasmarafon.ru/zabeg",
+      "record": "5008645201",
+      "part": 414792364883,
+      "page": {"identity": {"selector": "title", "pattern": "ЗаБег\\.РФ в Красноярске \\| .*"}, "date": {"selector": "title", "pattern": "\\| (?P<date>\\d{1,2}(?:\\s*[-–—]\\s*\\d{1,2})?\\s+[а-яА-Я]+\\s+20\\d{2})$"}},
+      "bindings": {
+        "850174947723": {"id": 2, "km": 5, "title": "ПСБ 5 км Забег.РФ", "sku": "zabegrf-5-2027"},
+        "136445346333": {"id": 3, "km": 10, "title": "10 км Забег.РФ", "sku": "zabegrf-10-2027"},
+        "934952103633": {"id": 4, "km": 21.1, "title": "21.1 км Забег.РФ", "sku": "zabegrf-21-2027"}
+      }
+    },
+    "100": {
+      "provider": "krasmarafon",
+      "url": "https://krasmarafon.ru/colorrun",
+      "record": "852896905",
+      "part": 614845923671,
+      "bindings": {
+        "175019716081": {"id": 1, "km": 2, "title": "2 км Красочный забег 2027", "sku": "color2-2027"},
+        "580475294041": {"id": 2, "km": 5, "title": "5 км Красочный забег 2027", "sku": "color5-2027"}
+      }
+    },
+    "102": {
+      "provider": "krasmarafon",
+      "url": "https://krasmarafon.ru/girlseven",
+      "record": "855804215",
+      "part": 696782463471,
+      "bindings": {
+        "386832288331": {"id": 1, "km": 2, "title": "2 км Женская семерка 2027", "sku": "girl2-2027"},
+        "604515905431": {"id": 2, "km": 7, "title": "7 км Женская семерка 2027", "sku": "girl7-2027"}
+      }
+    },
+    "108": {
+      "provider": "krasmarafon",
+      "url": "https://krasmarafon.ru/zhara",
+      "record": "784586143",
+      "part": 311115056051,
+      "bindings": {
+        "154483673041": {"id": 1, "km": 2, "title": "2 км Жара 2027", "sku": "zhara2027-2"},
+        "447840254741": {"id": 2, "km": 5, "title": "5 км Жара 2027", "sku": "zhara2027-5"},
+        "217523070861": {"id": 3, "km": 21.1, "title": "21.1 км Жара 2027", "sku": "zhara2027-21"}
+      }
+    },
+    "110": {
+      "provider": "krasmarafon",
+      "url": "https://krasmarafon.ru/xtrailrun",
+      "record": "793705829",
+      "part": 654124942261,
+      "bindings": {
+        "736367602541": {"id": 1, "km": 2, "title": "2 км Х Трейл 2027", "sku": "xtrail2-2027"},
+        "732658232881": {"id": 2, "km": 5, "title": "5 км Х Трейл 2027", "sku": "xtrail5-2027"}
+      }
+    },
     "118": {
       "provider": "russiarunning",
       "code": "argamak2027"

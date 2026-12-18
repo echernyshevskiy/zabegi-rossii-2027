@@ -290,6 +290,71 @@ def parse_toplist_public(data,baseline,*,event):
     return fields
 
 
+def krasmarafon_catalogue(data, *, event, key, race):
+    from pilot.check_sources import Source
+
+    page = BeautifulSoup(data, 'html.parser')
+    block = page.select_one(f"#rec{event['record']}")
+    identity = f"recid:'{event['record']}',storepart:'{event['part']}'"
+    if not block or sum(identity in s.get_text() for s in block.select('script')) != 1:
+        raise ValueError('Красмарафон: на странице изменился каталог билетов')
+    url = f"https://store.tildaapi.com/api/getproductslist/?storepartuid={event['part']}"
+    return Source(key+'-catalogue', race, url, 'application/json', None, (), timeout=25, connect_timeout=10)
+
+
+def parse_krasmarafon(data, baseline, *, event, companion, today=None):
+    from pilot.check_sources import MOSCOW, SOURCE_REGISTRY, make_field, unavailable_field
+    from pilot.official_pages import parse_page
+
+    today = today or datetime.now(MOSCOW).date()
+    page_rule = event.get('page') or SOURCE_REGISTRY['official_events'][str(baseline['id'])]
+    dates = parse_page(data, baseline, event=page_rule)[0]
+    if dates['decision'] == 'review' or dates['observed'] != baseline['dates']:
+        raise ValueError('Красмарафон: дата или сезон события изменились')
+    if today.isoformat() >= baseline['dates'][0]:
+        return [unavailable_field('registration', 'Наступила дата старта, наличие онлайн-слотов не подтверждено')]
+    payload = json.loads(companion)
+    if not isinstance(payload, dict) or payload.get('partuid') != event['part']:
+        raise ValueError('Красмарафон: каталог относится к другому событию')
+    products = payload.get('products')
+    if (not isinstance(products, list) or any(not isinstance(p, dict) for p in products)
+            or payload.get('total') != len(products) or payload.get('nextslice')
+            or len({p.get('uid') for p in products}) != len(products)):
+        raise ValueError('Красмарафон: список билетов неполон или неоднозначен')
+    observations = []
+    for product in products:
+        rule = event['bindings'].get(str(product.get('uid')))
+        if not rule or rule['title'] != product.get('title'):
+            continue
+        url = urlsplit(product.get('url') or '')
+        event_url = urlsplit(event['url'])
+        if (url.scheme != 'https' or url.netloc.removeprefix('www.') != event_url.netloc.removeprefix('www.')
+                or not url.path.startswith(f"{event_url.path}/tproduct/{event['record']}-{product['uid']}-")):
+            continue
+        slot = course(rule['title'], rule['km'], baseline, sid=rule['id'])
+        editions = product.get('editions')
+        if not isinstance(editions, list) or any(not isinstance(e, dict) for e in editions):
+            continue
+        regular = [e for e in editions if e.get('Выберите категорию') == 'Основная категория'
+                   or (len(editions) == 1 and 'Выберите категорию' not in e and e.get('uid') == product['uid'])]
+        if slot is None or len(regular) != 1 or regular[0].get('sku') != rule['sku']:
+            continue
+        stock, amount = (regular[0].get(k) for k in ('quantity', 'price'))
+        # A present empty quantity represents unlimited stock in Tilda.
+        available = isinstance(stock, str) and (stock == '' or (re.fullmatch(r'[0-9]{1,9}', stock) and int(stock) > 0))
+        if available and isinstance(amount, str) and re.fullmatch(r'[0-9]{1,9}(?: [0-9]{3}){0,2}\.0{2,4}', amount):
+            observations.append((slot, int(amount.split('.')[0].replace(' ', '')), {}))
+    if not observations:
+        fee = unavailable_field('price_rub', 'Нет подтверждённых тарифов основной категории')
+        if not products:
+            fee['not_published'] = True
+        return [fee, unavailable_field('registration', 'Нет проверенных билетов основной категории в наличии')]
+    status = dict(make_field('registration', 'open', baseline.get('state'),
+                             'Беговые билеты основной категории есть в публичном каталоге'), explicit=True)
+    return [status, *price_fields(observations, baseline, today=today,
+                                 proof='Текущий тариф основной категории из публичного каталога Красмарафона')]
+
+
 def rr_prices(data,*,event,key,race):
     from pilot.check_sources import Source
     payload=json.loads(data);identifier=payload.get('id','')
@@ -329,6 +394,11 @@ def definitions(baselines):
             result.append(Source(key_name,names[rid],event['url'],'text/html',partial(parse_rr,event=event),('price_rub','registration'),timeout=25,connect_timeout=10))
         elif provider=='toplist':
             result.append(Source(key_name,names[rid],event['url'],'text/html',partial(parse_toplist_public,event=event),('price_rub','registration','course_inventory'),timeout=25,connect_timeout=10))
+        elif provider=='krasmarafon':
+            paired = partial(krasmarafon_catalogue, event=event, key=key_name, race=names[rid])
+            result.append(Source(key_name,names[rid],event['url'],'text/html',
+                                 partial(parse_krasmarafon,event=event),('price_rub','registration'),
+                                 timeout=25,connect_timeout=10,companion=paired))
         elif provider=='limetime':
             result.append(Source(key_name,names[rid],event['url'],'text/html',partial(parse_limetime,event=event),('price_rub','registration')+(('date_range',) if baselines[names[rid]]['dates'][0]==baselines[names[rid]]['dates'][1] else ()),timeout=25,connect_timeout=10))
         elif provider=='ironstar':
