@@ -1494,6 +1494,27 @@
         }
       ]
     },
+    "68": {
+      "provider": "golden",
+      "url": "https://ultras.goldenultra.ru/",
+      "fee_selector": "[field='li_descr__1744986605869']",
+      "team_fee": {
+        "selector": "[field='li_descr__1775147689455']",
+        "id": 4,
+        "km": 9,
+        "name": "Эстафета · 3 × 3 км, взнос за команду",
+        "course_text": "Общая протяженность дистанции составляет 9 километров, разделенная на три последовательных этапа по 3 км",
+        "pattern": "Регистрационный взнос\\s*[-–—]\\s*для физических лиц\\s*[-–—]\\s*(\\d[\\d ]*) рублей за команду"
+      },
+      "bindings": [
+        {
+          "pattern": "●\\s*Московский дрифт 9 км \\(Moscow Drift 9 km\\)",
+          "id": 3,
+          "km": 9,
+          "name": "Московский дрифт · 9 км"
+        }
+      ]
+    },
     "72": {
       "provider": "golden",
       "url": "https://goldenultra.ru/crazyowl/",

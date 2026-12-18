@@ -205,8 +205,13 @@ def parse_golden(data,baseline,*,event,today=None):
     from datetime import timedelta
     fields=parse_page(data,baseline,event=SOURCE_REGISTRY['official_events'][str(baseline['id'])])
     if not any(f['field']=='date_range' and f.get('decision')!='review' for f in fields):raise ValueError('Organizer season is not confirmed')
-    page=BeautifulSoup(data,'html.parser');body=text(page)
-    parts=re.split(r'Размер регистрационного взноса составляет\s*:',body,maxsplit=1,flags=re.I)
+    page=BeautifulSoup(data,'html.parser')
+    blocks = page.select(event['fee_selector']) if 'fee_selector' in event else [page]
+    if len(blocks) != 1:
+        return [*fields, unavailable_field('price_rub', 'Блок регистрационных взносов не найден однозначно')]
+    body=text(blocks[0])
+    separator = r'\s*:?' if 'fee_selector' in event else r'\s*:'
+    parts=re.split(r'Размер регистрационного взноса составляет'+separator,body,maxsplit=1,flags=re.I)
     if len(parts)!=2:
         pending = any(f['field']=='registration' and f.get('not_published') for f in fields)
         fee = unavailable_field('price_rub', 'Раздел действующих регистрационных взносов отсутствует')
@@ -232,6 +237,19 @@ def parse_golden(data,baseline,*,event,today=None):
         fields.append(unavailable_field('price_rub', 'Действующий тариф есть, но цены дистанций не подтверждены'))
     else:
         fields+=price_fields(observations,baseline,proof='Опубликованный индивидуальный взнос организатора; корпоративный и Экспо-тарифы исключены')
+    if relay := event.get('team_fee'):
+        blocks = page.select(relay['selector'])
+        block = text(blocks[0]) if len(blocks) == 1 else ''
+        amounts = re.findall(relay['pattern'], block, re.I)
+        slot = course('взнос за команду', relay['km'], baseline, sid=relay['id'])
+        if (slot is not None and slot.get('name') == relay['name'] and len(amounts) == 1
+                and relay['course_text'] in block):
+            period = dict(valid_from=(first+timedelta(days=1)).isoformat(),
+                          valid_through=(last-timedelta(days=1)).isoformat())
+            fields += price_fields([(slot, int(amounts[0].replace(' ', '')), period)], baseline,
+                                   proof='Опубликованный взнос за команду физических лиц')
+        else:
+            fields.append(unavailable_field('price_rub', 'Взнос за эстафетную команду не подтверждён'))
     if re.search(r'регистрация\s+открыта',body,re.I) and not any(re.search(r'20(?!27)\d{2}',a['href']) for a in page.select('a[href*="register-slot"]')):
         fields.append(dict(make_field('registration','open',baseline.get('state'),'Явное открытие регистрации организатором в текущем периоде'),explicit=True))
     return fields

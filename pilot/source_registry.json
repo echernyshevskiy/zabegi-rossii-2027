@@ -1772,6 +1772,8 @@
     "official-14": "registration",
     "official-22": "organizer",
     "official-67": "organizer",
+    "official-68": "organizer",
+    "official-commerce-68": "organizer",
     "official-71": "organizer",
     "official-72": "organizer",
     "official-76": "organizer",
@@ -3874,6 +3876,20 @@
         "selector": "#registration"
       },
       "timeout": 60
+    },
+    "68": {
+      "url": "https://ultras.goldenultra.ru/",
+      "identity": {
+        "selector": "[field='tn_text_1772450300027']",
+        "pattern": "ANTA Кросс Московский Дрифт"
+      },
+      "date": {
+        "selector": "[field='tn_text_1744906393174']",
+        "pattern": "^(?P<date>20\\.03\\.2027)$"
+      },
+      "registration": {
+        "selector": "[field='li_descr__1744986605869']"
+      }
     },
     "71": {
       "url": "https://taigatrail.run/",

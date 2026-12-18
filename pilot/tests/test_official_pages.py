@@ -29,6 +29,7 @@ class OfficialPages(unittest.TestCase):
 
     def test_all_real_html_layouts_and_explicit_limits(self):
         fixtures=json.loads(gzip.decompress((FIXTURES/'official-pages.json.gz').read_bytes()))
+        fixtures['68']=(FIXTURES/'commercial'/'golden-68.html').read_text(encoding='utf-8')
         baselines={v['id']:v for v in load_baselines().values()}
         for key,event in SOURCE_REGISTRY['official_events'].items():
             if key in ('13','13-5km'):continue  # своя копия страницы: test_moscow_half.py
