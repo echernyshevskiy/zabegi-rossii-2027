@@ -24,4 +24,8 @@ def route(url):
         return dict(provider='myrace',url='https://myrace.info'+p.path.rstrip('/'))
     if p.hostname == 'racetime.online' and re.fullmatch(r'/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/?', p.path):
         return dict(provider='racetime', url='https://racetime.online' + p.path.rstrip('/'))
+    # Карточка события reg.place (18.12.2026); страница регистрации ведёт на ту же карточку.
+    match = re.fullmatch(r'/events/([A-Za-z0-9_-]{1,160})(?:/registration)?/?', p.path or '')
+    if p.hostname == 'reg.place' and match:
+        return dict(provider='regplace', url='https://reg.place/events/' + match[1])
     return None

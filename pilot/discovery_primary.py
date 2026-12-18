@@ -22,7 +22,7 @@ from bs4 import BeautifulSoup
 from pilot.calendar_discovery import dated
 from pilot.check_sources import SOURCE_REGISTRY, event_url_key, location_key, race_name_key
 from pilot.proposal_inbox import public_target
-from pilot.primary_platforms import route as platform_route, reviewed_url, russiarunning, racetime
+from pilot.primary_platforms import route as platform_route, reviewed_url, russiarunning, racetime, regplace
 
 
 HERO_URL = 'https://xn--80acghh.xn--p1ai/cities.json'
@@ -253,7 +253,7 @@ def update(queue, previous=None, *, load=request, now=None, max_requests=10):
             item['latest'] = dict(status='unavailable', checked_at=stamp, url=route['url'], reason=error)
             continue
         try:
-            facts = {'ironstar': ironstar, 'zabeg': zabeg, 'russiarunning': russiarunning, 'racetime': racetime}[route['provider']](data, route)
+            facts = {'ironstar': ironstar, 'zabeg': zabeg, 'russiarunning': russiarunning, 'racetime': racetime, 'regplace': regplace}[route['provider']](data, route)
             status = 'confirmed_core' if facts['dates'][0] == row['start'] else 'date_conflict'
             result = dict(status=status, checked_at=stamp, url=route['url'], facts=facts,
                           sha256=hashlib.sha256(data).hexdigest(), facts_sha256=fingerprint(facts),

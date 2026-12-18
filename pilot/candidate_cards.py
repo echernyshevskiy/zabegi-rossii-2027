@@ -193,9 +193,49 @@ def probeg(data,route,rules,now):
     return dict(name=name,dates=[day,day],place=place,organizer='',regulation_links=[],provider='probeg',source_url=route['url'],source_rank=2,regUrl=route['url'],site=route['url'],kind=kind(name),slots=slots,state='unknown')
 
 
+def regplace_max_age(limits,season):
+    """Верхний возраст из «Ограничения» reg.place: «до 10 лет», «от 11 до 14 лет», «c 2017 по 2025 г. р.»."""
+    if m:=re.search(r'\bдо\s+(\d{1,2})\s+лет',limits):return int(m[1])
+    if m:=re.search(r'\b[cс]\s+(\d{4})\s+по\s+\d{4}\s*г',limits):return season-int(m[1])
+    return None
+
+
+def regplace(data,route,rules,now):
+    """Карточка события reg.place (18.12.2026). Код дистанции — race_id площадки из кнопки выбора."""
+    from pilot.primary_platforms import regplace as core
+    from pilot.regplace import deadline,kilometres,text
+    from pilot.registration_status import text_status
+    facts=core(data,route);page=BeautifulSoup(data,'html.parser');intro=page.select_one('.event-page__intro')
+    if facts['dates'][0]!=facts['dates'][1]:raise ValueError('Multi-day event needs explicit course days')
+    cards=page.select('#races article.race-card');slots=[]
+    for card in cards:
+        title=text(card.select_one('.race-card__title'))
+        button=card.select_one('a.race-card__button--primary[href]')
+        code=re.search(r'[?&]race_id=(\d+)\b',button['href']) if button else None
+        km=kilometres(card)
+        if km is None:km=length(title)
+        if not code or km is None or not 0<km<=1000:continue
+        limits=text(card.select_one('.race-card__limits'))
+        who=audience(title,km,rules,regplace_max_age(limits,rules['season']))
+        if who=='unknown':continue
+        slots.append(dict(code='race:'+code[1],km=km,name=title,date=facts['dates'][0],audience=who))
+    url=route['url'];action=intro.select_one('.event-page__actions a.btn-cta[href]')
+    closes=deadline(text(intro.select_one('.event-page__registration-note')))
+    explicit={text_status(s) for s in intro.stripped_strings}-{None}
+    can_register=(action is not None and text(action).startswith('Зарегистрироваться')
+                  and action['href'] in (url+'/registration',url.removeprefix('https://reg.place')+'/registration')
+                  and any('race-card--available' in c.get('class',[]) for c in cards))
+    if can_register and not explicit and closes is not None and now<=closes:state='open'
+    elif len(explicit)==1 and not can_register:state=explicit.pop()
+    else:state='unknown'
+    description=text(intro.select_one('.event-page__lead'))
+    return dict(facts,provider='regplace',source_url=url,source_rank=1,regUrl=url,site=url,
+                kind=kind(facts['name'],'',description),slots=slots,state=state)
+
+
 def extract(data,route,rules,now=None):
     now=now or datetime.now(timezone.utc)
-    parser={'russiarunning':russiarunning,'racetime':racetime,'myrace':myrace,'ironstar':organizer,'zabeg':organizer,'probeg':probeg}.get(route['provider'])
+    parser={'russiarunning':russiarunning,'racetime':racetime,'myrace':myrace,'ironstar':organizer,'zabeg':organizer,'probeg':probeg,'regplace':regplace}.get(route['provider'])
     if parser is None:raise ValueError('Unsupported complete-card adapter')
     card=parser(data,route,rules,now)
     if not card['name'] or not card['place']:raise ValueError('Missing name or place')
