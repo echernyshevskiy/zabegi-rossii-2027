@@ -154,6 +154,17 @@ class SavedPages(unittest.TestCase):
                     self.assertEqual(c['source_rank'],2);self.assertEqual(c['dates'],['2027-02-23']*2)
                     self.assertIn(42.2,[s['km'] for s in c['slots']]);self.assertFalse(n.allowed(c,n.rules()))
 
+    def test_racetime_decimal_comma_k_suffix_and_named_half(self):
+        # 18.12.2026: «6,4 км» раньше читалось как «6» и «4 км», «15K» и «Полумарафон» терялись.
+        folder=Path(__file__).parent/'fixtures/new-races'
+        route=json.loads((folder/'racetime.route.json').read_text(encoding='utf-8'))
+        data=(folder/'racetime.source').read_bytes()
+        self.assertEqual([s['km'] for s in extract(data,route,n.rules(),NOW)['slots']],[6.4,9.6])
+        for listed,expected in [('15K, 7К, Детский забег',[15,7]),('11,5 км, Полумарафон',[11.5,21.1])]:
+            with self.subTest(listed=listed):
+                changed=data.replace('Дистанции: 3,2 км, 6,4 км, 9,6 км.'.encode(),f'Дистанции: {listed}.'.encode())
+                self.assertEqual([s['km'] for s in extract(changed,route,n.rules(),NOW)['slots']],expected)
+
     def test_myrace_own_activity_price_and_no_location_fallback(self):
         route=dict(provider='myrace',url='https://myrace.info/events/999',name='Снежный полумарафон',place='Москва')
         html=('<html><div class="event-header"><div class="heading-huge">Снежный полумарафон</div><a class="text-large">20 января 2027</a><span class="event-location">Москва</span></div>'
