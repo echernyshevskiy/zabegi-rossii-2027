@@ -2,11 +2,12 @@
 from copy import deepcopy
 from dataclasses import replace
 from datetime import datetime,timezone,date,timedelta
+from email.message import Message
 from functools import partial
 import json,unittest
 from pathlib import Path
-from unittest.mock import patch
-from pilot.check_sources import load_baselines,configured_sources,check_source
+from unittest.mock import MagicMock, patch
+from pilot.check_sources import load_baselines,configured_sources,check_source,fetch_remote,SourceError
 from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 from pilot.commercial import config,parse_rr_fresh,parse_myrace,parse_golden,rr_prices,matrix,price_fields
 from pilot import tier_monitor as health
@@ -167,6 +168,24 @@ class PublicFees(unittest.TestCase):
         with self.assertRaises(ValueError):matrix(BeautifulSoup(html.replace('2027-01-01','2026-12-31'),'html.parser'),b,{'10 км':1})
 
 class Krasmarafon(unittest.TestCase):
+    def test_public_catalogue_json_uses_tildas_response_content_type(self):
+        configured = next(s for s in configured_sources(B) if s.key == 'official-commerce-93')
+        source = replace(configured, parse=partial(configured.parse, today=NOW.date()))
+        page = (FIX / 'kras-93.html').read_bytes()
+        catalogue = (FIX / 'kras-93.json').read_bytes()
+        response = MagicMock(status=200)
+        response.headers = Message()
+        response.headers['Content-Type'] = 'text/html; charset=utf-8'
+        response.read.return_value = catalogue
+        opener = MagicMock()
+        opener.open.return_value.__enter__.return_value = response
+        companion = source.companion(page)
+        self.assertEqual(fetch_remote(companion, opener), catalogue)
+        with self.assertRaises(SourceError):
+            fetch_remote(replace(companion, extra_media_types=()), opener)
+        with patch('pilot.check_sources.fetch', side_effect=[page, b'<html>Unavailable</html>']):
+            self.assertEqual(check_source(source, baseline(93), None)['error_phase'], 'parse')
+
     def test_normal_category_prices_and_stock_for_current_events(self):
         expected = {
             93: {1: 990, 2: 2790}, 99: {2: 2890, 3: 3490, 4: 3990},
