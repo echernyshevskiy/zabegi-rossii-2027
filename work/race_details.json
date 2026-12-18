@@ -13281,23 +13281,6 @@
     "descriptionSource": "https://racetime.online/ti/ChristmasRace2027",
     "slots": [
       {
-        "km": 6.0,
-        "name": "6 км",
-        "date": "2027-01-07",
-        "id": 1,
-        "legacyKeys": [
-          [
-            6.0,
-            "6 км"
-          ]
-        ],
-        "sourceBinding": {
-          "source": "new-race-172",
-          "url": "https://racetime.online/ti/ChristmasRace2027",
-          "code": "distance:6.0"
-        }
-      },
-      {
         "id": 2,
         "km": 6.4,
         "name": "6,4 км",
@@ -13332,6 +13315,27 @@
         }
       }
     ],
+    "retiredSlots": [
+      {
+        "km": 6.0,
+        "name": "6 км",
+        "date": "2027-01-07",
+        "id": 1,
+        "legacyKeys": [
+          [
+            6.0,
+            "6 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-172",
+          "url": "https://racetime.online/ti/ChristmasRace2027",
+          "code": "distance:6.0"
+        },
+        "replacedBy": 2,
+        "reason": "Длина была прочитана с ошибкой: десятичная запятая разделила число. На странице регистрации опубликованы 6,4 и 9,6 км."
+      }
+    ],
     "state": "open",
     "regUrl": "https://racetime.online/ti/ChristmasRace2027",
     "addedOn": "2026-12-11",
@@ -13352,14 +13356,6 @@
       "on": "2026-12-11",
       "state": "open",
       "url": "https://racetime.online/ti/ChristmasRace2027"
-    },
-    "autopilotNotes": {
-      "missing:1": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 1,
-        "url": "https://racetime.online/ti/ChristmasRace2027"
-      }
     }
   },
   "Пельменный кубок · 3 этап": {
@@ -14134,23 +14130,6 @@
   "3-й Ростовский полумарафон-гандикап": {
     "slots": [
       {
-        "km": 5.0,
-        "name": "5 км",
-        "date": "2027-03-14",
-        "id": 1,
-        "legacyKeys": [
-          [
-            5.0,
-            "5 км"
-          ]
-        ],
-        "sourceBinding": {
-          "source": "new-race-178",
-          "url": "https://racetime.online/ti/PMgandicap2027",
-          "code": "distance:5.0"
-        }
-      },
-      {
         "id": 2,
         "km": 11.5,
         "name": "11,5 км",
@@ -14185,6 +14164,27 @@
         }
       }
     ],
+    "retiredSlots": [
+      {
+        "km": 5.0,
+        "name": "5 км",
+        "date": "2027-03-14",
+        "id": 1,
+        "legacyKeys": [
+          [
+            5.0,
+            "5 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-178",
+          "url": "https://racetime.online/ti/PMgandicap2027",
+          "code": "distance:5.0"
+        },
+        "replacedBy": 2,
+        "reason": "Длина была прочитана с ошибкой: десятичная запятая разделила число. На странице регистрации опубликованы 11,5 и 21,1 км."
+      }
+    ],
     "state": "open",
     "regUrl": "https://racetime.online/ti/PMgandicap2027",
     "addedOn": "2026-12-11",
@@ -14205,14 +14205,6 @@
       "on": "2026-12-11",
       "state": "open",
       "url": "https://racetime.online/ti/PMgandicap2027"
-    },
-    "autopilotNotes": {
-      "missing:1": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 1,
-        "url": "https://racetime.online/ti/PMgandicap2027"
-      }
     }
   },
   "Трейлфест «Южный слон»": {
