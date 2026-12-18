@@ -95,6 +95,20 @@ class OfficialPages(unittest.TestCase):
                      self.html.replace('10 апреля 2027','31 апреля 2027'),'<h1>Error 503</h1>']:
             with self.assertRaises(SourceError):self.parse(html)
 
+    def test_garden_ring_uses_open_team_tariff_and_exact_registration_button(self):
+        raw = json.loads(gzip.decompress((FIXTURES/'official-pages.json.gz').read_bytes()))['24']
+        base = next(r for r in load_baselines().values() if r['id'] == 24)
+        event = SOURCE_REGISTRY['official_events']['24']
+        fields = parse_page(raw, base, event=event, today='2026-12-18')
+        self.assertEqual({f['slot_id']: f['observed'] for f in fields if f['field'] == 'price_rub'},
+                         {1: 3500, 2: 30000})
+        self.assertEqual(next(f['observed'] for f in fields if f['field'] == 'registration'), 'open')
+
+        fields = parse_page(raw, base, event=event, today='2027-01-19')
+        self.assertEqual(next(f['observed'] for f in fields if f.get('slot_id') == 2), 35000)
+        fields = parse_page(raw.replace('/race/247/', '/race/999/'), base, event=event, today='2026-12-18')
+        self.assertEqual(next(f['decision'] for f in fields if f['field'] == 'registration'), 'review')
+
     def test_tariff_dates_are_not_event_dates(self):
         fields=self.parse(self.html+'<p>Цена до 20 апреля 2027, затем дороже с 21 апреля 2027</p>')
         self.assertEqual(fields[0]['observed'],self.base['dates'])
