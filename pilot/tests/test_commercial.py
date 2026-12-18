@@ -125,6 +125,20 @@ class PublicFees(unittest.TestCase):
         self.assertTrue(all(f['valid_through']=='2027-01-30' for f in prices(fields)))
         self.assertFalse(prices(parse_golden((FIX/'golden-67.source').read_bytes(),baseline(67),event=event(67),today=date(2027,2,1))))
 
+    def test_drift_prices_are_scoped_to_spring_individual_registration(self):
+        raw = (FIX / 'golden-68.html').read_bytes()
+        fields = parse_golden(raw, baseline(68), event=event(68), today=date(2026, 12, 18))
+        self.assertEqual({f['slot_id']: f['observed'] for f in prices(fields)}, {3: 5500, 4: 15000})
+        without_team_amount = parse_golden(raw.replace('15 000 рублей за команду'.encode(), b''),
+                                          baseline(68), event=event(68), today=date(2026, 12, 18))
+        self.assertEqual({f['slot_id']: f['observed'] for f in prices(without_team_amount)}, {3: 5500})
+        self.assertEqual(next(f['decision'] for f in fields if f['field'] == 'registration'), 'review')
+        expired = parse_golden(raw, baseline(68), event=event(68), today=date(2027, 2, 15))
+        self.assertFalse(prices(expired))
+        with self.assertRaises(ValueError):
+            parse_golden(raw.replace(b'20.03.2027', b'20.03.2026'), baseline(68),
+                         event=event(68), today=date(2026, 12, 18))
+
     def test_golden_distinguishes_unpublished_offer_missing_block_and_soldout(self):
         from pilot.check_sources import SOURCE_REGISTRY
         from pilot.official_pages import parse_page
