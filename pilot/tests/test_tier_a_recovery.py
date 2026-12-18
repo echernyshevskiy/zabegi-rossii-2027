@@ -176,8 +176,19 @@ class FreshnessEvidence(TestCase):
 
     def test_gaps_retain_unmonitored_and_missing_adult_catalogue_cases(self):
         state=health.update({},B,now=NOW)
-        # Старт 21 — без взрослых дистанций и без разборщика цен (ROSA RUN №150 получил разборщик IRONSTAR).
         unknown=next(g for g in state['gaps'] if g['race_id']==21)
-        self.assertFalse(unknown['adult_ids']);self.assertFalse(unknown['price_reader'])
+        self.assertFalse(unknown['adult_ids']);self.assertTrue(unknown['price_reader'])
+        hard=next(g for g in state['gaps'] if g['race_id']==20)
+        self.assertFalse(hard['price_reader'])
         text=health.render(state);self.assertIn('Нет точного состава взрослых дистанций',text)
         self.assertEqual(state['fresh_prices_and_registration'],0)
+
+    def test_unpublished_runc_prices_do_not_confirm_tier_coverage(self):
+        report = dict(input='live', sources=[dict(
+            source='runningcommunity-page-31', race=commercial_tests.NAMES[31], url='https://runc.run/',
+            checked_at=NOW.isoformat(), fields=[
+                dict(field='price_rub', decision='review', not_published=True)])])
+        state = health.update(report, B, now=NOW)
+        self.assertEqual(state['fresh_prices_and_registration'], 0)
+        self.assertFalse(state['alerts'])
+        self.assertIn('Цены ещё не опубликованы', health.render(state))

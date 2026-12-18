@@ -75,12 +75,13 @@ def update(report,baselines,previous=None,*,now=None):
     from pilot.check_sources import configured_sources
     from pilot.autopilot import source_rank
     from pilot.check_sources import SOURCE_REGISTRY
+    from pilot.race_additions import profiles
     now=now or datetime.now(timezone.utc);state=deepcopy(previous or dict(version=1,sources={},races={}))
     if state.get('version')!=1 or not isinstance(state.get('sources'),dict) or not isinstance(state.get('races'),dict):raise ValueError('Invalid tier source journal')
     from pilot.check_sources import MOSCOW
     today=now.astimezone(MOSCOW).date().isoformat()
     tiers=tier_ids(baselines);definitions={s.key:s for s in configured_sources(baselines)};alerts=[]
-    valid_prices={};valid_status={};attempted=set(report.get('attempted_sources',[]))
+    valid_prices={};valid_status={};pending_runc_prices=set();attempted=set(report.get('attempted_sources',[]))
     for result in report.get('sources',[]) if report.get('input')=='live' else []:
         name=result.get('race');source=definitions.get(result.get('source'))
         if name in baselines:
@@ -125,6 +126,11 @@ def update(report,baselines,previous=None,*,now=None):
             entry['error']=str(result.get('error') or result.get('primary_error') or missing_note or 'Не прочитаны поддерживаемые поля')[:240]
         else:
             entry['last_success']=checked.isoformat();entry.pop('failure_since',None);entry.pop('error',None)
+            price_fields = [f for f in supported if f['field'] == 'price_rub']
+            if source.key.startswith('runningcommunity-page-') and price_fields and all(
+                f.get('not_published') for f in price_fields
+            ):
+                pending_runc_prices.add(name)
             for f in usable:
                 if f['field']=='registration' and f['observed'] in ('open','closed','soldout','planned'):
                     valid_status[name]=max(valid_status.get(name,checked),checked)
@@ -146,14 +152,20 @@ def update(report,baselines,previous=None,*,now=None):
     alerts=list({(a['race_id'],a['url']):a for a in sorted(alerts,key=lambda a:a['hours'])}.values())
     fresh=sum(all(e.get(k) and timedelta()<=now-timestamp(e[k])<=timedelta(days=3) for k in ('prices_checked_at','registration_checked_at')) for rid,e in state['races'].items() if int(rid) in tiers)
     gaps=[]
+    page_profiles = profiles()
     for name,race in baselines.items():
         if race['id'] not in tiers:continue
         entry=state['races'][str(race['id'])]
         missing=[k for k in ('prices_checked_at','registration_checked_at') if not entry.get(k) or not timedelta()<=now-timestamp(entry[k])<=timedelta(days=3)]
         if not missing:continue
         readers=[s for s in definitions.values() if s.race==name]
+        profile_key = str(race['id'])
+        page_profile = (page_profiles.get(profile_key, {}).get('provider') == 'reviewed_pages'
+                        and any(s.key == 'announcement-' + profile_key for s in readers))
         adult=sorted(s['id'] for s in race['slots'] if s.get('audience')!='kids')
         gaps.append(dict(race_id=race['id'],race=name,missing=missing,adult_ids=adult,
+                         page_profile=page_profile,
+                         prices_unpublished=name in pending_runc_prices and name not in valid_prices,
                          price_reader=any('price_rub' in s.checks for s in readers),
                          registration_reader=any('registration' in s.checks for s in readers),
                          missing_price_ids=sorted(set(adult)-set(valid_prices.get(name,{})))))
@@ -172,10 +184,16 @@ def render(state):
             fields=', '.join('цены' if k=='prices_checked_at' else 'регистрация' for k in gap['missing'])
             reasons=[]
             if not gap['adult_ids']:reasons.append('Нет точного состава взрослых дистанций')
-            if not gap['price_reader']:reasons.append('Нет читателя цен')
-            if not gap['registration_reader']:reasons.append('Нет читателя регистрации')
-            if gap['price_reader'] and 'prices_checked_at' in gap['missing'] and gap['missing_price_ids']:
-                reasons.append('Не подтверждены цены ID '+', '.join(map(str,gap['missing_price_ids'])))
+            if gap.get('page_profile'):
+                reasons.append('Сверяется по профилю')
+            else:
+                if not gap['price_reader']:reasons.append('Нет читателя цен')
+                if not gap['registration_reader']:reasons.append('Нет читателя регистрации')
+                if 'prices_checked_at' in gap['missing']:
+                    if gap.get('prices_unpublished'):
+                        reasons.append('Цены ещё не опубликованы')
+                    elif gap['price_reader'] and gap['missing_price_ids']:
+                        reasons.append('Не подтверждены цены ID '+', '.join(map(str,gap['missing_price_ids'])))
             if not reasons:reasons.append('Нет свежего однозначного подтверждения источника')
             lines.append('| '+table_cell(gap['race'])+' | '+fields+' | '+table_cell('; '.join(reasons))+' |')
     return '\n'.join(lines)+'\n'
