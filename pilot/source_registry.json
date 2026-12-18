@@ -1333,6 +1333,24 @@
       "code": "zabeg2027_1502026"
     }
   },
+  "heroleague_formats": {
+    "28": {
+      "city_code": "zabeg2027_463828_2205",
+      "event_code": "zabeg2027",
+      "city": "Зеленоградск"
+    },
+    "88": {
+      "city_code": "doroga2027",
+      "event_code": "doroga2027",
+      "city": "Всеволожск",
+      "bindings": {
+        "doroga2027_1": {"id": 1, "metres": 1000, "km": 1, "title": "1 км"},
+        "doroga2027_5": {"id": 2, "metres": 5000, "km": 5, "title": "5 км"},
+        "doroga2027_10": {"id": 3, "metres": 10000, "km": 10, "title": "10 км"},
+        "doroga2027_422": {"id": 4, "metres": 42195, "km": 42.2, "title": "42,2 км"}
+      }
+    }
+  },
   "platform_events": {
     "3": {
       "code": "ICE2027"

@@ -204,3 +204,79 @@ def parse_hero_city(data,baseline,*,event):
     # hide_start_time is respected. Registration dates alone do not prove that
     # a particular running format is on sale or still has slots.
     return [make_field('date_range',[day.isoformat()]*2,baseline['dates'],'Дата события в публичном API Лиги Героев')]
+
+
+def parse_hero_formats(data, baseline, *, event, now=None):
+    from pilot.check_sources import SourceError
+
+    try:
+        return hero_format_fields(json.loads(data), baseline, event, now)
+    except (KeyError, TypeError, AttributeError) as error:
+        raise SourceError('Hero League format schema changed') from error
+
+
+def hero_format_fields(payload, baseline, event, now):
+    from pilot.check_sources import MOSCOW, SourceError, make_field, unavailable_field
+    from pilot.commercial import course, price_fields
+    from pilot.registration_status import aggregate, window
+
+    city = payload['city']
+    code = event['city_code']
+    day = datetime.fromisoformat(city['start_time']).date().isoformat()
+    if (city['public_id'] != code or city['event_public_id'] != event['event_code']
+            or city['city']['name_ru'] != event['city'] or city.get('public') is not True
+            or city.get('external_url') or [day, day] != baseline['dates'] or not day.startswith('2027-')):
+        raise SourceError('Hero League format event identity changed')
+    now = now or datetime.now(MOSCOW)
+    today = now.astimezone(MOSCOW).date()
+    first, last = (datetime.fromisoformat(city[k]).date() for k in
+                   ('registration_open', 'registration_close'))
+    rows = payload['values']
+    codes = [row['public_id'] for row in rows]
+    if len(set(codes)) != len(codes) or not first <= last <= datetime.fromisoformat(day).date():
+        raise SourceError('Hero League format codes or registration window are inconsistent')
+    timing = window(city['registration_open'], city['registration_close'], now)
+    observations, states = [], []
+    for row in rows:
+        if (row['event_city']['public_id'] != code or row['event_public_id'] != event['event_code']
+                or datetime.fromisoformat(row['start_time']).date().isoformat() != day):
+            raise SourceError('Hero League format belongs to a different event')
+        distances = row['distances']
+        if (row.get('enabled') is not True or row.get('hidden') is not False or len(distances) != 1
+                or distances[0]['sport']['name'] != 'Бег'):
+            continue
+        metres = distances[0]['distance']
+        if type(metres) is not int or metres <= 0:
+            raise SourceError('Hero League running distance is malformed')
+        format_timing = window(row.get('registration_open') or city['registration_open'],
+                               row.get('registration_close') or city['registration_close'], now)
+        remaining = row.get('tickets_left', {}).get('athlete')
+        state = next((v for v in ('closed', 'planned') if v in (timing, format_timing)), None)
+        if (timing == format_timing == 'active' and row.get('registration') is True
+                and type(remaining) is int and remaining >= 0):
+            state = 'open' if remaining else 'soldout'
+        states.append(dict(code=row['public_id'], state=state))
+        rule = event.get('bindings', {}).get(row['public_id'])
+        if state != 'open' or not rule or rule['metres'] != metres or rule['title'] != row['title']:
+            continue
+        slot = course(row['title'], rule['km'], baseline, sid=rule['id'])
+        price = row.get('price')
+        if (slot and row.get('currency', 'RUB') == 'RUB' and type(price) in (float, int)
+                and 0 <= price <= 100_000_000 and float(price).is_integer()
+                and any(price == tariff.get('price') for tariff in row.get('prices', []))):
+            observations.append((slot, int(price), {}))
+    state = aggregate(states)
+    status = (dict(make_field('registration', state, baseline.get('state'),
+                              'Публичные форматы Лиги Героев: разрешение продажи и остаток слотов'),
+                   explicit=True) if state else
+              unavailable_field('registration', 'Действующие слоты Лиги Героев не подтверждены'))
+    if not event.get('bindings'):
+        return [status]
+    if observations:
+        fees = price_fields(observations, baseline, today=today,
+                            proof='Текущий публичный тариф Лиги Героев для точного кода бегового формата')
+    elif timing == 'planned' and all(row.get('price') is None for row in rows):
+        fees = [dict(unavailable_field('price_rub', 'Тарифы ещё не опубликованы'), not_published=True)]
+    else:
+        fees = [unavailable_field('price_rub', 'Нет однозначных тарифов для связанных беговых форматов')]
+    return [status, *fees]
