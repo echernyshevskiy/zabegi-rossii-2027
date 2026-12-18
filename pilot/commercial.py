@@ -166,19 +166,20 @@ def parse_rr_api(data,baseline,*,event,companion,now=None):
     if any(type(p.get('PriceRuleType')) is not int or p['PriceRuleType'] not in range(8) for p in prices):raise ValueError('Public price rule schema changed')
     by_id={p['RaceId']:p for p in prices};by_code={r['code']:r for r in metadata['races']}
     canonical = route(f"https://reg.russiarunning.com/event/{event['code']}")
-    admitted_source = f"new-race-{baseline.get('id')}"
-    admitted_ids = {}
-    if canonical and any(s.get('sourceBinding', {}).get('source') == admitted_source
-                         and s['sourceBinding'].get('url') == canonical['url'] for s in baseline['slots']):
-        # Both readers fetch the same event metadata. Reuse the admission binding
-        # only for the original ticket code, with its current distance identity checked.
-        admitted = bind_inventory(inventories[0], dict(
-            baseline, _binding_source=admitted_source, _binding_url=canonical['url']),
-            admitted=True)['observed']
-        for record in admitted:
-            slot = slot_by_id(baseline, record.get('catalog_id'))
-            if slot and slot.get('sourceBinding', {}).get('code') == record['code']:
-                admitted_ids[record['code']] = slot['id']
+    bound_ids = defaultdict(set)
+    if canonical:
+        # Both readers fetch the same event metadata. An exact source binding
+        # still identifies the ticket when the API has no adult/child label.
+        source_names = {f"new-race-{baseline.get('id')}", f"russiarunning-commerce-{baseline.get('id')}"}
+        bindings = [s.get('sourceBinding', {}) for s in baseline['slots']]
+        for source in {b['source'] for b in bindings if b.get('source') in source_names
+                       and b.get('url') == canonical['url']}:
+            bound = bind_inventory(inventories[0], dict(
+                baseline, _binding_source=source, _binding_url=canonical['url']), admitted=True)['observed']
+            for record in bound:
+                slot = slot_by_id(baseline, record.get('catalog_id'))
+                if slot and slot.get('sourceBinding') == dict(source=source, url=canonical['url'], code=record['code']):
+                    bound_ids[record['code']].add(slot['id'])
     observations=[]
     def amount(value):
         if type(value) not in (float,int) or not 0<=value<=100_000_000 or not float(value).is_integer():raise ValueError('Unsupported ruble amount')
@@ -189,8 +190,11 @@ def parse_rr_api(data,baseline,*,event,companion,now=None):
         if row is None or KITS.search(row['name']) or row.get('isVirtualRace') is True or row.get('disableRegistration') is True:continue
         price=by_id.get(row['id'])
         if price is None:continue
+        ids = bound_ids[record['code']]
+        if len(ids) > 1 or (ids and record.get('catalog_id') not in (None, *ids)):
+            continue
         slot=course(record['name'],record['km'],baseline,
-                    sid=record.get('catalog_id') or admitted_ids.get(record['code']))
+                    sid=record.get('catalog_id') or next(iter(ids),None))
         if slot is None:continue
         if re.search(r'командн|эстафет|\bteam\b|\brelay\b',row['name'],re.I) and not is_relay_course(slot):continue
         # Personal discounts, user-dependent and arbitrary cart rules are not an anonymous public tariff.

@@ -36,6 +36,13 @@ class PublicFees(unittest.TestCase):
         self.assertEqual({f['slot_id']: f['observed'] for f in prices(result['fields'])},
                          {1: 850, 2: 850, 3: 850})
 
+        own_binding = deepcopy(baseline(198))
+        own_binding['slots'][0]['sourceBinding']['source'] = source.key
+        with patch('pilot.check_sources.fetch', side_effect=[data(198), receipt(198)]):
+            result = check_source(source, own_binding, None)
+        self.assertEqual({f['slot_id']: f['observed'] for f in prices(result['fields'])},
+                         {1: 850, 2: 850, 3: 850})
+
         changed = deepcopy(baseline(198))
         changed['slots'][0]['sourceBinding']['url'] = source.url.replace('ARBATSKIYMARAFON2027', 'OTHER')
         changed['slots'][1]['name'] = 'Другая дистанция той же длины'
