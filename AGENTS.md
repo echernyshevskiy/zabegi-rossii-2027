@@ -127,7 +127,7 @@
   Эстафета по Садовому кольцу (№24, индивидуальный зачёт).
 
 **Задачи от владельца:** состав карточки — `reviews/card-completeness-task-2026-12-14.md`;
-описания — `reviews/race-descriptions-task-2026-12-15.md`; тревоги источников —
+описания — `reviews/race-descriptions-task-2026-12-15.md`, новых стартов — `reviews/new-race-descriptions-task-2026-12-19.md`; тревоги источников —
 `reviews/source-alerts-task-2026-12-16.md`; цены без читателя — `reviews/price-coverage-task-2026-12-18.md`.
 
 Задачи «Источник недоступен» закрываются после двух полных плановых проверок подряд,
