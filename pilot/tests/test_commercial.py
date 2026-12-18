@@ -228,3 +228,23 @@ class TopListPublicFees(unittest.TestCase):
         with self.assertRaises(ValueError):source.parse(raw.replace(b'2027-04-11',b'2026-04-11'),b)
 
 if __name__=='__main__':unittest.main()
+
+
+class GromRegistration(unittest.TestCase):
+    def test_grom_free_race_checks_only_event_registration(self):
+        from pilot.commercial import parse_grom
+        raw = (FIX / 'grom-1.html').read_text(encoding='utf-8')
+        source = next(s for s in configured_sources(B) if s.key == 'official-commerce-1')
+        self.assertEqual(source.checks, ('registration',))
+        fields = parse_grom(raw, baseline(1), event=event(1), today=date(2026, 12, 18))
+        self.assertEqual([(f['field'], f['observed'], f['explicit']) for f in fields],
+                         [('registration', 'open', True)])
+        for page, day in [(raw.replace('/240-', '/241-'), date(2026, 12, 18)),
+                          (raw.replace('registration-active', 'registration-disabled'), date(2026, 12, 18)),
+                          (raw, date(2026, 12, 28))]:
+            with self.subTest(day=day):
+                fields = parse_grom(page, baseline(1), event=event(1), today=day)
+                self.assertEqual(fields[0]['decision'], 'review')
+        with self.assertRaises(ValueError):
+            parse_grom(raw.replace('01 января 2027', '01 января 2026'), baseline(1),
+                       event=event(1), today=date(2026, 12, 18))

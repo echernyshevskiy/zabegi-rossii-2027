@@ -274,6 +274,31 @@ def parse_limetime(data,baseline,*,event):
     return fields
 
 
+def parse_grom(data, baseline, *, event, today=None):
+    from pilot.check_sources import MOSCOW, displayed, extract_date, make_field, unavailable_field
+
+    page = BeautifulSoup(data, 'html.parser')
+    title = text(page.select_one('.competitions__title'))
+    if title != event['title']:
+        raise ValueError('Grom event identity changed')
+    dates = extract_date(text(page.select_one('.competitions__date')), expected_year=2027)
+    if dates != baseline['dates']:
+        raise ValueError('Grom event date differs from the catalogue')
+    deadline = text(page.select_one('.information-modal__registration-date'))
+    match = re.fullmatch(r'до (\d{1,2} [а-яё]+ 2026) года', deadline, re.I)
+    if not match:
+        return [unavailable_field('registration', 'Срок подачи заявок Grom отсутствует или неоднозначен')]
+    end, _ = extract_date(match[1], expected_year=2026)
+    today = today or datetime.now(MOSCOW).date()
+    active = {a.get('href') for a in page.select('a[data-button-registration="registration-active"]')
+              if displayed(a) and a.get('aria-disabled') != 'true' and text(a) == 'Регистрация'}
+    if today.isoformat() >= end or active != {event['registration_url']}:
+        return [unavailable_field('registration', 'Действующая форма регистрации Grom не подтверждена')]
+    return [dict(make_field('registration', 'open', baseline.get('state'),
+                           'Действующая форма регистрации Grom и опубликованный срок подачи заявок'),
+                 explicit=True)]
+
+
 def parse_toplist_public(data,baseline,*,event):
     from pilot.check_sources import parse_toplist,unavailable_field
     fields=parse_toplist(data,baseline,url=event['url'])
@@ -331,6 +356,9 @@ def definitions(baselines):
             result.append(Source(key_name,names[rid],event['url'],'text/html',partial(parse_toplist_public,event=event),('price_rub','registration','course_inventory'),timeout=25,connect_timeout=10))
         elif provider=='limetime':
             result.append(Source(key_name,names[rid],event['url'],'text/html',partial(parse_limetime,event=event),('price_rub','registration')+(('date_range',) if baselines[names[rid]]['dates'][0]==baselines[names[rid]]['dates'][1] else ()),timeout=25,connect_timeout=10))
+        elif provider=='grom':
+            result.append(Source(key_name,names[rid],event['url'],'text/html',
+                                 partial(parse_grom,event=event),('registration',),timeout=25,connect_timeout=10))
         elif provider=='ironstar':
             from pilot.ironstar_prices import parse as parse_ironstar
             result.append(Source(key_name,names[rid],event['url'],'text/html',partial(parse_ironstar,event=event),('price_rub','registration','date_range'),timeout=30,connect_timeout=10))
