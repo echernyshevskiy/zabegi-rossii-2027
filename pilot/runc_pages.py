@@ -123,6 +123,7 @@ def parse(data, baseline, *, companion, titles, occurrence=None, registration=Tr
     if companion is None:
         badge = visible_text(card.select_one('.marathon-tiles-item__badge')) or 'Страницы забега ещё нет'
         return [make_field('registration_signal', badge, None, badge),
+                dict(unavailable_field('price_rub', 'Страница забега ещё не опубликована'), not_published=True),
                 make_field('regulation_links', [], None, 'Страницы забега ещё нет')]
     page = BeautifulSoup(companion, 'html.parser')
     title = f" {race_name_key(visible_text(page.select_one('h1')))} "
@@ -135,6 +136,7 @@ def parse(data, baseline, *, companion, titles, occurrence=None, registration=Tr
                        'Положение на странице забега')
     if dates['observed'] != community_dates(card):
         return [unavailable_field('registration', 'Дата на странице забега расходится с календарём Бегового сообщества'),
+                unavailable_field('price_rub', 'Дата на странице забега расходится с календарём Бегового сообщества'),
                 links]
     result = [f for f in fields if f['field'] not in ('date_range', 'regulation_links')
               and (registration or f['field'] != 'registration')]
@@ -143,6 +145,9 @@ def parse(data, baseline, *, companion, titles, occurrence=None, registration=Tr
             field['explicit'] = True
     result += [unavailable_field('price_rub', f'Цена для «{label}»: такой дистанции нет в каталоге', label)
                for label in unknown]
+    if not event['prices'] and not unknown:
+        result.append(dict(unavailable_field('price_rub', 'На странице забега нет блока стоимости'),
+                           not_published=True))
     return result + [links]
 
 
@@ -161,7 +166,7 @@ def definitions(baselines):
 
         def source(key, parse_rule, companion, name=name):
             return Source(key, name, COMMUNITY_URL, 'text/html', partial(parse, **parse_rule),
-                          ('registration',), timeout=30, connect_timeout=15, companion=companion)
+                          ('registration', 'price_rub'), timeout=30, connect_timeout=15, companion=companion)
 
         def page(key, companion=None):
             return lambda url: Source(key, name, url, 'text/html', None, (), timeout=30,
@@ -173,5 +178,5 @@ def definitions(baselines):
         if dates[0] != dates[1]:
             second = follow(page(key + '-day2-event'), other_day_link)
             yield Source(key + '-day2', name, COMMUNITY_URL, 'text/html',
-                         partial(parse, registration=False, **rule), (), timeout=30,
+                         partial(parse, registration=False, **rule), ('price_rub',), timeout=30,
                          connect_timeout=15, companion=follow(page(key + '-event', second), find))

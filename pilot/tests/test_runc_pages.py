@@ -33,7 +33,9 @@ class RuncPagesTests(unittest.TestCase):
     def test_soon_is_a_signal_and_never_a_question(self):
         self.assertIsNone(event_link(CALENDAR, **APRIL))
         rows = parse(CALENDAR, half(), companion=None, **APRIL)
-        self.assertEqual([(r['field'], r['observed']) for r in rows],
+        price = next(r for r in rows if r['field'] == 'price_rub')
+        self.assertTrue(price['not_published'])
+        self.assertEqual([(r['field'], r['observed']) for r in rows if r is not price],
                          [('registration_signal', 'Скоро'), ('regulation_links', [])])
 
     def test_published_event_is_found_by_its_calendar_panel(self):
@@ -85,12 +87,20 @@ class RuncPagesTests(unittest.TestCase):
                          ('review', 'review'))
         moved = read(PAGE.replace('17 апреля - 18 апреля 2027', '24 апреля - 25 апреля 2027'))
         self.assertEqual(moved['registration']['decision'], 'review')
-        self.assertNotIn('price_rub', moved)
+        self.assertEqual(moved['price_rub']['decision'], 'review')
+        self.assertNotIn('not_published', moved['price_rub'])
         with self.assertRaises(SourceError):
             read(PAGE.replace('Московский полумарафон 21,1 км', 'Ночной забег'))
         with self.assertRaises(SourceError):
             read(PAGE.replace('17 апреля - 18 апреля 2027', '25 апреля - 26 апреля 2026')
                  .replace('Московский полумарафон 21,1 км', ''))
+
+    def test_absent_price_block_differs_from_unreadable_price(self):
+        absent = read(PAGE.replace('>Стоимость<', '>Информация<'))['price_rub']
+        self.assertTrue(absent['not_published'])
+        malformed = read(PAGE.replace('4500 рублей', 'по запросу'))['price_rub']
+        self.assertEqual(malformed['decision'], 'review')
+        self.assertNotIn('not_published', malformed)
 
     def test_relay_and_rounded_marathon_lengths(self):
         base = half(slots=[dict(id=1, km=42), dict(id=2, km=10, name='Эстафета', disciplineCode='run-relay'),
@@ -123,15 +133,19 @@ class RuncPagesTests(unittest.TestCase):
             pages['https://moscowhalf.runc.run/'] = PAGE
             alone = check_source(source, half(), None)
             self.assertNotIn('companion_url', alone)
-            self.assertEqual([f['field'] for f in alone['fields']], ['registration_signal', 'regulation_links'])
+            self.assertEqual([f['field'] for f in alone['fields']],
+                             ['registration_signal', 'price_rub', 'regulation_links'])
+            self.assertTrue(next(f for f in alone['fields'] if f['field'] == 'price_rub')['not_published'])
 
     def test_every_community_race_without_a_manual_entry_is_connected(self):
         races = load_baselines()
-        keys = {s.key for s in configured_sources(races) if s.key.startswith('runningcommunity-page-')}
+        sources = {s.key: s for s in configured_sources(races) if s.key.startswith('runningcommunity-page-')}
         manual = {key.split('-')[0] for key in SOURCE_REGISTRY['official_events']}
         for race_id in SOURCE_REGISTRY['community_events']:
-            self.assertEqual(f'runningcommunity-page-{race_id}' in keys, race_id not in manual, race_id)
-        self.assertLessEqual({'runningcommunity-page-59', 'runningcommunity-page-59-day2'}, keys)
+            self.assertEqual(f'runningcommunity-page-{race_id}' in sources, race_id not in manual, race_id)
+        self.assertLessEqual({'runningcommunity-page-59', 'runningcommunity-page-59-day2'}, sources.keys())
+        for source in sources.values():
+            self.assertIn('price_rub', source.checks)
         self.assertEqual(source_rank('runningcommunity-page-40', 'https://runc.run/', SOURCE_REGISTRY), 1)
         self.assertEqual(role_rank('price_rub', 'runningcommunity-page-40'), 2)
 
