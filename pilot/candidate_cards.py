@@ -73,13 +73,16 @@ def racetime(data,route,rules,now):
     if facts['dates'][0]!=facts['dates'][1]:raise ValueError('Multi-day event needs explicit course days')
     meta=page.select_one('meta[name="description"]');text=meta.get('content','') if meta else ''
     match=re.search(r'Дистанции:\s*(.*?)(?:\.\s*Регистрац|Регистрац|$)',text,re.I)
-    labels=re.split(r'[,;]|\s+и\s+',match[1]) if match else []
+    # «21,1 км» — десятичная запятая, не разделитель (18.12.2026).
+    labels=[clean(x) for x in re.split(r';|,(?!\d)|\s+и\s+',match[1])] if match else []
     rows=[]
     # An explicit ticket row supplies its own label and amount; aggregate minimum prices do not.
     for node in page.select('[data-distance], .distance-card, .race-distance, .ticket-card'):
         label=clean(node.get('data-distance') or node.get_text(' ',strip=True));km=length(label)
         if km is not None:rows.append((label,km,node))
-    if not rows:rows=[(clean(label),length(label),None) for label in labels if length(label) is not None]
+    # «15K», «7К» у Racetime — километры (18.12.2026).
+    def racetime_length(label):return length(re.sub(r'(?<![\d.,])(\d+(?:[.,]\d+)?)\s*[KК]\b',r'\1 км',label))
+    if not rows:rows=[(clean(label),racetime_length(label),None) for label in labels if racetime_length(label) is not None]
     slots=[];seen=set()
     for label,km,node in rows:
         if km in seen:continue
