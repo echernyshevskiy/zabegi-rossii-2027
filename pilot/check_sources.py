@@ -1609,7 +1609,7 @@ def official_race(key):
 
 def configured_sources(baselines):
     from pilot.calendar_discovery import parse as parse_calendar
-    from pilot.official_pages import parse_page, parse_hero_city
+    from pilot.official_pages import parse_page, parse_hero_city, parse_hero_formats
     from pilot.document_links import parse_document_page
     names = {race['id']: name for name, race in baselines.items()}
     russiarunning = (
@@ -1694,6 +1694,13 @@ def configured_sources(baselines):
                partial(parse_hero_city,event=event),('date_range',))
         for key,event in SOURCE_REGISTRY.get('hero_api_events',{}).items() if int(key) in names
     )
+    hero_formats = (
+        Source(f'heroleague-formats-{key}', names[int(key)],
+               f"https://heroleague.ru/api/event_format/event/{event['city_code']}", 'application/json',
+               partial(parse_hero_formats, event=event),
+               ('registration',) + (('price_rub',) if event.get('bindings') else ()))
+        for key, event in SOURCE_REGISTRY.get('heroleague_formats', {}).items() if int(key) in names
+    )
     document_pages=(
         Source(f'document-page-{key}',names[int(key)],event['url'],'text/html',
                partial(parse_document_page,event=event),('regulation_links',),timeout=40,connect_timeout=15)
@@ -1708,7 +1715,7 @@ def configured_sources(baselines):
                         partial(parse_calendar, key=key), (), timeout=60, connect_timeout=15)
                  for key, url in CALENDAR_URLS.items())
     return (*SOURCES, *calendars, *russiarunning, *regulations, *page_sources(names), *myrace, *community, *hero_cities, *tariffs, *programmes,
-            *api_programmes, *toplist, *hard_calendar, *watches, *official, *hero_api, *document_pages,
+            *api_programmes, *toplist, *hard_calendar, *watches, *official, *hero_api, *hero_formats, *document_pages,
             *announcement_definitions(baselines),*new_definitions(baselines),*commercial_definitions(baselines),
             *regplace_definitions(baselines),*runc_definitions(baselines))
 

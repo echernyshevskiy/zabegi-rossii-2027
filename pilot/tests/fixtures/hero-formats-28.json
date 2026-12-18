@@ -1,0 +1,247 @@
+{
+  "city": {
+    "public_id": "zabeg2027_463828_2205",
+    "event_public_id": "zabeg2027",
+    "start_time": "2027-05-22T08:00:00",
+    "registration_open": "2026-10-22T15:06:15.723000",
+    "registration_close": "2027-05-21T08:00:00",
+    "public": true,
+    "city": {
+      "name_ru": "Зеленоградск"
+    }
+  },
+  "values": [
+    {
+      "public_id": "zabeg2027_463828_2205_1",
+      "event_city": {
+        "public_id": "zabeg2027_463828_2205"
+      },
+      "event_public_id": "zabeg2027",
+      "start_time": "2027-05-22T08:00:00",
+      "title": "1 км",
+      "distances": [
+        {
+          "sport": {
+            "name": "Бег",
+            "public_id": "726d7f083543b1e9a00b3d0c24614ec4ad3ceb55"
+          },
+          "distance": 1000
+        }
+      ],
+      "registration": true,
+      "enabled": true,
+      "hidden": false,
+      "registration_open": "2026-10-22T15:06:15.738000",
+      "tickets_left": {
+        "athlete": 228,
+        "marketing": 10,
+        "pr": 4
+      },
+      "price": 1744.0,
+      "prices": [
+        {
+          "price": 1188.0,
+          "tickets_count": 0
+        },
+        {
+          "price": 1307.0,
+          "tickets_count": 10
+        },
+        {
+          "price": 1626.0,
+          "tickets_count": 34
+        },
+        {
+          "price": 1744.0,
+          "tickets_count": 58
+        },
+        {
+          "price": 1863.0,
+          "tickets_count": 82
+        },
+        {
+          "price": 1982.0,
+          "tickets_count": 106
+        },
+        {
+          "price": 2101.0,
+          "tickets_count": 130
+        }
+      ]
+    },
+    {
+      "public_id": "zabeg2027_463828_2205_5",
+      "event_city": {
+        "public_id": "zabeg2027_463828_2205"
+      },
+      "event_public_id": "zabeg2027",
+      "start_time": "2027-05-22T08:00:00",
+      "title": "ПСБ 5 км",
+      "distances": [
+        {
+          "distance": 5000,
+          "sport": {
+            "name": "Бег",
+            "public_id": "726d7f083543b1e9a00b3d0c24614ec4ad3ceb55"
+          }
+        }
+      ],
+      "registration": true,
+      "enabled": true,
+      "hidden": false,
+      "registration_open": "2026-10-22T15:06:15.753000",
+      "tickets_left": {
+        "athlete": 371,
+        "marketing": 20,
+        "pr": 10
+      },
+      "price": 2228.0,
+      "prices": [
+        {
+          "price": 1560.0,
+          "tickets_count": 0
+        },
+        {
+          "price": 1716.0,
+          "tickets_count": 12
+        },
+        {
+          "price": 2072.0,
+          "tickets_count": 42
+        },
+        {
+          "price": 2228.0,
+          "tickets_count": 72
+        },
+        {
+          "price": 2384.0,
+          "tickets_count": 102
+        },
+        {
+          "price": 2540.0,
+          "tickets_count": 132
+        },
+        {
+          "price": 2696.0,
+          "tickets_count": 162
+        }
+      ]
+    },
+    {
+      "public_id": "zabeg2027_463828_2205_10",
+      "event_city": {
+        "public_id": "zabeg2027_463828_2205"
+      },
+      "event_public_id": "zabeg2027",
+      "start_time": "2027-05-22T08:00:00",
+      "title": "10 км",
+      "distances": [
+        {
+          "distance": 10000,
+          "sport": {
+            "name": "Бег",
+            "public_id": "726d7f083543b1e9a00b3d0c24614ec4ad3ceb55"
+          }
+        }
+      ],
+      "registration": true,
+      "enabled": true,
+      "hidden": false,
+      "registration_open": "2026-10-22T15:06:15.758000",
+      "tickets_left": {
+        "athlete": 393,
+        "marketing": 19,
+        "pr": 10
+      },
+      "price": 2888.0,
+      "prices": [
+        {
+          "price": 1920.0,
+          "tickets_count": 0
+        },
+        {
+          "price": 2112.0,
+          "tickets_count": 12
+        },
+        {
+          "price": 2304.0,
+          "tickets_count": 41
+        },
+        {
+          "price": 2696.0,
+          "tickets_count": 70
+        },
+        {
+          "price": 2888.0,
+          "tickets_count": 99
+        },
+        {
+          "price": 3080.0,
+          "tickets_count": 128
+        },
+        {
+          "price": 3272.0,
+          "tickets_count": 157
+        }
+      ]
+    },
+    {
+      "public_id": "zabeg2027_463828_2205_21",
+      "event_city": {
+        "public_id": "zabeg2027_463828_2205"
+      },
+      "event_public_id": "zabeg2027",
+      "start_time": "2027-05-22T08:00:00",
+      "title": "21.1 км",
+      "distances": [
+        {
+          "sport": {
+            "name": "Бег",
+            "public_id": "726d7f083543b1e9a00b3d0c24614ec4ad3ceb55"
+          },
+          "distance": 21100
+        }
+      ],
+      "registration": true,
+      "enabled": true,
+      "hidden": false,
+      "registration_open": "2026-10-22T15:06:15.765000",
+      "tickets_left": {
+        "athlete": 260,
+        "marketing": 10,
+        "pr": 5
+      },
+      "price": 3812.0,
+      "prices": [
+        {
+          "price": 2580.0,
+          "tickets_count": 0
+        },
+        {
+          "price": 2838.0,
+          "tickets_count": 7
+        },
+        {
+          "price": 3096.0,
+          "tickets_count": 24
+        },
+        {
+          "price": 3354.0,
+          "tickets_count": 41
+        },
+        {
+          "price": 3812.0,
+          "tickets_count": 58
+        },
+        {
+          "price": 4070.0,
+          "tickets_count": 75
+        },
+        {
+          "price": 4328.0,
+          "tickets_count": 92
+        }
+      ]
+    }
+  ]
+}

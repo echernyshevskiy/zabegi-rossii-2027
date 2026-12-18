@@ -1,4 +1,5 @@
 from copy import deepcopy
+from datetime import datetime, timezone
 from email.message import Message
 import gzip
 import json
@@ -9,11 +10,45 @@ from unittest.mock import MagicMock
 from pilot.check_sources import (SOURCE_REGISTRY, SourceError, configured_sources,
                                 fetch_remote, load_baselines, parse_reviewed_regulation, MAX_BYTES)
 from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
-from pilot.official_pages import parse_page, parse_hero_city
+from pilot.official_pages import parse_page, parse_hero_city, parse_hero_formats
 from pilot.review_queue import role_rank
 from pilot.field_freshness import report_facts
 
 FIXTURES=Path(__file__).parent/'fixtures'
+
+
+class HeroLeagueFormats(unittest.TestCase):
+    def test_public_running_tariffs_exclude_walking_and_preserve_permanent_ids(self):
+        now = datetime(2026, 12, 18, 12, tzinfo=timezone.utc)
+        base = {r['id']: r for r in load_baselines().values()}
+        sources = {s.key: s for s in configured_sources(load_baselines())}
+        for rid in (28, 88):
+            with self.subTest(rid=rid):
+                raw = (FIXTURES / f'hero-formats-{rid}.json').read_bytes()
+                event = SOURCE_REGISTRY['heroleague_formats'][str(rid)]
+                source = sources[f'heroleague-formats-{rid}']
+                fields = parse_hero_formats(raw, base[rid], event=event, now=now)
+                self.assertEqual(next(f['observed'] for f in fields if f['field'] == 'registration'), 'open')
+                prices = {f['slot_id']: f['observed'] for f in fields if f['field'] == 'price_rub'}
+                self.assertEqual(prices, {1: 2400, 2: 3600, 3: 4440, 4: 5400} if rid == 88 else {})
+                self.assertEqual('price_rub' in source.checks, rid == 88)
+
+    def test_price_requires_same_event_exact_course_and_available_athlete_slot(self):
+        now = datetime(2026, 12, 18, 12, tzinfo=timezone.utc)
+        base = next(r for r in load_baselines().values() if r['id'] == 88)
+        event = SOURCE_REGISTRY['heroleague_formats']['88']
+        payload = json.loads((FIXTURES / 'hero-formats-88.json').read_bytes())
+        row = next(r for r in payload['values'] if r['public_id'] == 'doroga2027_5')
+        row['tickets_left']['athlete'] = 0
+        fields = parse_hero_formats(json.dumps(payload), base, event=event, now=now)
+        self.assertNotIn(2, {f.get('slot_id') for f in fields if f['field'] == 'price_rub'})
+        row['tickets_left']['athlete'] = 5
+        row['distances'][0]['distance'] = 5100
+        fields = parse_hero_formats(json.dumps(payload), base, event=event, now=now)
+        self.assertNotIn(2, {f.get('slot_id') for f in fields if f['field'] == 'price_rub'})
+        row['event_city']['public_id'] = 'other-city'
+        with self.assertRaises(SourceError):
+            parse_hero_formats(json.dumps(payload), base, event=event, now=now)
 
 
 class OfficialPages(unittest.TestCase):

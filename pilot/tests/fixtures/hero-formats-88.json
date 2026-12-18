@@ -1,0 +1,212 @@
+{
+  "city": {
+    "public_id": "doroga2027",
+    "event_public_id": "doroga2027",
+    "start_time": "2027-01-31T06:00:00",
+    "registration_open": "2026-09-28T09:00:00",
+    "registration_close": "2027-01-30T09:00:00",
+    "public": true,
+    "city": {
+      "name_ru": "Всеволожск"
+    }
+  },
+  "values": [
+    {
+      "public_id": "doroga2027_1",
+      "event_city": {
+        "public_id": "doroga2027"
+      },
+      "event_public_id": "doroga2027",
+      "start_time": "2027-01-31T06:00:00",
+      "title": "1 км",
+      "distances": [
+        {
+          "sport": {
+            "name": "Бег",
+            "public_id": "726d7f083543b1e9a00b3d0c24614ec4ad3ceb55"
+          },
+          "distance": 1000
+        }
+      ],
+      "registration": true,
+      "enabled": true,
+      "hidden": false,
+      "tickets_left": {
+        "athlete": 112,
+        "pr": 5,
+        "marketing": 5
+      },
+      "price": 2400.0,
+      "prices": [
+        {
+          "price": 1800.0,
+          "tickets_count": 0
+        },
+        {
+          "price": 2000.0,
+          "tickets_count": 58
+        },
+        {
+          "price": 2400.0,
+          "tickets_count": 158
+        }
+      ]
+    },
+    {
+      "public_id": "doroga2027_5sh",
+      "event_city": {
+        "public_id": "doroga2027"
+      },
+      "event_public_id": "doroga2027",
+      "start_time": "2027-01-31T06:00:00",
+      "title": "Северная ходьба 5 км",
+      "distances": [],
+      "registration": true,
+      "enabled": true,
+      "hidden": false,
+      "tickets_left": {
+        "athlete": 47,
+        "pr": 5,
+        "marketing": 5
+      },
+      "price": 3200.0,
+      "prices": [
+        {
+          "price": 2800.0,
+          "tickets_count": 0
+        },
+        {
+          "price": 3200.0,
+          "tickets_count": 20
+        },
+        {
+          "price": 3600.0,
+          "tickets_count": 80
+        }
+      ]
+    },
+    {
+      "public_id": "doroga2027_5",
+      "event_city": {
+        "public_id": "doroga2027"
+      },
+      "event_public_id": "doroga2027",
+      "start_time": "2027-01-31T06:00:00",
+      "title": "5 км",
+      "distances": [
+        {
+          "sport": {
+            "name": "Бег",
+            "public_id": "726d7f083543b1e9a00b3d0c24614ec4ad3ceb55"
+          },
+          "distance": 5000
+        }
+      ],
+      "registration": true,
+      "enabled": true,
+      "hidden": false,
+      "tickets_left": {
+        "athlete": 636,
+        "pr": 5,
+        "marketing": 5
+      },
+      "price": 3600.0,
+      "prices": [
+        {
+          "price": 2800.0,
+          "tickets_count": 0
+        },
+        {
+          "price": 3200.0,
+          "tickets_count": 330
+        },
+        {
+          "price": 3600.0,
+          "tickets_count": 830
+        }
+      ]
+    },
+    {
+      "public_id": "doroga2027_10",
+      "event_city": {
+        "public_id": "doroga2027"
+      },
+      "event_public_id": "doroga2027",
+      "start_time": "2027-01-31T06:00:00",
+      "title": "10 км",
+      "distances": [
+        {
+          "sport": {
+            "name": "Бег",
+            "public_id": "726d7f083543b1e9a00b3d0c24614ec4ad3ceb55"
+          },
+          "distance": 10000
+        }
+      ],
+      "registration": true,
+      "enabled": true,
+      "hidden": false,
+      "tickets_left": {
+        "athlete": 290,
+        "pr": 5,
+        "marketing": 4
+      },
+      "price": 4440.0,
+      "prices": [
+        {
+          "price": 3600.0,
+          "tickets_count": 0
+        },
+        {
+          "price": 4000.0,
+          "tickets_count": 200
+        },
+        {
+          "price": 4440.0,
+          "tickets_count": 500
+        }
+      ]
+    },
+    {
+      "public_id": "doroga2027_422",
+      "event_city": {
+        "public_id": "doroga2027"
+      },
+      "event_public_id": "doroga2027",
+      "start_time": "2027-01-31T06:00:00",
+      "title": "42,2 км",
+      "distances": [
+        {
+          "sport": {
+            "name": "Бег",
+            "public_id": "726d7f083543b1e9a00b3d0c24614ec4ad3ceb55"
+          },
+          "distance": 42195
+        }
+      ],
+      "registration": true,
+      "enabled": true,
+      "hidden": false,
+      "tickets_left": {
+        "athlete": 149,
+        "pr": 19,
+        "marketing": 4
+      },
+      "price": 5400.0,
+      "prices": [
+        {
+          "price": 4000.0,
+          "tickets_count": 0
+        },
+        {
+          "price": 5000.0,
+          "tickets_count": 300
+        },
+        {
+          "price": 5400.0,
+          "tickets_count": 800
+        }
+      ]
+    }
+  ]
+}
