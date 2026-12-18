@@ -119,6 +119,13 @@ class DistanceChecks(unittest.TestCase):
                 active_registry[str(race['id'])] = [number for number in registry['races'][str(race['id'])]
                                                    if number not in retired]
             self.assertEqual({str(r['id']): [s['id'] for s in r['distances']] for r in catalog['races']}, active_registry)
+            facets = json.loads(output.with_name('race-facets.json').read_text(encoding='utf-8'))
+            self.assertEqual(facets['version'], 1)
+            self.assertEqual(set(facets['races']), {str(r['id']) for r in catalog['races']})
+            for month, region, kind in facets['races'].values():
+                self.assertIn(month, range(1, 13))
+                self.assertTrue(region)
+                self.assertIn(kind, 'ACMTU')
             self.assertIn('ShortlistStorage', output.read_text(encoding='utf-8'))
 
 

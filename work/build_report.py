@@ -470,6 +470,8 @@ if args.web_assets:
     text=split_web_assets(text,output.parent)
 output.write_text(text,encoding='utf-8')
 (output.parent/'races.json').write_text(json.dumps(catalog, ensure_ascii=False, separators=(',', ':'))+'\n', encoding='utf-8')
+# Только для листа «Статистика» владельца (team/STATS.md): месяц, регион и тип трассы каждого старта.
+(output.parent/'race-facets.json').write_text(json.dumps({'version': 1, 'races': {r['id']: [int(r['start'][5:7]), names[r['region']], r['kind']] for r in records}}, ensure_ascii=False, separators=(',', ':'))+'\n', encoding='utf-8')
 (output.parent/'organizer-statistics.json').write_text(json.dumps(organizer_statistics(records),ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 (output.parent/proposal_publications_filename).write_text(json.dumps(proposal_publications(WORK.parent,{r['id'] for r in records}),ensure_ascii=False,separators=(',',':'))+'\n',encoding='utf-8')
 print({ 'records': len(records), 'road': sum(r['kind']=='A' for r in records), 'city_trail':sum(r['kind']=='C' for r in records),

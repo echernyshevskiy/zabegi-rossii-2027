@@ -24,6 +24,8 @@ function harness(options = {}) {
     setFontWeight() { return this; }
     setDataValidation(value) { this.sheet.validations ||= []; this.sheet.validations.push({row:this.row,col:this.col,rows:this.rows,cols:this.cols,value}); return this; }
     setNumberFormat() { return this; }
+    setFontSize() { return this; }
+    setBackground() { return this; }
     setFormulas(formulas) { this.sheet.formulas = formulas; return this; }
     getFormula() { return ''; }
     getSheet() { return this.sheet; }
@@ -38,6 +40,18 @@ function harness(options = {}) {
     insertRowsAfter(after, count) { this.maxRows = after + count; }
     getRange(...args) { return new Range(this, ...args); }
     setFrozenRows() {}
+    setColumnWidth() {}
+    clear() { this.cells = []; }
+    getCharts() { return (this.charts ||= []).slice(); }
+    removeChart(chart) { this.charts.splice(this.charts.indexOf(chart), 1); }
+    insertChart(chart) { (this.charts ||= []).push(chart); }
+    newChart() {
+      const chart = { ranges: [], options: {} };
+      const builder = { setChartType(v) { chart.type = v; return builder; }, addRange(v) { chart.ranges.push(v); return builder; },
+        setNumHeaders() { return builder; }, setPosition(row, col) { chart.position = [row, col]; return builder; },
+        setOption(k, v) { chart.options[k] = v; return builder; }, build: () => chart };
+      return builder;
+    }
     getProtections() { return this.protections; }
     protect() {
       const protection = { description: '', setDescription(v) { this.description = v; return this; },
@@ -60,6 +74,7 @@ function harness(options = {}) {
     setProperties(values) { Object.assign(props, values); return this; }, deleteProperty(k) { delete props[k]; return this; } };
   class TestDate extends Date { constructor(...args) { super(...(args.length ? args : [state.now])); } static now() { return state.now; } }
   const ctx = vm.createContext({ Date: TestDate,
+    Charts: { ChartType: { BAR: 'BAR', COLUMN: 'COLUMN' } },
     console: { log: v => state.logs.push(v) },
     PropertiesService: { getScriptProperties: () => properties },
     SpreadsheetApp: { getActiveSpreadsheet: () => book, openById: id => { state.calls.push({ method: 'openById' }); if (id !== 'test-book') throw Error('book'); return book; },
@@ -67,7 +82,7 @@ function harness(options = {}) {
       newDataValidation() { return { requireValueInList(values) { this.values=values; return this; }, requireValueInRange(range) { this.range=range; return this; }, setAllowInvalid(value) { this.allowInvalid=value; return this; }, build() { return {...this}; } }; },
       getUi() {
         if (!state.ui) throw Error('Cannot call SpreadsheetApp.getUi() from this context.');
-        return { showModalDialog(html) { state.dialog = html.value; }, createMenu() { return { addItem() { return this; }, addToUi() {} }; } };
+        return { alert(message) { (state.alerts ||= []).push(message); }, showModalDialog(html) { state.dialog = html.value; }, createMenu() { return { addItem(title, handler) { (state.menu ||= []).push([title, handler]); return this; }, addToUi() {} }; } };
       } },
     Utilities: { getUuid: () => crypto.randomUUID(), DigestAlgorithm: { SHA_256: 'sha256' }, Charset: { UTF_8: 'utf8' },
       formatDate: (date, timezone, pattern) => {
@@ -75,7 +90,7 @@ function harness(options = {}) {
         return new Date(date.getTime() + 3 * 3600000).toISOString().slice(0,10);
       },
       computeDigest: (_, value) => [...crypto.createHash('sha256').update(value).digest()] },
-    LockService: { getScriptLock: () => ({ tryLock() { if (state.busy || state.locked) return false; state.locked = true; return true; }, releaseLock() { state.locked = false; } }) },
+    LockService: { getDocumentLock: () => ({ tryLock() { return !state.documentBusy; }, releaseLock() {} }), getScriptLock: () => ({ tryLock() { if (state.busy || state.locked) return false; state.locked = true; return true; }, releaseLock() { state.locked = false; } }) },
     CacheService: { getScriptCache: () => ({ get(k) { const e = cache.get(k); return e && e.until > state.now ? e.value : null; },
       put(k, v, ttl) { cache.set(k, { value: v, until: state.now + ttl * 1000 }); },
       removeAll(keys) { for(const k of keys)cache.delete(k); },
@@ -91,7 +106,7 @@ function harness(options = {}) {
     HtmlService: { createHtmlOutput(value) { return { value, setWidth() { return this; }, setHeight() { return this; } }; } },
     UrlFetchApp: { fetch(url, options) { state.fetches.push({ url, options }); return state.fetch(url, options); } }
   });
-  for (const file of ['Logic.gs', 'FastCodec.gs', 'FastStore.gs', 'Web.gs', 'Join.gs', 'Contacts.gs', 'Owner.gs', 'Acceptance.gs', 'Pilot.gs']) {
+  for (const file of ['Logic.gs', 'FastCodec.gs', 'FastStore.gs', 'Web.gs', 'Join.gs', 'Contacts.gs', 'Owner.gs', 'Acceptance.gs', 'Pilot.gs', 'Stats.gs']) {
     vm.runInContext(file === 'Web.gs' && options.webSource || fs.readFileSync(path.join(__dirname, '../apps_script', file), 'utf8'), ctx, { filename: file });
   }
   ctx.setupTeam();
