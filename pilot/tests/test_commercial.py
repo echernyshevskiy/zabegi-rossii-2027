@@ -1,6 +1,8 @@
 """Real public fee pages plus independent negative identity and tariff cases."""
 from copy import deepcopy
+from dataclasses import replace
 from datetime import datetime,timezone,date,timedelta
+from functools import partial
 import json,unittest
 from pathlib import Path
 from unittest.mock import patch
@@ -163,6 +165,40 @@ class PublicFees(unittest.TestCase):
         html='<table><tr><th>Период</th><th>10 км</th></tr><tr><td>2026-12-01 — 2026-12-31</td><td>1000 руб</td></tr><tr><td>2027-01-01 — 2027-04-30</td><td>1500 руб</td></tr></table>'
         observed=matrix(BeautifulSoup(html,'html.parser'),b,{'10 км':1});self.assertEqual(len(observed),2)
         with self.assertRaises(ValueError):matrix(BeautifulSoup(html.replace('2027-01-01','2026-12-31'),'html.parser'),b,{'10 км':1})
+
+class Krasmarafon(unittest.TestCase):
+    def test_normal_category_prices_and_stock_for_current_events(self):
+        expected = {
+            93: {1: 990, 2: 2790}, 99: {2: 2890, 3: 3490, 4: 3990},
+            100: {1: 990, 2: 1740}, 102: {1: 990, 2: 1740},
+            108: {1: 990, 2: 1940, 3: 2490}, 110: {1: 990, 2: 1590},
+        }
+        sources = {s.key: s for s in configured_sources(B)}
+        for rid, fees in expected.items():
+            with self.subTest(rid=rid):
+                page = (FIX / f'kras-{rid}.html').read_bytes()
+                catalog = (FIX / f'kras-{rid}.json').read_bytes()
+                configured = sources[f'official-commerce-{rid}']
+                source = replace(configured, parse=partial(configured.parse, today=NOW.date()))
+                with patch('pilot.check_sources.fetch', side_effect=[page, catalog]):
+                    result = check_source(source, baseline(rid), None)
+                self.assertNotIn('error', result)
+                self.assertEqual({f['slot_id']: f['observed'] for f in prices(result['fields'])}, fees)
+                self.assertEqual(next(f['observed'] for f in result['fields'] if f['field']=='registration'), 'open')
+
+    def test_changed_catalogue_and_sold_out_regular_ticket_do_not_use_discount(self):
+        from pilot.commercial import parse_krasmarafon
+        page = (FIX / 'kras-93.html').read_bytes()
+        catalog = json.loads((FIX / 'kras-93.json').read_bytes())
+        wrong = dict(catalog, partuid='other')
+        with self.assertRaises(ValueError):
+            parse_krasmarafon(page, baseline(93), event=event(93), companion=json.dumps(wrong), today=NOW.date())
+        row = next(r for r in catalog['products'] if r['uid'] == 474017983551)
+        normal = next(e for e in row['editions'] if e.get('Выберите категорию') == 'Основная категория')
+        normal['quantity'] = '0'
+        fields = parse_krasmarafon(page, baseline(93), event=event(93), companion=json.dumps(catalog), today=NOW.date())
+        self.assertEqual({f['slot_id']: f['observed'] for f in prices(fields)}, {1: 990})
+
 
 class TierHealth(unittest.TestCase):
     def report(self,failed=False,checked=NOW):
