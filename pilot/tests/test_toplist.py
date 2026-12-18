@@ -115,6 +115,14 @@ class ToplistChecks(unittest.TestCase):
             field = parse_season_watch(text, {}, title='Open Band', url='https://openband.run/')[0]
             self.assertEqual(field['observed']['announced'], 'Сезон 2027' in text)
 
+    def test_season_watch_allows_series_short_name_before_the_year(self):
+        # 18.12.2026 openband.run: «РЕГИСТРАЦИЯ НА СЕЗОН OBT 2027», заголовок сайта ещё «2026».
+        for heading, announced in (('РЕГИСТРАЦИЯ НА СЕЗОН OBT 2027 УЖЕ СЕГОДНЯ', True), ('Сезон OBT 2026', False),
+                                   ('Забеги до 2027', False), ('Сезон в 2027', False)):
+            text = f'<title>Open Band Трейлы 2026</title><h2>{heading}</h2>'
+            field = parse_season_watch(text, {}, title='Open Band', url='https://openband.run/')[0]
+            self.assertEqual(field['observed']['announced'], announced, heading)
+
     def test_season_watch_accepts_reviewed_spelling_of_the_same_organizer(self):
         # 17.12.2026 zelrun.com сменил заголовок «ЗЕЛРАН» на «ZELRUN 2027», и источник покраснел.
         from pilot.check_sources import SOURCE_REGISTRY
