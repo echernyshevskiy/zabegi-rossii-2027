@@ -1061,8 +1061,16 @@ def parse_toplist(data, baseline, *, url, today=None, course_ids=None):
     if dates[0] > dates[1] or any(not value.startswith('2027-') for value in dates):
         raise SourceError('TopList event belongs to another season or has invalid dates')
     fields = [make_field('date_range', dates, baseline['dates'], f"TopList {event['name']}")]
+    cards = page.select('.race-distance-card')
+    embedded = embedded_error = None
+    try:
+        embedded = read_toplist_event(page, url, event, nonrunning_options=
+            SOURCE_REGISTRY.get('toplist_nonrunning_options', {}).get(str(baseline.get('id')), ()))
+    except (ValueError, KeyError, TypeError) as error:
+        embedded_error = error
+    tickets = embedded['distances'] if embedded and len(cards) == len(embedded['distances']) else []
     amounts = [];future_tariffs=[]
-    for card in page.select('.race-distance-card'):
+    for index, card in enumerate(cards):
         label = visible_text(card.select_one('.race-distance-card__title'))
         match = re.match(r'^(\d+(?:[.,]\d+)?)\s*км\b', label, re.I)
         amount = visible_text(card.select_one('.distance-registration-card__price'))
@@ -1072,17 +1080,24 @@ def parse_toplist(data, baseline, *, url, today=None, course_ids=None):
         from pilot.course_identity import reviewed_slot
         from pilot.course_identity import slot_by_id
         target=slot_by_id(baseline,course_ids[label]) if course_ids and label in course_ids else reviewed_slot(baseline,'price_rub',label)
-        known = [target] if target and target['km']==km else []
-        if len(known) != 1:
+        if target is None and tickets:
+            ticket = tickets[index]
+            if not ticket.get('nonrunning') and ticket['length'] == km:
+                target = reviewed_slot(baseline, 'price_rub', label, observed={
+                    'code': str(ticket['id']), 'km': km, 'date': ticket['distanceDate'],
+                })
+        elif target and target['km'] != km:
+            target = None
+        if target is None:
             continue
         try:
-            field = check_price(amount, baseline, km, label,sid=known[0]['id'])
+            field = check_price(amount, baseline, target['km'], label, sid=target['id'])
         except SourceError:
             # A donation minimum or malformed price must not discard the
             # independently verified event identity, dates and course inventory.
             field = dict(unavailable_field('price_rub',
                 f'Цена «{amount}» не подтверждает точный обязательный взнос'),
-                subject=label, slot_km=km, slot_id=known[0].get('id'))
+                subject=label, slot_km=target['km'], slot_id=target['id'])
             amounts.append(field)
             continue
         try:
@@ -1104,9 +1119,9 @@ def parse_toplist(data, baseline, *, url, today=None, course_ids=None):
                 if len(set(future_dates))!=len(future_dates):raise SourceError('Repeated future tariff date')
                 future_amounts.sort()
                 for i,(on,amount) in enumerate(future_amounts):
-                    period=dict(valid_from=on.isoformat(),tariff_verified=True,slot_id=known[0]['id'],slot_km=km)
+                    period=dict(valid_from=on.isoformat(),tariff_verified=True,slot_id=target['id'],slot_km=target['km'])
                     if i+1<len(future_amounts):period['valid_through']=(future_amounts[i+1][0]-timedelta(days=1)).isoformat()
-                    future_tariffs.append(dict(make_field('price_rub',amount,known[0].get('price'),f'Объявленный тариф TopList с {on.isoformat()}',label),**period))
+                    future_tariffs.append(dict(make_field('price_rub',amount,target.get('price'),f'Объявленный тариф TopList с {on.isoformat()}',label),**period))
         except (SourceError, ValueError) as error:
             field.update(decision='review', evidence=normalize(str(error)))
         amounts.append(field)
@@ -1116,8 +1131,8 @@ def parse_toplist(data, baseline, *, url, today=None, course_ids=None):
         fields.extend(amounts);fields.extend(future_tariffs)
     unpublished = False
     try:
-        embedded=read_toplist_event(page,url,event,nonrunning_options=
-            SOURCE_REGISTRY.get('toplist_nonrunning_options',{}).get(str(baseline.get('id')),()))
+        if embedded_error is not None:
+            raise embedded_error
         if embedded:
             states=[]
             for course in embedded['distances']:
@@ -1135,7 +1150,6 @@ def parse_toplist(data, baseline, *, url, today=None, course_ids=None):
             if state:
                 fields.append(dict(make_field('registration',state,baseline.get('state'),
                                               'Статусы регистрации и лимиты слотов в данных TopList'),course_states=states))
-            cards=page.select('.race-distance-card')
             if len(cards)!=len(embedded['distances']):
                 raise SourceError('TopList course cards do not match embedded identities')
             # The event's offer settings are independent of how distance
