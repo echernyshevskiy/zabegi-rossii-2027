@@ -28,6 +28,22 @@ class PublicFees(unittest.TestCase):
         self.assertTrue(all(type(f['slot_id']) is int for f in prices(fields)))
         self.assertEqual(rr_prices(data(12),event=event(12),key='rr',race=NAMES[12]).url,'https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds='+json.loads(data(12))['id'])
 
+    def test_rr_public_prices_use_the_same_event_admission_bindings(self):
+        source = next(s for s in configured_sources(B) if s.key == 'russiarunning-commerce-198')
+        with patch('pilot.check_sources.fetch', side_effect=[data(198), receipt(198)]):
+            result = check_source(source, baseline(198), None)
+        self.assertNotIn('error', result)
+        self.assertEqual({f['slot_id']: f['observed'] for f in prices(result['fields'])},
+                         {1: 850, 2: 850, 3: 850})
+
+        changed = deepcopy(baseline(198))
+        changed['slots'][0]['sourceBinding']['url'] = source.url.replace('ARBATSKIYMARAFON2027', 'OTHER')
+        changed['slots'][1]['name'] = 'Другая дистанция той же длины'
+        with patch('pilot.check_sources.fetch', side_effect=[data(198), receipt(198)]):
+            result = check_source(source, changed, None)
+        self.assertNotIn('error', result)
+        self.assertEqual({f['slot_id']: f['observed'] for f in prices(result['fields'])}, {3: 850})
+
     def test_tariff_dates_are_real_and_current_price_matches_active_period(self):
         fields=parse_rr_fresh(data(112),baseline(112),event=event(112),companion=receipt(112),now=NOW)
         dated=[f for f in prices(fields) if f.get('valid_through')=='2026-12-31']

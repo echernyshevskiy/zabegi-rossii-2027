@@ -147,12 +147,14 @@ def parse_myrace(data,baseline,*,event,today=None):
 
 def parse_rr_api(data,baseline,*,event,companion,now=None):
     from pilot.check_sources import parse_russiarunning_api,KITS,make_field,unavailable_field
+    from pilot.course_identity import bind_inventory,slot_by_id
+    from pilot.platform_routes import route
     from work.course_data import is_relay_course
     metadata=json.loads(companion)
     if metadata.get('id')!=event['event_id'] or metadata.get('code')!=event['code']:raise ValueError('Price event identity changed')
     # This call validates every observed day, course code and reviewed override.
     api_fields=parse_russiarunning_api(companion,baseline,code=event['code'],course_map=event.get('course_map'),now=now)
-    inventories=[f['observed'] for f in api_fields if f['field']=='course_inventory' and isinstance(f['observed'],list)]
+    inventories=[f for f in api_fields if f['field']=='course_inventory' and isinstance(f['observed'],list)]
     if len(inventories)!=1:raise ValueError('Fresh course identity is unavailable')
     payload=json.loads(data)
     if not isinstance(payload,list):raise ValueError('Invalid public price response')
@@ -163,17 +165,32 @@ def parse_rr_api(data,baseline,*,event,companion,now=None):
     if not isinstance(prices,list) or any(not isinstance(p,dict) or not isinstance(p.get('RaceId'),str) for p in prices) or len({p.get('RaceId') for p in prices})!=len(prices):raise ValueError('Missing or repeated price course')
     if any(type(p.get('PriceRuleType')) is not int or p['PriceRuleType'] not in range(8) for p in prices):raise ValueError('Public price rule schema changed')
     by_id={p['RaceId']:p for p in prices};by_code={r['code']:r for r in metadata['races']}
+    canonical = route(f"https://reg.russiarunning.com/event/{event['code']}")
+    admitted_source = f"new-race-{baseline.get('id')}"
+    admitted_ids = {}
+    if canonical and any(s.get('sourceBinding', {}).get('source') == admitted_source
+                         and s['sourceBinding'].get('url') == canonical['url'] for s in baseline['slots']):
+        # Both readers fetch the same event metadata. Reuse the admission binding
+        # only for the original ticket code, with its current distance identity checked.
+        admitted = bind_inventory(inventories[0], dict(
+            baseline, _binding_source=admitted_source, _binding_url=canonical['url']),
+            admitted=True)['observed']
+        for record in admitted:
+            slot = slot_by_id(baseline, record.get('catalog_id'))
+            if slot and slot.get('sourceBinding', {}).get('code') == record['code']:
+                admitted_ids[record['code']] = slot['id']
     observations=[]
     def amount(value):
         if type(value) not in (float,int) or not 0<=value<=100_000_000 or not float(value).is_integer():raise ValueError('Unsupported ruble amount')
         return int(value)
-    for record in inventories[0]:
+    for record in inventories[0]['observed']:
         if record.get('mapping_changed') or record.get('exclude_from_catalogue') or record.get('km') is None:continue
         row=by_code.get(record['code'])
         if row is None or KITS.search(row['name']) or row.get('isVirtualRace') is True or row.get('disableRegistration') is True:continue
         price=by_id.get(row['id'])
         if price is None:continue
-        slot=course(record['name'],record['km'],baseline,sid=record.get('catalog_id'))
+        slot=course(record['name'],record['km'],baseline,
+                    sid=record.get('catalog_id') or admitted_ids.get(record['code']))
         if slot is None:continue
         if re.search(r'командн|эстафет|\bteam\b|\brelay\b',row['name'],re.I) and not is_relay_course(slot):continue
         # Personal discounts, user-dependent and arbitrary cart rules are not an anonymous public tariff.
