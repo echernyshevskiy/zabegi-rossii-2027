@@ -7301,15 +7301,7 @@
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ultratrailvosmerka2027"
     },
-    "autopilotNotes": {
-      "date_range:event": {
-        "kind": "review",
-        "field": "date_range",
-        "slot_id": null,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ultratrailvosmerka2027",
-        "observed": "8ac3909ad21d531bc695a2840421e82b2e6f2a524f79f2588a96e12ad2731674"
-      }
-    }
+    "autopilotNotes": {}
   },
   "Ультратрейл «Тридцатка»": {
     "description": "Трейл повторяет тридцатый советский туристский маршрут. Трасса идёт в одном направлении через западную часть Главного Кавказского хребта, мимо Фишта и Оштена. После нескольких перевалов маршрут спускается в сторону Солохаула.",
@@ -9595,7 +9587,7 @@
     },
     "autopilotNotes": {
       "date_range:event": {
-        "kind": "review",
+        "kind": "aggregator",
         "field": "date_range",
         "slot_id": null,
         "url": "https://toplist.run/race/varada-treil-2027",
@@ -10368,7 +10360,8 @@
             1,
             ""
           ]
-        ]
+        ],
+        "price": 2400
       },
       {
         "km": 5,
@@ -10378,7 +10371,8 @@
             5,
             ""
           ]
-        ]
+        ],
+        "price": 3600
       },
       {
         "km": 10,
@@ -10388,7 +10382,8 @@
             10,
             ""
           ]
-        ]
+        ],
+        "price": 4440
       },
       {
         "km": 42.2,
@@ -10398,9 +10393,16 @@
             42.2,
             ""
           ]
-        ]
+        ],
+        "price": 5400
       }
-    ]
+    ],
+    "state": "open",
+    "registrationCheck": {
+      "on": "2026-12-18",
+      "state": "open",
+      "url": "https://heroleague.ru/api/event_format/event/doroga2027"
+    }
   },
   "Ночной забег с фонариками · Красмарафон": {
     "description": "Ночной пробег с налобными фонарями открывает сезон Красмарафона. В этот раз участники бегут по левобережной набережной Енисея. Темнота здесь часть формата: на трассу выходят со своим светом.",
@@ -12907,7 +12909,8 @@
           "source": "new-race-170",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027",
           "code": "10km"
-        }
+        },
+        "price": 1197
       },
       {
         "km": 21.1,
@@ -12947,7 +12950,8 @@
           "source": "new-race-170",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027",
           "code": "5"
-        }
+        },
+        "price": 1197
       },
       {
         "id": 4,
@@ -12967,7 +12971,8 @@
           "source": "russiarunning-commerce-170",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027",
           "code": "3"
-        }
+        },
+        "price": 1197
       }
     ],
     "state": "open",
@@ -13720,7 +13725,8 @@
           "source": "new-race-176",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKIBEGUT2027",
           "code": "10km"
-        }
+        },
+        "price": 1197
       },
       {
         "km": 21.1,
@@ -13740,7 +13746,8 @@
           "source": "new-race-176",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKIBEGUT2027",
           "code": "21"
-        }
+        },
+        "price": 1197
       },
       {
         "km": 5,
@@ -13760,7 +13767,8 @@
           "source": "new-race-176",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKIBEGUT2027",
           "code": "5"
-        }
+        },
+        "price": 1197
       },
       {
         "id": 4,
@@ -13780,7 +13788,8 @@
           "source": "russiarunning-commerce-176",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKIBEGUT2027",
           "code": "3"
-        }
+        },
+        "price": 1197
       }
     ],
     "state": "open",
@@ -13855,7 +13864,8 @@
           "source": "new-race-177",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKISNOVABEGUT2027",
           "code": "10km"
-        }
+        },
+        "price": 1197
       },
       {
         "km": 21.1,
@@ -13895,7 +13905,8 @@
           "source": "new-race-177",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKISNOVABEGUT2027",
           "code": "5"
-        }
+        },
+        "price": 1197
       },
       {
         "id": 4,
@@ -13915,7 +13926,8 @@
           "source": "russiarunning-commerce-177",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DEVOChKISNOVABEGUT2027",
           "code": "3"
-        }
+        },
+        "price": 1197
       }
     ],
     "state": "open",
@@ -14373,7 +14385,8 @@
           "source": "new-race-182",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SILINOMARAFONZELENOGRAD2027",
           "code": "10"
-        }
+        },
+        "price": 897
       },
       {
         "km": 21.1,
@@ -14393,7 +14406,8 @@
           "source": "new-race-182",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SILINOMARAFONZELENOGRAD2027",
           "code": "21"
-        }
+        },
+        "price": 897
       },
       {
         "km": 5,
@@ -14413,7 +14427,8 @@
           "source": "new-race-182",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SILINOMARAFONZELENOGRAD2027",
           "code": "5"
-        }
+        },
+        "price": 897
       }
     ],
     "state": "open",
@@ -14482,7 +14497,8 @@
           "source": "new-race-183",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VOSTOChNYYMARAFON2027",
           "code": "10"
-        }
+        },
+        "price": 847
       },
       {
         "km": 21.1,
@@ -14502,7 +14518,8 @@
           "source": "new-race-183",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VOSTOChNYYMARAFON2027",
           "code": "21"
-        }
+        },
+        "price": 847
       },
       {
         "km": 5,
@@ -14522,7 +14539,8 @@
           "source": "new-race-183",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VOSTOChNYYMARAFON2027",
           "code": "5"
-        }
+        },
+        "price": 847
       }
     ],
     "state": "open",
@@ -14591,7 +14609,8 @@
           "source": "new-race-184",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KRYuKOVOMARAFONZELENOGRAD2027",
           "code": "10"
-        }
+        },
+        "price": 890
       },
       {
         "km": 21.1,
@@ -14611,7 +14630,8 @@
           "source": "new-race-184",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KRYuKOVOMARAFONZELENOGRAD2027",
           "code": "21"
-        }
+        },
+        "price": 890
       },
       {
         "km": 5,
@@ -14631,7 +14651,8 @@
           "source": "new-race-184",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KRYuKOVOMARAFONZELENOGRAD2027",
           "code": "5"
-        }
+        },
+        "price": 890
       }
     ],
     "state": "open",
@@ -14700,7 +14721,8 @@
           "source": "new-race-185",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MATUShKINOMARAFONZELENOGRAD2027",
           "code": "10"
-        }
+        },
+        "price": 890
       },
       {
         "km": 21.1,
@@ -14720,7 +14742,8 @@
           "source": "new-race-185",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MATUShKINOMARAFONZELENOGRAD2027",
           "code": "21"
-        }
+        },
+        "price": 890
       },
       {
         "km": 5,
@@ -14740,7 +14763,8 @@
           "source": "new-race-185",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MATUShKINOMARAFONZELENOGRAD2027",
           "code": "5"
-        }
+        },
+        "price": 890
       }
     ],
     "state": "open",
@@ -14809,7 +14833,8 @@
           "source": "new-race-186",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SAVYoLKIMARAFONZELENOGRAD2027",
           "code": "10"
-        }
+        },
+        "price": 890
       },
       {
         "km": 21.1,
@@ -14829,7 +14854,8 @@
           "source": "new-race-186",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SAVYoLKIMARAFONZELENOGRAD2027",
           "code": "21"
-        }
+        },
+        "price": 890
       },
       {
         "km": 5,
@@ -14849,7 +14875,8 @@
           "source": "new-race-186",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SAVYoLKIMARAFONZELENOGRAD2027",
           "code": "5"
-        }
+        },
+        "price": 890
       }
     ],
     "state": "open",
@@ -14918,7 +14945,8 @@
           "source": "new-race-187",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=STAROEKRYuKOVOMARAFONZELENOGRAD2027",
           "code": "10"
-        }
+        },
+        "price": 890
       },
       {
         "km": 21.1,
@@ -14938,7 +14966,8 @@
           "source": "new-race-187",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=STAROEKRYuKOVOMARAFONZELENOGRAD2027",
           "code": "21"
-        }
+        },
+        "price": 890
       },
       {
         "km": 5,
@@ -14958,7 +14987,8 @@
           "source": "new-race-187",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=STAROEKRYuKOVOMARAFONZELENOGRAD2027",
           "code": "5"
-        }
+        },
+        "price": 890
       }
     ],
     "state": "open",
@@ -15027,7 +15057,8 @@
           "source": "new-race-188",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KRYLATSKOEMARAFON6zabeg",
           "code": "10"
-        }
+        },
+        "price": 850
       },
       {
         "km": 21.1,
@@ -15047,7 +15078,8 @@
           "source": "new-race-188",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KRYLATSKOEMARAFON6zabeg",
           "code": "21"
-        }
+        },
+        "price": 850
       },
       {
         "km": 5,
@@ -15067,7 +15099,8 @@
           "source": "new-race-188",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KRYLATSKOEMARAFON6zabeg",
           "code": "5"
-        }
+        },
+        "price": 850
       }
     ],
     "state": "open",
@@ -15136,7 +15169,8 @@
           "source": "new-race-189",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=AEROPORTMARAFON2zabeg",
           "code": "10"
-        }
+        },
+        "price": 850
       },
       {
         "km": 21.1,
@@ -15156,7 +15190,8 @@
           "source": "new-race-189",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=AEROPORTMARAFON2zabeg",
           "code": "21"
-        }
+        },
+        "price": 850
       },
       {
         "km": 5,
@@ -15176,7 +15211,8 @@
           "source": "new-race-189",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=AEROPORTMARAFON2zabeg",
           "code": "5"
-        }
+        },
+        "price": 850
       }
     ],
     "state": "open",
@@ -15245,7 +15281,8 @@
           "source": "new-race-190",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=FILYoVSKIYPARKMARAFON",
           "code": "10"
-        }
+        },
+        "price": 850
       },
       {
         "km": 21.1,
@@ -15265,7 +15302,8 @@
           "source": "new-race-190",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=FILYoVSKIYPARKMARAFON",
           "code": "21"
-        }
+        },
+        "price": 850
       },
       {
         "km": 5,
@@ -15285,7 +15323,8 @@
           "source": "new-race-190",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=FILYoVSKIYPARKMARAFON",
           "code": "5"
-        }
+        },
+        "price": 850
       }
     ],
     "state": "open",
@@ -15354,7 +15393,8 @@
           "source": "new-race-191",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ALEKSEEVSKIYMARAFON2027",
           "code": "10"
-        }
+        },
+        "price": 850
       },
       {
         "km": 21.1,
@@ -15374,7 +15414,8 @@
           "source": "new-race-191",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ALEKSEEVSKIYMARAFON2027",
           "code": "21"
-        }
+        },
+        "price": 850
       },
       {
         "km": 5,
@@ -15394,7 +15435,8 @@
           "source": "new-race-191",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ALEKSEEVSKIYMARAFON2027",
           "code": "5"
-        }
+        },
+        "price": 850
       }
     ],
     "state": "open",
@@ -16013,7 +16055,8 @@
           "code": "10"
         },
         "label": "10 км",
-        "minAge": 16
+        "minAge": 16,
+        "price": 850
       },
       {
         "km": 21.1,
@@ -16033,7 +16076,8 @@
           "code": "21"
         },
         "label": "Полумарафон · 21,1 км",
-        "minAge": 18
+        "minAge": 18,
+        "price": 850
       },
       {
         "km": 5,
@@ -16053,7 +16097,8 @@
           "code": "5"
         },
         "label": "5 км",
-        "minAge": 12
+        "minAge": 12,
+        "price": 850
       }
     ],
     "state": "open",
@@ -16123,7 +16168,8 @@
           "code": "10"
         },
         "label": "10 км",
-        "minAge": 16
+        "minAge": 16,
+        "price": 850
       },
       {
         "km": 21.1,
@@ -16143,7 +16189,8 @@
           "code": "21"
         },
         "label": "Полумарафон · 21,1 км",
-        "minAge": 18
+        "minAge": 18,
+        "price": 850
       },
       {
         "km": 5,
@@ -16163,7 +16210,8 @@
           "code": "5"
         },
         "label": "5 км",
-        "minAge": 12
+        "minAge": 12,
+        "price": 850
       }
     ],
     "state": "open",
@@ -16233,7 +16281,8 @@
           "code": "10"
         },
         "label": "10 км",
-        "minAge": 16
+        "minAge": 16,
+        "price": 850
       },
       {
         "km": 21.1,
@@ -16253,7 +16302,8 @@
           "code": "21"
         },
         "label": "Полумарафон · 21,1 км",
-        "minAge": 18
+        "minAge": 18,
+        "price": 850
       },
       {
         "km": 5,
@@ -16273,7 +16323,8 @@
           "code": "5"
         },
         "label": "5 км",
-        "minAge": 12
+        "minAge": 12,
+        "price": 850
       }
     ],
     "state": "open",
@@ -16343,7 +16394,8 @@
           "code": "10"
         },
         "label": "10 км",
-        "minAge": 16
+        "minAge": 16,
+        "price": 850
       },
       {
         "km": 21.1,
@@ -16363,7 +16415,8 @@
           "code": "21"
         },
         "label": "Полумарафон · 21,1 км",
-        "minAge": 18
+        "minAge": 18,
+        "price": 850
       },
       {
         "km": 5,
@@ -16383,7 +16436,8 @@
           "code": "5"
         },
         "label": "5 км",
-        "minAge": 12
+        "minAge": 12,
+        "price": 850
       }
     ],
     "state": "open",
@@ -21750,5 +21804,118 @@
     "deadline": "2027-11-12",
     "deadlineTime": "23:59",
     "regUrl": "https://reg.place/events/burya2027"
+  },
+  "X Ростовская сотка-Открытый чемпионат г. Ростова-на-Дону по бегу на 100 км": {
+    "slots": [
+      {
+        "km": 10.0,
+        "name": "10 км",
+        "date": "2027-10-17",
+        "id": 1,
+        "legacyKeys": [
+          [
+            10.0,
+            "10 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-271",
+          "url": "https://racetime.online/ti/RostovSotka2027",
+          "code": "distance:10.0"
+        }
+      },
+      {
+        "km": 100.0,
+        "name": "100 км",
+        "date": "2027-10-17",
+        "id": 2,
+        "legacyKeys": [
+          [
+            100.0,
+            "100 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-271",
+          "url": "https://racetime.online/ti/RostovSotka2027",
+          "code": "distance:100.0"
+        }
+      },
+      {
+        "km": 2.0,
+        "name": "2 км (женщины)",
+        "date": "2027-10-17",
+        "id": 3,
+        "legacyKeys": [
+          [
+            2.0,
+            "2 км (женщины)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-271",
+          "url": "https://racetime.online/ti/RostovSotka2027",
+          "code": "distance:2.0"
+        }
+      },
+      {
+        "km": 3.0,
+        "name": "3 км (мужчины)",
+        "date": "2027-10-17",
+        "id": 4,
+        "legacyKeys": [
+          [
+            3.0,
+            "3 км (мужчины)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-271",
+          "url": "https://racetime.online/ti/RostovSotka2027",
+          "code": "distance:3.0"
+        }
+      },
+      {
+        "km": 50.0,
+        "name": "50 км",
+        "date": "2027-10-17",
+        "id": 5,
+        "legacyKeys": [
+          [
+            50.0,
+            "50 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-271",
+          "url": "https://racetime.online/ti/RostovSotka2027",
+          "code": "distance:50.0"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://racetime.online/ti/RostovSotka2027",
+    "addedOn": "2026-12-18",
+    "newUntil": "2027-01-01",
+    "newRaceSource": {
+      "route": {
+        "provider": "racetime",
+        "url": "https://racetime.online/ti/RostovSotka2027",
+        "name": "Пробег «X Ростовская сотка». Открытый чемпионат города Ростова-на-Дону по бегу на 100 км",
+        "place": "Ростов-на-Дону · Ростовская",
+        "direct": true,
+        "date": "2027-10-17"
+      },
+      "card_digest": "c3c9f889e3bd4b7388f532d63a58bd2a29191da0c068e7a5ce4406fa4522c644",
+      "rules_digest": "d82adc0d799a473cddca9cf949e9c7213e3254f1be5d04dc900a9a948b437cdb",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "registrationCheck": {
+      "on": "2026-12-18",
+      "state": "open",
+      "url": "https://racetime.online/ti/RostovSotka2027"
+    }
   }
 }
