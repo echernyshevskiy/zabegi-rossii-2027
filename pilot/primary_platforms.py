@@ -53,6 +53,10 @@ def identity(name, place, expected):
         raise ValueError('Primary event edition differs from candidate')
     if re.search(r'\b20(?!27)\d{2}\b', name):
         raise ValueError('Primary event title names a different season')
+    if expected.get('direct'):
+        # Прямая ссылка с карточки агрегатора: та же страница старта, название сверять не нужно.
+        # Город, выпуск, сезон и отмена проверены выше; дату сверяет автодобавление (new_races).
+        return
     generic = {'забег','пробег','марафон','полумарафон','трейл','бег','race','trail','run','а','и','по','на','в'}
     geography = set(location_key(place).split()) | set(location_key(expected['place']).split())
     a = set(actual.split()) - generic - geography

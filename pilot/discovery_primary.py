@@ -65,6 +65,10 @@ def target(row):
             found = platform_route(url)
             if found:
                 platforms[found['url']] = dict(found, name=member['name'], place=member['place'])
+                if url != member['url'] and url in member.get('primary_urls', []):
+                    # Ссылка «Регистрация»/«Сайт» с карточки этого же старта у агрегатора (18.12.2026):
+                    # название на площадке может быть записано иначе, сверяются город и дата.
+                    platforms[found['url']].update(direct=True, date=member['date'])
     # Exact reviewed links supplement discovery, never override another event's
     # primary URL. A conflict still takes the ordinary ambiguous-links path.
     platforms.update(reviewed)

@@ -169,9 +169,9 @@ def _proper(word, proper):
     return folded in words or (len(folded) >= 6 and folded[:5] in stems)
 
 
-def _is_shouting(text):
+def _is_shouting(text, share=1.0):
     letters = re.findall('[' + CYRILLIC + ']', text)
-    return len(letters) >= 4 and all(letter.isupper() for letter in letters)
+    return len(letters) >= 4 and sum(letter.isupper() for letter in letters) >= share * len(letters)
 
 
 SHORT_WORDS = {'и', 'в', 'во', 'на', 'по', 'до', 'за', 'от', 'из', 'к', 'ко', 'с', 'со', 'у', 'о', 'об', 'для', 'при', 'под', 'над', 'без', 'про', 'бег', 'ии', 'км'}
@@ -193,7 +193,7 @@ def _sentence_case(text, proper, brand=False):
             value = match.group(0)
             # Короткие слова без гласных или из 2–3 букв, кроме предлогов, — сокращения: «ФСО», «СК».
             abbreviation = value.isupper() and (len(value) <= 3 and _fold(value) not in SHORT_WORDS
-                                                or not re.search('[АЕЁИОУЫЭЮЯ]', value))
+                                                or not re.search('[АЕЁИОУЫЭЮЯ]', value) and _fold(value) not in SHORT_WORDS)
             if _fold(value) in hyphenated:
                 value = hyphenated[_fold(value)]
             elif re.search('[' + CYRILLIC + ']', value) and not re.search('[A-Za-z]', value) and not abbreviation:
@@ -220,11 +220,13 @@ def race_name(name, place=''):
     original = text
     text = re.sub(r'\s*[-–—]?\s*\b2027\b\s*(?:г\.?|года?)?', ' ', text)
     text = re.sub(r'\s+([,.!?»)])', r'\1', text)
+    text = re.sub(r'\s+_\s+', ' — ', text)  # «ФЕСТИВАЛЬ БЕГА _ 7 день» на RussiaRunning
     text = re.sub(r'\s+', ' ', text).strip(' -–—,')
     city = re.search(r'[\s,–—-]+(?:город|г\.)\s*([' + CYRILLIC + r'][' + CYRILLIC + r'\- ]+)$', text)
     if city and _contains(place, city.group(1).strip()) is not None:
         text = text[:city.start()].strip(' -–—,')
-    if _is_shouting(text):
+    # Почти всё заглавными, кроме хвоста вроде «7 день», — тоже крик (18.12.2026).
+    if _is_shouting(text, 0.8):
         brand = bool(re.search(r'\b[A-Z]{2,}\b', text))
         text = _districts(_sentence_case(text, _proper_nouns(place), brand))
     return text or original

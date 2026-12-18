@@ -72,6 +72,23 @@ class PrimaryPlatformTests(TestCase):
         raw = raw.replace(b'</body>', '<footer><p>9 января 2027, Калуга</p></footer></body>'.encode())
         with self.assertRaises(ValueError): racetime(raw, lime_expected())
 
+    def test_direct_aggregator_link_skips_only_the_name_match(self):
+        # 18.12.2026: «Оренбургский полумарафон» у агрегатора и «Полумарафон Оренбург 2027» на площадке.
+        found = target(row('one'))
+        self.assertEqual((found['direct'], found['date']), (True, '2027-01-09'))
+        direct = dict(lime_expected(), name='Совсем другое название', direct=True, date='2027-01-09')
+        self.assertEqual(racetime(data('racetime'), direct)['dates'], ['2027-01-09'] * 2)
+        with self.assertRaises(ValueError):
+            racetime(data('racetime'), dict(lime_expected(), name='Совсем другое название'))
+        for broken in (dict(direct, place='Москва'),):  # город сверяется и для прямой ссылки
+            with self.assertRaises(ValueError):
+                racetime(data('racetime'), broken)
+        with self.assertRaises(ValueError):  # чужой сезон в названии тоже
+            racetime(data('racetime').replace('ЛОСЬ. ТРЕЙЛ'.encode(), 'ЛОСЬ. ТРЕЙЛ 2026'.encode()), direct)
+        own = dict(row('two'), discovery_members=[dict(row('two')['discovery_members'][0],
+                                                        source='myrace-index', url=lime_expected()['url'], primary_urls=[])])
+        self.assertNotIn('direct', target(own))  # находка с самой площадки — обычная сверка названия
+
     def test_rr_requires_exact_code_running_explicit_year_name_and_city(self):
         expected = dict(code='ROZhDESTVENSKIYZABEG2027', name='Пробег «А побегать?» — «Рождественский»', place='Москва')
         facts = russiarunning(data('rr-rozhdestvo'), expected)

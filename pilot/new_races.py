@@ -203,7 +203,11 @@ def update(queue,previous,races,details,*,fetch=request,now=None,proposals=()):
         if route and route['provider']=='children':entry.update(disposition='closed',reason='Только детский старт');continue
         if route and route['provider'] in config['automatic_providers']+config['tier_a_providers'] and len(routes)<config['max_requests']:
             routes[row['id']]=route;keys.append(row['id'])
-        elif entry.get('disposition') not in ('automatic','closed','added'):entry.update(disposition='weekly',reason='Полная карточка первоисточника пока не подтверждена')
+        elif entry.get('disposition') not in ('automatic','closed','added'):
+            # Причина прошлой попытки чтения остаётся видна, пока старт ждёт следующей очереди (18.12.2026).
+            reason=('Нет ссылки на знакомую площадку регистрации' if not route or route['provider'] not in config['automatic_providers']+config['tier_a_providers']
+                    else entry['reason'] if entry.get('last_attempt') and entry.get('reason') else 'Полная карточка первоисточника пока не подтверждена')
+            entry.update(disposition='weekly',reason=reason)
     def read(key):
         route=routes[key]
         try:return key,extract(fetch(route['url']),route,config,now),None
@@ -214,6 +218,8 @@ def update(queue,previous,races,details,*,fetch=request,now=None,proposals=()):
         entry=state['entries'][key];entry.update(last_attempt=stamp,route=routes[key])
         if error:entry.update(disposition='weekly',reason=error);entry.pop('card',None);continue
         entry['card']=card
+        if routes[key].get('direct') and card['dates'][0]!=routes[key].get('date'):
+            entry.update(disposition='weekly',reason='Дата на площадке расходится с карточкой агрегатора');continue
         matches=[r for r in existing if equivalent(card,r,details.get(r[8],{}))]
         if matches:entry.update(disposition='closed',reason='Старт уже есть в календаре');continue
         if any(equivalent(card,rows(c['new']['row'])[0],c['new']['detail']) for c in changes):entry.update(disposition='closed',reason='Повтор той же карточки');continue
