@@ -147,12 +147,14 @@ def parse_myrace(data,baseline,*,event,today=None):
 
 def parse_rr_api(data,baseline,*,event,companion,now=None):
     from pilot.check_sources import parse_russiarunning_api,KITS,make_field,unavailable_field
+    from pilot.course_identity import bind_inventory,slot_by_id
+    from pilot.platform_routes import route
     from work.course_data import is_relay_course
     metadata=json.loads(companion)
     if metadata.get('id')!=event['event_id'] or metadata.get('code')!=event['code']:raise ValueError('Price event identity changed')
     # This call validates every observed day, course code and reviewed override.
     api_fields=parse_russiarunning_api(companion,baseline,code=event['code'],course_map=event.get('course_map'),now=now)
-    inventories=[f['observed'] for f in api_fields if f['field']=='course_inventory' and isinstance(f['observed'],list)]
+    inventories=[f for f in api_fields if f['field']=='course_inventory' and isinstance(f['observed'],list)]
     if len(inventories)!=1:raise ValueError('Fresh course identity is unavailable')
     payload=json.loads(data)
     if not isinstance(payload,list):raise ValueError('Invalid public price response')
@@ -163,17 +165,36 @@ def parse_rr_api(data,baseline,*,event,companion,now=None):
     if not isinstance(prices,list) or any(not isinstance(p,dict) or not isinstance(p.get('RaceId'),str) for p in prices) or len({p.get('RaceId') for p in prices})!=len(prices):raise ValueError('Missing or repeated price course')
     if any(type(p.get('PriceRuleType')) is not int or p['PriceRuleType'] not in range(8) for p in prices):raise ValueError('Public price rule schema changed')
     by_id={p['RaceId']:p for p in prices};by_code={r['code']:r for r in metadata['races']}
+    canonical = route(f"https://reg.russiarunning.com/event/{event['code']}")
+    bound_ids = defaultdict(set)
+    if canonical:
+        # Both readers fetch the same event metadata. An exact source binding
+        # still identifies the ticket when the API has no adult/child label.
+        source_names = {f"new-race-{baseline.get('id')}", f"russiarunning-commerce-{baseline.get('id')}"}
+        bindings = [s.get('sourceBinding', {}) for s in baseline['slots']]
+        for source in {b['source'] for b in bindings if b.get('source') in source_names
+                       and b.get('url') == canonical['url']}:
+            bound = bind_inventory(inventories[0], dict(
+                baseline, _binding_source=source, _binding_url=canonical['url']), admitted=True)['observed']
+            for record in bound:
+                slot = slot_by_id(baseline, record.get('catalog_id'))
+                if slot and slot.get('sourceBinding') == dict(source=source, url=canonical['url'], code=record['code']):
+                    bound_ids[record['code']].add(slot['id'])
     observations=[]
     def amount(value):
         if type(value) not in (float,int) or not 0<=value<=100_000_000 or not float(value).is_integer():raise ValueError('Unsupported ruble amount')
         return int(value)
-    for record in inventories[0]:
+    for record in inventories[0]['observed']:
         if record.get('mapping_changed') or record.get('exclude_from_catalogue') or record.get('km') is None:continue
         row=by_code.get(record['code'])
         if row is None or KITS.search(row['name']) or row.get('isVirtualRace') is True or row.get('disableRegistration') is True:continue
         price=by_id.get(row['id'])
         if price is None:continue
-        slot=course(record['name'],record['km'],baseline,sid=record.get('catalog_id'))
+        ids = bound_ids[record['code']]
+        if len(ids) > 1 or (ids and record.get('catalog_id') not in (None, *ids)):
+            continue
+        slot=course(record['name'],record['km'],baseline,
+                    sid=record.get('catalog_id') or next(iter(ids),None))
         if slot is None:continue
         if re.search(r'командн|эстафет|\bteam\b|\brelay\b',row['name'],re.I) and not is_relay_course(slot):continue
         # Personal discounts, user-dependent and arbitrary cart rules are not an anonymous public tariff.
