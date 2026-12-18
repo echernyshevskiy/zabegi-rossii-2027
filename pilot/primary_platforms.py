@@ -17,6 +17,8 @@ def reviewed_url(url):
         return True
     if p.hostname=='myrace.info':return not p.query and bool(re.fullmatch(r'/events/[1-9][0-9]*',p.path))
     if p.hostname=='probeg.org':return not p.query and bool(re.fullmatch(r'/event/[1-9][0-9]*/',p.path))
+    if p.hostname == 'reg.place':
+        return not p.query and bool(re.fullmatch(r'/events/[A-Za-z0-9_-]{1,160}', p.path))
     if p.hostname == 'racetime.online':
         return not p.query and bool(re.fullmatch(r'/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', p.path))
     if p.hostname == 'reg.russiarunning.com' and p.path == '/api/events/detailedEvent':
@@ -126,3 +128,42 @@ def racetime(data, expected):
     return dict(name=name, dates=[day, end.date().isoformat()], place=place,
                 organizer=organizer.get('name', '') if isinstance(organizer, dict) else '',
                 distances_km=[], regulation_links=[])
+
+
+REGIONS = re.compile(r'\b(?:обл|область|край|респ|республика|ао|автономный округ)\b\.?', re.I)
+
+
+def regplace_place(address):
+    """«Руза, Московская обл, г Руза, поселок Брикет, …» → «Руза, Московская область».
+
+    Адрес reg.place: город, регион, затем район, улица и дом. Берём город и регион,
+    чтобы регион определился по месту; остальное сайт не показывает."""
+    parts = [p.strip() for p in address.split(',') if p.strip()]
+    if not parts:
+        return ''
+    region = parts[1] if len(parts) > 1 and REGIONS.search(parts[1]) else ''
+    region = re.sub(r'\bобл\b\.?', 'область', region)
+    region = re.sub(r'^Респ\b\.?\s*', 'Республика ', region)
+    return ', '.join(p for p in (parts[0], region) if p)
+
+
+def regplace(data, expected):
+    """Основные факты карточки reg.place: название, дата, место. Организатора не берём:
+    площадка часто называет ИП с полным ФИО, а частных лиц на сайт не выводим."""
+    from pilot.regplace import text
+    page = BeautifulSoup(data, 'html.parser')
+    identity_url = page.select_one('meta[property="og:url"]')
+    intro = page.select_one('.event-page__intro')
+    if intro is None or identity_url is None or identity_url.get('content', '').rstrip('/') != expected['url']:
+        raise ValueError('reg.place event identity missing or differs from selected event')
+    headings = intro.select('h1.event-page__title')
+    if len(headings) != 1:
+        raise ValueError('reg.place event title missing or ambiguous')
+    name = text(headings[0])
+    address = text(intro.select_one('.event-page__location'))
+    identity(name, address, expected)
+    days = [f'{y}-{m}-{d}' for d, m, y in re.findall(r'(\d{2})\.(\d{2})\.(\d{4})', text(intro.select_one('.event-page__date')))]
+    if len(days) not in (1, 2) or days[0] > days[-1] or any(not day.startswith('2027-') for day in days):
+        raise ValueError('reg.place dates are outside the explicit 2027 season')
+    return dict(name=name, dates=[days[0], days[-1]], place=regplace_place(address),
+                organizer='', distances_km=[], regulation_links=[])
