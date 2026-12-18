@@ -1651,7 +1651,12 @@
       "code": "kazanmarathon2027",
       "registration_hosts": [
         "timerman.org"
-      ]
+      ],
+      "course_map": {
+        "3km1": {"id": 1, "reported_km": 3.2, "name": "3.2 км первая волна"},
+        "3km2": {"id": 2, "reported_km": 3.2, "name": "3.2 км вторая волна"},
+        "3km3": {"id": 3, "reported_km": 3.2, "name": "3.2 км третья волна"}
+      }
     },
     "29": {
       "provider": "russiarunning",

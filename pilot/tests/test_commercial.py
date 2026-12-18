@@ -21,6 +21,20 @@ def receipt(rid):return (FIX/f'rr-{rid}-prices.source').read_bytes()
 def prices(fields):return [f for f in fields if f['field']=='price_rub' and f.get('decision')!='review']
 
 class PublicFees(unittest.TestCase):
+    def test_kazan_start_waves_use_their_own_registration_codes(self):
+        raw = (FIX / 'rr-17.html').read_text(encoding='utf-8')
+        source = next(s for s in configured_sources(B) if s.key == 'russiarunning-commerce-17')
+        with patch('pilot.check_sources.fetch', return_value=raw.encode()):
+            result = check_source(source, baseline(17), None)
+        self.assertNotIn('error', result)
+        self.assertEqual({f['slot_id']: f['observed'] for f in prices(result['fields'])},
+                         {1: 2900, 2: 2900, 3: 2900, 4: 3700, 5: 4200, 6: 4700})
+        self.assertEqual(next(f['observed'] for f in result['fields'] if f['field'] == 'registration'), 'open')
+        changed = raw.replace('/3km1/Register', '/3km2/Register')
+        with patch('pilot.check_sources.fetch', return_value=changed.encode()):
+            result = check_source(source, baseline(17), None)
+        self.assertNotIn(1, {f['slot_id'] for f in prices(result['fields'])})
+
     def test_rr_real_price_uuid_binding_and_public_integer_rubles(self):
         fields=parse_rr_fresh(data(12),baseline(12),event=event(12),companion=receipt(12),now=NOW)
         found={f['slot_km']:f['observed'] for f in prices(fields)}
