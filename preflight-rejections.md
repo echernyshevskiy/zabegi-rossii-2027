@@ -139,6 +139,16 @@
 | Орехово-Борисово Южное марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOETUShINOMARAFON) |
 | Орехово-Борисово Южное марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOETUShINOMARAFON) |
 | Орехово-Борисово Южное марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOETUShINOMARAFON) |
+| Бабушкинский марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BABUShKINSKIYMARAFON2027) |
+| Бабушкинский марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BABUShKINSKIYMARAFON2027) |
+| Бабушкинский марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BABUShKINSKIYMARAFON2027) |
+| Южное Бутово марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOEBUTOVOMARAFON) |
+| Южное Бутово марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOEBUTOVOMARAFON) |
+| Южное Бутово марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOEBUTOVOMARAFON) |
+| Южнопортовый марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOPORTOVYYMARAFON) |
+| Южнопортовый марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOPORTOVYYMARAFON) |
+| Южнопортовый марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOPORTOVYYMARAFON) |
+| Novgorod ICE / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/file/3aec38fa-59da-4f10-a53c-7f097fa3d4ef/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20Novgorod%20ICE-2027.pdf/download) |
 | HARD TRAIL STORM / event | slot_start | Нет однозначного источника | [источник](https://hardadventure.ru/storm2027) |
 | HARD TRAIL STORM / event | slot_start | Нет однозначного источника | [источник](https://hardadventure.ru/storm2027) |
 | HARD TRAIL STORM / event | slot_start | Нет однозначного источника | [источник](https://hardadventure.ru/storm2027) |
@@ -209,4 +219,9 @@
 | Мама, Я Бегу! (Осенний забег) / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguOsenniyzabeg2027) |
 | Мама, Я Бегу! (Осенний забег) / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguOsenniyzabeg2027) |
 | Мама, Я Бегу! (Осенний забег) / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguOsenniyzabeg2027) |
-| Novgorod ICE / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/file/3aec38fa-59da-4f10-a53c-7f097fa3d4ef/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20Novgorod%20ICE-2027.pdf/download) |
+| Десятый Кубок бегового клуба «ChelRunners» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DesyatyyKubokbegovogoklubaChelRunners) |
+| Десятый Кубок бегового клуба «ChelRunners» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DesyatyyKubokbegovogoklubaChelRunners) |
+| Десятый Кубок бегового клуба «ChelRunners» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DesyatyyKubokbegovogoklubaChelRunners) |
+| Симферопольский полумарафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Simferopolskiypolumarafon2027) |
+| Симферопольский полумарафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Simferopolskiypolumarafon2027) |
+| Симферопольский полумарафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Simferopolskiypolumarafon2027) |

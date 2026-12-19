@@ -2,22 +2,52 @@
 
 Подтверждение основных фактов не означает добавление в каталог или подтверждение регистрации, цены и времени.
 
-Запросов: 10. Статусы: children_only: 4, confirmed_core: 3, deferred: 46, needs_adapter: 192, needs_review: 7
+Запросов: 10. Статусы: children_only: 4, confirmed_core: 34, deferred: 14, needs_adapter: 192, needs_review: 4, unavailable: 1
 
 | Кандидат / ID | Результат | Первоисточник |
 |---|---|---|
-| discovery:c970d9510ab127fe422b | needs_review · Primary event name does not match candidate | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=djeirah2027) |
-| discovery:a7d5aba6fed31e232a23 | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2292) |
-| ЛОСЬ. ТРЕЙЛ 2027 · 2027-01-09, 2027-01-09 · Калуга | confirmed_core | [Источник](https://racetime.online/Kaluga_beg/losi2027) |
-| discovery:46145639957ef8baa7f7 | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/1460) |
-| discovery:7d706c3b4eaf660aa303 | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2265) |
-| discovery:c11565db9e8ad7eafe0a | needs_review · RussiaRunning event is not explicitly running | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=6032027) |
-| discovery:6b83eff1565e1166ce5e | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2295) |
-| Симферопольский полумарафон 2027 · 2027-03-21, 2027-03-21 · Симферополь, Республика Крым | confirmed_core | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Simferopolskiypolumarafon2027) |
-| discovery:97d69bfc6f1db78b54b7 | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2296) |
-| Альфа-Банк Донской марафон · 2027-09-19, 2027-09-19 · Ростов-на-Дону | confirmed_core | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Donskoymarafon2026) |
+| discovery:7ec72e8fec8523928c75 | needs_review · Primary city does not match candidate | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=56ylegkoatleticheskiyprobegPulkovoPushkin) |
+| Пробег &quot;Крещенские морозы&quot; · 2027-01-19, 2027-01-19 · Ростов-на-Дону | confirmed_core | [Источник](https://racetime.online/ti/Morozy2027) |
+| БСТ УльтраТрейл 2027 · 2027-05-01, 2027-05-02 · Севастополь, г. Балаклава, крепость Чембало | confirmed_core | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BSTUltraTreyl2027) |
+| 38 ВОЛГОГРАД МАРАФОН 2027 · 2027-05-10, 2027-05-10 · Волгоград, Волгоградская обл. | confirmed_core | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=38VOLGOGRADMARAFON2027) |
+| Степной Волк 2027 · 2027-05-16, 2027-05-16 · Оренбург | confirmed_core | [Источник](https://racetime.online/orenburg/StepeVolk2027) |
+| ЗаБег.РФ · Иркутск · 2027-05-22, 2027-05-22 · Иркутск | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| discovery:16de7163d72b9fcb5867 | needs_review · Limetime dates are outside the explicit 2027 season | [Источник](https://racetime.online/mstera/ZabegRFMstera2026) |
+| ЗаБег.РФ · Хабаровск · 2027-05-22, 2027-05-22 · Хабаровск | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Тверь · 2027-05-22, 2027-05-22 · Тверь | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Ялта · 2027-05-22, 2027-05-22 · Ялта | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Пермь · 2027-05-22, 2027-05-22 · Пермь | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Тюмень · 2027-05-22, 2027-05-22 · Тюмень | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Якутск · 2027-05-22, 2027-05-22 · Якутск | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Екатеринбург · 2027-05-22, 2027-05-22 · Екатеринбург | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Тамбов · 2027-05-22, 2027-05-22 · Тамбов | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Саратов · 2027-05-22, 2027-05-22 · Саратов | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Сириус · 2027-05-22, 2027-05-22 · Сириус | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Оренбург · 2027-05-22, 2027-05-22 · Оренбург | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Липецк · 2027-05-22, 2027-05-22 · Липецк | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Барнаул · 2027-05-22, 2027-05-22 · Барнаул | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Санкт-Петербург · 2027-05-22, 2027-05-22 · Санкт-Петербург | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Ставрополь · 2027-05-22, 2027-05-22 · Ставрополь | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Новосибирск · 2027-05-22, 2027-05-22 · Новосибирск | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Уфа · 2027-05-22, 2027-05-22 · Уфа | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Ярославль · 2027-05-22, 2027-05-22 · Ярославль | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Москва · 2027-05-22, 2027-05-22 · Москва | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Ростов-на-Дону · 2027-05-22, 2027-05-22 · Ростов-на-Дону | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Челябинск · 2027-05-22, 2027-05-22 · Челябинск | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Владимир · 2027-05-22, 2027-05-22 · Владимир | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Великий Новгород · 2027-05-22, 2027-05-22 · Великий Новгород | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Петрозаводск · 2027-05-22, 2027-05-22 · Петрозаводск | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Кемерово · 2027-05-22, 2027-05-22 · Кемерово | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Ульяновск · 2027-05-22, 2027-05-22 · Ульяновск | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Волгоград · 2027-05-22, 2027-05-22 · Волгоград | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Владивосток · 2027-05-22, 2027-05-22 · Владивосток | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| ЗаБег.РФ · Воронеж · 2027-05-22, 2027-05-22 · Воронеж | confirmed_core | [Источник](https://xn--80acghh.xn--p1ai/cities.json) |
+| discovery:a16460a13d5a929cb647 | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2302) |
+| discovery:acf2e3aab365b109d038 | unavailable · ValueError | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VecherniyzabegIVANKUPALATsvetokpaporotnika) |
+| discovery:0a37e68c6f27c7759fd1 | needs_review · RussiaRunning dates are outside the explicit 2027 season | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IIIpolumarafonRusskiySever) |
 
 Найдены ссылки на положения. Содержание и сезон документов этим этапом не подтверждены:
 
-- [Документ 1](https://reg.russiarunning.com/file/1b25020b-b38d-4b9d-90bb-cee6b356b7e5/2025%20%D0%94%D0%BE%D0%BD%D1%81%D0%BA%D0%BE%D0%B9%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD.docx/download)
-- [Документ 2](https://reg.russiarunning.com/file/dcb424bc-4366-445c-8e66-005347236c38/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A1%D0%B8%D0%BC%D1%84%D0%B5%D1%80%D0%BE%D0%BF%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%20%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027%20%D0%A0%D0%A0.doc/download)
+- [Документ 1](https://reg.russiarunning.com/file/6aab189d-adc0-4061-a887-122c9fdcbbba/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%91%D0%A1%D0%A227.docx/download)
+- [Документ 2](https://reg.russiarunning.com/file/9985db86-4514-40a5-a045-87991f9c29a9/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%92%D0%9C%202027.pdf/download)
+- [Документ 3](https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx)
