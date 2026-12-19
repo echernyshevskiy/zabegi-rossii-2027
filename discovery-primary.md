@@ -2,23 +2,22 @@
 
 Подтверждение основных фактов не означает добавление в каталог или подтверждение регистрации, цены и времени.
 
-Запросов: 10. Статусы: children_only: 4, confirmed_core: 7, date_conflict: 1, deferred: 49, needs_adapter: 192, needs_review: 2
+Запросов: 10. Статусы: children_only: 4, confirmed_core: 3, deferred: 46, needs_adapter: 192, needs_review: 7
 
 | Кандидат / ID | Результат | Первоисточник |
 |---|---|---|
-| Sergiev Trail. Зимняя Сказка 2027 · 2027-01-16, 2027-01-16 · Сергиев Посад, Московская область | confirmed_core | [Источник](https://reg.place/events/sergievtrail-zima27) |
-| Trail &quot;Дикая Коза&quot; · 2027-02-28, 2027-02-28 · Звягинки, Орловская область | confirmed_core | [Источник](https://reg.place/events/msqbluoq) |
-| Трейл в Юртах · 2027-10-02, 2027-10-02 · Руза, Московская область | confirmed_core | [Источник](https://reg.place/events/yurta27) |
-| Десятый Кубок бегового клуба &quot;ChelRunners&quot; · 2027-02-22, 2027-02-22 · Челябинск | confirmed_core | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DesyatyyKubokbegovogoklubaChelRunners) |
-| XII Офицерский марафон им. Н.Н.Быкова · 2027-02-23, 2027-02-23 · Ростов-на-Дону | confirmed_core | [Источник](https://racetime.online/ti/Oficermarathon2027) |
-| discovery:f87f7235c0878fb6785a | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2309) |
-| VIII Георгиевский полумарафон · 2027-05-15, 2027-05-15 · Новочеркасск | confirmed_core | [Источник](https://racetime.online/ti/GeorgPM2027) |
-| ДИГОРИЯ УЛЬТРА ТРЕЙЛ 2027 · 2027-07-31, 2027-08-01 · Камата, Северная Осетия | date_conflict · В календаре-источнике: 2027-07-01 | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OTreylDigoriya2027) |
-| Солонешное трейл 2027 · 2027-08-21, 2027-08-21 · Алтайский край Солонешенский районе с. Солонешное, Цветочная улица, 1 | confirmed_core | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Soloneshnoetreyl2027) |
-| discovery:d24e836a28a61ecdf941 | needs_review · RussiaRunning dates are outside the explicit 2027 season | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=cut2028) |
+| discovery:c970d9510ab127fe422b | needs_review · Primary event name does not match candidate | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=djeirah2027) |
+| discovery:a7d5aba6fed31e232a23 | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2292) |
+| ЛОСЬ. ТРЕЙЛ 2027 · 2027-01-09, 2027-01-09 · Калуга | confirmed_core | [Источник](https://racetime.online/Kaluga_beg/losi2027) |
+| discovery:46145639957ef8baa7f7 | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/1460) |
+| discovery:7d706c3b4eaf660aa303 | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2265) |
+| discovery:c11565db9e8ad7eafe0a | needs_review · RussiaRunning event is not explicitly running | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=6032027) |
+| discovery:6b83eff1565e1166ce5e | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2295) |
+| Симферопольский полумарафон 2027 · 2027-03-21, 2027-03-21 · Симферополь, Республика Крым | confirmed_core | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Simferopolskiypolumarafon2027) |
+| discovery:97d69bfc6f1db78b54b7 | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2296) |
+| Альфа-Банк Донской марафон · 2027-09-19, 2027-09-19 · Ростов-на-Дону | confirmed_core | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Donskoymarafon2026) |
 
 Найдены ссылки на положения. Содержание и сезон документов этим этапом не подтверждены:
 
-- [Документ 1](https://reg.russiarunning.com/file/16b0fbc8-84e5-461c-95b0-a87dd6e4d7b0/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%94%D0%B8%D0%B3%D0%BE%D1%80%D0%B8%D1%8F%202027.pdf/download)
-- [Документ 2](https://reg.russiarunning.com/file/31ece471-b978-45d4-9c9a-f357d6576eba/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%94%D0%B5%D1%81%D1%8F%D1%82%D1%8B%D0%B9%20%D0%9A%D1%83%D0%B1%D0%BE%D0%BA%20ChelRunners%202027.doc/download)
-- [Документ 3](https://reg.russiarunning.com/file/d2ce4631-dceb-419f-b6b1-14f92307135b/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A1%D0%BE%D0%BB%D0%BE%D0%BD%D0%B5%D1%88%D0%BD%D0%BE%D0%B5%20%D1%82%D1%80%D0%B5%D0%B9%D0%BB%202027.docx/download)
+- [Документ 1](https://reg.russiarunning.com/file/1b25020b-b38d-4b9d-90bb-cee6b356b7e5/2025%20%D0%94%D0%BE%D0%BD%D1%81%D0%BA%D0%BE%D0%B9%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD.docx/download)
+- [Документ 2](https://reg.russiarunning.com/file/dcb424bc-4366-445c-8e66-005347236c38/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A1%D0%B8%D0%BC%D1%84%D0%B5%D1%80%D0%BE%D0%BF%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%20%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027%20%D0%A0%D0%A0.doc/download)
