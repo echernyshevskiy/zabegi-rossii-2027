@@ -3,8 +3,9 @@
 Решение владельца 14.12.2026: новые старты не должны оставаться без точки. Для каждого
 российского старта без координат (ни в `races.txt`, ни в `work/map_locations.json`) берётся
 колонка места, по ней ищется объект в OpenStreetMap (Nominatim, не чаще раза в секунду,
-не больше `LIMIT` запросов за прогон). Точка принимается, только если лежит в регионе старта
-по границам Natural Earth или не дальше `TOLERANCE_KM` от его границы (контуры упрощены).
+не больше `LIMIT` запросов за прогон). Результат принимается, только если его название
+содержит все компоненты поискового запроса и он лежит в регионе старта по границам Natural
+Earth или не дальше `TOLERANCE_KM` от его границы (контуры упрощены).
 Найденное пишется как `precision: area` («Ориентир») со ссылкой на объект OSM и `auto: true`.
 Зарубежные старты пропускаются: их точка задаётся в профиле вручную.
 """
@@ -39,18 +40,30 @@ def missing(races_text, locations, regions):
 
 
 def queries(place, region_name=''):
-    """От самого точного к грубому: «парк, район, город» → «район, город» → «город» → части по одной
-    → части с названием региона."""
+    """От самого точного к грубому: «парк, район, город» → «район, город» → «город».
+
+    Отдельные части места без контекста не ищутся.
+    """
     parts = [re.sub(r'^Федеральная территория\s+', '', p.strip()) for p in re.split(r',|—|–', place)
              if p.strip() and 'уточня' not in p.casefold()]
     if not parts:
         return []
     city, specific = parts[0], parts[1:]
     result = [', '.join([*reversed(specific[:i]), city]) for i in range(len(specific), 0, -1)]
-    result += parts
-    if region_name:
-        result += [f'{part}, {region_name}' for part in parts if part != region_name]
+    result.append(city)
+    if region_name and region_name.casefold() not in {part.casefold() for part in parts}:
+        result.append(f'{city}, {region_name}')
     return list(dict.fromkeys(result))
+
+
+def matches_query(query, hit):
+    """Reject partial Nominatim matches that only happen to lie inside the race region."""
+    display_name = hit.get('display_name')
+    if not isinstance(display_name, str):
+        return False
+    expected = set(re.findall(r'[^\W_]+', query.casefold(), flags=re.UNICODE))
+    actual = set(re.findall(r'[^\W_]+', display_name.casefold(), flags=re.UNICODE))
+    return bool(expected) and expected <= actual
 
 
 def search(query, fetch=None):
@@ -121,6 +134,8 @@ def locate(place, code, regions, fetch=None, budget=None):
                 return None
             budget[0] -= 1
         for hit in search(query, fetch) or []:
+            if not matches_query(query, hit):
+                continue
             lat, lon = round(float(hit['lat']), 6), round(float(hit['lon']), 6)
             if hit.get('osm_type') in ('node', 'way', 'relation') and str(hit.get('osm_id', '')).isdigit() \
                     and in_region(lon, lat, code, regions):
