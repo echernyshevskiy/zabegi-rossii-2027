@@ -24078,5 +24078,28 @@
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YaSENEVOMARAFON"
     }
+  },
+  "Марафон в песках": {
+    "state": "soldout",
+    "originalName": "Marathon des Sables Legendary",
+    "utcOffset": "+01:00",
+    "regUrl": "https://marathondessables.com/en/event/mds-legendary-2027",
+    "registrationNote": "Места закончились. У организатора открыт лист ожидания.",
+    "slots": [
+      {
+        "km": 250,
+        "name": "Около 250 км · 6 этапов",
+        "date": "2027-04-04",
+        "id": 1,
+        "legacyKeys": [
+          [
+            250,
+            "Около 250 км · 6 этапов"
+          ]
+        ]
+      }
+    ],
+    "description": "Многодневный пробег через марокканскую Сахару, который проводят с 1986 года. Участники несут еду и снаряжение на себе, ночуют в берберских палатках и проходят шесть этапов, один из них — около 80 км. Темп отсечек рассчитан и на тех, кто идёт пешком. Точный маршрут организатор раскрывает уже в лагере, перед первым этапом.",
+    "descriptionSource": "https://marathondessables.com/en/event/mds-legendary-2027"
   }
 }
