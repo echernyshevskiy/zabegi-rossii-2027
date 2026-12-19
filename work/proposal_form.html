@@ -6,7 +6,7 @@
     <fieldset id="proposal-fields">
       <label for="proposal-name">Название забега<input id="proposal-name" name="name" required maxlength="150" autocomplete="off"></label>
       <label for="proposal-place">Город или локация и регион<input id="proposal-place" name="place" required maxlength="200" autocomplete="off"></label>
-      <label for="proposal-date">Дата или месяц в 2027 году<input id="proposal-date" name="date" required maxlength="80" pattern=".*2027.*" placeholder="Например: 15 мая 2027" title="Укажите дату или месяц и год 2027" autocomplete="off"></label>
+      <label for="proposal-date">Дата или месяц в 2027 году<input id="proposal-date" name="date" required maxlength="80" placeholder="15.05.2027" aria-describedby="proposal-date-hint" autocomplete="off"><span id="proposal-date-hint" aria-live="polite">Можно по-разному: 15.05.2027, 05.2027 или 15 мая.</span></label>
       <label for="proposal-source">Ссылка на источник<input id="proposal-source" name="source" type="url" required maxlength="1000" placeholder="https://" aria-describedby="proposal-source-hint"><span id="proposal-source-hint">Сайт организатора, положение или страница регистрации.</span></label>
       <label for="proposal-type">Тип забега<select id="proposal-type" name="type"><option>Уточняется</option><option>Асфальт</option><option>Сититрейл</option><option>Горный трейл</option><option>Трейл</option></select></label>
       <label for="proposal-details" class="proposal-details">Дистанции и другие детали — необязательно<textarea id="proposal-details" name="details" rows="3" maxlength="1200"></textarea></label>

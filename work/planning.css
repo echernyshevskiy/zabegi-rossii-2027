@@ -73,6 +73,7 @@
 .proposal-status{margin:10px 0;overflow-wrap:anywhere}
 .result-bar #proposal-open{min-height:44px;background:var(--white);font-weight:500}
 @media(max-width:750px){.proposal-form fieldset{grid-template-columns:1fr}}
+#proposal-date-hint.is-read{color:var(--trail);font-weight:650}
 .team-transfer{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
 .team-transfer h2{font-size:1rem;margin:0 0 6px}
 .team-transfer ul{margin:10px 0;padding-left:20px;max-height:240px;overflow:auto;overflow-wrap:anywhere}
@@ -96,10 +97,12 @@
 @media(max-width:750px){.team-account{flex-basis:auto;margin-top:6px}}
 .source-open{color:var(--trail);font-weight:700}
 .race-planning{display:grid;gap:10px;max-width:900px}
-.race-planning p{margin:0}
+/* Текст карточки — во всю ширину таблицы дистанций: узкая колонка оставляла пустую половину строки. */
+.race-planning p{margin:0;max-width:none}
+.race-planning .support-details{max-width:none}
 .route-summary{display:flex;flex-wrap:wrap;gap:3px 14px;align-items:baseline}
 /* Всё о забеге под дистанциями — абзацами, без подзаголовков и ссылок. */
-.race-about{display:grid;gap:6px;max-width:73ch;font-size:.875rem;line-height:1.5}
+.race-about{display:grid;gap:6px;font-size:.875rem;line-height:1.5}
 .race-about .registration-reminder{justify-self:start;min-height:36px;font-size:.8rem}
 .reg-summary strong{font-weight:700;color:var(--ink)}
 .reg-summary .source-open{color:var(--trail)}

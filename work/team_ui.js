@@ -86,10 +86,19 @@ function renderTeamTransfer() {
   if (state.unknown.length) panel.append(make('p',{},'Не удалось сопоставить '+state.unknown.length+' старых отметок с текущим каталогом. Они останутся на устройстве.'));
   if (!state.persistent) panel.append(make('p',{},'Браузер не разрешил сохранить результат переноса на устройстве. Локальная копия может появиться снова после перезагрузки.'));
 }
+// Длинный ник может перенестись после «_», «.» или «-»: целиком он уходил на новую строку и оставлял пустое место.
+function nickParts(nick) {
+  return nick.length<10?[nick]:nick.split(/(?<=[^_.-]{2}[_.-])(?=[^_.-]{3})/);
+}
 function teamGroupLine(label,group,suffix=()=>'') {
   const line=make('p',{class:'team-group'});
   line.append(make('strong',{},label));
-  if (teamReadState.me&&group?.members?.length) line.append(': '+group.members.map(p=>p.nick+suffix(p)).join(', '));
+  if (teamReadState.me&&group?.members?.length) group.members.forEach((person,index)=>{
+    line.append(index?', ':': ');
+    nickParts(person.nick).forEach((part,at)=>{if (at) line.append(make('wbr'));line.append(part);});
+    const extra=suffix(person);
+    if (extra) line.append(extra);
+  });
   return line;
 }
 function athleteCount(n) {

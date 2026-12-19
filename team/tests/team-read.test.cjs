@@ -198,5 +198,9 @@ test('тексты из хранилища выводятся как текст�
   vm.runInContext(source,ctx);
   const name='<img src=x onerror=alert(1)>';
   const line=ctx.teamGroupLine('Хотят',{count:1,members:[{id:1,nick:name}]});
-  assert.equal(line.children[1],': '+name);assert.equal('innerHTML' in line,false);
+  assert.equal(line.children.slice(1).join(''),': '+name);assert.equal('innerHTML' in line,false);
+  // Длинный ник делится только подсказками переноса: сам текст прежний, короткий ник цел.
+  const long=ctx.teamGroupLine('Хотят',{count:2,members:[{id:1,nick:'@very_long_nickname'},{id:2,nick:'@an_na'}]}).children.slice(1);
+  assert.equal(long.filter(part=>part.tag==='wbr').length,2);
+  assert.equal(long.filter(part=>typeof part==='string').join(''),': @very_long_nickname, @an_na');
 });
