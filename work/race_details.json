@@ -23246,7 +23246,8 @@
           "source": "new-race-281",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=38VOLGOGRADMARAFON2027",
           "code": "5206aeea-a150-4700-a218-365bbdf3bbb7"
-        }
+        },
+        "price": 2000
       },
       {
         "km": 10,
@@ -23264,7 +23265,8 @@
           "source": "new-race-281",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=38VOLGOGRADMARAFON2027",
           "code": "710d2282-a52b-4501-98cb-9935b834a888"
-        }
+        },
+        "price": 2300
       },
       {
         "km": 21.1,
@@ -23282,7 +23284,8 @@
           "source": "new-race-281",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=38VOLGOGRADMARAFON2027",
           "code": "7fed9d01-f7da-4e6d-97ba-beffbe791b4a"
-        }
+        },
+        "price": 2500
       },
       {
         "km": 42.2,
@@ -23300,7 +23303,8 @@
           "source": "new-race-281",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=38VOLGOGRADMARAFON2027",
           "code": "8cd01027-1eb2-436f-8888-cb7831507ba5"
-        }
+        },
+        "price": 3000
       },
       {
         "km": 1,
@@ -23369,6 +23373,44 @@
       "on": "2026-12-19",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=38VOLGOGRADMARAFON2027"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=38VOLGOGRADMARAFON2027"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=38VOLGOGRADMARAFON2027"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=38VOLGOGRADMARAFON2027"
+      },
+      "missing:4": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 4,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=38VOLGOGRADMARAFON2027"
+      },
+      "missing:5": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 5,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=38VOLGOGRADMARAFON2027"
+      },
+      "missing:6": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 6,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=38VOLGOGRADMARAFON2027"
+      }
     }
   },
   "Степной Волк": {
@@ -23499,7 +23541,8 @@
           "code": "10"
         },
         "label": "10 км",
-        "minAge": 16
+        "minAge": 16,
+        "price": 850
       },
       {
         "km": 21.1,
@@ -23519,7 +23562,8 @@
           "code": "21"
         },
         "label": "Полумарафон · 21,1 км",
-        "minAge": 18
+        "minAge": 18,
+        "price": 850
       },
       {
         "km": 5,
@@ -23539,7 +23583,8 @@
           "code": "5"
         },
         "label": "5 км",
-        "minAge": 12
+        "minAge": 12,
+        "price": 850
       }
     ],
     "state": "open",
@@ -23567,6 +23612,26 @@
       "on": "2026-12-19",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=AKADEMIChESKIYMARAFON2zabeg"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=AKADEMIChESKIYMARAFON2zabeg"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=AKADEMIChESKIYMARAFON2zabeg"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=AKADEMIChESKIYMARAFON2zabeg"
+      }
     }
   },
   "Останкинский марафон": {
@@ -23589,7 +23654,8 @@
           "code": "10"
         },
         "label": "10 км",
-        "minAge": 16
+        "minAge": 16,
+        "price": 850
       },
       {
         "km": 21.1,
@@ -23609,7 +23675,8 @@
           "code": "21"
         },
         "label": "Полумарафон · 21,1 км",
-        "minAge": 18
+        "minAge": 18,
+        "price": 850
       },
       {
         "km": 5,
@@ -23629,7 +23696,8 @@
           "code": "5"
         },
         "label": "5 км",
-        "minAge": 12
+        "minAge": 12,
+        "price": 850
       }
     ],
     "state": "open",
@@ -23657,6 +23725,26 @@
       "on": "2026-12-19",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OSTANKINSKIYMARAFON2027"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OSTANKINSKIYMARAFON2027"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OSTANKINSKIYMARAFON2027"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OSTANKINSKIYMARAFON2027"
+      }
     }
   },
   "Покровское-Стрешнево марафон": {
@@ -23679,7 +23767,8 @@
           "code": "10"
         },
         "label": "10 км",
-        "minAge": 16
+        "minAge": 16,
+        "price": 847
       },
       {
         "km": 21.1,
@@ -23699,7 +23788,8 @@
           "code": "21"
         },
         "label": "Полумарафон · 21,1 км",
-        "minAge": 18
+        "minAge": 18,
+        "price": 847
       },
       {
         "km": 5,
@@ -23719,7 +23809,8 @@
           "code": "5"
         },
         "label": "5 км",
-        "minAge": 12
+        "minAge": 12,
+        "price": 847
       }
     ],
     "state": "open",
@@ -23747,6 +23838,223 @@
       "on": "2026-12-19",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=POKROVSKOESTREShNEVOMARAFON2027"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=POKROVSKOESTREShNEVOMARAFON2027"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=POKROVSKOESTREShNEVOMARAFON2027"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=POKROVSKOESTREShNEVOMARAFON2027"
+      }
+    }
+  },
+  "Солонешное трейл": {
+    "slots": [
+      {
+        "km": 10,
+        "name": "M",
+        "date": "2027-08-21",
+        "time": "08:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            10,
+            "M"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-286",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Soloneshnoetreyl2027",
+          "code": "054bb11f-1c9c-4e54-9d2d-855575485376"
+        },
+        "label": "M · 10 км"
+      },
+      {
+        "km": 5,
+        "name": "S",
+        "date": "2027-08-21",
+        "time": "08:00",
+        "id": 2,
+        "legacyKeys": [
+          [
+            5,
+            "S"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-286",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Soloneshnoetreyl2027",
+          "code": "20884a9b-ad24-4e1d-b89c-4f3490e8f91c"
+        },
+        "label": "S · 5 км"
+      },
+      {
+        "km": 30,
+        "name": "XL",
+        "date": "2027-08-21",
+        "time": "08:00",
+        "id": 3,
+        "legacyKeys": [
+          [
+            30,
+            "XL"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-286",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Soloneshnoetreyl2027",
+          "code": "99608d34-6c35-4209-9f44-6b53541f009d"
+        },
+        "label": "XL · 30 км"
+      },
+      {
+        "km": 20,
+        "name": "L",
+        "date": "2027-08-21",
+        "time": "08:00",
+        "id": 4,
+        "legacyKeys": [
+          [
+            20,
+            "L"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-286",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Soloneshnoetreyl2027",
+          "code": "c928d5e1-0e11-4b8d-8907-42ba190adcc5"
+        },
+        "label": "L · 20 км"
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/Soloneshnoetreyl2027",
+    "addedOn": "2026-12-19",
+    "newUntil": "2027-01-02",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "Soloneshnoetreyl2027",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Soloneshnoetreyl2027",
+        "name": "Забег «Солонешное Трейл»",
+        "place": "Солонешное · Алтайский край",
+        "direct": true,
+        "date": "2027-08-21"
+      },
+      "card_digest": "579fc80ced03ac1687a2080a663c1e5d8731d3bca83a81855f51b5814eb99730",
+      "rules_digest": "41e2ff909e6bb07c30afc709fdc919d368764a412392e5276f3806ae93e92e5e",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/d2ce4631-dceb-419f-b6b1-14f92307135b/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A1%D0%BE%D0%BB%D0%BE%D0%BD%D0%B5%D1%88%D0%BD%D0%BE%D0%B5%20%D1%82%D1%80%D0%B5%D0%B9%D0%BB%202027.docx/download",
+    "sourcePlace": "Алтайский край Солонешенский районе с. Солонешное, Цветочная улица, 1",
+    "registrationCheck": {
+      "on": "2026-12-19",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Soloneshnoetreyl2027"
+    }
+  },
+  "Ясенево марафон — финал всей серии": {
+    "slots": [
+      {
+        "km": 10,
+        "name": "10 км (с 16 лет)",
+        "date": "2027-09-23",
+        "time": "15:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            10,
+            "10 км (с 16 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-287",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YaSENEVOMARAFON",
+          "code": "10"
+        },
+        "label": "10 км",
+        "minAge": 16
+      },
+      {
+        "km": 21.1,
+        "name": "Полумарафон (с 18 лет)",
+        "date": "2027-09-23",
+        "time": "15:00",
+        "id": 2,
+        "legacyKeys": [
+          [
+            21.1,
+            "Полумарафон (с 18 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-287",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YaSENEVOMARAFON",
+          "code": "21"
+        },
+        "label": "Полумарафон · 21,1 км",
+        "minAge": 18
+      },
+      {
+        "km": 5,
+        "name": "5 км (с 12 лет)",
+        "date": "2027-09-23",
+        "time": "15:00",
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "5 км (с 12 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-287",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YaSENEVOMARAFON",
+          "code": "5"
+        },
+        "label": "5 км",
+        "minAge": 12
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/YaSENEVOMARAFON",
+    "addedOn": "2026-12-19",
+    "newUntil": "2027-01-02",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "YaSENEVOMARAFON",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YaSENEVOMARAFON",
+        "name": "Пробег «125 районов-марафонов — Ясенево марафон»",
+        "place": "Москва",
+        "direct": true,
+        "date": "2027-09-23"
+      },
+      "card_digest": "010a60d2f5b00a9e3619800823cf4c55b983dccd525a82d2348078404a6ce317",
+      "rules_digest": "41e2ff909e6bb07c30afc709fdc919d368764a412392e5276f3806ae93e92e5e",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/a77e02b1-24ad-4cee-906f-0071789ad8a7/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_125%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%B2%20%D1%80%D0%B0%D0%B9%D0%BE%D0%BD%D0%B5%20%D0%AF%D1%81%D0%B5%D0%BD%D0%B5%D0%B2%D0%BE_23%20%D1%81%D0%B5%D0%BD%D1%82%D1%8F%D0%B1%D1%80%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0.doc/download",
+    "registrationCheck": {
+      "on": "2026-12-19",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YaSENEVOMARAFON"
     }
   }
 }
