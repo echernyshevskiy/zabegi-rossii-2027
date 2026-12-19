@@ -153,11 +153,12 @@ test('недействительный или отключённый ключ з
     assert.equal(h.client.state().hasKey,false);assert.equal(h.client.state().me,null);assert.ok(h.client.state().accessError);
   }
 });
-test('ошибка сети после успеха убирает старые ники, показывает недоступность и допускает ручное повторение',async()=>{
+test('ошибка сети после успеха оставляет последнюю копию без права записи и допускает повторение',async()=>{
   let failed=false;
   const h=fixture({hash:'#key='+key,fetch:()=>{if(failed)throw Error('internal-server-secret');return response(member);}});
   await h.client.refresh();failed=true;await h.client.refresh();
-  assert.equal(h.client.state().phase,'unavailable');assert.equal(h.client.state().snapshot,null);assert.equal(h.client.state().me,null);
+  assert.equal(h.client.state().phase,'unavailable');assert.equal(h.client.state().me.nick,'А');
+  assert.equal(h.client.state().cached,true);assert.equal(h.client.state().snapshot.writable,false);assert.equal(h.values.has(api.privateCacheName),true);
   assert.equal(JSON.stringify(h.client.state()).includes('internal-server-secret'),false);
   failed=false;await h.client.refresh();assert.equal(h.client.state().phase,'ready');
 });
