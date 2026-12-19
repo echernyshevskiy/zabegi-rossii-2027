@@ -52,6 +52,31 @@ class SourceTransportTests(TestCase):
         policy.reset()
         self.assertEqual(policy.failures, {})
 
+    def test_hung_host_stops_taking_time_when_the_run_budget_is_spent(self):
+        policy, clock = self.policy()
+        def hang(url):
+            with self.assertRaises(URLError) as caught, policy.request(url, temporary=is_temporary):
+                clock.now += 30
+                raise URLError(TimeoutError('read'))
+            return caught.exception
+        for number in range(40):  # Every page of the host is tried, as a full run does.
+            url = f'https://goldenultra.ru/{number}'
+            if isinstance(hang(url), HostCooldown) and policy.recover(url): hang(url)
+            clock.now += 61
+        self.assertLess(policy.lost, policy.budget + 30)
+        self.assertIsInstance(hang('https://goldenultra.ru/last'), HostCooldown)
+        self.assertIn('budget', str(hang('https://video.goldenultra.ru/mirror')))
+        self.assertFalse(policy.recover('https://goldenultra.ru/last'))
+        with policy.request('https://other.example/a', temporary=is_temporary): pass
+        policy.reset()
+        with policy.request('https://goldenultra.ru/next-run', temporary=is_temporary): pass
+
+    def test_slow_successful_answers_do_not_spend_the_budget(self):
+        policy, clock = self.policy()
+        for number in range(20):
+            with policy.request(f'https://goldenultra.ru/{number}', temporary=is_temporary): clock.now += 25
+        self.assertEqual(policy.lost, 0)
+
     def test_http_429_defers_further_requests_without_sleeping_retry_after(self):
         policy, clock = self.policy()
         headers = Message(); headers['Retry-After'] = '120'

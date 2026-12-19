@@ -1,3 +1,4 @@
+import re
 import unittest
 from pathlib import Path
 from unittest.mock import Mock
@@ -90,6 +91,17 @@ class SourceUnavailabilityTests(unittest.TestCase):
         # report and must retain their real source-unavailability notification.
         self.assertNotIn('queue_ready',job)
         self.assertIn('python -m unittest discover -s pilot/tests',source)
+        # Тесты идут параллельно со сверкой, поэтому каждое пишущее задание ждёт их успеха само
+        # или через review_state: сломанная main не меняет очередь, задачи и PR.
+        jobs=dict(re.findall(r'^  (\w+):\n((?:    .*\n|\n)+)',source.split('\njobs:\n',1)[1],re.M))
+        self.assertIn('unittest discover -s pilot/tests',jobs['tests'])
+        self.assertNotIn('unittest discover',jobs['compare'])
+        for name in ('unavailable','review_state','draft'):
+            self.assertIn('needs: [tests, compare]',jobs[name])
+            self.assertIn("needs.tests.result == 'success'",jobs[name])
+        for name in ('auto_draft','daily_digest'):
+            self.assertIn("needs.review_state.outputs.saved == 'true'",jobs[name])
+        self.assertEqual(set(jobs),{'tests','compare','unavailable','review_state','daily_digest','reliability','auto_draft','draft'})
 
 
 if __name__ == '__main__':
