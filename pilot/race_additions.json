@@ -4515,6 +4515,67 @@
           ]
         }
       ]
+    },
+    "288": {
+      "provider": "reviewed_abroad",
+      "reviewed_on": "2026-12-20",
+      "row": "288|04-02|04-12|W-MAR|30.9202|-6.9109|T|C|Марафон в песках|Пустыня Сахара, сбор в Уарзазате|What An Adventure||Точка на карте — Уарзазат, откуда участников везут к старту. Первый этап — 4 апреля, последний — 10 апреля.|https://marathondessables.com/en/event/mds-legendary-2027|https://marathondessables.com/en/format/mds-legendary",
+      "detail": {
+        "state": "soldout",
+        "originalName": "Marathon des Sables Legendary",
+        "utcOffset": "+01:00",
+        "regUrl": "https://marathondessables.com/en/event/mds-legendary-2027",
+        "registrationNote": "Места закончились. У организатора открыт лист ожидания.",
+        "slots": [
+          {
+            "km": 250,
+            "name": "Около 250 км · 6 этапов",
+            "date": "2027-04-04",
+            "id": 1,
+            "legacyKeys": [
+              [
+                250,
+                "Около 250 км · 6 этапов"
+              ]
+            ]
+          }
+        ],
+        "description": "Многодневный пробег через марокканскую Сахару, который проводят с 1986 года. Участники несут еду и снаряжение на себе, ночуют в берберских палатках и проходят шесть этапов, один из них — около 80 км. Темп отсечек рассчитан и на тех, кто идёт пешком. Точный маршрут организатор раскрывает уже в лагере, перед первым этапом.",
+        "descriptionSource": "https://marathondessables.com/en/event/mds-legendary-2027"
+      },
+      "distance_ids": [
+        1
+      ],
+      "url": "https://marathondessables.com/en/event/mds-legendary-2027",
+      "date_fragment": "From 02 to April 12, 2027",
+      "pages": [
+        {
+          "url": "https://marathondessables.com/en/event/mds-legendary-2027",
+          "fragments": [
+            "41th edition From 02 to April 12, 2027 Sahara Desert, Morocco",
+            "held in the Sahara since 1986",
+            "The course covers approximately 250 km, divided into 6 stages",
+            "All offers for the MDS Legendary 2027 are currently fully booked",
+            "Day 3 Sunday, April 4 Night : Bivouac Stage 1",
+            "Jour 9 Samedi 10 avril Night : Hotel Étape 6",
+            "This format also includes a long stage of approximately 80 km",
+            "Time cut-offs are set at 3.5 km/h, allowing walkers to complete the adventure on time",
+            "Participants sleep in traditional 8-person Berber tents"
+          ]
+        },
+        {
+          "url": "https://registration.marathondessables.com/regulations-and-terms-legendary-2027",
+          "fragments": [
+            "Race Regulation MDS Legendary 2027",
+            "The Event is organised and marketed by WHAT AN ADVENTURE (WAA)"
+          ]
+        }
+      ],
+      "proposal": {
+        "issue": 434,
+        "request_id": "01a28ff3-364e-73cf-bee6-442ad59123eb",
+        "proposal_digest": "c613ed192a9b98df1effc858ad44a7d7d365d17b6cfe6379024fc0850f379dde"
+      }
     }
   }
 }
