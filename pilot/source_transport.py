@@ -12,14 +12,18 @@ def family(url):
 
 
 class HostCooldown(URLError):
-    def __init__(self, seconds):
+    def __init__(self, seconds, *, exhausted=False):
         self.retry_after_seconds = max(1, int(seconds) + 1)
-        super().__init__(f'Temporary host cooldown; source not downloaded; retry after {self.retry_after_seconds}s')
+        super().__init__('Host waiting budget exhausted; source not downloaded in this run' if exhausted else
+                         f'Temporary host cooldown; source not downloaded; retry after {self.retry_after_seconds}s')
 
 
 class Transport:
-    def __init__(self, *, interval=1.0, cooldown=60.0, clock=time.monotonic, sleep=time.sleep):
+    def __init__(self, *, interval=1.0, cooldown=60.0, budget=150.0, clock=time.monotonic, sleep=time.sleep):
         self.interval, self.cooldown = interval, cooldown
+        # Seconds one run may lose on hung connections and cooldown waits of the family
+        # (20.12.2026: an unresponsive host used to take 9 of the 18 minutes of a run).
+        self.budget = budget
         self.clock, self.sleep = clock, sleep
         self.lock = Lock()
         self.reset()
@@ -30,6 +34,7 @@ class Transport:
         self.failures = {}
         self.blocked_until = {}
         self.recovered_hosts = set()
+        self.lost = 0.0
 
     def recover(self, url, *, max_wait=60):
         """One bounded probe per host/run; never bypass a longer Retry-After."""
@@ -38,7 +43,9 @@ class Transport:
         with self.lock:
             remaining=self.blocked_until.get(host,0)-self.clock()
             if remaining<=0 or remaining>max_wait or host in self.recovered_hosts:return False
+            if self.lost+remaining>=self.budget:return False
             self.recovered_hosts.add(host)
+            self.lost+=remaining
             self.sleep(remaining)
             return True
 
@@ -49,6 +56,8 @@ class Transport:
             return
         host = urlsplit(url).hostname
         with self.lock:
+            if self.lost >= self.budget:
+                raise HostCooldown(self.cooldown, exhausted=True)
             remaining = self.blocked_until.get(host, 0) - self.clock()
             if remaining > 0:
                 raise HostCooldown(remaining)
@@ -56,6 +65,7 @@ class Transport:
                 delay = self.interval - (self.clock() - self.finished)
                 if delay > 0:
                     self.sleep(delay)
+            started = self.clock()
             try:
                 yield
             except Exception as error:
@@ -64,6 +74,8 @@ class Transport:
                     error.code == 429 or error.code == 503 and bool(headers.get('Retry-After')))
                 # An individual broken page (e.g. HTTP 500/404) must not suspend
                 # otherwise reachable documents on the same host.
+                if temporary(error) and not isinstance(error, HTTPError):
+                    self.lost += self.clock() - started
                 if (temporary(error) and not isinstance(error, HTTPError)) or rate_limited:
                     self.failures[host] = self.failures.get(host, 0) + 1
                     if self.failures[host] >= 2 or rate_limited:

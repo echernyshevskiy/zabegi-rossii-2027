@@ -304,7 +304,7 @@ class SourceChecks(unittest.TestCase):
         self.assertEqual(second['sources'][0]['evidence_url'], source.fallback.url)
         self.assertFalse(second['sources'][0].get('reused'))
 
-    def test_http_429_is_deferred_and_grut_allows_90_seconds(self):
+    def test_http_429_is_deferred_and_grut_allows_30_seconds(self):
         source = next(source for source in SOURCES if source.key == 'grut')
         opener = Mock()
         opener.open.side_effect = HTTPError(source.url, 429, 'Busy', None, None)
@@ -314,8 +314,8 @@ class SourceChecks(unittest.TestCase):
         self.assertEqual(opener.open.call_count, 1)
         self.assertEqual(opener.open.call_args.kwargs['timeout'], 15)
         delay.assert_not_called()
-        self.assertEqual(next(item for item in SOURCES if item.key == 'rules').timeout, 90)
-        self.assertEqual(source.fallback.timeout, 60)
+        self.assertEqual(next(item for item in SOURCES if item.key == 'rules').timeout, 30)
+        self.assertEqual(source.fallback.timeout, 30)
 
     def test_retry_when_content_length_exposes_truncated_response(self):
         source = SOURCES[0]
