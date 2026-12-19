@@ -1337,7 +1337,14 @@
     "28": {
       "city_code": "zabeg2027_463828_2205",
       "event_code": "zabeg2027",
-      "city": "Зеленоградск"
+      "city": "Зеленоградск",
+      "course_proof": true,
+      "bindings": {
+        "zabeg2027_463828_2205_1": {"id": 1, "metres": 1000, "km": 1, "title": "1 км", "min_age": 6},
+        "zabeg2027_463828_2205_5": {"id": 2, "metres": 5000, "km": 5, "title": "ПСБ 5 км", "min_age": 16},
+        "zabeg2027_463828_2205_10": {"id": 3, "metres": 10000, "km": 10, "title": "10 км", "min_age": 18},
+        "zabeg2027_463828_2205_21": {"id": 4, "metres": 21100, "km": 21.1, "title": "21.1 км", "min_age": 18}
+      }
     },
     "88": {
       "city_code": "doroga2027",
@@ -1848,6 +1855,111 @@
     "пятигорска": "пятигорск"
   },
   "regulations": {
+    "28": {
+      "url": "https://heroleague.ru/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx",
+      "sha256": "2d21e7847992398f5c8e063bebb788c462b8113534c37e2f0fe0fb90903a5880",
+      "media_type": "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+      "dates": [
+        "2027-05-22",
+        "2027-05-22"
+      ],
+      "reviewed_on": "2026-12-20",
+      "facts": [],
+      "addition_proof": {
+        "listing": "heroleague-formats-28",
+        "url": "https://amberman.net/events/run/580-zabeg-rf.html",
+        "fragments": [
+          "Дата проведения: 22 мая 2027",
+          "Место проведения: ЗаБег.РФ Зеленоградск"
+        ]
+      },
+      "additions": [
+        {
+          "slot": {
+            "id": 1,
+            "km": 1,
+            "name": "1 км",
+            "date": "2027-05-22",
+            "minAge": 6,
+            "legacyKeys": [
+              [
+                1,
+                "1 км"
+              ]
+            ],
+            "sourceBinding": {
+              "source": "heroleague-formats-28",
+              "url": "https://heroleague.ru/api/event_format/event/zabeg2027_463828_2205",
+              "code": "zabeg2027_463828_2205_1"
+            }
+          },
+          "evidence": "Положение ЗаБег.РФ 2027, разделы II и IV: 1 км, допуск с 6 лет. Код билета подтверждён API Лиги Героев для Зеленоградска."
+        },
+        {
+          "slot": {
+            "id": 2,
+            "km": 5,
+            "name": "ПСБ 5 км",
+            "date": "2027-05-22",
+            "minAge": 16,
+            "legacyKeys": [
+              [
+                5,
+                "ПСБ 5 км"
+              ]
+            ],
+            "sourceBinding": {
+              "source": "heroleague-formats-28",
+              "url": "https://heroleague.ru/api/event_format/event/zabeg2027_463828_2205",
+              "code": "zabeg2027_463828_2205_5"
+            }
+          },
+          "evidence": "Положение ЗаБег.РФ 2027, разделы II и IV: ПСБ 5 км, допуск с 16 лет. Код билета подтверждён API Лиги Героев для Зеленоградска."
+        },
+        {
+          "slot": {
+            "id": 3,
+            "km": 10,
+            "name": "10 км",
+            "date": "2027-05-22",
+            "minAge": 18,
+            "legacyKeys": [
+              [
+                10,
+                "10 км"
+              ]
+            ],
+            "sourceBinding": {
+              "source": "heroleague-formats-28",
+              "url": "https://heroleague.ru/api/event_format/event/zabeg2027_463828_2205",
+              "code": "zabeg2027_463828_2205_10"
+            }
+          },
+          "evidence": "Положение ЗаБег.РФ 2027, разделы II и IV: 10 км, допуск с 18 лет. Код билета подтверждён API Лиги Героев для Зеленоградска."
+        },
+        {
+          "slot": {
+            "id": 4,
+            "km": 21.1,
+            "name": "21.1 км",
+            "date": "2027-05-22",
+            "minAge": 18,
+            "legacyKeys": [
+              [
+                21.1,
+                "21.1 км"
+              ]
+            ],
+            "sourceBinding": {
+              "source": "heroleague-formats-28",
+              "url": "https://heroleague.ru/api/event_format/event/zabeg2027_463828_2205",
+              "code": "zabeg2027_463828_2205_21"
+            }
+          },
+          "evidence": "Положение ЗаБег.РФ 2027, разделы II и IV: 21.1 км, допуск с 18 лет. Код билета подтверждён API Лиги Героев для Зеленоградска."
+        }
+      ]
+    },
     "179": {
       "url": "https://reg.russiarunning.com/file/7511c571-3b56-4ac6-81c0-739863e17c72/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%AE%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%A1%D0%BB%D0%BE%D0%BD%20%D0%A4%D0%B5%D1%81%D1%82%202027.pdf/download",
       "sha256": "df38ac9a0670a2afcb4b1236bc5f87deea5114097d57128ed6baebf1f113952b",
@@ -4186,6 +4298,15 @@
     ]
   },
   "document_identity": {
+    "28": {
+      "documents": [
+        {
+          "url": "https://heroleague.ru/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx",
+          "sha256": "2d21e7847992398f5c8e063bebb788c462b8113534c37e2f0fe0fb90903a5880",
+          "alias": "ЗаБег.РФ"
+        }
+      ]
+    },
     "168": {
       "documents": [
         {

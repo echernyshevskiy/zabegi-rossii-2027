@@ -29,9 +29,34 @@ class HeroLeagueFormats(unittest.TestCase):
                 source = sources[f'heroleague-formats-{rid}']
                 fields = parse_hero_formats(raw, base[rid], event=event, now=now)
                 self.assertEqual(next(f['observed'] for f in fields if f['field'] == 'registration'), 'open')
-                prices = {f['slot_id']: f['observed'] for f in fields if f['field'] == 'price_rub'}
+                prices = {f['slot_id']: f['observed'] for f in fields if f['field'] == 'price_rub' and f.get('slot_id') is not None}
                 self.assertEqual(prices, {1: 2400, 2: 3600, 3: 4440, 4: 5400} if rid == 88 else {})
-                self.assertEqual('price_rub' in source.checks, rid == 88)
+                self.assertIn('price_rub', source.checks)
+
+    def test_zelenogradsk_requires_the_reviewed_ticket_and_its_admission_age(self):
+        from pilot.course_additions import proposals
+
+        now = datetime(2026, 12, 20, 12, tzinfo=timezone.utc)
+        base = deepcopy(next(r for r in load_baselines().values() if r['id'] == 28))
+        event = SOURCE_REGISTRY['heroleague_formats']['28']
+        payload = json.loads((FIXTURES / 'hero-formats-28.json').read_bytes())
+        base['slots'] = [slot for slot, _, _ in proposals(28, '2026-12-20')]
+        fields = parse_hero_formats(json.dumps(payload), base, event=event, now=now)
+        inventory = next(f['observed'] for f in fields if f['field'] == 'course_inventory')
+        self.assertEqual([(r['catalog_id'], r['km']) for r in inventory], [(1, 1), (2, 5), (3, 10), (4, 21.1)])
+        self.assertEqual([s['minAge'] for s in base['slots']], [6, 16, 18, 18])
+        self.assertTrue(all(s.get('audience', 'adult') == 'adult' for s in base['slots']))
+        links = next(f['observed'] for f in fields if f['field'] == 'regulation_links')
+        self.assertEqual(links[0]['url'], SOURCE_REGISTRY['regulations']['28']['url'])
+        self.assertEqual({f['slot_id'] for f in fields if f['field'] == 'price_rub'}, {1, 2, 3, 4})
+
+        payload['values'][0]['age_max'] = 17
+        payload['values'][1]['age_min'] = 18
+        base['slots'][2]['sourceBinding']['code'] = 'other-ticket'
+        fields = parse_hero_formats(json.dumps(payload), base, event=event, now=now)
+        inventory = next(f['observed'] for f in fields if f['field'] == 'course_inventory')
+        self.assertEqual([(r.get('catalog_id'), r['km']) for r in inventory], [(None, 10), (4, 21.1)])
+        self.assertEqual({f['slot_id'] for f in fields if f['field'] == 'price_rub'}, {4})
 
     def test_price_requires_same_event_exact_course_and_available_athlete_slot(self):
         now = datetime(2026, 12, 18, 12, tzinfo=timezone.utc)
