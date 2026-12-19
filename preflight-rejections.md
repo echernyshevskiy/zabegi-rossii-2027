@@ -148,6 +148,15 @@
 | Южнопортовый марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOPORTOVYYMARAFON) |
 | Южнопортовый марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOPORTOVYYMARAFON) |
 | Южнопортовый марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOPORTOVYYMARAFON) |
+| Академический марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=AKADEMIChESKIYMARAFON2zabeg) |
+| Академический марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=AKADEMIChESKIYMARAFON2zabeg) |
+| Академический марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=AKADEMIChESKIYMARAFON2zabeg) |
+| Останкинский марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OSTANKINSKIYMARAFON2027) |
+| Останкинский марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OSTANKINSKIYMARAFON2027) |
+| Останкинский марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OSTANKINSKIYMARAFON2027) |
+| Покровское-Стрешнево марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=POKROVSKOESTREShNEVOMARAFON2027) |
+| Покровское-Стрешнево марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=POKROVSKOESTREShNEVOMARAFON2027) |
+| Покровское-Стрешнево марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=POKROVSKOESTREShNEVOMARAFON2027) |
 | Novgorod ICE / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/file/3aec38fa-59da-4f10-a53c-7f097fa3d4ef/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20Novgorod%20ICE-2027.pdf/download) |
 | HARD TRAIL STORM / event | slot_start | Нет однозначного источника | [источник](https://hardadventure.ru/storm2027) |
 | HARD TRAIL STORM / event | slot_start | Нет однозначного источника | [источник](https://hardadventure.ru/storm2027) |
@@ -225,3 +234,10 @@
 | Симферопольский полумарафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Simferopolskiypolumarafon2027) |
 | Симферопольский полумарафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Simferopolskiypolumarafon2027) |
 | Симферопольский полумарафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Simferopolskiypolumarafon2027) |
+| 38 Волгоград марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=38VOLGOGRADMARAFON2027) |
+| 38 Волгоград марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=38VOLGOGRADMARAFON2027) |
+| 38 Волгоград марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=38VOLGOGRADMARAFON2027) |
+| 38 Волгоград марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=38VOLGOGRADMARAFON2027) |
+| 38 Волгоград марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=38VOLGOGRADMARAFON2027) |
+| 38 Волгоград марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=38VOLGOGRADMARAFON2027) |
+| 38 Волгоград марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=38VOLGOGRADMARAFON2027) |

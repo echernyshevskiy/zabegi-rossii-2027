@@ -144,6 +144,7 @@
 | Забег «БСТ Ультра Трейл» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-01 ([источник](https://probeg.org/event/107618/)) | discovery:437b2b4f0f026c25fbab |
 | Кросс «Лисья гора» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-02 ([источник](https://probeg.org/event/106420/)) | discovery:9e79c46aa74eb15757a8 |
 | XVIII Международный Фестиваль «Red Fox Elbrus Race». Кубок Победы | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-03 ([источник](https://probeg.org/event/84178/)) | discovery:a25fa15211dc0f7f30d8 |
+| 38 Волгоград марафон | Изменения дистанций и вариантов | Разбирается автоматикой; вопрос владельцу не требуется | Без изменений | Нет в календаре: 1 (2 км) ([источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=38VOLGOGRADMARAFON2027)) | 281:course_changes:inventory russiarunning commerce 281 s5 61a0ca742864 |
 | 38-ой Волгоградский Марафон | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-10 ([источник](https://probeg.org/event/85959/)) | discovery:1aa36d285dea70cf224f |
 | Легкоатлетический пробег Орджоникидзевского района города Екатеринбурга, посвященный Дню Победы в Великой Отечественной войне | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-10 ([источник](https://probeg.org/event/107207/)) | discovery:7969e1e8891748e1833f |
 | IX Лесной Окуловский полумарафон | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-15 ([источник](https://probeg.org/event/86015/)) | discovery:78f4a78dd54f71c14f4a |
@@ -154,9 +155,6 @@
 | VII Трейловый забег «Ромашка» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-16 ([источник](https://probeg.org/event/106868/)) | discovery:0b4b7e52c653d74f8eb7 |
 | Ежемесячные соревнования по бегу на 2 мили «Самопреодоление» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-16 ([источник](https://probeg.org/event/106450/)) | discovery:61473a410dc28b6775fc |
 | Кросс в Петергофе. Весенний этап | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-16 ([источник](https://probeg.org/event/108571/)) | discovery:73840ef079cd5ca762cb |
-| Трейловый забег «Степной Волк» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-16 ([источник](https://probeg.org/event/107174/)) | discovery:c81f655ff48ce5cebb8c |
-| Пробег «125 районов-марафонов — Академический марафон» _ 2 забег | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-18 ([источник](https://probeg.org/event/108883/)) | discovery:75d9fc7ff37c8ed51fd0 |
-| Пробег «125 районов-марафонов — Останкинский марафон» _ 4 забег | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-20 ([источник](https://probeg.org/event/108884/)) | discovery:0cd0e72ae853f94e409d |
 | IX Липецкий Полумарафон / Всероссийский полумарафон «ЗаБег.РФ» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://probeg.org/event/84142/)) | discovery:51d906a93df2d324f661 |
 | SIM Всероссийский полумарафон «ЗаБег.РФ» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://probeg.org/event/84090/)) | discovery:72b49ea594cf3e653ac6 |
 | XI Всероссийский полумарафон «ЗаБег.РФ» (Сириус) | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://probeg.org/event/84138/)) | discovery:a4750ed210c97a564d94 |
@@ -324,7 +322,6 @@
 | Забег «Пятигорское кольцо Kavkaz.Run» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-08-28 ([источник](https://probeg.org/event/106804/)) | discovery:36528306948fff1866af |
 | Лахти Трейл | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-08-28 ([источник](https://probeg.org/event/109217/)) | discovery:2cd1b46a15365a6b51ef |
 | Благотворительный забег «Спорт во благо» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-08-29 ([источник](https://probeg.org/event/85955/)) | discovery:75b730b1f81b3e04db79 |
-| Пробег «125 районов-марафонов — Покровское-Стрешнево марафон» _ 2 забег | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-09-02 ([источник](https://probeg.org/event/108917/)) | discovery:c653b3b7c464936cd8d6 |
 | Т-Банк Rosa Wild Fest 2026 | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | 2027-09-03 / 2027-09-05 | 2027-09-03 ([источник](https://probeg.org/event/84536/)) | discovery:02d20bbd7e394ad5999a |
 | 29-й сверхмарафонский пробег «Самопреодоление» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-09-04 ([источник](https://probeg.org/event/106445/)) | discovery:dad72dac24e423971370 |
 | Волгоградский Полумарафон-гандикап | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-09-04 ([источник](https://probeg.org/event/85963/)) | discovery:5c6e0eeafd4426bb69fd |
@@ -394,17 +391,6 @@
 | Забег «Елагин Старт. Новогодняя сказка» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-12-19 ([источник](https://probeg.org/event/109277/)) | discovery:f4ccef714437056b85d1 |
 | 16-й Традиционный новогодний пробег | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-12-26 ([источник](https://probeg.org/event/106832/)) | discovery:3f54dcf1c9aaf93dd9e0 |
 | ЗЕЛРАН | Анонс сезона | Разбирается автоматикой; вопрос владельцу не требуется | — | Анонсирован сезон 2027 ([источник](https://zelrun.com/)) | announcement:watch-zelrun:2027 |
-
-## Зарубежные старты
-
-Сверенный фрагмент даты пропал. Владельцу нужно перепроверить карточку.
-
-| № | Старт | Официальная страница | Пропавший фрагмент | Не найден с |
-| --- | --- | --- | --- | --- |
-| 229 | Килиманджаро марафон | [Источник](https://www.kilimanjaromarathon.com/registration-race-info/race-info/) | 07 February 2027 | 2026-12-19 |
-| 233 | Марафон на Великой Китайской стене | [Источник](https://great-wall-marathon.com/) | Great Wall Marathon 15 May 2027 | 2026-12-19 |
-| 235 | Марафон «Большая пятёрка» | [Источник](https://big-five-marathon.com/) | Big Five Marathon 19 June 2027 | 2026-12-19 |
-| 254 | Пустынный марафон в Петре | [Источник](https://petra-desert-marathon.com/) | Petra Desert Marathon 04 September 2027 | 2026-12-19 |
 
 
 # Не подтверждено перед автоматическим PR
@@ -557,6 +543,15 @@
 | Южнопортовый марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOPORTOVYYMARAFON) |
 | Южнопортовый марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOPORTOVYYMARAFON) |
 | Южнопортовый марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOPORTOVYYMARAFON) |
+| Академический марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=AKADEMIChESKIYMARAFON2zabeg) |
+| Академический марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=AKADEMIChESKIYMARAFON2zabeg) |
+| Академический марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=AKADEMIChESKIYMARAFON2zabeg) |
+| Останкинский марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OSTANKINSKIYMARAFON2027) |
+| Останкинский марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OSTANKINSKIYMARAFON2027) |
+| Останкинский марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OSTANKINSKIYMARAFON2027) |
+| Покровское-Стрешнево марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=POKROVSKOESTREShNEVOMARAFON2027) |
+| Покровское-Стрешнево марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=POKROVSKOESTREShNEVOMARAFON2027) |
+| Покровское-Стрешнево марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=POKROVSKOESTREShNEVOMARAFON2027) |
 | Novgorod ICE / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/file/3aec38fa-59da-4f10-a53c-7f097fa3d4ef/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20Novgorod%20ICE-2027.pdf/download) |
 | HARD TRAIL STORM / event | slot_start | Нет однозначного источника | [источник](https://hardadventure.ru/storm2027) |
 | HARD TRAIL STORM / event | slot_start | Нет однозначного источника | [источник](https://hardadventure.ru/storm2027) |
@@ -634,3 +629,10 @@
 | Симферопольский полумарафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Simferopolskiypolumarafon2027) |
 | Симферопольский полумарафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Simferopolskiypolumarafon2027) |
 | Симферопольский полумарафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Simferopolskiypolumarafon2027) |
+| 38 Волгоград марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=38VOLGOGRADMARAFON2027) |
+| 38 Волгоград марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=38VOLGOGRADMARAFON2027) |
+| 38 Волгоград марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=38VOLGOGRADMARAFON2027) |
+| 38 Волгоград марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=38VOLGOGRADMARAFON2027) |
+| 38 Волгоград марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=38VOLGOGRADMARAFON2027) |
+| 38 Волгоград марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=38VOLGOGRADMARAFON2027) |
+| 38 Волгоград марафон / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=38VOLGOGRADMARAFON2027) |
