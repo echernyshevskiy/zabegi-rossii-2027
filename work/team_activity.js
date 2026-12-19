@@ -93,6 +93,8 @@ const TeamRead=(()=>{
       setTimer=setTimeout,clearTimer=clearTimeout,Controller=AbortController,uuid=()=>timeUuid(now(),crypto.randomUUID()),diagnostics=null,onRequest=()=>{},onPendingMarks=()=>true,finishNavigation=(token,data)=>diagnostics?.finish(token,data)}=options;
     let key=null,intro=false,persistent=true,phase='idle',snapshot=null,accessError='',generation=0,pending=null,controller=null;
     let own=[],memberId=null,writing=false,cached=false,syncError='';
+    // loadedAt — когда сервер отдал показанные отметки; missed — сколько чтений подряд после этого сорвалось.
+    let loadedAt=null,missed=0,quietRead=false;
     let proposal={status:'idle',message:'',retryable:false},proposalOperation=null;
     let invite=null,joining=false,knownPending=false,joinState={found:false,status:'idle',message:''};
     const operations=new Map(),confirmedPins=new Map();
@@ -107,7 +109,8 @@ const TeamRead=(()=>{
         if (!entry) return null;
         if (entry.endpoint!==endpoint||entry.key!==owner||!Number.isFinite(entry.at)||
             now()<entry.at||now()-entry.at>=maxCacheAge) throw Error('expired');
-        return normalize(entry.data,Boolean(owner));
+        const copy=normalize(entry.data,Boolean(owner));
+        loadedAt=entry.at;return copy;
       } catch {save(name,null);return null;}
     }
     function storeCache(next) {
@@ -176,7 +179,7 @@ const TeamRead=(()=>{
       return {enabled:Boolean(endpoint),phase,me:snapshot?.me||null,...visible,memberId,
         writing:writing||joining||hasPending(),proposalBusy:writing||joining,proposal,join:{...joinState,available:Boolean(invite)},awaiting:knownPending,
         operations:[...operations.values()].map(({mark,status,message})=>({mark:{...mark},status,message})),
-        hasKey:Boolean(key),intro,persistent,accessError,cached,syncError};
+        hasKey:Boolean(key),intro,persistent,accessError,cached,syncError,loadedAt,missed};
     }
     function settle(op,success) {for (const resolve of op.waiters.splice(0)) resolve(success);}
     function finishMeasurement(op,result,timing) {
@@ -209,13 +212,13 @@ const TeamRead=(()=>{
         cancelOperations();
         if (local.length&&!onPendingMarks(local)) accessError='Отметки остались только в этой вкладке: браузер не разрешил сохранить избранное.';
       }
-      snapshot=next;own=next.own;memberId=next.me?.id??null;phase='ready';cached=false;syncError='';
+      snapshot=next;own=next.own;memberId=next.me?.id??null;phase='ready';cached=false;syncError='';loadedAt=now();missed=0;
       knownPending=next.me?.status==='pending';
       storeCache(next);
     }
     function revoke(error) {
       cancelOperations();
-      key=null;snapshot=null;own=[];memberId=null;intro=false;cached=false;syncError='';
+      key=null;snapshot=null;own=[];memberId=null;intro=false;cached=false;syncError='';loadedAt=null;missed=0;
       knownPending=false;
       proposal={status:'idle',message:'',retryable:false};proposalOperation=null;
       save(keyName,null);save(introName,null);save(privateCacheName,null);
@@ -223,17 +226,33 @@ const TeamRead=(()=>{
       phase='unavailable';
     }
     function notify() {onChange(state());}
+    // Всё, что видно на странице: фоновое чтение без изменений ничего не перерисовывает.
+    function visible() {return JSON.stringify({...state(),loadedAt:null,missed:missed>1});}
+    // Фоновое чтение уступает отметке участника: его ответ уже не нужен.
+    function dropQuietRead() {
+      if (!pending||!quietRead) return;
+      ++generation;controller?.abort();pending=null;controller=null;quietRead=false;
+    }
+    // Сбой связи не стирает показанное: остаётся последняя копия, но не старше суток и не чужая.
+    function keepCopy(error) {
+      const age=now()-loadedAt;
+      if (snapshot&&loadedAt!==null&&age>=0&&age<maxCacheAge&&error?.message!=='identity_changed') {
+        snapshot.writable=false;cached=true;return;
+      }
+      snapshot=null;own=[];cached=false;loadedAt=null;save(privateCacheName,null);
+    }
     async function refresh({source='background'}={}) {
       if (!endpoint) return;
       if (writing||joining||hasPending()&&phase!=='idle'&&phase!=='unavailable') return;
       if (pending) return pending;
-      const id=++generation,readKey=key;
+      const id=++generation,readKey=key,quiet=source==='auto'&&phase==='ready'&&!cached,before=quiet?visible():'';
+      quietRead=quiet;
       const measurement=readKey&&source==='navigation'?diagnostics?.begin({action:1,navigation:true}):null;
       let diagnosticResult=0,diagnosticTiming;
       const readDetails={attempts:1,inFlightPeak:0,httpStatus:-1,failure:0,fetchMs:0,parseMs:0,phase:0,
         timerLagMs:-1,preRequestMs:-1,responseAtMs:-1,dataAtMs:-1,validateMs:-1,renderMs:0};
       let phaseStarted=clock();
-      phase='loading';notify();
+      if (!quiet) {phase='loading';notify();}
       const activeController=new Controller();controller=activeController;
       const deadline=clock()+20000;
       const timer=setTimer(()=>{readDetails.failure=1;readDetails.timerLagMs=Math.max(0,clock()-deadline);activeController.abort();},20000);
@@ -260,20 +279,23 @@ const TeamRead=(()=>{
             const validateStart=clock();accept(data,Boolean(readKey));confirmedPins.clear();readDetails.validateMs=Math.max(0,clock()-validateStart);readDetails.phase=4;
             diagnosticResult=1;diagnosticTiming=data.timing;
           }
-        } catch {
+        } catch (error) {
           if (id!==generation) return;
           if(readDetails.phase===1)readDetails.fetchMs=Math.max(0,clock()-phaseStarted);
           if(readDetails.phase===2)readDetails.parseMs=Math.max(0,clock()-phaseStarted);
           if(!readDetails.failure)readDetails.failure=activeController.signal.aborted?1:readDetails.phase===3?6:2;
-          if (source==='reconcile'&&snapshot?.me) {
+          missed++;
+          if (quiet&&error?.message!=='identity_changed') {
+            // Отметки уже показаны и запись работает: один сорвавшийся фоновый запрос ничего не меняет.
+          } else if (source==='reconcile'&&snapshot?.me) {
             phase='ready';syncError='Отметки подтверждены, но сверить общие данные не удалось. Повторите чтение.';
           } else {
-            snapshot=null;own=[];cached=false;phase='unavailable';save(privateCacheName,null);failWaiting();
+            keepCopy(error);phase='unavailable';failWaiting();
           }
         } finally {
           clearTimer(timer);
           if (id===generation) {
-            pending=null;controller=null;const renderStart=clock();notify();readDetails.renderMs=Math.max(0,clock()-renderStart);flushWaiting();
+            pending=null;controller=null;quietRead=false;const renderStart=clock();if (!quiet||visible()!==before) notify();readDetails.renderMs=Math.max(0,clock()-renderStart);flushWaiting();
             if (measurement) finishNavigation(measurement,{result:diagnosticResult,timing:diagnosticTiming,details:readDetails});
             if (publicFallback) return refresh();
           } else if (measurement) finishNavigation(measurement,{result:2,details:readDetails});
@@ -284,7 +306,7 @@ const TeamRead=(()=>{
     function logout({keepStoredKey=false}={}) {
       ++generation;controller?.abort();pending=null;controller=null;
       cancelOperations();
-      key=null;snapshot=null;own=[];memberId=null;writing=false;intro=false;accessError='';cached=false;syncError='';
+      key=null;snapshot=null;own=[];memberId=null;writing=false;intro=false;accessError='';cached=false;syncError='';loadedAt=null;missed=0;
       knownPending=false;
       proposal={status:'idle',message:'',retryable:false};proposalOperation=null;
       joining=false;
@@ -336,6 +358,7 @@ const TeamRead=(()=>{
     function traceId(id){let n=2166136261;for(const c of id)n=Math.imul(n^c.charCodeAt(0),16777619);return n>>>0;}
     async function sendOperation(operation) {
       const name=token(operation.mark);
+      if (operations.get(name)===operation&&!operation.running&&operation.status!=='error') dropQuietRead();
       if (operations.get(name)!==operation||operation.running||operation.status==='error'||!key||writing||pending||phase!=='ready') return;
       if (!snapshot?.writable||memberId===null) {
         operation.status='error';operation.message='Не удалось сохранить. Обновите страницу: сервер не разрешил запись.';
@@ -531,4 +554,38 @@ const TeamRead=(()=>{
     return {state,refresh,logout,acknowledge,write,submitProposal,syncStorage,join,personalLink};
   }
   return {keyName,introName,publicCacheName,privateCacheName,maxCacheAge,takeLink,normalize,create};
+})();
+// Открытая страница сама перечитывает общие отметки, а после сбоя повторяет запрос.
+// Скрытая вкладка и страница без действий молчат: у Apps Script общий суточный предел на всю команду.
+const TeamAutoRefresh=(()=>{
+  const interval=60000,retries=[5000,15000,30000],idleAfter=300000;
+  function create({client,visible,now=Date.now,setTimer=setTimeout,clearTimer=clearTimeout}) {
+    let timer=null,activeAt=now(),lastAt=now(),running=false,seen=0;
+    const idle=()=>now()-activeAt>=idleAfter;
+    function plan() {
+      clearTimer(timer);timer=null;
+      if (running||!visible()||idle()) return;
+      const {missed}=client.state(),delay=missed?retries[missed-1]??interval:interval;
+      timer=setTimer(read,Math.max(0,lastAt+delay-now()));
+    }
+    async function read() {
+      clearTimer(timer);timer=null;
+      if (running||!visible()||idle()) return;
+      running=true;
+      try {await client.refresh({source:'auto'});} finally {running=false;lastAt=now();plan();}
+    }
+    // Возврат на вкладку и появление связи — повод прочитать сразу.
+    function wake() {activeAt=now();return read();}
+    function activity() {const was=idle();activeAt=now();if (was) plan();}
+    // Первый запрос уже идёт: refresh присоединится к нему, а не отправит второй.
+    function start() {return client.state().phase==='loading'?read():plan();}
+    // Сорваться может и чужой запрос: кнопка «Повторить», сверка после отметки. Повтор нужен и тогда.
+    function observe({missed}) {
+      if (missed===seen) return;
+      seen=missed;
+      if (!running) {lastAt=now();plan();}
+    }
+    return {start,wake,activity,plan,observe};
+  }
+  return {create,interval,retries,idleAfter};
 })();

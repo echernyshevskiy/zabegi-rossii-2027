@@ -19,7 +19,7 @@ function renderTeamSaveButton(button,race) {
 function toggleTeamSaved(race,option) {
   if (teamOperation(race.id,option?.id??null)?.status==='error') return;
   if (teamReadState.phase==='unavailable'||teamReadState.proposalBusy) {
-    get('save-notice').textContent='Не удалось сохранить. Общие отметки временно недоступны; повторите чтение.';
+    get('save-notice').textContent='Не удалось сохранить. Общие отметки ещё не загрузились.';
     return;
   }
   const entry=activeSavedRaces().get(String(race.id));
@@ -137,6 +137,18 @@ function teamRaceSummary(race) {
   }));
   return section;
 }
+// Что сейчас на экране: копия и её время, ожидание или сбой, после которого страница пробует сама.
+function teamLoadMessage(state) {
+  const own=state.hasKey&&!state.me;
+  if (own&&state.phase==='loading') return 'Загружаем ваши отметки…';
+  if (own&&state.phase==='unavailable') return 'Не удалось загрузить ваши отметки. Скоро попробуем ещё раз.';
+  if (state.snapshot&&(state.cached||state.missed>1)) return 'Показаны отметки на '+teamLoadedAt(state.loadedAt)+', обновляем…';
+  return state.phase==='unavailable'?'Не удалось загрузить общие отметки. Скоро попробуем ещё раз.':'';
+}
+function teamLoadedAt(at) {
+  const time=new Date(at),clock=time.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
+  return time.toDateString()===new Date().toDateString()?clock:time.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+', '+clock;
+}
 function renderTeamState(state) {
   teamReadState=state;
   teamActivity=Object.fromEntries(Object.entries(state.snapshot?.races||{}).map(([id,race])=>
@@ -149,7 +161,7 @@ function renderTeamState(state) {
   get('team-shortlist-note').textContent=state.awaiting?'Пока вы ожидаете одобрения, отметки сохраняются на этом устройстве. После одобрения можно перенести их в команду.':'';
   get('team-logout').hidden=!state.hasKey;
   get('team-privacy').hidden=!state.intro;
-  const message=state.cached?'Общие отметки обновляются…':state.phase==='unavailable'?'Общие отметки временно недоступны':'';
+  const message=teamLoadMessage(state);
   status.textContent=[state.accessError,state.syncError,message,!state.persistent&&state.hasKey?
     'Браузер не разрешил сохранить ключ: личную ссылку нужно будет открыть заново после закрытия вкладки.':''].filter(Boolean).join(' ');
   status.hidden=!status.textContent;
@@ -157,7 +169,7 @@ function renderTeamState(state) {
   renderTeamJoinState(state);
   get('team-retry').hidden=state.phase!=='unavailable'&&!state.syncError;
   get('team-write-status').replaceChildren(teamWriteFeedback());
-  if (state.hasKey&&state.phase==='unavailable') get('team-write-status').append(make('p',{},'Не удалось сохранить: сначала восстановите чтение общих отметок.'));
+  if (state.hasKey&&state.phase==='unavailable') get('team-write-status').append(make('p',{},'Отмечать забеги можно будет, когда отметки загрузятся.'));
   const previous=document.activeElement;
   const restore=previous?.closest('#races')?{
     id:previous.id,race:previous.dataset.savedRace,option:previous.dataset.option
@@ -197,11 +209,15 @@ if (teamConfig) {
   };
   get('team-privacy-ok').onclick=()=>teamReader.acknowledge();
   get('team-retry').onclick=()=>teamReader.refresh();
-  document.addEventListener('visibilitychange',()=>{if (!document.hidden) teamReader.refresh();});
+  const teamAutoRefresh=TeamAutoRefresh.create({client:teamReader,visible:()=>!document.hidden});
+  document.addEventListener('visibilitychange',()=>document.hidden?teamAutoRefresh.plan():teamAutoRefresh.wake());
+  window.addEventListener('online',()=>teamAutoRefresh.wake());
+  for (const name of ['pointerdown','keydown','scroll']) window.addEventListener(name,teamAutoRefresh.activity,{passive:true,capture:true});
   window.addEventListener('storage',event=>{if (event.key===TeamRead.keyName||event.key===null) teamReader.syncStorage();});
   window.addEventListener('beforeunload',event=>{
     if (teamReader.state().writing) {event.preventDefault();event.returnValue='';}
   });
-  teamStartup.attach(renderTeamState);
+  teamStartup.attach(state=>{renderTeamState(state);teamAutoRefresh.observe(state);});
   teamStartup.start();
+  teamAutoRefresh.start();
 }

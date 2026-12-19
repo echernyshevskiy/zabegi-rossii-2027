@@ -133,10 +133,11 @@ function supportPointEmptyMessage() {
 function filterEmptyMessage() {
   if (teamConfig&&quickFilters.has('supportPoint')&&!teamReadState.snapshot) return supportPointEmptyMessage();
   if (teamConfig&&(quickFilters.has('teamWant')||quickFilters.has('teamRun'))) {
-    if (teamReadState.phase==='unavailable') return 'Общие отметки временно недоступны.';
-    if (!teamReadState.snapshot) return 'Загружаем общие отметки…';
+    if (!teamReadState.snapshot) return teamReadState.phase==='unavailable'?'Общие отметки временно недоступны.':'Загружаем общие отметки…';
     return 'В этой выборке нет общих отметок команды.';
   }
+  if (teamConfig&&quickFilters.has('mine')&&teamReadState.hasKey&&!teamReadState.me) return teamReadState.phase==='unavailable'?
+    'Не удалось загрузить ваши отметки. Скоро попробуем ещё раз.':'Загружаем ваши отметки…';
   if (teamActivity===null) {
     const want=quickFilters.has('teamWant'), run=quickFilters.has('teamRun');
     if (want&&run) return 'В этой выборке нет ваших отметок.';
