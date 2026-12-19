@@ -153,11 +153,12 @@ test('недействительный или отключённый ключ з
     assert.equal(h.client.state().hasKey,false);assert.equal(h.client.state().me,null);assert.ok(h.client.state().accessError);
   }
 });
-test('ошибка сети после успеха убирает старые ники, показывает недоступность и допускает ручное повторение',async()=>{
+test('ошибка сети после успеха оставляет последнюю копию без права записи и допускает повторение',async()=>{
   let failed=false;
   const h=fixture({hash:'#key='+key,fetch:()=>{if(failed)throw Error('internal-server-secret');return response(member);}});
   await h.client.refresh();failed=true;await h.client.refresh();
-  assert.equal(h.client.state().phase,'unavailable');assert.equal(h.client.state().snapshot,null);assert.equal(h.client.state().me,null);
+  assert.equal(h.client.state().phase,'unavailable');assert.equal(h.client.state().me.nick,'А');
+  assert.equal(h.client.state().cached,true);assert.equal(h.client.state().snapshot.writable,false);assert.equal(h.values.has(api.privateCacheName),true);
   assert.equal(JSON.stringify(h.client.state()).includes('internal-server-secret'),false);
   failed=false;await h.client.refresh();assert.equal(h.client.state().phase,'ready');
 });
@@ -198,5 +199,9 @@ test('тексты из хранилища выводятся как текст�
   vm.runInContext(source,ctx);
   const name='<img src=x onerror=alert(1)>';
   const line=ctx.teamGroupLine('Хотят',{count:1,members:[{id:1,nick:name}]});
-  assert.equal(line.children[1],': '+name);assert.equal('innerHTML' in line,false);
+  assert.equal(line.children.slice(1).join(''),': '+name);assert.equal('innerHTML' in line,false);
+  // Длинный ник делится только подсказками переноса: сам текст прежний, короткий ник цел.
+  const long=ctx.teamGroupLine('Хотят',{count:2,members:[{id:1,nick:'@very_long_nickname'},{id:2,nick:'@an_na'}]}).children.slice(1);
+  assert.equal(long.filter(part=>part.tag==='wbr').length,2);
+  assert.equal(long.filter(part=>typeof part==='string').join(''),': @very_long_nickname, @an_na');
 });

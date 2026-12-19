@@ -15,7 +15,8 @@ jobs:
     needs: security
     if: always()
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    # Тесты сборщика на медленной машине идут больше 4 минут: предел 5 минут обрывал исправные PR.
+    timeout-minutes: 10
     steps:
       - name: Require successful security checks
         env:
