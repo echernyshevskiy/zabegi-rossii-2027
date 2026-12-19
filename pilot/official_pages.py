@@ -216,7 +216,7 @@ def parse_hero_formats(data, baseline, *, event, now=None):
 
 
 def hero_format_fields(payload, baseline, event, now):
-    from pilot.check_sources import MOSCOW, SourceError, make_field, unavailable_field
+    from pilot.check_sources import MOSCOW, SourceError, inventory_field, make_field, unavailable_field
     from pilot.commercial import course, price_fields
     from pilot.registration_status import aggregate, window
 
@@ -236,7 +236,7 @@ def hero_format_fields(payload, baseline, event, now):
     if len(set(codes)) != len(codes) or not first <= last <= datetime.fromisoformat(day).date():
         raise SourceError('Hero League format codes or registration window are inconsistent')
     timing = window(city['registration_open'], city['registration_close'], now)
-    observations, states = [], []
+    observations, states, tickets = [], [], []
     for row in rows:
         if (row['event_city']['public_id'] != code or row['event_public_id'] != event['event_code']
                 or datetime.fromisoformat(row['start_time']).date().isoformat() != day):
@@ -257,9 +257,22 @@ def hero_format_fields(payload, baseline, event, now):
             state = 'open' if remaining else 'soldout'
         states.append(dict(code=row['public_id'], state=state))
         rule = event.get('bindings', {}).get(row['public_id'])
-        if state != 'open' or not rule or rule['metres'] != metres or rule['title'] != row['title']:
+        if (not rule or rule['metres'] != metres or rule['title'] != row['title']
+                or ('min_age' in rule and (row.get('age_min') != rule['min_age'] or row.get('age_max') is not None))):
+            continue
+        if event.get('course_proof'):
+            # The API has admission ages, without an audience or a separate age-group ticket.
+            tickets.append(dict(code=row['public_id'], name=row['title'], km=rule['km'], date=day,
+                                relay=False, audience='unknown',
+                                variants=[dict(code=row['public_id'], name=row['title'])]))
+        if state != 'open':
             continue
         slot = course(row['title'], rule['km'], baseline, sid=rule['id'])
+        if slot and event.get('course_proof') and (
+                slot.get('name') != row['title'] or slot.get('minAge') != rule['min_age']
+                or slot.get('sourceBinding') != dict(source=f"heroleague-formats-{baseline['id']}",
+                    url=f'https://heroleague.ru/api/event_format/event/{code}', code=row['public_id'])):
+            continue
         price = row.get('price')
         if (slot and row.get('currency', 'RUB') == 'RUB' and type(price) in (float, int)
                 and 0 <= price <= 100_000_000 and float(price).is_integer()
@@ -270,6 +283,15 @@ def hero_format_fields(payload, baseline, event, now):
                               'Публичные форматы Лиги Героев: разрешение продажи и остаток слотов'),
                    explicit=True) if state else
               unavailable_field('registration', 'Действующие слоты Лиги Героев не подтверждены'))
+    proof = []
+    if event.get('course_proof'):
+        from pilot.course_identity import bind_inventory
+        if tickets:
+            proof.append(bind_inventory(inventory_field(tickets), baseline, admitted=True))
+        legals = (city.get('info') or {}).get('legals')
+        links = [dict(url='https://heroleague.ru' + legals, label='Положение Лиги Героев')] if (
+            isinstance(legals, str) and re.fullmatch(r'/uploads/[\w-]+\.(?:docx|pdf)', legals)) else []
+        proof.append(make_field('regulation_links', links, None, 'Положение указанного города Лиги Героев'))
     if not event.get('bindings'):
         return [status]
     if observations:
@@ -279,4 +301,4 @@ def hero_format_fields(payload, baseline, event, now):
         fees = [dict(unavailable_field('price_rub', 'Тарифы ещё не опубликованы'), not_published=True)]
     else:
         fees = [unavailable_field('price_rub', 'Нет однозначных тарифов для связанных беговых форматов')]
-    return [status, *fees]
+    return [status, *fees, *proof]

@@ -1714,7 +1714,8 @@ def configured_sources(baselines):
         Source(f'heroleague-formats-{key}', names[int(key)],
                f"https://heroleague.ru/api/event_format/event/{event['city_code']}", 'application/json',
                partial(parse_hero_formats, event=event),
-               ('registration',) + (('price_rub',) if event.get('bindings') else ()))
+               ('registration',) + (('price_rub',) if event.get('bindings') else ())
+               + (('course_inventory', 'regulation_links') if event.get('course_proof') else ()))
         for key, event in SOURCE_REGISTRY.get('heroleague_formats', {}).items() if int(key) in names
     )
     document_pages=(

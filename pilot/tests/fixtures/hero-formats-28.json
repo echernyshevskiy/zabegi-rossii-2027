@@ -8,6 +8,9 @@
     "public": true,
     "city": {
       "name_ru": "Зеленоградск"
+    },
+    "info": {
+      "legals": "/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx"
     }
   },
   "values": [
@@ -67,7 +70,8 @@
           "price": 2101.0,
           "tickets_count": 130
         }
-      ]
+      ],
+      "age_min": 6
     },
     {
       "public_id": "zabeg2027_463828_2205_5",
@@ -125,7 +129,8 @@
           "price": 2696.0,
           "tickets_count": 162
         }
-      ]
+      ],
+      "age_min": 16
     },
     {
       "public_id": "zabeg2027_463828_2205_10",
@@ -183,7 +188,8 @@
           "price": 3272.0,
           "tickets_count": 157
         }
-      ]
+      ],
+      "age_min": 18
     },
     {
       "public_id": "zabeg2027_463828_2205_21",
@@ -241,7 +247,8 @@
           "price": 4328.0,
           "tickets_count": 92
         }
-      ]
+      ],
+      "age_min": 18
     }
   ]
 }
