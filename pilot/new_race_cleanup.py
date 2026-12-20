@@ -267,7 +267,7 @@ _AGE = [  # (шаблон, как получить (min, max)); проверяю
     (re.compile(r'\(?\s*' + _N + r'\s*[-–]\s*' + _N + r'\s*(?:лет|года?)\s*\)?', re.I), lambda m: (int(m[1]), int(m[2]))),
     (re.compile(r'\(?\s*(?:с|от)\s+' + _N + r'\s*(?:лет|года?)\s*\)?', re.I), lambda m: (int(m[1]), None)),
     (re.compile(r'\(?\s*до\s+' + _N + r'\s*(?:лет|года?)\s*\)?', re.I), lambda m: (None, int(m[1]))),
-    (re.compile(r'\(?\s*' + _N + r'\s*\+\s*\)?'), lambda m: (int(m[1]), None)),
+    (re.compile(r'\(?\s*' + _N + r'\s*\+(?:\s*лет)?\s*\)?', re.I), lambda m: (int(m[1]), None)),
 ]
 _KIDS_GENERIC = {'детский забег', 'детский старт', 'детский', 'детская дистанция'}
 
