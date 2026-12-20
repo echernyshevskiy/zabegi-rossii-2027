@@ -284,6 +284,23 @@ class DocumentControls(TestCase):
                 update(report,self.base,{},{},loader=self.loader)
                 self.assertEqual(report['sources'][1].get('regulation_current') is not False,current)
 
+    def test_exact_reviewed_facts_need_event_dates_and_no_other_season(self):
+        from hashlib import sha256
+        mixed='Положение о забеге Snow Valley. Владимир, 2026. '+' '.join(['Правила участия.']*20)+' Дата проведения: 1 мая 2027 г.'
+        self.assertEqual(validate(mixed,[compact('Snow Valley')])['validation'],'season_unconfirmed')
+        dates=['2027-05-01','2027-05-01'];facts=[dict(field='slot_start',value='2027-05-01 11:00')]
+        for text,extra,known,current in ((mixed,dict(dates=dates),True,True),(mixed,{},True,False),
+                (mixed,dict(dates=dates),False,False),(VALID.replace('2027','2026'),dict(dates=dates),True,False)):
+            digest=sha256(text.encode()).hexdigest()
+            self.responses[self.url]=text.encode();report=self.report()
+            report['sources'][1].update(source='regulation-900',sha256=digest)
+            document=dict(url=self.url,sha256=digest if known else '0'*64,facts=facts,**extra)
+            with self.subTest(text=text[:60],known=known,extra=extra), \
+                    patch('pilot.document_monitor.configured_sources',return_value=self.sources), \
+                    patch('pilot.document_monitor.reviewed_regulations',return_value={'900':document}):
+                update(report,self.base,{},{},loader=self.loader)
+                self.assertEqual(report['sources'][1].get('regulation_current') is not False,current)
+
     def test_initial_failed_download_does_not_create_a_fake_reference(self):
         self.responses[self.url]=TimeoutError('timeout')
         first=self.run_monitor(self.report());self.assertFalse(first['races']['900']['reference'])

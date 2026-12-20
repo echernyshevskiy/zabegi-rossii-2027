@@ -16,13 +16,13 @@ from zipfile import BadZipFile, ZipFile
 from pypdf import PdfReader
 from bs4 import BeautifulSoup
 
-from pilot.check_sources import MAX_BYTES, SOURCE_EXCEPTIONS, SOURCE_REGISTRY, race_name_key, visible_text
+from pilot.check_sources import MAX_DOCUMENT_BYTES, SOURCE_EXCEPTIONS, SOURCE_REGISTRY, race_name_key, visible_text
 
 
 def download(url):
     with urlopen(Request(url, headers={'User-Agent': 'ZabegiRossii2027SourceCheck/0.1'}), timeout=20) as response:
-        data = response.read(MAX_BYTES + 1)
-    if len(data) > MAX_BYTES or not data:
+        data = response.read(MAX_DOCUMENT_BYTES + 1)
+    if len(data) > MAX_DOCUMENT_BYTES or not data:
         raise ValueError('Document exceeds the size limit or is empty')
     return data
 
