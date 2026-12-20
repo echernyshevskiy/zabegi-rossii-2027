@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import MagicMock
 
 from pilot.check_sources import (SOURCE_REGISTRY, SourceError, configured_sources,
-                                fetch_remote, load_baselines, parse_reviewed_regulation, MAX_BYTES)
+                                fetch, fetch_remote, load_baselines, parse_reviewed_regulation, MAX_BYTES, MAX_DOCUMENT_BYTES)
 from pilot.catalogue_snapshot import load_baselines  # снимок каталога, не живые данные
 from pilot.official_pages import parse_page, parse_hero_city, parse_hero_formats
 from pilot.review_queue import role_rank
@@ -191,6 +191,20 @@ class OfficialPages(unittest.TestCase):
         self.assertEqual(read(gzip.compress(b'{"values":[]}')),b'{"values":[]}')
         self.assertEqual(len(read(gzip.compress(b'x'*(MAX_BYTES+100)))),MAX_BYTES+1)
         with self.assertRaises(SourceError):read(b'bad gzip')
+
+    def test_only_a_regulation_may_exceed_the_page_size_limit(self):
+        sources={s.key:s for s in configured_sources(load_baselines())}
+        def read(key,size):
+            data=b'%PDF-'+b'x'*(size-5);source=sources[key]
+            response=MagicMock();response.status=200;response.read.side_effect=lambda n:data[:n]
+            headers=Message();headers['Content-Type']=source.media_type;headers['Content-Length']=str(size)
+            response.headers=headers
+            opener=MagicMock();opener.open.return_value.__enter__.return_value=response
+            return len(fetch(source,opener,None))
+        self.assertEqual(read('regulation-9',MAX_BYTES+100),MAX_BYTES+100)
+        self.assertEqual(read('regulation-9',MAX_DOCUMENT_BYTES),MAX_DOCUMENT_BYTES)
+        with self.assertRaises(SourceError):read('regulation-9',MAX_DOCUMENT_BYTES+1)
+        with self.assertRaises(SourceError):read('heroleague-api-88',MAX_BYTES+1)
 
 
 if __name__=='__main__':unittest.main()

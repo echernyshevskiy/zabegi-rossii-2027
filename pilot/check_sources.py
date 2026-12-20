@@ -39,6 +39,8 @@ from pilot.course_matching import catalogue_gaps, apply_reviews
 SOURCE_REGISTRY = json.loads((ROOT / 'pilot/source_registry.json').read_text(encoding='utf-8'))
 COURSE_REVIEWS = json.loads((ROOT / 'pilot/course_reviews.json').read_text(encoding='utf-8'))
 MAX_BYTES = 5_000_000
+# Положения — сканы и вёрстка: у страницы площадки предел прежний, у документа выше.
+MAX_DOCUMENT_BYTES = 10_000_000
 MOSCOW = timezone(timedelta(hours=3))
 TEMPORARY_HTTP = {408, 429, 500, 502, 503, 504}
 MONTHS = 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split()
@@ -1742,7 +1744,12 @@ from pilot.source_transport import HostCooldown, Transport, batches as transport
 TRANSPORT = Transport()
 
 
+def size_limit(source):
+    return MAX_DOCUMENT_BYTES if source.key.startswith('regulation-') else MAX_BYTES
+
+
 def fetch_remote(source, opener):
+    limit = size_limit(source)
     accepted_types = {source.media_type, *source.extra_media_types}
     if source.media_type in ('application/pdf', 'application/msword',
                              'application/vnd.openxmlformats-officedocument.wordprocessingml.document'):
@@ -1763,16 +1770,16 @@ def fetch_remote(source, opener):
                 media_type = reader.headers.get_content_type()
                 if reader.status != 200 or media_type not in accepted_types:
                     raise SourceError(f'unexpected HTTP {reader.status} or content type {media_type}')
-                data = reader.read(MAX_BYTES + 1)
+                data = reader.read(limit + 1)
                 content_length = reader.headers.get('Content-Length')
-                if content_length and content_length.isdecimal() and len(data) <= MAX_BYTES:
+                if content_length and content_length.isdecimal() and len(data) <= limit:
                     expected = int(content_length)
                     if len(data) < expected:
                         raise IncompleteRead(data, expected - len(data))
                 if reader.headers.get('Content-Encoding') == 'gzip':
                     try:
                         with gzip.GzipFile(fileobj=BytesIO(data)) as compressed:
-                            data=compressed.read(MAX_BYTES+1)
+                            data=compressed.read(limit+1)
                     except (OSError,EOFError) as error:
                         raise SourceError('Invalid or truncated gzip response') from error
                 return data
@@ -1792,7 +1799,7 @@ def fetch_remote(source, opener):
 def fetch(source, opener, fixture_dir):
     if fixture_dir is not None:
         with (fixture_dir / (source.key + '.source')).open('rb') as reader:
-            data = reader.read(MAX_BYTES + 1)
+            data = reader.read(size_limit(source) + 1)
     else:
         data = fetch_remote(source, opener)
         if source.key == 'myrace-index':
@@ -1801,7 +1808,7 @@ def fetch(source, opener, fixture_dir):
         elif source.key in {'firstbegovoy-index', 'probeg-index'}:
             from pilot.calendar_discovery import collect
             data = collect(source.key, data, lambda url: fetch_remote(replace(source,url=url),opener), max_bytes=MAX_BYTES)
-    if not data.strip() or len(data) > MAX_BYTES:
+    if not data.strip() or len(data) > size_limit(source):
         raise SourceError('empty response or resource exceeds size limit')
     if source.media_type == 'application/pdf' and not data.startswith(b'%PDF-'):
         raise SourceError('response is not a PDF')

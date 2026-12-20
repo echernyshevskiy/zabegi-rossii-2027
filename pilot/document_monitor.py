@@ -29,7 +29,7 @@ from zipfile import ZipFile
 from bs4 import BeautifulSoup
 from pypdf import PdfReader
 
-from pilot.check_sources import (DATE_PATTERN, MAX_BYTES, ROOT, SOURCE_REGISTRY, SOURCES, MOSCOW_MARATHON_TITLES, configured_sources,
+from pilot.check_sources import (DATE_PATTERN, MAX_BYTES, MAX_DOCUMENT_BYTES, ROOT, SOURCE_REGISTRY, SOURCES, MOSCOW_MARATHON_TITLES, configured_sources,
                                  extract_date,
                                  TRANSPORT, is_temporary, make_field, reviewed_regulations, unavailable_field)
 from pilot.source_transport import HostCooldown, batches as transport_batches
@@ -96,11 +96,11 @@ def download(url,hosts):
     def read(target):
         target=allowed_url(target,hosts)
         with TRANSPORT.request(target,temporary=is_temporary), opener.open(Request(target,headers={'User-Agent':'PowerOfRunningCalendarRegulations/1.0'}),timeout=remaining_seconds()) as response:
-            raw=response.read(MAX_BYTES+1)
-            if not raw or len(raw)>MAX_BYTES:raise ValueError('Empty or oversized document')
+            raw=response.read(MAX_DOCUMENT_BYTES+1)
+            if not raw or len(raw)>MAX_DOCUMENT_BYTES:raise ValueError('Empty or oversized document')
             if response.headers.get('Content-Encoding')=='gzip':
-                with gzip.GzipFile(fileobj=BytesIO(raw)) as compressed:raw=compressed.read(MAX_BYTES+1)
-            if not raw or len(raw)>MAX_BYTES:raise ValueError('Empty or oversized decoded document')
+                with gzip.GzipFile(fileobj=BytesIO(raw)) as compressed:raw=compressed.read(MAX_DOCUMENT_BYTES+1)
+            if not raw or len(raw)>MAX_DOCUMENT_BYTES:raise ValueError('Empty or oversized decoded document')
             return raw,response.headers.get_content_type()
     parsed=urlsplit(url)
     if parsed.hostname in ('disk.yandex.ru','disk.360.yandex.ru') and re.match(r'/[id]/',parsed.path):
@@ -631,12 +631,13 @@ def update(report,baselines,previous,decisions,*,loader=download):
                                for origin,before in old.get('origins',{}).items())
             reviewed = reviewed_regulations().get(rid, {})
             # The exact file has already been checked by an editor. Its fresh
-            # digest and current link still prove the reviewed additions when
-            # the text reader cannot identify the document or its season. A
+            # digest and current link still prove the reviewed additions, or
+            # facts recorded together with the event dates, when the text
+            # reader cannot identify the document or its season. A
             # file which names another season is never accepted this way.
-            pinned_file = (reviewed.get('additions')
-                           and (reviewed.get('media_type') == 'application/msword'
-                                or (info or {}).get('validation') in ('identity_unconfirmed', 'season_unconfirmed'))
+            unread = (info or {}).get('validation') in ('identity_unconfirmed', 'season_unconfirmed')
+            pinned_file = ((reviewed.get('additions') and (reviewed.get('media_type') == 'application/msword' or unread)
+                            or reviewed.get('facts') and reviewed.get('dates') and unread)
                            and expected in active and document_key(reviewed['url']) == expected
                            and result['source'] == f'regulation-{rid}' and 'error' not in result
                            and not result.get('reused') and result.get('sha256') == reviewed['sha256']
