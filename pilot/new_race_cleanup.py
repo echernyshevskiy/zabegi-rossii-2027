@@ -282,7 +282,16 @@ def split_age(name):
     for pattern, ages in _AGE:
         if match := pattern.search(text):
             low, high = ages(match)
-            rest = (text[:match.start()] + ' ' + text[match.end():]).strip()
+            # Шаблон мог забрать одну скобку из пары: «(дети до 12 лет)», «(с 16 лет, мужчины)».
+            found = match[0]
+            opened, closed = '(' in found, ')' in found
+            left = ' (' if opened and not closed and ')' in text[match.end():] else ' '
+            right = ') ' if closed and not opened and '(' in text[:match.start()] else ' '
+            rest = (text[:match.start()].rstrip() + left + right.lstrip(' ') + text[match.end():].lstrip()).strip()
+            rest = re.sub(r'\(\s*[·,;]?\s*', '(', re.sub(r'\s*[·,;]?\s*\)', ')', rest))
+            rest = rest.replace('()', '').strip()
+            if re.search(r'детск', rest, re.I):  # «Детский забег (дети)» — повтор
+                rest = re.sub(r'\s*\((?:для\s+)?(?:дети|детей)\)', '', rest, flags=re.I)
             rest = re.sub(r'\s*[·,]\s*$', '', re.sub(r'^\s*[·,]\s*', '', rest)).strip()
             rest = re.sub(r'\s+[·,]\s+[·,]\s+', ' · ', rest)
             if low is not None and high is not None and low > high:
