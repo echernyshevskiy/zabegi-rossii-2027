@@ -79,6 +79,29 @@ def page_button(page, rule, prices):
     return f"«{rule['text']}» {links.pop()}; тариф {active[0]['evidence']}" if active else None
 
 
+def registration_form(page, rule, prices, today, dates):
+    from pilot.check_sources import displayed, extract_date, visible_text
+
+    forms = [form for form in page.select(rule['selector']) if displayed(form)]
+    if len(forms) != 1:
+        return None
+    form = forms[0]
+    controls = [node for node in form.select(rule['submit']) if displayed(node)
+                and not node.has_attr('disabled') and node.get('aria-disabled') != 'true']
+    if len(controls) != 1:
+        return None
+    statements = [re.fullmatch(rule['deadline_pattern'], visible_text(node), re.I)
+                  for node in page.select(rule['deadline_selector'])]
+    matches = [match for match in statements if match]
+    if len(matches) != 1:
+        return None
+    deadline, _ = extract_date(matches[0]['date'], expected_year=2027)
+    active = any(f['decision'] != 'review' and f.get('valid_from') and f.get('valid_through') for f in prices)
+    if active and today < deadline <= dates[0]:
+        return f'Действующая форма с тарифом и сроком предварительной записи {deadline}'
+    return None
+
+
 def page_starts(page, baseline, rules, dates):
     """Время старта из строк расписания: `day` — заголовок дня, `pattern` — строка именно этой дистанции."""
     from pilot.check_sources import extract_date, make_field, unavailable_field, visible_text
@@ -172,6 +195,8 @@ def parse_page(data, baseline, *, event, today=None):
             fields.append(dict(unavailable_field('registration','Организатор сообщает, что регистрация ещё не открыта'), not_published=True))
         elif not states and rule.get('button') and (proof:=page_button(page,rule['button'],prices)):
             fields.append(make_field('registration','open',baseline.get('state'),proof))
+        elif not states and rule.get('form') and (proof:=registration_form(page,rule['form'],prices,today,dates)):
+            fields.append(dict(make_field('registration','open',baseline.get('state'),proof),explicit=True))
         else:
             fields.append(unavailable_field('registration','Нет однозначного явного статуса; ссылка на регистрацию не доказывает наличие мест'))
     fields.extend(prices)

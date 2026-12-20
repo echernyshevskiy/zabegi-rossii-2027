@@ -4453,6 +4453,15 @@
     },
     "97": {
       "url": "https://sib-events.ru/reg/medovyy-zabeg-2027/",
+      "registration": {
+        "selector": "#eventRegistrationForm",
+        "form": {
+          "selector": "form#eventRegistrationForm[method=\"POST\" i][action=\"/private/test/payment-make.php\"]:has(input[name=\"EVENT_ID\"][value=\"39955\"]):has(input[name=\"CATEGORY\"][data-price])",
+          "submit": "input#submitButton[type=\"submit\"][value=\"Зарегистрироваться\"]",
+          "deadline_selector": "#reglament-text p",
+          "deadline_pattern": "Предварительная регистрация закрывается (?P<date>\\d{1,2} [а-яё]+ 2027) года\\."
+        }
+      },
       "identity": {
         "selector": "h1",
         "pattern": "Медовый забег 2027"
