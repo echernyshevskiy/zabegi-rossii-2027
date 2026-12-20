@@ -1689,6 +1689,21 @@
       "provider": "russiarunning",
       "code": "BZK_Pereslavl_27"
     },
+    "289": {
+      "provider": "krasmarafon",
+      "url": "https://krasmarafon.ru/0701",
+      "soldout_button": "#rec672075814 .t338__btn",
+      "page": {
+        "identity": {
+          "selector": "#rec672075814 h1",
+          "pattern": "Рождественский полумарафон 7 января 2027"
+        },
+        "date": {
+          "selector": "#rec672075814 h1",
+          "pattern": "(?P<date>7 января 2027)"
+        }
+      }
+    },
     "93": {
       "provider": "krasmarafon",
       "url": "https://krasmarafon.ru/nightrun",
