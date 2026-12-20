@@ -470,6 +470,12 @@ def definitions(baselines):
                                  timeout=25,connect_timeout=10,companion=paired))
         elif provider=='limetime':
             result.append(Source(key_name,names[rid],event['url'],'text/html',partial(parse_limetime,event=event),('price_rub','registration')+(('date_range',) if baselines[names[rid]]['dates'][0]==baselines[names[rid]]['dates'][1] else ()),timeout=25,connect_timeout=10))
+        elif provider=='aurora':
+            from pilot.aurora_prices import parse as parse_aurora, price_feed
+            paired = partial(price_feed, key=key_name, race=names[rid])
+            result.append(Source(key_name, names[rid], event['url'], 'text/html',
+                                 partial(parse_aurora, event=event), ('price_rub',),
+                                 timeout=25, connect_timeout=10, companion=paired))
         elif provider=='grom':
             result.append(Source(key_name,names[rid],event['url'],'text/html',
                                  partial(parse_grom,event=event),('registration',),timeout=25,connect_timeout=10))

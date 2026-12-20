@@ -1,0 +1,72 @@
+{
+  "success": true,
+  "prices": {
+    "07KM": {
+      "tilda_code": "07KM",
+      "distance_id": "meteor",
+      "name": "МЕТЕОР",
+      "km": 7.5,
+      "price": 2000,
+      "occupied": 31,
+      "show_counter": false,
+      "slots_left": null,
+      "next_price": null
+    },
+    "07KMK": {
+      "tilda_code": "07KMK",
+      "distance_id": "meteor_kids",
+      "name": "Метеор (дети)",
+      "km": 7.5,
+      "price": 1000,
+      "occupied": 0,
+      "show_counter": false,
+      "slots_left": null,
+      "next_price": null
+    },
+    "17KM": {
+      "tilda_code": "17KM",
+      "distance_id": "luch",
+      "name": "ЛУЧ",
+      "km": 17,
+      "price": 3000,
+      "occupied": 57,
+      "show_counter": true,
+      "slots_left": 3,
+      "next_price": 4000
+    },
+    "30KM": {
+      "tilda_code": "30KM",
+      "distance_id": "siyanie",
+      "name": "СИЯНИЕ",
+      "km": 30,
+      "price": 4000,
+      "occupied": 37,
+      "show_counter": false,
+      "slots_left": null,
+      "next_price": null
+    },
+    "40KM": {
+      "tilda_code": "40KM",
+      "distance_id": "korona",
+      "name": "КОРОНА",
+      "km": 40,
+      "price": 4000,
+      "occupied": 28,
+      "show_counter": true,
+      "slots_left": 2,
+      "next_price": 5000
+    },
+    "58KM": {
+      "tilda_code": "58KM",
+      "distance_id": "gandvik",
+      "name": "ГАНДВИК",
+      "km": 58,
+      "price": 7000,
+      "occupied": 41,
+      "show_counter": false,
+      "slots_left": null,
+      "next_price": null
+    }
+  },
+  "updated_at": "2026-12-20T21:40:23.794Z"
+}
