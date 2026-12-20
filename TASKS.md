@@ -18,7 +18,7 @@
 
 | Задача | Кто | Где |
 |---|---|---|
-| Сбои RussiaRunning у №155, 157 и 158 | Исполнитель | [#419](https://github.com/echernyshevskiy/zabegi-rossii-2027/issues/419) · [#420](https://github.com/echernyshevskiy/zabegi-rossii-2027/issues/420) · [#421](https://github.com/echernyshevskiy/zabegi-rossii-2027/issues/421) |
+| — | — | — |
 
 ## Можно взять
 
@@ -42,6 +42,7 @@
 
 | Дата | Что сделано | Кто | PR |
 |---|---|---|---|
+| 20.12 | Перечитаны карточки и восстановлена сверка профилей RussiaRunning у №155, 157 и 158 по #419–421 | Исполнитель | [#461](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/461) |
 | 20.12 | Сборщик читает набор высоты с площадок регистрации и заполняет пустые значения; новые старты приходят сразу с набором | Claude | [#459](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/459) |
 | 20.12 | Разобраны 325 найденных, но не добавленных забегов: [отчёт](reviews/found-races-triage-2026-12-20.md) | Claude | [#458](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/458) |
 | 20.12 | «Майская гроза» (№16): время по положению — 10 км в 10:00, 5 км в 10:10. На сайте его меняет автообновление после слияния | Claude | [#457](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/457) |
