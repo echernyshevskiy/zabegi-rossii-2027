@@ -7,6 +7,7 @@ from pathlib import Path
 from pilot.auto_apply import digest,moscow_day
 from pilot.discovery_primary import target,request
 from pilot.candidate_cards import extract
+from pilot import zabeg_series
 
 from pilot.race_additions import next_race_id
 
@@ -59,7 +60,9 @@ def equivalent(card,row,detail=None):
     names={race_name_key(card['name']),race_name_key(catalog_name(card))}
     from pilot.new_race_cleanup import place_name
     places={location_key(card['place']),location_key(place_name(card['place']))}
-    return bool(card_keys & existing_keys) or (race_name_key(row[8]) in names and location_key(row[9]) in places)
+    return (bool(card_keys & existing_keys) or (race_name_key(row[8]) in names and location_key(row[9]) in places)
+            # Один город серии источники называют по-разному: сверяются серия, город и дата.
+            or zabeg_series.same_start([card['name']],card['place'],(card.get('dates') or [''])[0],row))
 
 
 def card_problems(card):
@@ -82,7 +85,7 @@ def card_problems(card):
 
 def ensure_new(new,races,details):
     row=rows(new['row'])[0]
-    card=dict(name=row[8],place=row[9],source_url=row[13],site=row[14] if len(row)>14 else '',regUrl=new['detail'].get('regUrl'))
+    card=dict(name=row[8],place=row[9],dates=['2027-'+row[1]],source_url=row[13],site=row[14] if len(row)>14 else '',regUrl=new['detail'].get('regUrl'))
     if any(equivalent(card,r,details.get(r[8],{})) for r in rows(races)):
         raise ValueError('Старт уже есть в календаре: совпал первоисточник или название и место')
 
@@ -100,7 +103,9 @@ def allowed(card,config):
 def canonical_card(card):
     from hashlib import sha256
     card=deepcopy(card)
-    if card.get('provider') in ('ironstar','zabeg'):
+    # У форматов Лиги Героев свои коды дистанций; у страницы одного старта кода нет.
+    hero=card.get('provider')=='zabeg' and all(zabeg_series.CODE.match(s.get('code','')) for s in card['slots'])
+    if card.get('provider') in ('ironstar','zabeg') and not hero:
         if len(card['slots'])!=1:raise ValueError('Multi-course organizer page needs native course IDs')
         card['slots'][0]['code']='event-general'
     for row in card['slots']:
@@ -209,9 +214,26 @@ def update(queue,previous,races,details,*,fetch=request,now=None,proposals=()):
         if entry['number']==state['next_number']:state['next_number']+=1
         entry.update(revision=row['revision'],race=row['race'],start=row['start'],place=row.get('discovery_members',[{}])[0].get('place',''),row=deepcopy(row))
     selected=sorted(candidates,key=lambda r:(state['entries'][r['id']].get('last_attempt',''),r['start'],r['id']))
-    routes={};keys=[]
+    routes={};keys=[];official=None
+    def resolve(route):
+        nonlocal official
+        if official is None:
+            # Список читается один раз за прогон; не ответил — все города серии ждут следующего.
+            try:official=zabeg_series.listing(fetch(zabeg_series.LIST_URL)),None
+            except Exception as error:official=None,'Официальный список серии не прочитан: '+str(error)[:120]
+        if official[1]:raise ValueError(official[1])
+        return zabeg_series.resolve(route,official[0])
     for row in selected:
-        route=target(row);entry=state['entries'][row['id']]
+        entry=state['entries'][row['id']]
+        members=row.get('discovery_members',[])
+        names=[row.get('race') or '',*(m.get('name') or '' for m in members)]
+        if any(zabeg_series.same_start(names,m.get('place',''),row.get('start'),r) for m in members for r in existing):
+            entry.update(disposition='closed',reason='Старт уже есть в календаре');entry.pop('card',None);continue
+        route=target(row)
+        if route and route['provider']=='zabeg':
+            try:route=resolve(route)
+            except ValueError as error:
+                entry.update(disposition='weekly',reason=str(error));entry.pop('card',None);continue
         if reason:=excluded_series(row.get('race'),*(m.get('name') for m in row.get('discovery_members',[]))):
             entry.update(disposition='closed',reason=reason);continue
         # Связь с заявкой едет в newRaceSource.route: по ней сайт выдаёт подтверждение и задача закрывается.
@@ -236,10 +258,14 @@ def update(queue,previous,races,details,*,fetch=request,now=None,proposals=()):
         entry['card']=card
         if reason:=excluded_series(card['name']):entry.update(disposition='closed',reason=reason);continue
         if routes[key].get('direct') and card['dates'][0]!=routes[key].get('date'):
-            entry.update(disposition='weekly',reason='Дата на площадке расходится с карточкой агрегатора');continue
+            where='официальным списком серии' if routes[key].get('series') else 'карточкой агрегатора'
+            entry.update(disposition='weekly',reason='Дата на площадке расходится с '+where);continue
         matches=[r for r in existing if equivalent(card,r,details.get(r[8],{}))]
         if matches:entry.update(disposition='closed',reason='Старт уже есть в календаре');continue
         if any(equivalent(card,rows(c['new']['row'])[0],c['new']['detail']) for c in changes):entry.update(disposition='closed',reason='Повтор той же карточки');continue
+        seen=state['entries'][key]['row']
+        if not routes[key].get('series') and zabeg_series.MARKER.search(' '.join([card['name'],seen.get('race') or ''])):
+            entry.update(disposition='weekly',reason=zabeg_series.NOT_OFFICIAL);continue
         if catalog_name(card) in details:entry.update(disposition='weekly',reason='Название занято: нужна точная привязка');continue
         if problems:=card_problems(card):entry.update(disposition='weekly',reason='Карточка неполная: '+', '.join(problems));continue
         if allowed(card,config) and len(changes)<config['max_additions_per_run']:

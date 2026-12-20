@@ -24,6 +24,7 @@ def select(text,posted,created_at,read_state):
 
 def fresh(entries,files,*,fetch=None,now=None):
     from pilot.new_races import rows,target,request,extract,rules,change,equivalent
+    from pilot import zabeg_series
     if len(entries)>rules()['max_additions_per_run']:raise ValueError('Слишком большая партия: разделите команду на несколько ответов')
     now=now or datetime.now(timezone.utc);stamp=now.isoformat();day=moscow_day(stamp).isoformat();catalog=rows(files['work/races.txt']);details=json.loads(files['work/race_details.json'].lstrip('\ufeff'))
     rid=next_race_id(int(r[0]) for r in catalog)-1;selected=[];names=set(details)
@@ -33,6 +34,8 @@ def fresh(entries,files,*,fetch=None,now=None):
             urls=[m for m in row.get('discovery_members',[]) if re.fullmatch(r'https://probeg\.org/event/[1-9][0-9]*/',m['url'])]
             if len(urls)!=1:raise ValueError('Нет поддерживаемой полной карточки для этого номера')
             route=dict(provider='probeg',url=urls[0]['url'],name=urls[0]['name'],place=urls[0]['place'])
+        if route['provider']=='zabeg':
+            route=zabeg_series.resolve(route,zabeg_series.listing((fetch or request)(zabeg_series.LIST_URL)))
         card=extract((fetch or request)(route['url']),route,rules(),now)
         if card['dates'][0]!=row['start']:raise ValueError('Дата изменилась после недельного списка')
         if card['name'] in names or any(equivalent(card,r,details.get(r[8],{})) for r in catalog):raise ValueError('Этот старт уже есть в календаре или выбран дважды')

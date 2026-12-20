@@ -22,6 +22,7 @@ from bs4 import BeautifulSoup
 from pilot.calendar_discovery import dated
 from pilot.check_sources import SOURCE_REGISTRY, event_url_key, location_key, race_name_key
 from pilot.proposal_inbox import public_target
+from pilot.zabeg_series import formats_url
 from pilot.primary_platforms import route as platform_route, reviewed_url, russiarunning, racetime, regplace
 
 
@@ -81,7 +82,8 @@ def target(row):
 
 def request(url):
     """Reviewed routes only; validate/pin public IP, no redirects, bounded gzip."""
-    if url != HERO_URL and not re.fullmatch(r'https://iron-star\.com/event/(?:manstar|ironlady)-[a-z0-9-]+-2027', url) and not reviewed_url(url):
+    hero_formats = formats_url(url)
+    if url != HERO_URL and not hero_formats and not re.fullmatch(r'https://iron-star\.com/event/(?:manstar|ironlady)-[a-z0-9-]+-2027', url) and not reviewed_url(url):
         raise ValueError('Primary-source route is not reviewed')
     parsed, address = public_target(url)
     connection = http.client.HTTPSConnection(parsed.hostname, timeout=25)
@@ -94,7 +96,7 @@ def request(url):
         connection.sock = context.wrap_socket(
             socket.create_connection((address, 443), timeout=15), server_hostname=parsed.hostname)
         connection.sock.settimeout(25)
-        json_resource = url == HERO_URL or parsed.path == '/api/events/detailedEvent'
+        json_resource = url == HERO_URL or hero_formats or parsed.path == '/api/events/detailedEvent'
         connection.request('GET', parsed.path + ('?' + parsed.query if parsed.query else ''), headers={'User-Agent': 'RunningCalendarPrimaryCheck/1.0',
                            'Accept': 'application/json' if json_resource else 'text/html',
                            'Accept-Encoding': 'gzip', 'Accept-Language': 'ru-RU,ru;q=0.9'})

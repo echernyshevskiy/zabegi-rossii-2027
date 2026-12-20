@@ -129,6 +129,7 @@ class CourseAgeTest(unittest.TestCase):
             ('Детская миля · 7–10 лет', 0.8, True, {'label': 'Детская миля · 800 м', 'minAge': 7, 'maxAge': 10}),
             ('Пижамный забег · от 5 лет', 1, False, {'label': 'Пижамный забег · 1 км', 'minAge': 5}),
             ('1 км · 18+', 1, False, {'label': '1 км', 'minAge': 18}),
+            ('ПСБ 5 км (16+ лет)', 5, False, {'label': 'ПСБ 5 км', 'minAge': 16}),
         ]
         for name, km, kids, fields in cases:
             self.assertEqual(course_fields(name, km, kids), fields, name)
