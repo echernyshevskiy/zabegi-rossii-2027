@@ -170,15 +170,11 @@
 | Всероссийский полумарафон «ЗаБег.РФ» (Санкт-Петербург) | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://probeg.org/event/84098/)) | discovery:0aa1fbd1895879c38901 |
 | Всероссийский полумарафон «ЗаБег.РФ» (Саратов) | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://probeg.org/event/84099/)) | discovery:30b78fb54246efb88fc0 |
 | Всероссийский полумарафон «ЗаБег.РФ» (Тамбов) | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://probeg.org/event/84105/)) | discovery:dd79b5590423f9f755e4 |
-| Всероссийский полумарафон «ЗаБег.РФ» (Тверь) | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://probeg.org/event/84107/)) | discovery:8d1a36bf3923f54bd088 |
 | Всероссийский полумарафон «ЗаБег.РФ» (Уфа) | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://probeg.org/event/84124/)) | discovery:e62d61107f173a35e86e |
-| Всероссийский полумарафон «ЗаБег.РФ» (Хабаровск) | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://probeg.org/event/84114/)) | discovery:9645038b5bc803f25d3f |
 | Всероссийский полумарафон «ЗаБег.РФ» (Челябинск) | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://probeg.org/event/84116/)) | discovery:e1df2c97469b30309620 |
 | Всероссийский полумарафон «ЗаБег.РФ» (Череповец) | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://probeg.org/event/84128/)) | discovery:ad158cc1c77e7cdec18e |
 | Всероссийский полумарафон «ЗаБег.РФ» (Чита) | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://probeg.org/event/84131/)) | discovery:de497aa35f8f0d276512 |
 | Всероссийский полумарафон «ЗаБег.РФ» (Элиста) | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://probeg.org/event/84134/)) | discovery:c07d2a1df422915ad353 |
-| Всероссийский полумарафон «ЗаБег.РФ» (Якутск) | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://probeg.org/event/84117/)) | discovery:ebd6701c94b5d5e6d963 |
-| Всероссийский полумарафон «ЗаБег.РФ» (Ялта) | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://probeg.org/event/84140/)) | discovery:26d7b12a91dc11421e82 |
 | Всероссийский полумарафон «ЗаБег.РФ» (Ярославль) | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://probeg.org/event/84119/)) | discovery:8c09fcf50e010b8500b4 |
 | Всероссийский полумарафон «Забег.рф» (Махачкала) | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://probeg.org/event/84130/)) | discovery:1683f52b8c790f3e8761 |
 | Всероссийский полумарафон «Забег.рф» (Саранск) | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://probeg.org/event/84144/)) | discovery:3481256609a79012b2b9 |
@@ -187,31 +183,23 @@
 | ЗаБег.РФ · Великий Новгород | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://xn--80acghh.xn--p1ai/)) | discovery:ca10045e0802a05a5298 |
 | ЗаБег.РФ · Владивосток | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://xn--80acghh.xn--p1ai/)) | discovery:f34153978dec7ff021f1 |
 | ЗаБег.РФ · Владимир | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://racetime.online/orgevent33/zabegrf2027)) | discovery:c92b808e645c47754aa1 |
-| ЗаБег.РФ · Волгоград | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://reg.russiarunning.com/event/VolgogradskiyPolumarafonZaBegRF22052027)) | discovery:eaaed820291124d8a55b |
 | ЗаБег.РФ · Воронеж | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://reg.russiarunning.com/event/VoronezhskiypolumarafonZaBegRF2027)) | discovery:f63f0b3d3e2dff153078 |
 | ЗаБег.РФ · Екатеринбург | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://xn--80acghh.xn--p1ai/)) | discovery:39abbd83cd29f0a3d7fa |
 | ЗаБег.РФ · Иркутск | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://xn--80acghh.xn--p1ai/)) | discovery:0c9ce8771a2b16385772 |
 | ЗаБег.РФ · Кемерово | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://xn--80acghh.xn--p1ai/)) | discovery:dd6929f1026a21cb6520 |
-| ЗаБег.РФ · Липецк | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://reg.russiarunning.com/event/lipetsk2027)) | discovery:69bd3c87c2efcf3f0180 |
+| ЗаБег.РФ · Липецк · 1 км (15+ лет) | Неоднозначная привязка дистанции | Разбирается автоматикой; вопрос владельцу не требуется | — | 1 км (15+ лет) · 2027-05-22 ([источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=lipetsk2027)) | 308:course_binding:87b77008-3082-4b40-aac2-5e29748855e9 |
 | ЗаБег.РФ · Москва | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://xn--80acghh.xn--p1ai/)) | discovery:a9bd4b7ef9b6897c5cbf |
 | ЗаБег.РФ · Новосибирск | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://xn--80acghh.xn--p1ai/)) | discovery:82b8a6746b88b4353b7d |
-| ЗаБег.РФ · Оренбург | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://reg.russiarunning.com/event/OrenburgHalfMarathonZaBegRF2027)) | discovery:5fae57263145e7227b42 |
-| ЗаБег.РФ · Пермь | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://reg.russiarunning.com/event/zabegrfperm2027?utm_source=telegram&utm_medium=cpc&utm_campaign=zabegrf&utm_content=open)) | discovery:3103d1ee503438a67afe |
-| ЗаБег.РФ · Петрозаводск | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://reg.russiarunning.com/event/zabegptz2027)) | discovery:dc629eb8ee98b425c107 |
 | ЗаБег.РФ · Ростов-на-Дону | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://xn--80acghh.xn--p1ai/)) | discovery:ac86cfa49ae56756e61a |
 | ЗаБег.РФ · Санкт-Петербург | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://xn--80acghh.xn--p1ai/)) | discovery:78bae5bdd5c3431bbbbc |
 | ЗаБег.РФ · Саратов | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://xn--80acghh.xn--p1ai/)) | discovery:4b0f52c950ff2c800333 |
 | ЗаБег.РФ · Сириус | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://xn--80acghh.xn--p1ai/)) | discovery:5881946482bf7e3d5630 |
 | ЗаБег.РФ · Ставрополь | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://reg.russiarunning.com/event/StavropolskiypolumarafonKAVKAZRUNZABEGRF2027?scrollToTop=1)) | discovery:7f7a858f3d9d42b61596 |
 | ЗаБег.РФ · Тамбов | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://xn--80acghh.xn--p1ai/)) | discovery:3ac20986f21a9b48f452 |
-| ЗаБег.РФ · Тверь | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://xn--80acghh.xn--p1ai/)) | discovery:2af2754b33a03d6b2eb4 |
-| ЗаБег.РФ · Тюмень | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://reg.russiarunning.com/event/TyumenskiypolumarafonZaBegRF2027)) | discovery:364888ed219170417308 |
+| ЗаБег.РФ · Тюмень | Изменения дистанций и вариантов | Разбирается автоматикой; вопрос владельцу не требуется | Без изменений | Нет в календаре: 2 (3 км забег ЭКОНОМ, 3 км забег ОПТИМУМ) ([источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TyumenskiypolumarafonZaBegRF2027)) | 306:course_changes:inventory russiarunning commerce 306 s5 259a83b8f90b |
 | ЗаБег.РФ · Ульяновск | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://xn--80acghh.xn--p1ai/)) | discovery:ea4c78e1069b920c5536 |
 | ЗаБег.РФ · Уфа | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://xn--80acghh.xn--p1ai/)) | discovery:92e636b63090aea1355e |
-| ЗаБег.РФ · Хабаровск | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://xn--80acghh.xn--p1ai/)) | discovery:2985b58e1af8e0d1cbf7 |
 | ЗаБег.РФ · Челябинск | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://xn--80acghh.xn--p1ai/)) | discovery:c525c50bac646b43db79 |
-| ЗаБег.РФ · Якутск | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://xn--80acghh.xn--p1ai/)) | discovery:37600e65e7e3e867dd0d |
-| ЗаБег.РФ · Ялта | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://crimeatrail.com/zabegrfyalta)) | discovery:2dc26661b99d5fb61b7b |
 | ЗаБег.РФ · Ярославль | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://xn--80acghh.xn--p1ai/)) | discovery:9b3a4059a23dcae2be38 |
 | Оренбургский полумарафон «ЗаБег.рф» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://probeg.org/event/84091/)) | discovery:049c58cc65823d0ffc70 |
 | Пробег памяти Героя-пограничника лейтенанта А.М.Кижеватова | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-05-22 ([источник](https://probeg.org/event/107490/)) | discovery:beeddad8760048a72e8b |
@@ -359,6 +347,17 @@
 | Ежемесячные соревнования по бегу на 2 мили «Самопреодоление» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-12-19 ([источник](https://probeg.org/event/106457/)) | discovery:36de3dee3f456e4ab872 |
 | Забег «Елагин Старт. Новогодняя сказка» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-12-19 ([источник](https://probeg.org/event/109277/)) | discovery:f4ccef714437056b85d1 |
 | 16-й Традиционный новогодний пробег | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-12-26 ([источник](https://probeg.org/event/106832/)) | discovery:3f54dcf1c9aaf93dd9e0 |
+
+## Зарубежные старты
+
+Сверенный фрагмент даты пропал. Владельцу нужно перепроверить карточку.
+
+| № | Старт | Официальная страница | Пропавший фрагмент | Не найден с |
+| --- | --- | --- | --- | --- |
+| 229 | Килиманджаро марафон | [Источник](https://www.kilimanjaromarathon.com/registration-race-info/race-info/) | 07 February 2027 | 2026-12-20 |
+| 233 | Марафон на Великой Китайской стене | [Источник](https://great-wall-marathon.com/) | Great Wall Marathon 15 May 2027 | 2026-12-20 |
+| 235 | Марафон «Большая пятёрка» | [Источник](https://big-five-marathon.com/) | Big Five Marathon 19 June 2027 | 2026-12-20 |
+| 254 | Пустынный марафон в Петре | [Источник](https://petra-desert-marathon.com/) | Petra Desert Marathon 04 September 2027 | 2026-12-20 |
 
 
 # Не подтверждено перед автоматическим PR
@@ -529,6 +528,42 @@
 | Пробег «Пулково — Пушкин» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=56ylegkoatleticheskiyprobegPulkovoPushkin) |
 | Пробег «Пулково — Пушкин» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=56ylegkoatleticheskiyprobegPulkovoPushkin) |
 | Пробег «Пулково — Пушкин» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=56ylegkoatleticheskiyprobegPulkovoPushkin) |
+| ЗаБег.РФ · Ялта / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfyalta27) |
+| ЗаБег.РФ · Ялта / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfyalta27) |
+| ЗаБег.РФ · Ялта / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfyalta27) |
+| ЗаБег.РФ · Ялта / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfyalta27) |
+| ЗаБег.РФ · Пермь / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfperm2027) |
+| ЗаБег.РФ · Пермь / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfperm2027) |
+| ЗаБег.РФ · Пермь / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfperm2027) |
+| ЗаБег.РФ · Пермь / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfperm2027) |
+| ЗаБег.РФ · Пермь / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfperm2027) |
+| ЗаБег.РФ · Пермь / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfperm2027) |
+| ЗаБег.РФ · Тюмень / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TyumenskiypolumarafonZaBegRF2027) |
+| ЗаБег.РФ · Тюмень / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TyumenskiypolumarafonZaBegRF2027) |
+| ЗаБег.РФ · Тюмень / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TyumenskiypolumarafonZaBegRF2027) |
+| ЗаБег.РФ · Тюмень / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TyumenskiypolumarafonZaBegRF2027) |
+| ЗаБег.РФ · Тюмень / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TyumenskiypolumarafonZaBegRF2027) |
+| ЗаБег.РФ · Тюмень / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TyumenskiypolumarafonZaBegRF2027) |
+| ЗаБег.РФ · Тюмень / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TyumenskiypolumarafonZaBegRF2027) |
+| ЗаБег.РФ · Оренбург / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OrenburgHalfMarathonZaBegRF2027) |
+| ЗаБег.РФ · Оренбург / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OrenburgHalfMarathonZaBegRF2027) |
+| ЗаБег.РФ · Оренбург / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OrenburgHalfMarathonZaBegRF2027) |
+| ЗаБег.РФ · Оренбург / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OrenburgHalfMarathonZaBegRF2027) |
+| ЗаБег.РФ · Оренбург / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OrenburgHalfMarathonZaBegRF2027) |
+| ЗаБег.РФ · Оренбург / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OrenburgHalfMarathonZaBegRF2027) |
+| ЗаБег.РФ · Оренбург / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OrenburgHalfMarathonZaBegRF2027) |
+| ЗаБег.РФ · Липецк / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=lipetsk2027) |
+| ЗаБег.РФ · Липецк / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=lipetsk2027) |
+| ЗаБег.РФ · Липецк / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=lipetsk2027) |
+| ЗаБег.РФ · Петрозаводск / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegptz2027) |
+| ЗаБег.РФ · Петрозаводск / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegptz2027) |
+| ЗаБег.РФ · Петрозаводск / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegptz2027) |
+| ЗаБег.РФ · Петрозаводск / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegptz2027) |
+| ЗаБег.РФ · Петрозаводск / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegptz2027) |
+| ЗаБег.РФ · Волгоград / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VolgogradskiyPolumarafonZaBegRF22052027) |
+| ЗаБег.РФ · Волгоград / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VolgogradskiyPolumarafonZaBegRF22052027) |
+| ЗаБег.РФ · Волгоград / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VolgogradskiyPolumarafonZaBegRF22052027) |
+| ЗаБег.РФ · Волгоград / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VolgogradskiyPolumarafonZaBegRF22052027) |
 | Novgorod ICE / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/file/3aec38fa-59da-4f10-a53c-7f097fa3d4ef/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20Novgorod%20ICE-2027.pdf/download) |
 | HARD TRAIL STORM / event | slot_start | Нет однозначного источника | [источник](https://hardadventure.ru/storm2027) |
 | HARD TRAIL STORM / event | slot_start | Нет однозначного источника | [источник](https://hardadventure.ru/storm2027) |
@@ -626,8 +661,6 @@
 | Дигория Ультра Трейл / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OTreylDigoriya2027) |
 | Дигория Ультра Трейл / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OTreylDigoriya2027) |
 | Дигория Ультра Трейл / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OTreylDigoriya2027) |
-| Дигория Ультра Трейл / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OTreylDigoriya2027) |
-| Марафон «Джейрах» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=djeirah2027) |
 | Марафон «Джейрах» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=djeirah2027) |
 | Марафон «Джейрах» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=djeirah2027) |
 | Марафон «Джейрах» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=djeirah2027) |

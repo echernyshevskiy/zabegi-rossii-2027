@@ -166,6 +166,42 @@
 | Пробег «Пулково — Пушкин» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=56ylegkoatleticheskiyprobegPulkovoPushkin) |
 | Пробег «Пулково — Пушкин» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=56ylegkoatleticheskiyprobegPulkovoPushkin) |
 | Пробег «Пулково — Пушкин» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=56ylegkoatleticheskiyprobegPulkovoPushkin) |
+| ЗаБег.РФ · Ялта / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfyalta27) |
+| ЗаБег.РФ · Ялта / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfyalta27) |
+| ЗаБег.РФ · Ялта / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfyalta27) |
+| ЗаБег.РФ · Ялта / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfyalta27) |
+| ЗаБег.РФ · Пермь / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfperm2027) |
+| ЗаБег.РФ · Пермь / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfperm2027) |
+| ЗаБег.РФ · Пермь / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfperm2027) |
+| ЗаБег.РФ · Пермь / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfperm2027) |
+| ЗаБег.РФ · Пермь / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfperm2027) |
+| ЗаБег.РФ · Пермь / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfperm2027) |
+| ЗаБег.РФ · Тюмень / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TyumenskiypolumarafonZaBegRF2027) |
+| ЗаБег.РФ · Тюмень / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TyumenskiypolumarafonZaBegRF2027) |
+| ЗаБег.РФ · Тюмень / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TyumenskiypolumarafonZaBegRF2027) |
+| ЗаБег.РФ · Тюмень / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TyumenskiypolumarafonZaBegRF2027) |
+| ЗаБег.РФ · Тюмень / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TyumenskiypolumarafonZaBegRF2027) |
+| ЗаБег.РФ · Тюмень / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TyumenskiypolumarafonZaBegRF2027) |
+| ЗаБег.РФ · Тюмень / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TyumenskiypolumarafonZaBegRF2027) |
+| ЗаБег.РФ · Оренбург / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OrenburgHalfMarathonZaBegRF2027) |
+| ЗаБег.РФ · Оренбург / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OrenburgHalfMarathonZaBegRF2027) |
+| ЗаБег.РФ · Оренбург / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OrenburgHalfMarathonZaBegRF2027) |
+| ЗаБег.РФ · Оренбург / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OrenburgHalfMarathonZaBegRF2027) |
+| ЗаБег.РФ · Оренбург / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OrenburgHalfMarathonZaBegRF2027) |
+| ЗаБег.РФ · Оренбург / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OrenburgHalfMarathonZaBegRF2027) |
+| ЗаБег.РФ · Оренбург / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OrenburgHalfMarathonZaBegRF2027) |
+| ЗаБег.РФ · Липецк / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=lipetsk2027) |
+| ЗаБег.РФ · Липецк / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=lipetsk2027) |
+| ЗаБег.РФ · Липецк / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=lipetsk2027) |
+| ЗаБег.РФ · Петрозаводск / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegptz2027) |
+| ЗаБег.РФ · Петрозаводск / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegptz2027) |
+| ЗаБег.РФ · Петрозаводск / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegptz2027) |
+| ЗаБег.РФ · Петрозаводск / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegptz2027) |
+| ЗаБег.РФ · Петрозаводск / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegptz2027) |
+| ЗаБег.РФ · Волгоград / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VolgogradskiyPolumarafonZaBegRF22052027) |
+| ЗаБег.РФ · Волгоград / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VolgogradskiyPolumarafonZaBegRF22052027) |
+| ЗаБег.РФ · Волгоград / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VolgogradskiyPolumarafonZaBegRF22052027) |
+| ЗаБег.РФ · Волгоград / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VolgogradskiyPolumarafonZaBegRF22052027) |
 | Novgorod ICE / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/file/3aec38fa-59da-4f10-a53c-7f097fa3d4ef/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20Novgorod%20ICE-2027.pdf/download) |
 | HARD TRAIL STORM / event | slot_start | Нет однозначного источника | [источник](https://hardadventure.ru/storm2027) |
 | HARD TRAIL STORM / event | slot_start | Нет однозначного источника | [источник](https://hardadventure.ru/storm2027) |
@@ -263,8 +299,6 @@
 | Дигория Ультра Трейл / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OTreylDigoriya2027) |
 | Дигория Ультра Трейл / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OTreylDigoriya2027) |
 | Дигория Ультра Трейл / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OTreylDigoriya2027) |
-| Дигория Ультра Трейл / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OTreylDigoriya2027) |
-| Марафон «Джейрах» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=djeirah2027) |
 | Марафон «Джейрах» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=djeirah2027) |
 | Марафон «Джейрах» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=djeirah2027) |
 | Марафон «Джейрах» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=djeirah2027) |
