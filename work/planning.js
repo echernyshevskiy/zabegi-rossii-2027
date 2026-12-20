@@ -276,9 +276,6 @@ get('restore-filter').onclick=()=>{
   if (!filterUndo) return;
   const {before}=filterUndo;
   for (const [key,value] of Object.entries(before.values)) {
-    if (key==='organizer'&&value&&![...controls.organizer.options].some(option=>option.value===value)) {
-      controls.organizer.append(make('option',{value},organizerLabels.get(value)));
-    }
     controls[key].value=value;
   }
   quickFilters.clear();
