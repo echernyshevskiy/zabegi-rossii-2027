@@ -63,8 +63,11 @@ class WorldMapTests(unittest.TestCase):
         self.assertNotIn('const shapes=', self.js)
         self.assertNotIn('const nearCountries=', self.js)
         self.assertIn('let shapes=null,nearCountries=null;', self.js)
-        # Основной скрипт без контуров стал вдвое легче: контуры — отдельно.
-        self.assertLess(len(self.js), 700_000)
+        # Основной скрипт без контуров стал вдвое легче: контуры — отдельно. Код меряем без данных
+        # о стартах: они растут вместе с календарём, для них предел — средний размер одного старта.
+        records = re.search(r'const races=(.*?);\n', self.js, re.S)[1]
+        self.assertLess(len(self.js) - len(records), 250_000)
+        self.assertLess(len(records) / len(self.races), 2_500)
         self.assertGreater(len(self.map_files[0].read_text(encoding='utf-8')), 300_000)
         html = (WORK/'report.template.html').read_text(encoding='utf-8')
         draw = html[html.index('function drawMap() {'):html.index('function drawBase() {')]
