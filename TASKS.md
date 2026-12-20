@@ -41,7 +41,7 @@
 
 | Дата | Что сделано | Кто | PR |
 |---|---|---|---|
-| 20.12 | Добавлены три срочных старта января из разбора: Красноярск 07.01 (№289), Муром 08.01 (№290), Volyn Ultra 23.01 (№292) | Claude | [#463](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/463), PRNUM |
+| 20.12 | Добавлены три срочных старта января из разбора: Красноярск 07.01 (№289), Муром 08.01 (№290), Volyn Ultra 23.01 (№292) | Claude | [#463](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/463), [#467](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/467) |
 | 20.12 | Перепроверены причины пробелов у 29 стартов. Сняты 8 устаревших записей, у 21 сверены причины с источниками | Исполнитель | [#464](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/464) |
 | 20.12 | Выбор организатора в фильтрах работает на iPhone: список строк вместо системного поля. На настоящем айфоне не проверено | Claude | [#462](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/462) |
 | 20.12 | Перечитаны карточки и восстановлена сверка профилей RussiaRunning у №155, 157 и 158 по #419–421 | Исполнитель | [#461](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/461) |
