@@ -28076,5 +28076,112 @@
       "state": "open",
       "url": "https://heroleague.ru/api/event_format/event/zabeg2027_519336"
     }
+  },
+  "ЗаБег.РФ · Иркутск": {
+    "slots": [
+      {
+        "km": 1,
+        "name": "1 км",
+        "date": "2027-05-22",
+        "minAge": 6,
+        "price": 1352,
+        "id": 1,
+        "legacyKeys": [
+          [
+            1,
+            "1 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-323",
+          "url": "https://heroleague.ru/api/event_format/event/zabeg2027_2023469",
+          "code": "zabeg2027_2023469_1"
+        }
+      },
+      {
+        "km": 10,
+        "name": "10 км",
+        "date": "2027-05-22",
+        "minAge": 18,
+        "price": 2288,
+        "id": 2,
+        "legacyKeys": [
+          [
+            10,
+            "10 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-323",
+          "url": "https://heroleague.ru/api/event_format/event/zabeg2027_2023469",
+          "code": "zabeg2027_2023469_10"
+        }
+      },
+      {
+        "km": 21.1,
+        "name": "21.1 км",
+        "date": "2027-05-22",
+        "minAge": 18,
+        "price": 2648,
+        "id": 3,
+        "legacyKeys": [
+          [
+            21.1,
+            "21.1 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-323",
+          "url": "https://heroleague.ru/api/event_format/event/zabeg2027_2023469",
+          "code": "zabeg2027_2023469_21"
+        },
+        "label": "21,1 км"
+      },
+      {
+        "km": 5,
+        "name": "ПСБ 5 км",
+        "date": "2027-05-22",
+        "minAge": 16,
+        "price": 1712,
+        "id": 4,
+        "legacyKeys": [
+          [
+            5,
+            "ПСБ 5 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-323",
+          "url": "https://heroleague.ru/api/event_format/event/zabeg2027_2023469",
+          "code": "zabeg2027_2023469_5"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://забег.рф/Иркутск",
+    "addedOn": "2026-12-20",
+    "newUntil": "2027-01-03",
+    "newRaceSource": {
+      "route": {
+        "series": "zabeg",
+        "name": "ЗаБег.РФ · Иркутск",
+        "place": "Иркутск",
+        "direct": true,
+        "date": "2027-05-22",
+        "provider": "zabeg",
+        "url": "https://heroleague.ru/api/event_format/event/zabeg2027_2023469",
+        "code": "zabeg2027_2023469"
+      },
+      "card_digest": "6b1d8fc23fdbe18fbfc1276257f65f06dc1d539370713eed3f9cd5eb8cabab11",
+      "rules_digest": "41e2ff909e6bb07c30afc709fdc919d368764a412392e5276f3806ae93e92e5e",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "registrationCheck": {
+      "on": "2026-12-20",
+      "state": "open",
+      "url": "https://heroleague.ru/api/event_format/event/zabeg2027_2023469"
+    }
   }
 }
