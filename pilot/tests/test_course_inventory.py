@@ -80,6 +80,51 @@ class InventoryChecks(unittest.TestCase):
         _, questions = self.run_update(rows, previous, day=9)
         self.assertEqual(questions[0]['observed']['catalogue_gaps']['unlisted_courses'], [rows[0]])
 
+    def test_course_added_by_hand_is_recognised_under_its_own_source(self):
+        key = 'russiarunning-commerce-900'
+        self.source = Source(key, 'Example', 'https://example.org/race', 'application/json',
+                             None, ('course_inventory',))
+        rows = [dict(course('short', 5, 'Short'), audience='unknown'),
+                dict(course('long', 10, 'Long'), audience='unknown')]
+        previous, questions = self.run_update(rows)
+        self.assertTrue(questions)
+        for slot, row in zip(self.race['slots'], rows):
+            slot['sourceBinding'] = dict(source=key, url=self.source.url, code=row['code'])
+        _, questions = self.run_update(rows, previous, day=8)
+        self.assertEqual(questions[0]['observed'], {})
+
+        for wrong in (dict(source='russiarunning-commerce-901'), dict(code='other'),
+                      dict(url='https://example.org/another-race')):
+            slot = self.race['slots'][0]
+            with self.subTest(wrong), patch.dict(slot['sourceBinding'], wrong):
+                _, questions = self.run_update(rows, previous, day=8)
+                self.assertEqual(questions[0]['observed']['catalogue_gaps']['unlisted_courses'], [rows[0]])
+
+    def test_added_course_already_in_the_calendar_is_accepted_and_still_watched(self):
+        self.source = Source('new-race-900', 'Example', self.source.url, 'application/json',
+                             None, ('course_inventory',))
+        before, _ = self.run_update(self.rows)
+        new = course('new', 15, 'New')
+        pending, questions = self.run_update(self.rows + [new], before, day=8)
+        self.assertEqual([r['code'] for r in questions[0]['observed']['added']], ['new'])
+        self.race['slots'].append(dict(id=3, km=15, name='New', sourceBinding=dict(
+            source='new-race-900', url=self.source.url, code='new')))
+
+        accepted, closed = self.run_update(self.rows + [new], pending, day=9)
+        self.assertEqual((closed[0]['observed'], closed[0]['subject']), ({}, questions[0]['subject']))
+        self.assertEqual(accepted['sources']['new-race-900']['accepted_additions'], ['new'])
+        _, quiet = self.run_update(self.rows + [new], accepted, day=10)
+        self.assertFalse(quiet)
+        _, lost = self.run_update(self.rows, accepted, day=10)
+        self.assertEqual([r['code'] for r in lost[0]['observed']['removed']], ['new'])
+
+        # Другой вопрос остаётся открытым, и точка отсчёта не сдвигается.
+        other = course('second', 20, 'Second')
+        mixed, left = self.run_update(self.rows + [new, other], pending, day=9)
+        self.assertEqual([r['code'] for r in left[0]['observed']['added']], ['second'])
+        self.assertEqual(mixed['sources']['new-race-900']['reference'],
+                         pending['sources']['new-race-900']['reference'])
+
     @legacy_scope()  # проверка сохранённого, но выключенного правилом 14.12.2026 поведения
     def test_add_remove_length_and_child_changes_are_one_persistent_batch(self):
         first,_=self.run_update(self.rows)
@@ -168,6 +213,10 @@ class InventoryChecks(unittest.TestCase):
         self.assertEqual(compare(compare_reviewed_reference([raw], reviewed), reviewed), {})
         self.assertEqual(raw['km'], 42.2)
         self.assertIsNone(raw['catalog_id'])
+        unconditional = apply_reviews([raw], {'marathon': {k: v for k, v in rule.items() if k != 'conditions'}})
+        self.assertEqual(compare(compare_reviewed_reference([raw], unconditional), unconditional), {})
+        renamed = dict(raw, name='Марафон')
+        self.assertTrue(compare(compare_reviewed_reference([renamed], unconditional), unconditional))
 
         other_edition = dict(raw, regulation_code='previous-regulation')
         changed = compare(compare_reviewed_reference([other_edition], reviewed), reviewed)

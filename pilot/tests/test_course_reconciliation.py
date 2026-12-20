@@ -132,6 +132,11 @@ class CourseReconciliation(TestCase):
         resolution = binding_resolution(item, result, self.race, explicit_only=True)
         self.assertEqual(resolution['resolved_course_id'], 2)
         self.assertEqual(resolution['resolved_by'], 'admitted-course-code')
+        shirt['sourceBinding']['source'] = result['source']  # добавлена вручную
+        self.assertEqual(binding_resolution(item, result, self.race, explicit_only=True)['resolved_course_id'], 2)
+        shirt['sourceBinding']['source'] = 'new-race-901'
+        self.assertIsNone(binding_resolution(item, result, self.race, explicit_only=True))
+        shirt['sourceBinding']['source'] = 'new-race-900'
 
         row['variants'][1]['name'] = 'Short without shirt'
         self.assertIsNone(binding_resolution(item, result, self.race, explicit_only=True))

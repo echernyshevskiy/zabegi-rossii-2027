@@ -94,7 +94,7 @@ class ReviewedCourses(unittest.TestCase):
         fixture=json.loads((Path(__file__).parent/'fixtures/course-review-inventory.json').read_text(encoding='utf-8'))
         raw=json.loads(gzip.decompress((Path(__file__).parent/'fixtures/duplicate-course-events.json.gz').read_bytes()))
         baselines={v['id']:v for v in load_baselines().values()}
-        closed={10,16,27,38,42,64,89,112,119,123,128,95}
+        closed={10,16,27,38,42,64,89,112,119,123,128,139,95}
         for key,records in fixture.items():
             race=baselines[int(key)]
             field=inventory_fields(inventory_field(records,tracked_ids=[s['id'] for s in race['slots']]),race)[0]

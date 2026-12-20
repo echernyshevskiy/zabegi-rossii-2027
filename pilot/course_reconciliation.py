@@ -44,6 +44,28 @@ def accepted_measurements(changes, reference, records, race, decisions):
     return True
 
 
+def accepted_additions(changes, records, race, url):
+    """Codes of added source courses which the calendar already holds, exactly bound."""
+    current = {r['code']: r for r in records}
+    accepted = set()
+    for change in changes.get('added', []):
+        row = current.get(change['code'], {})
+        slots = [s for s in race['slots'] if s['id'] == row.get('catalog_id')]
+        if (len(slots) != 1 or row.get('mapping_changed') or row.get('exclude_from_catalogue')
+                or row.get('catalogue_group')
+                or sum(r.get('catalog_id') == row['catalog_id'] for r in records) != 1):
+            continue
+        slot = slots[0]
+        binding = slot.get('sourceBinding', {})
+        if (binding.get('url') == url and binding.get('code') in {v['code'] for v in row['variants']}
+                and row.get('km') == slot['km'] and row.get('name') == slot.get('name', '')
+                and row.get('date') == slot.get('date', race['dates'][0])
+                and row['relay'] == is_relay_course(slot)
+                and row['audience'] in ('unknown', slot.get('audience', 'adult'))):
+            accepted.add(row['code'])
+    return accepted
+
+
 def admitted_course_id(proposed, records, result, race):
     race_id = race['id']
     if result['source'] != f'russiarunning-commerce-{race_id}':
@@ -54,8 +76,10 @@ def admitted_course_id(proposed, records, result, race):
     if len(observed) != 1:
         return None
     row, variant = observed[0]
-    expected = dict(source=f'new-race-{race_id}', url=result['url'], code=code)
-    slots = [s for s in race['slots'] if s.get('sourceBinding') == expected]
+    # Admission stores new-race-N, a course added by hand stores this source.
+    expected = [dict(source=source, url=result['url'], code=code)
+                for source in (f'new-race-{race_id}', result['source'])]
+    slots = [s for s in race['slots'] if s.get('sourceBinding') in expected]
     if len(slots) != 1 or row.get('mapping_changed') or row.get('exclude_from_catalogue'):
         return None
     slot = slots[0]

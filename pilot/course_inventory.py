@@ -7,7 +7,7 @@ from pilot.check_sources import make_field, configured_sources
 from pilot.review_queue import classify_field, fingerprint, safe_link, table_cell
 from pilot.field_freshness import timestamp
 from pilot.course_matching import REVIEW_IDENTITY, validated, compare, catalogue_gaps
-from pilot.course_reconciliation import accepted_measurements
+from pilot.course_reconciliation import accepted_additions, accepted_measurements
 
 
 SHIRT_OPTION = re.compile(r'\s*\+\s*(?:\d+\s+)?футболк[аиуы]\s*$', re.I)
@@ -41,14 +41,14 @@ def catalogue_options(records):
 def compare_reviewed_reference(reference, records):
     """Apply a pinned interpretation to the identical raw reference for comparison."""
     reviewed = {row['code']: row for row in records
-                if row.get('reviewed_original') and row.get('reviewed_conditions')
+                if row.get('reviewed_original')
                 and not row.get('mapping_changed')}
     compared = []
     for old in reference:
         current = reviewed.get(old['code'])
         if (current and old.get('catalog_id') in (None, current.get('catalog_id'))
                 and {k: old.get(k) for k in REVIEW_IDENTITY} == current['reviewed_original']
-                and all(old.get(k) == value for k, value in current['reviewed_conditions'].items())):
+                and all(old.get(k) == value for k, value in current.get('reviewed_conditions', {}).items())):
             old = dict(old, km=current['km'], catalog_id=current.get('catalog_id'))
         compared.append(old)
     return compared
@@ -106,6 +106,12 @@ def update_inventory(report,baselines,previous,decisions):
             admission = dict(race, _binding_source=f"new-race-{race['id']}", _binding_url=result['url'])
             records = bind_inventory(dict(observed=records), admission, admitted=True)['observed']
             comparison_reference = bind_inventory(dict(observed=reference), admission, admitted=True)['observed']
+        # A course added by hand is stored under this very source, not new-race-N.
+        # Exact source, URL, native code, name, length and date are required;
+        # only an audience which the platform leaves unknown is tolerated.
+        own = dict(race, _binding_source=key, _binding_url=result['url'])
+        records = bind_inventory(dict(observed=records), own, admitted=True)['observed']
+        comparison_reference = bind_inventory(dict(observed=comparison_reference), own, admitted=True)['observed']
         records=bind_inventory(dict(observed=records),race)['observed']
         from pilot.scope_policy import adult,composition,composition_slots
         gap_records=catalogue_options(records) if key.startswith(('russiarunning-', 'new-race-')) and scope=='running_courses' else records
@@ -117,6 +123,15 @@ def update_inventory(report,baselines,previous,decisions):
             gap={}
         changes=compare(composition(compare_reviewed_reference(comparison_reference, records),race['slots']), composition(records,race['slots']))
         if gap:changes['catalogue_gaps']=gap
+        added = accepted_additions(changes, records, race, result['url'])
+        if added:
+            changes['added'] = [row for row in changes['added'] if row['code'] not in added]
+            if not changes['added']:
+                del changes['added']
+        # The reference moves only when nothing else is open: otherwise the
+        # remaining question would lose its identity. Once accepted, a later
+        # disappearance of the course is reported as any other.
+        accepted = bool(added) and not changes
         confirmed = deepcopy(changes) if accepted_measurements(changes,reference,records,race,decisions) else None
         if confirmed:
             changes={}
@@ -135,6 +150,8 @@ def update_inventory(report,baselines,previous,decisions):
             entry['previous_schema_reference']=migrated['reference']
         elif original and 'previous_schema_reference' in original:
             entry['previous_schema_reference']=original['previous_schema_reference']
+        if accepted:
+            entry.update(reference=records, accepted_additions=sorted(added))
         if decision.get('revision')==revision and decision.get('outcome')=='dismiss':
             entry.update(reference=records,changes={},dismissed_catalog=signature,dismissed_source=fingerprint(records))
         elif original:
