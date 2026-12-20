@@ -18,7 +18,7 @@
 
 | Задача | Кто | Где |
 |---|---|---|
-| — | — | — |
+| Сбои RussiaRunning у №155, 157 и 158 | Исполнитель | [#419](https://github.com/echernyshevskiy/zabegi-rossii-2027/issues/419) · [#420](https://github.com/echernyshevskiy/zabegi-rossii-2027/issues/420) · [#421](https://github.com/echernyshevskiy/zabegi-rossii-2027/issues/421) |
 
 ## Можно взять
 
