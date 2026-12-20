@@ -5,6 +5,7 @@
 
 | День | Режим | Результат | Охват стартов | Ошибки источников | Очередь | Новых | Закрыто | Отклонено | Возраст старейшего, дни |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|
+| [2026-12-20](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/50667421850) | manual / workflow_dispatch | partial | 300 / 300 | 1 / 609 | 355 | 353 | 0 | 13 | 11 |
 | [2026-12-20](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/50643715824) | scheduled / schedule | partial | 288 / 288 | 17 / 593 | 362 | 360 | 0 | 13 | 11 |
 | [2026-12-20](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/50621212755) | manual / workflow_dispatch | partial | 288 / 288 | 3 / 593 | 361 | 359 | 23 | 13 | 11 |
 | [2026-12-20](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/50590078688) | scheduled / schedule | partial | 288 / 288 | 3 / 589 | 387 | 360 | 0 | 10 | 11 |
@@ -44,146 +45,147 @@
 | [2026-12-12](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/48957531135) | manual / workflow_dispatch | partial | 196 / 196 | 21 / 393 | 470 | 360 | 0 | 10 | 5 |
 | [2026-12-12](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/48955109872) | manual / workflow_dispatch | partial | 196 / 196 | 3 / 393 | 470 | 365 | 8 | 9 | 5 |
 | [2026-12-11](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/48798902119) | manual / workflow_dispatch | partial | 191 / 191 | 1 / 383 | 488 | 369 | 0 | 9 | 7 |
-| [2026-12-11](https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/48792511849) | manual / workflow_dispatch | partial | 191 / 191 | 13 / 383 | 488 | 439 | 30 | 9 | 7 |
 
 ## Текущая очередь по полям
 
 | Поле | Вопросов |
 |---|---:|
-| course_changes | 2 |
-| date_range | 360 |
+| course_changes | 6 |
+| date_range | 348 |
+| lineup | 1 |
 
 ## Повторяющиеся ошибки источников
 
 | Источник | Прогонов с ошибкой | Проверок |
 |---|---:|---:|
-| rules | 59 | 110 |
-| grut | 50 | 110 |
-| regulation-68 | 35 | 78 |
-| official-72 | 35 | 78 |
-| official-77 | 35 | 78 |
-| official-76 | 34 | 78 |
-| official-22 | 32 | 78 |
-| official-67 | 32 | 78 |
-| official-commerce-72 | 19 | 45 |
-| official-commerce-77 | 19 | 45 |
-| official-commerce-76 | 18 | 45 |
-| announcement-233 | 17 | 31 |
-| announcement-235 | 17 | 31 |
-| announcement-241 | 17 | 31 |
-| official-commerce-22 | 16 | 45 |
-| official-commerce-67 | 16 | 45 |
-| announcement-231 | 16 | 31 |
-| regulation-67 | 14 | 35 |
-| announcement-244 | 13 | 28 |
-| announcement-245 | 13 | 28 |
-| announcement-246 | 13 | 28 |
-| announcement-247 | 13 | 28 |
-| myrace-index | 8 | 108 |
-| announcement-155 | 8 | 53 |
-| announcement-157 | 8 | 53 |
-| announcement-158 | 8 | 53 |
-| toplist-114 | 5 | 93 |
-| official-commerce-180 | 4 | 40 |
-| official-commerce-181 | 4 | 40 |
-| announcement-229 | 4 | 31 |
-| official-6 | 3 | 78 |
-| official-102 | 3 | 78 |
-| document-page-6 | 3 | 77 |
-| programme-79 | 2 | 92 |
-| watch-zelrun | 2 | 93 |
-| wildtrail | 2 | 110 |
-| myrace | 2 | 110 |
-| myrace-7 | 2 | 108 |
-| myrace-11 | 2 | 108 |
-| myrace-15 | 2 | 108 |
-| myrace-19 | 2 | 108 |
-| myrace-35 | 2 | 108 |
-| myrace-36 | 2 | 108 |
-| myrace-45 | 2 | 108 |
-| myrace-55 | 2 | 108 |
-| myrace-81 | 2 | 108 |
-| myrace-82 | 2 | 108 |
-| myrace-83 | 2 | 108 |
-| myrace-84 | 2 | 108 |
-| myrace-85 | 2 | 108 |
-| myrace-141 | 2 | 90 |
-| myrace-commerce-11 | 2 | 45 |
-| myrace-commerce-15 | 2 | 45 |
-| myrace-commerce-35 | 2 | 45 |
-| myrace-commerce-36 | 2 | 45 |
-| myrace-commerce-45 | 2 | 45 |
-| myrace-commerce-55 | 2 | 45 |
-| myrace-commerce-80 | 2 | 45 |
-| myrace-commerce-81 | 2 | 45 |
-| myrace-commerce-82 | 2 | 45 |
-| myrace-commerce-83 | 2 | 45 |
-| myrace-commerce-84 | 2 | 45 |
-| myrace-commerce-85 | 2 | 45 |
-| myrace-commerce-141 | 2 | 45 |
-| myrace-commerce-7 | 2 | 42 |
-| myrace-commerce-19 | 2 | 42 |
-| myrace-25 | 2 | 108 |
-| myrace-33 | 2 | 108 |
-| myrace-43 | 2 | 108 |
-| myrace-47 | 2 | 108 |
-| myrace-48 | 2 | 108 |
-| myrace-51 | 2 | 108 |
-| myrace-70 | 2 | 108 |
-| myrace-73 | 2 | 108 |
-| myrace-86 | 2 | 108 |
-| myrace-87 | 2 | 108 |
-| myrace-90 | 2 | 108 |
-| myrace-91 | 2 | 108 |
-| myrace-94 | 2 | 108 |
-| myrace-104 | 2 | 108 |
-| myrace-105 | 2 | 108 |
-| myrace-140 | 2 | 90 |
-| myrace-142 | 2 | 90 |
-| myrace-143 | 2 | 90 |
-| myrace-144 | 2 | 90 |
-| myrace-145 | 2 | 90 |
-| myrace-146 | 2 | 90 |
-| myrace-147 | 2 | 90 |
-| myrace-148 | 2 | 90 |
-| myrace-149 | 2 | 90 |
-| myrace-commerce-25 | 2 | 45 |
-| myrace-commerce-33 | 2 | 45 |
-| myrace-commerce-43 | 2 | 45 |
-| myrace-commerce-47 | 2 | 45 |
-| myrace-commerce-48 | 2 | 45 |
-| myrace-commerce-51 | 2 | 45 |
-| myrace-commerce-70 | 2 | 45 |
-| myrace-commerce-73 | 2 | 45 |
-| myrace-commerce-86 | 2 | 45 |
-| myrace-commerce-87 | 2 | 45 |
-| myrace-commerce-90 | 2 | 45 |
-| myrace-commerce-94 | 2 | 45 |
-| myrace-commerce-104 | 2 | 45 |
-| myrace-commerce-105 | 2 | 45 |
-| myrace-commerce-142 | 2 | 45 |
-| myrace-commerce-144 | 2 | 45 |
-| myrace-commerce-146 | 2 | 45 |
-| myrace-commerce-147 | 2 | 45 |
-| myrace-commerce-148 | 2 | 45 |
-| myrace-commerce-149 | 2 | 45 |
-| myrace-commerce-91 | 2 | 45 |
-| tariffs-35 | 1 | 94 |
-| document-page-36 | 1 | 74 |
-| official-93 | 1 | 78 |
-| official-1 | 1 | 78 |
-| regulation-50 | 1 | 78 |
-| document-page-98 | 1 | 77 |
+| rules | 59 | 111 |
+| grut | 50 | 111 |
+| regulation-68 | 35 | 79 |
+| official-72 | 35 | 79 |
+| official-77 | 35 | 79 |
+| official-76 | 34 | 79 |
+| official-22 | 32 | 79 |
+| official-67 | 32 | 79 |
+| official-commerce-72 | 19 | 46 |
+| official-commerce-77 | 19 | 46 |
+| official-commerce-76 | 18 | 46 |
+| announcement-233 | 17 | 32 |
+| announcement-235 | 17 | 32 |
+| announcement-241 | 17 | 32 |
+| official-commerce-22 | 16 | 46 |
+| official-commerce-67 | 16 | 46 |
+| announcement-231 | 16 | 32 |
+| regulation-67 | 14 | 36 |
+| announcement-244 | 13 | 29 |
+| announcement-245 | 13 | 29 |
+| announcement-246 | 13 | 29 |
+| announcement-247 | 13 | 29 |
+| myrace-index | 8 | 109 |
+| announcement-155 | 8 | 54 |
+| announcement-157 | 8 | 54 |
+| announcement-158 | 8 | 54 |
+| toplist-114 | 5 | 94 |
+| official-commerce-180 | 4 | 41 |
+| official-commerce-181 | 4 | 41 |
+| announcement-229 | 4 | 32 |
+| official-6 | 3 | 79 |
+| official-102 | 3 | 79 |
+| document-page-6 | 3 | 78 |
+| programme-79 | 2 | 93 |
+| watch-zelrun | 2 | 94 |
+| wildtrail | 2 | 111 |
+| myrace | 2 | 111 |
+| myrace-7 | 2 | 109 |
+| myrace-11 | 2 | 109 |
+| myrace-15 | 2 | 109 |
+| myrace-19 | 2 | 109 |
+| myrace-35 | 2 | 109 |
+| myrace-36 | 2 | 109 |
+| myrace-45 | 2 | 109 |
+| myrace-55 | 2 | 109 |
+| myrace-81 | 2 | 109 |
+| myrace-82 | 2 | 109 |
+| myrace-83 | 2 | 109 |
+| myrace-84 | 2 | 109 |
+| myrace-85 | 2 | 109 |
+| myrace-141 | 2 | 91 |
+| myrace-commerce-11 | 2 | 46 |
+| myrace-commerce-15 | 2 | 46 |
+| myrace-commerce-35 | 2 | 46 |
+| myrace-commerce-36 | 2 | 46 |
+| myrace-commerce-45 | 2 | 46 |
+| myrace-commerce-55 | 2 | 46 |
+| myrace-commerce-80 | 2 | 46 |
+| myrace-commerce-81 | 2 | 46 |
+| myrace-commerce-82 | 2 | 46 |
+| myrace-commerce-83 | 2 | 46 |
+| myrace-commerce-84 | 2 | 46 |
+| myrace-commerce-85 | 2 | 46 |
+| myrace-commerce-141 | 2 | 46 |
+| myrace-commerce-7 | 2 | 43 |
+| myrace-commerce-19 | 2 | 43 |
+| myrace-25 | 2 | 109 |
+| myrace-33 | 2 | 109 |
+| myrace-43 | 2 | 109 |
+| myrace-47 | 2 | 109 |
+| myrace-48 | 2 | 109 |
+| myrace-51 | 2 | 109 |
+| myrace-70 | 2 | 109 |
+| myrace-73 | 2 | 109 |
+| myrace-86 | 2 | 109 |
+| myrace-87 | 2 | 109 |
+| myrace-90 | 2 | 109 |
+| myrace-91 | 2 | 109 |
+| myrace-94 | 2 | 109 |
+| myrace-104 | 2 | 109 |
+| myrace-105 | 2 | 109 |
+| myrace-140 | 2 | 91 |
+| myrace-142 | 2 | 91 |
+| myrace-143 | 2 | 91 |
+| myrace-144 | 2 | 91 |
+| myrace-145 | 2 | 91 |
+| myrace-146 | 2 | 91 |
+| myrace-147 | 2 | 91 |
+| myrace-148 | 2 | 91 |
+| myrace-149 | 2 | 91 |
+| myrace-commerce-25 | 2 | 46 |
+| myrace-commerce-33 | 2 | 46 |
+| myrace-commerce-43 | 2 | 46 |
+| myrace-commerce-47 | 2 | 46 |
+| myrace-commerce-48 | 2 | 46 |
+| myrace-commerce-51 | 2 | 46 |
+| myrace-commerce-70 | 2 | 46 |
+| myrace-commerce-73 | 2 | 46 |
+| myrace-commerce-86 | 2 | 46 |
+| myrace-commerce-87 | 2 | 46 |
+| myrace-commerce-90 | 2 | 46 |
+| myrace-commerce-94 | 2 | 46 |
+| myrace-commerce-104 | 2 | 46 |
+| myrace-commerce-105 | 2 | 46 |
+| myrace-commerce-142 | 2 | 46 |
+| myrace-commerce-144 | 2 | 46 |
+| myrace-commerce-146 | 2 | 46 |
+| myrace-commerce-147 | 2 | 46 |
+| myrace-commerce-148 | 2 | 46 |
+| myrace-commerce-149 | 2 | 46 |
+| myrace-commerce-91 | 2 | 46 |
+| tariffs-35 | 1 | 95 |
+| document-page-36 | 1 | 75 |
+| official-93 | 1 | 79 |
+| official-1 | 1 | 79 |
+| regulation-50 | 1 | 79 |
+| document-page-98 | 1 | 78 |
 | announcement-242 | 1 | 1 |
 | announcement-243 | 1 | 1 |
-| programme-8 | 1 | 93 |
-| programme-70 | 1 | 64 |
-| official-commerce-93 | 1 | 8 |
-| official-commerce-99 | 1 | 8 |
-| official-commerce-100 | 1 | 8 |
-| official-commerce-102 | 1 | 8 |
-| official-commerce-108 | 1 | 8 |
-| official-commerce-110 | 1 | 8 |
-| announcement-254 | 1 | 16 |
-| announcement-225 | 1 | 31 |
-| lottery-225 | 1 | 28 |
+| programme-8 | 1 | 94 |
+| programme-70 | 1 | 65 |
+| official-commerce-93 | 1 | 9 |
+| official-commerce-99 | 1 | 9 |
+| official-commerce-100 | 1 | 9 |
+| official-commerce-102 | 1 | 9 |
+| official-commerce-108 | 1 | 9 |
+| official-commerce-110 | 1 | 9 |
+| announcement-254 | 1 | 17 |
+| announcement-225 | 1 | 32 |
+| lottery-225 | 1 | 29 |
+| announcement-300 | 1 | 1 |

@@ -1,4 +1,4 @@
-# Найдено, не добавлено: 320
+# Найдено, не добавлено: 309
 
 Ответ в #41: `добавить 4, 7`. Номера постоянные; перед PR карточка проверяется заново.
 
@@ -30,15 +30,11 @@
 | 33 | 2027-07-31 | Забег «Иркутск Динамо трейл» · Иркутск · Иркутская | [источник](https://1begovoy.ru/events/zabeg-irkutsk-dinamo-treil-irkutsk-2027) · [источник](https://probeg.org/event/82260/) | Нет ссылки на знакомую площадку регистрации |
 | 34 | 2027-07-31 | Горный ультрамарафон Alpindustria Elbrus Race · Кабардино-Балкарская Республика, Терскол | [источник](https://1begovoy.ru/events/gornyi-ultramarafon-alpindustria-elbrus-race-kabardino-balkarskaya-respublika-terskol-2027) | Нет ссылки на знакомую площадку регистрации |
 | 35 | 2027-05-22 | ЗаБег.РФ · Барнаул · Барнаул | [источник](https://reg.russiarunning.com/event/ZaBegRF2027) | No explicit adult running distance |
-| 36 | 2027-05-22 | ЗаБег.РФ · Тюмень · Тюмень | [источник](https://reg.russiarunning.com/event/TyumenskiypolumarafonZaBegRF2027) | No explicit adult running distance |
-| 37 | 2027-05-22 | ЗаБег.РФ · Пермь · Пермь | [источник](https://reg.russiarunning.com/event/zabegrfperm2027?utm_source=telegram&utm_medium=cpc&utm_campaign=zabegrf&utm_content=open) | No explicit adult running distance |
 | 38 | 2027-05-22 | ЗаБег.РФ · Ульяновск · Ульяновск | [источник](https://xn--80acghh.xn--p1ai/) | No explicit adult running distance |
 | 39 | 2027-05-22 | ЗаБег.РФ · Сириус · Сириус | [источник](https://xn--80acghh.xn--p1ai/) | No explicit adult running distance |
 | 40 | 2027-05-22 | ЗаБег.РФ · Владимир · Владимир | [источник](https://racetime.online/orgevent33/zabegrf2027) | No explicit adult running distance |
 | 41 | 2027-05-22 | ЗаБег.РФ · Ставрополь · Ставрополь | [источник](https://reg.russiarunning.com/event/StavropolskiypolumarafonKAVKAZRUNZABEGRF2027?scrollToTop=1) | No explicit adult running distance |
-| 42 | 2027-05-22 | ЗаБег.РФ · Ялта · Ялта | [источник](https://crimeatrail.com/zabegrfyalta) | No explicit adult running distance |
 | 43 | 2027-05-22 | ЗаБег.РФ · Воронеж · Воронеж | [источник](https://reg.russiarunning.com/event/VoronezhskiypolumarafonZaBegRF2027) | No explicit adult running distance |
-| 44 | 2027-05-22 | ЗаБег.РФ · Тверь · Тверь | [источник](https://xn--80acghh.xn--p1ai/) | No explicit adult running distance |
 | 45 | 2027-05-22 | ЗаБег.РФ · Ярославль · Ярославль | [источник](https://xn--80acghh.xn--p1ai/) | No explicit adult running distance |
 | 46 | 2027-05-22 | ЗаБег.РФ · Тамбов · Тамбов | [источник](https://xn--80acghh.xn--p1ai/) | No explicit adult running distance |
 | 47 | 2027-05-22 | ЗаБег.РФ · Великий Новгород · Великий Новгород | [источник](https://xn--80acghh.xn--p1ai/) | No explicit adult running distance |
@@ -51,8 +47,6 @@
 | 54 | 2027-05-22 | ЗаБег.РФ · Челябинск · Челябинск | [источник](https://xn--80acghh.xn--p1ai/) | No explicit adult running distance |
 | 55 | 2027-05-22 | ЗаБег.РФ · Кемерово · Кемерово | [источник](https://xn--80acghh.xn--p1ai/) | No explicit adult running distance |
 | 56 | 2027-05-22 | ЗаБег.РФ · Новосибирск · Новосибирск | [источник](https://xn--80acghh.xn--p1ai/) | No explicit adult running distance |
-| 57 | 2027-05-22 | ЗаБег.РФ · Якутск · Якутск | [источник](https://xn--80acghh.xn--p1ai/) | No explicit adult running distance |
-| 58 | 2027-05-22 | ЗаБег.РФ · Хабаровск · Хабаровск | [источник](https://xn--80acghh.xn--p1ai/) | No explicit adult running distance |
 | 59 | 2027-05-22 | ЗаБег.РФ · Иркутск · Иркутск | [источник](https://xn--80acghh.xn--p1ai/) | No explicit adult running distance |
 | 60 | 2027-05-22 | ЗаБег.РФ · Владивосток · Владивосток | [источник](https://xn--80acghh.xn--p1ai/) | No explicit adult running distance |
 | 61 | 2027-01-05 | Крымский Зимний Ультра Трейл · Ходжа Сала | [источник](https://get.run/races/europe/russia/krym/khodzha-sala/krymskiy-zimniy-ultra-treyl/) | Нет ссылки на знакомую площадку регистрации |
@@ -287,7 +281,6 @@
 | 322 | 2027-01-01 | «Забег желаний» 2027 • Нягань · Nyagan | [источник](https://myrace.info/events/2292) | Primary city does not match candidate |
 | 342 | 2027-05-15 | Манжерок трейл 2027 · Manzherok | [источник](https://myrace.info/events/2294) | Multi-day event needs explicit course days |
 | 360 | 2027-09-23 | Пробег «125 районов-марафонов — Ясенево марафон» · Москва | [источник](https://probeg.org/event/108923/) | Автоприменение выключено или партия отложена |
-| 385 | 2027-09-02 | Пробег «125 районов-марафонов — Покровское-Стрешнево марафон» _ 2 забег · Москва | [источник](https://probeg.org/event/108917/) | Автоприменение выключено или партия отложена |
 | 397 | 2027-07-23 | GESH RUN FEST 2027 · Sheregesh | [источник](https://myrace.info/events/2296) | Multi-day event needs explicit course days |
 | 398 | 2027-06-04 | Забег «Kamensk Urban Trail» · Каменск-Уральский · Свердловская | [источник](https://probeg.org/event/108985/) | Multi-day event needs explicit course days |
 | 399 | 2027-08-21 | Забег «Солонешное Трейл» · Солонешное · Алтайский край | [источник](https://probeg.org/event/108981/) | Автоприменение выключено или партия отложена |
@@ -315,12 +308,8 @@
 | 435 | 2027-08-21 | Забег «ZelRun 5K» · Зеленоград · Москва | [источник](https://probeg.org/event/109288/) | Нет ссылки на знакомую площадку регистрации |
 | 436 | 2027-04-10 | Стерлитамакский полумарафон · Sterlitamak | [источник](https://myrace.info/events/2309) | Primary city does not match candidate |
 | 437 | 2027-03-21 | Snow Taganay Trail «Зимний Таганай» · Златоуст · Челябинская | [источник](https://probeg.org/event/109308/) | Нет ссылки на знакомую площадку регистрации |
-| 438 | 2027-05-22 | ЗаБег.РФ · Оренбург · Оренбург | [источник](https://reg.russiarunning.com/event/OrenburgHalfMarathonZaBegRF2027) | No explicit adult running distance |
-| 439 | 2027-05-22 | ЗаБег.РФ · Липецк · Липецк | [источник](https://reg.russiarunning.com/event/lipetsk2027) | No explicit adult running distance |
 | 440 | 2027-05-29 | ISSYK-KUL AUT CAMPS 2027 · Bosteri | [источник](https://myrace.info/events/2302) | Multi-day event needs explicit course days |
 | 441 | 2027-04-17 | Детский забег · Локация уточняется | [источник](https://runc.run/#marathonItem3) | Нет ссылки на знакомую площадку регистрации |
-| 442 | 2027-05-22 | ЗаБег.РФ · Петрозаводск · Петрозаводск | [источник](https://reg.russiarunning.com/event/zabegptz2027) | No explicit adult running distance |
-| 443 | 2027-05-22 | ЗаБег.РФ · Волгоград · Волгоград | [источник](https://reg.russiarunning.com/event/VolgogradskiyPolumarafonZaBegRF22052027) | No explicit adult running distance |
 | 444 | 2027-01-23 | Чемпионат зимнего кросса — Пляж у Кремля · Великий Новгород · Новгородская | [источник](https://probeg.org/event/109313/) | Нет ссылки на знакомую площадку регистрации |
 | 445 | 2027-01-24 | Чемпионат зимнего кросса — Кремлёвский парк, у фонтана «Садко» · Великий Новгород · Новгородская | [источник](https://probeg.org/event/109314/) | Нет ссылки на знакомую площадку регистрации |
 | 446 | 2027-01-31 | КРОСС СРЕДИ БЕРЁЗ: ЗИМНИЙ ДУАТЛОН · Novokuznetsk | [источник](https://myrace.info/events/2313) | Primary city does not match candidate |

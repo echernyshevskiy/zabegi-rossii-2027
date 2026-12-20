@@ -1,22 +1,19 @@
 {
   "version": 1,
-  "checked_at": "2026-12-20T15:30:50.055014+00:00",
+  "checked_at": "2026-12-20T19:12:02.351926+00:00",
   "active": [
     "discovery:2489316979ad28a77671",
     "discovery:b71c075b6729b1642398",
     "discovery:31168ce3f39c7c8714e0",
     "discovery:f1b9616a601f11e01f35",
     "discovery:9e85eaf5054dac0f1e7d",
-    "discovery:fbff3c80963f63bd68aa",
     "discovery:a484e5b19c3a1d9fdc58",
     "discovery:2303f181cbfe07170992",
     "discovery:22278deacfe6c52050bd",
-    "discovery:7e2c00d4d766adca130c",
     "discovery:912b3e7f84e01bb777b3",
     "discovery:56c81ba44f118b0effaa",
     "discovery:813d9d25c7035d4f09e9",
     "discovery:260f6c943c271984445e",
-    "discovery:2a4cf6f33de250d086a9",
     "discovery:3689b2263f80d06e5105",
     "discovery:fc17ccfeec49465568bf",
     "discovery:f03421158e72525a6465",
@@ -36,7 +33,6 @@
     "discovery:0cc1b9e9e5ffd028d9cc",
     "discovery:22123ca4ea180a89e260",
     "discovery:e6f30bb0a9ae00b6afad",
-    "discovery:493ba9be6ad222f25dd3",
     "discovery:a1a0a0116ce804751369",
     "discovery:552a3a81fd5a4762095d",
     "discovery:be083bd417e484f4a973",
@@ -46,7 +42,6 @@
     "discovery:287f535c050fcd24696c",
     "discovery:1572192c9ebaf713d5df",
     "discovery:05f3eab48b40635fbe4a",
-    "discovery:7607bc91ce2dd97c0e09",
     "discovery:c96064fbcf2d2a948b22",
     "discovery:1d6bdac0cf502e97eeb0",
     "discovery:b882f4bd257fde651446",
@@ -119,7 +114,6 @@
     "discovery:3ce7b8ba820971292d1e",
     "discovery:c7bfa69ed585a75a6999",
     "discovery:e4b8f447ff9af50ae1b7",
-    "discovery:1271c45f58d5cb270c51",
     "discovery:08bc8b014c14939f3841",
     "discovery:79bc700cd3149cbc75b2",
     "discovery:fadeb52e1afaddaee935",
@@ -128,7 +122,6 @@
     "discovery:e32771f46a62ab88bd52",
     "discovery:6a6222367680e157e62c",
     "discovery:4f3479a661e67022781e",
-    "discovery:e1eb97d31cf12d6f1c3f",
     "discovery:08ea23651d4eb0c3bb06",
     "discovery:acb6f549590a8bd55e8b",
     "discovery:ff6e4189e1c687bff87e",
@@ -159,7 +152,6 @@
     "discovery:55fc3318c6c8bca390ac",
     "discovery:37e1cbdfec846693c169",
     "discovery:b47d658d32a8aa475152",
-    "discovery:1ec5146d7ab983ebc3f0",
     "discovery:2619360afb4c31c8b054",
     "discovery:2cd1b46a15365a6b51ef",
     "discovery:36528306948fff1866af",
@@ -182,7 +174,6 @@
     "discovery:65da87301959eda98729",
     "discovery:67878df927ff960b4d88",
     "discovery:e50c79e1031f7691ae78",
-    "discovery:f4ddf1ea5d06ef0f4a5b",
     "discovery:4437d18da613b5b81a71",
     "discovery:b8947c354e98b3825726",
     "discovery:d4bd0639d3136f8330ac",
@@ -199,11 +190,17 @@
     "discovery:36de3dee3f456e4ab872",
     "discovery:f4ccef714437056b85d1",
     "discovery:3f54dcf1c9aaf93dd9e0",
-    "discovery:d24e836a28a61ecdf941",
-    "discovery:7ec72e8fec8523928c75",
+    "discovery:b63b32ef197074daa36c",
+    "discovery:a7d5aba6fed31e232a23",
+    "discovery:613944c27d53fb74f47f",
+    "discovery:46145639957ef8baa7f7",
+    "discovery:7d706c3b4eaf660aa303",
+    "discovery:c11565db9e8ad7eafe0a",
+    "discovery:f87f7235c0878fb6785a",
+    "discovery:acf2e3aab365b109d038",
+    "discovery:0a37e68c6f27c7759fd1",
     "discovery:a19662ad71e66a53e6e5",
-    "discovery:6b83eff1565e1166ce5e",
-    "discovery:437b2b4f0f026c25fbab",
+    "discovery:2a4cf6f33de250d086a9",
     "discovery:0c9ce8771a2b16385772",
     "discovery:16de7163d72b9fcb5867",
     "discovery:2985b58e1af8e0d1cbf7",
@@ -237,18 +234,7 @@
     "discovery:f63f0b3d3e2dff153078",
     "discovery:a16460a13d5a929cb647",
     "discovery:97d69bfc6f1db78b54b7",
-    "discovery:b63b32ef197074daa36c",
-    "discovery:c970d9510ab127fe422b",
-    "discovery:a7d5aba6fed31e232a23",
-    "discovery:613944c27d53fb74f47f",
-    "discovery:46145639957ef8baa7f7",
-    "discovery:7d706c3b4eaf660aa303",
-    "discovery:c11565db9e8ad7eafe0a",
-    "discovery:f87f7235c0878fb6785a",
-    "discovery:6c3db43f9c61e4bb94de",
-    "discovery:e7dca9a893c4578e1a02",
-    "discovery:acf2e3aab365b109d038",
-    "discovery:0a37e68c6f27c7759fd1"
+    "discovery:d24e836a28a61ecdf941"
   ],
   "requests": 10,
   "entries": {
@@ -292,18 +278,18 @@
       }
     },
     "discovery:2489316979ad28a77671": {
-      "candidate_signature": "f14c0dcb590d337314878e3f626cb2ca27701a1ba50021f7be8cdbbdcdb16e8a",
+      "candidate_signature": "d658c08c5f632d39ddfdecaf660292fa56af2667a2528e9508ed39a109ada0b2",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:b71c075b6729b1642398": {
-      "candidate_signature": "9a4755f49901953bb06802bb12fbfbfa1f02521b012b7e302f7f0d0ed7a6aa0f",
+      "candidate_signature": "aa38924e5cf755bc91c15a80c0fdddb82645713d9bb053ca962a19792b0d4819",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -387,10 +373,10 @@
       }
     },
     "discovery:31168ce3f39c7c8714e0": {
-      "candidate_signature": "76fbf84bd840701dbdf257a989bf1898baa576c0086ba938f9d2a57ee0be2c73",
+      "candidate_signature": "0279cf2be7f8241befa4176fe60c67c243941dad7a98ef956f3b285a302b5d43",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -534,18 +520,18 @@
       }
     },
     "discovery:f1b9616a601f11e01f35": {
-      "candidate_signature": "51ecfc2fb6f65232a5cd4b5684f97eb428a16f80e4acaaa10a6e4b4d75c29730",
+      "candidate_signature": "207cdea8d7887c60994e3c5d2406959c538454a8aaf42549ac72d6e3aff5125e",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:9e85eaf5054dac0f1e7d": {
-      "candidate_signature": "502e12a13cfcf19c1f59a365f4d71fe1c4a534547a1aed838d06daac7b643af6",
+      "candidate_signature": "8c01e544a7f15300a58c653cf585fa105381013629675eed05c584a7dbb907ce",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -558,10 +544,10 @@
       }
     },
     "discovery:a484e5b19c3a1d9fdc58": {
-      "candidate_signature": "00ca3ed1ac49ae3dfdf110ee96d64e53cd6ff1a92176c029bb7334dbecef318e",
+      "candidate_signature": "8791f1592fce2a9033ddeb2a5007f9fddf1d4372f6b0a627360cd577bc27748b",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -641,10 +627,10 @@
       }
     },
     "discovery:2303f181cbfe07170992": {
-      "candidate_signature": "bf35675c5b2a95091c4d2d714ca2963dd4026009588a49a8ad844cfea8e65d89",
+      "candidate_signature": "7acd8c6d839fc4db823591d145d029f6dbc70f46b8425461adc4bf2ebea82543",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -659,10 +645,10 @@
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00"
     },
     "discovery:a19662ad71e66a53e6e5": {
-      "candidate_signature": "7f1190445c29468d0b1643045197b649e6a60f390140c20577546d35b9b2d0e3",
+      "candidate_signature": "5a27718faa14d3acfdd416852a6cf9d8ae9f9d90d88f9e722db73ddcd3f68600",
       "latest": {
         "status": "confirmed_core",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "url": "https://racetime.online/ti/Morozy2027",
         "facts": {
           "name": "Пробег \"Крещенские морозы\"",
@@ -677,13 +663,13 @@
         },
         "sha256": "8fbcf56b15f66f9aecece74626ec0d1db94dfbd0bc5dee1c342c3e46073c8a1e",
         "facts_sha256": "30b97757ee169aeafcd9c3b6b657326701be861a79b0edfa4bf34fb841ae0f88",
-        "candidate_signature": "7f1190445c29468d0b1643045197b649e6a60f390140c20577546d35b9b2d0e3",
+        "candidate_signature": "5a27718faa14d3acfdd416852a6cf9d8ae9f9d90d88f9e722db73ddcd3f68600",
         "candidate_date": "2027-01-19"
       },
-      "last_attempt_at": "2026-12-20T15:30:50.055014+00:00",
+      "last_attempt_at": "2026-12-20T19:12:02.351926+00:00",
       "last_success": {
         "status": "confirmed_core",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "url": "https://racetime.online/ti/Morozy2027",
         "facts": {
           "name": "Пробег \"Крещенские морозы\"",
@@ -698,7 +684,7 @@
         },
         "sha256": "8fbcf56b15f66f9aecece74626ec0d1db94dfbd0bc5dee1c342c3e46073c8a1e",
         "facts_sha256": "30b97757ee169aeafcd9c3b6b657326701be861a79b0edfa4bf34fb841ae0f88",
-        "candidate_signature": "7f1190445c29468d0b1643045197b649e6a60f390140c20577546d35b9b2d0e3",
+        "candidate_signature": "5a27718faa14d3acfdd416852a6cf9d8ae9f9d90d88f9e722db73ddcd3f68600",
         "candidate_date": "2027-01-19"
       }
     },
@@ -711,50 +697,50 @@
       }
     },
     "discovery:912b3e7f84e01bb777b3": {
-      "candidate_signature": "90fbc5e07bd529aae2959774b536fdc55c02a707e245a1576f07cecba9e1ae65",
+      "candidate_signature": "ef37732d73c076c957826c59bb9933b0f98cfa955bc1673b8f9094d361a3e204",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:56c81ba44f118b0effaa": {
-      "candidate_signature": "77d4900634ebf013f07269c4d9f2140f64985fad43128b7ca3a9d5ae3773299a",
+      "candidate_signature": "033766f712626aaed9b3e49f5e1dc6c1bfbbeb5271c03c6a9a34df36c58fbe41",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:260f6c943c271984445e": {
-      "candidate_signature": "99b3740f03774c620ca295c2944dadd392cd7d2e46ab67ecc58787e197237b8f",
+      "candidate_signature": "6c68bdefa36bc3c0fa4dfb2c440ebcd324977c8793cac9e0af06cdd1167fc050",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:3689b2263f80d06e5105": {
-      "candidate_signature": "39f8f46f5bf1a5c3fcb4d6c8b3c15d475260c2a26c2686c3b017d9522b319e69",
+      "candidate_signature": "15a2dce20bb74527ec940f0d8a7fb9930b9507961b24221122f680e6a7d03ac8",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:fc17ccfeec49465568bf": {
-      "candidate_signature": "74d4709e961b7e4e66fbfa6c5200ee84380123e1562d6776540200a0038162a5",
+      "candidate_signature": "1146199df40587ba95fded844a649ffe2a4fba0da8e62a4422d3dfb8bda57085",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:f03421158e72525a6465": {
-      "candidate_signature": "5ad49d5e2c4ff2fed3690d121bc0d919ea6fa7c1fbf1a896c1c8f86d1789c4fa",
+      "candidate_signature": "b5e7c771a7d4829029160f7cf08a20a3bc3b352bcff0214d5fe8427f24815548",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -790,26 +776,26 @@
       }
     },
     "discovery:c42d3c95aab1224ffc9c": {
-      "candidate_signature": "5f0f67d6a4b28a26b5d8daf3904795ed3379604bc51513bdd331fac9f619d4b7",
+      "candidate_signature": "b58194bac544dae6df7eaa9cd78ffe05e3738cbef2d37206fef71a80b7b34cbf",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:e1a05b98018c69ae5013": {
-      "candidate_signature": "4281a2b440b5cffdf40d4c95ade7fe56f39e02bbc2a58e64b1866983e0155d64",
+      "candidate_signature": "28b076ee42e4fa1a851c6ace3042b29cebc09e4397213738bc31726d652545e3",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:a35da59cce059265e749": {
-      "candidate_signature": "e28971b1fa576ea1b73c3af5c2b43fb63f8fc147f73ec7081d955a97a77b36cd",
+      "candidate_signature": "52bda75624e15126c44ed7ae6ccec4babffc1ba6b672820a380fc81faff690d1",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -893,42 +879,42 @@
       }
     },
     "discovery:0c3cf899b657510f5d87": {
-      "candidate_signature": "64c24123d7676c7002a96d6bbe4243b57fe886596f2de7734213ebf8ae58b448",
+      "candidate_signature": "90cc64597d0c1dc6d22fb787e5fa8786d580057d053c5d6cd5adfe2955d99f28",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:a6d5517e6f35735ca9ee": {
-      "candidate_signature": "8cca0f8f8d11cb2b1488e40ccc935ae3fc42fdae128b74ed65dbbe0bdd358b84",
+      "candidate_signature": "b3cf0f3dbe334392745776617fc3ae34090d91cab234759c00ef949f1f2981ca",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:d5273eea939ba78079e7": {
-      "candidate_signature": "787e1e343c702f888fd4a585aa5425012162b6b041ae44c00a06825b108f0f18",
+      "candidate_signature": "bafbf6198fc9bf6cf660e49fe5414a4ef226ddab8ad3bc0d6707cda4a58c09cd",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:e4e3e394551cf4ca9015": {
-      "candidate_signature": "96c751e7f660f5e5f54d0723c4da3810fe13155bc1e7b3308e90a5ca41577077",
+      "candidate_signature": "8f9d56a392d2f05966a8573f47a47436df7d908bd95738f8b82740b43ecd571e",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:613944c27d53fb74f47f": {
-      "candidate_signature": "e50acadf98091ec935e26a5f06658f39458b79b9f9652f0c61c3d009d1b572ca",
+      "candidate_signature": "d33490d6001c6b147e50402f3f82ef78987b6068181697f2f2929ae109bd0c42",
       "latest": {
-        "status": "cached",
-        "checked_at": "2026-12-20T11:54:44.426768+00:00",
+        "status": "confirmed_core",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "url": "https://racetime.online/ti/Oficermarathon2027",
         "facts": {
           "name": "XII Офицерский марафон им. Н.Н.Быкова",
@@ -943,13 +929,13 @@
         },
         "sha256": "0d77decec630a4fcf55b42d60b6861ff589f5113a40dbc0db9413fe1571447c8",
         "facts_sha256": "ad60821f570afebdec20de7eb8582b89afa486ca53e854bcdee602a7bb06ad98",
-        "candidate_signature": "e50acadf98091ec935e26a5f06658f39458b79b9f9652f0c61c3d009d1b572ca",
+        "candidate_signature": "d33490d6001c6b147e50402f3f82ef78987b6068181697f2f2929ae109bd0c42",
         "candidate_date": "2027-02-23"
       },
-      "last_attempt_at": "2026-12-20T11:54:44.426768+00:00",
+      "last_attempt_at": "2026-12-20T19:12:02.351926+00:00",
       "last_success": {
         "status": "confirmed_core",
-        "checked_at": "2026-12-20T11:54:44.426768+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "url": "https://racetime.online/ti/Oficermarathon2027",
         "facts": {
           "name": "XII Офицерский марафон им. Н.Н.Быкова",
@@ -964,23 +950,23 @@
         },
         "sha256": "0d77decec630a4fcf55b42d60b6861ff589f5113a40dbc0db9413fe1571447c8",
         "facts_sha256": "ad60821f570afebdec20de7eb8582b89afa486ca53e854bcdee602a7bb06ad98",
-        "candidate_signature": "e50acadf98091ec935e26a5f06658f39458b79b9f9652f0c61c3d009d1b572ca",
+        "candidate_signature": "d33490d6001c6b147e50402f3f82ef78987b6068181697f2f2929ae109bd0c42",
         "candidate_date": "2027-02-23"
       }
     },
     "discovery:0f255c06445a9b761ab8": {
-      "candidate_signature": "ab47b346f407379ebc0ce8158797744a7b576f15e26573ee7624c9ac5016263b",
+      "candidate_signature": "4d3b6861177e24daa32db3e7a6c1f394d340ec0a69a8dde637440f82eda64359",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:95a713aba495c0dcbdb1": {
-      "candidate_signature": "50d7b752a1f3d198a6c6930552efc128ddfab401c4efc63c6795c3768dcd9ad6",
+      "candidate_signature": "aa03486c370af443eab72bc9da160f3375279861b62ba2ce5f5ef43b1f23b3dc",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -1016,18 +1002,18 @@
       }
     },
     "discovery:ca07102c68d9b68594f7": {
-      "candidate_signature": "c6e79854499b37c2b926f6a9a50677a70408d379adf554b6fe1d8014306116b1",
+      "candidate_signature": "d42393d7c3d30e5cb583b0578a500730895ff4caaa1b15ab82c2120e7b509f47",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:92254360eb737a3da0e3": {
-      "candidate_signature": "fcd42413cc9a8d16e772f63a7f87181890f5c640a9f5670e55c70d828c217e62",
+      "candidate_signature": "1558373138e870cb28d4b164ae07bb12c6125084e6fe212f303ba602b429ce43",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -1040,10 +1026,10 @@
       }
     },
     "discovery:1b4b608fe79044522853": {
-      "candidate_signature": "738b8525c50bee4f27c4594598460e3f2cb04238709388439f0f8d1cbdd23be7",
+      "candidate_signature": "a62364a2793f4ae2cfe13b520551422e2cb34ac8e9fffd73034803ec32632304",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -1056,10 +1042,10 @@
       }
     },
     "discovery:ce2c0264cc298fb192ee": {
-      "candidate_signature": "e03b5e3ecaadeca4e2e3a08f559ce84e9dd11b9b7a609aad91dd5320eb6e224e",
+      "candidate_signature": "3bf163b754d3fa3aea2cb312fb57f85d30fbfeaacc6f603f97ed8675ae665dea",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -1101,18 +1087,18 @@
       }
     },
     "discovery:22123ca4ea180a89e260": {
-      "candidate_signature": "ac8d8b7fe576d1bf6b77521867fcd755f3b331a4002f6bf55998419de194f85f",
+      "candidate_signature": "237cfade8da0eed07b86223449960de31842f20eb70c3565dd4669d8d9f0adc8",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:e6f30bb0a9ae00b6afad": {
-      "candidate_signature": "9313c7400765fcdc054b4c442bb2a8f75c7a32a69d5e19e456e12b3ab0d722a7",
+      "candidate_signature": "49e06d70b7996daba1249b4f0e75fb8cc78f14d9c9bee18d8fe8e1eafd230195",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -1165,18 +1151,18 @@
       }
     },
     "discovery:a1a0a0116ce804751369": {
-      "candidate_signature": "f2887c9fca972f17251b4aa715cc9a7c22bb1c4506a8cc5eccb4f461f8cb07e4",
+      "candidate_signature": "99ae9e865647cecc497531be15fdd7b8d60fc9c8dbb5788d7411b6ea5d6d43fa",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:552a3a81fd5a4762095d": {
-      "candidate_signature": "089af5a82f0a52b190da623bc1a7048bdd4d39642c8fe07b7b973df2cdcc27a2",
+      "candidate_signature": "d62231cb3d94c9a19998e0c73ad21fb949e76c3d53c2cbc5360eaa29534b8317",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -1190,42 +1176,42 @@
       "last_attempt_at": "2026-12-10T20:19:11.728867+00:00"
     },
     "discovery:be083bd417e484f4a973": {
-      "candidate_signature": "06df5e577265b0bcb167e30d5bc55990af2c2c0515e3c4686e2d76e448074383",
+      "candidate_signature": "3aaed5199f64f621e86ea14aceaaac9dcdb2680286aeefefb91ad2724a0fe852",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:e3b47815d0a3895d3e2f": {
-      "candidate_signature": "27ce6104719e45efd30a79ea8548b2b754057f0993ff01fe968b183275832cc6",
+      "candidate_signature": "d70dca7a84fbc5d50b387fa209a346d9844e3dd4cfa9081ccc8636ca98bb99c1",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:501ce27a3e22921c6dc2": {
-      "candidate_signature": "596388f8f7c88d9d63824cda6ff961aa76c38c39680801406e7ccd12db7fc2ca",
+      "candidate_signature": "a482b446f84234654207fe7fb15d4ad16bd3de459baf414415c8cfded52f35cc",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:287f535c050fcd24696c": {
-      "candidate_signature": "f5d2491146dcf2a7684ce97d763b3272a77d5b3c185705be72e48262faaca23b",
+      "candidate_signature": "6652f7ddfefb4c2420649ad5b6b28e3480ed9a46a13acee5196c6a7719f2507b",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:1572192c9ebaf713d5df": {
-      "candidate_signature": "ab9b7b64de21e9c809279745d32ac677260ead13fe40984b645a706a034a8525",
+      "candidate_signature": "d0344b833859d5adc01dcd540a3131ea2daa7bbf0d04076b116dc31548c7b91e",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -1274,10 +1260,10 @@
       }
     },
     "discovery:05f3eab48b40635fbe4a": {
-      "candidate_signature": "3013cf196351abba54264a290ce8471f617c9f79334ecc7d458ab7953a1c2648",
+      "candidate_signature": "6008dd95688552a35b82916d000b720ee31e97545ff2515bec77019b3905ee23",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -1298,74 +1284,74 @@
       }
     },
     "discovery:1d6bdac0cf502e97eeb0": {
-      "candidate_signature": "86e60e70589e1352e165501d5fa5a8e3581447261de4ed4dc92e9528f823bf99",
+      "candidate_signature": "2ef82e6f4e508f8d145ff82abe4cc7b63b90f4545d3036869ec41bb0b601145b",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:b882f4bd257fde651446": {
-      "candidate_signature": "a8e035d9aa69d37bc9441e1c52e4887eb6885fc021575465c09e239de4f7e69c",
+      "candidate_signature": "c78afa5dd8b1979522fdb9a8a91492e7674bea2bc4ccd6dd6a07e2b5f14b2e6b",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:deb9ef949143b33f2c36": {
-      "candidate_signature": "86afbcad6eaa8328539ae3048874e8942574139e2a5a31b709406403a7e86e5a",
+      "candidate_signature": "141727b887b8d0cb0bf05d6bdb84eaa5bfb74126909b40701b3823fbc5fd4415",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:1e19bce3d2474455f355": {
-      "candidate_signature": "04430957974ba473c5d722588b1de8e5ed7bf72950fd902aeea02d8e49bbf131",
+      "candidate_signature": "c106a20e09516a0e5729f0a07db6fd5923465ada57daad7a9c1e730922e80356",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:29b46e7be6de86c50ed0": {
-      "candidate_signature": "39d04ae979abc1baebb07131c1d211c94c82125383f13241184669110fd3da33",
+      "candidate_signature": "0e8ac85aba5820b09c575d8b3c2b6218d778f7eb5e8ddc256645a143bb6b62d8",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:73154c4328246c23ba8c": {
-      "candidate_signature": "a554a9b0161525a39ded6d2d5fb945e895d3eb85c3752af0c24478a00fd5c224",
+      "candidate_signature": "3499c8ab44217fd9b5ac3b31926081cd9743eaf277b8d4a735a4cc49a1aa810b",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:5861724dd4c587b9f00f": {
-      "candidate_signature": "dd7bb7032048ba333ed7d0fb1bd99a3ff83abd771be31f38b068baf1202f4a3c",
+      "candidate_signature": "1ab82d51fd54a52d3c8e0cf8ff465bc279a2fc325e6dd759df67c4e8ae07ec4a",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:76ccc33f712925e488dc": {
-      "candidate_signature": "0e191a41906c46c192e37fcb123411660bcc84e198686ce1a0069453e1e175a5",
+      "candidate_signature": "6de87f973662f4d836b474ff22e79daf547f6d40d822f6c541aa346da3cf86b0",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:9f48098f0166c3dd6865": {
-      "candidate_signature": "bb9f6bbf3e685100bbf213bdfc807805a1f8fa18181bf250ec7c7f91b47f7556",
+      "candidate_signature": "dcb04d39ad2b778a16cea5d8ddb5294ecd9565dd1b0eb72364b7a137b4646c54",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -1418,18 +1404,18 @@
       }
     },
     "discovery:bcb79facfa3d329f9ee9": {
-      "candidate_signature": "60a940f867f113cd6c0f32281d28b8d8d65f26ee584c3ee684dfaf37a66a74bd",
+      "candidate_signature": "00b5e54ca6bf6e8219373263298d2ff2b0ac5208454bbaf77ffb08860047f4c4",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:a25fa15211dc0f7f30d8": {
-      "candidate_signature": "c1a4d4f8d7769db7308c7b8d0a83011a3c7142ac9219b0400f20b0242a15a39f",
+      "candidate_signature": "698c97ab258e7f380f9ffe5834d9ab121ce7f76eb2c5502a9d7f79e5f083e7e7",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -1482,10 +1468,10 @@
       }
     },
     "discovery:7969e1e8891748e1833f": {
-      "candidate_signature": "28591aefc6efbe3d57d785767def2bc19922b7d6dd14c99014ecb6ee4f69a8b6",
+      "candidate_signature": "2a2672be6803e78faeceb93030450d09d6715b7d572fc3371826510f79f22fb3",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -1534,18 +1520,18 @@
       }
     },
     "discovery:78f4a78dd54f71c14f4a": {
-      "candidate_signature": "2da803e74bf8e35dec9d98c51329aedf7db87da5f2485e516004b1134738f73e",
+      "candidate_signature": "39e64e0e8f7e89ac77b5a860b94851813912d20af103b7a681742f769a0ba28e",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:9cd7f3db69ea6ea569e6": {
-      "candidate_signature": "4258be4433fc9320bfc3d1d0716ebb1f439b0c47088871101ec55b97b4d074a5",
+      "candidate_signature": "430db625713498fa96668a65d42d483306ec9e17e9d1f19c1215c0c686349f83",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -1559,18 +1545,18 @@
       "last_attempt_at": "2026-12-13T15:04:03.750777+00:00"
     },
     "discovery:61473a410dc28b6775fc": {
-      "candidate_signature": "8af71a1119360fe6df6a4dae9e2a58f043d9095ffb71cc210e3bea96932e3c4a",
+      "candidate_signature": "d143927f791b1866c82f390d2bb8e2f3677c8943a0f9b77c4f7a62ea2e65a996",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:73840ef079cd5ca762cb": {
-      "candidate_signature": "eb5f247f1f96d285c07e4542111ab999f61ab803ace0d94a4e77345e21554789",
+      "candidate_signature": "099a668297ea141341b3bca47dc1d461fac06fa74e7cf287ad5e99e9fc0af026",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -1619,36 +1605,19 @@
       }
     },
     "discovery:049c58cc65823d0ffc70": {
-      "candidate_signature": "4fa9342ccb91e868e2385ef77444cbb43c577480598c2683acf1ca4ee7ecd703",
+      "candidate_signature": "24ceaa8e2ce7d3592fcb05c4d220d3d61929a7a0d0e26d62fe24d6da22b1b572",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:0c9ce8771a2b16385772": {
-      "candidate_signature": "2dd5f8dd6d5d9b7078f65b9a9ee54eefbca6ab7339f322731ff5bf8151a248be",
+      "candidate_signature": "b7e4ee2ff3550e198c304e68c3d48f0c93382350b8213c4d33ba4ccd25581d2d",
       "latest": {
-        "status": "confirmed_core",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://xn--80acghh.xn--p1ai/cities.json",
-        "facts": {
-          "name": "ЗаБег.РФ · Иркутск",
-          "dates": [
-            "2027-05-22",
-            "2027-05-22"
-          ],
-          "place": "Иркутск",
-          "organizer": "Лига Героев",
-          "distances_km": [],
-          "regulation_links": [
-            "https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx"
-          ]
-        },
-        "sha256": "2d35321ec2f1442ee887a9cfba6329cb6baf6139d1d46a96f610c9c0f9d0d73b",
-        "facts_sha256": "e45ddefa63429f0d8a83ad5fbe78855a004a30343ede4fd4459209bfd5d14aa0",
-        "candidate_signature": "2dd5f8dd6d5d9b7078f65b9a9ee54eefbca6ab7339f322731ff5bf8151a248be",
-        "candidate_date": "2027-05-22"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       },
       "last_success": {
         "status": "confirmed_core",
@@ -1675,62 +1644,44 @@
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00"
     },
     "discovery:1683f52b8c790f3e8761": {
-      "candidate_signature": "c1efd1f38622cad6c8767796bab9fba2b63f0eb4544ac6b5d19a6b93cba089ec",
+      "candidate_signature": "1d871e367753a7a3a9224453d4d413c109959998c032f29f486bd2b02c31c502",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:16de7163d72b9fcb5867": {
-      "candidate_signature": "019bf1fe1564134740656ed06e66e24956d09f464bd99f5c78078aab1dc31b58",
+      "candidate_signature": "01d4bdc3cc6cff24d7c70976b41f27592df1b3be93f0d146de1ecdb125bf878e",
       "latest": {
-        "status": "needs_review",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://racetime.online/mstera/ZabegRFMstera2026",
-        "reason": "Limetime dates are outside the explicit 2027 season"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       },
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00"
     },
     "discovery:1da1dfd23b30b712340e": {
-      "candidate_signature": "f5ebaefd9f5d1a61495f76f4970bfe7b5ffb09e404d8a522c0c7887a877a8963",
+      "candidate_signature": "c06530a40c6bc37599c0ef544e4a1680cebf536c088691290d1b39f098851af0",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:26d7b12a91dc11421e82": {
-      "candidate_signature": "506a3fa6075b7fc1a73f55a87bb09aa9800a200c3ef138006fcd40b553953096",
+      "candidate_signature": "f30609735189be7f71f9c0fb9a7fd8a1cbe92aaa2945bb41d1d760dd57f9b021",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:2985b58e1af8e0d1cbf7": {
-      "candidate_signature": "04d9929c57ea27b76e87ea3a2ba6a0807296b8c21c68ecbaa1eb13b0ed70a117",
+      "candidate_signature": "e53f2e7518243e0565748816c5833141736ccf37d6c8a7782c747846c4b344ef",
       "latest": {
-        "status": "confirmed_core",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://xn--80acghh.xn--p1ai/cities.json",
-        "facts": {
-          "name": "ЗаБег.РФ · Хабаровск",
-          "dates": [
-            "2027-05-22",
-            "2027-05-22"
-          ],
-          "place": "Хабаровск",
-          "organizer": "Лига Героев",
-          "distances_km": [],
-          "regulation_links": [
-            "https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx"
-          ]
-        },
-        "sha256": "2d35321ec2f1442ee887a9cfba6329cb6baf6139d1d46a96f610c9c0f9d0d73b",
-        "facts_sha256": "29d6d6cf5bcad8b547e324ec1ba07e52927f78fc3c65e350f0d359c179c96648",
-        "candidate_signature": "04d9929c57ea27b76e87ea3a2ba6a0807296b8c21c68ecbaa1eb13b0ed70a117",
-        "candidate_date": "2027-05-22"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       },
       "last_success": {
         "status": "confirmed_core",
@@ -1757,28 +1708,11 @@
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00"
     },
     "discovery:2af2754b33a03d6b2eb4": {
-      "candidate_signature": "28fae9f4d614c4e92e45cb121cf1595fbd998117991a2a0560c3dff1a6362bdd",
+      "candidate_signature": "d0fb296c0fb3623d369b60b99cc80a088187187e6c3543a076dde10f8348b1c1",
       "latest": {
-        "status": "confirmed_core",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://xn--80acghh.xn--p1ai/cities.json",
-        "facts": {
-          "name": "ЗаБег.РФ · Тверь",
-          "dates": [
-            "2027-05-22",
-            "2027-05-22"
-          ],
-          "place": "Тверь",
-          "organizer": "Лига Героев",
-          "distances_km": [],
-          "regulation_links": [
-            "https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx"
-          ]
-        },
-        "sha256": "2d35321ec2f1442ee887a9cfba6329cb6baf6139d1d46a96f610c9c0f9d0d73b",
-        "facts_sha256": "6d2fab9ade5f4dd5e07250fc041d139f327ca5f175a33b6ebd83301224e22a6c",
-        "candidate_signature": "28fae9f4d614c4e92e45cb121cf1595fbd998117991a2a0560c3dff1a6362bdd",
-        "candidate_date": "2027-05-22"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       },
       "last_success": {
         "status": "confirmed_core",
@@ -1805,36 +1739,19 @@
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00"
     },
     "discovery:2b5da1011eb6e601be69": {
-      "candidate_signature": "033f3826f89fd8402c20ef9ee77b9c03876a6e46806cc59f69d676aca3baede1",
+      "candidate_signature": "a04fa9c425b1135360067cc7e7d653d70cf2575f05c53a33c25d183c1f5d4a53",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:2dc26661b99d5fb61b7b": {
-      "candidate_signature": "e644c7303cd7ba2e78ea5a6ba93f9618e2624ea6ea5815b98639ff4b1016294c",
+      "candidate_signature": "af78918448afd8ea3e6082e0c5fe8ef5968177a31d1e759500a9101d4f2eb528",
       "latest": {
-        "status": "confirmed_core",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://xn--80acghh.xn--p1ai/cities.json",
-        "facts": {
-          "name": "ЗаБег.РФ · Ялта",
-          "dates": [
-            "2027-05-22",
-            "2027-05-22"
-          ],
-          "place": "Ялта",
-          "organizer": "Лига Героев",
-          "distances_km": [],
-          "regulation_links": [
-            "https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx"
-          ]
-        },
-        "sha256": "2d35321ec2f1442ee887a9cfba6329cb6baf6139d1d46a96f610c9c0f9d0d73b",
-        "facts_sha256": "f9fc015f66cecd10ece94a08e20e0a8ed5be83d7951129c6606ba1e23a2b2fa0",
-        "candidate_signature": "e644c7303cd7ba2e78ea5a6ba93f9618e2624ea6ea5815b98639ff4b1016294c",
-        "candidate_date": "2027-05-22"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       },
       "last_success": {
         "status": "confirmed_core",
@@ -1861,36 +1778,19 @@
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00"
     },
     "discovery:30b78fb54246efb88fc0": {
-      "candidate_signature": "fc91a09b6b70dd2415534d848615be384b8a09d9df19687e49b8c33401a63d30",
+      "candidate_signature": "568daaa157ad2a6a6e655d30c062ad24dcedec12cfe4aee93d66f30c3da6502a",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:3103d1ee503438a67afe": {
-      "candidate_signature": "05d82ab0a238e609ad6f32a2af81ab68b64590dd2f24e47c0e55ee0be6d77a75",
+      "candidate_signature": "99a7db856e7b70c591bf4633906499e21f93a158098d3e4ee01b453a9d521c44",
       "latest": {
-        "status": "confirmed_core",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://xn--80acghh.xn--p1ai/cities.json",
-        "facts": {
-          "name": "ЗаБег.РФ · Пермь",
-          "dates": [
-            "2027-05-22",
-            "2027-05-22"
-          ],
-          "place": "Пермь",
-          "organizer": "Лига Героев",
-          "distances_km": [],
-          "regulation_links": [
-            "https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx"
-          ]
-        },
-        "sha256": "2d35321ec2f1442ee887a9cfba6329cb6baf6139d1d46a96f610c9c0f9d0d73b",
-        "facts_sha256": "d6db888cce0c9798c04edabc49ae818fc3c9b4571bd6b0f61a645fc2afe6a5d9",
-        "candidate_signature": "05d82ab0a238e609ad6f32a2af81ab68b64590dd2f24e47c0e55ee0be6d77a75",
-        "candidate_date": "2027-05-22"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       },
       "last_success": {
         "status": "confirmed_core",
@@ -1948,36 +1848,19 @@
       }
     },
     "discovery:3481256609a79012b2b9": {
-      "candidate_signature": "97ea9e2cb7a6dd494e2446c27060531010ea0018422c2ee4c87c53cc9f268a9a",
+      "candidate_signature": "3c7038c564e14c7b047b55e10497fa9ca988eaed1f06d881aa13c7970c7ba885",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:364888ed219170417308": {
-      "candidate_signature": "8b034965265442820afa842f19a7b9fa93f90df6463457be384e1a303b9ea809",
+      "candidate_signature": "231a8e240ac4365b65294cda0e53748e715207d4da3631c0ad0a14e707efc5c6",
       "latest": {
-        "status": "confirmed_core",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://xn--80acghh.xn--p1ai/cities.json",
-        "facts": {
-          "name": "ЗаБег.РФ · Тюмень",
-          "dates": [
-            "2027-05-22",
-            "2027-05-22"
-          ],
-          "place": "Тюмень",
-          "organizer": "Лига Героев",
-          "distances_km": [],
-          "regulation_links": [
-            "https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx"
-          ]
-        },
-        "sha256": "2d35321ec2f1442ee887a9cfba6329cb6baf6139d1d46a96f610c9c0f9d0d73b",
-        "facts_sha256": "927cb1b14147fea1c763044fce82c65b856e29fde608d17f4e10a1694df8cfcb",
-        "candidate_signature": "8b034965265442820afa842f19a7b9fa93f90df6463457be384e1a303b9ea809",
-        "candidate_date": "2027-05-22"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       },
       "last_success": {
         "status": "confirmed_core",
@@ -2004,28 +1887,11 @@
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00"
     },
     "discovery:37600e65e7e3e867dd0d": {
-      "candidate_signature": "45de655d9e163bf237ba68f1ebb21fa263ab392ed3b36a52411b5b959086f665",
+      "candidate_signature": "f5de663510488c5bbd454bf65d4f60e49fb1168d595eb29a5630fe16e0d3e2ff",
       "latest": {
-        "status": "confirmed_core",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://xn--80acghh.xn--p1ai/cities.json",
-        "facts": {
-          "name": "ЗаБег.РФ · Якутск",
-          "dates": [
-            "2027-05-22",
-            "2027-05-22"
-          ],
-          "place": "Якутск",
-          "organizer": "Лига Героев",
-          "distances_km": [],
-          "regulation_links": [
-            "https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx"
-          ]
-        },
-        "sha256": "2d35321ec2f1442ee887a9cfba6329cb6baf6139d1d46a96f610c9c0f9d0d73b",
-        "facts_sha256": "81f5221894e27f3ee455e7a7ffddbea60729bea6720e7b1fb921c4c05ed3272f",
-        "candidate_signature": "45de655d9e163bf237ba68f1ebb21fa263ab392ed3b36a52411b5b959086f665",
-        "candidate_date": "2027-05-22"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       },
       "last_success": {
         "status": "confirmed_core",
@@ -2052,28 +1918,11 @@
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00"
     },
     "discovery:39abbd83cd29f0a3d7fa": {
-      "candidate_signature": "854030cce093abb6f5288ee04cfb5ad2c815665d18b0492c26fbf627ca15d395",
+      "candidate_signature": "6709ca5710a9b073b32dda9a5e50787aab30174b36c61339e3ccc6cac3948dff",
       "latest": {
-        "status": "confirmed_core",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://xn--80acghh.xn--p1ai/cities.json",
-        "facts": {
-          "name": "ЗаБег.РФ · Екатеринбург",
-          "dates": [
-            "2027-05-22",
-            "2027-05-22"
-          ],
-          "place": "Екатеринбург",
-          "organizer": "Лига Героев",
-          "distances_km": [],
-          "regulation_links": [
-            "https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx"
-          ]
-        },
-        "sha256": "2d35321ec2f1442ee887a9cfba6329cb6baf6139d1d46a96f610c9c0f9d0d73b",
-        "facts_sha256": "01e4a9227187cb7177a244e51e378ac123c87baf38a60f1605dc65ba555ba032",
-        "candidate_signature": "854030cce093abb6f5288ee04cfb5ad2c815665d18b0492c26fbf627ca15d395",
-        "candidate_date": "2027-05-22"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       },
       "last_success": {
         "status": "confirmed_core",
@@ -2100,28 +1949,11 @@
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00"
     },
     "discovery:3ac20986f21a9b48f452": {
-      "candidate_signature": "b26365479b4ebf4d21ecd6fa3d630fd647104048bbd8358ec1b9379d7f814234",
+      "candidate_signature": "7b37d1a834cbe4650cfa43e650594809557b475f49c61a191dbc6ea40f4ebc63",
       "latest": {
-        "status": "confirmed_core",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://xn--80acghh.xn--p1ai/cities.json",
-        "facts": {
-          "name": "ЗаБег.РФ · Тамбов",
-          "dates": [
-            "2027-05-22",
-            "2027-05-22"
-          ],
-          "place": "Тамбов",
-          "organizer": "Лига Героев",
-          "distances_km": [],
-          "regulation_links": [
-            "https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx"
-          ]
-        },
-        "sha256": "2d35321ec2f1442ee887a9cfba6329cb6baf6139d1d46a96f610c9c0f9d0d73b",
-        "facts_sha256": "4b92ca9b8d8b580f5aae3a6b7619c456a17180d0e138f1f6e1bceb3fd95c7804",
-        "candidate_signature": "b26365479b4ebf4d21ecd6fa3d630fd647104048bbd8358ec1b9379d7f814234",
-        "candidate_date": "2027-05-22"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       },
       "last_success": {
         "status": "confirmed_core",
@@ -2148,60 +1980,43 @@
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00"
     },
     "discovery:3c4b589277151a6f7c73": {
-      "candidate_signature": "ad3bc9cc8184bff0331f2b6f6a8f78018f0316da3e58dad78b76456444e79622",
+      "candidate_signature": "5d4ab4ce7525d0e7cd9003a2421264a104e1c2a45948bc8b035220e159c08313",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:3faa7d5bb39b30e9804c": {
-      "candidate_signature": "bf3149144c759c54f58373306c9b8302fd90a3b3b73d77310429dbbc0e91b1df",
+      "candidate_signature": "07e90d2592ef140d98833982bf1aa1f761b9f1a1399dc2389d170ef359bff2eb",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:437612e4e685f7ceb0d2": {
-      "candidate_signature": "e76459158fc6a74e52064e242b7cdf00ed03194ac35d4a648e7e68ff39a00535",
+      "candidate_signature": "ef61e986a41cf2dab98fce34f4eb9b67d69208f4bb5dd621892cd33541b2908f",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:4afc82df7909dac986e1": {
-      "candidate_signature": "7349a2df108513c3341b2a82e76e99d180da97ea3e1d61e5a2325253abef4620",
+      "candidate_signature": "3d51dcca7544c974d8d1b0e0f3849c663a66194f0d6d49720a4558644f07f2dd",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:4b0f52c950ff2c800333": {
-      "candidate_signature": "ae621beea9b8e24a8b601e9d59124191895be9112fe49edd4e540618909e4176",
+      "candidate_signature": "887e7820903a2544452d55129f9b208c66c2a21078bfe410fc5917391b4ccf0d",
       "latest": {
-        "status": "confirmed_core",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://xn--80acghh.xn--p1ai/cities.json",
-        "facts": {
-          "name": "ЗаБег.РФ · Саратов",
-          "dates": [
-            "2027-05-22",
-            "2027-05-22"
-          ],
-          "place": "Саратов",
-          "organizer": "Лига Героев",
-          "distances_km": [],
-          "regulation_links": [
-            "https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx"
-          ]
-        },
-        "sha256": "2d35321ec2f1442ee887a9cfba6329cb6baf6139d1d46a96f610c9c0f9d0d73b",
-        "facts_sha256": "a78df1cc9d976d01bad01a5c250cbc5247d7f094782f02cfddf129d31b119c8f",
-        "candidate_signature": "ae621beea9b8e24a8b601e9d59124191895be9112fe49edd4e540618909e4176",
-        "candidate_date": "2027-05-22"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       },
       "last_success": {
         "status": "confirmed_core",
@@ -2228,36 +2043,19 @@
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00"
     },
     "discovery:51d906a93df2d324f661": {
-      "candidate_signature": "98f6c3218f53f7bcbcd0ffc3e6e59a8afd7710a23bd7377a25c6ac74a328ab64",
+      "candidate_signature": "7f2a00199a46ac1118ad4b548b6f191ae25de308180e40890f9ac4d2070edff9",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:5881946482bf7e3d5630": {
-      "candidate_signature": "f582f55533817d68ac56c07d5b16e7a05b498e7e909215b00f7406a685adef3c",
+      "candidate_signature": "eb92b8f3222e1ac630c0a1169d68a897be9623901cc411b25ce77d4c7218b281",
       "latest": {
-        "status": "confirmed_core",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://xn--80acghh.xn--p1ai/cities.json",
-        "facts": {
-          "name": "ЗаБег.РФ · Сириус",
-          "dates": [
-            "2027-05-22",
-            "2027-05-22"
-          ],
-          "place": "Сириус",
-          "organizer": "Лига Героев",
-          "distances_km": [],
-          "regulation_links": [
-            "https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx"
-          ]
-        },
-        "sha256": "2d35321ec2f1442ee887a9cfba6329cb6baf6139d1d46a96f610c9c0f9d0d73b",
-        "facts_sha256": "3d76408b76a9ff559ef028f7393b81f7f630bae61e0db1cc6cbe2f9a39f74829",
-        "candidate_signature": "f582f55533817d68ac56c07d5b16e7a05b498e7e909215b00f7406a685adef3c",
-        "candidate_date": "2027-05-22"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       },
       "last_success": {
         "status": "confirmed_core",
@@ -2284,44 +2082,27 @@
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00"
     },
     "discovery:5ea262b44b80f830d60b": {
-      "candidate_signature": "d716cda7d5caf2708b67ac5a7791131032297a91714e8be4b757772d25578972",
+      "candidate_signature": "a7145e99a019bd244c54dff44b60cde22f0b247f4dfe3021dced5cabe0c08762",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:648023ceda70ccba8443": {
-      "candidate_signature": "32a393000cd413ba0c61391cd188961b4c363a86cf0b6cae64bf32295ca53f6d",
+      "candidate_signature": "341c0b58292539a388e908aa1578e487e7dbd076a12f188ada23b29df7f4692f",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:6da2b6709aed569abde5": {
-      "candidate_signature": "a0d41de19e321b7ba4148215c92e31f4c2a15a1383244d092d14953dea8b4947",
+      "candidate_signature": "ec50ab6f6a6ea2f81f8e9d4ae410454e11d89cc9c28a8e36d54dd15e2fa2ab62",
       "latest": {
-        "status": "confirmed_core",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://xn--80acghh.xn--p1ai/cities.json",
-        "facts": {
-          "name": "ЗаБег.РФ · Барнаул",
-          "dates": [
-            "2027-05-22",
-            "2027-05-22"
-          ],
-          "place": "Барнаул",
-          "organizer": "Лига Героев",
-          "distances_km": [],
-          "regulation_links": [
-            "https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx"
-          ]
-        },
-        "sha256": "2d35321ec2f1442ee887a9cfba6329cb6baf6139d1d46a96f610c9c0f9d0d73b",
-        "facts_sha256": "5fbd9d12e31655ff6007cc9384d650ae2092e4417909785747cf412bb0ace2b4",
-        "candidate_signature": "a0d41de19e321b7ba4148215c92e31f4c2a15a1383244d092d14953dea8b4947",
-        "candidate_date": "2027-05-22"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       },
       "last_success": {
         "status": "confirmed_core",
@@ -2348,76 +2129,59 @@
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00"
     },
     "discovery:6e041ead75617824aa71": {
-      "candidate_signature": "3f5e8aa4f5a7024ed5f218fce215620b08bddd4f05c0be09a4f3432f213bbab8",
+      "candidate_signature": "3393c456a5b8b16739f72bd43fa4a30fff1fcfb527a36bebc6b192ec70ed3deb",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:7280bac7f2703388e077": {
-      "candidate_signature": "78a8e56cd9379602cce74b568e4a307999fa10ae49685a8dda041d31368a8779",
+      "candidate_signature": "f9d6b5521f91e8924043dec8fa40ce5a5a5fd452422303c3c5d7317211fa4b46",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:72b49ea594cf3e653ac6": {
-      "candidate_signature": "e7fd90cc88574242322c990d0f6c3eac09b65d7f6811e489f4fd31da4934497d",
+      "candidate_signature": "ad71797cf600e65ea1603635d485e5ceeea3b1fa0dd7ef47eb45910d242b62f6",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:79690276a5416085dad5": {
-      "candidate_signature": "2b702e83b92320262cc7d254751cd623aea4af446ffef18a1509d40a473e44b8",
+      "candidate_signature": "866776d444088afcb8e52c7d996b124f31cf8f312e448bafc2625055de062f8f",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:7ac60b9af6962b404cf4": {
-      "candidate_signature": "9a01e53b7968c80a48115385351329c5c9d1f55fc4681b02fbf6a8f70cce316f",
+      "candidate_signature": "23177360340617ecdb42426f3cea6899e6387718ee1b304ee6d1dbd6d503ea55",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:7ebefefd6cb9e2a8be01": {
-      "candidate_signature": "4f418ad2e4bb9c533d5b88f8c53055f11fcf01943681dab636be9bef3ff50e3a",
+      "candidate_signature": "5911fd3850176e04c5e14a3e7dbe42749f0a56f2782b5c664c61d947e869a718",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:7f7a858f3d9d42b61596": {
-      "candidate_signature": "7a6370301d19933674ce204dade96bde07a90afc9764c61ebf4616767a028a83",
+      "candidate_signature": "8eaed345688b6e898d23cb7bfa77f6f6869bf4c20258320391a0494c2902f624",
       "latest": {
-        "status": "confirmed_core",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://xn--80acghh.xn--p1ai/cities.json",
-        "facts": {
-          "name": "ЗаБег.РФ · Ставрополь",
-          "dates": [
-            "2027-05-22",
-            "2027-05-22"
-          ],
-          "place": "Ставрополь",
-          "organizer": "Лига Героев",
-          "distances_km": [],
-          "regulation_links": [
-            "https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx"
-          ]
-        },
-        "sha256": "2d35321ec2f1442ee887a9cfba6329cb6baf6139d1d46a96f610c9c0f9d0d73b",
-        "facts_sha256": "68fd0033d88e1a71f132b8645d8fd4f1f9c4c1e158119691af5ec98846f1db54",
-        "candidate_signature": "7a6370301d19933674ce204dade96bde07a90afc9764c61ebf4616767a028a83",
-        "candidate_date": "2027-05-22"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       },
       "last_success": {
         "status": "confirmed_core",
@@ -2444,36 +2208,19 @@
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00"
     },
     "discovery:809458c1317719d7246f": {
-      "candidate_signature": "b7cd4f6ef932ffc09349cce2b8e432866b66bb4a62d2d67df7a5b8afbcc3c65a",
+      "candidate_signature": "a16acf74aaa76c6f169de941c1710216fba0ae9cb8d85c4c408a2a8af0fca6b6",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:82b8a6746b88b4353b7d": {
-      "candidate_signature": "674a3975978f5fdb9eefb26886ba29375929ef4d9db72f1e660e637a4d20bf25",
+      "candidate_signature": "6c5e7522bc433cc431500b8ad61416726a534377c298fd7637ad5eeee9b0a99f",
       "latest": {
-        "status": "confirmed_core",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://xn--80acghh.xn--p1ai/cities.json",
-        "facts": {
-          "name": "ЗаБег.РФ · Новосибирск",
-          "dates": [
-            "2027-05-22",
-            "2027-05-22"
-          ],
-          "place": "Новосибирск",
-          "organizer": "Лига Героев",
-          "distances_km": [],
-          "regulation_links": [
-            "https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx"
-          ]
-        },
-        "sha256": "2d35321ec2f1442ee887a9cfba6329cb6baf6139d1d46a96f610c9c0f9d0d73b",
-        "facts_sha256": "c2b632c5f214b86f2c18886267547b031835c21775e2de6ec4c2ca1655cf4b97",
-        "candidate_signature": "674a3975978f5fdb9eefb26886ba29375929ef4d9db72f1e660e637a4d20bf25",
-        "candidate_date": "2027-05-22"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       },
       "last_success": {
         "status": "confirmed_core",
@@ -2500,52 +2247,35 @@
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00"
     },
     "discovery:8c09fcf50e010b8500b4": {
-      "candidate_signature": "046747fe121b61f544554ab023a0af44d921f151d023fe6698a793b8995119ac",
+      "candidate_signature": "e048147066e8243abdedbd08811ae9b33784301dbef4ccd996b9e101dfc33cd4",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:8d1a36bf3923f54bd088": {
-      "candidate_signature": "779acf7fcad62c62f6ac6e2ae2630f7118d6f8c781ad87a03353f0263a277100",
+      "candidate_signature": "9178566b9976d208b51bf360a78b5f3deb478c6abfb1bd0aac6c001839162341",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:8db57630275c8384b294": {
-      "candidate_signature": "492b25e9f6617644b599f3be63479163a571d083ec67567ea3b3d15cfe87ea9a",
+      "candidate_signature": "9d447143338ecdfe15aa57327f45b64b65d06646801766bca947ccb6a065dc1d",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:92e636b63090aea1355e": {
-      "candidate_signature": "75a932aee5a7842076f88fa07031ab744916403a86e849cb3bd163afdb7b6b37",
+      "candidate_signature": "e326f48b0564cb954188483973cbe237bb69f43e3d1ab61a9235e6aad253a325",
       "latest": {
-        "status": "confirmed_core",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://xn--80acghh.xn--p1ai/cities.json",
-        "facts": {
-          "name": "ЗаБег.РФ · Уфа",
-          "dates": [
-            "2027-05-22",
-            "2027-05-22"
-          ],
-          "place": "Уфа",
-          "organizer": "Лига Героев",
-          "distances_km": [],
-          "regulation_links": [
-            "https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx"
-          ]
-        },
-        "sha256": "2d35321ec2f1442ee887a9cfba6329cb6baf6139d1d46a96f610c9c0f9d0d73b",
-        "facts_sha256": "490d42c81a88a055a8765b58ac83c917041d21a28734a88407bc2ca5a8f39487",
-        "candidate_signature": "75a932aee5a7842076f88fa07031ab744916403a86e849cb3bd163afdb7b6b37",
-        "candidate_date": "2027-05-22"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       },
       "last_success": {
         "status": "confirmed_core",
@@ -2572,52 +2302,35 @@
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00"
     },
     "discovery:955d7b1c204873e303b2": {
-      "candidate_signature": "8d823bc0c182ae1a2b395181138f39c3d0d39662e97feb7e770fd566246950ef",
+      "candidate_signature": "bc49bca8293c776b1dea1ed17ea53adae26f79a560dbcda47588aa6b8a094764",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:95d3a2c73ae3d3f738bf": {
-      "candidate_signature": "9f000e3ca1f8eb481f441ee50c4a70e07745514b87524b0170c7dcf084752047",
+      "candidate_signature": "c1c003b58724e0b420e0d86f1d177f916fc8be94ac737992e7e988284289fb6e",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:9645038b5bc803f25d3f": {
-      "candidate_signature": "c48a5a620fcc8c8827edf8090716c7abcf56c5ab7f042fb1f3586fb8f99d3555",
+      "candidate_signature": "f689744a67dad11bc044e55a127d0e8e45611b2ba5cb4360081c668062f6dc26",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:9b3a4059a23dcae2be38": {
-      "candidate_signature": "761aa65a3e1788dec4e81c4d41a103627cc4796262d448e3e9f37fad1957a495",
+      "candidate_signature": "f5f5a6fd896063463c13b0e22265eb9fffe05af924f981f0338b03e12ebee010",
       "latest": {
-        "status": "confirmed_core",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://xn--80acghh.xn--p1ai/cities.json",
-        "facts": {
-          "name": "ЗаБег.РФ · Ярославль",
-          "dates": [
-            "2027-05-22",
-            "2027-05-22"
-          ],
-          "place": "Ярославль",
-          "organizer": "Лига Героев",
-          "distances_km": [],
-          "regulation_links": [
-            "https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx"
-          ]
-        },
-        "sha256": "2d35321ec2f1442ee887a9cfba6329cb6baf6139d1d46a96f610c9c0f9d0d73b",
-        "facts_sha256": "909b71d78c9c54808adc456a53180589504f7f638c3f23915ffc81f23593b17d",
-        "candidate_signature": "761aa65a3e1788dec4e81c4d41a103627cc4796262d448e3e9f37fad1957a495",
-        "candidate_date": "2027-05-22"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       },
       "last_success": {
         "status": "confirmed_core",
@@ -2644,68 +2357,51 @@
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00"
     },
     "discovery:a16eaf089f8d46ea9d23": {
-      "candidate_signature": "555f937f00960646bd0dca5718a6fbe86b9f7f91ec7cda76149c816ff7cddb5c",
+      "candidate_signature": "fa14f1710d64dc3db580b99fdf5999ba77bd65e740f6eba561766cc8603c32fe",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:a1c86ec9432eaa945fbd": {
-      "candidate_signature": "6f696b56ae98b766c91fd46616d438ead2dcb6c2a4a4ffd23b84c9df332c206f",
+      "candidate_signature": "9be921a4a8b2737d10f9aa86df472a9a98c202ceb9538f11ac1a2ee9e25b3ad9",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:a4750ed210c97a564d94": {
-      "candidate_signature": "b8475fad9b7742699180b0bd53e417aa733e1774153847cc2c033a48d50a6593",
+      "candidate_signature": "fdcd2f0cbfaf061480e162c4daef77c5f9546ddd45b4eda3469ca5dd2e5e741a",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:a6d11baa1f9129cb2e89": {
-      "candidate_signature": "8fea98e55d17f8b06b416cf575830ccfc42e48e8589677c89bb7c29fe32812d0",
+      "candidate_signature": "6b1803c8ab920dbd4f321257bf5ff002707ac615f466e0e5b3617ddf1fd2b335",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:a8899845b27ae6320056": {
-      "candidate_signature": "2d5264325ac88513afaa649348b84022fcc7677a430795f9b917b52d31131d7e",
+      "candidate_signature": "a2f6976d859a4d7ee4c81ecfb0c7e17e4e24ac194d6ed32ff23155cf4c30d4de",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:a9bd4b7ef9b6897c5cbf": {
-      "candidate_signature": "0597b2c3e984a9d81ba8456daa9469841793c9dd9fbb9279e2a75d964b996f58",
+      "candidate_signature": "03d3858dedfc52bb1e47da83c22159d28b3283bbd807cc0d30f5c37cc70b8b2a",
       "latest": {
-        "status": "confirmed_core",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://xn--80acghh.xn--p1ai/cities.json",
-        "facts": {
-          "name": "ЗаБег.РФ · Москва",
-          "dates": [
-            "2027-05-22",
-            "2027-05-22"
-          ],
-          "place": "Москва",
-          "organizer": "Лига Героев",
-          "distances_km": [],
-          "regulation_links": [
-            "https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx"
-          ]
-        },
-        "sha256": "2d35321ec2f1442ee887a9cfba6329cb6baf6139d1d46a96f610c9c0f9d0d73b",
-        "facts_sha256": "4dcfed15647a26109dc2338aecc0ba4ee745e53bd856e8894760afc881a894ef",
-        "candidate_signature": "0597b2c3e984a9d81ba8456daa9469841793c9dd9fbb9279e2a75d964b996f58",
-        "candidate_date": "2027-05-22"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       },
       "last_success": {
         "status": "confirmed_core",
@@ -2732,28 +2428,11 @@
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00"
     },
     "discovery:ac86cfa49ae56756e61a": {
-      "candidate_signature": "fb803dfacc7be05991c4a0811bd4b5c759aab2539b37c4ccc50d6a47390f560d",
+      "candidate_signature": "5450ae8a9927dde0c6548be39502f3cdec91a8d67374de5385ab1b2b38f60d60",
       "latest": {
-        "status": "confirmed_core",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://xn--80acghh.xn--p1ai/cities.json",
-        "facts": {
-          "name": "ЗаБег.РФ · Ростов-на-Дону",
-          "dates": [
-            "2027-05-22",
-            "2027-05-22"
-          ],
-          "place": "Ростов-на-Дону",
-          "organizer": "Лига Героев",
-          "distances_km": [],
-          "regulation_links": [
-            "https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx"
-          ]
-        },
-        "sha256": "2d35321ec2f1442ee887a9cfba6329cb6baf6139d1d46a96f610c9c0f9d0d73b",
-        "facts_sha256": "2d7b1964b5e3401ffd39772dbb7178bb9f1603b99e0284fefd32a5334ca8b5a4",
-        "candidate_signature": "fb803dfacc7be05991c4a0811bd4b5c759aab2539b37c4ccc50d6a47390f560d",
-        "candidate_date": "2027-05-22"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       },
       "last_success": {
         "status": "confirmed_core",
@@ -2780,68 +2459,51 @@
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00"
     },
     "discovery:ad158cc1c77e7cdec18e": {
-      "candidate_signature": "d3c7567fe2ca07bb15273538e544259a25fa4c9478c43a91515d45e2a945d5fd",
+      "candidate_signature": "bba9e0b5d2062dedbaeec8eae4cc0ae6df43782e391bf41cf56134c6dd6c71d9",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:beeddad8760048a72e8b": {
-      "candidate_signature": "048d78096a4d3bf12211b6b74f1d51f25fbe74228f0a4aeb7455b345183ae7ec",
+      "candidate_signature": "c07ace72ca23406f4cd12dd8959eec3c21de637e57bd515c6cd85eaa4b0444e2",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:c07d2a1df422915ad353": {
-      "candidate_signature": "36c90e72eb6b765eaed89ff8e89c6cdb5a863137a7fc836619767794b439eb83",
+      "candidate_signature": "2070b7d71947377391d484ed018441a4a614152797c03db1bbdeb61e9a392177",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:c179799d2045c05dea75": {
-      "candidate_signature": "42969f9793958e1da80a4043a0b108219b297047dad45dc618f5c46a36a57ff5",
+      "candidate_signature": "fefae6023ea57792961856fce467d0200e2127a6bdeaef123f01021c1b734159",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:c255ae7539454e8b46da": {
-      "candidate_signature": "cb85cf767d3e451d46c444167d59e215041e8cb1fe73062fdb3dfb3b37a63a9a",
+      "candidate_signature": "a116f7d341da55bcb34822ed7ed1140e480a5cd0470be4085f43da329b14e90a",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:c525c50bac646b43db79": {
-      "candidate_signature": "f9a45d6e48efbde7ff69329ea69f35590147e6e107646f2c9953f3cd9c5b13ae",
+      "candidate_signature": "a8d28f829e8862f4be296138a95e29cd279fd809e20baedcbd0a0aa4bc083f5e",
       "latest": {
-        "status": "confirmed_core",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://xn--80acghh.xn--p1ai/cities.json",
-        "facts": {
-          "name": "ЗаБег.РФ · Челябинск",
-          "dates": [
-            "2027-05-22",
-            "2027-05-22"
-          ],
-          "place": "Челябинск",
-          "organizer": "Лига Героев",
-          "distances_km": [],
-          "regulation_links": [
-            "https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx"
-          ]
-        },
-        "sha256": "2d35321ec2f1442ee887a9cfba6329cb6baf6139d1d46a96f610c9c0f9d0d73b",
-        "facts_sha256": "b8febd5857ae6ae88c02232181169e2db3d1d7c3a36b0be216378c87ccb63f12",
-        "candidate_signature": "f9a45d6e48efbde7ff69329ea69f35590147e6e107646f2c9953f3cd9c5b13ae",
-        "candidate_date": "2027-05-22"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       },
       "last_success": {
         "status": "confirmed_core",
@@ -2868,36 +2530,19 @@
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00"
     },
     "discovery:c72bdf1d2c0f5db0c7f0": {
-      "candidate_signature": "e6a899ee53097101e8431e5eadc04ed8d0289c57405f798ecef971824886c67d",
+      "candidate_signature": "781f0df40687114df9c286e02551e614af1cc622bccf4e8ac6c13db7a7d64fa8",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:c92b808e645c47754aa1": {
-      "candidate_signature": "970486a466e93567ba8be843da9027519c7fc38188aa9430a2eb3d1499833547",
+      "candidate_signature": "cfbf2c85e47b946182bcf23d5b5b4671e21f851c0d9880c76c8febb86d574f66",
       "latest": {
-        "status": "confirmed_core",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://xn--80acghh.xn--p1ai/cities.json",
-        "facts": {
-          "name": "ЗаБег.РФ · Владимир",
-          "dates": [
-            "2027-05-22",
-            "2027-05-22"
-          ],
-          "place": "Владимир",
-          "organizer": "Лига Героев",
-          "distances_km": [],
-          "regulation_links": [
-            "https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx"
-          ]
-        },
-        "sha256": "2d35321ec2f1442ee887a9cfba6329cb6baf6139d1d46a96f610c9c0f9d0d73b",
-        "facts_sha256": "c7fa0524d34362a671e6a4d442f236bdab8620316031f0c4345f866370acf325",
-        "candidate_signature": "970486a466e93567ba8be843da9027519c7fc38188aa9430a2eb3d1499833547",
-        "candidate_date": "2027-05-22"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       },
       "last_success": {
         "status": "confirmed_core",
@@ -2924,52 +2569,35 @@
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00"
     },
     "discovery:cb779c984efa27cc9d41": {
-      "candidate_signature": "cab3a1fc1802330f3005d48999359f9b10fdae8c1ebb96a020dbda7fb85c1fa7",
+      "candidate_signature": "255eca80c6a0eabce83ea3a5f34c7af8c9bbbee866bb2c8c805760678b882b8b",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:cfc9a5019c86e8250b9f": {
-      "candidate_signature": "0b2fb8d3d09afa686929896381470690d03100f885cbf0d536c874e22dbf4860",
+      "candidate_signature": "7f84d14ea95c3b14b7a01510662d2c4aaa38e5264377372788daac864b7f3c71",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:d86b302d375248f39aaa": {
-      "candidate_signature": "0efbc4beb09e9cb9925132cc28f486432092261f7a0185cc780457443db7ca90",
+      "candidate_signature": "6d44d25a0e3411dd2276713d812dea12ebdf2483ec267afeddd5512267c0dc0c",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:dd6929f1026a21cb6520": {
-      "candidate_signature": "84f3d840797e25e61b3856d99f061bd779c654c6ea46438fbc89971d76010cde",
+      "candidate_signature": "2a48e23db5c0208164a5c70988ada3e7e282646214409d13461edfda8c910c42",
       "latest": {
-        "status": "confirmed_core",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://xn--80acghh.xn--p1ai/cities.json",
-        "facts": {
-          "name": "ЗаБег.РФ · Кемерово",
-          "dates": [
-            "2027-05-22",
-            "2027-05-22"
-          ],
-          "place": "Кемерово",
-          "organizer": "Лига Героев",
-          "distances_km": [],
-          "regulation_links": [
-            "https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx"
-          ]
-        },
-        "sha256": "2d35321ec2f1442ee887a9cfba6329cb6baf6139d1d46a96f610c9c0f9d0d73b",
-        "facts_sha256": "4ca50b01944372a6d401c039c32a371d6bd1f34dfc411d0a974f5c42817300a3",
-        "candidate_signature": "84f3d840797e25e61b3856d99f061bd779c654c6ea46438fbc89971d76010cde",
-        "candidate_date": "2027-05-22"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       },
       "last_success": {
         "status": "confirmed_core",
@@ -2996,76 +2624,59 @@
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00"
     },
     "discovery:dd79b5590423f9f755e4": {
-      "candidate_signature": "59207bb741bb6ad8d36619830c8b92944e57aaaca860c65e73c6300b142d6ceb",
+      "candidate_signature": "0ac78b0e896d6e2afb7ed2121043ffbd9087f4b5d5c92a004bdf5d1302bc57e5",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:de497aa35f8f0d276512": {
-      "candidate_signature": "eb589ea86b55a1f03423cfbcc3b4edbe89a8e52e41e490b22e692e8a64b51333",
+      "candidate_signature": "a2db0abab5209d90ad5d6f1b4cbb1a02d8f56ef4336a0c5c0b741daa1bb11348",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:e093179c8abe26746bd6": {
-      "candidate_signature": "352a51218be1185f5df12d568adfc6ba0eadffdecd82662a2e3c28c450b96a1f",
+      "candidate_signature": "3973f12ed242dde5bf3e52b67936943e3a895eed8ea439d7c430e6526e9e6099",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:e1df2c97469b30309620": {
-      "candidate_signature": "5ac5ed27d65369130d11f2254aed81a5fc586454af4e203ee68ab4f9e38f70f4",
+      "candidate_signature": "5852cc8f9302361f3a3a4160835d25de9d9e23593616bbaba5e3b76908285fe0",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:e373d8540db18e4f09a1": {
-      "candidate_signature": "c03eb5acd00526a1d04b76a63349d44f275ac97604e45e0499584127e05f36a2",
+      "candidate_signature": "f8d5e4c2c953604c11f4f231e6fc40cc35a5279db4c2f0fb35c3cc5aca3291fa",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:e62d61107f173a35e86e": {
-      "candidate_signature": "44e52d1386860edaf2fc4c419053c3cce798092fc24afd650edec4826b995439",
+      "candidate_signature": "e6dfa6c856275f3be91fa097c7f1609a36ee47d646d4c09acd3b0b85b7bb5322",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:ea4c78e1069b920c5536": {
-      "candidate_signature": "b9806e3b3c4802ae9f12523a1041f9c7f3137ef86ea2a3e4a4beef1ce995c355",
+      "candidate_signature": "cf652db61bc78e145a8286735e4fabd10d222a995fe92116557aedf8bd87f006",
       "latest": {
-        "status": "confirmed_core",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://xn--80acghh.xn--p1ai/cities.json",
-        "facts": {
-          "name": "ЗаБег.РФ · Ульяновск",
-          "dates": [
-            "2027-05-22",
-            "2027-05-22"
-          ],
-          "place": "Ульяновск",
-          "organizer": "Лига Героев",
-          "distances_km": [],
-          "regulation_links": [
-            "https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx"
-          ]
-        },
-        "sha256": "2d35321ec2f1442ee887a9cfba6329cb6baf6139d1d46a96f610c9c0f9d0d73b",
-        "facts_sha256": "4f420d20e14eaa133c6932487aabad59b149849c583ef896aaa3899450a24498",
-        "candidate_signature": "b9806e3b3c4802ae9f12523a1041f9c7f3137ef86ea2a3e4a4beef1ce995c355",
-        "candidate_date": "2027-05-22"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       },
       "last_success": {
         "status": "confirmed_core",
@@ -3092,52 +2703,35 @@
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00"
     },
     "discovery:eb7991995b3ae1722312": {
-      "candidate_signature": "e16fbf2b07d1fd7e6aa2fb6e5a695b4cb4632655f66386f6a7beeaac3fa6a4db",
+      "candidate_signature": "3e607cf4b920b648ba644853bd0b40b6174bfdb75279e5f0a6b922f28d69a640",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:ebd6701c94b5d5e6d963": {
-      "candidate_signature": "6146a822bc80cf8f9917bac422ae4c28dfa7fcd553ad3304d517f0c0a580fdb2",
+      "candidate_signature": "c6eaebf960c60300dddf52223d27e38930bd260cc27a9fc161ae43b7d2079e38",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:ef623c969510fe8a7a32": {
-      "candidate_signature": "9db543e2ca45c3591cb6d9d37c09c7f863192b2bcd3067115c6e6cec92955182",
+      "candidate_signature": "e5d838275648db3d6e1c7ed134ba01ec8330c02fae4de196f4f6d84cf55dd721",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:f34153978dec7ff021f1": {
-      "candidate_signature": "3f30d0a1e377d5cdbdd8ce2c4e31cd6eb59a77be60c1d842fc10627fc7aed75a",
+      "candidate_signature": "f7e4330f887c6e3bbb5f49f13e371c721b7938dabc6a16a0fb212499c09cb0e8",
       "latest": {
-        "status": "confirmed_core",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://xn--80acghh.xn--p1ai/cities.json",
-        "facts": {
-          "name": "ЗаБег.РФ · Владивосток",
-          "dates": [
-            "2027-05-22",
-            "2027-05-22"
-          ],
-          "place": "Владивосток",
-          "organizer": "Лига Героев",
-          "distances_km": [],
-          "regulation_links": [
-            "https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx"
-          ]
-        },
-        "sha256": "2d35321ec2f1442ee887a9cfba6329cb6baf6139d1d46a96f610c9c0f9d0d73b",
-        "facts_sha256": "5516730282fd76f65abb08924487217f859988ff700a2c1bd5bb08ee8c43c8c2",
-        "candidate_signature": "3f30d0a1e377d5cdbdd8ce2c4e31cd6eb59a77be60c1d842fc10627fc7aed75a",
-        "candidate_date": "2027-05-22"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       },
       "last_success": {
         "status": "confirmed_core",
@@ -3164,28 +2758,11 @@
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00"
     },
     "discovery:f63f0b3d3e2dff153078": {
-      "candidate_signature": "a6e48f51e89035653756c4e7ffcdcf2440e95bd4fb1f618908eb12003f0babad",
+      "candidate_signature": "dcb2d3b4521e977970ca9ad1feeb2eaffa01367770fd9982c5bab284d90df667",
       "latest": {
-        "status": "confirmed_core",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://xn--80acghh.xn--p1ai/cities.json",
-        "facts": {
-          "name": "ЗаБег.РФ · Воронеж",
-          "dates": [
-            "2027-05-22",
-            "2027-05-22"
-          ],
-          "place": "Воронеж",
-          "organizer": "Лига Героев",
-          "distances_km": [],
-          "regulation_links": [
-            "https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx"
-          ]
-        },
-        "sha256": "2d35321ec2f1442ee887a9cfba6329cb6baf6139d1d46a96f610c9c0f9d0d73b",
-        "facts_sha256": "b157f192e6a9c84f7fa6b560be279b4db04794faa1ec482ce627a8c6dbb73ce6",
-        "candidate_signature": "a6e48f51e89035653756c4e7ffcdcf2440e95bd4fb1f618908eb12003f0babad",
-        "candidate_date": "2027-05-22"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       },
       "last_success": {
         "status": "confirmed_core",
@@ -3212,26 +2789,26 @@
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00"
     },
     "discovery:3ce7b8ba820971292d1e": {
-      "candidate_signature": "45c03254374a0648092799b3e69ea2d08c6ddc75cdd07e5f826a3f8ff289068d",
+      "candidate_signature": "b866125ba51f5aedf33340c6ebbf0dab6e65bdf17a230647fe546db0c2ab0c8d",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:c7bfa69ed585a75a6999": {
-      "candidate_signature": "29f6a1e80ce7f8ec0acd4cfeb54adfcedd3b89bb55571b11617dfda3f7ad1472",
+      "candidate_signature": "6209da13c090e035238b0a11040b85d9ba480a0445dc1afcf9e8f3ee47ffcd80",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:e4b8f447ff9af50ae1b7": {
-      "candidate_signature": "8a113618e71edfe8c9ce311e492c80e0e0b13a24fddc1eb1d64188335a532d62",
+      "candidate_signature": "8842bd66661ab36888a8d6196d53639bdb8c445db440d44237ea1fd2841f4451",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -3244,18 +2821,18 @@
       }
     },
     "discovery:08bc8b014c14939f3841": {
-      "candidate_signature": "a92106eae4ba27bef535e55e8e6713c6f366b721e0bb8e7eadfe106a22683066",
+      "candidate_signature": "0a275e53441711203365eaa8c7e698c2ce1ec24af8f611a7baaa31fa606f90fc",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:79bc700cd3149cbc75b2": {
-      "candidate_signature": "a832625a737d84d0e96933a54f58e3e31273a5d6a6f6fd9314c25d563d8fbb2a",
+      "candidate_signature": "2e553a03ecb2efefda02006fbf3b5444f41b4baff745ebacd45d99deb78d9f12",
       "latest": {
         "status": "children_only",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Самостоятельный детский старт; нужен отдельный редакторский отбор"
       }
     },
@@ -3362,26 +2939,26 @@
       }
     },
     "discovery:fadeb52e1afaddaee935": {
-      "candidate_signature": "aaa6cd858e847518c32486ff00f9ccc6142b05e682d0b101a635b215c5026ed7",
+      "candidate_signature": "47a5f1c130e1fe4c5292a71e8da243dccefe3d1e8e245ca8729e9d900c36119d",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:568876039959eae9c074": {
-      "candidate_signature": "1f833cfe04964a481d88e4661f9612701828a8bf9fcb00de787469bdd54088a0",
+      "candidate_signature": "65801e460f413de81a38d7d564f38f87bf64681a6fa48c926cd0a12e2b3f35ad",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:e32771f46a62ab88bd52": {
-      "candidate_signature": "a07f27f1f2c799423f06897169b9bfaa480089cef4618667e1f1bb72deda0ebf",
+      "candidate_signature": "072cf4733997faeb3bba06bfa28c4f96ea7fee83e8cee181b999150b01d48b7e",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -3394,10 +2971,10 @@
       }
     },
     "discovery:4f3479a661e67022781e": {
-      "candidate_signature": "440e4d36e3c08b96c1f23303f8aaf8704cb747cc12dddf01e2a068fe5ecff987",
+      "candidate_signature": "ba752cd3a61c8f7ece659c7831f4e218eb6c58acc8319b40ccfedbf28fc80fbd",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -3410,18 +2987,18 @@
       }
     },
     "discovery:08ea23651d4eb0c3bb06": {
-      "candidate_signature": "4432656af1d6eaa3722f40ae5cc2b68539e636c0864e22eeaeab6ad3ee426883",
+      "candidate_signature": "15a7c9ecdeb0d80c91c93f2a424989d71b1eccb2ef1707c65abed23cad46691c",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:acb6f549590a8bd55e8b": {
-      "candidate_signature": "ebeaa12a6c8c67d64ea2498679c814ba4aa9713eb615b034a8370b4dad14904d",
+      "candidate_signature": "9e7096384ad50b31a2e772c812c7f9e06c70933614cce57dd7da993878094c71",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -3455,26 +3032,26 @@
       }
     },
     "discovery:ff6e4189e1c687bff87e": {
-      "candidate_signature": "39cfacbb14f0a79d99ff75b1ed48cc0af0ac68eb3aabb0bec466a80afd7f52d7",
+      "candidate_signature": "c1832c448e737db493a02959efc0ea2501f3d420cd1090806a894e75a73d6222",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:e4ee0be93dbb8fbcad3d": {
-      "candidate_signature": "68d353ca5c058612f6d296164423d41766be64b26fea543d8371eaa6cbf0079d",
+      "candidate_signature": "7544ca391677b0d581150d1f06a515900cc8262a0408c9f77489c0f7f3ae583a",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:69f27214584b50fed2dd": {
-      "candidate_signature": "294d3b911170f5211b3f4afea5754b17bd0515f521fa6819d8cb2c7f5afd35aa",
+      "candidate_signature": "402bcc420724069df537bd60886b1690839e7f4ed9465c005b6a42c8284b23ec",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -3488,82 +3065,82 @@
       "last_attempt_at": "2026-12-20T11:54:44.426768+00:00"
     },
     "discovery:3460eed9710131e203b9": {
-      "candidate_signature": "ea2eab4232b1ba1dbc56811b1ae14959894eebe5738932f4cfc268ef654a33bc",
+      "candidate_signature": "540ab46eddab4372bbeecb500839c6c86deaa740fcf6177e40642cc7eccdd3ed",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:218ffc7aec7b2298c0fe": {
-      "candidate_signature": "fa7b33da64291d59defad173c2e090f3808c02955a416b2b1b162bbddc66bc1c",
+      "candidate_signature": "fcfb086abcd02d3d3c06b91b502a8af9e2e0ceabe6fdb22bba9198213701d815",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:6084d5e1c4488bffb0b5": {
-      "candidate_signature": "7736694162ed223a04d53b5de4a31eec5618adfa1dbaa049f46cd1740db18380",
+      "candidate_signature": "1e24cf9df2b42df82c8a183042eb778a9e57765b40fa17d112e9b192ddf1daf7",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:b0ad6b65d46a232ceb17": {
-      "candidate_signature": "789bc942ed300b4d2a014341314dce1d4fbb5c55f3787b845e0049db40c5e5de",
+      "candidate_signature": "365f54580336339589d5bab29d366e6db348e7366e719701365cc4971f6e1d61",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:913f6921f7a2e03d7ed4": {
-      "candidate_signature": "83b683b98b487bd5960e5b74d627cbca635f66837680e57e1f2f26c374a025f2",
+      "candidate_signature": "8a74bce5d341671a444c2d850f6dbb0f07d6c1e91cd45ac1ebebc54b5140ed64",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:0506c6bef903c7907d52": {
-      "candidate_signature": "d8a6d1e1f94d251679f938962fb386d5d08d5c8ebf9a784b8ea68810fb881491",
+      "candidate_signature": "10dc8d10cb43d1550970fea5efad62835646e9068e26aa8602840726c65f0202",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:8f71937fd2fb0d1bbf42": {
-      "candidate_signature": "8c782d541a7c9d6a8c9af5c63c5dbd43b0622aedc35420ef94d6f982928bd923",
+      "candidate_signature": "c3f50075a7e9d5237c987f643d9dbe655b37fd6523721e936f901b10cb79e406",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:1f70e49fc1644d78afe7": {
-      "candidate_signature": "569c615e7c4d3fd1211dd57e6162234357f80fa44900097cc788c91b6496de35",
+      "candidate_signature": "99e12ca3156e3c3bafebd59e1e6f418b97a6eec43d7945f956bbc94fcdc088a3",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:446182ac2faa7cb64e5a": {
-      "candidate_signature": "98a747810df5b7e85b5eec72d2d4d39ce4b32de04450fc6ad380c7fec7b9f8f9",
+      "candidate_signature": "60d9a85c2755819ef33d6463ea1085ff40a01e867d570cca156a44d8644e2602",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:7702f068072d8d18c016": {
-      "candidate_signature": "8d513a42a1939c1e9a92973054c442eebf6a56194bf307d85246f556c2599a41",
+      "candidate_signature": "d69db5a84ea5b65be94110f8a9c3cf97816a8f36a9423b5fcfa80bd7280fbb71",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -3592,66 +3169,66 @@
       "last_attempt_at": "2026-12-10T20:37:34.863197+00:00"
     },
     "discovery:21885616294ed38f0327": {
-      "candidate_signature": "b98395b3a47226ff7f7cafb211f04dde8372dec3db0dacec8f17781f023e251d",
+      "candidate_signature": "1ccf62d4e90ab2a762832d0199e9dd14186fc86375cc80c459b68bf9d4dd7c8c",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:c7218d25932cbd4437f8": {
-      "candidate_signature": "1de62ccd256553d3952ddf5847fef9d81c633f47501ba06af727490a2695c62b",
+      "candidate_signature": "f05fea9250370a9a82398ccfacb177bd4cd8f24196814adb3a7e3ee93e77342a",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:41153ab51c29b9ab6e83": {
-      "candidate_signature": "9c9f08f03db5a38803b82ceddff9000611c6a192c5d4fca47812a95f5d85482c",
+      "candidate_signature": "71a1d0be5bf4600c543cd53799af3b2235a249110ec6e398bc6d8b70f741107c",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:df66dfabb4de0a45c795": {
-      "candidate_signature": "f6eaf18d896fe090ba2e9b530e98e09c1311ef21236d57082950764c02225f00",
+      "candidate_signature": "0dae73f6b27a2067054f850f77ed96677b2c1ab2a5d4d78b7c0fa7efcb2b51a4",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:cb08810acc42e0265a78": {
-      "candidate_signature": "8a9bca8d7c7240989789eabc14ee9f276807a65c7d8764c0689666963c3f6b6b",
+      "candidate_signature": "54b2bc401a621e5da2ab86d274bf1c1d26a3903cdc00882855fca619446a75c2",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:d73fb53a674b09d65d83": {
-      "candidate_signature": "299ca2ddd02edda95e24ee034a75c4c11bf93178b55ee0be437af06c3b150eae",
+      "candidate_signature": "1f2ee40229d5f06d965703914d628a8ae874092e267f64f7ed7930d3d6d7f0b3",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:e4e3137c4091f3a94672": {
-      "candidate_signature": "4a24287a52a1f3fbdf7960bc436f0ddb0bde27af12366d1d33c7228cbcae9155",
+      "candidate_signature": "0d99078ddc78c3904218ec5d1218911c787a91258f63c458724763c62ed58322",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:0e847e605bdf2b9809ec": {
-      "candidate_signature": "8d08b9930d8a1ac70729d73b235b34868ca2b923ca245816e25f9a20418864de",
+      "candidate_signature": "4f29a72a6c2519cfa2bb78ecb848ff130551d1e7c4062a27c8750685c6ed3973",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -3687,50 +3264,50 @@
       }
     },
     "discovery:f58494bd3545dff23948": {
-      "candidate_signature": "4072131f9c139b20dd4e30d0718bd94942a0a1abef311c77497585dafe78fab3",
+      "candidate_signature": "dffbf2573cd41d3a8adbc3cf50cef9ff50fca55abedcebe6317e6fadc23aa611",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:0bed5fd13f7c61504221": {
-      "candidate_signature": "0772189407a5b6d4d9a45777ac10e0f101e81f1cb960aaac76cfcb8044d65b39",
+      "candidate_signature": "e538e2b9e5d4a95f593b73087eabc4447a6503f79fd6a4ffe6284e2209a116a1",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:67659bcd95e347a2b13f": {
-      "candidate_signature": "e92c4ca6b1b62a3de0a23261824a7dd5e4b6ae804d34c34fdbb1c5df3cb381de",
+      "candidate_signature": "166de58143c948d4aed5675ed9684527a6949c71ae53ba082559b377c12326e5",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:0200cbc4c5e7b39c7fe6": {
-      "candidate_signature": "49116d98f100f47f1939b05da00c556c37673fb764554ad472d3b0a032de90bf",
+      "candidate_signature": "149b8c02a22bd4ba5661e116bfa5ef1e77cf638dbe083962010bd57bc567483e",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:55fc3318c6c8bca390ac": {
-      "candidate_signature": "2ea6e8080a89e4ed76cad93020b4823b8ff295900d49f474083e2c46b6e8dbc3",
+      "candidate_signature": "86d8a034e194726f2321eccc9a94044ec4957f6332bc8625299f70592d71c33b",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:37e1cbdfec846693c169": {
-      "candidate_signature": "968832d90624bc4195d754b4106696627a2125a3d5198e17e78855694ecbdbbd",
+      "candidate_signature": "98da63c69d46654480003a2655d5bda71d0bc491666c46b70b398d283744dc13",
       "latest": {
         "status": "children_only",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Самостоятельный детский старт; нужен отдельный редакторский отбор"
       }
     },
@@ -3782,10 +3359,10 @@
       }
     },
     "discovery:b47d658d32a8aa475152": {
-      "candidate_signature": "e05c55b93bff625f8b225d10fc2845758beadc1229799dbe640c4184fd1243da",
+      "candidate_signature": "6cebfb606cc30a2bec2a9c1bd8e127a8c1ec11ec68c325865303c641a709030a",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -3829,28 +3406,27 @@
       }
     },
     "discovery:d24e836a28a61ecdf941": {
-      "candidate_signature": "a92c2e6fcf7cf1c7396e31f31274dc1c86de1708a59c7137e4a70db19de3db90",
+      "candidate_signature": "107689a8157c5c0698be5c754b8f2c75fe9ea4c5ead58cf6255daea83eb9e7db",
       "latest": {
-        "status": "needs_review",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=cut2028",
-        "reason": "RussiaRunning dates are outside the explicit 2027 season"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       },
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00"
     },
     "discovery:2619360afb4c31c8b054": {
-      "candidate_signature": "c0494fe8738bb7bbe84af989e84ab613ce623f66412058e06aa8e17ae8e59c9e",
+      "candidate_signature": "2cdd21ec3a6e3804857e8e989d64d602622af46f7e5b104e17aae3ab5f813794",
       "latest": {
         "status": "children_only",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Самостоятельный детский старт; нужен отдельный редакторский отбор"
       }
     },
     "discovery:36528306948fff1866af": {
-      "candidate_signature": "54887bef08f111411b1541968f993997485780121889adaad92af312cd72d8b4",
+      "candidate_signature": "b528ffae463b510cb9e2d33f4a048154339734fd5b4bc3295c61c6d515169d0a",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -3933,42 +3509,42 @@
       }
     },
     "discovery:5c6e0eeafd4426bb69fd": {
-      "candidate_signature": "ac0c83ee63974858cd447c2ebb0ceceb493616826a67d668615c6d3124ded852",
+      "candidate_signature": "f4ea7add7017dfc79cb01feff0dc97f4960beb65523a2bc155ff377f0c857e72",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:dad72dac24e423971370": {
-      "candidate_signature": "699286c83ddf57f47a2108b469908d8f43eae66338ec1bcc211dfbc383b75611",
+      "candidate_signature": "5cc43cd883cd683cd736dfc72775f519be039a6ccc2ed1e9fbd813b23d2b8f6e",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:ed37c35de0627285d9c2": {
-      "candidate_signature": "2657ccaf731885bc169d1900a962d0effc12802a735a12a0d647ff1f92524e69",
+      "candidate_signature": "c38345ab6e2a3d314e1f5b4eab6e9cd46ea164324dbf260afab4738ffb5cc462",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:6a69b30d4c6e0adb57dd": {
-      "candidate_signature": "917e5e10db0163a3d323b381949855f2f43019f566f96d3c93b4fef86f19c41f",
+      "candidate_signature": "f15818e3a62de48629bdd96c02565cc6c7b5cae8734ffbce6019fcc9c341073d",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:e41a0784423660641df9": {
-      "candidate_signature": "cbf03ef1c6cd0217f3ca7dad288f25551c6104f29ffd4fc69237b5bc3b33f4c4",
+      "candidate_signature": "bdfbcb59e362b59721a354e085f0dec4251a8bf47bb023e82cee90540b3cb028",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -4018,10 +3594,10 @@
       "last_attempt_at": "2026-12-11T02:56:40.333180+00:00"
     },
     "discovery:59ae59ad3bbbf1993585": {
-      "candidate_signature": "a529700b809ca45065045f4a72fe0beda2b7d63b4c283ff4feb1f99b2e647010",
+      "candidate_signature": "2f9efce72f6b0eb2d39676da9ddfe341dc8fa160f62f29d801888b026b44a866",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -4044,32 +3620,26 @@
       "last_attempt_at": "2026-12-11T02:56:40.333180+00:00"
     },
     "discovery:35b940a14658dd7fa2be": {
-      "candidate_signature": "ac4754095c3c69e2331919ab063c18fbfac1524caef7ddd82b207265931b7c36",
+      "candidate_signature": "7bf215557ca356a68ef5e6dcf8162ef9429bdec6f9f945a8060aabc56ad9ba18",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:6051e62f18665ad1f466": {
-      "candidate_signature": "09b85955bfba74c30de275ab57b1e619eccf0c76930cdadc7fe0f07755f37a6f",
+      "candidate_signature": "06b74b491fb675f99e17c43057a1702013f02e36ca8d8ef8585222a5ff6cd514",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:b63b32ef197074daa36c": {
-      "candidate_signature": "00a2fd2aa3eba51522775cc75e6c17dfd2b0097c67fa49b8106f72b2d16adf05",
+      "candidate_signature": "9b9d952add6c0989bf62bfdf8864c29b2cf735318419125cf62f665358971076",
       "latest": {
-        "status": "deferred",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "reason": "Достигнут лимит запросов за прогон"
-      },
-      "last_attempt_at": "2026-12-20T06:20:00.453575+00:00",
-      "last_success": {
         "status": "confirmed_core",
-        "checked_at": "2026-12-20T06:20:00.453575+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Donskoymarafon2026",
         "facts": {
           "name": "Альфа-Банк Донской марафон",
@@ -4086,15 +3656,38 @@
         },
         "sha256": "8200ab16eecc2a58bb0f384bbff82e658ddc32c0c10283bb1c88ec4ad6f962cb",
         "facts_sha256": "7c0c1095c3b5c999f386033915dcea67d4088743f9658a736baa47b0494fdc50",
-        "candidate_signature": "00a2fd2aa3eba51522775cc75e6c17dfd2b0097c67fa49b8106f72b2d16adf05",
+        "candidate_signature": "9b9d952add6c0989bf62bfdf8864c29b2cf735318419125cf62f665358971076",
+        "candidate_date": "2027-09-19"
+      },
+      "last_attempt_at": "2026-12-20T19:12:02.351926+00:00",
+      "last_success": {
+        "status": "confirmed_core",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Donskoymarafon2026",
+        "facts": {
+          "name": "Альфа-Банк Донской марафон",
+          "dates": [
+            "2027-09-19",
+            "2027-09-19"
+          ],
+          "place": "Ростов-на-Дону",
+          "organizer": "ООО КОМРАДС",
+          "distances_km": [],
+          "regulation_links": [
+            "https://reg.russiarunning.com/file/1b25020b-b38d-4b9d-90bb-cee6b356b7e5/2025%20%D0%94%D0%BE%D0%BD%D1%81%D0%BA%D0%BE%D0%B9%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD.docx/download"
+          ]
+        },
+        "sha256": "8200ab16eecc2a58bb0f384bbff82e658ddc32c0c10283bb1c88ec4ad6f962cb",
+        "facts_sha256": "7c0c1095c3b5c999f386033915dcea67d4088743f9658a736baa47b0494fdc50",
+        "candidate_signature": "9b9d952add6c0989bf62bfdf8864c29b2cf735318419125cf62f665358971076",
         "candidate_date": "2027-09-19"
       }
     },
     "discovery:2555b4bc0b812d9c202b": {
-      "candidate_signature": "0658ce8b96c018a3c118e5668b2d05f46d1036d35ba626f698e781ac13e258aa",
+      "candidate_signature": "67c3085e50aedfe05d05283e5aae69e65953a5c7ef05beff4dcfe7a0e2b82a2d",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -4108,10 +3701,10 @@
       "last_attempt_at": "2026-12-20T06:20:00.453575+00:00"
     },
     "discovery:de786ef9d4d75adb00bf": {
-      "candidate_signature": "a222070ebb8c8d42bfe77a8764dd58cad66bcb0574b68251f6acd19b9fb11361",
+      "candidate_signature": "114238be638b30cfb64eacc910d499814fee15e799aa040a2c0e4842426cb453",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -4160,10 +3753,10 @@
       }
     },
     "discovery:19705a90b6bf8edb1a68": {
-      "candidate_signature": "61e81ede86760d3b8f0fd5bb94d8357d296c9c412d0458745d5a0cd574b74b20",
+      "candidate_signature": "2bbad07a187f9bbeb29990b3bc857159d352dfa746b98aded5ce26ce18bfde85",
       "latest": {
         "status": "children_only",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Самостоятельный детский старт; нужен отдельный редакторский отбор"
       }
     },
@@ -4230,10 +3823,10 @@
       "last_attempt_at": "2026-12-10T19:52:30.763733+00:00"
     },
     "discovery:8fca0b9d77d68498dcaa": {
-      "candidate_signature": "aaeb5308635bd8c4d7e80f83ade69b520f97d03607aabe0b0e0125d6f8aad5e6",
+      "candidate_signature": "9f08e5b7c60cfc81f57e759212b331f3d0275cb67f70c0cd70a8a922ff752c4c",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -4246,42 +3839,42 @@
       }
     },
     "discovery:7700f949a46dbbff3522": {
-      "candidate_signature": "2f2045ed2b928f4c72c43879781346a5717043d0268885bf0b0fe4e26b7b4dea",
+      "candidate_signature": "7563b2b53fbb3b8aab48bd60e4a8571a2a2f36ee8bec851e36e92ca7fc81b44d",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:14b8b6f81fecafa1019d": {
-      "candidate_signature": "963e515d5f414fc7c2a1b095282c8da518645293099479ebbab7b6b272115910",
+      "candidate_signature": "9bbe60d24c29be6fc1d3123000d1782ac743414d1b4d8ac6240c18481adf4994",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:5373d2cd842c966c1349": {
-      "candidate_signature": "d9e6d6717cf4013856dc499072a7e4e86e7262bbd640c636333579a94a2344dc",
+      "candidate_signature": "aa20fe7d890bb2bce0c2f9d48e53c3e538bbc76ebc1a5c19f2a052b023d871c2",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:65da87301959eda98729": {
-      "candidate_signature": "cab79a2656bf733be970c59dc70e979d3f83fa41afbd57240269ef137a86e6ea",
+      "candidate_signature": "acd927c8394aa58deff6d32658c29db925206afad33d6d3fc38ac7c07d3468c4",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:67878df927ff960b4d88": {
-      "candidate_signature": "6c0a4956882cedcc4cc8e5f61670344e60231adbb6bf5f52e2004d7ae1a7b0e3",
+      "candidate_signature": "d5a47b8af97a374250b60bf057f4396b6b7bdfb2e40430db15ac78060cb72b63",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -4334,10 +3927,10 @@
       }
     },
     "discovery:e50c79e1031f7691ae78": {
-      "candidate_signature": "93eae94ca65fe0df16e6a82afdea6bc179de6f8355ab9c201c36bf655680a319",
+      "candidate_signature": "8e5ec923df0dece30702c8faa33f31fdcad0c71f3956951b4153f6238b1e6b81",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -4402,10 +3995,10 @@
       }
     },
     "discovery:4437d18da613b5b81a71": {
-      "candidate_signature": "f1b03d7019dc5a2f324edf1285cde9329b9714b45999672b4b39a4ea87369edd",
+      "candidate_signature": "4229cc63e4d4f540b71cfe4beaead85d2010b70a66bc350c730e2eee480894fb",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -4420,75 +4013,76 @@
       "last_attempt_at": "2026-12-16T12:27:01.766288+00:00"
     },
     "discovery:b8947c354e98b3825726": {
-      "candidate_signature": "758c39e3be490bb6c4ac92a55ee6c902687d39155117781c36c12804e6831d3f",
+      "candidate_signature": "dcb08c8fb5e162110d2b0254e8661976d338925e6fb878177334ebd09b34763e",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:d4bd0639d3136f8330ac": {
-      "candidate_signature": "379f0b28ccd7cf27dc72ef12d8821ff1cc541030dfe50b65a73efcfea8f714f5",
+      "candidate_signature": "383e359213e6d326ecbc59194aa8c3bcaed531185dad8dbca3b2f26155426347",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:4d00cddf612454c42ec2": {
-      "candidate_signature": "7dca910be40af32546a3df3f7dd330074e594f8aa7e095323f4248d12ad7ace6",
+      "candidate_signature": "aa5003cac9f5cff4260be7d7da49911d977863a769ade5105cc11ab48b04bb68",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:0a37e68c6f27c7759fd1": {
-      "candidate_signature": "306df13e0be659668bfaf5eb8f96cabf849a4a516b2c5efb6a87e2f6ea029508",
+      "candidate_signature": "ffbff0b73c90e08a681e1dbf3a3848866a7114cf62c6db60e1cf88c4a10e6a9b",
       "latest": {
-        "status": "deferred",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "reason": "Достигнут лимит запросов за прогон"
+        "status": "needs_review",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IIIpolumarafonRusskiySever",
+        "reason": "RussiaRunning dates are outside the explicit 2027 season"
       },
-      "last_attempt_at": "2026-12-20T11:54:44.426768+00:00"
+      "last_attempt_at": "2026-12-20T19:12:02.351926+00:00"
     },
     "discovery:979a4e797b1b49f8489e": {
-      "candidate_signature": "f59719d793b8f0d5e28d3cbb82c2e04d5cc91fc1b166773ff9ecbfad404d3dc3",
+      "candidate_signature": "6a0407c87f5692b1a0ddbd740e551f373d8318de6cac1f30e52a5b10c3d4ac61",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:689a4ad1a07a7374c558": {
-      "candidate_signature": "3dce7f8ddd2c33c123f5fbd8b25b8bd7ed61ba94a1ce105eb8a791a60b0ed20a",
+      "candidate_signature": "854fa769e29fa289a116f74f502be4e08ea346247dae1f911a226e81086274dd",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:45c6d9fef6a36222aa7e": {
-      "candidate_signature": "4032ccfd9afbd0024228e62e5f61d838616ea0069ae20acf2e66a7d472edece9",
+      "candidate_signature": "ac00e3ac993bff16d9280647c62184151c223a71ec69ad95590c8a6ee2b2a94d",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:3321ac869cce6880d259": {
-      "candidate_signature": "b58aca825f4b2c2cc1dc841dc9dbd81e9d0a39a5641f1b05d3546fce27ce3e0d",
+      "candidate_signature": "0aad5e9268e835ffc7e33107f3cf1e02044989a06d76a50ab205523f52a69b1e",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:50b7bce4ebef3af450fa": {
-      "candidate_signature": "9db18b0eb7c22faeb42c40857e7cdf9ea4c31f2a9b23d13f6824d91e1d7f6a4b",
+      "candidate_signature": "990f734500e75ab01cc02c1a8f65d3017b99ab9cccdb992843390c4ea4e7712a",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -4501,76 +4095,59 @@
       }
     },
     "discovery:bb17f7537c642b4b0980": {
-      "candidate_signature": "9e189e53cfd713d23856ac08e4bf6ea1649a870f54f388e2df608122b1c213af",
+      "candidate_signature": "0ebab7998cd982fc0828eb8131c4de2ebeb6dcff7b1e5c2f5c00ed9dd0b1f721",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:7c6288e5e3c2445af401": {
-      "candidate_signature": "e9e08683bc4334b698b3da01a7645e822073c09d5475acf3d600e1e198eb83d7",
+      "candidate_signature": "204c06e98bf141c38591652896e7970fdc8ba326d32f8773c9b2e44034859063",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:d198bfc7ba9ec7a4ccf6": {
-      "candidate_signature": "cf141323653e0e08000a027a9a4616b7ee2ee51d4298032217f119fb31ea3919",
+      "candidate_signature": "479c67d320f348732471dd330909c355da1c14729f99195807b30b910b0340e4",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:36de3dee3f456e4ab872": {
-      "candidate_signature": "5dad02ec501fc88d3ca77c9c9b10486b34239492e0f377f6c12da0602aed0615",
+      "candidate_signature": "e516d5162960d41338fff4da1b600dace31b505af9efba795930ff6b108d6af7",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:3f54dcf1c9aaf93dd9e0": {
-      "candidate_signature": "d121b00f58f4e34503ceda1def7df79da6d292acde2e916f196846d328e493c7",
+      "candidate_signature": "5140f8971332cfddfde694e27039b3d491c6448f48c68634adb205e9187b41fd",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:0aa1fbd1895879c38901": {
-      "candidate_signature": "932e6bd0a0de6b82b9077135bf983c6933a6ce9123c42327ceb3f90fe5087c49",
+      "candidate_signature": "4a903641357810f5f54cd304284079e3b0c1f98b97e5dbf7977295eb58a66a0d",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:78bae5bdd5c3431bbbbc": {
-      "candidate_signature": "23f97de1bfdce2a9b28366d34499380eccc35cba8e31f1dfd1f496d769e37aa5",
+      "candidate_signature": "d3c4ca1756544cb47533b87b5e39cc308ada30174ce558400582db8b67c68b4b",
       "latest": {
-        "status": "confirmed_core",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://xn--80acghh.xn--p1ai/cities.json",
-        "facts": {
-          "name": "ЗаБег.РФ · Санкт-Петербург",
-          "dates": [
-            "2027-05-22",
-            "2027-05-22"
-          ],
-          "place": "Санкт-Петербург",
-          "organizer": "Лига Героев",
-          "distances_km": [],
-          "regulation_links": [
-            "https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx"
-          ]
-        },
-        "sha256": "2d35321ec2f1442ee887a9cfba6329cb6baf6139d1d46a96f610c9c0f9d0d73b",
-        "facts_sha256": "ee5d2e804def85db732b170f21cb86c497c62f4459749731feb18bf27f7ece02",
-        "candidate_signature": "23f97de1bfdce2a9b28366d34499380eccc35cba8e31f1dfd1f496d769e37aa5",
-        "candidate_date": "2027-05-22"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       },
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00",
       "last_success": {
@@ -4597,36 +4174,19 @@
       }
     },
     "discovery:c9aa84358bbbbcacc259": {
-      "candidate_signature": "65c72b56ce882b0d5d284a3e3c6d87890d7b090b7d42e907c0ed65e3d39caba0",
+      "candidate_signature": "269b9061ca1addc5e4bec91c010d5aff98b4709f3b8d10fa50d790d710f60f41",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:ca10045e0802a05a5298": {
-      "candidate_signature": "d12157ff1c5f5a11acbb3572110f20824554396ab485e06bf3b7a7b0f4e68441",
+      "candidate_signature": "158c2772779ca8c6f4e8273f1b3ce6e22d2e96efd13a9846e9282497a2159b6d",
       "latest": {
-        "status": "confirmed_core",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://xn--80acghh.xn--p1ai/cities.json",
-        "facts": {
-          "name": "ЗаБег.РФ · Великий Новгород",
-          "dates": [
-            "2027-05-22",
-            "2027-05-22"
-          ],
-          "place": "Великий Новгород",
-          "organizer": "Лига Героев",
-          "distances_km": [],
-          "regulation_links": [
-            "https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx"
-          ]
-        },
-        "sha256": "2d35321ec2f1442ee887a9cfba6329cb6baf6139d1d46a96f610c9c0f9d0d73b",
-        "facts_sha256": "98be99fa3e589fd40170a4c1b0a580e7704039f69ee6d15de8c87296db7f200f",
-        "candidate_signature": "d12157ff1c5f5a11acbb3572110f20824554396ab485e06bf3b7a7b0f4e68441",
-        "candidate_date": "2027-05-22"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       },
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00",
       "last_success": {
@@ -4653,20 +4213,21 @@
       }
     },
     "discovery:6a6222367680e157e62c": {
-      "candidate_signature": "c2edd49aeaac91082f23782d9037b7d398014f764b8b9fe3f54c919ea8445300",
+      "candidate_signature": "a577050230c54d20d58bf1c9a8552f30ce97cb3d5f80b8d6bab77706f5b86754",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:a7d5aba6fed31e232a23": {
-      "candidate_signature": "a5ac240c0f3578c99ebf90c4ba55ab717b877684d32ccf5ac6c7bfaf43ba5ff2",
-      "last_attempt_at": "2026-12-20T11:54:44.426768+00:00",
+      "candidate_signature": "00e96a58129f579faf9ba45150ca5b1c90e61b0da3d3ba64855191ca8acafaed",
+      "last_attempt_at": "2026-12-20T19:12:02.351926+00:00",
       "latest": {
-        "status": "deferred",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "reason": "Достигнут лимит запросов за прогон"
+        "status": "needs_review",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "url": "https://myrace.info/events/2292",
+        "reason": "'myrace'"
       }
     },
     "discovery:b1e6badef4bdfade9892": {
@@ -6161,13 +5722,12 @@
       }
     },
     "discovery:97d69bfc6f1db78b54b7": {
-      "candidate_signature": "8e8ffac75348068f3dc44f3206bb98db528f0d36a102149aa5a6c7afc4bd2cc3",
+      "candidate_signature": "d18cb2ab453a728efbed18f0d4f7756564351c630977c443c5ff5317b159b380",
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00",
       "latest": {
-        "status": "needs_review",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://myrace.info/events/2296",
-        "reason": "'myrace'"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       }
     },
     "discovery:c181e7973f9d32249dd0": {
@@ -6202,12 +5762,13 @@
       }
     },
     "discovery:c11565db9e8ad7eafe0a": {
-      "candidate_signature": "a0af17343266dd0abb16345c8c0583e04c6651b58a3a7821a79c26ce967a5833",
-      "last_attempt_at": "2026-12-20T11:54:44.426768+00:00",
+      "candidate_signature": "219d94451ec42b20241c30866b703bb60545c5c071afd8a6906a9a4bd5d46cea",
+      "last_attempt_at": "2026-12-20T19:12:02.351926+00:00",
       "latest": {
-        "status": "deferred",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "reason": "Достигнут лимит запросов за прогон"
+        "status": "needs_review",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=6032027",
+        "reason": "RussiaRunning event is not explicitly running"
       }
     },
     "discovery:c95ee4b45b24312ea41b": {
@@ -6356,37 +5917,39 @@
       }
     },
     "discovery:0cc1b9e9e5ffd028d9cc": {
-      "candidate_signature": "12477b01e6a562f8178e139effca0a5917b4ae6ad5bc56fc3aaef49da11ac678",
+      "candidate_signature": "c717b6224519c2f0f8f3e7dedeb1093c14558b72aa0cb7917701a1c963395f5d",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:2cd1b46a15365a6b51ef": {
-      "candidate_signature": "ddc47bee03e3ba9f9ac1d6fa2dbe8449a37cbc693e8ee79a32db5f21cad6fe6c",
+      "candidate_signature": "c9b54625d229109dc208952432fdb3350f2428e47f937afa0a233f30e904d218",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:46145639957ef8baa7f7": {
-      "candidate_signature": "c05939272a6773ddcd115a4d21727541f1825f9dedaeeddfb50f57400387594a",
-      "last_attempt_at": "2026-12-20T11:54:44.426768+00:00",
+      "candidate_signature": "18e47082579121760638705fb3d5a9c4d41201c8b1ba990c7191f44188e893b4",
+      "last_attempt_at": "2026-12-20T19:12:02.351926+00:00",
       "latest": {
-        "status": "deferred",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "reason": "Достигнут лимит запросов за прогон"
+        "status": "needs_review",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "url": "https://myrace.info/events/1460",
+        "reason": "'myrace'"
       }
     },
     "discovery:7d706c3b4eaf660aa303": {
-      "candidate_signature": "eed0d15006e4f767dfb2a6ca5d25a0434db8e2a1a2924407aadaee40327d803a",
-      "last_attempt_at": "2026-12-20T11:54:44.426768+00:00",
+      "candidate_signature": "0407240ba6fad7e342737be33a1db9f2d9c37d4aff88dbd580595576c2beb83d",
+      "last_attempt_at": "2026-12-20T19:12:02.351926+00:00",
       "latest": {
-        "status": "deferred",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "reason": "Достигнут лимит запросов за прогон"
+        "status": "needs_review",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "url": "https://myrace.info/events/2265",
+        "reason": "'myrace'"
       }
     },
     "discovery:5b79f3f3c2dab8feb584": {
@@ -6400,18 +5963,18 @@
       }
     },
     "discovery:2bcca81583f9308e0009": {
-      "candidate_signature": "1b461a2789595a21dc63d037b35509ec693b8cfa8de57bd4fd0f06d545a7e561",
+      "candidate_signature": "1994edb5613ef04748e76220011a226c17a131073e1b621dd623b3d6fa0b62d2",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:ed577e2c9d3884e3ea4b": {
-      "candidate_signature": "63f5f346157c676f4d1c0363a27dd3e8227aa03ac9f1a7c0d11d05a8da0e5b34",
+      "candidate_signature": "e9f87048cac1fdf215e65b64ee1fe2e860cec8a5eaf8841920477ed5b4ef019a",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -6460,26 +6023,26 @@
       }
     },
     "discovery:7a6fb87f41929884d4e5": {
-      "candidate_signature": "25c0a1110a824b4c13b65e92a8efe9e5e0e65d027aec56043f4024471aa10e29",
+      "candidate_signature": "a336ac44a48d4405e7765c5b4f61ae01cf42a26c3bbd511ef29ddb85295a1f77",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:01c0e68b64e9f5b32533": {
-      "candidate_signature": "3b1b111c1d16959673ab45064b435f08853e1c3453d7cec0138fb362ee96ff94",
+      "candidate_signature": "3e6074fa304554a42724e58b5508cc08af3190f3f5a29e506d07ea5c4b0715d1",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:f4ccef714437056b85d1": {
-      "candidate_signature": "dc3ec382dcc96478d4dad2cde4db5dafa226ef3a2e40f469879dd1300a7915d4",
+      "candidate_signature": "bd4473353ff5e2f8b45e1dbd55eb5033c12241116ab6dfa96a5a20383f5f7376",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
@@ -6492,12 +6055,13 @@
       }
     },
     "discovery:acf2e3aab365b109d038": {
-      "candidate_signature": "d2bd533bf7ff7a96bd163f6548c9a1b78db55b4521d860a107e7d492be6954d1",
-      "last_attempt_at": "2026-12-20T11:54:44.426768+00:00",
+      "candidate_signature": "733aaba90f978567d79a7b201fdc0ada02f5cf76f14b22090df63d0637677587",
+      "last_attempt_at": "2026-12-20T19:12:02.351926+00:00",
       "latest": {
-        "status": "deferred",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "reason": "Достигнут лимит запросов за прогон"
+        "status": "unavailable",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VecherniyzabegIVANKUPALATsvetokpaporotnika",
+        "reason": "ValueError"
       }
     },
     "discovery:7661bd26add8bd0f06a7": {
@@ -6752,12 +6316,13 @@
       }
     },
     "discovery:f87f7235c0878fb6785a": {
-      "candidate_signature": "117543724dd70464e6c9a67545ca9287695ea3d73b5f81a9a203cb1d150f172b",
-      "last_attempt_at": "2026-12-20T11:54:44.426768+00:00",
+      "candidate_signature": "06756edddeaeac376396459eaa4e6651e209324410594276e0ac758cfa7ec37a",
+      "last_attempt_at": "2026-12-20T19:12:02.351926+00:00",
       "latest": {
-        "status": "deferred",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "reason": "Достигнут лимит запросов за прогон"
+        "status": "needs_review",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "url": "https://myrace.info/events/2309",
+        "reason": "'myrace'"
       }
     },
     "discovery:493ba9be6ad222f25dd3": {
@@ -6769,37 +6334,20 @@
       }
     },
     "discovery:c96064fbcf2d2a948b22": {
-      "candidate_signature": "2986bd23e81fac795a41bd38288a2b2e1bea28fc6ddef8e493dfac25a6905e25",
+      "candidate_signature": "e96da6cadaef8c892b05065fe985b442017e655aa66c7aba08e88a4156d8bd64",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:5fae57263145e7227b42": {
-      "candidate_signature": "34d1b1d909b01ff6c7c92ad3c368216fa73f2ec9222b169d2cdacf017fd3a157",
+      "candidate_signature": "ed4f98354bb1b29e7fe39db0c3f04eafee221370f55d3ef0cc48fa54aabf7bc1",
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00",
       "latest": {
-        "status": "confirmed_core",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://xn--80acghh.xn--p1ai/cities.json",
-        "facts": {
-          "name": "ЗаБег.РФ · Оренбург",
-          "dates": [
-            "2027-05-22",
-            "2027-05-22"
-          ],
-          "place": "Оренбург",
-          "organizer": "Лига Героев",
-          "distances_km": [],
-          "regulation_links": [
-            "https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx"
-          ]
-        },
-        "sha256": "2d35321ec2f1442ee887a9cfba6329cb6baf6139d1d46a96f610c9c0f9d0d73b",
-        "facts_sha256": "0ea6ded8446fde2910b9f10c35629f73995d7cc4cdfd8ca3a36f9dd696135362",
-        "candidate_signature": "34d1b1d909b01ff6c7c92ad3c368216fa73f2ec9222b169d2cdacf017fd3a157",
-        "candidate_date": "2027-05-22"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       },
       "last_success": {
         "status": "confirmed_core",
@@ -6825,29 +6373,12 @@
       }
     },
     "discovery:69bd3c87c2efcf3f0180": {
-      "candidate_signature": "5d254c20e07b0880286e7c6330e3793535f2f36d397e22fc5e6036076e557a43",
+      "candidate_signature": "55f1553e168a3fbe4c2fdde872eb814b1da51b35c892e9e61615ee8eb47cf2da",
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00",
       "latest": {
-        "status": "confirmed_core",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://xn--80acghh.xn--p1ai/cities.json",
-        "facts": {
-          "name": "ЗаБег.РФ · Липецк",
-          "dates": [
-            "2027-05-22",
-            "2027-05-22"
-          ],
-          "place": "Липецк",
-          "organizer": "Лига Героев",
-          "distances_km": [],
-          "regulation_links": [
-            "https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx"
-          ]
-        },
-        "sha256": "2d35321ec2f1442ee887a9cfba6329cb6baf6139d1d46a96f610c9c0f9d0d73b",
-        "facts_sha256": "d812ed7eb351da39a2245bfa1b4fb65fba420260368d61d42b46f48e964f643c",
-        "candidate_signature": "5d254c20e07b0880286e7c6330e3793535f2f36d397e22fc5e6036076e557a43",
-        "candidate_date": "2027-05-22"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       },
       "last_success": {
         "status": "confirmed_core",
@@ -6873,29 +6404,12 @@
       }
     },
     "discovery:dc629eb8ee98b425c107": {
-      "candidate_signature": "87659cfbb7bf22dda4f4dbbe0abc86621c1e565ed3055387096a35025d14c1d0",
+      "candidate_signature": "c32c07f5962898dfc455015bac7e7180da4981704c47f3e8b3821219f4d1b118",
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00",
       "latest": {
-        "status": "confirmed_core",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://xn--80acghh.xn--p1ai/cities.json",
-        "facts": {
-          "name": "ЗаБег.РФ · Петрозаводск",
-          "dates": [
-            "2027-05-22",
-            "2027-05-22"
-          ],
-          "place": "Петрозаводск",
-          "organizer": "Лига Героев",
-          "distances_km": [],
-          "regulation_links": [
-            "https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx"
-          ]
-        },
-        "sha256": "2d35321ec2f1442ee887a9cfba6329cb6baf6139d1d46a96f610c9c0f9d0d73b",
-        "facts_sha256": "b3c3a1bc94749dae6c37a6356ea11b4870442933bdbafb65ef353e2430a7e81d",
-        "candidate_signature": "87659cfbb7bf22dda4f4dbbe0abc86621c1e565ed3055387096a35025d14c1d0",
-        "candidate_date": "2027-05-22"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       },
       "last_success": {
         "status": "confirmed_core",
@@ -6921,29 +6435,12 @@
       }
     },
     "discovery:eaaed820291124d8a55b": {
-      "candidate_signature": "a8a403957c95914afe53035605daa6929279a2b36c01e97a466ed197c048896e",
+      "candidate_signature": "9c3244ed9d7be97eb238e226f6649ee2d1e60b834a6af3ee079fdf620d82bb2a",
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00",
       "latest": {
-        "status": "confirmed_core",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://xn--80acghh.xn--p1ai/cities.json",
-        "facts": {
-          "name": "ЗаБег.РФ · Волгоград",
-          "dates": [
-            "2027-05-22",
-            "2027-05-22"
-          ],
-          "place": "Волгоград",
-          "organizer": "Лига Героев",
-          "distances_km": [],
-          "regulation_links": [
-            "https://xn--80acghh.xn--p1ai/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx"
-          ]
-        },
-        "sha256": "2d35321ec2f1442ee887a9cfba6329cb6baf6139d1d46a96f610c9c0f9d0d73b",
-        "facts_sha256": "7f5469c3cbc9ad929fd9bd69b5ee7a12e1c03e1fb750b9a6cae20caca48295d8",
-        "candidate_signature": "a8a403957c95914afe53035605daa6929279a2b36c01e97a466ed197c048896e",
-        "candidate_date": "2027-05-22"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       },
       "last_success": {
         "status": "confirmed_core",
@@ -6969,39 +6466,37 @@
       }
     },
     "discovery:a16460a13d5a929cb647": {
-      "candidate_signature": "501e777790f95715c3c1c265f6313c9cfb50b76f32723e8d157c67f32516ecf0",
+      "candidate_signature": "8a32e1c1761bab3228df7be5b70200f2cf3cbac21fd9c4fb65ac96f3a21f49aa",
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00",
       "latest": {
-        "status": "needs_review",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://myrace.info/events/2302",
-        "reason": "'myrace'"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       }
     },
     "discovery:22278deacfe6c52050bd": {
-      "candidate_signature": "f6d51a4c28b795c860b3ac142bb21b4fb9bb13c21e82d1a9212dc2f1b4adc076",
+      "candidate_signature": "78b264831ef1c9f13fc9b27161ca2dce71905e0d0037997068d3316e3b84b5d0",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:813d9d25c7035d4f09e9": {
-      "candidate_signature": "47012bcc55f411bc8d9836cd1a6b9abffcf23c1278df1167c624bb82fdc5dd70",
+      "candidate_signature": "6d05576caa5447113b0fed305a6c7b9a404f36b5d62696fe0d7cc2d0bf39798b",
       "latest": {
         "status": "needs_adapter",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
         "reason": "Нет проверенного адаптера первоисточника"
       }
     },
     "discovery:2a4cf6f33de250d086a9": {
-      "candidate_signature": "ff40ef09a0f5d20fe02ae8cc6942fffdd839966dbaf57a331b3427696124df3f",
+      "candidate_signature": "3d020d384c67b4bc9897be51a36f0d323528fceae8fdd3593625905e3f6b9246",
       "last_attempt_at": "2026-12-20T15:30:50.055014+00:00",
       "latest": {
-        "status": "needs_review",
-        "checked_at": "2026-12-20T15:30:50.055014+00:00",
-        "url": "https://myrace.info/events/2313",
-        "reason": "'myrace'"
+        "status": "deferred",
+        "checked_at": "2026-12-20T19:12:02.351926+00:00",
+        "reason": "Достигнут лимит запросов за прогон"
       }
     }
   }
