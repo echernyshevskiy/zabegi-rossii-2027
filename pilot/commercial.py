@@ -184,18 +184,31 @@ def parse_rr_api(data,baseline,*,event,companion,now=None):
     def amount(value):
         if type(value) not in (float,int) or not 0<=value<=100_000_000 or not float(value).is_integer():raise ValueError('Unsupported ruble amount')
         return int(value)
+    bindings = event.get('price_bindings', {})
     for record in inventories[0]['observed']:
         if record.get('mapping_changed') or record.get('exclude_from_catalogue') or record.get('km') is None:continue
-        row=by_code.get(record['code'])
-        if row is None or KITS.search(row['name']) or row.get('isVirtualRace') is True or row.get('disableRegistration') is True:continue
+        # Inventory groups shirt variants into one course. A reviewed binding
+        # names the exact basic ticket whose price represents that course.
+        matches = [v['code'] for v in record.get('variants', ()) if v['code'] in bindings]
+        if len(matches) > 1:
+            continue
+        code = matches[0] if matches else record['code']
+        rule = bindings.get(code)
+        row = by_code.get(code)
+        if row is None or row.get('isVirtualRace') is True or row.get('disableRegistration') is True:continue
+        if rule:
+            if row['id'] != code or row['name'] != rule['ticket'] or row['distance'] != rule['km']:
+                continue
+        elif KITS.search(row['name']):
+            continue
         price=by_id.get(row['id'])
         if price is None:continue
-        ids = bound_ids[record['code']]
+        ids = bound_ids[code] | ({rule['id']} if rule else set())
         if len(ids) > 1 or (ids and record.get('catalog_id') not in (None, *ids)):
             continue
         slot=course(record['name'],record['km'],baseline,
                     sid=record.get('catalog_id') or next(iter(ids),None))
-        if slot is None:continue
+        if slot is None or (rule and slot.get('name') != rule['name']):continue
         if re.search(r'командн|эстафет|\bteam\b|\brelay\b',row['name'],re.I) and not is_relay_course(slot):continue
         # Personal discounts, user-dependent and arbitrary cart rules are not an anonymous public tariff.
         if price.get('PriceRuleType') not in (0,1,4,5):continue
