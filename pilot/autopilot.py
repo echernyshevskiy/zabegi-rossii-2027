@@ -114,7 +114,11 @@ def normalize(report,races,registry,documents=None,*,include_confirmed=False):
             if field not in FIELDS-{'course_addition','source_notes'}:continue
             sid,slot=bind(f,race,result)
             from pilot.scope_policy import field_out_of_scope
-            if field_out_of_scope(field,slot):continue
+            if field_out_of_scope(field,slot):
+                # Детское время не сверяется с площадками; исключение — положение,
+                # сверенное человеком: тот же файл и свежая ссылка на него.
+                from pilot.document_facts import reviewed
+                if not (field=='slot_start' and auxiliary and reviewed(result,registry,race)):continue
             if field in {'registration','date_range','cancellation'}:sid=None
             key=json.dumps([race['id'],field,sid]) if sid is not None or field in {'registration','date_range','cancellation'} else json.dumps([race['id'],field,'unbound',f.get('slot_km'),f.get('subject')])
             old=(slot.get({'price_rub':'price','price_until':'priceUntil','time_limit_min':'limit'}.get(field,'')) if slot else f.get('baseline'))

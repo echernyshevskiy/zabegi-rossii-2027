@@ -63,6 +63,32 @@ class ReviewedRegulationTimes(TestCase):
                 spoil()
                 self.assertEqual(self.starts()[1], {})
 
+    def make_kids(self, sid):
+        next(s for s in self.b[self.name]['slots'] if s['id'] == sid)['audience'] = 'kids'
+
+    def test_reviewed_regulation_confirms_a_children_start(self):
+        self.make_kids(3)
+        report, starts = self.starts()
+        self.assertEqual(starts, TIMES)
+        row = dict(race_id=10, slot_id=3, field='slot_start', old='2027-04-03 08:30', new=TIMES[3])
+        self.assertEqual(validate(report, [row], self.b)[0], [])
+        self.assertEqual(len(validate(report, [dict(row, new='2027-04-03 11:00')], self.b)[0]), 1)
+
+    def test_platform_never_supplies_a_children_start(self):
+        self.make_kids(3)
+        # Отдельное время билета взрослую дистанцию меняет, детскую — нет.
+        for field in self.platform['fields'][2:]:
+            field['observed'] = field['observed'][:10] + ' 11:30'
+        starts = self.starts()[1]
+        self.assertEqual(starts[3], TIMES[3])
+        self.assertEqual(starts[4], '2027-04-03 11:30')
+        for spoil in (dict(document_edition='0'*64, sha256='0'*64), dict(regulation_current=False), dict(error='timeout')):
+            with self.subTest(spoil=spoil):
+                original = deepcopy(self.document)
+                self.document.update(spoil)
+                self.assertNotIn(3, self.starts()[1])
+                self.document = original
+
     def test_new_separate_platform_time_still_wins(self):
         self.platform['fields'][2]['observed'] = '2027-04-04 11:30'
         self.assertEqual(self.starts()[1][1], '2027-04-04 11:30')
