@@ -205,7 +205,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:01.350352+00:00",
-      "last_seen": "2026-12-20T06:15:35.112999+00:00",
+      "last_seen": "2026-12-20T11:49:42.132201+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -468,7 +468,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:00.172746+00:00",
-      "last_seen": "2026-12-20T06:15:34.229688+00:00",
+      "last_seen": "2026-12-20T11:49:41.186186+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -692,7 +692,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:03.410586+00:00",
-      "last_seen": "2026-12-20T06:16:39.113463+00:00",
+      "last_seen": "2026-12-20T11:51:14.825972+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -848,7 +848,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:03.283242+00:00",
-      "last_seen": "2026-12-20T06:15:36.409700+00:00",
+      "last_seen": "2026-12-20T11:49:45.920076+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -1075,7 +1075,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:05.176255+00:00",
-      "last_seen": "2026-12-20T06:15:38.126639+00:00",
+      "last_seen": "2026-12-20T11:49:50.195691+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -1468,7 +1468,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:05.253463+00:00",
-      "last_seen": "2026-12-20T06:15:39.913644+00:00",
+      "last_seen": "2026-12-20T11:49:50.243688+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -1964,7 +1964,7 @@
           "relay": false,
           "audience": "unknown",
           "catalog_id": null,
-          "mapping_changed": true,
+          "mapping_changed": false,
           "variants": [
             {
               "code": "10km_elite",
@@ -1975,7 +1975,30 @@
             "10km_elite": true
           },
           "regulation_code": "a114b0d3-5523-427d-a83b-423fadede7e1",
-          "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
+          "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7",
+          "reviewed_original": {
+            "name": "10 км Элита",
+            "km": 10,
+            "raw_km": 10,
+            "date": "2027-04-02",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "10km_elite",
+                "name": "10 км Элита"
+              }
+            ]
+          },
+          "exclude_from_catalogue": true,
+          "reviewed_conditions": {
+            "registration_disabled": {
+              "10km_elite": true
+            },
+            "regulation_code": "a114b0d3-5523-427d-a83b-423fadede7e1",
+            "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
+          },
+          "review_url": "https://reg.russiarunning.com/file/a114b0d3-5523-427d-a83b-423fadede7e1/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download"
         },
         {
           "code": "21_km_f",
@@ -2013,7 +2036,7 @@
           "relay": false,
           "audience": "unknown",
           "catalog_id": null,
-          "mapping_changed": true,
+          "mapping_changed": false,
           "variants": [
             {
               "code": "2300m",
@@ -2029,7 +2052,35 @@
             "2_km_f": true
           },
           "regulation_code": "a114b0d3-5523-427d-a83b-423fadede7e1",
-          "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
+          "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7",
+          "reviewed_original": {
+            "name": "2.3 км",
+            "km": 2.3,
+            "raw_km": 2.3,
+            "date": "2027-04-03",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "2300m",
+                "name": " 2.3 км с футболкой"
+              },
+              {
+                "code": "2_km_f",
+                "name": "2.3 км"
+              }
+            ]
+          },
+          "exclude_from_catalogue": true,
+          "reviewed_conditions": {
+            "registration_disabled": {
+              "2300m": true,
+              "2_km_f": true
+            },
+            "regulation_code": "a114b0d3-5523-427d-a83b-423fadede7e1",
+            "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
+          },
+          "review_url": "https://reg.russiarunning.com/file/a114b0d3-5523-427d-a83b-423fadede7e1/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download"
         },
         {
           "code": "42_km",
@@ -2129,7 +2180,7 @@
               }
             ]
           },
-          "review_url": "https://reg.russiarunning.com/file/093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download"
+          "review_url": "https://reg.russiarunning.com/file/a114b0d3-5523-427d-a83b-423fadede7e1/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download"
         },
         {
           "code": "mile_f",
@@ -2140,7 +2191,7 @@
           "relay": false,
           "audience": "kids",
           "catalog_id": 6,
-          "mapping_changed": true,
+          "mapping_changed": false,
           "variants": [
             {
               "code": "kids_mile",
@@ -2156,88 +2207,58 @@
             "mile_f": false
           },
           "regulation_code": "a114b0d3-5523-427d-a83b-423fadede7e1",
-          "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
-        }
-      ],
-      "changes": {
-        "changed": [
-          {
-            "code": "10km_elite",
-            "name": "10 км Элита",
-            "fields": {
-              "mapping_changed": {
-                "before": false,
-                "after": true
-              }
-            }
-          },
-          {
-            "code": "2_km_f",
-            "name": "2.3 км",
-            "fields": {
-              "mapping_changed": {
-                "before": false,
-                "after": true
-              }
-            }
-          }
-        ],
-        "catalogue_gaps": {
-          "unlisted_courses": [
-            {
-              "code": "10km_elite",
-              "name": "10 км Элита",
-              "km": 10,
-              "raw_km": 10,
-              "date": "2027-04-02",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": true,
-              "variants": [
-                {
-                  "code": "10km_elite",
-                  "name": "10 км Элита"
-                }
-              ],
-              "registration_disabled": {
-                "10km_elite": true
+          "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7",
+          "reviewed_original": {
+            "name": "Детская миля",
+            "km": 1.2,
+            "raw_km": 1.2,
+            "date": "2027-04-03",
+            "relay": false,
+            "audience": "kids",
+            "variants": [
+              {
+                "code": "kids_mile",
+                "name": " Детская миля с футболкой"
               },
-              "regulation_code": "a114b0d3-5523-427d-a83b-423fadede7e1",
-              "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
+              {
+                "code": "mile_f",
+                "name": "Детская миля"
+              }
+            ]
+          },
+          "catalogue_group": [
+            {
+              "id": 6,
+              "km": 1.2,
+              "name": "Детская миля · 11–14 лет",
+              "date": "2027-04-03",
+              "audience": "kids"
             },
             {
-              "code": "2_km_f",
-              "name": "2.3 км",
-              "km": 2.3,
-              "raw_km": 2.3,
+              "id": 7,
+              "km": 0.8,
+              "name": "Детская миля · 7–10 лет",
               "date": "2027-04-03",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": true,
-              "variants": [
-                {
-                  "code": "2300m",
-                  "name": " 2.3 км с футболкой"
-                },
-                {
-                  "code": "2_km_f",
-                  "name": "2.3 км"
-                }
-              ],
-              "registration_disabled": {
-                "2300m": true,
-                "2_km_f": true
-              },
-              "regulation_code": "a114b0d3-5523-427d-a83b-423fadede7e1",
-              "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
+              "audience": "kids"
+            },
+            {
+              "id": 8,
+              "km": 0.4,
+              "name": "Детская миля · 0–6 лет",
+              "date": "2027-04-03",
+              "audience": "kids"
             }
-          ]
+          ],
+          "reviewed_conditions": {
+            "regulation_code": "a114b0d3-5523-427d-a83b-423fadede7e1",
+            "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
+          },
+          "review_url": "https://reg.russiarunning.com/file/a114b0d3-5523-427d-a83b-423fadede7e1/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download"
         }
-      },
+      ],
+      "changes": {},
       "first_seen": "2026-12-11T13:32:04.090149+00:00",
-      "last_seen": "2026-12-20T06:16:39.418281+00:00",
+      "last_seen": "2026-12-20T11:51:15.327445+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -2907,7 +2928,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:06.294279+00:00",
-      "last_seen": "2026-12-20T06:15:39.920543+00:00",
+      "last_seen": "2026-12-20T11:49:50.961153+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -3189,7 +3210,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:07.281852+00:00",
-      "last_seen": "2026-12-20T06:15:39.902676+00:00",
+      "last_seen": "2026-12-20T11:49:51.922097+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -3419,7 +3440,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:07.124975+00:00",
-      "last_seen": "2026-12-20T06:15:40.885852+00:00",
+      "last_seen": "2026-12-20T11:49:52.416447+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -3678,7 +3699,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:08.349571+00:00",
-      "last_seen": "2026-12-20T06:15:40.991661+00:00",
+      "last_seen": "2026-12-20T11:49:52.525050+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -3939,7 +3960,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:09.229974+00:00",
-      "last_seen": "2026-12-20T06:15:41.392851+00:00",
+      "last_seen": "2026-12-20T11:49:54.008190+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -4200,7 +4221,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:09.215903+00:00",
-      "last_seen": "2026-12-20T06:15:42.531496+00:00",
+      "last_seen": "2026-12-20T11:49:54.534403+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -4803,7 +4824,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:09.928431+00:00",
-      "last_seen": "2026-12-20T06:15:42.453884+00:00",
+      "last_seen": "2026-12-20T11:49:54.358879+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -5264,7 +5285,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:10.959977+00:00",
-      "last_seen": "2026-12-20T06:15:42.525406+00:00",
+      "last_seen": "2026-12-20T11:49:56.128196+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -5542,7 +5563,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:10.948694+00:00",
-      "last_seen": "2026-12-20T06:15:43.540835+00:00",
+      "last_seen": "2026-12-20T11:49:56.164461+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -5865,7 +5886,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:11.904533+00:00",
-      "last_seen": "2026-12-20T06:15:43.805610+00:00",
+      "last_seen": "2026-12-20T11:49:56.181364+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -6157,7 +6178,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:12.752567+00:00",
-      "last_seen": "2026-12-20T06:15:43.771221+00:00",
+      "last_seen": "2026-12-20T11:49:58.073239+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -6374,7 +6395,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:12.767707+00:00",
-      "last_seen": "2026-12-20T06:15:44.887132+00:00",
+      "last_seen": "2026-12-20T11:49:58.053417+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -6604,7 +6625,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:13.199368+00:00",
-      "last_seen": "2026-12-20T06:15:44.787730+00:00",
+      "last_seen": "2026-12-20T11:49:57.940061+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -6863,7 +6884,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:14.843200+00:00",
-      "last_seen": "2026-12-20T06:15:44.878821+00:00",
+      "last_seen": "2026-12-20T11:50:00.054243+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -7124,7 +7145,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:14.873936+00:00",
-      "last_seen": "2026-12-20T06:15:46.197428+00:00",
+      "last_seen": "2026-12-20T11:50:00.074668+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -7556,7 +7577,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:14.928474+00:00",
-      "last_seen": "2026-12-20T06:15:46.274848+00:00",
+      "last_seen": "2026-12-20T11:50:00.178475+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -7911,7 +7932,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:16.478373+00:00",
-      "last_seen": "2026-12-20T06:15:46.221622+00:00",
+      "last_seen": "2026-12-20T11:50:02.252891+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -8140,7 +8161,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:16.317144+00:00",
-      "last_seen": "2026-12-20T06:15:47.174248+00:00",
+      "last_seen": "2026-12-20T11:50:02.158266+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -8370,7 +8391,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:16.462242+00:00",
-      "last_seen": "2026-12-20T06:15:47.677483+00:00",
+      "last_seen": "2026-12-20T11:50:02.235784+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -8730,7 +8751,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:18.023158+00:00",
-      "last_seen": "2026-12-20T06:15:47.765691+00:00",
+      "last_seen": "2026-12-20T11:50:04.100951+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -9082,7 +9103,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:18.024002+00:00",
-      "last_seen": "2026-12-20T06:15:48.341942+00:00",
+      "last_seen": "2026-12-20T11:50:04.062319+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -9272,7 +9293,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:18.016245+00:00",
-      "last_seen": "2026-12-20T06:15:48.984470+00:00",
+      "last_seen": "2026-12-20T11:50:04.060272+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -9455,7 +9476,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:19.386779+00:00",
-      "last_seen": "2026-12-20T06:15:49.000732+00:00",
+      "last_seen": "2026-12-20T11:50:05.918167+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -9847,7 +9868,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:04.707578+00:00",
-      "last_seen": "2026-12-20T06:16:39.520097+00:00",
+      "last_seen": "2026-12-20T11:51:15.347433+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -10128,7 +10149,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:04.664352+00:00",
-      "last_seen": "2026-12-20T06:16:39.917939+00:00",
+      "last_seen": "2026-12-20T11:51:16.355258+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -10262,7 +10283,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:19.169736+00:00",
-      "last_seen": "2026-12-20T06:15:49.299515+00:00",
+      "last_seen": "2026-12-20T11:50:05.761460+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -10560,7 +10581,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:05.422400+00:00",
-      "last_seen": "2026-12-20T06:16:40.060894+00:00",
+      "last_seen": "2026-12-20T11:51:17.243615+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -10745,7 +10766,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:19.288774+00:00",
-      "last_seen": "2026-12-20T06:15:49.896024+00:00",
+      "last_seen": "2026-12-20T11:50:05.735321+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -11043,7 +11064,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:05.986318+00:00",
-      "last_seen": "2026-12-20T06:16:40.357944+00:00",
+      "last_seen": "2026-12-20T11:51:17.267971+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -11472,7 +11493,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:05.856361+00:00",
-      "last_seen": "2026-12-20T06:16:40.388440+00:00",
+      "last_seen": "2026-12-20T11:51:17.961100+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -11736,7 +11757,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:06.600947+00:00",
-      "last_seen": "2026-12-20T06:16:40.769616+00:00",
+      "last_seen": "2026-12-20T11:51:18.172448+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -12024,7 +12045,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:07.176602+00:00",
-      "last_seen": "2026-12-20T06:15:49.988802+00:00",
+      "last_seen": "2026-12-20T11:50:07.625820+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -12332,7 +12353,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:07.903770+00:00",
-      "last_seen": "2026-12-20T06:16:41.450690+00:00",
+      "last_seen": "2026-12-20T11:51:19.517961+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -12871,7 +12892,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:08.120815+00:00",
-      "last_seen": "2026-12-20T06:16:41.553702+00:00",
+      "last_seen": "2026-12-20T11:51:19.237436+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -13245,7 +13266,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:08.356894+00:00",
-      "last_seen": "2026-12-20T06:15:50.301481+00:00",
+      "last_seen": "2026-12-20T11:50:07.485342+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -13462,7 +13483,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:09.071728+00:00",
-      "last_seen": "2026-12-20T06:16:41.272468+00:00",
+      "last_seen": "2026-12-20T11:51:19.577431+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -14090,7 +14111,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:09.429797+00:00",
-      "last_seen": "2026-12-20T06:16:41.725028+00:00",
+      "last_seen": "2026-12-20T11:51:19.723368+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -14779,7 +14800,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:09.674553+00:00",
-      "last_seen": "2026-12-20T06:16:42.246309+00:00",
+      "last_seen": "2026-12-20T11:51:20.863373+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -15265,7 +15286,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:21.066209+00:00",
-      "last_seen": "2026-12-20T06:15:51.170820+00:00",
+      "last_seen": "2026-12-20T11:50:09.386042+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -15714,7 +15735,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:21.066708+00:00",
-      "last_seen": "2026-12-20T06:15:51.825887+00:00",
+      "last_seen": "2026-12-20T11:50:09.351987+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -16131,7 +16152,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:22.142501+00:00",
-      "last_seen": "2026-12-20T06:15:51.857424+00:00",
+      "last_seen": "2026-12-20T11:50:09.322554+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -16564,7 +16585,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:22.211880+00:00",
-      "last_seen": "2026-12-20T06:15:52.292119+00:00",
+      "last_seen": "2026-12-20T11:50:09.296875+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -16917,7 +16938,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:10.910731+00:00",
-      "last_seen": "2026-12-20T06:16:42.683103+00:00",
+      "last_seen": "2026-12-20T11:51:21.810896+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -17350,7 +17371,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:10.979553+00:00",
-      "last_seen": "2026-12-20T06:16:42.622225+00:00",
+      "last_seen": "2026-12-20T11:51:21.805511+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -17815,7 +17836,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:22.176715+00:00",
-      "last_seen": "2026-12-20T06:15:52.672093+00:00",
+      "last_seen": "2026-12-20T11:50:10.373496+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -18328,7 +18349,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:23.475278+00:00",
-      "last_seen": "2026-12-20T06:15:52.694416+00:00",
+      "last_seen": "2026-12-20T11:50:10.563830+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -18937,7 +18958,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:11.307910+00:00",
-      "last_seen": "2026-12-20T06:16:43.097473+00:00",
+      "last_seen": "2026-12-20T11:51:21.868870+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -19578,7 +19599,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:23.505464+00:00",
-      "last_seen": "2026-12-20T06:15:52.895232+00:00",
+      "last_seen": "2026-12-20T11:50:10.520149+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -20123,7 +20144,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:11.923458+00:00",
-      "last_seen": "2026-12-20T06:16:43.357643+00:00",
+      "last_seen": "2026-12-20T11:51:22.979805+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -21196,7 +21217,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:11.967000+00:00",
-      "last_seen": "2026-12-20T06:16:43.506646+00:00",
+      "last_seen": "2026-12-20T11:51:22.920940+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -21885,7 +21906,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:12.603561+00:00",
-      "last_seen": "2026-12-20T06:16:43.412697+00:00",
+      "last_seen": "2026-12-20T11:51:22.896797+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -22526,7 +22547,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:23.548499+00:00",
-      "last_seen": "2026-12-20T06:15:53.533835+00:00",
+      "last_seen": "2026-12-20T11:50:10.375944+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -22991,7 +23012,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:13.130702+00:00",
-      "last_seen": "2026-12-20T06:16:43.773067+00:00",
+      "last_seen": "2026-12-20T11:51:22.840632+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -23232,7 +23253,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:13.095376+00:00",
-      "last_seen": "2026-12-20T06:16:44.104621+00:00",
+      "last_seen": "2026-12-20T11:51:23.871479+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -23505,7 +23526,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:24.775298+00:00",
-      "last_seen": "2026-12-20T06:15:53.493453+00:00",
+      "last_seen": "2026-12-20T11:50:11.498569+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -23810,7 +23831,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:24.758845+00:00",
-      "last_seen": "2026-12-20T06:15:53.782777+00:00",
+      "last_seen": "2026-12-20T11:50:11.577767+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -24115,7 +24136,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:24.777053+00:00",
-      "last_seen": "2026-12-20T06:15:54.298072+00:00",
+      "last_seen": "2026-12-20T11:50:11.487493+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -24420,7 +24441,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:25.764189+00:00",
-      "last_seen": "2026-12-20T06:15:54.275235+00:00",
+      "last_seen": "2026-12-20T11:50:11.481976+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -24725,7 +24746,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:25.780284+00:00",
-      "last_seen": "2026-12-20T06:15:54.666743+00:00",
+      "last_seen": "2026-12-20T11:50:12.780524+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -24998,7 +25019,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:13.848784+00:00",
-      "last_seen": "2026-12-20T06:16:44.191136+00:00",
+      "last_seen": "2026-12-20T11:51:23.983167+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -25123,22 +25144,6 @@
           ]
         },
         {
-          "code": "веселые муми-тролли - 4км",
-          "name": "Веселые Муми-тролли - 4км",
-          "km": null,
-          "raw_km": null,
-          "date": null,
-          "relay": false,
-          "audience": "unknown",
-          "catalog_id": null,
-          "variants": [
-            {
-              "code": "веселые муми-тролли - 4км",
-              "name": "Веселые Муми-тролли - 4км"
-            }
-          ]
-        },
-        {
           "code": "веселые муми-тролли - 500",
           "name": "Веселые Муми-тролли - 500",
           "km": null,
@@ -25199,6 +25204,22 @@
             {
               "code": "корица - 1.6 км",
               "name": "Корица - 1.6 км"
+            }
+          ]
+        },
+        {
+          "code": "тепло - 4км",
+          "name": "Тепло - 4км",
+          "km": null,
+          "raw_km": null,
+          "date": null,
+          "relay": false,
+          "audience": "unknown",
+          "catalog_id": null,
+          "variants": [
+            {
+              "code": "тепло - 4км",
+              "name": "Тепло - 4км"
             }
           ]
         }
@@ -25317,46 +25338,9 @@
           ]
         }
       ],
-      "changes": {
-        "added": [
-          {
-            "code": "тепло - 4км",
-            "name": "Тепло - 4км",
-            "km": null,
-            "raw_km": null,
-            "date": null,
-            "relay": false,
-            "audience": "unknown",
-            "catalog_id": null,
-            "variants": [
-              {
-                "code": "тепло - 4км",
-                "name": "Тепло - 4км"
-              }
-            ]
-          }
-        ],
-        "removed": [
-          {
-            "code": "веселые муми-тролли - 4км",
-            "name": "Веселые Муми-тролли - 4км",
-            "km": null,
-            "raw_km": null,
-            "date": null,
-            "relay": false,
-            "audience": "unknown",
-            "catalog_id": null,
-            "variants": [
-              {
-                "code": "веселые муми-тролли - 4км",
-                "name": "Веселые Муми-тролли - 4км"
-              }
-            ]
-          }
-        ]
-      },
+      "changes": {},
       "first_seen": "2026-12-11T13:32:14.459859+00:00",
-      "last_seen": "2026-12-20T06:16:44.167777+00:00",
+      "last_seen": "2026-12-20T11:51:24.029932+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -25471,7 +25455,9 @@
             }
           ]
         }
-      ]
+      ],
+      "dismissed_catalog": "a85a3b1891ae139d21b55652e167d46880cf3b0ecdad0c33054ce6d2bacf101e",
+      "dismissed_source": "b41f1d8af500266002a45018eca336a0b660f693ef7a91242ef7eeb03b76ca27"
     },
     "myrace-90": {
       "race_id": 90,
@@ -25677,7 +25663,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:14.460380+00:00",
-      "last_seen": "2026-12-20T06:16:44.607568+00:00",
+      "last_seen": "2026-12-20T11:51:23.960970+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -25822,7 +25808,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:14.914042+00:00",
-      "last_seen": "2026-12-20T06:16:44.927300+00:00",
+      "last_seen": "2026-12-20T11:51:25.029840+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -26207,7 +26193,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:15.470631+00:00",
-      "last_seen": "2026-12-20T06:16:44.898018+00:00",
+      "last_seen": "2026-12-20T11:51:25.110879+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -26688,7 +26674,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:15.571182+00:00",
-      "last_seen": "2026-12-20T06:16:44.924794+00:00",
+      "last_seen": "2026-12-20T11:51:25.032834+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -26881,7 +26867,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:14.945508+00:00",
-      "last_seen": "2026-12-20T06:16:44.646629+00:00",
+      "last_seen": "2026-12-20T11:51:24.094004+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -26994,7 +26980,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:16.708020+00:00",
-      "last_seen": "2026-12-20T06:16:45.506799+00:00",
+      "last_seen": "2026-12-20T11:51:26.073267+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -27147,7 +27133,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:16.623934+00:00",
-      "last_seen": "2026-12-20T06:16:45.726773+00:00",
+      "last_seen": "2026-12-20T11:51:26.092944+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -27340,7 +27326,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:16.093309+00:00",
-      "last_seen": "2026-12-20T06:16:45.065202+00:00",
+      "last_seen": "2026-12-20T11:51:25.183850+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -27517,7 +27503,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:17.665076+00:00",
-      "last_seen": "2026-12-20T06:16:46.254127+00:00",
+      "last_seen": "2026-12-20T11:51:26.189299+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -27614,7 +27600,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:16.738043+00:00",
-      "last_seen": "2026-12-20T06:16:45.539583+00:00",
+      "last_seen": "2026-12-20T11:51:26.173586+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -27871,7 +27857,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:18.278553+00:00",
-      "last_seen": "2026-12-20T06:16:46.384779+00:00",
+      "last_seen": "2026-12-20T11:51:27.310473+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -28032,7 +28018,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:18.692976+00:00",
-      "last_seen": "2026-12-20T06:16:46.325749+00:00",
+      "last_seen": "2026-12-20T11:51:27.214282+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -28289,7 +28275,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:18.732801+00:00",
-      "last_seen": "2026-12-20T06:16:46.834054+00:00",
+      "last_seen": "2026-12-20T11:51:27.340831+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -28738,7 +28724,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:19.374920+00:00",
-      "last_seen": "2026-12-20T06:16:46.874496+00:00",
+      "last_seen": "2026-12-20T11:51:28.318736+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -29095,7 +29081,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:28.181883+00:00",
-      "last_seen": "2026-12-20T06:15:55.658220+00:00",
+      "last_seen": "2026-12-20T11:50:13.420241+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -29352,7 +29338,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:20.618260+00:00",
-      "last_seen": "2026-12-20T06:16:47.573914+00:00",
+      "last_seen": "2026-12-20T11:51:28.863478+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -29534,7 +29520,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:28.829639+00:00",
-      "last_seen": "2026-12-20T06:15:56.892988+00:00",
+      "last_seen": "2026-12-20T11:50:14.428372+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -29716,7 +29702,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:29.582808+00:00",
-      "last_seen": "2026-12-20T06:15:56.799796+00:00",
+      "last_seen": "2026-12-20T11:50:14.812931+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -29943,7 +29929,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:20.665922+00:00",
-      "last_seen": "2026-12-20T06:16:47.778125+00:00",
+      "last_seen": "2026-12-20T11:51:29.408441+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -30215,7 +30201,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:30.275616+00:00",
-      "last_seen": "2026-12-20T06:15:58.030587+00:00",
+      "last_seen": "2026-12-20T11:50:16.067398+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -30412,7 +30398,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:22.103733+00:00",
-      "last_seen": "2026-12-20T06:16:47.737491+00:00",
+      "last_seen": "2026-12-20T11:51:29.669546+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -30654,7 +30640,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:22.291512+00:00",
-      "last_seen": "2026-12-20T06:16:48.703828+00:00",
+      "last_seen": "2026-12-20T11:51:30.631269+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -30881,7 +30867,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:22.132810+00:00",
-      "last_seen": "2026-12-20T06:16:48.828783+00:00",
+      "last_seen": "2026-12-20T11:51:30.452787+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -31048,7 +31034,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:31.070022+00:00",
-      "last_seen": "2026-12-20T06:15:57.877273+00:00",
+      "last_seen": "2026-12-20T11:50:16.138565+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -31280,7 +31266,7 @@
         }
       },
       "first_seen": "2026-12-11T13:32:23.810051+00:00",
-      "last_seen": "2026-12-20T06:16:49.015339+00:00",
+      "last_seen": "2026-12-20T11:51:31.070658+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -31402,7 +31388,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:30.928026+00:00",
-      "last_seen": "2026-12-20T06:15:58.481372+00:00",
+      "last_seen": "2026-12-20T11:50:16.722940+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -31494,7 +31480,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:25.170861+00:00",
-      "last_seen": "2026-12-20T06:16:49.990294+00:00",
+      "last_seen": "2026-12-20T11:51:32.447749+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -31626,7 +31612,23 @@
               "code": "47337",
               "name": "7 км / +50 м / Трек по Сосновому лесу без пункта питания. Угощения на финише."
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "7 км / +50 м / Трек по Сосновому лесу без пункта питания. Угощения на финише.",
+            "km": 7,
+            "raw_km": null,
+            "date": "2027-10-16",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "47337",
+                "name": "7 км / +50 м / Трек по Сосновому лесу без пункта питания. Угощения на финише."
+              }
+            ]
+          },
+          "exclude_from_catalogue": true,
+          "review_url": "https://toplist.run/race/sosnovyi-rai-2027-2026"
         },
         {
           "code": "47338",
@@ -31659,29 +31661,9 @@
           ]
         }
       ],
-      "changes": {
-        "catalogue_gaps": {
-          "unlisted_courses": [
-            {
-              "code": "47337",
-              "name": "7 км / +50 м / Трек по Сосновому лесу без пункта питания. Угощения на финише.",
-              "km": 7,
-              "date": "2027-10-16",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "variants": [
-                {
-                  "code": "47337",
-                  "name": "7 км / +50 м / Трек по Сосновому лесу без пункта питания. Угощения на финише."
-                }
-              ]
-            }
-          ]
-        }
-      },
+      "changes": {},
       "first_seen": "2026-12-11T13:32:25.239753+00:00",
-      "last_seen": "2026-12-20T06:16:49.967810+00:00",
+      "last_seen": "2026-12-20T11:51:32.523688+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -31890,7 +31872,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:20.367287+00:00",
-      "last_seen": "2026-12-20T06:15:51.045734+00:00",
+      "last_seen": "2026-12-20T11:50:07.502878+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -32018,7 +32000,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:28.269559+00:00",
-      "last_seen": "2026-12-20T06:15:56.280602+00:00",
+      "last_seen": "2026-12-20T11:50:14.520808+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -32153,7 +32135,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:03.288369+00:00",
-      "last_seen": "2026-12-20T06:15:36.415777+00:00",
+      "last_seen": "2026-12-20T11:49:45.937272+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -32390,7 +32372,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:05.181617+00:00",
-      "last_seen": "2026-12-20T06:15:38.146206+00:00",
+      "last_seen": "2026-12-20T11:49:50.202527+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -32803,7 +32785,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:05.260448+00:00",
-      "last_seen": "2026-12-20T06:15:39.920279+00:00",
+      "last_seen": "2026-12-20T11:49:50.252606+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -33300,7 +33282,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:06.299882+00:00",
-      "last_seen": "2026-12-20T06:15:39.931417+00:00",
+      "last_seen": "2026-12-20T11:49:50.967985+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -33612,7 +33594,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:07.286529+00:00",
-      "last_seen": "2026-12-20T06:15:39.908378+00:00",
+      "last_seen": "2026-12-20T11:49:51.929060+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -33857,7 +33839,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:07.129705+00:00",
-      "last_seen": "2026-12-20T06:15:40.891422+00:00",
+      "last_seen": "2026-12-20T11:49:52.423063+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -34131,7 +34113,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:08.354399+00:00",
-      "last_seen": "2026-12-20T06:15:41.000761+00:00",
+      "last_seen": "2026-12-20T11:49:52.531073+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -34412,7 +34394,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:09.234686+00:00",
-      "last_seen": "2026-12-20T06:15:41.398456+00:00",
+      "last_seen": "2026-12-20T11:49:54.014980+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -34693,7 +34675,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:09.220755+00:00",
-      "last_seen": "2026-12-20T06:15:42.537312+00:00",
+      "last_seen": "2026-12-20T11:49:54.541221+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -35316,7 +35298,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:09.933534+00:00",
-      "last_seen": "2026-12-20T06:15:42.460224+00:00",
+      "last_seen": "2026-12-20T11:49:54.366220+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -35768,7 +35750,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:10.953600+00:00",
-      "last_seen": "2026-12-20T06:15:43.546524+00:00",
+      "last_seen": "2026-12-20T11:49:56.171336+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -36005,7 +35987,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:20.371902+00:00",
-      "last_seen": "2026-12-20T06:15:51.055236+00:00",
+      "last_seen": "2026-12-20T11:50:07.509473+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -36326,7 +36308,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:11.909515+00:00",
-      "last_seen": "2026-12-20T06:15:43.812194+00:00",
+      "last_seen": "2026-12-20T11:49:56.187070+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -36638,7 +36620,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:12.757560+00:00",
-      "last_seen": "2026-12-20T06:15:43.777284+00:00",
+      "last_seen": "2026-12-20T11:49:58.079893+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -36875,7 +36857,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:12.772459+00:00",
-      "last_seen": "2026-12-20T06:15:44.901123+00:00",
+      "last_seen": "2026-12-20T11:49:58.060447+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -37120,7 +37102,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:13.204587+00:00",
-      "last_seen": "2026-12-20T06:15:44.793497+00:00",
+      "last_seen": "2026-12-20T11:49:57.946753+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -37394,7 +37376,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:14.848003+00:00",
-      "last_seen": "2026-12-20T06:15:44.884650+00:00",
+      "last_seen": "2026-12-20T11:50:00.061412+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -37675,7 +37657,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:14.878582+00:00",
-      "last_seen": "2026-12-20T06:15:46.203404+00:00",
+      "last_seen": "2026-12-20T11:50:00.081867+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -38127,7 +38109,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:14.934216+00:00",
-      "last_seen": "2026-12-20T06:15:46.280844+00:00",
+      "last_seen": "2026-12-20T11:50:00.189537+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -38512,7 +38494,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:16.483132+00:00",
-      "last_seen": "2026-12-20T06:15:46.227583+00:00",
+      "last_seen": "2026-12-20T11:50:02.258669+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -38764,7 +38746,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:16.321816+00:00",
-      "last_seen": "2026-12-20T06:15:47.180200+00:00",
+      "last_seen": "2026-12-20T11:50:02.164612+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -39009,7 +38991,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:16.467287+00:00",
-      "last_seen": "2026-12-20T06:15:47.693471+00:00",
+      "last_seen": "2026-12-20T11:50:02.241845+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -39387,7 +39369,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:18.030549+00:00",
-      "last_seen": "2026-12-20T06:15:47.772095+00:00",
+      "last_seen": "2026-12-20T11:50:04.106952+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -39764,7 +39746,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:18.028575+00:00",
-      "last_seen": "2026-12-20T06:15:48.347763+00:00",
+      "last_seen": "2026-12-20T11:50:04.069445+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -39979,7 +39961,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:18.020836+00:00",
-      "last_seen": "2026-12-20T06:15:48.989848+00:00",
+      "last_seen": "2026-12-20T11:50:04.067305+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -40172,7 +40154,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:19.396217+00:00",
-      "last_seen": "2026-12-20T06:15:49.006211+00:00",
+      "last_seen": "2026-12-20T11:50:05.924687+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -40321,7 +40303,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:19.174169+00:00",
-      "last_seen": "2026-12-20T06:15:49.306941+00:00",
+      "last_seen": "2026-12-20T11:50:05.767833+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -40580,7 +40562,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:10.964840+00:00",
-      "last_seen": "2026-12-20T06:15:42.531201+00:00",
+      "last_seen": "2026-12-20T11:49:56.135026+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -40887,7 +40869,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:28.232968+00:00",
-      "last_seen": "2026-12-20T06:15:55.722552+00:00",
+      "last_seen": "2026-12-20T11:50:13.488065+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -41060,7 +41042,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:19.293211+00:00",
-      "last_seen": "2026-12-20T06:15:49.901554+00:00",
+      "last_seen": "2026-12-20T11:50:05.744183+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -41159,7 +41141,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:28.317729+00:00",
-      "last_seen": "2026-12-20T06:15:56.321753+00:00",
+      "last_seen": "2026-12-20T11:50:14.568868+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -41296,7 +41278,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:28.864143+00:00",
-      "last_seen": "2026-12-20T06:15:56.936081+00:00",
+      "last_seen": "2026-12-20T11:50:14.475828+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -41478,7 +41460,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:29.617725+00:00",
-      "last_seen": "2026-12-20T06:15:56.845089+00:00",
+      "last_seen": "2026-12-20T11:50:14.861148+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -41735,7 +41717,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:30.329476+00:00",
-      "last_seen": "2026-12-20T06:15:58.095247+00:00",
+      "last_seen": "2026-12-20T11:50:16.138268+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -41932,7 +41914,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:31.101698+00:00",
-      "last_seen": "2026-12-20T06:15:57.916521+00:00",
+      "last_seen": "2026-12-20T11:50:16.224667+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -42024,7 +42006,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:30.954702+00:00",
-      "last_seen": "2026-12-20T06:15:58.511249+00:00",
+      "last_seen": "2026-12-20T11:50:16.756316+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -42188,7 +42170,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:03.415272+00:00",
-      "last_seen": "2026-12-20T06:16:39.118979+00:00",
+      "last_seen": "2026-12-20T11:51:14.832695+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -42631,7 +42613,7 @@
           "relay": false,
           "audience": "unknown",
           "catalog_id": null,
-          "mapping_changed": true,
+          "mapping_changed": false,
           "variants": [
             {
               "code": "10km_elite",
@@ -42642,7 +42624,30 @@
             "10km_elite": true
           },
           "regulation_code": "a114b0d3-5523-427d-a83b-423fadede7e1",
-          "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
+          "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7",
+          "reviewed_original": {
+            "name": "10 км Элита",
+            "km": 10,
+            "raw_km": 10,
+            "date": "2027-04-02",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "10km_elite",
+                "name": "10 км Элита"
+              }
+            ]
+          },
+          "exclude_from_catalogue": true,
+          "reviewed_conditions": {
+            "registration_disabled": {
+              "10km_elite": true
+            },
+            "regulation_code": "a114b0d3-5523-427d-a83b-423fadede7e1",
+            "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
+          },
+          "review_url": "https://reg.russiarunning.com/file/a114b0d3-5523-427d-a83b-423fadede7e1/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download"
         },
         {
           "code": "21_km_f",
@@ -42680,7 +42685,7 @@
           "relay": false,
           "audience": "unknown",
           "catalog_id": null,
-          "mapping_changed": true,
+          "mapping_changed": false,
           "variants": [
             {
               "code": "2300m",
@@ -42696,7 +42701,35 @@
             "2_km_f": true
           },
           "regulation_code": "a114b0d3-5523-427d-a83b-423fadede7e1",
-          "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
+          "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7",
+          "reviewed_original": {
+            "name": "2.3 км",
+            "km": 2.3,
+            "raw_km": 2.3,
+            "date": "2027-04-03",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "2300m",
+                "name": " 2.3 км с футболкой"
+              },
+              {
+                "code": "2_km_f",
+                "name": "2.3 км"
+              }
+            ]
+          },
+          "exclude_from_catalogue": true,
+          "reviewed_conditions": {
+            "registration_disabled": {
+              "2300m": true,
+              "2_km_f": true
+            },
+            "regulation_code": "a114b0d3-5523-427d-a83b-423fadede7e1",
+            "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
+          },
+          "review_url": "https://reg.russiarunning.com/file/a114b0d3-5523-427d-a83b-423fadede7e1/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download"
         },
         {
           "code": "42_km",
@@ -42796,7 +42829,7 @@
               }
             ]
           },
-          "review_url": "https://reg.russiarunning.com/file/093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download"
+          "review_url": "https://reg.russiarunning.com/file/a114b0d3-5523-427d-a83b-423fadede7e1/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download"
         },
         {
           "code": "mile_f",
@@ -42807,7 +42840,7 @@
           "relay": false,
           "audience": "kids",
           "catalog_id": 6,
-          "mapping_changed": true,
+          "mapping_changed": false,
           "variants": [
             {
               "code": "kids_mile",
@@ -42823,88 +42856,58 @@
             "mile_f": false
           },
           "regulation_code": "a114b0d3-5523-427d-a83b-423fadede7e1",
-          "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
-        }
-      ],
-      "changes": {
-        "changed": [
-          {
-            "code": "10km_elite",
-            "name": "10 км Элита",
-            "fields": {
-              "mapping_changed": {
-                "before": false,
-                "after": true
-              }
-            }
-          },
-          {
-            "code": "2_km_f",
-            "name": "2.3 км",
-            "fields": {
-              "mapping_changed": {
-                "before": false,
-                "after": true
-              }
-            }
-          }
-        ],
-        "catalogue_gaps": {
-          "unlisted_courses": [
-            {
-              "code": "10km_elite",
-              "name": "10 км Элита",
-              "km": 10,
-              "raw_km": 10,
-              "date": "2027-04-02",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": true,
-              "variants": [
-                {
-                  "code": "10km_elite",
-                  "name": "10 км Элита"
-                }
-              ],
-              "registration_disabled": {
-                "10km_elite": true
+          "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7",
+          "reviewed_original": {
+            "name": "Детская миля",
+            "km": 1.2,
+            "raw_km": 1.2,
+            "date": "2027-04-03",
+            "relay": false,
+            "audience": "kids",
+            "variants": [
+              {
+                "code": "kids_mile",
+                "name": " Детская миля с футболкой"
               },
-              "regulation_code": "a114b0d3-5523-427d-a83b-423fadede7e1",
-              "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
+              {
+                "code": "mile_f",
+                "name": "Детская миля"
+              }
+            ]
+          },
+          "catalogue_group": [
+            {
+              "id": 6,
+              "km": 1.2,
+              "name": "Детская миля · 11–14 лет",
+              "date": "2027-04-03",
+              "audience": "kids"
             },
             {
-              "code": "2_km_f",
-              "name": "2.3 км",
-              "km": 2.3,
-              "raw_km": 2.3,
+              "id": 7,
+              "km": 0.8,
+              "name": "Детская миля · 7–10 лет",
               "date": "2027-04-03",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": true,
-              "variants": [
-                {
-                  "code": "2300m",
-                  "name": " 2.3 км с футболкой"
-                },
-                {
-                  "code": "2_km_f",
-                  "name": "2.3 км"
-                }
-              ],
-              "registration_disabled": {
-                "2300m": true,
-                "2_km_f": true
-              },
-              "regulation_code": "a114b0d3-5523-427d-a83b-423fadede7e1",
-              "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
+              "audience": "kids"
+            },
+            {
+              "id": 8,
+              "km": 0.4,
+              "name": "Детская миля · 0–6 лет",
+              "date": "2027-04-03",
+              "audience": "kids"
             }
-          ]
+          ],
+          "reviewed_conditions": {
+            "regulation_code": "a114b0d3-5523-427d-a83b-423fadede7e1",
+            "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
+          },
+          "review_url": "https://reg.russiarunning.com/file/a114b0d3-5523-427d-a83b-423fadede7e1/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download"
         }
-      },
+      ],
+      "changes": {},
       "first_seen": "2026-12-11T13:32:04.096056+00:00",
-      "last_seen": "2026-12-20T06:16:39.425014+00:00",
+      "last_seen": "2026-12-20T11:51:15.335759+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -43572,7 +43575,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:04.717070+00:00",
-      "last_seen": "2026-12-20T06:16:39.526005+00:00",
+      "last_seen": "2026-12-20T11:51:15.354353+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -43883,7 +43886,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:04.669054+00:00",
-      "last_seen": "2026-12-20T06:16:39.923539+00:00",
+      "last_seen": "2026-12-20T11:51:16.361670+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -44230,7 +44233,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:05.427466+00:00",
-      "last_seen": "2026-12-20T06:16:40.066880+00:00",
+      "last_seen": "2026-12-20T11:51:17.250806+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -44643,7 +44646,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:05.996073+00:00",
-      "last_seen": "2026-12-20T06:16:40.363701+00:00",
+      "last_seen": "2026-12-20T11:51:17.275072+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -45102,7 +45105,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:05.862983+00:00",
-      "last_seen": "2026-12-20T06:16:40.394125+00:00",
+      "last_seen": "2026-12-20T11:51:17.968138+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -45406,7 +45409,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:06.605626+00:00",
-      "last_seen": "2026-12-20T06:16:40.775050+00:00",
+      "last_seen": "2026-12-20T11:51:18.178985+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -45931,7 +45934,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:08.126884+00:00",
-      "last_seen": "2026-12-20T06:16:41.560427+00:00",
+      "last_seen": "2026-12-20T11:51:19.245390+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -46345,7 +46348,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:08.361718+00:00",
-      "last_seen": "2026-12-20T06:15:50.306978+00:00",
+      "last_seen": "2026-12-20T11:50:07.492006+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -46582,7 +46585,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:09.076665+00:00",
-      "last_seen": "2026-12-20T06:16:41.278155+00:00",
+      "last_seen": "2026-12-20T11:51:19.583154+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -47225,7 +47228,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:09.435394+00:00",
-      "last_seen": "2026-12-20T06:16:41.731585+00:00",
+      "last_seen": "2026-12-20T11:51:19.731094+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -47964,7 +47967,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:09.684067+00:00",
-      "last_seen": "2026-12-20T06:16:42.252678+00:00",
+      "last_seen": "2026-12-20T11:51:20.870592+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -48857,7 +48860,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:26.197252+00:00",
-      "last_seen": "2026-12-20T06:16:50.931123+00:00",
+      "last_seen": "2026-12-20T11:51:34.123378+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -49402,7 +49405,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:26.142392+00:00",
-      "last_seen": "2026-12-20T06:16:00.483511+00:00",
+      "last_seen": "2026-12-20T11:50:19.454781+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -50184,7 +50187,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:26.308463+00:00",
-      "last_seen": "2026-12-20T06:16:50.854940+00:00",
+      "last_seen": "2026-12-20T11:51:34.036358+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -50729,7 +50732,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:27.449419+00:00",
-      "last_seen": "2026-12-20T06:16:00.425403+00:00",
+      "last_seen": "2026-12-20T11:50:19.449081+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -51076,7 +51079,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:27.515875+00:00",
-      "last_seen": "2026-12-20T06:16:00.424730+00:00",
+      "last_seen": "2026-12-20T11:50:19.448932+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -51409,7 +51412,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:07.909978+00:00",
-      "last_seen": "2026-12-20T06:16:41.457968+00:00",
+      "last_seen": "2026-12-20T11:51:19.531330+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -51679,7 +51682,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:20.665827+00:00",
-      "last_seen": "2026-12-20T06:16:47.660474+00:00",
+      "last_seen": "2026-12-20T11:51:28.976584+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -51991,7 +51994,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:07.181619+00:00",
-      "last_seen": "2026-12-20T06:15:49.996038+00:00",
+      "last_seen": "2026-12-20T11:50:07.633473+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -52268,7 +52271,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:20.799528+00:00",
-      "last_seen": "2026-12-20T06:16:47.856901+00:00",
+      "last_seen": "2026-12-20T11:51:29.459169+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -52450,7 +52453,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:22.132607+00:00",
-      "last_seen": "2026-12-20T06:16:47.776136+00:00",
+      "last_seen": "2026-12-20T11:51:29.709696+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -52692,7 +52695,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:22.332833+00:00",
-      "last_seen": "2026-12-20T06:16:48.752433+00:00",
+      "last_seen": "2026-12-20T11:51:30.680930+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -52919,7 +52922,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:22.202250+00:00",
-      "last_seen": "2026-12-20T06:16:48.882556+00:00",
+      "last_seen": "2026-12-20T11:51:30.507519+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -53166,7 +53169,7 @@
         }
       },
       "first_seen": "2026-12-11T13:32:23.852126+00:00",
-      "last_seen": "2026-12-20T06:16:49.064710+00:00",
+      "last_seen": "2026-12-20T11:51:31.121375+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -53318,7 +53321,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:25.206062+00:00",
-      "last_seen": "2026-12-20T06:16:50.158376+00:00",
+      "last_seen": "2026-12-20T11:51:32.543567+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -53450,7 +53453,23 @@
               "code": "47337",
               "name": "7 км / +50 м / Трек по Сосновому лесу без пункта питания. Угощения на финише."
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "7 км / +50 м / Трек по Сосновому лесу без пункта питания. Угощения на финише.",
+            "km": 7,
+            "raw_km": null,
+            "date": "2027-10-16",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "47337",
+                "name": "7 км / +50 м / Трек по Сосновому лесу без пункта питания. Угощения на финише."
+              }
+            ]
+          },
+          "exclude_from_catalogue": true,
+          "review_url": "https://toplist.run/race/sosnovyi-rai-2027-2026"
         },
         {
           "code": "47338",
@@ -53483,29 +53502,9 @@
           ]
         }
       ],
-      "changes": {
-        "catalogue_gaps": {
-          "unlisted_courses": [
-            {
-              "code": "47337",
-              "name": "7 км / +50 м / Трек по Сосновому лесу без пункта питания. Угощения на финише.",
-              "km": 7,
-              "date": "2027-10-16",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "variants": [
-                {
-                  "code": "47337",
-                  "name": "7 км / +50 м / Трек по Сосновому лесу без пункта питания. Угощения на финише."
-                }
-              ]
-            }
-          ]
-        }
-      },
+      "changes": {},
       "first_seen": "2026-12-11T13:32:25.321359+00:00",
-      "last_seen": "2026-12-20T06:16:50.039244+00:00",
+      "last_seen": "2026-12-20T11:51:32.607197+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -53614,7 +53613,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:42.141612+00:00",
-      "last_seen": "2026-12-20T06:16:23.921740+00:00",
+      "last_seen": "2026-12-20T11:50:56.047962+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -53679,7 +53678,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:44.049428+00:00",
-      "last_seen": "2026-12-20T06:16:24.632737+00:00",
+      "last_seen": "2026-12-20T11:50:56.373599+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -53744,7 +53743,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:43.961135+00:00",
-      "last_seen": "2026-12-20T06:16:25.019625+00:00",
+      "last_seen": "2026-12-20T11:50:56.502704+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -53905,7 +53904,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:28.753643+00:00",
-      "last_seen": "2026-12-20T06:16:51.808182+00:00",
+      "last_seen": "2026-12-20T11:51:34.404639+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -54082,7 +54081,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:28.092997+00:00",
-      "last_seen": "2026-12-20T06:16:00.033286+00:00",
+      "last_seen": "2026-12-20T11:50:18.774924+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -54211,7 +54210,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:28.653156+00:00",
-      "last_seen": "2026-12-20T06:16:00.846310+00:00",
+      "last_seen": "2026-12-20T11:50:19.789688+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -54388,7 +54387,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:30.141477+00:00",
-      "last_seen": "2026-12-20T06:16:51.866982+00:00",
+      "last_seen": "2026-12-20T11:51:35.178370+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -54645,7 +54644,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:28.758965+00:00",
-      "last_seen": "2026-12-20T06:16:51.816935+00:00",
+      "last_seen": "2026-12-20T11:51:34.412663+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -54970,7 +54969,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:30.147818+00:00",
-      "last_seen": "2026-12-20T06:16:51.874806+00:00",
+      "last_seen": "2026-12-20T11:51:35.187743+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -55225,7 +55224,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:30.037992+00:00",
-      "last_seen": "2026-12-20T06:16:51.780896+00:00",
+      "last_seen": "2026-12-20T11:51:35.551248+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -55434,7 +55433,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:31.362876+00:00",
-      "last_seen": "2026-12-20T06:16:52.522105+00:00",
+      "last_seen": "2026-12-20T11:51:35.894616+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -55611,7 +55610,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:31.682522+00:00",
-      "last_seen": "2026-12-20T06:16:01.418982+00:00",
+      "last_seen": "2026-12-20T11:50:21.613888+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -55772,7 +55771,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:31.282247+00:00",
-      "last_seen": "2026-12-20T06:16:52.670996+00:00",
+      "last_seen": "2026-12-20T11:51:35.771782+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -55833,20 +55832,36 @@
       "schema": 5,
       "reference": [
         {
-          "code": "distance:6.0",
-          "name": "6 км",
-          "km": 6.0,
+          "code": "distance:6.4",
+          "name": "6,4 км",
+          "km": 6.4,
           "date": "2027-01-07",
           "audience": "adult",
           "mapping_changed": false,
           "relay": false,
           "variants": [
             {
-              "code": "distance:6.0",
-              "name": "6 км"
+              "code": "distance:6.4",
+              "name": "6,4 км"
             }
           ],
-          "catalog_id": 1
+          "catalog_id": 2
+        },
+        {
+          "code": "distance:9.6",
+          "name": "9,6 км",
+          "km": 9.6,
+          "date": "2027-01-07",
+          "audience": "adult",
+          "mapping_changed": false,
+          "relay": false,
+          "variants": [
+            {
+              "code": "distance:9.6",
+              "name": "9,6 км"
+            }
+          ],
+          "catalog_id": 3
         }
       ],
       "latest": [
@@ -55883,44 +55898,9 @@
           "catalog_id": 3
         }
       ],
-      "changes": {
-        "added": [
-          {
-            "code": "distance:6.4",
-            "name": "6,4 км",
-            "km": 6.4,
-            "date": "2027-01-07",
-            "audience": "adult",
-            "mapping_changed": false,
-            "relay": false,
-            "variants": [
-              {
-                "code": "distance:6.4",
-                "name": "6,4 км"
-              }
-            ],
-            "catalog_id": 2
-          },
-          {
-            "code": "distance:9.6",
-            "name": "9,6 км",
-            "km": 9.6,
-            "date": "2027-01-07",
-            "audience": "adult",
-            "mapping_changed": false,
-            "relay": false,
-            "variants": [
-              {
-                "code": "distance:9.6",
-                "name": "9,6 км"
-              }
-            ],
-            "catalog_id": 3
-          }
-        ]
-      },
+      "changes": {},
       "first_seen": "2026-12-11T13:32:30.792085+00:00",
-      "last_seen": "2026-12-20T06:16:00.891624+00:00",
+      "last_seen": "2026-12-20T11:50:20.566027+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -55939,6 +55919,10 @@
           ],
           "catalog_id": 1
         }
+      ],
+      "accepted_additions": [
+        "distance:6.4",
+        "distance:9.6"
       ]
     },
     "new-race-173": {
@@ -56081,7 +56065,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:32.459926+00:00",
-      "last_seen": "2026-12-20T06:16:52.683630+00:00",
+      "last_seen": "2026-12-20T11:51:36.798603+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -56298,7 +56282,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:32.666866+00:00",
-      "last_seen": "2026-12-20T06:16:52.814544+00:00",
+      "last_seen": "2026-12-20T11:51:37.302215+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -56539,7 +56523,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:33.656381+00:00",
-      "last_seen": "2026-12-20T06:16:53.397226+00:00",
+      "last_seen": "2026-12-20T11:51:37.504501+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -56732,7 +56716,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:31.756937+00:00",
-      "last_seen": "2026-12-20T06:16:01.518430+00:00",
+      "last_seen": "2026-12-20T11:50:21.616375+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -56893,7 +56877,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:31.871502+00:00",
-      "last_seen": "2026-12-20T06:16:02.027413+00:00",
+      "last_seen": "2026-12-20T11:50:22.067346+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -56954,20 +56938,36 @@
       "schema": 5,
       "reference": [
         {
-          "code": "distance:5.0",
-          "name": "5 км",
-          "km": 5.0,
+          "code": "distance:11.5",
+          "name": "11,5 км",
+          "km": 11.5,
           "date": "2027-03-14",
           "audience": "adult",
           "mapping_changed": false,
           "relay": false,
           "variants": [
             {
-              "code": "distance:5.0",
-              "name": "5 км"
+              "code": "distance:11.5",
+              "name": "11,5 км"
             }
           ],
-          "catalog_id": 1
+          "catalog_id": 2
+        },
+        {
+          "code": "distance:21.1",
+          "name": "Полумарафон",
+          "km": 21.1,
+          "date": "2027-03-14",
+          "audience": "adult",
+          "mapping_changed": false,
+          "relay": false,
+          "variants": [
+            {
+              "code": "distance:21.1",
+              "name": "Полумарафон"
+            }
+          ],
+          "catalog_id": 3
         }
       ],
       "latest": [
@@ -57004,44 +57004,9 @@
           "catalog_id": 3
         }
       ],
-      "changes": {
-        "added": [
-          {
-            "code": "distance:11.5",
-            "name": "11,5 км",
-            "km": 11.5,
-            "date": "2027-03-14",
-            "audience": "adult",
-            "mapping_changed": false,
-            "relay": false,
-            "variants": [
-              {
-                "code": "distance:11.5",
-                "name": "11,5 км"
-              }
-            ],
-            "catalog_id": 2
-          },
-          {
-            "code": "distance:21.1",
-            "name": "Полумарафон",
-            "km": 21.1,
-            "date": "2027-03-14",
-            "audience": "adult",
-            "mapping_changed": false,
-            "relay": false,
-            "variants": [
-              {
-                "code": "distance:21.1",
-                "name": "Полумарафон"
-              }
-            ],
-            "catalog_id": 3
-          }
-        ]
-      },
+      "changes": {},
       "first_seen": "2026-12-11T13:32:33.236828+00:00",
-      "last_seen": "2026-12-20T06:16:01.711801+00:00",
+      "last_seen": "2026-12-20T11:50:22.333936+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -57060,6 +57025,10 @@
           ],
           "catalog_id": 1
         }
+      ],
+      "accepted_additions": [
+        "distance:11.5",
+        "distance:21.1"
       ]
     },
     "new-race-179": {
@@ -57330,7 +57299,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:35.023566+00:00",
-      "last_seen": "2026-12-20T06:16:53.693689+00:00",
+      "last_seen": "2026-12-20T11:51:37.721345+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -57695,7 +57664,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:30.042795+00:00",
-      "last_seen": "2026-12-20T06:16:51.787908+00:00",
+      "last_seen": "2026-12-20T11:51:35.559348+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -58223,7 +58192,7 @@
           "date": "2027-01-03",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 5,
           "mapping_changed": false,
           "variants": [
             {
@@ -58245,7 +58214,7 @@
           "date": "2027-01-03",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 6,
           "mapping_changed": false,
           "variants": [
             {
@@ -58267,7 +58236,7 @@
           "date": "2027-01-03",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 7,
           "mapping_changed": false,
           "variants": [
             {
@@ -58348,100 +58317,9 @@
           "programme_sha256": "112c0aa663de4959c80464a2bd77ce16a7a5e8baa81ab01782f7a790e0cab7a6"
         }
       ],
-      "changes": {
-        "catalogue_gaps": {
-          "unlisted_courses": [
-            {
-              "code": "030107",
-              "name": "2 км мужской старт",
-              "km": 2,
-              "raw_km": 2,
-              "date": "2027-01-03",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "030107",
-                  "name": "2 км мужской старт"
-                }
-              ],
-              "registration_disabled": {
-                "030107": false
-              },
-              "regulation_code": "9023a322-f42d-4f3c-844a-44e6ca868152",
-              "programme_sha256": "112c0aa663de4959c80464a2bd77ce16a7a5e8baa81ab01782f7a790e0cab7a6"
-            },
-            {
-              "code": "030108",
-              "name": "2 км женский старт",
-              "km": 2,
-              "raw_km": 2,
-              "date": "2027-01-03",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "030108",
-                  "name": " 2 км женский старт"
-                }
-              ],
-              "registration_disabled": {
-                "030108": false
-              },
-              "regulation_code": "9023a322-f42d-4f3c-844a-44e6ca868152",
-              "programme_sha256": "112c0aa663de4959c80464a2bd77ce16a7a5e8baa81ab01782f7a790e0cab7a6"
-            },
-            {
-              "code": "030109",
-              "name": "4 километра",
-              "km": 4,
-              "raw_km": 4,
-              "date": "2027-01-03",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "030109",
-                  "name": "4 километра"
-                }
-              ],
-              "registration_disabled": {
-                "030109": false
-              },
-              "regulation_code": "9023a322-f42d-4f3c-844a-44e6ca868152",
-              "programme_sha256": "112c0aa663de4959c80464a2bd77ce16a7a5e8baa81ab01782f7a790e0cab7a6"
-            }
-          ],
-          "not_found_in_source": [
-            {
-              "id": 5,
-              "km": 2,
-              "name": "2 км мужской старт",
-              "audience": "adult"
-            },
-            {
-              "id": 6,
-              "km": 2,
-              "name": "2 км женский старт",
-              "audience": "adult"
-            },
-            {
-              "id": 7,
-              "km": 4,
-              "name": "4 километра",
-              "audience": "adult"
-            }
-          ]
-        }
-      },
+      "changes": {},
       "first_seen": "2026-12-11T13:32:31.367907+00:00",
-      "last_seen": "2026-12-20T06:16:52.528512+00:00",
+      "last_seen": "2026-12-20T11:51:35.902204+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -58903,7 +58781,7 @@
           "date": "2027-01-03",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 4,
           "mapping_changed": false,
           "variants": [
             {
@@ -58940,44 +58818,9 @@
           "programme_sha256": "0f7ea1cc9f55775bd41208bda66dc543dd02993679f2fe3b6a5baf75f3b04a88"
         }
       ],
-      "changes": {
-        "catalogue_gaps": {
-          "unlisted_courses": [
-            {
-              "code": "3",
-              "name": "3 км (с 10 лет)",
-              "km": 3,
-              "raw_km": 3,
-              "date": "2027-01-03",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "3",
-                  "name": "3 км (с 10 лет)"
-                }
-              ],
-              "registration_disabled": {
-                "3": false
-              },
-              "regulation_code": "88267b25-545f-4994-8598-1c4bc662e769",
-              "programme_sha256": "0f7ea1cc9f55775bd41208bda66dc543dd02993679f2fe3b6a5baf75f3b04a88"
-            }
-          ],
-          "not_found_in_source": [
-            {
-              "id": 4,
-              "km": 3,
-              "name": "3 км (с 10 лет)",
-              "audience": "adult"
-            }
-          ]
-        }
-      },
+      "changes": {},
       "first_seen": "2026-12-11T13:31:31.690268+00:00",
-      "last_seen": "2026-12-20T06:16:01.427537+00:00",
+      "last_seen": "2026-12-20T11:50:21.623860+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -59258,13 +59101,13 @@
         {
           "code": "79b1506c-4ab9-4745-97c3-dd84bdad5432",
           "name": "Командный зачет 3 по 3 км",
-          "km": null,
+          "km": 9,
           "raw_km": null,
           "date": "2027-01-05",
           "relay": true,
           "audience": "unknown",
-          "catalog_id": null,
-          "mapping_changed": true,
+          "catalog_id": 5,
+          "mapping_changed": false,
           "variants": [
             {
               "code": "79b1506c-4ab9-4745-97c3-dd84bdad5432",
@@ -59275,7 +59118,26 @@
             "79b1506c-4ab9-4745-97c3-dd84bdad5432": false
           },
           "regulation_code": "72e14fbd-8d06-4631-a89b-aec6065d84e7",
-          "programme_sha256": "7518ff89958ce5456f77a93584a21a9e6b6d6fb56a5e60cb49a13e1563442aab"
+          "programme_sha256": "7518ff89958ce5456f77a93584a21a9e6b6d6fb56a5e60cb49a13e1563442aab",
+          "reviewed_original": {
+            "name": "Командный зачет 3 по 3 км",
+            "km": null,
+            "raw_km": null,
+            "date": "2027-01-05",
+            "relay": true,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "79b1506c-4ab9-4745-97c3-dd84bdad5432",
+                "name": "Командный зачет 3 по 3 км"
+              }
+            ]
+          },
+          "reviewed_conditions": {
+            "regulation_code": "72e14fbd-8d06-4631-a89b-aec6065d84e7",
+            "programme_sha256": "7518ff89958ce5456f77a93584a21a9e6b6d6fb56a5e60cb49a13e1563442aab"
+          },
+          "review_url": "https://reg.russiarunning.com/file/72e14fbd-8d06-4631-a89b-aec6065d84e7/%D0%BF%D0%B5%D0%BB%D1%8C%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D0%B1%D0%BE%D0%BA%202027.docx/download"
         },
         {
           "code": "98a56939-900d-4aec-8c64-7cda94ff4f50",
@@ -59307,8 +59169,8 @@
           "date": "2027-01-05",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
-          "mapping_changed": true,
+          "catalog_id": 4,
+          "mapping_changed": false,
           "variants": [
             {
               "code": "e7686387-6ff7-444f-8798-7406e94230c8",
@@ -59319,59 +59181,31 @@
             "e7686387-6ff7-444f-8798-7406e94230c8": false
           },
           "regulation_code": "72e14fbd-8d06-4631-a89b-aec6065d84e7",
-          "programme_sha256": "7518ff89958ce5456f77a93584a21a9e6b6d6fb56a5e60cb49a13e1563442aab"
+          "programme_sha256": "7518ff89958ce5456f77a93584a21a9e6b6d6fb56a5e60cb49a13e1563442aab",
+          "reviewed_original": {
+            "name": "Забег 3 км (16+)",
+            "km": 3,
+            "raw_km": 3,
+            "date": "2027-01-05",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "e7686387-6ff7-444f-8798-7406e94230c8",
+                "name": "Забег 3 км (16+)"
+              }
+            ]
+          },
+          "reviewed_conditions": {
+            "regulation_code": "72e14fbd-8d06-4631-a89b-aec6065d84e7",
+            "programme_sha256": "7518ff89958ce5456f77a93584a21a9e6b6d6fb56a5e60cb49a13e1563442aab"
+          },
+          "review_url": "https://reg.russiarunning.com/file/72e14fbd-8d06-4631-a89b-aec6065d84e7/%D0%BF%D0%B5%D0%BB%D1%8C%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D0%B1%D0%BE%D0%BA%202027.docx/download"
         }
       ],
-      "changes": {
-        "changed": [
-          {
-            "code": "e7686387-6ff7-444f-8798-7406e94230c8",
-            "name": "Забег 3 км (16+)",
-            "fields": {
-              "mapping_changed": {
-                "before": false,
-                "after": true
-              }
-            }
-          }
-        ],
-        "catalogue_gaps": {
-          "unlisted_courses": [
-            {
-              "code": "e7686387-6ff7-444f-8798-7406e94230c8",
-              "name": "Забег 3 км (16+)",
-              "km": 3,
-              "raw_km": 3,
-              "date": "2027-01-05",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": true,
-              "variants": [
-                {
-                  "code": "e7686387-6ff7-444f-8798-7406e94230c8",
-                  "name": "Забег 3 км (16+)"
-                }
-              ],
-              "registration_disabled": {
-                "e7686387-6ff7-444f-8798-7406e94230c8": false
-              },
-              "regulation_code": "72e14fbd-8d06-4631-a89b-aec6065d84e7",
-              "programme_sha256": "7518ff89958ce5456f77a93584a21a9e6b6d6fb56a5e60cb49a13e1563442aab"
-            }
-          ],
-          "not_found_in_source": [
-            {
-              "id": 4,
-              "km": 3,
-              "name": "Забег 3 км (16+)",
-              "audience": "adult"
-            }
-          ]
-        }
-      },
+      "changes": {},
       "first_seen": "2026-12-11T13:32:31.287885+00:00",
-      "last_seen": "2026-12-20T06:16:52.678046+00:00",
+      "last_seen": "2026-12-20T11:51:35.780007+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -59718,7 +59552,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:32.464702+00:00",
-      "last_seen": "2026-12-20T06:16:52.695356+00:00",
+      "last_seen": "2026-12-20T11:51:36.806790+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -60177,7 +60011,7 @@
           "date": "2027-02-20",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 5,
           "mapping_changed": false,
           "variants": [
             {
@@ -60221,7 +60055,7 @@
           "date": "2027-02-20",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 6,
           "mapping_changed": false,
           "variants": [
             {
@@ -60321,72 +60155,9 @@
           "review_url": "https://reg.russiarunning.com/file/c769c470-87db-46dd-b2ec-1968884598d7/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%AD%D1%81%D1%82%D0%B0%D1%84%D0%B5%D1%82%D0%B0%20%D0%BF%D0%BE%D0%BA%D0%BE%D0%BB%D0%B5%D0%BD%D0%B8%D0%B9%202027.pdf/download"
         }
       ],
-      "changes": {
-        "catalogue_gaps": {
-          "unlisted_courses": [
-            {
-              "code": "7e10e3f7-bcbe-4d56-867e-c6c7d810e32e",
-              "name": "Индивидуальная гонка 2 км",
-              "km": 2,
-              "raw_km": 2,
-              "date": "2027-02-20",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "7e10e3f7-bcbe-4d56-867e-c6c7d810e32e",
-                  "name": "Индивидуальная гонка 2 км"
-                }
-              ],
-              "registration_disabled": {
-                "7e10e3f7-bcbe-4d56-867e-c6c7d810e32e": false
-              },
-              "regulation_code": "c769c470-87db-46dd-b2ec-1968884598d7",
-              "programme_sha256": "c44d137b8585c60cdc21b42c714db13f3433268cc9c84aa70f6576bcd945c99a"
-            },
-            {
-              "code": "870063c2-52d2-4e32-90d8-b36f5e8f2bc5",
-              "name": "Индивидуальная гонка 4 км",
-              "km": 4,
-              "raw_km": 4,
-              "date": "2027-02-20",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "870063c2-52d2-4e32-90d8-b36f5e8f2bc5",
-                  "name": "Индивидуальная гонка 4 км"
-                }
-              ],
-              "registration_disabled": {
-                "870063c2-52d2-4e32-90d8-b36f5e8f2bc5": false
-              },
-              "regulation_code": "c769c470-87db-46dd-b2ec-1968884598d7",
-              "programme_sha256": "c44d137b8585c60cdc21b42c714db13f3433268cc9c84aa70f6576bcd945c99a"
-            }
-          ],
-          "not_found_in_source": [
-            {
-              "id": 5,
-              "km": 2,
-              "name": "Индивидуальная гонка 2 км",
-              "audience": "adult"
-            },
-            {
-              "id": 6,
-              "km": 4,
-              "name": "Индивидуальная гонка 4 км",
-              "audience": "adult"
-            }
-          ]
-        }
-      },
+      "changes": {},
       "first_seen": "2026-12-11T13:32:32.676893+00:00",
-      "last_seen": "2026-12-20T06:16:52.821786+00:00",
+      "last_seen": "2026-12-20T11:51:37.311922+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -60887,7 +60658,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:33.661248+00:00",
-      "last_seen": "2026-12-20T06:16:53.403454+00:00",
+      "last_seen": "2026-12-20T11:51:37.511545+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -61217,7 +60988,7 @@
           "date": "2027-03-07",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 4,
           "mapping_changed": false,
           "variants": [
             {
@@ -61254,44 +61025,9 @@
           "programme_sha256": "22e04d0c9220af3cc1ab7421cfca6d8e74e3abd2f510e13341dab53cea584616"
         }
       ],
-      "changes": {
-        "catalogue_gaps": {
-          "unlisted_courses": [
-            {
-              "code": "3",
-              "name": "3 км (с 10 лет)",
-              "km": 3,
-              "raw_km": 3,
-              "date": "2027-03-07",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "3",
-                  "name": "3 км (с 10 лет)"
-                }
-              ],
-              "registration_disabled": {
-                "3": false
-              },
-              "regulation_code": "c43bf9bf-b9f9-49b0-adf8-194e2af52c9f",
-              "programme_sha256": "22e04d0c9220af3cc1ab7421cfca6d8e74e3abd2f510e13341dab53cea584616"
-            }
-          ],
-          "not_found_in_source": [
-            {
-              "id": 4,
-              "km": 3,
-              "name": "3 км (с 10 лет)",
-              "audience": "adult"
-            }
-          ]
-        }
-      },
+      "changes": {},
       "first_seen": "2026-12-11T13:31:31.762130+00:00",
-      "last_seen": "2026-12-20T06:16:01.526573+00:00",
+      "last_seen": "2026-12-20T11:50:21.627674+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -61599,7 +61335,7 @@
           "date": "2027-03-08",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 4,
           "mapping_changed": false,
           "variants": [
             {
@@ -61636,44 +61372,9 @@
           "programme_sha256": "75633d35a0dd9647a23b558b224518ed0acd13629e4a3c672517cc554091c85d"
         }
       ],
-      "changes": {
-        "catalogue_gaps": {
-          "unlisted_courses": [
-            {
-              "code": "3",
-              "name": "3 км (с 10 лет)",
-              "km": 3,
-              "raw_km": 3,
-              "date": "2027-03-08",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "3",
-                  "name": "3 км (с 10 лет)"
-                }
-              ],
-              "registration_disabled": {
-                "3": false
-              },
-              "regulation_code": "9da59b12-41bd-4040-92a1-308264a09373",
-              "programme_sha256": "75633d35a0dd9647a23b558b224518ed0acd13629e4a3c672517cc554091c85d"
-            }
-          ],
-          "not_found_in_source": [
-            {
-              "id": 4,
-              "km": 3,
-              "name": "3 км (с 10 лет)",
-              "audience": "adult"
-            }
-          ]
-        }
-      },
+      "changes": {},
       "first_seen": "2026-12-11T13:31:31.876372+00:00",
-      "last_seen": "2026-12-20T06:16:02.035903+00:00",
+      "last_seen": "2026-12-20T11:50:22.076971+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -62391,7 +62092,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:32:35.028961+00:00",
-      "last_seen": "2026-12-20T06:16:53.700009+00:00",
+      "last_seen": "2026-12-20T11:51:37.728830+00:00",
       "last_error": null,
       "previous_schema_reference": [
         {
@@ -62790,7 +62491,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:33.833354+00:00",
-      "last_seen": "2026-12-20T06:16:02.440046+00:00",
+      "last_seen": "2026-12-20T11:50:23.374446+00:00",
       "last_error": null
     },
     "new-race-183": {
@@ -62901,7 +62602,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:33.815242+00:00",
-      "last_seen": "2026-12-20T06:16:02.521126+00:00",
+      "last_seen": "2026-12-20T11:50:23.278062+00:00",
       "last_error": null
     },
     "new-race-184": {
@@ -63012,7 +62713,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:33.821174+00:00",
-      "last_seen": "2026-12-20T06:16:03.017197+00:00",
+      "last_seen": "2026-12-20T11:50:23.243985+00:00",
       "last_error": null
     },
     "new-race-185": {
@@ -63123,7 +62824,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:35.185863+00:00",
-      "last_seen": "2026-12-20T06:16:03.037539+00:00",
+      "last_seen": "2026-12-20T11:50:24.465498+00:00",
       "last_error": null
     },
     "new-race-186": {
@@ -63234,7 +62935,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:35.192210+00:00",
-      "last_seen": "2026-12-20T06:16:03.450096+00:00",
+      "last_seen": "2026-12-20T11:50:25.009771+00:00",
       "last_error": null
     },
     "new-race-187": {
@@ -63345,7 +63046,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:35.196065+00:00",
-      "last_seen": "2026-12-20T06:16:03.513843+00:00",
+      "last_seen": "2026-12-20T11:50:25.005460+00:00",
       "last_error": null
     },
     "new-race-188": {
@@ -63456,7 +63157,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:36.542013+00:00",
-      "last_seen": "2026-12-20T06:16:04.052600+00:00",
+      "last_seen": "2026-12-20T11:50:25.383561+00:00",
       "last_error": null
     },
     "new-race-189": {
@@ -63567,7 +63268,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:36.570588+00:00",
-      "last_seen": "2026-12-20T06:16:04.043778+00:00",
+      "last_seen": "2026-12-20T11:50:26.181113+00:00",
       "last_error": null
     },
     "new-race-190": {
@@ -63678,7 +63379,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:36.568832+00:00",
-      "last_seen": "2026-12-20T06:16:04.743605+00:00",
+      "last_seen": "2026-12-20T11:50:27.106939+00:00",
       "last_error": null
     },
     "new-race-191": {
@@ -63789,7 +63490,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:37.893274+00:00",
-      "last_seen": "2026-12-20T06:16:04.742936+00:00",
+      "last_seen": "2026-12-20T11:50:27.094366+00:00",
       "last_error": null
     },
     "russiarunning-commerce-182": {
@@ -63936,7 +63637,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:33.838068+00:00",
-      "last_seen": "2026-12-20T06:16:02.449964+00:00",
+      "last_seen": "2026-12-20T11:50:23.383890+00:00",
       "last_error": null
     },
     "russiarunning-commerce-183": {
@@ -64083,7 +63784,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:33.820060+00:00",
-      "last_seen": "2026-12-20T06:16:02.529351+00:00",
+      "last_seen": "2026-12-20T11:50:23.287842+00:00",
       "last_error": null
     },
     "russiarunning-commerce-184": {
@@ -64230,7 +63931,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:33.831151+00:00",
-      "last_seen": "2026-12-20T06:16:03.025627+00:00",
+      "last_seen": "2026-12-20T11:50:23.262102+00:00",
       "last_error": null
     },
     "russiarunning-commerce-185": {
@@ -64377,7 +64078,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:35.190701+00:00",
-      "last_seen": "2026-12-20T06:16:03.046138+00:00",
+      "last_seen": "2026-12-20T11:50:24.475500+00:00",
       "last_error": null
     },
     "russiarunning-commerce-186": {
@@ -64524,7 +64225,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:35.202864+00:00",
-      "last_seen": "2026-12-20T06:16:03.458835+00:00",
+      "last_seen": "2026-12-20T11:50:25.026502+00:00",
       "last_error": null
     },
     "russiarunning-commerce-187": {
@@ -64671,7 +64372,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:35.209580+00:00",
-      "last_seen": "2026-12-20T06:16:03.522254+00:00",
+      "last_seen": "2026-12-20T11:50:25.019341+00:00",
       "last_error": null
     },
     "russiarunning-commerce-188": {
@@ -64818,7 +64519,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:36.546883+00:00",
-      "last_seen": "2026-12-20T06:16:04.061275+00:00",
+      "last_seen": "2026-12-20T11:50:25.393251+00:00",
       "last_error": null
     },
     "russiarunning-commerce-189": {
@@ -64965,7 +64666,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:36.581765+00:00",
-      "last_seen": "2026-12-20T06:16:04.052327+00:00",
+      "last_seen": "2026-12-20T11:50:26.190863+00:00",
       "last_error": null
     },
     "russiarunning-commerce-190": {
@@ -65112,7 +64813,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:36.573335+00:00",
-      "last_seen": "2026-12-20T06:16:04.756891+00:00",
+      "last_seen": "2026-12-20T11:50:27.141557+00:00",
       "last_error": null
     },
     "russiarunning-commerce-191": {
@@ -65259,7 +64960,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:37.898090+00:00",
-      "last_seen": "2026-12-20T06:16:04.752874+00:00",
+      "last_seen": "2026-12-20T11:50:27.106323+00:00",
       "last_error": null
     },
     "new-race-180": {
@@ -65306,7 +65007,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:44.541514+00:00",
-      "last_seen": "2026-12-20T06:16:25.202500+00:00",
+      "last_seen": "2026-12-20T11:50:56.726708+00:00",
       "last_error": null
     },
     "new-race-181": {
@@ -65353,7 +65054,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-11T13:31:45.658334+00:00",
-      "last_seen": "2026-12-20T06:16:25.308334+00:00",
+      "last_seen": "2026-12-20T11:50:57.619485+00:00",
       "last_error": null
     },
     "new-race-192": {
@@ -65464,7 +65165,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T09:00:26.505464+00:00",
-      "last_seen": "2026-12-20T06:16:05.156046+00:00",
+      "last_seen": "2026-12-20T11:50:27.090740+00:00",
       "last_error": null
     },
     "new-race-193": {
@@ -65575,7 +65276,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T09:00:27.478348+00:00",
-      "last_seen": "2026-12-20T06:16:05.140722+00:00",
+      "last_seen": "2026-12-20T11:50:28.039008+00:00",
       "last_error": null
     },
     "new-race-194": {
@@ -65686,7 +65387,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T09:00:27.520903+00:00",
-      "last_seen": "2026-12-20T06:16:05.775230+00:00",
+      "last_seen": "2026-12-20T11:50:28.819719+00:00",
       "last_error": null
     },
     "new-race-195": {
@@ -65797,7 +65498,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T09:00:27.544455+00:00",
-      "last_seen": "2026-12-20T06:16:05.776533+00:00",
+      "last_seen": "2026-12-20T11:50:28.808527+00:00",
       "last_error": null
     },
     "new-race-196": {
@@ -65908,7 +65609,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T09:00:27.595894+00:00",
-      "last_seen": "2026-12-20T06:16:06.147411+00:00",
+      "last_seen": "2026-12-20T11:50:28.988925+00:00",
       "last_error": null
     },
     "russiarunning-commerce-192": {
@@ -66055,7 +65756,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T09:00:26.510105+00:00",
-      "last_seen": "2026-12-20T06:16:05.183316+00:00",
+      "last_seen": "2026-12-20T11:50:27.102067+00:00",
       "last_error": null
     },
     "russiarunning-commerce-193": {
@@ -66202,7 +65903,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T09:00:27.482763+00:00",
-      "last_seen": "2026-12-20T06:16:05.150099+00:00",
+      "last_seen": "2026-12-20T11:50:28.049623+00:00",
       "last_error": null
     },
     "russiarunning-commerce-194": {
@@ -66349,7 +66050,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T09:00:27.525581+00:00",
-      "last_seen": "2026-12-20T06:16:05.787583+00:00",
+      "last_seen": "2026-12-20T11:50:28.832715+00:00",
       "last_error": null
     },
     "russiarunning-commerce-195": {
@@ -66496,7 +66197,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T09:00:27.549066+00:00",
-      "last_seen": "2026-12-20T06:16:05.794806+00:00",
+      "last_seen": "2026-12-20T11:50:28.819041+00:00",
       "last_error": null
     },
     "russiarunning-commerce-196": {
@@ -66643,7 +66344,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T09:00:27.600326+00:00",
-      "last_seen": "2026-12-20T06:16:06.156472+00:00",
+      "last_seen": "2026-12-20T11:50:28.999256+00:00",
       "last_error": null
     },
     "new-race-197": {
@@ -66754,7 +66455,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T10:18:29.373062+00:00",
-      "last_seen": "2026-12-20T06:16:06.166121+00:00",
+      "last_seen": "2026-12-20T11:50:30.087315+00:00",
       "last_error": null
     },
     "new-race-198": {
@@ -66865,7 +66566,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T10:18:29.382320+00:00",
-      "last_seen": "2026-12-20T06:16:06.768765+00:00",
+      "last_seen": "2026-12-20T11:50:30.854636+00:00",
       "last_error": null
     },
     "new-race-199": {
@@ -66976,7 +66677,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T10:18:30.161850+00:00",
-      "last_seen": "2026-12-20T06:16:06.779503+00:00",
+      "last_seen": "2026-12-20T11:50:30.989598+00:00",
       "last_error": null
     },
     "new-race-200": {
@@ -67087,7 +66788,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T10:18:30.562286+00:00",
-      "last_seen": "2026-12-20T06:16:07.152533+00:00",
+      "last_seen": "2026-12-20T11:50:30.852075+00:00",
       "last_error": null
     },
     "new-race-201": {
@@ -67198,7 +66899,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T10:18:30.525202+00:00",
-      "last_seen": "2026-12-20T06:16:07.172404+00:00",
+      "last_seen": "2026-12-20T11:50:32.265444+00:00",
       "last_error": null
     },
     "new-race-202": {
@@ -67309,7 +67010,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T10:18:31.310198+00:00",
-      "last_seen": "2026-12-20T06:16:07.916828+00:00",
+      "last_seen": "2026-12-20T11:50:33.187356+00:00",
       "last_error": null
     },
     "new-race-203": {
@@ -67420,7 +67121,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T10:18:31.711346+00:00",
-      "last_seen": "2026-12-20T06:16:07.913604+00:00",
+      "last_seen": "2026-12-20T11:50:33.276820+00:00",
       "last_error": null
     },
     "new-race-204": {
@@ -67531,7 +67232,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T10:18:31.673438+00:00",
-      "last_seen": "2026-12-20T06:16:08.170237+00:00",
+      "last_seen": "2026-12-20T11:50:33.237464+00:00",
       "last_error": null
     },
     "new-race-205": {
@@ -67642,7 +67343,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T10:18:32.535054+00:00",
-      "last_seen": "2026-12-20T06:16:08.328829+00:00",
+      "last_seen": "2026-12-20T11:50:33.989020+00:00",
       "last_error": null
     },
     "new-race-206": {
@@ -67753,7 +67454,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T10:18:32.858972+00:00",
-      "last_seen": "2026-12-20T06:16:08.947054+00:00",
+      "last_seen": "2026-12-20T11:50:34.933711+00:00",
       "last_error": null
     },
     "new-race-207": {
@@ -67864,7 +67565,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T10:18:33.099070+00:00",
-      "last_seen": "2026-12-20T06:16:08.964145+00:00",
+      "last_seen": "2026-12-20T11:50:34.886759+00:00",
       "last_error": null
     },
     "new-race-208": {
@@ -67975,7 +67676,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T10:18:33.983061+00:00",
-      "last_seen": "2026-12-20T06:16:09.175268+00:00",
+      "last_seen": "2026-12-20T11:50:34.991154+00:00",
       "last_error": null
     },
     "russiarunning-commerce-197": {
@@ -68122,7 +67823,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T10:18:29.376652+00:00",
-      "last_seen": "2026-12-20T06:16:06.174447+00:00",
+      "last_seen": "2026-12-20T11:50:30.097271+00:00",
       "last_error": null
     },
     "russiarunning-commerce-198": {
@@ -68269,7 +67970,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T10:18:29.392261+00:00",
-      "last_seen": "2026-12-20T06:16:06.779213+00:00",
+      "last_seen": "2026-12-20T11:50:30.873573+00:00",
       "last_error": null
     },
     "russiarunning-commerce-199": {
@@ -68416,7 +68117,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T10:18:30.165542+00:00",
-      "last_seen": "2026-12-20T06:16:06.788698+00:00",
+      "last_seen": "2026-12-20T11:50:30.999407+00:00",
       "last_error": null
     },
     "russiarunning-commerce-200": {
@@ -68563,7 +68264,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T10:18:30.565843+00:00",
-      "last_seen": "2026-12-20T06:16:07.161310+00:00",
+      "last_seen": "2026-12-20T11:50:30.866372+00:00",
       "last_error": null
     },
     "russiarunning-commerce-201": {
@@ -68710,7 +68411,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T10:18:30.528769+00:00",
-      "last_seen": "2026-12-20T06:16:07.180638+00:00",
+      "last_seen": "2026-12-20T11:50:32.275826+00:00",
       "last_error": null
     },
     "russiarunning-commerce-202": {
@@ -68857,7 +68558,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T10:18:31.313752+00:00",
-      "last_seen": "2026-12-20T06:16:07.946108+00:00",
+      "last_seen": "2026-12-20T11:50:33.198443+00:00",
       "last_error": null
     },
     "russiarunning-commerce-203": {
@@ -69004,7 +68705,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T10:18:31.714844+00:00",
-      "last_seen": "2026-12-20T06:16:07.948912+00:00",
+      "last_seen": "2026-12-20T11:50:33.285673+00:00",
       "last_error": null
     },
     "russiarunning-commerce-204": {
@@ -69151,7 +68852,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T10:18:31.677000+00:00",
-      "last_seen": "2026-12-20T06:16:08.179078+00:00",
+      "last_seen": "2026-12-20T11:50:33.247385+00:00",
       "last_error": null
     },
     "russiarunning-commerce-205": {
@@ -69298,7 +68999,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T10:18:32.538683+00:00",
-      "last_seen": "2026-12-20T06:16:08.337960+00:00",
+      "last_seen": "2026-12-20T11:50:33.999247+00:00",
       "last_error": null
     },
     "russiarunning-commerce-206": {
@@ -69445,7 +69146,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T10:18:32.862477+00:00",
-      "last_seen": "2026-12-20T06:16:08.957738+00:00",
+      "last_seen": "2026-12-20T11:50:34.942576+00:00",
       "last_error": null
     },
     "russiarunning-commerce-207": {
@@ -69592,7 +69293,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T10:18:33.102594+00:00",
-      "last_seen": "2026-12-20T06:16:08.972632+00:00",
+      "last_seen": "2026-12-20T11:50:34.898198+00:00",
       "last_error": null
     },
     "russiarunning-commerce-208": {
@@ -69739,7 +69440,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T10:18:33.986766+00:00",
-      "last_seen": "2026-12-20T06:16:09.183843+00:00",
+      "last_seen": "2026-12-20T11:50:34.999939+00:00",
       "last_error": null
     },
     "new-race-209": {
@@ -69850,7 +69551,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T15:37:14.484844+00:00",
-      "last_seen": "2026-12-20T06:16:09.326771+00:00",
+      "last_seen": "2026-12-20T11:50:35.526862+00:00",
       "last_error": null
     },
     "new-race-210": {
@@ -69961,7 +69662,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T15:37:14.566900+00:00",
-      "last_seen": "2026-12-20T06:16:09.959742+00:00",
+      "last_seen": "2026-12-20T11:50:36.558452+00:00",
       "last_error": null
     },
     "new-race-211": {
@@ -70072,7 +69773,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T15:37:14.742981+00:00",
-      "last_seen": "2026-12-20T06:16:09.972497+00:00",
+      "last_seen": "2026-12-20T11:50:36.528943+00:00",
       "last_error": null
     },
     "new-race-212": {
@@ -70183,7 +69884,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T15:37:15.851689+00:00",
-      "last_seen": "2026-12-20T06:16:10.185151+00:00",
+      "last_seen": "2026-12-20T11:50:36.692213+00:00",
       "last_error": null
     },
     "new-race-213": {
@@ -70294,7 +69995,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T15:37:15.946622+00:00",
-      "last_seen": "2026-12-20T06:16:10.324610+00:00",
+      "last_seen": "2026-12-20T11:50:37.464640+00:00",
       "last_error": null
     },
     "new-race-214": {
@@ -70405,7 +70106,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T15:37:15.943373+00:00",
-      "last_seen": "2026-12-20T06:16:11.034967+00:00",
+      "last_seen": "2026-12-20T11:50:38.608978+00:00",
       "last_error": null
     },
     "new-race-215": {
@@ -70516,7 +70217,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T15:37:16.120994+00:00",
-      "last_seen": "2026-12-20T06:16:11.033747+00:00",
+      "last_seen": "2026-12-20T11:50:38.605100+00:00",
       "last_error": null
     },
     "new-race-216": {
@@ -70627,7 +70328,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T15:37:17.247590+00:00",
-      "last_seen": "2026-12-20T06:16:11.435592+00:00",
+      "last_seen": "2026-12-20T11:50:38.736075+00:00",
       "last_error": null
     },
     "new-race-217": {
@@ -70738,7 +70439,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T15:37:17.380543+00:00",
-      "last_seen": "2026-12-20T06:16:11.460772+00:00",
+      "last_seen": "2026-12-20T11:50:39.638721+00:00",
       "last_error": null
     },
     "new-race-218": {
@@ -70849,7 +70550,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T15:37:17.411212+00:00",
-      "last_seen": "2026-12-20T06:16:12.049436+00:00",
+      "last_seen": "2026-12-20T11:50:40.405583+00:00",
       "last_error": null
     },
     "new-race-219": {
@@ -70960,7 +70661,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T15:37:17.556555+00:00",
-      "last_seen": "2026-12-20T06:16:12.321596+00:00",
+      "last_seen": "2026-12-20T11:50:40.482767+00:00",
       "last_error": null
     },
     "russiarunning-commerce-209": {
@@ -71107,7 +70808,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T15:37:14.489260+00:00",
-      "last_seen": "2026-12-20T06:16:09.335405+00:00",
+      "last_seen": "2026-12-20T11:50:35.536826+00:00",
       "last_error": null
     },
     "russiarunning-commerce-210": {
@@ -71254,7 +70955,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T15:37:14.577539+00:00",
-      "last_seen": "2026-12-20T06:16:09.970122+00:00",
+      "last_seen": "2026-12-20T11:50:36.568439+00:00",
       "last_error": null
     },
     "russiarunning-commerce-211": {
@@ -71401,7 +71102,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T15:37:14.747873+00:00",
-      "last_seen": "2026-12-20T06:16:09.981033+00:00",
+      "last_seen": "2026-12-20T11:50:36.558165+00:00",
       "last_error": null
     },
     "russiarunning-commerce-212": {
@@ -71548,7 +71249,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T15:37:15.856312+00:00",
-      "last_seen": "2026-12-20T06:16:10.193878+00:00",
+      "last_seen": "2026-12-20T11:50:36.702171+00:00",
       "last_error": null
     },
     "russiarunning-commerce-213": {
@@ -71695,7 +71396,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T15:37:15.953059+00:00",
-      "last_seen": "2026-12-20T06:16:10.333360+00:00",
+      "last_seen": "2026-12-20T11:50:37.474933+00:00",
       "last_error": null
     },
     "russiarunning-commerce-214": {
@@ -71842,7 +71543,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T15:37:15.948690+00:00",
-      "last_seen": "2026-12-20T06:16:11.051631+00:00",
+      "last_seen": "2026-12-20T11:50:38.623169+00:00",
       "last_error": null
     },
     "russiarunning-commerce-215": {
@@ -71989,7 +71690,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T15:37:16.125692+00:00",
-      "last_seen": "2026-12-20T06:16:11.047903+00:00",
+      "last_seen": "2026-12-20T11:50:38.618897+00:00",
       "last_error": null
     },
     "russiarunning-commerce-216": {
@@ -72136,7 +71837,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T15:37:17.252157+00:00",
-      "last_seen": "2026-12-20T06:16:11.444278+00:00",
+      "last_seen": "2026-12-20T11:50:38.745927+00:00",
       "last_error": null
     },
     "russiarunning-commerce-217": {
@@ -72283,7 +71984,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T15:37:17.390377+00:00",
-      "last_seen": "2026-12-20T06:16:11.469233+00:00",
+      "last_seen": "2026-12-20T11:50:39.649320+00:00",
       "last_error": null
     },
     "russiarunning-commerce-218": {
@@ -72430,7 +72131,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T15:37:17.415801+00:00",
-      "last_seen": "2026-12-20T06:16:12.057943+00:00",
+      "last_seen": "2026-12-20T11:50:40.416777+00:00",
       "last_error": null
     },
     "russiarunning-commerce-219": {
@@ -72577,7 +72278,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-12T15:37:17.561342+00:00",
-      "last_seen": "2026-12-20T06:16:12.330194+00:00",
+      "last_seen": "2026-12-20T11:50:40.512102+00:00",
       "last_error": null
     },
     "new-race-220": {
@@ -72688,7 +72389,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-13T01:36:38.286216+00:00",
-      "last_seen": "2026-12-20T06:16:12.440669+00:00",
+      "last_seen": "2026-12-20T11:50:40.486983+00:00",
       "last_error": null
     },
     "russiarunning-commerce-220": {
@@ -72835,7 +72536,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-13T01:36:38.291035+00:00",
-      "last_seen": "2026-12-20T06:16:12.449950+00:00",
+      "last_seen": "2026-12-20T11:50:40.511503+00:00",
       "last_error": null
     },
     "new-race-242": {
@@ -72978,7 +72679,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-13T16:12:18.475180+00:00",
-      "last_seen": "2026-12-20T06:16:12.167008+00:00",
+      "last_seen": "2026-12-20T11:50:40.303395+00:00",
       "last_error": null
     },
     "new-race-243": {
@@ -73121,7 +72822,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-13T16:12:59.213155+00:00",
-      "last_seen": "2026-12-20T06:16:53.658904+00:00",
+      "last_seen": "2026-12-20T11:51:38.397422+00:00",
       "last_error": null
     },
     "russiarunning-commerce-243": {
@@ -73312,7 +73013,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-13T16:12:59.219468+00:00",
-      "last_seen": "2026-12-20T06:16:53.668311+00:00",
+      "last_seen": "2026-12-20T11:51:38.405575+00:00",
       "last_error": null
     },
     "official-commerce-150": {
@@ -73477,7 +73178,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-15T06:40:41.138007+00:00",
-      "last_seen": "2026-12-20T06:16:20.769379+00:00",
+      "last_seen": "2026-12-20T11:50:52.859512+00:00",
       "last_error": null,
       "dismissed_catalog": "1b2a153cf4f31a11701764151e5548580591fc2c4e7de06d089157e46f62a76b",
       "dismissed_source": "220b2e59a6f3e168991d78acc485730efb26f66ea9db6ec0a088d30ec2e43ac6"
@@ -73558,7 +73259,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-15T13:20:43.141913+00:00",
-      "last_seen": "2026-12-20T06:16:12.478536+00:00",
+      "last_seen": "2026-12-20T11:50:41.345674+00:00",
       "last_error": null
     },
     "new-race-251": {
@@ -73637,7 +73338,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-15T13:20:43.657347+00:00",
-      "last_seen": "2026-12-20T06:16:12.750081+00:00",
+      "last_seen": "2026-12-20T11:50:41.359798+00:00",
       "last_error": null
     },
     "new-race-250": {
@@ -73780,7 +73481,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-15T13:21:30.099705+00:00",
-      "last_seen": "2026-12-20T06:16:53.770213+00:00",
+      "last_seen": "2026-12-20T11:51:39.315197+00:00",
       "last_error": null
     },
     "russiarunning-commerce-250": {
@@ -73971,7 +73672,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-15T13:21:30.104797+00:00",
-      "last_seen": "2026-12-20T06:16:53.776651+00:00",
+      "last_seen": "2026-12-20T11:51:39.322702+00:00",
       "last_error": null
     },
     "new-race-252": {
@@ -74178,7 +73879,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-16T04:37:04.495962+00:00",
-      "last_seen": "2026-12-20T06:16:54.388113+00:00",
+      "last_seen": "2026-12-20T11:51:39.339419+00:00",
       "last_error": null
     },
     "russiarunning-commerce-252": {
@@ -74501,7 +74202,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-16T04:37:04.509069+00:00",
-      "last_seen": "2026-12-20T06:16:54.395268+00:00",
+      "last_seen": "2026-12-20T11:51:39.346486+00:00",
       "last_error": null
     },
     "new-race-253": {
@@ -74644,7 +74345,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-16T08:04:54.187843+00:00",
-      "last_seen": "2026-12-20T06:16:54.626278+00:00",
+      "last_seen": "2026-12-20T11:51:39.310309+00:00",
       "last_error": null
     },
     "russiarunning-commerce-253": {
@@ -74862,7 +74563,7 @@
           "date": "2027-12-12",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 5,
           "mapping_changed": false,
           "variants": [
             {
@@ -74965,36 +74666,9 @@
           "programme_sha256": "b337576d2963f1a4f8aab64b22a4fb84e7e4a89260fa0f5abd95ab9a1f49fe34"
         }
       ],
-      "changes": {
-        "catalogue_gaps": {
-          "unlisted_courses": [
-            {
-              "code": "548e79c2-340e-4449-9cb4-24dd0759c1bf",
-              "name": "2028 М",
-              "km": 2.028,
-              "raw_km": 2.028,
-              "date": "2027-12-12",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "548e79c2-340e-4449-9cb4-24dd0759c1bf",
-                  "name": "2028 М"
-                }
-              ],
-              "registration_disabled": {
-                "548e79c2-340e-4449-9cb4-24dd0759c1bf": false
-              },
-              "regulation_code": "b2579c73-dc1e-4afb-8098-dd2f9a744a97",
-              "programme_sha256": "b337576d2963f1a4f8aab64b22a4fb84e7e4a89260fa0f5abd95ab9a1f49fe34"
-            }
-          ]
-        }
-      },
+      "changes": {},
       "first_seen": "2026-12-16T08:04:54.196045+00:00",
-      "last_seen": "2026-12-20T06:16:54.633355+00:00",
+      "last_seen": "2026-12-20T11:51:39.318548+00:00",
       "last_error": null
     },
     "new-race-255": {
@@ -75137,7 +74811,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-16T23:29:54.801968+00:00",
-      "last_seen": "2026-12-20T06:16:54.555417+00:00",
+      "last_seen": "2026-12-20T11:51:40.163165+00:00",
       "last_error": null
     },
     "new-race-256": {
@@ -75210,6 +74884,22 @@
             }
           ],
           "catalog_id": 4
+        },
+        {
+          "code": "distance:42.2",
+          "name": "Марафон",
+          "km": 42.2,
+          "date": "2027-06-13",
+          "audience": "adult",
+          "mapping_changed": false,
+          "relay": false,
+          "variants": [
+            {
+              "code": "distance:42.2",
+              "name": "Марафон"
+            }
+          ],
+          "catalog_id": 6
         },
         {
           "code": "distance:6.06",
@@ -75326,29 +75016,13 @@
           "catalog_id": 5
         }
       ],
-      "changes": {
-        "added": [
-          {
-            "code": "distance:42.2",
-            "name": "Марафон",
-            "km": 42.2,
-            "date": "2027-06-13",
-            "audience": "adult",
-            "mapping_changed": false,
-            "relay": false,
-            "variants": [
-              {
-                "code": "distance:42.2",
-                "name": "Марафон"
-              }
-            ],
-            "catalog_id": 6
-          }
-        ]
-      },
+      "changes": {},
       "first_seen": "2026-12-16T23:29:54.942616+00:00",
-      "last_seen": "2026-12-20T06:16:12.876027+00:00",
-      "last_error": null
+      "last_seen": "2026-12-20T11:50:41.402843+00:00",
+      "last_error": null,
+      "accepted_additions": [
+        "distance:42.2"
+      ]
     },
     "russiarunning-commerce-255": {
       "race_id": 255,
@@ -75582,7 +75256,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-16T23:29:54.806987+00:00",
-      "last_seen": "2026-12-20T06:16:54.561590+00:00",
+      "last_seen": "2026-12-20T11:51:40.169168+00:00",
       "last_error": null
     },
     "new-race-263": {
@@ -75661,7 +75335,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-18T16:02:27.609567+00:00",
-      "last_seen": "2026-12-20T06:16:54.767595+00:00",
+      "last_seen": "2026-12-20T11:51:43.538425+00:00",
       "last_error": null
     },
     "toplist-commerce-122": {
@@ -75781,32 +75455,62 @@
         {
           "code": "46204",
           "name": "12.7 км / +405 м",
-          "km": 12.7,
+          "km": 12,
           "date": "2027-08-22",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 2,
           "variants": [
             {
               "code": "46204",
               "name": "12.7 км / +405 м"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "12.7 км / +405 м",
+            "km": 12.7,
+            "raw_km": null,
+            "date": "2027-08-22",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "46204",
+                "name": "12.7 км / +405 м"
+              }
+            ]
+          },
+          "review_url": "https://disk.yandex.ru/d/RbrjONfWR4Wdcw"
         },
         {
           "code": "46205",
           "name": "22.4 км / +550 м",
-          "km": 22.4,
+          "km": 22.3,
           "date": "2027-08-22",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 3,
           "variants": [
             {
               "code": "46205",
               "name": "22.4 км / +550 м"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "22.4 км / +550 м",
+            "km": 22.4,
+            "raw_km": null,
+            "date": "2027-08-22",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "46205",
+                "name": "22.4 км / +550 м"
+              }
+            ]
+          },
+          "review_url": "https://disk.yandex.ru/d/RbrjONfWR4Wdcw"
         },
         {
           "code": "46206",
@@ -75836,7 +75540,23 @@
               "code": "46207",
               "name": "1.3 км / +50 м"
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "1.3 км / +50 м",
+            "km": 1.3,
+            "raw_km": null,
+            "date": "2027-08-22",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "46207",
+                "name": "1.3 км / +50 м"
+              }
+            ]
+          },
+          "exclude_from_catalogue": true,
+          "review_url": "https://disk.yandex.ru/d/RbrjONfWR4Wdcw"
         },
         {
           "code": "46209",
@@ -75851,7 +75571,23 @@
               "code": "46209",
               "name": "5 км / Онлайн-забег в любое время и месте. Медаль финишера можно получить в Иркутске или вышлем любой доставкой (за счет получателя)."
             }
-          ]
+          ],
+          "reviewed_original": {
+            "name": "5 км / Онлайн-забег в любое время и месте. Медаль финишера можно получить в Иркутске или вышлем любой доставкой (за счет получателя).",
+            "km": 5,
+            "raw_km": null,
+            "date": "2027-08-22",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "46209",
+                "name": "5 км / Онлайн-забег в любое время и месте. Медаль финишера можно получить в Иркутске или вышлем любой доставкой (за счет получателя)."
+              }
+            ]
+          },
+          "exclude_from_catalogue": true,
+          "review_url": "https://disk.yandex.ru/d/RbrjONfWR4Wdcw"
         }
       ],
       "changes": {
@@ -75871,66 +75607,6 @@
                   "name": "6 км / +175 м"
                 }
               ]
-            },
-            {
-              "code": "46204",
-              "name": "12.7 км / +405 м",
-              "km": 12.7,
-              "date": "2027-08-22",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "variants": [
-                {
-                  "code": "46204",
-                  "name": "12.7 км / +405 м"
-                }
-              ]
-            },
-            {
-              "code": "46205",
-              "name": "22.4 км / +550 м",
-              "km": 22.4,
-              "date": "2027-08-22",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "variants": [
-                {
-                  "code": "46205",
-                  "name": "22.4 км / +550 м"
-                }
-              ]
-            },
-            {
-              "code": "46207",
-              "name": "1.3 км / +50 м",
-              "km": 1.3,
-              "date": "2027-08-22",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "variants": [
-                {
-                  "code": "46207",
-                  "name": "1.3 км / +50 м"
-                }
-              ]
-            },
-            {
-              "code": "46209",
-              "name": "5 км / Онлайн-забег в любое время и месте. Медаль финишера можно получить в Иркутске или вышлем любой доставкой (за счет получателя).",
-              "km": 5,
-              "date": "2027-08-22",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "variants": [
-                {
-                  "code": "46209",
-                  "name": "5 км / Онлайн-забег в любое время и месте. Медаль финишера можно получить в Иркутске или вышлем любой доставкой (за счет получателя)."
-                }
-              ]
             }
           ],
           "not_found_in_source": [
@@ -75939,24 +75615,12 @@
               "km": 5,
               "name": "",
               "audience": "adult"
-            },
-            {
-              "id": 2,
-              "km": 12,
-              "name": "",
-              "audience": "adult"
-            },
-            {
-              "id": 3,
-              "km": 22.3,
-              "name": "",
-              "audience": "adult"
             }
           ]
         }
       },
       "first_seen": "2026-12-18T16:02:27.430361+00:00",
-      "last_seen": "2026-12-20T06:16:56.164864+00:00",
+      "last_seen": "2026-12-20T11:51:44.285512+00:00",
       "last_error": null
     },
     "russiarunning-commerce-263": {
@@ -76218,7 +75882,7 @@
           "date": "2027-10-02",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 3,
           "mapping_changed": false,
           "variants": [
             {
@@ -76240,7 +75904,7 @@
           "date": "2027-10-02",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 4,
           "mapping_changed": false,
           "variants": [
             {
@@ -76321,58 +75985,9 @@
           "programme_sha256": "b1ee9345bbe5cc8c5052b1bfe0df115d6e5fd69a326ed59dc58f12b0796a2a8c"
         }
       ],
-      "changes": {
-        "catalogue_gaps": {
-          "unlisted_courses": [
-            {
-              "code": "5cfb335e-8455-44cc-81ba-ceea433ef900",
-              "name": "2 км (от 9 лет)",
-              "km": 2,
-              "raw_km": 2,
-              "date": "2027-10-02",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "5cfb335e-8455-44cc-81ba-ceea433ef900",
-                  "name": "2 км (от 9 лет)"
-                }
-              ],
-              "registration_disabled": {
-                "5cfb335e-8455-44cc-81ba-ceea433ef900": false
-              },
-              "regulation_code": "bfb48ab7-2763-43f1-9be3-bcb052e9e423",
-              "programme_sha256": "b1ee9345bbe5cc8c5052b1bfe0df115d6e5fd69a326ed59dc58f12b0796a2a8c"
-            },
-            {
-              "code": "86628c08-c91d-4efe-8b03-f8560259a652",
-              "name": "3 км (от 10 лет)",
-              "km": 3,
-              "raw_km": 3,
-              "date": "2027-10-02",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "86628c08-c91d-4efe-8b03-f8560259a652",
-                  "name": "3 км (от 10 лет)"
-                }
-              ],
-              "registration_disabled": {
-                "86628c08-c91d-4efe-8b03-f8560259a652": false
-              },
-              "regulation_code": "bfb48ab7-2763-43f1-9be3-bcb052e9e423",
-              "programme_sha256": "b1ee9345bbe5cc8c5052b1bfe0df115d6e5fd69a326ed59dc58f12b0796a2a8c"
-            }
-          ]
-        }
-      },
+      "changes": {},
       "first_seen": "2026-12-18T16:02:27.618539+00:00",
-      "last_seen": "2026-12-20T06:16:54.776727+00:00",
+      "last_seen": "2026-12-20T11:51:43.550557+00:00",
       "last_error": null
     },
     "new-race-271": {
@@ -76547,7 +76162,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-18T21:10:50.603425+00:00",
-      "last_seen": "2026-12-20T06:16:12.916239+00:00",
+      "last_seen": "2026-12-20T11:50:41.404632+00:00",
       "last_error": null
     },
     "new-race-272": {
@@ -76722,7 +76337,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-19T06:15:06.017361+00:00",
-      "last_seen": "2026-12-20T06:16:57.564376+00:00",
+      "last_seen": "2026-12-20T11:51:47.441686+00:00",
       "last_error": null
     },
     "new-race-273": {
@@ -76865,7 +76480,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-19T06:15:06.328029+00:00",
-      "last_seen": "2026-12-20T06:16:58.081355+00:00",
+      "last_seen": "2026-12-20T11:51:48.296822+00:00",
       "last_error": null
     },
     "new-race-274": {
@@ -77040,7 +76655,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-19T06:15:06.908382+00:00",
-      "last_seen": "2026-12-20T06:16:58.268492+00:00",
+      "last_seen": "2026-12-20T11:51:48.966376+00:00",
       "last_error": null
     },
     "new-race-278": {
@@ -77151,7 +76766,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-19T15:14:48.846205+00:00",
-      "last_seen": "2026-12-20T06:16:13.710833+00:00",
+      "last_seen": "2026-12-20T11:50:43.588846+00:00",
       "last_error": null
     },
     "new-race-279": {
@@ -77262,7 +76877,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-19T15:14:49.040639+00:00",
-      "last_seen": "2026-12-20T06:16:14.001626+00:00",
+      "last_seen": "2026-12-20T11:50:43.588987+00:00",
       "last_error": null
     },
     "new-race-280": {
@@ -77373,7 +76988,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-19T15:14:49.121117+00:00",
-      "last_seen": "2026-12-20T06:16:14.066537+00:00",
+      "last_seen": "2026-12-20T11:50:43.578468+00:00",
       "last_error": null
     },
     "russiarunning-commerce-278": {
@@ -77520,7 +77135,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-19T15:14:48.853174+00:00",
-      "last_seen": "2026-12-20T06:16:13.719514+00:00",
+      "last_seen": "2026-12-20T11:50:43.599078+00:00",
       "last_error": null
     },
     "russiarunning-commerce-279": {
@@ -77667,7 +77282,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-19T15:14:49.047261+00:00",
-      "last_seen": "2026-12-20T06:16:14.010439+00:00",
+      "last_seen": "2026-12-20T11:50:43.611709+00:00",
       "last_error": null
     },
     "russiarunning-commerce-280": {
@@ -77814,7 +77429,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-19T15:14:49.127680+00:00",
-      "last_seen": "2026-12-20T06:16:14.075013+00:00",
+      "last_seen": "2026-12-20T11:50:43.588325+00:00",
       "last_error": null
     },
     "new-race-275": {
@@ -77893,7 +77508,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-19T15:15:53.437259+00:00",
-      "last_seen": "2026-12-20T06:16:54.807247+00:00",
+      "last_seen": "2026-12-20T11:51:40.135672+00:00",
       "last_error": null
     },
     "new-race-276": {
@@ -77940,7 +77555,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-19T15:15:54.119343+00:00",
-      "last_seen": "2026-12-20T06:16:55.403386+00:00",
+      "last_seen": "2026-12-20T11:51:43.360211+00:00",
       "last_error": null
     },
     "new-race-277": {
@@ -78115,7 +77730,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-19T15:15:54.840447+00:00",
-      "last_seen": "2026-12-20T06:16:55.501625+00:00",
+      "last_seen": "2026-12-20T11:51:43.359632+00:00",
       "last_error": null
     },
     "russiarunning-commerce-276": {
@@ -78262,7 +77877,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-19T15:15:54.124018+00:00",
-      "last_seen": "2026-12-20T06:16:55.409187+00:00",
+      "last_seen": "2026-12-20T11:51:43.366026+00:00",
       "last_error": null
     },
     "russiarunning-commerce-277": {
@@ -78424,7 +78039,7 @@
           "date": "2027-03-21",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 2,
           "mapping_changed": false,
           "variants": [
             {
@@ -78436,7 +78051,22 @@
             "10_2": false
           },
           "regulation_code": "dcb424bc-4366-445c-8e66-005347236c38",
-          "programme_sha256": "e88f93e6b9d840967f04457df747d7d72cd31ef096dec75ee43e17bb493cc99a"
+          "programme_sha256": "e88f93e6b9d840967f04457df747d7d72cd31ef096dec75ee43e17bb493cc99a",
+          "reviewed_original": {
+            "name": "10км",
+            "km": 10,
+            "raw_km": 10,
+            "date": "2027-03-21",
+            "relay": false,
+            "audience": "unknown",
+            "variants": [
+              {
+                "code": "10_2",
+                "name": "10км (без футболки)"
+              }
+            ]
+          },
+          "review_url": "https://reg.russiarunning.com/event/Simferopolskiypolumarafon2027"
         },
         {
           "code": "21",
@@ -78515,44 +78145,9 @@
           "programme_sha256": "e88f93e6b9d840967f04457df747d7d72cd31ef096dec75ee43e17bb493cc99a"
         }
       ],
-      "changes": {
-        "catalogue_gaps": {
-          "unlisted_courses": [
-            {
-              "code": "10_2",
-              "name": "10км",
-              "km": 10,
-              "raw_km": 10,
-              "date": "2027-03-21",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "10_2",
-                  "name": "10км (без футболки)"
-                }
-              ],
-              "registration_disabled": {
-                "10_2": false
-              },
-              "regulation_code": "dcb424bc-4366-445c-8e66-005347236c38",
-              "programme_sha256": "e88f93e6b9d840967f04457df747d7d72cd31ef096dec75ee43e17bb493cc99a"
-            }
-          ],
-          "not_found_in_source": [
-            {
-              "id": 2,
-              "km": 10,
-              "name": "10км (без футболки)",
-              "audience": "adult"
-            }
-          ]
-        }
-      },
+      "changes": {},
       "first_seen": "2026-12-19T15:15:54.894842+00:00",
-      "last_seen": "2026-12-20T06:16:55.510458+00:00",
+      "last_seen": "2026-12-20T11:51:43.370377+00:00",
       "last_error": null
     },
     "new-race-282": {
@@ -78727,7 +78322,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-19T20:18:24.448292+00:00",
-      "last_seen": "2026-12-20T06:16:13.636822+00:00",
+      "last_seen": "2026-12-20T11:50:42.434270+00:00",
       "last_error": null
     },
     "new-race-283": {
@@ -78838,7 +78433,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-19T20:18:26.300685+00:00",
-      "last_seen": "2026-12-20T06:16:14.695432+00:00",
+      "last_seen": "2026-12-20T11:50:44.424041+00:00",
       "last_error": null
     },
     "new-race-284": {
@@ -78949,7 +78544,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-19T20:18:26.302328+00:00",
-      "last_seen": "2026-12-20T06:16:14.931448+00:00",
+      "last_seen": "2026-12-20T11:50:45.197674+00:00",
       "last_error": null
     },
     "new-race-285": {
@@ -79060,7 +78655,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-19T20:18:27.067478+00:00",
-      "last_seen": "2026-12-20T06:16:15.029393+00:00",
+      "last_seen": "2026-12-20T11:50:45.159070+00:00",
       "last_error": null
     },
     "russiarunning-commerce-283": {
@@ -79207,7 +78802,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-19T20:18:26.307923+00:00",
-      "last_seen": "2026-12-20T06:16:14.713933+00:00",
+      "last_seen": "2026-12-20T11:50:44.434229+00:00",
       "last_error": null
     },
     "russiarunning-commerce-284": {
@@ -79354,7 +78949,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-19T20:18:26.311105+00:00",
-      "last_seen": "2026-12-20T06:16:14.940492+00:00",
+      "last_seen": "2026-12-20T11:50:45.206280+00:00",
       "last_error": null
     },
     "russiarunning-commerce-285": {
@@ -79501,7 +79096,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-19T20:18:27.075814+00:00",
-      "last_seen": "2026-12-20T06:16:15.038596+00:00",
+      "last_seen": "2026-12-20T11:50:45.169399+00:00",
       "last_error": null
     },
     "new-race-281": {
@@ -79708,7 +79303,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-19T20:19:21.445595+00:00",
-      "last_seen": "2026-12-20T06:16:55.747928+00:00",
+      "last_seen": "2026-12-20T11:51:44.459280+00:00",
       "last_error": null
     },
     "russiarunning-commerce-281": {
@@ -79948,7 +79543,7 @@
           "date": "2027-05-10",
           "relay": false,
           "audience": "unknown",
-          "catalog_id": null,
+          "catalog_id": 7,
           "mapping_changed": false,
           "variants": [
             {
@@ -80029,36 +79624,9 @@
           "programme_sha256": "bcd21c170c3936517216eb8d0d1506806ed95e24d27f43cb622a241af98dde18"
         }
       ],
-      "changes": {
-        "catalogue_gaps": {
-          "unlisted_courses": [
-            {
-              "code": "8230131c-f68e-4e00-97b8-f2ae73fcb2d7",
-              "name": "2 км",
-              "km": 2,
-              "raw_km": 2,
-              "date": "2027-05-10",
-              "relay": false,
-              "audience": "unknown",
-              "catalog_id": null,
-              "mapping_changed": false,
-              "variants": [
-                {
-                  "code": "8230131c-f68e-4e00-97b8-f2ae73fcb2d7",
-                  "name": "2 км"
-                }
-              ],
-              "registration_disabled": {
-                "8230131c-f68e-4e00-97b8-f2ae73fcb2d7": false
-              },
-              "regulation_code": "9985db86-4514-40a5-a045-87991f9c29a9",
-              "programme_sha256": "bcd21c170c3936517216eb8d0d1506806ed95e24d27f43cb622a241af98dde18"
-            }
-          ]
-        }
-      },
+      "changes": {},
       "first_seen": "2026-12-19T20:19:21.453400+00:00",
-      "last_seen": "2026-12-20T06:16:55.756890+00:00",
+      "last_seen": "2026-12-20T11:51:44.469000+00:00",
       "last_error": null
     },
     "heroleague-formats-28": {
@@ -80138,7 +79706,8 @@
               "code": "zabeg2027_463828_2205_1",
               "name": "1 км"
             }
-          ]
+          ],
+          "catalog_id": 1
         },
         {
           "code": "zabeg2027_463828_2205_10",
@@ -80152,7 +79721,8 @@
               "code": "zabeg2027_463828_2205_10",
               "name": "10 км"
             }
-          ]
+          ],
+          "catalog_id": 3
         },
         {
           "code": "zabeg2027_463828_2205_21",
@@ -80166,7 +79736,8 @@
               "code": "zabeg2027_463828_2205_21",
               "name": "21.1 км"
             }
-          ]
+          ],
+          "catalog_id": 4
         },
         {
           "code": "zabeg2027_463828_2205_5",
@@ -80180,59 +79751,13 @@
               "code": "zabeg2027_463828_2205_5",
               "name": "ПСБ 5 км"
             }
-          ]
+          ],
+          "catalog_id": 2
         }
       ],
-      "changes": {
-        "catalogue_gaps": {
-          "unlisted_courses": [
-            {
-              "code": "zabeg2027_463828_2205_10",
-              "name": "10 км",
-              "km": 10,
-              "date": "2027-05-22",
-              "relay": false,
-              "audience": "unknown",
-              "variants": [
-                {
-                  "code": "zabeg2027_463828_2205_10",
-                  "name": "10 км"
-                }
-              ]
-            },
-            {
-              "code": "zabeg2027_463828_2205_21",
-              "name": "21.1 км",
-              "km": 21.1,
-              "date": "2027-05-22",
-              "relay": false,
-              "audience": "unknown",
-              "variants": [
-                {
-                  "code": "zabeg2027_463828_2205_21",
-                  "name": "21.1 км"
-                }
-              ]
-            },
-            {
-              "code": "zabeg2027_463828_2205_5",
-              "name": "ПСБ 5 км",
-              "km": 5,
-              "date": "2027-05-22",
-              "relay": false,
-              "audience": "unknown",
-              "variants": [
-                {
-                  "code": "zabeg2027_463828_2205_5",
-                  "name": "ПСБ 5 км"
-                }
-              ]
-            }
-          ]
-        }
-      },
+      "changes": {},
       "first_seen": "2026-12-20T06:15:58.543545+00:00",
-      "last_seen": "2026-12-20T06:15:58.543545+00:00",
+      "last_seen": "2026-12-20T11:50:16.789899+00:00",
       "last_error": null
     },
     "new-race-287": {
@@ -80343,7 +79868,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-20T06:16:15.059245+00:00",
-      "last_seen": "2026-12-20T06:16:15.059245+00:00",
+      "last_seen": "2026-12-20T11:50:45.171410+00:00",
       "last_error": null
     },
     "russiarunning-commerce-287": {
@@ -80490,7 +80015,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-20T06:16:15.068554+00:00",
-      "last_seen": "2026-12-20T06:16:15.068554+00:00",
+      "last_seen": "2026-12-20T11:50:45.181791+00:00",
       "last_error": null
     },
     "new-race-286": {
@@ -80633,7 +80158,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-20T06:16:55.938174+00:00",
-      "last_seen": "2026-12-20T06:16:55.938174+00:00",
+      "last_seen": "2026-12-20T11:51:48.153915+00:00",
       "last_error": null
     },
     "russiarunning-commerce-286": {
@@ -80868,7 +80393,7 @@
       ],
       "changes": {},
       "first_seen": "2026-12-20T06:16:55.944424+00:00",
-      "last_seen": "2026-12-20T06:16:55.944424+00:00",
+      "last_seen": "2026-12-20T11:51:48.161366+00:00",
       "last_error": null
     }
   }
