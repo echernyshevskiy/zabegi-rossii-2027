@@ -24571,7 +24571,27 @@
       }
     ],
     "description": "Один из старейших пробегов Петербурга: его проводят с 1947 года в память о полном освобождении Ленинграда от блокады. Трасса начинается у мемориала «Ополченцы» на Петербургском шоссе и ведёт в Пушкин.",
-    "descriptionSource": "https://pushkin-run.ru/pulkovopushkin2027"
+    "descriptionSource": "https://pushkin-run.ru/pulkovopushkin2027",
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=56ylegkoatleticheskiyprobegPulkovoPushkin"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=56ylegkoatleticheskiyprobegPulkovoPushkin"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=56ylegkoatleticheskiyprobegPulkovoPushkin"
+      }
+    }
   },
   "Зимний Таганай": {
     "state": "open",
@@ -24798,6 +24818,44 @@
       "on": "2026-12-20",
       "state": "open",
       "url": "https://reg.russiarunning.com/event/BSTUltraTreyl2027"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BSTUltraTreyl2027"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BSTUltraTreyl2027"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BSTUltraTreyl2027"
+      },
+      "missing:4": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 4,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BSTUltraTreyl2027"
+      },
+      "missing:5": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 5,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BSTUltraTreyl2027"
+      },
+      "missing:6": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 6,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BSTUltraTreyl2027"
+      }
     }
   },
   "Георгиевский полумарафон": {
@@ -25069,6 +25127,24 @@
             "70 км"
           ]
         ]
+      },
+      {
+        "id": 5,
+        "km": 0.5,
+        "name": "Детский трейл",
+        "date": "2027-08-01",
+        "legacyKeys": [
+          [
+            0.5,
+            "Детский трейл"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "russiarunning-commerce-298",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OTreylDigoriya2027",
+          "code": "aa50c962-c8f2-4cfc-9f26-1a4992f24bd5"
+        },
+        "audience": "kids"
       }
     ],
     "description": "Горный трейл в Дигории: глубокие ущелья, альпийские луга и горные реки под снежными вершинами Кавказа. Маршруты длинных дистанций стартуют из села Дзинага и проходят перевал Гулар, финиш всех забегов — в селе Камата.",
@@ -25082,6 +25158,32 @@
       "on": "2026-12-20",
       "state": "open",
       "url": "https://reg.russiarunning.com/event/OTreylDigoriya2027"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OTreylDigoriya2027"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OTreylDigoriya2027"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OTreylDigoriya2027"
+      },
+      "missing:4": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 4,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OTreylDigoriya2027"
+      }
     }
   },
   "Угреша-трейл": {
@@ -25303,6 +25405,24 @@
             "117 км"
           ]
         ]
+      },
+      {
+        "id": 8,
+        "km": 0.5,
+        "name": "Детский забег",
+        "date": "2027-09-26",
+        "legacyKeys": [
+          [
+            0.5,
+            "Детский забег"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "russiarunning-commerce-300",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=djeirah2027",
+          "code": "kids"
+        },
+        "audience": "kids"
       }
     ],
     "description": "Асфальтовый марафон в горах Джейрахского района с высокогорными пейзажами и почти нетронутой природой. Кроме марафона проводят ультрамарафоны, короткие забеги по экотропе к водопаду и детский старт.",
@@ -25313,6 +25433,1149 @@
       "on": "2026-12-20",
       "state": "open",
       "url": "https://reg.russiarunning.com/event/djeirah2027"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=djeirah2027"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=djeirah2027"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=djeirah2027"
+      },
+      "missing:4": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 4,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=djeirah2027"
+      },
+      "missing:5": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 5,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=djeirah2027"
+      },
+      "missing:6": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 6,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=djeirah2027"
+      },
+      "missing:7": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 7,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=djeirah2027"
+      }
+    }
+  },
+  "ЗаБег.РФ · Хабаровск": {
+    "slots": [
+      {
+        "km": 1,
+        "name": "1 км",
+        "date": "2027-05-22",
+        "minAge": 6,
+        "price": 1982,
+        "id": 1,
+        "legacyKeys": [
+          [
+            1,
+            "1 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-301",
+          "url": "https://heroleague.ru/api/event_format/event/zabeg2027_2022890",
+          "code": "zabeg2027_2022890_1"
+        }
+      },
+      {
+        "km": 10,
+        "name": "10 км",
+        "date": "2027-05-22",
+        "minAge": 18,
+        "price": 2504,
+        "id": 2,
+        "legacyKeys": [
+          [
+            10,
+            "10 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-301",
+          "url": "https://heroleague.ru/api/event_format/event/zabeg2027_2022890",
+          "code": "zabeg2027_2022890_10"
+        }
+      },
+      {
+        "km": 21.1,
+        "name": "21.1 км",
+        "date": "2027-05-22",
+        "minAge": 18,
+        "price": 3554,
+        "id": 3,
+        "legacyKeys": [
+          [
+            21.1,
+            "21.1 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-301",
+          "url": "https://heroleague.ru/api/event_format/event/zabeg2027_2022890",
+          "code": "zabeg2027_2022890_21"
+        },
+        "label": "21,1 км"
+      },
+      {
+        "km": 5,
+        "name": "ПСБ 5 км",
+        "date": "2027-05-22",
+        "minAge": 16,
+        "price": 2228,
+        "id": 4,
+        "legacyKeys": [
+          [
+            5,
+            "ПСБ 5 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-301",
+          "url": "https://heroleague.ru/api/event_format/event/zabeg2027_2022890",
+          "code": "zabeg2027_2022890_5"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://забег.рф/Хабаровск",
+    "addedOn": "2026-12-20",
+    "newUntil": "2027-01-03",
+    "newRaceSource": {
+      "route": {
+        "series": "zabeg",
+        "name": "ЗаБег.РФ · Хабаровск",
+        "place": "Хабаровск",
+        "direct": true,
+        "date": "2027-05-22",
+        "provider": "zabeg",
+        "url": "https://heroleague.ru/api/event_format/event/zabeg2027_2022890",
+        "code": "zabeg2027_2022890"
+      },
+      "card_digest": "1db1990b16fcb54597877b969e9e1a71cc9996933767c5291df40a1c3fbbc84b",
+      "rules_digest": "41e2ff909e6bb07c30afc709fdc919d368764a412392e5276f3806ae93e92e5e",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "registrationCheck": {
+      "on": "2026-12-20",
+      "state": "open",
+      "url": "https://heroleague.ru/api/event_format/event/zabeg2027_2022890"
+    }
+  },
+  "ЗаБег.РФ · Тверь": {
+    "slots": [
+      {
+        "km": 1,
+        "name": "1 км",
+        "date": "2027-05-22",
+        "minAge": 6,
+        "price": 1880,
+        "id": 1,
+        "legacyKeys": [
+          [
+            1,
+            "1 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-302",
+          "url": "https://heroleague.ru/api/event_format/event/zabeg2027_480060",
+          "code": "zabeg2027_480060_1"
+        }
+      },
+      {
+        "km": 10,
+        "name": "10 км",
+        "date": "2027-05-22",
+        "minAge": 18,
+        "price": 2774,
+        "id": 2,
+        "legacyKeys": [
+          [
+            10,
+            "10 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-302",
+          "url": "https://heroleague.ru/api/event_format/event/zabeg2027_480060",
+          "code": "zabeg2027_480060_10"
+        }
+      },
+      {
+        "km": 21.1,
+        "name": "21.1 км",
+        "date": "2027-05-22",
+        "minAge": 18,
+        "price": 3671,
+        "id": 3,
+        "legacyKeys": [
+          [
+            21.1,
+            "21.1 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-302",
+          "url": "https://heroleague.ru/api/event_format/event/zabeg2027_480060",
+          "code": "zabeg2027_480060_21"
+        },
+        "label": "21,1 км"
+      },
+      {
+        "km": 5,
+        "name": "ПСБ 5 км",
+        "date": "2027-05-22",
+        "minAge": 16,
+        "price": 2350,
+        "id": 4,
+        "legacyKeys": [
+          [
+            5,
+            "ПСБ 5 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-302",
+          "url": "https://heroleague.ru/api/event_format/event/zabeg2027_480060",
+          "code": "zabeg2027_480060_5"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://забег.рф/Тверь",
+    "addedOn": "2026-12-20",
+    "newUntil": "2027-01-03",
+    "newRaceSource": {
+      "route": {
+        "series": "zabeg",
+        "name": "ЗаБег.РФ · Тверь",
+        "place": "Тверь",
+        "direct": true,
+        "date": "2027-05-22",
+        "provider": "zabeg",
+        "url": "https://heroleague.ru/api/event_format/event/zabeg2027_480060",
+        "code": "zabeg2027_480060"
+      },
+      "card_digest": "3dfab55ae59f94dba108a2b3b2532b7bead3e5db104277dfacaae82f0b0b5a68",
+      "rules_digest": "41e2ff909e6bb07c30afc709fdc919d368764a412392e5276f3806ae93e92e5e",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "registrationCheck": {
+      "on": "2026-12-20",
+      "state": "open",
+      "url": "https://heroleague.ru/api/event_format/event/zabeg2027_480060"
+    }
+  },
+  "ЗаБег.РФ · Якутск": {
+    "slots": [
+      {
+        "km": 1,
+        "name": "1 км",
+        "date": "2027-05-22",
+        "minAge": 6,
+        "price": 1352,
+        "id": 1,
+        "legacyKeys": [
+          [
+            1,
+            "1 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-303",
+          "url": "https://heroleague.ru/api/event_format/event/zabeg2027_2013159",
+          "code": "zabeg2027_2013159_1"
+        }
+      },
+      {
+        "km": 10,
+        "name": "10 км",
+        "date": "2027-05-22",
+        "minAge": 18,
+        "price": 2288,
+        "id": 2,
+        "legacyKeys": [
+          [
+            10,
+            "10 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-303",
+          "url": "https://heroleague.ru/api/event_format/event/zabeg2027_2013159",
+          "code": "zabeg2027_2013159_10"
+        }
+      },
+      {
+        "km": 21.1,
+        "name": "21.1 км",
+        "date": "2027-05-22",
+        "minAge": 18,
+        "price": 2648,
+        "id": 3,
+        "legacyKeys": [
+          [
+            21.1,
+            "21.1 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-303",
+          "url": "https://heroleague.ru/api/event_format/event/zabeg2027_2013159",
+          "code": "zabeg2027_2013159_21"
+        },
+        "label": "21,1 км"
+      },
+      {
+        "km": 5,
+        "name": "ПСБ 5 км",
+        "date": "2027-05-22",
+        "minAge": 16,
+        "price": 1838,
+        "id": 4,
+        "legacyKeys": [
+          [
+            5,
+            "ПСБ 5 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-303",
+          "url": "https://heroleague.ru/api/event_format/event/zabeg2027_2013159",
+          "code": "zabeg2027_2013159_5"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://забег.рф/Якутск",
+    "addedOn": "2026-12-20",
+    "newUntil": "2027-01-03",
+    "newRaceSource": {
+      "route": {
+        "series": "zabeg",
+        "name": "ЗаБег.РФ · Якутск",
+        "place": "Якутск",
+        "direct": true,
+        "date": "2027-05-22",
+        "provider": "zabeg",
+        "url": "https://heroleague.ru/api/event_format/event/zabeg2027_2013159",
+        "code": "zabeg2027_2013159"
+      },
+      "card_digest": "9882ec1d42e54a6c58969c7742b6102eb767c52ad07cf6ccb2a4063373b23b50",
+      "rules_digest": "41e2ff909e6bb07c30afc709fdc919d368764a412392e5276f3806ae93e92e5e",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "registrationCheck": {
+      "on": "2026-12-20",
+      "state": "open",
+      "url": "https://heroleague.ru/api/event_format/event/zabeg2027_2013159"
+    }
+  },
+  "ЗаБег.РФ · Ялта": {
+    "slots": [
+      {
+        "km": 10,
+        "name": "10км",
+        "date": "2027-05-22",
+        "id": 1,
+        "legacyKeys": [
+          [
+            10,
+            "10км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-304",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfyalta27",
+          "code": "desyatka"
+        },
+        "label": "10 км"
+      },
+      {
+        "km": 21.1,
+        "name": "21.1км",
+        "date": "2027-05-22",
+        "id": 2,
+        "legacyKeys": [
+          [
+            21.1,
+            "21.1км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-304",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfyalta27",
+          "code": "polumarathon"
+        },
+        "label": "21,1 км"
+      },
+      {
+        "km": 5,
+        "name": "ПСБ 5км",
+        "date": "2027-05-22",
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "ПСБ 5км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-304",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfyalta27",
+          "code": "psbpyat"
+        },
+        "label": "ПСБ 5 км"
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/zabegrfyalta27",
+    "addedOn": "2026-12-20",
+    "newUntil": "2027-01-03",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "zabegrfyalta27",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfyalta27",
+        "series": "zabeg",
+        "name": "ЗаБег.РФ · Ялта",
+        "place": "Ялта",
+        "direct": true,
+        "date": "2027-05-22",
+        "skip_time": true
+      },
+      "card_digest": "841115480eee5495c033f1e24406bd129b05d9640c40e4f5708c9dbec9700af5",
+      "rules_digest": "41e2ff909e6bb07c30afc709fdc919d368764a412392e5276f3806ae93e92e5e",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/7feff7cb-62ce-4456-9961-0bb1ace0de90/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%97%D0%B0%D0%91%D0%B5%D0%B3%D0%A0%D0%A427.docx/download",
+    "registrationCheck": {
+      "on": "2026-12-20",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfyalta27"
+    }
+  },
+  "ЗаБег.РФ · Пермь": {
+    "slots": [
+      {
+        "km": 10,
+        "name": "10 км",
+        "date": "2027-05-22",
+        "id": 1,
+        "legacyKeys": [
+          [
+            10,
+            "10 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-305",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfperm2027",
+          "code": "10km"
+        }
+      },
+      {
+        "km": 21.1,
+        "name": "21 км (Полумарафон)",
+        "date": "2027-05-22",
+        "id": 2,
+        "legacyKeys": [
+          [
+            21.1,
+            "21 км (Полумарафон)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-305",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfperm2027",
+          "code": "21km"
+        }
+      },
+      {
+        "km": 5,
+        "name": "ПСБ 5 км",
+        "date": "2027-05-22",
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "ПСБ 5 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-305",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfperm2027",
+          "code": "5km"
+        }
+      },
+      {
+        "km": 21,
+        "name": "Эстафета 21 км (6 этапов)",
+        "date": "2027-05-22",
+        "disciplineCode": "run-relay",
+        "id": 4,
+        "legacyKeys": [
+          [
+            21,
+            "Эстафета 21 км (6 этапов)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-305",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfperm2027",
+          "code": "estafeta"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/zabegrfperm2027",
+    "addedOn": "2026-12-20",
+    "newUntil": "2027-01-03",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "zabegrfperm2027",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfperm2027",
+        "series": "zabeg",
+        "name": "ЗаБег.РФ · Пермь",
+        "place": "Пермь",
+        "direct": true,
+        "date": "2027-05-22"
+      },
+      "card_digest": "8cc03c927e8e50482a80b79ebde8af9a43ebb5c35b9ed2c3bbb2a399d98d60fd",
+      "rules_digest": "41e2ff909e6bb07c30afc709fdc919d368764a412392e5276f3806ae93e92e5e",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/e5104331-44d1-4734-9975-0e7824ba7481/%D0%9F%D0%A0%D0%9E%D0%95%D0%9A%D0%A2%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%97%D0%90%D0%91%D0%95%D0%93%20%D0%A0%D0%A4%202027.pdf/download",
+    "registrationCheck": {
+      "on": "2026-12-20",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfperm2027"
+    }
+  },
+  "ЗаБег.РФ · Тюмень": {
+    "slots": [
+      {
+        "km": 10,
+        "name": "10 км забег ОПТИМУМ",
+        "date": "2027-05-22",
+        "id": 1,
+        "legacyKeys": [
+          [
+            10,
+            "10 км забег ОПТИМУМ"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-306",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TyumenskiypolumarafonZaBegRF2027",
+          "code": "11a5a120-fc1d-4f8e-933e-1ceedcd5453b"
+        },
+        "label": "10 км забег оптимум"
+      },
+      {
+        "km": 5,
+        "name": "5 км забег ЭКОНОМ",
+        "date": "2027-05-22",
+        "id": 2,
+        "legacyKeys": [
+          [
+            5,
+            "5 км забег ЭКОНОМ"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-306",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TyumenskiypolumarafonZaBegRF2027",
+          "code": "41b18e76-4e66-4522-ae15-c283f97633a8"
+        },
+        "label": "5 км забег эконом"
+      },
+      {
+        "km": 0.5,
+        "name": "500 м детский забег ЭКОНОМ",
+        "date": "2027-05-22",
+        "id": 3,
+        "legacyKeys": [
+          [
+            0.5,
+            "500 м детский забег ЭКОНОМ"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-306",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TyumenskiypolumarafonZaBegRF2027",
+          "code": "4f908219-230c-412e-9131-b12378b2c52c"
+        },
+        "audience": "kids",
+        "label": "500 м детский забег эконом"
+      },
+      {
+        "km": 10,
+        "name": "10 км забег ЭКОНОМ",
+        "date": "2027-05-22",
+        "id": 4,
+        "legacyKeys": [
+          [
+            10,
+            "10 км забег ЭКОНОМ"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-306",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TyumenskiypolumarafonZaBegRF2027",
+          "code": "58526166-8eef-421b-956b-17352175f86c"
+        },
+        "label": "10 км забег эконом"
+      },
+      {
+        "km": 21.1,
+        "name": "21,1 км забег ЭКОНОМ",
+        "date": "2027-05-22",
+        "id": 5,
+        "legacyKeys": [
+          [
+            21.1,
+            "21,1 км забег ЭКОНОМ"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-306",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TyumenskiypolumarafonZaBegRF2027",
+          "code": "77456f5a-e367-429b-aede-a337d73ade5f"
+        },
+        "label": "21,1 км забег эконом"
+      },
+      {
+        "km": 21.1,
+        "name": "21,1 км забег ОПТИМУМ",
+        "date": "2027-05-22",
+        "id": 6,
+        "legacyKeys": [
+          [
+            21.1,
+            "21,1 км забег ОПТИМУМ"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-306",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TyumenskiypolumarafonZaBegRF2027",
+          "code": "a70a45f4-d44f-4348-a149-249f0c046078"
+        },
+        "label": "21,1 км забег оптимум"
+      },
+      {
+        "km": 5,
+        "name": "5 км забег ОПТИМУМ",
+        "date": "2027-05-22",
+        "id": 7,
+        "legacyKeys": [
+          [
+            5,
+            "5 км забег ОПТИМУМ"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-306",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TyumenskiypolumarafonZaBegRF2027",
+          "code": "fe8769c2-fe02-4361-bfb7-8a94f1573ec4"
+        },
+        "label": "5 км забег оптимум"
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/TyumenskiypolumarafonZaBegRF2027",
+    "addedOn": "2026-12-20",
+    "newUntil": "2027-01-03",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "TyumenskiypolumarafonZaBegRF2027",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TyumenskiypolumarafonZaBegRF2027",
+        "series": "zabeg",
+        "name": "ЗаБег.РФ · Тюмень",
+        "place": "Тюмень",
+        "direct": true,
+        "date": "2027-05-22"
+      },
+      "card_digest": "23a39f8e1be05a84de83f08a19b4fe71ad158bb3f4ca3b75eb7c262b9906fcd3",
+      "rules_digest": "41e2ff909e6bb07c30afc709fdc919d368764a412392e5276f3806ae93e92e5e",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/10ae3710-d4fb-4d8c-a119-7e37325483c2/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A2%D1%8E%D0%BC%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027.pdf/download",
+    "registrationCheck": {
+      "on": "2026-12-20",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TyumenskiypolumarafonZaBegRF2027"
+    }
+  },
+  "ЗаБег.РФ · Оренбург": {
+    "slots": [
+      {
+        "km": 10,
+        "name": "10 км (18+)",
+        "date": "2027-05-22",
+        "id": 1,
+        "legacyKeys": [
+          [
+            10,
+            "10 км (18+)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-307",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OrenburgHalfMarathonZaBegRF2027",
+          "code": "10_km"
+        },
+        "label": "10 км",
+        "minAge": 18
+      },
+      {
+        "km": 21,
+        "name": "21 км (18+)",
+        "date": "2027-05-22",
+        "id": 2,
+        "legacyKeys": [
+          [
+            21,
+            "21 км (18+)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-307",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OrenburgHalfMarathonZaBegRF2027",
+          "code": "21_km"
+        },
+        "label": "21 км",
+        "minAge": 18
+      },
+      {
+        "km": 5,
+        "name": "ПСБ 5 км (16+ лет)",
+        "date": "2027-05-22",
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "ПСБ 5 км (16+ лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-307",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OrenburgHalfMarathonZaBegRF2027",
+          "code": "5_km"
+        },
+        "label": "ПСБ 5 км",
+        "minAge": 16
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/OrenburgHalfMarathonZaBegRF2027",
+    "addedOn": "2026-12-20",
+    "newUntil": "2027-01-03",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "OrenburgHalfMarathonZaBegRF2027",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OrenburgHalfMarathonZaBegRF2027",
+        "series": "zabeg",
+        "name": "ЗаБег.РФ · Оренбург",
+        "place": "Оренбург",
+        "direct": true,
+        "date": "2027-05-22"
+      },
+      "card_digest": "888c171161b6227cac9e6e6b98390536eb7c0997eb1a5e22d91217711be6d29c",
+      "rules_digest": "41e2ff909e6bb07c30afc709fdc919d368764a412392e5276f3806ae93e92e5e",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/78b0eae1-1d35-44eb-8345-d6e56d574352/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%97%D0%B0%D0%91%D0%B5%D0%B3_%D0%A0%D0%A4_2027.pdf/download",
+    "registrationCheck": {
+      "on": "2026-12-20",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OrenburgHalfMarathonZaBegRF2027"
+    }
+  },
+  "ЗаБег.РФ · Липецк": {
+    "slots": [
+      {
+        "km": 5,
+        "name": "5 км (16+)",
+        "date": "2027-05-22",
+        "time": "08:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            5,
+            "5 км (16+)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-308",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=lipetsk2027",
+          "code": "40db8a89-0b16-4370-942e-2e9525801182"
+        },
+        "label": "5 км",
+        "minAge": 16
+      },
+      {
+        "km": 0.5,
+        "name": "500м - Детский забег (6-8лет)",
+        "date": "2027-05-22",
+        "time": "11:55",
+        "id": 2,
+        "legacyKeys": [
+          [
+            0.5,
+            "500м - Детский забег (6-8лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-308",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=lipetsk2027",
+          "code": "567f030e-2e18-415e-bb3a-579331312ca7"
+        },
+        "audience": "kids",
+        "label": "500 м - Детский забег",
+        "minAge": 6,
+        "maxAge": 8
+      },
+      {
+        "km": 1,
+        "name": "1 км (дети 6-9 лет)",
+        "date": "2027-05-22",
+        "time": "09:10",
+        "id": 3,
+        "legacyKeys": [
+          [
+            1,
+            "1 км (дети 6-9 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-308",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=lipetsk2027",
+          "code": "857cacd3-f54d-477b-9f04-624073879f9e"
+        },
+        "audience": "kids",
+        "label": "1 км (дети)",
+        "minAge": 6,
+        "maxAge": 9
+      },
+      {
+        "km": 1,
+        "name": "1 км (дети 10-14 лет)",
+        "date": "2027-05-22",
+        "time": "09:25",
+        "id": 4,
+        "legacyKeys": [
+          [
+            1,
+            "1 км (дети 10-14 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-308",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=lipetsk2027",
+          "code": "9b78cd3b-bb3e-439e-9afc-946757aa8b64"
+        },
+        "audience": "kids",
+        "label": "1 км (дети)",
+        "minAge": 10,
+        "maxAge": 14
+      },
+      {
+        "km": 21.1,
+        "name": "21.1 км (18+)",
+        "date": "2027-05-22",
+        "time": "09:00",
+        "id": 5,
+        "legacyKeys": [
+          [
+            21.1,
+            "21.1 км (18+)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-308",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=lipetsk2027",
+          "code": "b2daaa69-7608-4746-9a44-ddb8cbb41912"
+        },
+        "label": "21,1 км",
+        "minAge": 18
+      },
+      {
+        "km": 0.5,
+        "name": "500м - Детский забег (3-5лет)",
+        "date": "2027-05-22",
+        "time": "11:45",
+        "id": 6,
+        "legacyKeys": [
+          [
+            0.5,
+            "500м - Детский забег (3-5лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-308",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=lipetsk2027",
+          "code": "cd303504-f18d-453e-bd99-37105310a848"
+        },
+        "audience": "kids",
+        "label": "500 м - Детский забег",
+        "minAge": 3,
+        "maxAge": 5
+      },
+      {
+        "km": 10,
+        "name": "10 км (18+)",
+        "date": "2027-05-22",
+        "time": "09:00",
+        "id": 7,
+        "legacyKeys": [
+          [
+            10,
+            "10 км (18+)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-308",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=lipetsk2027",
+          "code": "f2c5a8bf-9a05-4dfb-9d29-9a8fc1ee7e67"
+        },
+        "label": "10 км",
+        "minAge": 18
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/lipetsk2027",
+    "addedOn": "2026-12-20",
+    "newUntil": "2027-01-03",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "lipetsk2027",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=lipetsk2027",
+        "series": "zabeg",
+        "name": "ЗаБег.РФ · Липецк",
+        "place": "Липецк",
+        "direct": true,
+        "date": "2027-05-22"
+      },
+      "card_digest": "6ac8ade265a5ca1277b09be5b906541e9ff0ccf30d2737c2593a60d6f484f5c4",
+      "rules_digest": "41e2ff909e6bb07c30afc709fdc919d368764a412392e5276f3806ae93e92e5e",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/52c28ac3-153b-464b-9bbd-295225f048f1/%D0%9B%D0%9F%20%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%202027.pdf/download",
+    "registrationCheck": {
+      "on": "2026-12-20",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=lipetsk2027"
+    }
+  },
+  "ЗаБег.РФ · Петрозаводск": {
+    "slots": [
+      {
+        "km": 5,
+        "name": "ПСБ 5км бег",
+        "date": "2027-05-22",
+        "id": 1,
+        "legacyKeys": [
+          [
+            5,
+            "ПСБ 5км бег"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-309",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegptz2027",
+          "code": "5run"
+        },
+        "label": "ПСБ 5 км бег"
+      },
+      {
+        "km": 10,
+        "name": "10км",
+        "date": "2027-05-22",
+        "id": 2,
+        "legacyKeys": [
+          [
+            10,
+            "10км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-309",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegptz2027",
+          "code": "run10"
+        },
+        "label": "10 км"
+      },
+      {
+        "km": 21.1,
+        "name": "21км",
+        "date": "2027-05-22",
+        "id": 3,
+        "legacyKeys": [
+          [
+            21.1,
+            "21км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-309",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegptz2027",
+          "code": "run21"
+        },
+        "label": "21 км"
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/zabegptz2027",
+    "addedOn": "2026-12-20",
+    "newUntil": "2027-01-03",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "zabegptz2027",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegptz2027",
+        "series": "zabeg",
+        "name": "ЗаБег.РФ · Петрозаводск",
+        "place": "Петрозаводск",
+        "direct": true,
+        "date": "2027-05-22"
+      },
+      "card_digest": "c02123d86af56ec7332f7e8a4ba1456d78362ecdfc4208b86bb4ff522d86ff73",
+      "rules_digest": "41e2ff909e6bb07c30afc709fdc919d368764a412392e5276f3806ae93e92e5e",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/5deab27b-c018-414c-a18e-17d4b5fa2c7e/Polozhenie_RanKaryala_2027.pdf/download",
+    "registrationCheck": {
+      "on": "2026-12-20",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegptz2027"
+    }
+  },
+  "ЗаБег.РФ · Волгоград": {
+    "slots": [
+      {
+        "km": 10,
+        "name": "10 км",
+        "date": "2027-05-22",
+        "id": 1,
+        "legacyKeys": [
+          [
+            10,
+            "10 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-310",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VolgogradskiyPolumarafonZaBegRF22052027",
+          "code": "10"
+        }
+      },
+      {
+        "km": 21.1,
+        "name": "21,097 км (Полумарафон)",
+        "date": "2027-05-22",
+        "id": 2,
+        "legacyKeys": [
+          [
+            21.1,
+            "21,097 км (Полумарафон)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-310",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VolgogradskiyPolumarafonZaBegRF22052027",
+          "code": "21"
+        }
+      },
+      {
+        "km": 5,
+        "name": "ПСБ 5 км",
+        "date": "2027-05-22",
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "ПСБ 5 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-310",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VolgogradskiyPolumarafonZaBegRF22052027",
+          "code": "5"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/VolgogradskiyPolumarafonZaBegRF22052027",
+    "addedOn": "2026-12-20",
+    "newUntil": "2027-01-03",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "VolgogradskiyPolumarafonZaBegRF22052027",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VolgogradskiyPolumarafonZaBegRF22052027",
+        "series": "zabeg",
+        "name": "ЗаБег.РФ · Волгоград",
+        "place": "Волгоград",
+        "direct": true,
+        "date": "2027-05-22"
+      },
+      "card_digest": "c9da53cc3258fb83e87c05708a8714697bc1ca823152296a14c505925dbcf0dd",
+      "rules_digest": "41e2ff909e6bb07c30afc709fdc919d368764a412392e5276f3806ae93e92e5e",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/e319817c-63a7-4cd3-9d28-c929bf36456b/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%97%D0%90%D0%91%D0%95%D0%93.RU%202027.pdf/download",
+    "registrationCheck": {
+      "on": "2026-12-20",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VolgogradskiyPolumarafonZaBegRF22052027"
     }
   }
 }
