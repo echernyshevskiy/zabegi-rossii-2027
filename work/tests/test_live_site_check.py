@@ -29,8 +29,10 @@ class LiveSiteCheck(unittest.TestCase):
         self.page = b'<link href="assets/a.css"><script src="assets/a.js"></script>'
         (self.root / 'index.html').write_bytes(self.page)
         (self.root / 'assets/a.css').write_text('body{}', encoding='utf-8')
-        (self.root / 'assets/a.js').write_text('render();const mapSource="assets/map.0c2d.js";const worldSource="assets/world.0a1b.js";',
-                                               encoding='utf-8')
+        (self.root / 'assets/a.js').write_text('render();const mapSource="assets/map.0c2d.js";const worldSource="assets/world.0a1b.js";'
+                                               'const detailsSource="assets/details.0e3f.js";', encoding='utf-8')
+        (self.root / 'assets/details.0e3f.js').write_text('zabegiDetails({"1":{"detail":{"description":"Трасса"}}});\n',
+                                                         encoding='utf-8', newline='\n')
         (self.root / 'assets/world.0a1b.js').write_text('zabegiWorld([["CAN","Канада","M0 0l1 1z"]]);', encoding='utf-8')
         (self.root / 'assets/map.0c2d.js').write_text('zabegiMap({"shapes":[["MOS","M0 0l1 1z"]],"near":[]});', encoding='utf-8')
         (self.root / 'races.json').write_text(json.dumps({'version': 1, 'races': [{'id': 1}, {'id': 2}]}), encoding='utf-8')
@@ -75,6 +77,23 @@ class LiveSiteCheck(unittest.TestCase):
         self.assertTrue(any('map.0c2d.js' in p for p in self.run_check(races=2)))
         (self.root / 'assets/a.js').write_text('render();const worldSource="assets/world.0a1b.js";', encoding='utf-8')
         self.assertTrue(any('файл контуров карты' in p for p in self.run_check(races=2)))
+
+    def test_card_details_loaded_after_the_list_are_checked(self):
+        details = self.root / 'assets/details.0e3f.js'
+        details.write_text('<html>Not found</html>', encoding='utf-8')
+        self.assertTrue(any('details.0e3f.js' in p and 'повреждены' in p for p in self.run_check(races=2)))
+        details.write_text('zabegiDetails({"1":{', encoding='utf-8')  # обрыв на середине
+        self.assertTrue(any('details.0e3f.js' in p and 'повреждены' in p for p in self.run_check(races=2)))
+        details.unlink()
+        self.assertTrue(any('details.0e3f.js' in p for p in self.run_check(races=2)))
+        (self.root / 'assets/a.js').write_text('render()', encoding='utf-8')
+        self.assertTrue(any('файл подробностей' in p for p in self.run_check(races=2)))
+
+    def test_private_person_surname_in_card_details_is_reported(self):
+        surname = live.private_surnames()[0]
+        (self.root / 'assets/details.0e3f.js').write_text(f'zabegiDetails({{"1":{{"detail":{{"terrain":"{surname}"}}}}}});\n',
+                                                         encoding='utf-8', newline='\n')
+        self.assertTrue(any(surname in p and 'details' in p for p in self.run_check()))
 
     def test_private_person_surname_in_published_code_is_reported(self):
         surname = live.private_surnames()[0]

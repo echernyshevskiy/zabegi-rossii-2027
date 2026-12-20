@@ -28,6 +28,32 @@ def browser_data(value):
     return value
 
 
+# Поля, которые видны только внутри раскрытой карточки (или страницей не читаются вовсе).
+# На сайте они идут отдельным файлом после списка. Всё, чего здесь нет, остаётся в основном
+# скрипте: новое поле не пропадёт из списка, фильтров и отметок, пока его сюда не внесли.
+DEFERRED_RACE_FIELDS = frozenset({'fieldChecks', 'mapPrecision', 'orgOriginal', 'source', 'status'})
+DEFERRED_DETAIL_FIELDS = frozenset({
+    'addedOn', 'bib', 'dataUrl', 'description', 'gear', 'newUntil', 'profile', 'registrationCheck',
+    'registrationNote', 'regulationDraft', 'sourcePlace', 'terrain', 'trailTerrain', 'transfer', 'useSlotDistances',
+})
+
+
+def split_details(records):
+    """Делит стартовые записи на лёгкий список и подробности по номеру старта."""
+    light, extra = [], {}
+    for record in records:
+        base = {key: value for key, value in record.items() if key not in DEFERRED_RACE_FIELDS}
+        part = {key: value for key, value in record.items() if key in DEFERRED_RACE_FIELDS}
+        if 'detail' in record:
+            base['detail'] = {k: v for k, v in record['detail'].items() if k not in DEFERRED_DETAIL_FIELDS}
+            if later := {k: v for k, v in record['detail'].items() if k in DEFERRED_DETAIL_FIELDS}:
+                part['detail'] = later
+        light.append(base)
+        if part:
+            extra[record['id']] = part
+    return light, extra
+
+
 def split_web_assets(html, directory):
     assets = directory / 'assets'
     assets.mkdir(parents=True, exist_ok=True)

@@ -3,7 +3,7 @@
 Сайт считается исправным, если:
 - главная отдаёт ровно ту страницу, что собрала публикация (сверка по SHA-256) — значит выкладка дошла и не застряла в кэше;
 - все файлы оформления, кода и данных, на которые ссылаются страницы, открываются, включая
-  контуры стран мира, которые код карты подключает при отдалении;
+  контуры стран мира, которые код карты подключает при отдалении, и файл подробностей карточек;
 - в опубликованных файлах нет имён частных лиц (организаторов-физлиц);
 - в настоящем браузере список стартов отрисовывается целиком.
 
@@ -31,6 +31,7 @@ from organizer_data import is_person, label  # noqa: E402
 DATA_FILES = ('races.json', 'organizer-statistics.json', 'proposal-publications.json')
 WORLD_FILE = re.compile(rb'assets/world\.[0-9a-f]+\.js')
 MAP_FILE = re.compile(rb'assets/map\.[0-9a-f]+\.js')
+DETAILS_FILE = re.compile(rb'assets/details\.[0-9a-f]+\.js')
 RACE_ITEM = re.compile(r'<(?:article|li|div)\b[^>]*\bclass="race(?:\s[^"]*)?"')
 
 
@@ -176,6 +177,15 @@ def check(base, *, index_sha=None, races=None, wait=600, render=True):
             status, content = fetch(base + page + ref)
             if status != 200 or not content.startswith(b'zabegiMap({'):
                 problems.append(f'{base + page + ref}: ответ {status}, контуры карты не открылись или повреждены')
+            files[page + ref] = content
+        # Описания и другие подробности карточек — тоже отдельный файл, его подключает код.
+        extras = sorted({match.decode() for match in DETAILS_FILE.findall(code)})
+        if any(ref.endswith('.js') for ref in refs) and len(extras) != 1:
+            problems.append(f'{base + page}: в коде не найден файл подробностей карточек')
+        for ref in extras:
+            status, content = fetch(base + page + ref)
+            if status != 200 or not content.startswith(b'zabegiDetails({') or not content.endswith(b'});\n'):
+                problems.append(f'{base + page + ref}: ответ {status}, подробности карточек не открылись или повреждены')
             files[page + ref] = content
         files[page or 'index.html'] = body
     live_races = None
