@@ -24521,6 +24521,58 @@
     "description": "Зимний трейл на берегу Жижицкого озера: лесные тропы, озёрный берег и деревня Ямище, старт и финиш — на территории загородного отеля «Волынь». Есть отдельный благотворительный забег в пользу фонда «Жизнь в Движении».",
     "descriptionSource": "https://edge-ultra.ru/frost"
   },
+  "Пробег «Пулково — Пушкин»": {
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/56ylegkoatleticheskiyprobegPulkovoPushkin",
+    "slots": [
+      {
+        "km": 10,
+        "name": "10 км",
+        "date": "2027-01-17",
+        "time": "09:30",
+        "price": 2450,
+        "id": 1,
+        "legacyKeys": [
+          [
+            10,
+            "10 км"
+          ]
+        ]
+      },
+      {
+        "km": 5,
+        "name": "5 км",
+        "date": "2027-01-17",
+        "time": "09:30",
+        "price": 0,
+        "minAge": 14,
+        "maxAge": 69,
+        "id": 2,
+        "legacyKeys": [
+          [
+            5,
+            "5 км"
+          ]
+        ]
+      },
+      {
+        "km": 2,
+        "name": "2 км",
+        "date": "2027-01-17",
+        "time": "09:35",
+        "price": 0,
+        "id": 3,
+        "legacyKeys": [
+          [
+            2,
+            "2 км"
+          ]
+        ]
+      }
+    ],
+    "description": "Один из старейших пробегов Петербурга: его проводят с 1947 года в память о полном освобождении Ленинграда от блокады. Трасса начинается у мемориала «Ополченцы» на Петербургском шоссе и ведёт в Пушкин.",
+    "descriptionSource": "https://pushkin-run.ru/pulkovopushkin2027"
+  },
   "Зимний Таганай": {
     "state": "open",
     "regUrl": "https://myrace.info/events/2295",
