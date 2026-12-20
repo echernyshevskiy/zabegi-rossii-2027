@@ -1733,13 +1733,15 @@ def configured_sources(baselines):
     from pilot.commercial import definitions as commercial_definitions
     from pilot.regplace import definitions as regplace_definitions
     from pilot.runc_pages import definitions as runc_definitions
+    from pilot.start_programme import definitions as programme_start_definitions
     calendars = (Source(key, None, url, 'application/json' if key == 'zabeg-index' else 'text/html',
                         partial(parse_calendar, key=key), (), timeout=60, connect_timeout=15)
                  for key, url in CALENDAR_URLS.items())
     return (*SOURCES, *calendars, *russiarunning, *regulations, *page_sources(names), *myrace, *community, *hero_cities, *tariffs, *programmes,
             *api_programmes, *toplist, *hard_calendar, *watches, *official, *hero_api, *hero_formats, *document_pages,
             *announcement_definitions(baselines),*new_definitions(baselines),*commercial_definitions(baselines),
-            *regplace_definitions(baselines),*runc_definitions(baselines))
+            *regplace_definitions(baselines),*runc_definitions(baselines),
+            *programme_start_definitions(baselines))
 
 
 from pilot.source_transport import HostCooldown, Transport, batches as transport_batches
@@ -1867,7 +1869,7 @@ def snapshot_signature():
              'pilot/race_additions.py','pilot/race_additions.json','pilot/reviewed_additions.py','pilot/late_season_sources.py','pilot/calendar_discovery.py',
              'pilot/discovery_groups.py','pilot/review_queue.py',
              'pilot/discovery_primary.py','pilot/zabeg_series.py',
-             'pilot/source_transport.py','pilot/ascent.py','pilot/course_identity.py','pilot/course_bindings.json','pilot/course_key_aliases.json','pilot/proposal_validation.py',
+             'pilot/source_transport.py','pilot/ascent.py','pilot/start_programme.py','pilot/course_identity.py','pilot/course_bindings.json','pilot/course_key_aliases.json','pilot/proposal_validation.py',
              'pilot/primary_platforms.py','pilot/commercial.py','pilot/ironstar_prices.py','pilot/commercial_sources.json','pilot/tier_monitor.py','pilot/organizer_priorities.json','work/organizers.json','pilot/new_race_sources.py','pilot/candidate_cards.py','pilot/new_race_rules.json','pilot/new_race_cleanup.py','pilot/place_regions.json',
              'pilot/course_matching.py', 'pilot/course_reviews.json', 'pilot/document_links.py', 'pilot/document_monitor.py',
              'pilot/document_schedule.py','pilot/document_facts.py','pilot/executor_review.py','pilot/document_courses.py','pilot/document_schedules.json','requirements-pilot.txt')
@@ -1934,7 +1936,8 @@ def check_source(source, baseline, fixture_dir, *, shared=None):
         if (any(f['field'] == 'course_addition' for f in result['fields'])
                 or (source.key.startswith('regulation-') and any(f['field']=='regulation_revision' for f in result['fields']))):
             result['document_edition'] = result['sha256']
-        if (source.race is not None and source.media_type=='text/html'
+        # Страница программы читается только ради времени старта: ссылки на положения с неё не собираются.
+        if (source.race is not None and source.media_type=='text/html' and not source.key.startswith('programme-start-')
                 and not any(f['field']=='regulation_links' for f in result['fields'])):
             from pilot.document_links import page_links
             exclusions=SOURCE_REGISTRY.get('document_link_exclusions',{}).get(str(baseline['id']),[])
