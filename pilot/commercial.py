@@ -368,8 +368,8 @@ def krasmarafon_catalogue(data, *, event, key, race):
                   extra_media_types=('text/html',))
 
 
-def parse_krasmarafon(data, baseline, *, event, companion, today=None):
-    from pilot.check_sources import MOSCOW, SOURCE_REGISTRY, make_field, unavailable_field
+def parse_krasmarafon(data, baseline, *, event, companion=None, today=None):
+    from pilot.check_sources import MOSCOW, SOURCE_REGISTRY, displayed, make_field, unavailable_field
     from pilot.official_pages import parse_page
 
     today = today or datetime.now(MOSCOW).date()
@@ -379,6 +379,14 @@ def parse_krasmarafon(data, baseline, *, event, companion, today=None):
         raise ValueError('Красмарафон: дата или сезон события изменились')
     if today.isoformat() >= baseline['dates'][0]:
         return [unavailable_field('registration', 'Наступила дата старта, наличие онлайн-слотов не подтверждено')]
+    if selector := event.get('soldout_button'):
+        page = BeautifulSoup(data, 'html.parser')
+        buttons = [node for node in page.select(selector) if displayed(node)]
+        if len(buttons) == 1 and re.fullmatch(r'мест нет(?:\s*:\()?', text(buttons[0]), re.I):
+            return [dict(make_field('registration', 'soldout', baseline.get('state'),
+                                    'Красмарафон: в шапке текущего события указано «МЕСТ НЕТ»'),
+                         explicit=True)]
+        return [unavailable_field('registration', 'Текущий статус в шапке события не подтверждён')]
     payload = json.loads(companion)
     if not isinstance(payload, dict) or payload.get('partuid') != event['part']:
         raise ValueError('Красмарафон: каталог относится к другому событию')
@@ -464,9 +472,11 @@ def definitions(baselines):
         elif provider=='toplist':
             result.append(Source(key_name,names[rid],event['url'],'text/html',partial(parse_toplist_public,event=event),('price_rub','registration','course_inventory'),timeout=25,connect_timeout=10))
         elif provider=='krasmarafon':
-            paired = partial(krasmarafon_catalogue, event=event, key=key_name, race=names[rid])
+            button_only = 'soldout_button' in event
+            paired = None if button_only else partial(krasmarafon_catalogue, event=event, key=key_name, race=names[rid])
+            checks = ('registration',) if button_only else ('price_rub', 'registration')
             result.append(Source(key_name,names[rid],event['url'],'text/html',
-                                 partial(parse_krasmarafon,event=event),('price_rub','registration'),
+                                 partial(parse_krasmarafon,event=event),checks,
                                  timeout=25,connect_timeout=10,companion=paired))
         elif provider=='limetime':
             result.append(Source(key_name,names[rid],event['url'],'text/html',partial(parse_limetime,event=event),('price_rub','registration')+(('date_range',) if baselines[names[rid]]['dates'][0]==baselines[names[rid]]['dates'][1] else ()),timeout=25,connect_timeout=10))
