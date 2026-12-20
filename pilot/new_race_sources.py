@@ -96,6 +96,7 @@ def definitions(baselines):
         route=d['newRaceSource']['route'];rid=b['id']
         checks=('date_range','distances_km','course_inventory')
         if route['provider'] in ('russiarunning','racetime','myrace'):checks+=('registration','price_rub')
+        if route['provider']=='zabeg' and route.get('series'):checks+=('registration','price_rub')
         if route['provider']=='russiarunning':checks+=('slot_start',)
         result.append(Source('new-race-'+str(rid),name,route['url'],'application/json' if route['provider'] in ('russiarunning','zabeg') else 'text/html',partial(parse,route=route,identity_version=d['newRaceSource'].get('identity_version',1)),checks))
     return result

@@ -240,7 +240,14 @@ def extract(data,route,rules,now=None):
     now=now or datetime.now(timezone.utc)
     parser={'russiarunning':russiarunning,'racetime':racetime,'myrace':myrace,'ironstar':organizer,'zabeg':organizer,'probeg':probeg,'regplace':regplace}.get(route['provider'])
     if parser is None:raise ValueError('Unsupported complete-card adapter')
+    # Город ЗаБег.РФ из официального списка (20.12.2026): форматы Лиги Героев или площадка города.
+    series=route.get('series')=='zabeg'
+    if series and route['provider']=='zabeg':
+        from pilot.zabeg_series import formats_card as parser
     card=parser(data,route,rules,now)
+    if series:
+        from pilot.zabeg_series import adjust
+        card=adjust(card,route)
     from pilot.ascent import from_label
     for slot in card['slots']:
         ascent=from_label(slot['name'])
