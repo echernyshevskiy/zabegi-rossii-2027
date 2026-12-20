@@ -262,6 +262,19 @@ class TierHealth(unittest.TestCase):
         self.assertEqual(len(ordered),len(sources));self.assertIn(B[ordered[0].race]['id'],health.tier_ids(B))
 
 class Limetime(unittest.TestCase):
+    def test_rostov_handicap_prices_follow_exact_tickets_and_permanent_ids(self):
+        from pilot.commercial import parse_limetime
+
+        raw = (FIX / 'limetime-178.html').read_text(encoding='utf-8')
+        race = dict(baseline(178), slots=[dict(id=2, km=11.5, name='11,5 км'),
+                                         dict(id=3, km=21.1, name='Полумарафон')])
+        fields = parse_limetime(raw, race, event=event(178))
+        self.assertEqual({f['slot_id']: f['observed'] for f in prices(fields)}, {2: 1500, 3: 1500})
+
+        changed = raw.replace('11,5 км-гандикап — 1500 ₽', 'другой билет — 1500 ₽')
+        fields = parse_limetime(changed, race, event=event(178))
+        self.assertEqual({f['slot_id']: f['observed'] for f in prices(fields)}, {3: 1500})
+
     def test_actual_named_prices_not_the_cheapest_childs_offer(self):
         from pilot.commercial import parse_limetime
         fields=parse_limetime((FIX/'limetime-0.source').read_bytes(),baseline(14),event=event(14))
