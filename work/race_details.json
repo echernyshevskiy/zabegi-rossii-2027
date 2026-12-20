@@ -3669,7 +3669,81 @@
       "state": "open",
       "url": "https://amberman.net/events/run/580-zabeg-rf.html"
     },
-    "regUrl": "https://забег.рф/Зеленоградск"
+    "regUrl": "https://забег.рф/Зеленоградск",
+    "slots": [
+      {
+        "id": 1,
+        "km": 1,
+        "name": "1 км",
+        "date": "2027-05-22",
+        "minAge": 6,
+        "legacyKeys": [
+          [
+            1,
+            "1 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "heroleague-formats-28",
+          "url": "https://heroleague.ru/api/event_format/event/zabeg2027_463828_2205",
+          "code": "zabeg2027_463828_2205_1"
+        }
+      },
+      {
+        "id": 2,
+        "km": 5,
+        "name": "ПСБ 5 км",
+        "date": "2027-05-22",
+        "minAge": 16,
+        "legacyKeys": [
+          [
+            5,
+            "ПСБ 5 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "heroleague-formats-28",
+          "url": "https://heroleague.ru/api/event_format/event/zabeg2027_463828_2205",
+          "code": "zabeg2027_463828_2205_5"
+        }
+      },
+      {
+        "id": 3,
+        "km": 10,
+        "name": "10 км",
+        "date": "2027-05-22",
+        "minAge": 18,
+        "legacyKeys": [
+          [
+            10,
+            "10 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "heroleague-formats-28",
+          "url": "https://heroleague.ru/api/event_format/event/zabeg2027_463828_2205",
+          "code": "zabeg2027_463828_2205_10"
+        }
+      },
+      {
+        "id": 4,
+        "km": 21.1,
+        "name": "21.1 км",
+        "date": "2027-05-22",
+        "minAge": 18,
+        "legacyKeys": [
+          [
+            21.1,
+            "21.1 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "heroleague-formats-28",
+          "url": "https://heroleague.ru/api/event_format/event/zabeg2027_463828_2205",
+          "code": "zabeg2027_463828_2205_21"
+        }
+      }
+    ]
   },
   "ЗаБег.РФ · Ижевск": {
     "description": "Ижевск участвует в синхронном старте всероссийского полумарафона «ЗаБег.РФ». Бегуны выходят на дистанции одновременно с участниками в других городах. В Ижевске также предусмотрен командный зачёт в формате эстафеты.",
