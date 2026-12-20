@@ -4576,6 +4576,315 @@
         "request_id": "01a28ff3-364e-73cf-bee6-442ad59123eb",
         "proposal_digest": "c613ed192a9b98df1effc858ad44a7d7d365d17b6cfe6379024fc0850f379dde"
       }
+    },
+    "289": {
+      "provider": "reviewed_pages",
+      "reviewed_on": "2026-12-20",
+      "row": "289|01-07||KYA|||A|C|Рождественский полумарафон в Красноярске|Красноярск, остров Отдыха|Федерация лёгкой атлетики Красноярского края|||https://krasmarafon.ru/0701|https://krasmarafon.ru/0701",
+      "detail": {
+        "state": "closed",
+        "regUrl": "https://krasmarafon.ru/0701",
+        "slots": [
+          {
+            "km": 21.1,
+            "name": "21,1 км",
+            "date": "2027-01-07",
+            "time": "11:10",
+            "price": 600,
+            "limit": 180,
+            "minAge": 18,
+            "id": 1,
+            "legacyKeys": [
+              [
+                21.1,
+                "21,1 км"
+              ]
+            ]
+          },
+          {
+            "km": 5,
+            "name": "5 км",
+            "date": "2027-01-07",
+            "time": "11:00",
+            "price": 600,
+            "limit": 60,
+            "minAge": 18,
+            "id": 2,
+            "legacyKeys": [
+              [
+                5,
+                "5 км"
+              ]
+            ]
+          }
+        ],
+        "description": "Зимний старт на острове Отдыха: трасса идёт кругами по острову, старт и финиш — на Центральном стадионе. Участники приходят и в новогодних костюмах — для них есть отдельный конкурс.",
+        "descriptionSource": "https://krasmarafon.ru/0701"
+      },
+      "distance_ids": [
+        1,
+        2
+      ],
+      "url": "https://krasmarafon.ru/0701",
+      "date_fragment": "7 ЯНВАРЯ 2027",
+      "pages": [
+        {
+          "url": "https://krasmarafon.ru/0701",
+          "fragments": [
+            "РОЖДЕСТВЕНСКИЙ ПОЛУМАРАФОН 7 ЯНВАРЯ 2027 Дистанции: 21.1 км, 5 км",
+            "МЕСТ НЕТ",
+            "11:00 - старт на дистанции 5 км 11:10 - старт на дистанции 21,1 км",
+            "- 5 км – 1 час; - 21,1 км – 3 часа",
+            "стоит 600 рублей"
+          ]
+        }
+      ]
+    },
+    "290": {
+      "provider": "reviewed_pages",
+      "reviewed_on": "2026-12-20",
+      "row": "290|01-08||VLA|||T|C|Муромский трейл — зимний|Муромский район, село Татарово|Муромский трейл|||https://racereg.ru/events/|https://racereg.ru/events/event_detail/muromskij-trejl-1/",
+      "detail": {
+        "state": "open",
+        "regUrl": "https://racereg.ru/events/event_detail/muromskij-trejl-1/",
+        "slots": [
+          {
+            "km": 20,
+            "name": "20 км",
+            "date": "2027-01-08",
+            "minAge": 18,
+            "id": 1,
+            "legacyKeys": [
+              [
+                20,
+                "20 км"
+              ]
+            ]
+          },
+          {
+            "km": 10,
+            "name": "10 км",
+            "date": "2027-01-08",
+            "minAge": 18,
+            "id": 2,
+            "legacyKeys": [
+              [
+                10,
+                "10 км"
+              ]
+            ]
+          },
+          {
+            "km": 0.4,
+            "name": "400 м",
+            "date": "2027-01-08",
+            "audience": "kids",
+            "maxAge": 7,
+            "id": 3,
+            "legacyKeys": [
+              [
+                0.4,
+                "400 м"
+              ]
+            ]
+          }
+        ],
+        "registrationNote": "Участие оплачивается на месте в день старта."
+      },
+      "distance_ids": [
+        1,
+        2,
+        3
+      ],
+      "url": "https://racereg.ru/events/",
+      "date_fragment": "08 Январь 2027",
+      "pages": [
+        {
+          "url": "https://racereg.ru/events/",
+          "fragments": [
+            "Пятница, 08 Январь 2027 Дистанции: 400 м, 10 км (лично), 10 км (команда), 20 км"
+          ]
+        },
+        {
+          "url": "https://racereg.ru/events/event_detail/muromskij-trejl-1/",
+          "fragments": [
+            "Муромский район, Борисоглебское поселение",
+            "неподалёку от села Татарово"
+          ]
+        }
+      ]
+    },
+    "291": {
+      "provider": "reviewed_pages",
+      "reviewed_on": "2026-12-20",
+      "row": "291|01-17||SPE|||A|C|Пробег «Пулково — Пушкин»|Пушкин, мемориал «Ополченцы»|PushkinRun|||https://pushkin-run.ru/pulkovopushkin2027|https://pushkin-run.ru/pulkovopushkin2027",
+      "detail": {
+        "state": "open",
+        "regUrl": "https://reg.russiarunning.com/event/56ylegkoatleticheskiyprobegPulkovoPushkin",
+        "slots": [
+          {
+            "km": 10,
+            "name": "10 км",
+            "date": "2027-01-17",
+            "time": "09:30",
+            "price": 1950,
+            "tariffs": [
+              {
+                "price": 1950,
+                "url": "https://pushkin-run.ru/pulkovopushkin2027",
+                "from": "2026-12-09",
+                "through": "2026-12-21"
+              },
+              {
+                "price": 2450,
+                "url": "https://pushkin-run.ru/pulkovopushkin2027",
+                "from": "2026-12-22",
+                "through": "2027-01-16"
+              }
+            ],
+            "priceUntil": "2026-12-21",
+            "priceSource": "https://pushkin-run.ru/pulkovopushkin2027",
+            "id": 1,
+            "legacyKeys": [
+              [
+                10,
+                "10 км"
+              ]
+            ]
+          },
+          {
+            "km": 5,
+            "name": "5 км",
+            "date": "2027-01-17",
+            "time": "09:30",
+            "price": 0,
+            "minAge": 14,
+            "maxAge": 69,
+            "id": 2,
+            "legacyKeys": [
+              [
+                5,
+                "5 км"
+              ]
+            ]
+          },
+          {
+            "km": 2,
+            "name": "2 км",
+            "date": "2027-01-17",
+            "time": "09:35",
+            "price": 0,
+            "id": 3,
+            "legacyKeys": [
+              [
+                2,
+                "2 км"
+              ]
+            ]
+          }
+        ],
+        "description": "Один из старейших пробегов Петербурга: его проводят с 1947 года в память о полном освобождении Ленинграда от блокады. Трасса начинается у мемориала «Ополченцы» на Петербургском шоссе и ведёт в Пушкин.",
+        "descriptionSource": "https://pushkin-run.ru/pulkovopushkin2027"
+      },
+      "distance_ids": [
+        1,
+        2,
+        3
+      ],
+      "url": "https://pushkin-run.ru/pulkovopushkin2027",
+      "date_fragment": "17 января 2027 года",
+      "pages": [
+        {
+          "url": "https://pushkin-run.ru/pulkovopushkin2027",
+          "fragments": [
+            "Старт пробега состоится 17 января 2027 года с 09:30 у мемориала «Ополченцы»",
+            "2 км – бесплатно 5 км – бесплатно 10 км – 1950 рублей по 21.12.2026, 2450 рублей с 22.12.2026",
+            "09:30 — старт забега на дистанции 5 км и 10 км 09:35 — старт забега на дистанции 2 км"
+          ]
+        }
+      ]
+    },
+    "292": {
+      "provider": "reviewed_pages",
+      "reviewed_on": "2026-12-20",
+      "row": "292|01-23||PSK|||T|C|Volyn' Ultra Trail|Куньинский район, деревня Камено|EDGE ULTRA|||https://edge-ultra.ru/frost|https://edge-ultra.ru/frost",
+      "detail": {
+        "state": "open",
+        "regUrl": "https://edge-ultra.ru/frost",
+        "slots": [
+          {
+            "km": 60,
+            "name": "60K Volyn' Frost",
+            "date": "2027-01-23",
+            "id": 1,
+            "legacyKeys": [
+              [
+                60,
+                "60K Volyn' Frost"
+              ]
+            ]
+          },
+          {
+            "km": 30,
+            "name": "30K Volyn' Trail",
+            "date": "2027-01-23",
+            "id": 2,
+            "legacyKeys": [
+              [
+                30,
+                "30K Volyn' Trail"
+              ]
+            ]
+          },
+          {
+            "km": 15,
+            "name": "15K Volyn' Light",
+            "date": "2027-01-23",
+            "id": 3,
+            "legacyKeys": [
+              [
+                15,
+                "15K Volyn' Light"
+              ]
+            ]
+          },
+          {
+            "km": 1.5,
+            "name": "Благотворительный забег 1500 м",
+            "date": "2027-01-23",
+            "id": 4,
+            "legacyKeys": [
+              [
+                1.5,
+                "Благотворительный забег 1500 м"
+              ]
+            ]
+          }
+        ],
+        "description": "Зимний трейл на берегу Жижицкого озера: лесные тропы, озёрный берег и деревня Ямище, старт и финиш — на территории загородного отеля «Волынь». Есть отдельный благотворительный забег в пользу фонда «Жизнь в Движении».",
+        "descriptionSource": "https://edge-ultra.ru/frost"
+      },
+      "distance_ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "url": "https://edge-ultra.ru/frost",
+      "date_fragment": "23 января 2027 года",
+      "pages": [
+        {
+          "url": "https://edge-ultra.ru/frost",
+          "fragments": [
+            "23 января 2027 года участников ждёт не просто старт",
+            "15K VOLYN' LIGHT",
+            "30K VOLYN' TRAIL",
+            "60K VOLYN' FROST",
+            "БЛАГОТВОРИТЕЛЬНЫЙ ЗАБЕГ 1500м",
+            "Куньинский р-н, д.Камено"
+          ]
+        }
+      ]
     }
   }
 }
