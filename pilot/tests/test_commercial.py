@@ -119,7 +119,10 @@ class PublicFees(unittest.TestCase):
         self.assertEqual({f['slot_id']: (f['slot_km'], f['observed']) for f in prices(result['fields'])},
                          {2: (12, 2250), 3: (22.3, 2400)})
         courses = next(f['observed'] for f in result['fields'] if f['field'] == 'course_inventory')
-        self.assertEqual({c['km'] for c in courses}, {0.6, 1.3, 5, 6, 12.7, 22.4})
+        self.assertEqual({c.get('reviewed_original', c)['km'] for c in courses}, {0.6, 1.3, 5, 6, 12.7, 22.4})
+        self.assertEqual({c['code']: (c['catalog_id'], c['km']) for c in courses if c['catalog_id']},
+                         {'46204': (2, 12), '46205': (3, 22.3)})
+        self.assertEqual({c['code'] for c in courses if c.get('exclude_from_catalogue')}, {'46207', '46209'})
         for changed in (raw.replace(b'46204', b'56204'), raw.replace(b'+405', b'+410')):
             with patch('pilot.check_sources.fetch', return_value=changed):
                 result = check_source(source, baseline(122), None)

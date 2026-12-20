@@ -650,5 +650,23 @@
     "outcome": "dismiss",
     "note": "Положение 2027: основные дистанции 13 июня, но 12 июня в программе выдача пакетов и старт «Забега в купальниках» в 18:00. Событие 12–13 июня оставляем.",
     "url": "https://drive.google.com/file/d/1YLWCmeTIU-YtHPIuYSfN4zAuk-uLK4wS/view?usp=sharing"
+  },
+  "13:date_range:event": {
+    "revision": "7cdb949b7b768ad461689aeda30ca4619de91972e5680320840ae6c3ad6b28aa",
+    "outcome": "dismiss",
+    "note": "Событие двухдневное: 17 апреля 5 км и детский забег, 18 апреля 21,1 км и эстафеты. Положение с датой 17.04 описывает одно соревнование первого дня. Даты 17–18 апреля оставляем.",
+    "url": "https://moscowhalf.runc.run/"
+  },
+  "announcement:watch-zelrun:2027": {
+    "revision": "acacdc017507c193959772c431532ff3c2324ae95b2e00e707a08d1176a1c898",
+    "outcome": "dismiss",
+    "note": "Пять стартов ZELRUN 2027 уже добавлены в календарь.",
+    "url": "https://zelrun.com/"
+  },
+  "87:course_changes:inventory myrace 87 s5 9556e72053ad": {
+    "revision": "ae9f417a9bd1b6c44dc8dbf25ed90e8e96fa5444554cfa0e059a4093f058593a",
+    "outcome": "dismiss",
+    "note": "Билет «Тепло - 4км» — это дистанция ID 3 календаря. Прежняя строка «Веселые Муми-тролли - 4км» была ошибкой площадки: детские старты — 500 и 1000 м.",
+    "url": "https://winerunning.ru/glintwein"
   }
 }

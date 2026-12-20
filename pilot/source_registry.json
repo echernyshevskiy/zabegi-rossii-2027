@@ -1855,6 +1855,183 @@
     "пятигорска": "пятигорск"
   },
   "regulations": {
+    "253": {
+      "url": "https://reg.russiarunning.com/file/b2579c73-dc1e-4afb-8098-dd2f9a744a97/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20X%20%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%91%D0%B5%D0%B3%D1%83%D1%89%D0%B0%D1%8F%20%D0%92%D0%BE%D0%BB%D0%BE%D0%B3%D0%B4%D0%B0.pdf/download",
+      "sha256": "f732942df7ae48c0d6573f725fe201099178796d17d2b041cbd835c5896a4e21",
+      "dates": [
+        "2027-12-11",
+        "2027-12-12"
+      ],
+      "facts": [],
+      "reviewed_on": "2026-12-20",
+      "additions": [
+        {
+          "slot": {
+            "id": 5,
+            "name": "2028 М",
+            "label": "2028 м",
+            "km": 2.028,
+            "date": "2027-12-12",
+            "time": "11:30",
+            "minAge": 12,
+            "legacyKeys": [
+              [
+                2.028,
+                "2028 М"
+              ]
+            ],
+            "sourceBinding": {
+              "source": "russiarunning-commerce-253",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda",
+              "code": "548e79c2-340e-4449-9cb4-24dd0759c1bf"
+            }
+          },
+          "evidence": "Положение 2027: 2028 м, участники от 12 лет. День и старт 11:30 — по отдельному билету."
+        }
+      ]
+    },
+    "263": {
+      "url": "https://reg.russiarunning.com/file/bfb48ab7-2763-43f1-9be3-bcb052e9e423/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20%28%D0%9C%D0%90%D0%9C%D0%90%2C%20%D0%AF%20%D0%91%D0%95%D0%93%D0%A3%21%29.pdf/download",
+      "sha256": "e55771a61029b880fdfd6a985fe5d755e0577f4a69d1a1dc8d4e0a5dc6da53f7",
+      "dates": [
+        "2027-10-02",
+        "2027-10-02"
+      ],
+      "facts": [],
+      "reviewed_on": "2026-12-20",
+      "additions": [
+        {
+          "slot": {
+            "id": 3,
+            "name": "2 км (от 9 лет)",
+            "label": "2 км",
+            "km": 2,
+            "date": "2027-10-02",
+            "time": "11:00",
+            "minAge": 9,
+            "legacyKeys": [
+              [
+                2,
+                "2 км (от 9 лет)"
+              ]
+            ],
+            "sourceBinding": {
+              "source": "russiarunning-commerce-263",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguOsenniyzabeg2027",
+              "code": "5cfb335e-8455-44cc-81ba-ceea433ef900"
+            }
+          },
+          "evidence": "Положение: 2 км — от 9 лет и старше. День и старт — по отдельному билету."
+        },
+        {
+          "slot": {
+            "id": 4,
+            "name": "3 км (от 10 лет)",
+            "label": "3 км",
+            "km": 3,
+            "date": "2027-10-02",
+            "time": "11:00",
+            "minAge": 10,
+            "legacyKeys": [
+              [
+                3,
+                "3 км (от 10 лет)"
+              ]
+            ],
+            "sourceBinding": {
+              "source": "russiarunning-commerce-263",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguOsenniyzabeg2027",
+              "code": "86628c08-c91d-4efe-8b03-f8560259a652"
+            }
+          },
+          "evidence": "Положение: 3 км — от 10 лет и старше. День и старт — по отдельному билету."
+        }
+      ]
+    },
+    "281": {
+      "url": "https://reg.russiarunning.com/file/9985db86-4514-40a5-a045-87991f9c29a9/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%92%D0%9C%202027.pdf/download",
+      "sha256": "45b09f2d4c5b74042ebf45e6410a66b7426464df8de17320c796910b4d4c452f",
+      "dates": [
+        "2027-05-10",
+        "2027-05-10"
+      ],
+      "facts": [
+        {
+          "field": "slot_start",
+          "slot": "5km",
+          "km": 5,
+          "value": "2027-05-10 09:00",
+          "slot_id": 1,
+          "audience": "adult"
+        },
+        {
+          "field": "slot_start",
+          "slot": "10km",
+          "km": 10,
+          "value": "2027-05-10 09:00",
+          "slot_id": 2,
+          "audience": "adult"
+        },
+        {
+          "field": "slot_start",
+          "slot": "21km",
+          "km": 21.1,
+          "value": "2027-05-10 09:00",
+          "slot_id": 3,
+          "audience": "adult"
+        },
+        {
+          "field": "slot_start",
+          "slot": "42km",
+          "km": 42.2,
+          "value": "2027-05-10 09:00",
+          "slot_id": 4,
+          "audience": "adult"
+        },
+        {
+          "field": "slot_start",
+          "slot": "kids",
+          "km": 1,
+          "value": "2027-05-10 15:00",
+          "slot_id": 5,
+          "audience": "kids"
+        },
+        {
+          "field": "slot_start",
+          "slot": "relay",
+          "km": 42.19,
+          "value": "2027-05-10 09:00",
+          "slot_id": 6,
+          "audience": "adult"
+        }
+      ],
+      "reviewed_on": "2026-12-20",
+      "additions": [
+        {
+          "slot": {
+            "id": 7,
+            "name": "2 км",
+            "label": "2 км",
+            "km": 2,
+            "date": "2027-05-10",
+            "time": "09:00",
+            "minAge": 9,
+            "legacyKeys": [
+              [
+                2,
+                "2 км"
+              ]
+            ],
+            "sourceBinding": {
+              "source": "russiarunning-commerce-281",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=38VOLGOGRADMARAFON2027",
+              "code": "8230131c-f68e-4e00-97b8-f2ae73fcb2d7"
+            }
+          },
+          "evidence": "Положение 2027: бег по шоссе 2 км, от 9 лет, 10 мая, старт 09:00. Подтверждён отдельный билет."
+        }
+      ]
+    },
     "28": {
       "url": "https://heroleague.ru/uploads/e9862f13ccf4aeab41a33f50ea999d706b808fcc.docx",
       "sha256": "2d21e7847992398f5c8e063bebb788c462b8113534c37e2f0fe0fb90903a5880",
@@ -2377,6 +2554,10 @@
     "107": {
       "url": "https://reg.russiarunning.com/file/6a53c27d-2cd0-4bf9-b231-778274a22b5b/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A7%D0%B5%D0%BB%D1%8F%D0%B1%D0%B8%D0%BD%D1%81%D0%BA%D0%B8%D0%B9_%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027%20%D1%81.pdf/download",
       "sha256": "db67e7a773ff5e20a07ba20039f28a4bf2eca624a5936bbd387bfba8d0d8fd85",
+      "dates": [
+        "2027-08-22",
+        "2027-08-22"
+      ],
       "distances_km": [
         1,
         5,
@@ -2461,6 +2642,10 @@
     "120": {
       "url": "https://reg.russiarunning.com/file/8c18165a-1bdc-45ef-a000-e216dcd4203e/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%82%D1%80%D0%B5%D0%B8%CC%86%D0%BB%20%D0%9F%D0%9E%D0%9C%D0%90%20%D0%A0%D0%90%D0%9D%20%D0%9A%D0%90%D0%9F-%202027.pdf/download",
       "sha256": "8980d60e79be7f20811f6ebf040492b3da5ea8b25de45f4a0540223c094a8567",
+      "dates": [
+        "2027-07-17",
+        "2027-07-18"
+      ],
       "facts": [
         {
           "field": "slot_start",
@@ -2605,6 +2790,10 @@
     "111": {
       "url": "https://reg.russiarunning.com/file/2a41cd3b-1a4f-485b-9a2e-dd5d4889afa0/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20CWUT2027.docx/download",
       "sha256": "7602da0137c8025554fe544b5b37e149a605a414c4bc6b2520055e2a612fc019",
+      "dates": [
+        "2027-01-05",
+        "2027-01-06"
+      ],
       "facts": [
         {
           "field": "slot_start",
@@ -2813,8 +3002,13 @@
       ]
     },
     "9": {
-      "url": "https://events.run-rus.com/file/093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download",
-      "sha256": "ad3c6ee0ad2baac58c5e80136c94629aaa0788f891fdccf5f56826d343e3ac44",
+      "url": "https://reg.russiarunning.com/file/a114b0d3-5523-427d-a83b-423fadede7e1/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download",
+      "sha256": "823dddfa343bc6c3e9c9248e1cfca80e72dfc9b77922e8c426741a15132fee82",
+      "dates": [
+        "2027-04-02",
+        "2027-04-04"
+      ],
+      "reviewed_on": "2026-12-20",
       "timeout": 180,
       "facts": [
         {
@@ -3301,6 +3495,41 @@
     }
   },
   "service_times": {
+    "111": {
+      "values": [
+        "2027-01-06 17:30"
+      ],
+      "slots": [
+        "detskaya"
+      ],
+      "reason": "Время детского билета расходится с программой на той же странице и положением 2027 (п. 7.6): старт 1000 м в 14:30"
+    },
+    "120": {
+      "values": [
+        "2027-07-18 10:00"
+      ],
+      "slots": [
+        "2571f733-549b-4ab2-b90b-0c6db6722f47"
+      ],
+      "reason": "В программе положения в 10:00 стартует только 21 км; «Пепин Шафранный» — в 11:00"
+    },
+    "107": {
+      "values": [
+        "2027-08-22 07:00",
+        "2027-08-22 08:30",
+        "2027-08-22 09:00",
+        "2027-08-22 09:30",
+        "2027-08-22 10:00"
+      ],
+      "reason": "Время в билетах площадки расходится с программой 2027 на той же странице и с положением: 42,2 и 21,1 км — 08:00, 10 км — 11:00, 5 км — 11:30, 1 км — 12:30"
+    },
+    "281": {
+      "values": [
+        "2027-05-10 10:49",
+        "2027-05-10 10:00"
+      ],
+      "reason": "Площадка ставит дистанциям одно время 10:49 или 10:00; в программе и положении 2027 все забеги стартуют в 09:00, детский — в 15:00"
+    },
     "174": {
       "values": [
         "2027-02-20 08:00"
@@ -3349,13 +3578,16 @@
     "9": {
       "values": [
         "2027-04-02 00:00",
-        "2027-04-04 00:00"
+        "2027-04-04 00:00",
+        "2027-04-04 09:00"
       ],
       "slots": [
         "10km_elite",
-        "42_kmf"
+        "42_kmf",
+        "10km",
+        "10_km_f"
       ],
-      "reason": "Служебные часы у элитного слота и варианта с футболкой"
+      "reason": "Служебные часы у элитного слота и варианта с футболкой; 10 км по программе и положению 2027 стартуют в 08:40, 09:00 стоит только в билетах"
     },
     "123": {
       "values": [
@@ -4551,12 +4783,12 @@
       ]
     },
     {
-      "url": "https://events.run-rus.com/file/093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download",
-      "sha256": "ad3c6ee0ad2baac58c5e80136c94629aaa0788f891fdccf5f56826d343e3ac44",
-      "pages": 22,
+      "url": "https://reg.russiarunning.com/file/a114b0d3-5523-427d-a83b-423fadede7e1/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download",
+      "sha256": "823dddfa343bc6c3e9c9248e1cfca80e72dfc9b77922e8c426741a15132fee82",
+      "pages": 23,
       "season": 2027,
       "scope": "running-programme-2027",
-      "reviewed_on": "2026-12-09",
+      "reviewed_on": "2026-12-20",
       "report": "reviews/document-followup-2026-12-09.md",
       "excerpts": [
         {

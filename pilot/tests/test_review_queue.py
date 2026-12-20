@@ -160,10 +160,14 @@ class ReviewQueueChecks(unittest.TestCase):
         one_km = {field['slot_code']: field for field in upper if field.get('slot_km') == 1}
         self.assertEqual(one_km['1km']['baseline'], '2027-08-22 12:30')
         self.assertEqual(one_km['kids']['baseline'], '2027-08-22 13:00')
-        lower = dict(make_field('slot_start', '2027-08-22 10:00', one_km['1km']['baseline'],
+        lower = dict(make_field('slot_start', '2027-08-22 10:05', one_km['1km']['baseline'],
                                 'raceDate', '1 км'), slot_code='1km', slot_km=1)
         queue, _ = self.update(self.source('regulation-107', *upper), self.source('russiarunning-107', lower))
         self.assertEqual(queue['entries']['107:slot_start:course-1']['status'], 'resolved')
+        # Известное неверное время билета (service_times) вопроса не создаёт вовсе.
+        ticket = dict(lower, observed='2027-08-22 10:00')
+        queue, _ = self.update(self.source('regulation-107', *upper), self.source('russiarunning-107', ticket))
+        self.assertNotIn('107:slot_start:course-1', queue['entries'])
 
     def test_marathonec_classifies_date_mismatch_and_matches_city_case(self):
         header = '<tr><th>Дата</th><th>Название забега</th><th>Дистанции</th><th>Город</th></tr>'

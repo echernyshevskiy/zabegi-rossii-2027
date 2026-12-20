@@ -269,6 +269,21 @@ class DocumentControls(TestCase):
         self.assertEqual(wrong['races']['900']['latest'][self.url]['validation'],'wrong_season')
         self.assertEqual(first['races']['900']['last_good'],wrong['races']['900']['last_good'])
 
+    def test_exact_reviewed_file_without_a_season_still_proves_its_additions(self):
+        from hashlib import sha256
+        undated=' '.join(['Положение о забеге Snow Valley.']+['Правила участия.']*20)
+        for text,known,current in ((undated,True,True),(undated,False,False),
+                                   (VALID.replace('2027','2026'),True,False)):
+            digest=sha256(text.encode()).hexdigest()
+            self.responses[self.url]=text.encode();report=self.report()
+            report['sources'][1].update(source='regulation-900',sha256=digest)
+            document=dict(url=self.url,sha256=digest if known else '0'*64,facts=[],additions=[{}])
+            with self.subTest(text=text[:40],known=known), \
+                    patch('pilot.document_monitor.configured_sources',return_value=self.sources), \
+                    patch('pilot.document_monitor.reviewed_regulations',return_value={'900':document}):
+                update(report,self.base,{},{},loader=self.loader)
+                self.assertEqual(report['sources'][1].get('regulation_current') is not False,current)
+
     def test_initial_failed_download_does_not_create_a_fake_reference(self):
         self.responses[self.url]=TimeoutError('timeout')
         first=self.run_monitor(self.report());self.assertFalse(first['races']['900']['reference'])
