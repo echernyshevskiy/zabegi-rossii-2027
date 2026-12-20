@@ -29,7 +29,7 @@ DOCUMENT_FIELDS = frozenset({'regulation_link', 'regulation_revision', 'regulati
 PRICE_LADDER_FIELDS = frozenset({'price_until', 'tariff_schedule'})
 RETIRED_FIELDS = DOCUMENT_FIELDS | PRICE_LADDER_FIELDS
 # Поля, которые у детских дистанций не проверяются.
-KIDS_EXCLUDED_FIELDS = frozenset({'price_rub', 'slot_start', 'time_limit_min', 'km', 'course_binding',
+KIDS_EXCLUDED_FIELDS = frozenset({'ascent_m', 'price_rub', 'slot_start', 'time_limit_min', 'km', 'course_binding',
                                   'course_addition'} | PRICE_LADDER_FIELDS)
 DOCUMENT_TASKS = False
 # Сверять ли эстафеты при сравнении состава площадки с каталогом.

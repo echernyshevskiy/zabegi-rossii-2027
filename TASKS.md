@@ -42,6 +42,7 @@
 
 | Дата | Что сделано | Кто | PR |
 |---|---|---|---|
+| 20.12 | Сборщик читает набор высоты с площадок регистрации и заполняет пустые значения; новые старты приходят сразу с набором | Claude | [#459](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/459) |
 | 20.12 | Разобраны 325 найденных, но не добавленных забегов: [отчёт](reviews/found-races-triage-2026-12-20.md) | Claude | [#458](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/458) |
 | 20.12 | «Майская гроза» (№16): время по положению — 10 км в 10:00, 5 км в 10:10. На сайте его меняет автообновление после слияния | Claude | [#457](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/457) |
 | 20.12 | Общий список задач — этот файл | Claude | [#456](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/456) |

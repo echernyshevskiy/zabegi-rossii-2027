@@ -14,6 +14,7 @@ EDITORIAL_FIELDS = frozenset({
     'newRaceSource',
     'regulationUrl',
     'priceSource',
+    'ascentSource',
     'descriptionSource',
 })
 

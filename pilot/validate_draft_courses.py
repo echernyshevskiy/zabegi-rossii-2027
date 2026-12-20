@@ -109,7 +109,7 @@ def changed_fields(before,after):
                 except ValueError:
                     from pilot.catalog_patch import valid_km
                     slot=new_slots[sid]
-                    if not isinstance(slot.get('sourceBinding'),dict) or set(slot)-{'id','km','name','date','legacyKeys','sourceBinding','audience','relay','disciplineCode'}:raise
+                    if not isinstance(slot.get('sourceBinding'),dict) or set(slot)-{'id','km','name','date','legacyKeys','sourceBinding','audience','relay','disciplineCode','ascent'}:raise
                     if sid!=max((s['id'] for s in [*existing['slots'],*existing.get('retiredSlots',[])]),default=0)+1 or not valid_km(slot.get('km')) or slot.get('audience','adult') not in ('adult','kids') or not new['dates'][0]<=slot.get('date',new['dates'][0])<=new['dates'][1]:raise
                 changes.append(dict(race_id=rid,slot_id=sid,field='course_addition',old=None,new=new_slots[sid]))
                 existing['slots'].append(new_slots[sid])
@@ -132,6 +132,10 @@ def changed_fields(before,after):
                 if a!=b:
                     if field=='slot_start' and old['dates']!=new['dates'] and slot.get('time')==target.get('time'):continue
                     pairs.append((field,sid,a,b))
+            # Набор сверяется с площадкой, только когда записан как прочитанный с неё (ascentSource);
+            # значения редактора по положениям идут обычной проверкой PR человеком.
+            if target.get('ascentSource') and (slot.get('ascent'),slot.get('ascentSource'))!=(target.get('ascent'),target['ascentSource']):
+                pairs.append(('ascent_m',sid,slot.get('ascent'),target.get('ascent')))
         for field,sid,a,b in pairs:
             if b is None and not (field=='slot_start' and service_hour(rid,sid,a)):raise ValueError(f'{rid}/{sid}: удаление {field} не подтверждается отсутствием ответа источника')
             if field=='km' and (type(b) not in (int,float) or not 0<b<=1000):raise ValueError('Invalid course length')
@@ -195,6 +199,14 @@ def validate(report,changes,baselines):
         choice = None if reviewed_addition else selected(report, baselines, race['name'], field, sid=sid)
         if conflict := conflict_reason(choice):
             failures.append(dict(change,reason=conflict));continue
+        if field=='ascent_m':
+            slot=next((s for s in race['slots'] if s['id']==sid),None)
+            if slot is None or change['old'] is not None or slot.get('ascent') is not None:
+                failures.append(dict(change,reason='Записанный набор не заменяется; для ручной правки уберите ascentSource'))
+            elif choice is None or choice['new']!=change['new']:
+                failures.append(dict(change,reason='Набор не подтверждён свежим чтением площадки'))
+            else:evidence.append(dict(change,policy_version=2))
+            continue
         if field=='slot_start' and change['new'] is None:
             slot=next((s for s in race['slots'] if s['id']==sid),None)
             if slot is None or start(slot,race['dates'][0])!=change['old'] or not service_hour(race['id'],sid,change['old']):

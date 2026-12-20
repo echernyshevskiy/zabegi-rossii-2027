@@ -29,7 +29,7 @@ def value(details,change,races=None):
     s=slots[0]
     if field=='slot_start':return f"{s.get('date',change['start'])} {s['time']}" if s.get('time') else None
     if field=='tariff_schedule':return s.get('tariffs',[])
-    return s.get({'tariff_schedule':'tariffs','price_rub':'price','price_until':'priceUntil','time_limit_min':'limit'}[field])
+    return s.get({'tariff_schedule':'tariffs','price_rub':'price','price_until':'priceUntil','time_limit_min':'limit','ascent_m':'ascent'}[field])
 
 
 def patch(changes,details,races,registry=None,*,rollback=False):
@@ -92,6 +92,11 @@ def patch(changes,details,races,registry=None,*,rollback=False):
             register(registry,c['race_id'],new['id']);registered=True
             d.setdefault('slots',[]).append(deepcopy(new));continue
         s=next(s for s in d.get('slots',[]) if s['id']==c['slot_id'])
+        if field=='ascent_m':
+            # ascentSource отличает значение с площадки от записанного редактором: его проверяют перед слиянием.
+            if new is None:s.pop('ascent',None);s.pop('ascentSource',None)
+            else:s.update(ascent=new,ascentSource=proof['url'])
+            continue
         if field=='slot_start':
             if new is None and rollback:s.pop('time',None)
             else:

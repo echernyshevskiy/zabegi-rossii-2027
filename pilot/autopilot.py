@@ -9,6 +9,7 @@ from datetime import date, datetime, timedelta, timezone
 import json
 from urllib.parse import urlsplit
 
+from pilot.ascent import MAX_ASCENT
 from pilot.auto_apply import digest, identity, value_key, rollback_blocks, trusted_url, moscow_day
 
 MAX_RUN=60
@@ -28,7 +29,7 @@ def adult_courses(race):
     """Число взрослых дистанций — только если оно поднимает лимит (иначе ключ не пишется в правку)."""
     count=sum(1 for s in race.get('slots',[]) if s.get('audience')!='kids')
     return count if FACTS_PER_COURSE*count+1>MAX_RACE else None
-FIELDS={'tariff_schedule','registration','price_rub','price_until','slot_start','time_limit_min','date_range','course_addition','source_notes','cancellation','race_addition'}
+FIELDS={'tariff_schedule','registration','price_rub','price_until','slot_start','time_limit_min','date_range','course_addition','source_notes','cancellation','race_addition','ascent_m'}
 
 
 def at(value):
@@ -112,6 +113,7 @@ def normalize(report,races,registry,documents=None,*,include_confirmed=False):
             if field=='course_inventory' and rank in (1,2) and 'error' not in result and f.get('decision')!='review':
                 inventory.append((result,race,f));continue
             if field not in FIELDS-{'course_addition','source_notes'}:continue
+            if field=='ascent_m' and not f.get('platform_ascent'):continue  # набор из положения — только через редактора
             sid,slot=bind(f,race,result)
             from pilot.scope_policy import field_out_of_scope
             if field_out_of_scope(field,slot):
@@ -121,7 +123,8 @@ def normalize(report,races,registry,documents=None,*,include_confirmed=False):
                 if not (field=='slot_start' and auxiliary and reviewed(result,registry,race)):continue
             if field in {'registration','date_range','cancellation'}:sid=None
             key=json.dumps([race['id'],field,sid]) if sid is not None or field in {'registration','date_range','cancellation'} else json.dumps([race['id'],field,'unbound',f.get('slot_km'),f.get('subject')])
-            old=(slot.get({'price_rub':'price','price_until':'priceUntil','time_limit_min':'limit'}.get(field,'')) if slot else f.get('baseline'))
+            old=(slot.get({'price_rub':'price','price_until':'priceUntil','time_limit_min':'limit','ascent_m':'ascent'}.get(field,'')) if slot else f.get('baseline'))
+            if field=='ascent_m' and old is not None:continue  # записанный набор не заменяется
             if field=='slot_start' and slot:old=f"{slot.get('date',race['dates'][0])} {slot['time']}" if slot.get('time') else None
             if field=='registration':old=race.get('state')
             if field=='date_range':old=race['dates']
@@ -163,6 +166,7 @@ def normalize(report,races,registry,documents=None,*,include_confirmed=False):
                 entries[0]['value'].sort(key=lambda p:(p.get('from',''),p.get('through',''),p['price']))
     # Inventory uses stable codes, never changed lengths or ambiguous identity as a new course.
     from pilot.course_matching import validated
+    from pilot.ascent import row_value
     next_ids={r['id']:max((s['id'] for s in [*r.get('slots',[]),*r.get('retiredSlots',[])]),default=0)+1 for r in races.values()}
     seen=set();inventory_races=set()
     for result,race,f in sorted(inventory,key=lambda x:(x[0]['checked_at'],x[0]['source']),reverse=True):
@@ -186,6 +190,7 @@ def normalize(report,races,registry,documents=None,*,include_confirmed=False):
             seen.add(token);sid=next_ids[race['id']];next_ids[race['id']]+=1
             slot=dict(id=sid,km=row['km'],name=row['name'],date=day,legacyKeys=[[row['km'],row['name']]],sourceBinding=dict(source=result['source'],url=result['url'],code=row['code']))
             if row['audience']=='kids':slot['audience']='kids'
+            elif (ascent:=row_value(row,f.get('ascents'))) is not None:slot['ascent']=ascent
             if row.get('relay'):slot['disciplineCode']='run-relay'
             proof=dict(source=result['source'],url=result['url'],rank=source_rank(result['source'],result['url'],registry),
                        role='primary',value=slot,checked_at=result['checked_at'],decision='candidate',binding_verified=True,source_code=row['code'])
@@ -196,6 +201,7 @@ def normalize(report,races,registry,documents=None,*,include_confirmed=False):
             day=report.get('day')
             group['evidence']=[e for e in group['evidence'] if not day or (not e.get('valid_from') or e['valid_from']<=day) and (not e.get('valid_through') or e['valid_through']>=day)]
         proof,conflict=choose(group['evidence'], field=group['field'])
+        if conflict and group['field']=='ascent_m':continue  # без вопросов и пометок: набор остаётся пустым
         if conflict:
             changes.append(dict(group, new=group['old'], selected=None, conflict=True))
             continue
@@ -227,7 +233,10 @@ def reason(change,*,day,blocked):
             if meta['owner'] or meta['rules_digest']!=digest(rules()) or change['old'] is not None:return 'Неверная новая карточка'
         except (KeyError,ValueError,TypeError):return 'Неверная новая карточка'
     if field=='source_notes':return None
-    if field in {'tariff_schedule','price_rub','price_until','slot_start','time_limit_min','course_addition'} and (type(change.get('slot_id')) is not int or not change.get('binding_verified')):return 'Нет точной привязки дистанции'
+    if field in {'tariff_schedule','price_rub','price_until','slot_start','time_limit_min','course_addition','ascent_m'} and (type(change.get('slot_id')) is not int or not change.get('binding_verified')):return 'Нет точной привязки дистанции'
+    if field=='ascent_m':
+        if change['old'] is not None:return 'Записанный набор не заменяется автоматически'
+        if type(new) is not int or not 0<new<=MAX_ASCENT:return 'Неверный набор высоты'
     if field=='registration' and (new not in {'open','closed','planned','soldout'} or not proof.get('explicit')):return 'Нет явного статуса регистрации'
     if field=='cancellation' and (new is not True or proof['rank']!=1 or not proof.get('explicit')):return 'Отмена требует прямого первичного подтверждения'
     if field=='price_rub':
@@ -289,7 +298,7 @@ def classify(changes,*,day,auto_apply='off',history=()):
     def priority(group):
         first = group[0]
         new_race = any(c['field'] == 'race_addition' for c in group)
-        return (first['field'] == 'source_notes', not new_race,
+        return (first['field'] == 'source_notes', all(c['field'] == 'ascent_m' for c in group), not new_race,
                 first['race_id'] if new_race else 0,
                 not any(c.get('tier_a') for c in group), first['start'], first['race_id'])
 
@@ -298,14 +307,21 @@ def classify(changes,*,day,auto_apply='off',history=()):
     ordered = sorted(bundles.values(), key=priority)
     for group in ordered:
         # One course tariff is one business fact: schedule, amount and expiry travel atomically.
-        facts={(c.get('slot_id'), 'tariff' if c['field'] in ('price_rub','price_until','tariff_schedule') else c['field']) for c in group if c['field']!='source_notes'}
+        # Набор высоты не вытесняет цены и время: он занимает только свободное место в обоих лимитах.
+        ascents=[c for c in group if c['field']=='ascent_m']
+        core=[c for c in group if c['field']!='ascent_m']
+        facts={(c.get('slot_id'), 'tariff' if c['field'] in ('price_rub','price_until','tariff_schedule') else c['field']) for c in core if c['field']!='source_notes'}
         if len(facts)>race_limit(group):
             why=f'Превышен лимит {race_limit(group)} фактов на один старт'
             alerts.append(why);executor.extend(dict(c,reason=why) for c in group)
-        elif len(selected)+len(group)>MAX_RUN:
+        elif len(selected)+len(core)>MAX_RUN:
             executor.extend(dict(c, reason=f'Следующая партия: лимит {MAX_RUN} правок за прогон',
                                  deferred_by_run_limit=True) for c in group)
-        else:selected.extend(group)
+        else:
+            room=max(0,min(race_limit(group)-len(facts), MAX_RUN-len(selected)-len(core)))
+            selected.extend(core+ascents[:room])
+            executor.extend(dict(c, reason='Следующая партия: набор высоты ждёт свободного места в лимите',
+                                 deferred_by_run_limit=True) for c in ascents[room:])
     automatic=selected
     return dict(automatic=automatic,owner=owner,executor=executor,alerts=alerts,applied=0,mode='preview',policy_version=2)
 
@@ -319,6 +335,7 @@ def annotate(changes,report,races,state,day,tier_ids=()):
         proof,conflict=choose(c['evidence'], field=c['field'])
         if not (proof or conflict):continue
         notes[c['race']].pop(note_key,None)
+        if c['field']=='ascent_m':continue
         if conflict:
             active.add(key)
             entry=state['conflicts'].setdefault(key,dict(first_seen=day,race_id=c['race_id']))
