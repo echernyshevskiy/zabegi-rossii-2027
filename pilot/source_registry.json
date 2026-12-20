@@ -1855,6 +1855,40 @@
     "пятигорска": "пятигорск"
   },
   "regulations": {
+    "16": {
+      "url": "https://reg.russiarunning.com/file/e0b1da04-0be3-4e41-b7c9-8f72b0603324/1_Polozhenie_Maiskaya_groza_2027.pdf/download",
+      "sha256": "f0b3fe299a33340c38c5ca17d48d93fb3d45953df1981da4b3808f396d335ef9",
+      "dates": [
+        "2027-04-25",
+        "2027-04-25"
+      ],
+      "facts": [
+        {
+          "field": "slot_start",
+          "slot": "maystormkids800m",
+          "slot_id": 3,
+          "km": 0.8,
+          "audience": "kids",
+          "value": "2027-04-25 11:30"
+        },
+        {
+          "field": "slot_start",
+          "slot": "maystorm5km",
+          "slot_id": 1,
+          "km": 5,
+          "audience": "adult",
+          "value": "2027-04-25 10:10"
+        },
+        {
+          "field": "slot_start",
+          "slot": "maystorm10km",
+          "slot_id": 2,
+          "km": 10,
+          "audience": "adult",
+          "value": "2027-04-25 10:00"
+        }
+      ]
+    },
     "253": {
       "url": "https://reg.russiarunning.com/file/b2579c73-dc1e-4afb-8098-dd2f9a744a97/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20X%20%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%91%D0%B5%D0%B3%D1%83%D1%89%D0%B0%D1%8F%20%D0%92%D0%BE%D0%BB%D0%BE%D0%B3%D0%B4%D0%B0.pdf/download",
       "sha256": "f732942df7ae48c0d6573f725fe201099178796d17d2b041cbd835c5896a4e21",
@@ -3708,12 +3742,18 @@
         "2027-04-25 09:00"
       ],
       "slots": [
-        "maystormkids800m"
+        "maystormkids800m",
+        "maystorm5km",
+        "maystorm10km"
       ],
-      "reason": "Общие часы карточки регистрации; детский старт по положению в 11:30",
+      "reason": "Общие часы карточки регистрации; по положению и сайту организатора 10 км — 10:00, 5 км — 10:10, детский старт — 11:30",
       "document": {
         "url": "https://reg.russiarunning.com/file/e0b1da04-0be3-4e41-b7c9-8f72b0603324/1_Polozhenie_Maiskaya_groza_2027.pdf/download",
         "sha256": "f0b3fe299a33340c38c5ca17d48d93fb3d45953df1981da4b3808f396d335ef9",
+        "dates": [
+          "2027-04-25",
+          "2027-04-25"
+        ],
         "facts": [
           {
             "field": "slot_start",
@@ -3722,6 +3762,22 @@
             "km": 0.8,
             "audience": "kids",
             "value": "2027-04-25 11:30"
+          },
+          {
+            "field": "slot_start",
+            "slot": "maystorm5km",
+            "slot_id": 1,
+            "km": 5,
+            "audience": "adult",
+            "value": "2027-04-25 10:10"
+          },
+          {
+            "field": "slot_start",
+            "slot": "maystorm10km",
+            "slot_id": 2,
+            "km": 10,
+            "audience": "adult",
+            "value": "2027-04-25 10:00"
           }
         ]
       }
