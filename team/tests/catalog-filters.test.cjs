@@ -113,14 +113,35 @@ test('F3: a month with other matches keeps navigation enabled', () => {
   assert.equal(h.get('undo-filter').hidden, true);
 });
 
+const template=fs.readFileSync(path.join(__dirname,'../../work/report.template.html'),'utf8').replaceAll('\r\n','\n');
+
 test('F3: undo restores an organizer even after its option was removed by dropdown search',()=>{
   const h=harness();
-  h.run(`controls.organizer={value:'brand',options:[{value:'brand',textContent:'Brand'}],
-    get selectedOptions(){return this.options.filter(option=>option.value===this.value)},
-    append(option){this.options.push(option)}};refresh()`);
+  // Настоящий код списка организаторов из шаблона; в отфильтрованном списке выбранной строки нет.
+  h.run(template.slice(template.indexOf('function organizerControl('),template.indexOf('const raceOrganizers='))+
+    `;controls.organizer=organizerControl({querySelectorAll:()=>[]},organizerLabels);
+    controls.organizer.value='brand';refresh()`);
   h.get('undo-filter').onclick();
-  h.run(`controls.organizer.options=[{value:'',textContent:'Все организаторы'}];refresh()`);
+  assert.equal(h.run('controls.organizer.value'),'');
   h.get('restore-filter').onclick();
   assert.equal(h.run('controls.organizer.value'),'brand');
   assert.equal(h.run('controls.organizer.selectedOptions[0].textContent'),'Brand');
+});
+
+test('organizer list: not a native select, stays open until a row is chosen, no keyboard on touch screens',()=>{
+  // iPhone не показывает строки <select size>, а нажатие по нему закрывало панель вместе с системным списком.
+  assert.doesNotMatch(template,/<select\b[^>]*\ssize=/);
+  assert.match(template,/<div id="organizer" [^>]*role="listbox"/);
+  const handlers={},calls=[];
+  const list={value:'',addEventListener:(type,handler)=>{handlers[type]=handler;},
+    dispatchEvent:event=>calls.push('change:'+list.value)};
+  const context=vm.createContext({controls:{organizer:list},Event:class{},
+    get:()=>({set open(value){calls.push('open:'+value);},focus(){calls.push('focus');}})});
+  vm.runInContext(template.slice(template.indexOf('function closeOrganizer()'),
+    template.indexOf("controls.organizer.addEventListener('keydown'")),context);
+  handlers.click({target:{closest:()=>null}});
+  assert.deepEqual(calls,[],'a tap on the list itself or a group title keeps the panel open');
+  handlers.click({target:{closest:()=>({dataset:{value:'brand'}})}});
+  assert.deepEqual(calls,['change:brand','open:false','focus']);
+  assert.match(template,/if \(!matchMedia\('\(pointer: coarse\)'\)\.matches\) get\('organizer-search'\)\.focus/);
 });

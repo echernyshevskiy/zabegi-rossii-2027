@@ -68,9 +68,10 @@ __INTER_LICENSE__
   <div class="organizer-popover">
     <label for="organizer-search">Найти организатора</label>
     <input id="organizer-search" type="search" placeholder="Бренд или название забега" autocomplete="off" aria-controls="organizer">
-    <select id="organizer" aria-label="Организатор" size="6"><option value="">Все организаторы</option></select>
+    <!-- Не select: iPhone рисует его одной строкой и открывает системный список. -->
+    <div id="organizer" class="organizer-list" role="listbox" aria-label="Организатор"></div>
     <p id="organizer-matches" role="status"></p>
-    <p>Если бренд не указан, организатор доступен по названию забега.</p>
+    <p class="organizer-hint">Если бренд не указан, организатор доступен по названию забега.</p>
   </div>
 </details>
 <select id="month" aria-label="Месяц"><option value="">Месяц</option></select>
@@ -255,9 +256,26 @@ const ranges={short:[0,5],five:[5,10],ten:[10,20],half:[20,30],long:[30,43],ultr
 const nf=new Intl.NumberFormat('ru-RU',{maximumFractionDigits:3});
 const get=id=>document.getElementById(id);
 const controls=Object.fromEntries(['query','region','kind','organizer','month','distance'].map(id=>[id,get(id)]));
+// Список организаторов ведёт себя для фильтров как поле выбора: у него есть value и подпись выбранного.
+function organizerControl(list,labels) {
+  let value='';
+  return Object.defineProperties(list,{
+    value:{get:()=>value,set:next=>{value=String(next);markOrganizer(list);}},
+    selectedOptions:{get:()=>value?[{textContent:labels.get(value)}]:[]}
+  });
+}
+function markOrganizer(list) {
+  const options=[...list.querySelectorAll('[role="option"]')];
+  const current=options.find(option=>option.dataset.value===list.value)||options[0];
+  for (const option of options) {
+    option.setAttribute('aria-selected',String(option.dataset.value===list.value));
+    option.tabIndex=option===current?0:-1;
+  }
+}
 const raceOrganizers=new Map(races.map(race=>[race.id,CatalogUX.organizers(race).map(entry=>entry.key)]));
 const organizerLabels=new Map(),organizerKinds=new Map(),organizerAliases=new Map();
 const organizerOrder=new Intl.Collator('ru',{caseFirst:'upper'});
+organizerControl(controls.organizer,organizerLabels);
 for (const entry of races.flatMap(CatalogUX.organizers).sort((a,b)=>organizerOrder.compare(a.label,b.label))) {
   organizerAliases.set(entry.key,[...new Set([...(organizerAliases.get(entry.key)||[]),...(entry.aliases||[])])]);
   if (!organizerLabels.has(entry.key)) {
@@ -993,27 +1011,47 @@ function matchesRegion(race,value) {
 function drawOrganizerOptions() {
   const selected=controls.organizer.value,query=normal(get('organizer-search').value);
   const all=[...organizerLabels],matches=all.filter(([key])=>organizerSearchTerms.get(key).includes(query));
-  const fragment=[make('option',{value:''},'Все организаторы')];
+  const option=([value,label])=>make('button',{type:'button',role:'option','data-value':value},label);
+  const group=(label,entries)=>{
+    const element=make('div',{role:'group','aria-label':label});
+    element.append(make('div',{class:'organizer-group','aria-hidden':'true'},label),...entries.map(option));
+    return element;
+  };
+  const fragment=[option(['','Все организаторы'])];
   if (selected&&!matches.some(([key])=>key===selected)) {
-    const group=make('optgroup',{label:'Выбрано'});
-    group.append(make('option',{value:selected},organizerLabels.get(selected)));
-    fragment.push(group);
+    fragment.push(group('Выбрано',[[selected,organizerLabels.get(selected)]]));
   }
   for (const [byRace,label] of [[false,'Организаторы'],[true,'По названию забега']]) {
     const entries=matches.filter(([key])=>organizerKinds.get(key)===byRace);
-    if (!entries.length) continue;
-    const group=make('optgroup',{label});
-    group.append(...entries.map(([value,label])=>make('option',{value},label)));
-    fragment.push(group);
+    if (entries.length) fragment.push(group(label,entries));
   }
   controls.organizer.replaceChildren(...fragment);
-  controls.organizer.value=selected;
+  markOrganizer(controls.organizer);
+  controls.organizer.scrollTop=0;
   get('organizer-matches').textContent=Typography.text(matches.length?'Найдено: '+matches.length:'Совпадений нет. Попробуйте другое название.');
 }
 function syncOrganizerLabel() {
-  const label=organizerLabels.get(controls.organizer.value)||'Организатор';
-  get('organizer-toggle').textContent=label;
-  get('organizer-toggle').title=label;
+  const label=organizerLabels.get(controls.organizer.value);
+  const toggle=get('organizer-toggle');
+  toggle.textContent=toggle.title=label||'Организатор';
+  toggle.setAttribute('aria-label',label?'Организатор: '+label:'Организатор');
+}
+// Панель помещается в видимую часть экрана: на телефоне клавиатура оставляет от него меньше половины.
+let organizerScreenHeight=0;
+function screenHeight() {return window.visualViewport?.height??innerHeight;}
+function placeOrganizer() {
+  const filter=get('organizer-filter'),panel=filter.querySelector('.organizer-popover');
+  const screen=window.visualViewport;
+  const top=screen?screen.offsetTop:0,height=screenHeight();
+  organizerScreenHeight=height;
+  filter.classList.remove('opens-up');
+  panel.style.maxHeight='';
+  const summary=get('organizer-toggle').getBoundingClientRect();
+  const above=summary.top-top,below=top+height-summary.bottom;
+  const upwards=below<panel.scrollHeight&&above>below;
+  filter.classList.toggle('opens-up',upwards);
+  panel.style.maxHeight=Math.min(height-16,Math.max(300,(upwards?above:below)-12))+'px';
+  panel.scrollIntoView({block:'nearest'});
 }
 drawOrganizerOptions();
 get('organizer-search').addEventListener('input',drawOrganizerOptions);
@@ -1021,26 +1059,56 @@ get('organizer-filter').addEventListener('toggle',()=>{
   if (get('organizer-filter').open) {
     get('organizer-search').value='';
     drawOrganizerOptions();
-    const summary=get('organizer-toggle').getBoundingClientRect();
-    const panel=get('organizer-filter').querySelector('.organizer-popover');
-    const above=summary.top,below=innerHeight-summary.bottom;
-    const upwards=below<panel.scrollHeight&&above>below;
-    get('organizer-filter').classList.toggle('opens-up',upwards);
-    panel.style.maxHeight=Math.max(160,(upwards?above:below)-12)+'px';
-    get('organizer-search').focus();
+    placeOrganizer();
+    const list=controls.organizer,current=list.querySelector('[aria-selected="true"]');
+    if (current) list.scrollTop=Math.max(0,current.offsetTop-list.clientHeight/2);
+    // На сенсорном экране фокус в поиске поднял бы клавиатуру и закрыл список.
+    if (!matchMedia('(pointer: coarse)').matches) get('organizer-search').focus({preventScroll:true});
   }
+});
+(window.visualViewport||window).addEventListener('resize',()=>{
+  // Панели браузера при прокрутке меняют высоту понемногу: двигаем список только из-за клавиатуры и поворота.
+  if (get('organizer-filter').open&&Math.abs(screenHeight()-organizerScreenHeight)>120) placeOrganizer();
 });
 function closeOrganizer() {
   get('organizer-filter').open=false;
   get('organizer-toggle').focus({preventScroll:true});
 }
-controls.organizer.addEventListener('click',closeOrganizer);
+function chooseOrganizer(option) {
+  if (controls.organizer.value!==option.dataset.value) {
+    controls.organizer.value=option.dataset.value;
+    controls.organizer.dispatchEvent(new Event('change'));
+  }
+  closeOrganizer();
+}
+controls.organizer.addEventListener('click',event=>{
+  const option=event.target.closest('[role="option"]');
+  if (option) chooseOrganizer(option);
+});
 controls.organizer.addEventListener('keydown',event=>{
-  if (event.key==='Enter') {event.preventDefault();closeOrganizer();}
+  const option=event.target.closest('[role="option"]');
+  if (!option) return;
+  if (event.key==='Enter') {event.preventDefault();chooseOrganizer(option);return;}
+  const options=[...controls.organizer.querySelectorAll('[role="option"]')],at=options.indexOf(option);
+  const next={ArrowDown:at+1,ArrowUp:at-1,Home:0,End:options.length-1}[event.key];
+  if (next===undefined) return;
+  event.preventDefault();
+  if (next<0) {get('organizer-search').focus();return;}
+  const target=options[Math.min(next,options.length-1)];
+  option.tabIndex=-1;
+  target.tabIndex=0;
+  target.focus();
+});
+get('organizer-search').addEventListener('keydown',event=>{
+  if (event.key!=='ArrowDown'&&event.key!=='Enter') return;
+  event.preventDefault();
+  // При набранном запросе — сразу к первому совпадению, мимо «Все организаторы».
+  const found=get('organizer-search').value&&controls.organizer.querySelector('[role="group"] [role="option"]');
+  (found||controls.organizer.querySelector('[tabindex="0"]')).focus();
 });
 get('organizer-filter').addEventListener('keydown',event=>{
   if (event.key==='Escape') {
-    event.preventDefault();get('organizer-filter').open=false;get('organizer-toggle').focus();
+    event.preventDefault();closeOrganizer();
   }
 });
 document.addEventListener('click',event=>{
