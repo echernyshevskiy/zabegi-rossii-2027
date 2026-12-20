@@ -4451,6 +4451,40 @@
         "pattern": "\\| (?P<date>\\d{1,2}(?:\\s*[-–—]\\s*\\d{1,2})?\\s+[а-яА-Я]+\\s+20\\d{2})$"
       }
     },
+    "292": {
+      "url": "https://edge-ultra.ru/frost",
+      "identity": {
+        "selector": "#rec3610982401 .t015__title",
+        "pattern": "VOLYN' ULTRA TRAIL 2027"
+      },
+      "date": {
+        "selector": "#rec4824471001 p",
+        "pattern": "(?P<date>23 января 2027)"
+      },
+      "prices": [
+        {
+          "selector": "#rec3549893101 .js-product[data-product-lid=\"6958546817192\"]:has(.js-product-name:-soup-contains(\"60K VOLYN' FROST\")):has(a.t776__btn[href=\"#order\"]) .js-product-price",
+          "row": "^(?P<fee>[0-9]{1,8})$",
+          "columns": {
+            "fee": 1
+          }
+        },
+        {
+          "selector": "#rec3549893101 .js-product[data-product-lid=\"6958546817191\"]:has(.js-product-name:-soup-contains(\"30K VOLYN' TRAIL\")):has(a.t776__btn[href=\"#order\"]) .js-product-price",
+          "row": "^(?P<fee>[0-9]{1,8})$",
+          "columns": {
+            "fee": 2
+          }
+        },
+        {
+          "selector": "#rec3549893101 .js-product[data-product-lid=\"6958546817190\"]:has(.js-product-name:-soup-contains(\"15K VOLYN' LIGHT\")):has(a.t776__btn[href=\"#order\"]) .js-product-price",
+          "row": "^(?P<fee>[0-9]{1,8})$",
+          "columns": {
+            "fee": 3
+          }
+        }
+      ]
+    },
     "97": {
       "url": "https://sib-events.ru/reg/medovyy-zabeg-2027/",
       "identity": {
