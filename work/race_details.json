@@ -300,7 +300,7 @@
           ]
         ],
         "date": "2027-04-25",
-        "time": "09:00"
+        "time": "10:10"
       },
       {
         "km": 10,
@@ -314,7 +314,7 @@
           ]
         ],
         "date": "2027-04-25",
-        "time": "09:00"
+        "time": "10:00"
       },
       {
         "km": 0.8,
@@ -5437,7 +5437,9 @@
           }
         ],
         "priceUntil": "2026-12-31",
-        "priceSource": "https://toplist.run/race/belyi-treil-2027"
+        "priceSource": "https://toplist.run/race/belyi-treil-2027",
+        "ascent": 250,
+        "ascentSource": "https://toplist.run/race/belyi-treil-2027"
       },
       {
         "name": "S · около 14 км",
@@ -5466,7 +5468,9 @@
           }
         ],
         "priceUntil": "2026-12-31",
-        "priceSource": "https://toplist.run/race/belyi-treil-2027"
+        "priceSource": "https://toplist.run/race/belyi-treil-2027",
+        "ascent": 700,
+        "ascentSource": "https://toplist.run/race/belyi-treil-2027"
       },
       {
         "name": "M · около 23 км",
@@ -5495,7 +5499,9 @@
           }
         ],
         "priceUntil": "2026-12-31",
-        "priceSource": "https://toplist.run/race/belyi-treil-2027"
+        "priceSource": "https://toplist.run/race/belyi-treil-2027",
+        "ascent": 1300,
+        "ascentSource": "https://toplist.run/race/belyi-treil-2027"
       },
       {
         "name": "L · около 42 км",
@@ -5524,7 +5530,9 @@
           }
         ],
         "priceUntil": "2026-12-31",
-        "priceSource": "https://toplist.run/race/belyi-treil-2027"
+        "priceSource": "https://toplist.run/race/belyi-treil-2027",
+        "ascent": 2400,
+        "ascentSource": "https://toplist.run/race/belyi-treil-2027"
       },
       {
         "name": "Детский · 500 м",
@@ -7491,7 +7499,9 @@
         ],
         "price": 3000,
         "priceUntil": "2027-03-14",
-        "priceSource": "https://toplist.run/race/khimkinskii-les-2027-yubilei-2027"
+        "priceSource": "https://toplist.run/race/khimkinskii-les-2027-yubilei-2027",
+        "ascent": 145,
+        "ascentSource": "https://toplist.run/race/khimkinskii-les-2027-yubilei-2027"
       },
       {
         "km": 13.1,
@@ -7504,7 +7514,9 @@
         ],
         "price": 3800,
         "priceUntil": "2027-03-14",
-        "priceSource": "https://toplist.run/race/khimkinskii-les-2027-yubilei-2027"
+        "priceSource": "https://toplist.run/race/khimkinskii-les-2027-yubilei-2027",
+        "ascent": 280,
+        "ascentSource": "https://toplist.run/race/khimkinskii-les-2027-yubilei-2027"
       },
       {
         "km": 27.2,
@@ -7517,7 +7529,9 @@
         ],
         "price": 4500,
         "priceUntil": "2027-03-14",
-        "priceSource": "https://toplist.run/race/khimkinskii-les-2027-yubilei-2027"
+        "priceSource": "https://toplist.run/race/khimkinskii-les-2027-yubilei-2027",
+        "ascent": 430,
+        "ascentSource": "https://toplist.run/race/khimkinskii-les-2027-yubilei-2027"
       },
       {
         "km": 1.1,
@@ -8564,7 +8578,9 @@
             ""
           ]
         ],
-        "price": 2250
+        "price": 2250,
+        "ascent": 405,
+        "ascentSource": "https://toplist.run/race/fury-trail-2027-2026"
       },
       {
         "km": 22.3,
@@ -8575,7 +8591,9 @@
             ""
           ]
         ],
-        "price": 2400
+        "price": 2400,
+        "ascent": 550,
+        "ascentSource": "https://toplist.run/race/fury-trail-2027-2026"
       }
     ],
     "state": "open",
@@ -9014,7 +9032,9 @@
             6.706,
             "Backyard Ultra · круг 6,706 км"
           ]
-        ]
+        ],
+        "ascent": 20,
+        "ascentSource": "https://toplist.run/race/debut-2027-2026"
       }
     ],
     "startPoint": "Текстильный проезд, 24, территория завода «Автобаланс».",
