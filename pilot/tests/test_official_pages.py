@@ -15,6 +15,11 @@ from pilot.review_queue import role_rank
 from pilot.field_freshness import report_facts
 
 FIXTURES=Path(__file__).parent/'fixtures'
+VOLYN_FIXTURE = FIXTURES / 'commercial' / 'volyn-292.html'
+VOLYN_BASELINE = {
+    'id': 292, 'dates': ['2027-01-23'] * 2, 'links': ['https://edge-ultra.ru/frost'],
+    'slots': [{'id': 1, 'km': 60}, {'id': 2, 'km': 30}, {'id': 3, 'km': 15}],
+}
 
 
 class HeroLeagueFormats(unittest.TestCase):
@@ -90,7 +95,9 @@ class OfficialPages(unittest.TestCase):
     def test_all_real_html_layouts_and_explicit_limits(self):
         fixtures=json.loads(gzip.decompress((FIXTURES/'official-pages.json.gz').read_bytes()))
         fixtures['68']=(FIXTURES/'commercial'/'golden-68.html').read_text(encoding='utf-8')
+        fixtures['292'] = VOLYN_FIXTURE.read_text(encoding='utf-8')
         baselines={v['id']:v for v in load_baselines().values()}
+        baselines[292] = VOLYN_BASELINE
         for key,event in SOURCE_REGISTRY['official_events'].items():
             if key in ('13','13-5km'):continue  # своя копия страницы: test_moscow_half.py
             fields=parse_page(fixtures[key],baselines[int(key)],event=event)
@@ -110,9 +117,24 @@ class OfficialPages(unittest.TestCase):
                                         checked_at='2026-12-07T20:00:00Z',fields=fields)]}
                 self.assertFalse(list(report_facts(report,load_baselines(),{})))
             else:self.assertEqual(dates['observed'],baselines[int(key)]['dates'],key)
-            self.assertEqual(role_rank('date_range','official-'+key)>0,key!='122')
+            # Volyn validates the season for prices. Its date still comes from the reviewed profile.
+            self.assertEqual(role_rank('date_range','official-'+key)>0,key not in ('122','292'))
             if key in ('22','72','76'):
                 self.assertEqual(next(f for f in fields if f['field']=='registration')['observed'],'soldout')
+
+    def test_volyn_checkout_price_excludes_crossed_out_tariff(self):
+        source = next(s for s in configured_sources({"Volyn' Ultra Trail": VOLYN_BASELINE})
+                      if s.key == 'official-292')
+        page = VOLYN_FIXTURE.read_text(encoding='utf-8')
+
+        def amounts(html):
+            fields = source.parse(html, VOLYN_BASELINE, today='2026-12-21')
+            return {f['slot_id']: f['observed'] for f in fields
+                    if f['field'] == 'price_rub' and f['decision'] != 'review'}
+
+        self.assertEqual(amounts(page), {1: 7000, 2: 4700, 3: 3900})
+        self.assertEqual(amounts(page.replace("15K VOLYN' LIGHT", 'Новый маршрут 5 км')), {1: 7000, 2: 4700})
+        self.assertEqual(amounts(page.replace('href="#order"', 'href="#"')), {})
 
     def test_identity_year_invalid_date_and_wrong_pages_fail_closed(self):
         for html in [self.html.replace('Example 2027','Another 2027'),
