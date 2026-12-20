@@ -133,6 +133,16 @@ class CourseAgeTest(unittest.TestCase):
         for name, km, kids, fields in cases:
             self.assertEqual(course_fields(name, km, kids), fields, name)
 
+    def test_age_inside_brackets_leaves_no_broken_text(self):
+        kids = 'ДЕТСКИЙ ЗАБЕГ, 1000 м (дети до 12 лет)'
+        self.assertEqual(course_fields(kids, 1, True), {'label': 'Детский забег, 1000 м', 'maxAge': 12})
+        for name, expected in (('10 км (с 16 лет, мужчины)', ('10 км (мужчины)', 16, None)),
+                               ('5 км (мальчики до 12 лет)', ('5 км (мальчики)', None, 12)),
+                               ('Забег (500 м) до 7 лет', ('Забег (500 м)', None, 7)),
+                               ('5 км (с 16 лет)', ('5 км', 16, None))):
+            with self.subTest(name=name):
+                self.assertEqual(split_age(name), expected)
+
     def test_no_age_no_fields(self):
         for name in ('5 км', 'Летняя эстафета · 34,2 км на команду', 'Индивидуальная гонка 7 км + футболка'):
             self.assertEqual(course_fields(name, 5), {})
