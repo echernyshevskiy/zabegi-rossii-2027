@@ -433,6 +433,58 @@ map.addEventListener('keydown',event=>{
     index<0?0:(index+(horizontal||vertical)+targets.length)%targets.length;
   targets[next].focus({preventScroll:true});
 });
+// Описания и другие поля раскрытой карточки не входят в основной скрипт: страница качает
+// их сразу после показа списка и дописывает в уже нарисованные карточки. Имя файла с хешем
+// из этой же сборки: после обновления сайта чужие подробности сюда прийти не могут.
+const detailsSource=__DETAILS_SOURCE__;
+let detailsState=detailsSource===null?'ready':'idle';
+function useDetails(data) {
+  if (detailsState==='ready') return;
+  for (const [id,{detail,...fields}] of Object.entries(data)) {
+    const race=byId.get(Number(id));
+    Object.assign(race,fields);
+    if (detail) Object.assign(race.detail,detail);
+  }
+  detailsState='ready';
+  redrawAbout();
+}
+function loadDetails(settled=()=>{}) {
+  if (detailsState==='ready') return settled();
+  if (detailsState==='loading') return;
+  detailsState='loading';
+  redrawAbout();
+  window.zabegiDetails=useDetails;
+  const script=document.createElement('script');
+  script.src=detailsSource;
+  // Файл не пришёл или пришло не то (обрыв, страница провайдера) — тоже сбой.
+  const finish=()=>{
+    script.remove();
+    if (detailsState!=='ready') {detailsState='failed';redrawAbout();}
+    settled();
+  };
+  script.onload=finish;
+  script.onerror=finish;
+  document.head.append(script);
+}
+// Меняется только текстовый блок «о забеге»: дистанции, отметки, раскрытые карточки,
+// прокрутка и начатое сохранение отметки остаются как есть.
+function redrawAbout() {
+  for (const card of get('races').querySelectorAll('.race-detail')) {
+    const id=card.id.slice('race-detail-'.length);
+    const planning=card.querySelector('.race-planning');
+    const old=planning.querySelector('.race-about');
+    const focused=old?.contains(document.activeElement)?document.activeElement:null;
+    const about=raceAbout(byId.get(Number(id)));
+    if (about&&card.typeset) Typography.tree(about);
+    if (old&&about) old.replaceWith(about);
+    else if (old) old.remove();
+    else if (about) planning.append(about);
+    if (focused) {
+      const same=about?.querySelector('.'+[...focused.classList].at(-1));
+      (same||get('race-button-'+id)).focus({preventScroll:true});
+    }
+  }
+}
 // Карта впервые строится только при открытии её вида.
 function drawMap() {
   if (get('catalog-map').hidden) return;
@@ -1179,9 +1231,11 @@ get('catalog-view-controls').removeAttribute('inert');
 // Неизменные тексты страницы (шапка, подсказки, формы) — те же правила, один раз при открытии.
 // Строки списка уже выведены с неразрывными пробелами — их не обходим.
 Typography.tree(document.body,'#races');
-// Список уже на экране — контуры карты качаем в фоне.
-if ('requestIdleCallback' in window) requestIdleCallback(loadMap,{timeout:2000});
-else setTimeout(loadMap,500);
+// Список уже на экране — сначала подробности карточек, за ними контуры карты в фоне.
+loadDetails(()=>{
+  if ('requestIdleCallback' in window) requestIdleCallback(loadMap,{timeout:2000});
+  else setTimeout(loadMap,500);
+});
 </script>
 </body>
 </html>
