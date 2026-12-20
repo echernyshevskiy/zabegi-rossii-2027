@@ -88,10 +88,12 @@ class WebBuildTests(unittest.TestCase):
             js = contents['.js'].decode('utf-8')
             self.assertIn('const races=', js)
             race_payload = re.search(r'const races=(.*?);\n', js)[1]
-            self.assertNotRegex(
-                race_payload,
-                r'"(?:autopilotNotes|sourceBinding|newRaceSource|regulationUrl|priceSource|descriptionSource)":',
-            )
+            details = next((output.parent/'assets').glob('details.*.js')).read_text(encoding='utf-8')
+            for payload in (race_payload, details):
+                self.assertNotRegex(
+                    payload,
+                    r'"(?:autopilotNotes|sourceBinding|newRaceSource|regulationUrl|priceSource|descriptionSource)":',
+                )
             self.assertIn('teamPendingMarksHandler=applyPendingTeamMarks', js)
             self.assertIn('contact-open', js)
             self.assertNotIn('const TeamRead=', js)

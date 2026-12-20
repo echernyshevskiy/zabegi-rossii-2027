@@ -632,6 +632,15 @@ function lotteryDetails(lottery) {
   if (parts.length) box.append(': '+parts.join(', ')+'.');
   return box;
 }
+// Пока файл подробностей не пришёл, на месте описания — короткая надпись, при сбое — повтор.
+function detailsNotice() {
+  const notice=make('p',{class:'subtle race-details-wait',role:'status'});
+  if (detailsState!=='failed') {notice.textContent='Загружаем описание…';return notice;}
+  const retry=make('button',{type:'button',class:'plain-button race-details-retry'},'Повторить');
+  retry.onclick=()=>loadDetails();
+  notice.append('Не удалось загрузить описание. Если повтор не поможет, обновите страницу. ',retry);
+  return notice;
+}
 function racePlanning(race,slots) {
   const info=race.detail||{};
   const wrapper=make('div',{class:'race-planning'});
@@ -644,10 +653,17 @@ function racePlanning(race,slots) {
   const support=supportDetails(race);
   if (support) wrapper.append(support);
   wrapper.append(courseDetails(race,slots)||calendarButton(race,null));
+  const about=raceAbout(race);
+  if (about) wrapper.append(about);
+  return wrapper;
+}
+function raceAbout(race) {
+  const info=race.detail||{};
   const about=make('div',{class:'race-about'});
   if (info.cancelled===true) about.append(make('p',{class:'race-cancelled-note'},'Старт отменён организатором.'));
   const description=raceDescription(info);
-  if (description) about.append(make('p',{class:'race-description'},description));
+  if (detailsState!=='ready') about.append(detailsNotice());
+  else if (description) about.append(make('p',{class:'race-description'},description));
   const {state,upcoming,className,label,scheduleNote,reminderDate}=registrationPresentation(race);
   const registration=make('p',{class:'reg-summary'});
   // «Статус регистрации уточняется» не показываем: важно только, когда регистрация откроется.
@@ -671,9 +687,9 @@ function racePlanning(race,slots) {
   if (lottery) about.append(lottery);
   const registrationNote=confidentText(info.registrationNote);
   if (registrationNote) about.append(make('p',{},registrationNote));
-  for (const paragraph of aboutParagraphs(race,info)) about.append(make('p',{},paragraph));
-  if (about.childElementCount) wrapper.append(about);
-  return wrapper;
+  // Примечание показывается вместо отсутствующего описания, поэтому ждёт вместе с ним.
+  if (detailsState==='ready') for (const paragraph of aboutParagraphs(race,info)) about.append(make('p',{},paragraph));
+  return about.childElementCount?about:null;
 }
 
 function icsEscape(value) {

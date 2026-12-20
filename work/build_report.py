@@ -15,7 +15,7 @@ from course_data import catalog_distances
 from organizer_data import OrganizerRegistry, statistics as organizer_statistics
 from distance_data import validate_distances, previous_registry, race_catalog
 from team_config import load_team_config
-from web_assets import browser_data, split_web_assets
+from web_assets import browser_data, split_details, split_web_assets
 from price_data import validate_price_dates
 from race_description import check_description
 from abroad_data import abroad_fields, check_codes, flag_css, load_countries, load_flag_codes, load_majors
@@ -403,7 +403,22 @@ def map_source(data):
     (folder/name).write_bytes(content)
     return 'assets/'+name
 
-for marker, value in {'__RECORDS__':browser_data(records),'__LEGACY_RACE_IDS__':legacy_ids,'__TEAM_ACTIVITY__':None,'__TEAM_CONFIG__':team_config,'__REGIONS__':names,'__MAP_SOURCE__':map_source({'shapes':shapes,'near':near_countries}),'__GRID__':grid,'__SIZE__':[width,height],'__WORLD_BOX__':world_box,'__PHONE_VIEW__':phone_view(),'__WORLD_SOURCE__':world_source(far_countries)}.items():
+def race_payload(data):
+    """Список стартов и адрес файла подробностей. На сайте описания и другие поля раскрытой
+    карточки идут отдельным файлом после списка; имя с хешем содержимого привязывает его к
+    этой сборке. Автономный HTML несёт всё внутри и ничего не запрашивает."""
+    if not args.web_assets:
+        return data, None, ''
+    light, extra = split_details(data)
+    content = 'zabegiDetails('+js(extra)+');\n'
+    name = f'details.{hashlib.sha256(content.encode("utf-8")).hexdigest()[:20]}.js'
+    folder = args.output.parent/'assets'
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder/name).write_bytes(content.encode('utf-8'))
+    return light, 'assets/'+name, content
+
+page_records, details_source, details_content = race_payload(browser_data(records))
+for marker, value in {'__RECORDS__':page_records,'__DETAILS_SOURCE__':details_source,'__LEGACY_RACE_IDS__':legacy_ids,'__TEAM_ACTIVITY__':None,'__TEAM_CONFIG__':team_config,'__REGIONS__':names,'__MAP_SOURCE__':map_source({'shapes':shapes,'near':near_countries}),'__GRID__':grid,'__SIZE__':[width,height],'__WORLD_BOX__':world_box,'__PHONE_VIEW__':phone_view(),'__WORLD_SOURCE__':world_source(far_countries)}.items():
     assert text.count(marker)==1, marker
     text=text.replace(marker,js(value))
 account = '''<div id="team-account" class="team-account" aria-label="Участник календаря" hidden>
@@ -460,7 +475,7 @@ for marker,filename in [('__TERRITORY_CSS__','territory.css'),('__PLANNING_CSS__
                         ('__INTER_LICENSE__','territory-inter-license.txt')]:
     assert text.count(marker)==1, marker
     text=text.replace(marker,(WORK/filename).read_text(encoding='utf-8-sig'))
-validate_font(text, WORK/'territory-inter.woff2', WORK/'territory-inter-coverage.json')
+validate_font(text+details_content, WORK/'territory-inter.woff2', WORK/'territory-inter-coverage.json')
 for marker,filename in [('__INTER_FONT__','territory-inter.woff2')]:
     assert text.count(marker)==1, marker
     text=text.replace(marker,base64.b64encode((WORK/filename).read_bytes()).decode('ascii'))
