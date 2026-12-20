@@ -113,6 +113,7 @@ def normalize(report,races,registry,documents=None,*,include_confirmed=False):
             if field=='course_inventory' and rank in (1,2) and 'error' not in result and f.get('decision')!='review':
                 inventory.append((result,race,f));continue
             if field not in FIELDS-{'course_addition','source_notes'}:continue
+            if field=='ascent_m' and not f.get('platform_ascent'):continue  # набор из положения — только через редактора
             sid,slot=bind(f,race,result)
             from pilot.scope_policy import field_out_of_scope
             if field_out_of_scope(field,slot):
