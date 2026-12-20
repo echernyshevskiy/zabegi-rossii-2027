@@ -274,6 +274,8 @@ def field_observations(report, baselines, configured, verified_documents):
             continue
         race = baselines[name]
         for field in result.get('fields', ()):
+            if field.get('platform_ascent'):
+                continue  # Набор с площадки заполняется сам или остаётся пустым: вопросов не создаёт.
             if (result.get('document_monitor_grouped') and field['field'] in ('regulation_link','regulation_revision')
                     and field['decision'] in ('candidate','review')):
                 continue  # One consolidated, revision-specific question per event.

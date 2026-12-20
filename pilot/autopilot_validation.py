@@ -34,7 +34,7 @@ def choices(report,baselines):
 
 def selected(report,baselines,name,field,sid=None,km=None):
     try:
-        if field in {'price_rub','price_until','tariff_schedule','slot_start','time_limit_min','km'} and type(sid) is not int:return None
+        if field in {'price_rub','price_until','tariff_schedule','slot_start','time_limit_min','km','ascent_m'} and type(sid) is not int:return None
         candidates=[c for c in choices(report,baselines) if c['race']==name and c['field']==field and (sid is None or c['slot_id']==sid)]
         if km is not None:
             slots=[s for s in baselines[name]['slots'] if s['id']==sid]

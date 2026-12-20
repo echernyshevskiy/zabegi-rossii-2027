@@ -56,6 +56,8 @@ def read_event(page, url, event, *, nonrunning_options=()):
                 and (course['registrationsCount'] is None
                      or type(course['registrationsCount']) is int and course['registrationsCount'] == 0)
             )
+        if 'climb' in raw:
+            course['climb']=value(raw['climb'])
         reviewed=[rule for rule in nonrunning_options if rule['course_id']==course['id']]
         if reviewed:
             if len(reviewed)!=1:

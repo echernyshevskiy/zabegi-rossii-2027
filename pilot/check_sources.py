@@ -1045,6 +1045,7 @@ def parse_api_programme(data, baseline, *, event):
 
 
 def parse_toplist(data, baseline, *, url, today=None, course_ids=None):
+    from pilot.ascent import published as published_ascent
     today = today or datetime.now(MOSCOW).date()
     page = BeautifulSoup(data, 'html.parser')
     events = []
@@ -1168,10 +1169,11 @@ def parse_toplist(data, baseline, *, url, today=None, course_ids=None):
                               for field in ('registration', 'price_rub'))
             elif not state:
                 fields.append(unavailable_field('registration','Регистрация недоступна: причина и дата открытия не подтверждены'))
-            inventory=[]
+            inventory=[];ascents={}
             for course,card in zip(embedded['distances'],cards):
                 if course.get('nonrunning'):continue
                 label=visible_text(card.select_one('.race-distance-card__title'))
+                ascents[str(course['id'])]=published_ascent(label,course.get('climb'))
                 length=re.match(r'^(\d+(?:[.,]\d+)?)\s*км\b',label,re.I)
                 if not length or float(length[1].replace(',','.'))!=course['length']:
                     raise SourceError('TopList displayed course length differs from embedded course')
@@ -1182,6 +1184,7 @@ def parse_toplist(data, baseline, *, url, today=None, course_ids=None):
             excluded=[dict(code=str(c['id']),name=c['nonrunning_label'],reason='donation_without_participation')
                       for c in embedded['distances'] if c.get('nonrunning')]
             if excluded:snapshot['excluded_nonrunning']=excluded
+            snapshot['ascents']=ascents
             fields.extend(inventory_fields(snapshot,baseline))
     except (ValueError,KeyError,TypeError) as error:
         name = 'course_inventory' if unpublished else 'registration'
@@ -1864,7 +1867,7 @@ def snapshot_signature():
              'pilot/race_additions.py','pilot/race_additions.json','pilot/reviewed_additions.py','pilot/late_season_sources.py','pilot/calendar_discovery.py',
              'pilot/discovery_groups.py','pilot/review_queue.py',
              'pilot/discovery_primary.py',
-             'pilot/source_transport.py','pilot/course_identity.py','pilot/course_bindings.json','pilot/course_key_aliases.json','pilot/proposal_validation.py',
+             'pilot/source_transport.py','pilot/ascent.py','pilot/course_identity.py','pilot/course_bindings.json','pilot/course_key_aliases.json','pilot/proposal_validation.py',
              'pilot/primary_platforms.py','pilot/commercial.py','pilot/ironstar_prices.py','pilot/commercial_sources.json','pilot/tier_monitor.py','pilot/organizer_priorities.json','work/organizers.json','pilot/new_race_sources.py','pilot/candidate_cards.py','pilot/new_race_rules.json','pilot/new_race_cleanup.py','pilot/place_regions.json',
              'pilot/course_matching.py', 'pilot/course_reviews.json', 'pilot/document_links.py', 'pilot/document_monitor.py',
              'pilot/document_schedule.py','pilot/document_facts.py','pilot/executor_review.py','pilot/document_courses.py','pilot/document_schedules.json','requirements-pilot.txt')
@@ -1926,6 +1929,8 @@ def check_source(source, baseline, fixture_dir, *, shared=None):
         if source.race is not None:
             from pilot.course_identity import bind_result
             result=bind_result(result,baseline)
+            from pilot.ascent import fields as ascent_fields
+            result['fields'].extend(ascent_fields(result,baseline))
         if (any(f['field'] == 'course_addition' for f in result['fields'])
                 or (source.key.startswith('regulation-') and any(f['field']=='regulation_revision' for f in result['fields']))):
             result['document_edition'] = result['sha256']

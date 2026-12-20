@@ -241,6 +241,10 @@ def extract(data,route,rules,now=None):
     parser={'russiarunning':russiarunning,'racetime':racetime,'myrace':myrace,'ironstar':organizer,'zabeg':organizer,'probeg':probeg,'regplace':regplace}.get(route['provider'])
     if parser is None:raise ValueError('Unsupported complete-card adapter')
     card=parser(data,route,rules,now)
+    from pilot.ascent import from_label
+    for slot in card['slots']:
+        ascent=from_label(slot['name'])
+        if ascent is not None and slot.get('audience')=='adult':slot['ascent']=ascent
     if not card['name'] or not card['place']:raise ValueError('Missing name or place')
     for text in [card['name'],card['place']]:
         if any(re.search(p,text,re.I) for p in rules['exclude_patterns']):raise ValueError('Excluded venue or virtual format')

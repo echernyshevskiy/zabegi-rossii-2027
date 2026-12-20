@@ -20,7 +20,7 @@ def failures(report,change,baselines):
     if field=='source_notes':return []  # Derived annotations, not source course facts.
     if name not in baselines:return ['Старт отсутствует в доверенной базе']
     race=baselines[name]
-    if field in ('price_rub','price_until','tariff_schedule','slot_start','time_limit_min','km'):
+    if field in ('price_rub','price_until','tariff_schedule','slot_start','time_limit_min','km','ascent_m'):
         from pilot.course_identity import slot_by_id
         slot=slot_by_id(race,sid)
         if slot is None:return ['Нет постоянного ID дистанции']
@@ -41,7 +41,7 @@ def failures(report,change,baselines):
     if field=='tariff_schedule':
         from pilot.validate_draft_prices import validate_tariffs
         return validate_tariffs(report, [(name, sid, change['new'])], baselines)
-    if field in ('slot_start','time_limit_min','km','date_range','course_addition'):
+    if field in ('slot_start','time_limit_min','km','date_range','course_addition','ascent_m'):
         from pilot.validate_draft_courses import validate
         rows,_=validate(report,[dict(change,old=change['old'])],baselines)
         return rows
