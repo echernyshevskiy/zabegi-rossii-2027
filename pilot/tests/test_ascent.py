@@ -8,6 +8,7 @@ import unittest
 from unittest.mock import patch
 
 from pilot import autopilot as p
+from pilot.auto_apply import moscow_day
 from pilot.ascent import fields, from_label, published
 from pilot.autopilot_data import patch as patch_data
 from pilot.candidate_cards import extract
@@ -74,7 +75,9 @@ def read(courses=COURSES, base=None):
         (Path(folder) / (source.key + '.source')).write_text(toplist_page(courses), encoding='utf-8')
         with patch('pilot.course_identity.bindings', return_value=reviewed_bindings()):
             result = check_source(source, base[NAME], Path(folder))
-    return dict(sources=[result], day=DAY, input='live', status='complete')
+    # День прогона — по времени самой проверки: DAY берётся при загрузке модуля, и около полуночи
+    # по Москве они расходятся (так тест упал на GitHub в 00:00 21.12.2026).
+    return dict(sources=[result], day=moscow_day(result['checked_at']).isoformat(), input='live', status='complete')
 
 
 class Recognition(unittest.TestCase):
@@ -113,7 +116,7 @@ class Pipeline(unittest.TestCase):
 
         changes, _ = p.normalize(report, base, {}, include_confirmed=True)
         changes = [c for c in changes if c['field'] == 'ascent_m']
-        preview = p.classify(changes, day=DAY, auto_apply='on')
+        preview = p.classify(changes, day=report['day'], auto_apply='on')
         self.assertEqual([(c['slot_id'], c['old'], c['new']) for c in preview['automatic']], [(1, None, 175)])
 
         details = {NAME: dict(slots=slots())}

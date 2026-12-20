@@ -7,6 +7,7 @@ import tempfile
 import unittest
 
 from pilot import autopilot as p
+from pilot.auto_apply import moscow_day
 from pilot.autopilot_data import patch as patch_data
 from pilot.check_sources import MOSCOW, check_source, configured_sources
 from pilot.proposal_validation import partition
@@ -130,7 +131,9 @@ class WholeWay(unittest.TestCase):
             result = check_source(source, self.base[NAME], Path(folder))
         self.assertNotIn('error', result)
         self.assertEqual({f['field'] for f in result['fields']} - {'slot_start'}, set())
-        return dict(sources=[result], day=DAY, input='live', status='complete')
+        # День прогона — по времени самой проверки: DAY берётся при загрузке модуля, и около полуночи
+        # по Москве они расходятся (так тест упал на GitHub в 00:00 21.12.2026).
+        return dict(sources=[result], day=moscow_day(result['checked_at']).isoformat(), input='live', status='complete')
 
     def snapshot(self, details):
         return catalogue(RACES, details)
@@ -138,7 +141,7 @@ class WholeWay(unittest.TestCase):
     def test_from_page_to_pull_request_check(self):
         report = self.report(page('09:00 Старт на 5 км', '10:30 Старт на 10 км'))
         changes = p.normalize(report, self.base, {})[0]
-        result = p.classify(changes, day=DAY, auto_apply='on')
+        result = p.classify(changes, day=report['day'], auto_apply='on')
         applied = [(c['field'], c['slot_id'], c['old'], c['new']) for c in result['automatic']]
         self.assertEqual(applied, [('slot_start', 2, None, '2027-05-01 10:30')])
         self.assertFalse(result['owner'])
@@ -168,7 +171,7 @@ class WholeWay(unittest.TestCase):
         other.update(source=f'programme-start-{RID}-2', url='https://reg.place/events/proverka')
         other['fields'][0]['observed'] = '2027-05-01 11:00'
         report['sources'].append(other)
-        result = p.classify(p.normalize(report, self.base, {})[0], day=DAY, auto_apply='on')
+        result = p.classify(p.normalize(report, self.base, {})[0], day=report['day'], auto_apply='on')
         self.assertEqual((result['automatic'], result['owner']), ([], []))
 
 
