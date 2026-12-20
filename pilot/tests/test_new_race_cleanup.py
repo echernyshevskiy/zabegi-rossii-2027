@@ -2,7 +2,7 @@ import csv
 import unittest
 from pathlib import Path
 
-from pilot.new_race_cleanup import addition_summary, place_name, place_problems as new_race_cleanup_place_problems, course_fields, course_label, organizer_name, race_name, region_code
+from pilot.new_race_cleanup import addition_summary, place_name, place_problems as new_race_cleanup_place_problems, course_fields, course_label, organizer_name, race_name, region_code, split_age
 
 ROOT = Path(__file__).resolve().parents[2]
 
