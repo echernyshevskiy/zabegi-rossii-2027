@@ -23901,7 +23901,8 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Soloneshnoetreyl2027",
           "code": "054bb11f-1c9c-4e54-9d2d-855575485376"
         },
-        "label": "M · 10 км"
+        "label": "M · 10 км",
+        "price": 1500
       },
       {
         "km": 5,
@@ -23920,7 +23921,8 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Soloneshnoetreyl2027",
           "code": "20884a9b-ad24-4e1d-b89c-4f3490e8f91c"
         },
-        "label": "S · 5 км"
+        "label": "S · 5 км",
+        "price": 1000
       },
       {
         "km": 30,
@@ -23939,7 +23941,8 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Soloneshnoetreyl2027",
           "code": "99608d34-6c35-4209-9f44-6b53541f009d"
         },
-        "label": "XL · 30 км"
+        "label": "XL · 30 км",
+        "price": 2500
       },
       {
         "km": 20,
@@ -23958,7 +23961,8 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Soloneshnoetreyl2027",
           "code": "c928d5e1-0e11-4b8d-8907-42ba190adcc5"
         },
-        "label": "L · 20 км"
+        "label": "L · 20 км",
+        "price": 2000
       }
     ],
     "state": "open",
@@ -23987,6 +23991,32 @@
       "on": "2026-12-19",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Soloneshnoetreyl2027"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Soloneshnoetreyl2027"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Soloneshnoetreyl2027"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Soloneshnoetreyl2027"
+      },
+      "missing:4": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 4,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Soloneshnoetreyl2027"
+      }
     }
   },
   "Ясенево марафон — финал всей серии": {
@@ -24009,7 +24039,8 @@
           "code": "10"
         },
         "label": "10 км",
-        "minAge": 16
+        "minAge": 16,
+        "price": 847
       },
       {
         "km": 21.1,
@@ -24029,7 +24060,8 @@
           "code": "21"
         },
         "label": "Полумарафон · 21,1 км",
-        "minAge": 18
+        "minAge": 18,
+        "price": 847
       },
       {
         "km": 5,
@@ -24049,7 +24081,8 @@
           "code": "5"
         },
         "label": "5 км",
-        "minAge": 12
+        "minAge": 12,
+        "price": 847
       }
     ],
     "state": "open",
@@ -24077,6 +24110,26 @@
       "on": "2026-12-19",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YaSENEVOMARAFON"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YaSENEVOMARAFON"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YaSENEVOMARAFON"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YaSENEVOMARAFON"
+      }
     }
   },
   "Марафон в песках": {
