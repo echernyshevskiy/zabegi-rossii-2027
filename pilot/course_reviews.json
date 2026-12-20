@@ -220,8 +220,8 @@
         "km": 1.2
       },
       "note": "Программа положения 2027, стр.2: детская элита 1200 м; на площадке 1600 м.",
-      "url": "https://reg.russiarunning.com/file/093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download",
-      "checked_at": "2026-12-07"
+      "url": "https://reg.russiarunning.com/file/a114b0d3-5523-427d-a83b-423fadede7e1/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download",
+      "checked_at": "2026-12-20"
     },
     "mile_f": {
       "expected": {
@@ -269,10 +269,10 @@
         ]
       },
       "note": "Общее предложение Детская миля покрывает три возрастные группы 0–14 лет: 1200/800/400 м. Подтверждено описанием организатора и программой положения, с.2. Только сопоставление состава; цену и время общего билета группам не переносить.",
-      "url": "https://events.run-rus.com/event/SiriusAutodrom2027",
-      "checked_at": "2026-12-09",
+      "url": "https://reg.russiarunning.com/file/a114b0d3-5523-427d-a83b-423fadede7e1/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download",
+      "checked_at": "2026-12-20",
       "conditions": {
-        "regulation_code": "093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918",
+        "regulation_code": "a114b0d3-5523-427d-a83b-423fadede7e1",
         "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
       }
     },
@@ -300,15 +300,15 @@
           "2300m": true,
           "2_km_f": true
         },
-        "regulation_code": "093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918",
+        "regulation_code": "a114b0d3-5523-427d-a83b-423fadede7e1",
         "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
       },
       "set": {
         "exclude_from_catalogue": true
       },
-      "note": "Отключённое предложение API отсутствует среди доступных регистраций и в программе организатора 2027. Сохранить в снимке; при включении хотя бы одного варианта вернуть на разбор. Не считать отдельной дистанцией календаря.",
-      "url": "https://events.run-rus.com/event/SiriusAutodrom2027",
-      "checked_at": "2026-12-09"
+      "note": "Отключённое предложение API отсутствует среди доступных регистраций и в программе организатора 2027. Сохранить в снимке; при включении хотя бы одного варианта вернуть на разбор. Не считать отдельной дистанцией календаря. Перечитано 20.12.2026: в новой редакции положения (п. 4.1) такой дистанции тоже нет.",
+      "url": "https://reg.russiarunning.com/file/a114b0d3-5523-427d-a83b-423fadede7e1/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download",
+      "checked_at": "2026-12-20"
     },
     "10km_elite": {
       "expected": {
@@ -329,15 +329,15 @@
         "registration_disabled": {
           "10km_elite": true
         },
-        "regulation_code": "093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918",
+        "regulation_code": "a114b0d3-5523-427d-a83b-423fadede7e1",
         "programme_sha256": "9b41a56b1f8c1cca14c4290f6c5a84da29825204b2959e9adb5ebe3bc197e2d7"
       },
       "set": {
         "exclude_from_catalogue": true
       },
-      "note": "Отключённое предложение API отсутствует среди доступных регистраций и в программе организатора 2027. Сохранить в снимке; при включении хотя бы одного варианта вернуть на разбор. Не считать отдельной дистанцией календаря.",
-      "url": "https://events.run-rus.com/event/SiriusAutodrom2027",
-      "checked_at": "2026-12-09"
+      "note": "Отключённое предложение API отсутствует среди доступных регистраций и в программе организатора 2027. Сохранить в снимке; при включении хотя бы одного варианта вернуть на разбор. Не считать отдельной дистанцией календаря. Перечитано 20.12.2026: в новой редакции положения (п. 4.1) такой дистанции тоже нет.",
+      "url": "https://reg.russiarunning.com/file/a114b0d3-5523-427d-a83b-423fadede7e1/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download",
+      "checked_at": "2026-12-20"
     }
   },
   "10": {

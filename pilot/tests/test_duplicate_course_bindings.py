@@ -232,8 +232,9 @@ class DuplicateCourseBindings(TestCase):
                 checked_at='2026-12-08T10:00:00Z', fields=self.fields(120, payload))])
         queue, _ = update_queue(report(), self.baselines, {}, decisions)
         key = '120:slot_start:course-3'
-        self.assertEqual(queue['entries'][key]['status'], 'dismissed')
-        self.assertEqual(queue['entries'][key]['observations'][0]['slot_id'], 3)
+        # Отклонённое владельцем 10:00 теперь занесено в service_times и вопроса не создаёт.
+        self.assertNotIn(key, queue['entries'])
         next(r for r in payload['races'] if r['code'].startswith('2571f733'))['raceDate'] = '2027-07-18T10:05:00'
         changed, _ = update_queue(report(), self.baselines, queue, decisions)
         self.assertEqual(changed['entries'][key]['status'], 'pending')
+        self.assertEqual(changed['entries'][key]['observations'][0]['slot_id'], 3)
