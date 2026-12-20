@@ -927,7 +927,7 @@
       }
     ],
     "terrain": "Гоночный автодром.",
-    "regulationUrl": "https://reg.russiarunning.com/file/093f1b38-1cdc-4a8c-b6a1-0e4ee3fcc918/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download",
+    "regulationUrl": "https://reg.russiarunning.com/file/a114b0d3-5523-427d-a83b-423fadede7e1/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A1%D0%B8%D1%80%D0%B8%D1%83%D1%81%20%D0%90%D0%B2%D1%82%D0%BE%D0%B4%D1%80%D0%BE%D0%BC_2027.pdf/download",
     "autopilotNotes": {
       "missing:7": {
         "kind": "missing",
@@ -7250,7 +7250,7 @@
       {
         "km": 1,
         "date": "2027-08-22",
-        "time": "10:00",
+        "time": "12:30",
         "id": 1,
         "legacyKeys": [
           [
@@ -7264,7 +7264,7 @@
       {
         "km": 5,
         "date": "2027-08-22",
-        "time": "09:30",
+        "time": "11:30",
         "limit": 45,
         "id": 2,
         "legacyKeys": [
@@ -7279,7 +7279,7 @@
       {
         "km": 10,
         "date": "2027-08-22",
-        "time": "09:00",
+        "time": "11:00",
         "limit": 90,
         "id": 3,
         "legacyKeys": [
@@ -7295,7 +7295,7 @@
         "km": 21.1,
         "name": "Полумарафон · 21,1 км",
         "date": "2027-08-22",
-        "time": "08:30",
+        "time": "08:00",
         "limit": 180,
         "id": 4,
         "legacyKeys": [
@@ -7315,7 +7315,7 @@
         "km": 42.2,
         "name": "Марафон · 42,2 км",
         "date": "2027-08-22",
-        "time": "07:00",
+        "time": "08:00",
         "limit": 360,
         "id": 5,
         "legacyKeys": [
@@ -20704,6 +20704,26 @@
         },
         "label": "Северная ходьба · 5 км",
         "price": 0
+      },
+      {
+        "id": 5,
+        "name": "2028 М",
+        "label": "2028 м",
+        "km": 2.028,
+        "date": "2027-12-12",
+        "time": "11:30",
+        "minAge": 12,
+        "legacyKeys": [
+          [
+            2.028,
+            "2028 М"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "russiarunning-commerce-253",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda",
+          "code": "548e79c2-340e-4449-9cb4-24dd0759c1bf"
+        }
       }
     ],
     "state": "open",
@@ -21471,6 +21491,46 @@
         "label": "7 км",
         "minAge": 12,
         "price": 2300
+      },
+      {
+        "id": 3,
+        "name": "2 км (от 9 лет)",
+        "label": "2 км",
+        "km": 2,
+        "date": "2027-10-02",
+        "time": "11:00",
+        "minAge": 9,
+        "legacyKeys": [
+          [
+            2,
+            "2 км (от 9 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "russiarunning-commerce-263",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguOsenniyzabeg2027",
+          "code": "5cfb335e-8455-44cc-81ba-ceea433ef900"
+        }
+      },
+      {
+        "id": 4,
+        "name": "3 км (от 10 лет)",
+        "label": "3 км",
+        "km": 3,
+        "date": "2027-10-02",
+        "time": "11:00",
+        "minAge": 10,
+        "legacyKeys": [
+          [
+            3,
+            "3 км (от 10 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "russiarunning-commerce-263",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguOsenniyzabeg2027",
+          "code": "86628c08-c91d-4efe-8b03-f8560259a652"
+        }
       }
     ],
     "state": "open",
@@ -23336,7 +23396,7 @@
         "km": 5,
         "name": "5 км",
         "date": "2027-05-10",
-        "time": "10:49",
+        "time": "09:00",
         "id": 1,
         "legacyKeys": [
           [
@@ -23355,7 +23415,7 @@
         "km": 10,
         "name": "10 км",
         "date": "2027-05-10",
-        "time": "10:49",
+        "time": "09:00",
         "id": 2,
         "legacyKeys": [
           [
@@ -23374,7 +23434,7 @@
         "km": 21.1,
         "name": "21,097 км",
         "date": "2027-05-10",
-        "time": "10:49",
+        "time": "09:00",
         "id": 3,
         "legacyKeys": [
           [
@@ -23393,7 +23453,7 @@
         "km": 42.2,
         "name": "42,195 км",
         "date": "2027-05-10",
-        "time": "10:49",
+        "time": "09:00",
         "id": 4,
         "legacyKeys": [
           [
@@ -23434,7 +23494,7 @@
         "name": "Эстафета 42.2 км (8 участников)",
         "date": "2027-05-10",
         "disciplineCode": "run-relay",
-        "time": "10:00",
+        "time": "09:00",
         "id": 6,
         "legacyKeys": [
           [
@@ -23448,6 +23508,26 @@
           "code": "estaf42"
         },
         "label": "Эстафета 42,2 км (8 участников)"
+      },
+      {
+        "id": 7,
+        "name": "2 км",
+        "label": "2 км",
+        "km": 2,
+        "date": "2027-05-10",
+        "time": "09:00",
+        "minAge": 9,
+        "legacyKeys": [
+          [
+            2,
+            "2 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "russiarunning-commerce-281",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=38VOLGOGRADMARAFON2027",
+          "code": "8230131c-f68e-4e00-97b8-f2ae73fcb2d7"
+        }
       }
     ],
     "state": "open",
