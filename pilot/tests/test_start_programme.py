@@ -1,0 +1,176 @@
+"""Время старта из программы на странице: что читается, что нет, и весь путь до проверки PR."""
+from copy import deepcopy
+from datetime import datetime
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from pilot import autopilot as p
+from pilot.autopilot_data import patch as patch_data
+from pilot.check_sources import MOSCOW, check_source, configured_sources
+from pilot.proposal_validation import partition
+from pilot.start_programme import definitions, parse, read
+from pilot.validate_draft_courses import catalogue, changed_fields, validate
+
+RID = 990002
+NAME = 'Проверочный забег'
+URL = 'https://krasmarafon.ru/proverka'
+DAY = datetime.now(MOSCOW).date().isoformat()
+RACES = f'{RID}|05-01||MOS|||A|R|{NAME}|Москва|Org||{URL}|{URL}\n'
+
+
+def page(*rows, header='1 мая 2027'):
+    body = ''.join(f'<p>{row}</p>' for row in rows)
+    return f'<title>{NAME} | {header}</title><h1>{NAME}</h1>{body}'
+
+
+def slot(sid, km, **extra):
+    return dict(id=sid, km=km, legacyKeys=[[km, '']], **extra)
+
+
+def race(*slots, dates=('2027-05-01', '2027-05-01'), links=(URL,)):
+    return dict(id=RID, dates=list(dates), links=list(links), distances=[s['km'] for s in slots],
+                slots=list(slots) or [slot(1, 5), slot(2, 10), slot(3, 21.1), slot(4, 1, audience='kids')],
+                prices={}, state=None, cancelled=False, autopilotNotes={}, place='Москва')
+
+
+def times(*rows, base=None, **options):
+    return {sid: value for sid, (value, _) in read(page(*rows, **options), base or race()).items()}
+
+
+class Recognition(unittest.TestCase):
+    def test_each_listed_distance_gets_its_own_time(self):
+        self.assertEqual(times('09:00 Старт забега на 5 км', '10.30 – старт участников на 10 км и 21,1 км',
+                               '09:10 Старт детского забега на 1 км'),
+                         {1: '2027-05-01 09:00', 2: '2027-05-01 10:30', 3: '2027-05-01 10:30'})
+
+    def test_common_start_is_taken_only_when_the_programme_says_so(self):
+        self.assertEqual(times('11:00 Старт на 5 км, 10 км, 21 км'),
+                         dict.fromkeys([1, 2, 3], '2027-05-01 11:00'))
+        self.assertEqual(times('<h2>Старт</h2>', 'Все дистанции — в 23:30, ул. Советская, 1.'),
+                         dict.fromkeys([1, 2, 3], '2027-05-01 23:30'))
+        self.assertEqual(times('10:00 Старт'), {})
+        self.assertEqual(times('10:00 Старт забега'), {})
+
+    def test_distance_sections_and_letters(self):
+        self.assertEqual(times('Дистанция «Метеор» 5 км:', '11:30 — 11:45 — предстартовый брифинг;', '12:00 — старт.',
+                               'Дистанции «Корона» 10 км и «Сияние» 21 км:', '10:00 — старт.'),
+                         {1: '2027-05-01 12:00', 2: '2027-05-01 10:00', 3: '2027-05-01 10:00'})
+        self.assertEqual(times('Длина дистанции ~5 км, набор высоты +250 м.', 'Старт в 11:00, контрольное время 2 часа.'),
+                         {1: '2027-05-01 11:00'})
+        base = race(slot(1, 5, name='XS · 5 км'), slot(2, 43, name='L · около 43 км'))
+        self.assertEqual(times('<table><tr><td>09:00</td><td>Старт забега на дистанцию L</td></tr></table>', base=base),
+                         {2: '2027-05-01 09:00'})
+
+    def test_clock_and_label_in_neighbouring_tags(self):
+        self.assertEqual(times('<div><span>18:00</span><span>Старт на 10 км</span></div>', '<p>18:20</p>',
+                               'Старт на 5 км'), {1: '2027-05-01 18:20', 2: '2027-05-01 18:00'})
+
+    def test_other_clock_times_are_not_starts(self):
+        for row in ('08:00 Открытие стартового городка 10 км', '08:00 Выдача стартовых номеров на 10 км',
+                    '09:40 Брифинг перед стартом 10 км', '12:00 Награждение победителей на старте 10 км',
+                    '14:00 Закрытие трассы 10 км', '06:10 Трансфер 10 км к месту старта',
+                    '09:00 Старт: кластер A на 10 км', '09:00 Старт детского забега на 10 км',
+                    '09:00 Старт северной ходьбы на 10 км', '09:00 Старт эстафеты 10 км',
+                    '09:00-10:00 Старт волнами на 10 км', 'Контрольное время 3:30 от старта (12:30) на 10 км',
+                    '00:00 Старт забега на 10 км', '09:00 Финиш 10 км'):
+            self.assertEqual(times(row), {}, row)
+
+    def test_unsure_times_are_not_written(self):
+        for row in ('09:00 Старт забега на 10 км (предварительно)', '09:00 Старт на 10 км — ориентировочно',
+                    '09:00 Старт на 10 км, время уточняется', 'около 09:00 Старт на 10 км'):
+            self.assertEqual(times(row), {}, row)
+        for note in ('Предварительное расписание, время местное', 'Время старта уточняется'):
+            self.assertEqual(times(note, '09:00 Старт забега на 10 км'), {}, note)
+
+    def test_only_the_2027_race_day(self):
+        row = '09:00 Старт забега на 10 км'
+        self.assertEqual(times(row, header='2 мая 2027'), {})
+        self.assertEqual(times(row, header='1 мая 2026'), {})
+        self.assertEqual(times('1 мая 2026 года', row), {})
+        self.assertEqual(times('30 апреля', row), {})
+        # Пятница 2026 года: программа осталась от прошлого сезона.
+        self.assertEqual(times('30 апреля (четверг)', 'выдача номеров', '1 мая', row), {})
+        self.assertEqual(times('30 апреля (пятница)', 'выдача номеров', '1 мая', row), {2: '2027-05-01 09:00'})
+
+    def test_multi_day_race_keeps_the_course_on_its_own_day(self):
+        base = race(slot(1, 5), slot(2, 10, date='2027-05-02'), slot(3, 21.1), dates=('2027-05-01', '2027-05-02'))
+        self.assertEqual(times('1 мая', '22:00 Старт на 5 км', '2 мая', '09:00 Старт на 10 км и 21 км',
+                               base=base, header='1-2 мая 2027'),
+                         {1: '2027-05-01 22:00', 2: '2027-05-02 09:00'})
+        self.assertEqual(times('09:00 Старт на 5 км', base=base, header='1-2 мая 2027'), {})
+
+    def test_disagreement_inside_the_page_leaves_the_time_empty(self):
+        self.assertEqual(times('09:00 Старт на 10 км', '09:30 Старт на 10 км'), {})
+        self.assertEqual(times('<h2>Старт</h2>', 'Все дистанции — в 23:30.',
+                               'Основной старт на 5 и 10 км — в 21:00 с площади.'), {3: '2027-05-01 23:30'})
+
+    def test_equal_lengths_are_not_guessed(self):
+        base = race(slot(1, 10, name='Асфальт'), slot(2, 10, name='Трейл'))
+        self.assertEqual(times('09:00 Старт на 10 км', base=base), {})
+
+    def test_recorded_time_is_neither_replaced_nor_disputed(self):
+        base = race(slot(1, 5, time='08:00'), slot(2, 10))
+        fields = parse(page('09:00 Старт на 5 км и 10 км'), base)
+        self.assertEqual([(f['slot_id'], f['observed']) for f in fields], [(2, '2027-05-01 09:00')])
+        self.assertEqual(definitions({NAME: race(slot(1, 5, time='08:00'))}), [])
+        self.assertEqual(definitions({NAME: race(slot(1, 5), links=('https://example.org/x', 'https://krasmarafon.ru/'))}), [])
+
+
+class WholeWay(unittest.TestCase):
+    def setUp(self):
+        self.base = {NAME: race(slot(1, 5, time='08:00'), slot(2, 10))}
+
+    def report(self, html):
+        source = next(s for s in configured_sources(self.base) if s.key == f'programme-start-{RID}-1')
+        self.assertEqual((source.url, source.checks), (URL, ()))
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / (source.key + '.source')).write_text(html, encoding='utf-8')
+            result = check_source(source, self.base[NAME], Path(folder))
+        self.assertNotIn('error', result)
+        self.assertEqual({f['field'] for f in result['fields']} - {'slot_start'}, set())
+        return dict(sources=[result], day=DAY, input='live', status='complete')
+
+    def snapshot(self, details):
+        return catalogue(RACES, details)
+
+    def test_from_page_to_pull_request_check(self):
+        report = self.report(page('09:00 Старт на 5 км', '10:30 Старт на 10 км'))
+        changes = p.normalize(report, self.base, {})[0]
+        result = p.classify(changes, day=DAY, auto_apply='on')
+        applied = [(c['field'], c['slot_id'], c['old'], c['new']) for c in result['automatic']]
+        self.assertEqual(applied, [('slot_start', 2, None, '2027-05-01 10:30')])
+        self.assertFalse(result['owner'])
+        details = {NAME: dict(slots=deepcopy(self.base[NAME]['slots']))}
+        files = patch_data(result['automatic'], details, RACES)
+        details_after = files[1] if isinstance(files, tuple) else json.loads(files['work/race_details.json'])
+        self.assertEqual([s.get('time') for s in details_after[NAME]['slots']], ['08:00', '10:30'])
+        before, after = self.snapshot(details), self.snapshot(details_after)
+        course = changed_fields(before, after)
+        failures, evidence = validate(report, course, self.base)
+        self.assertEqual((failures, len(evidence)), ([], 1))
+        kept, _ = partition(report, result['automatic'], self.base, details, RACES)
+        self.assertEqual(len(kept), 1)
+
+    def test_wrong_value_and_replacement_are_refused(self):
+        report = self.report(page('09:00 Старт на 5 км', '10:30 Старт на 10 км'))
+        wrong = [dict(race_id=RID, slot_id=2, field='slot_start', old=None, new='2027-05-01 11:00')]
+        self.assertTrue(validate(report, wrong, self.base)[0])
+        replaced = [dict(race_id=RID, slot_id=1, field='slot_start', old='2027-05-01 08:00', new='2027-05-01 09:00')]
+        self.assertTrue(validate(report, replaced, self.base)[0])
+        silent = self.report(page('Программа появится позже'))
+        self.assertTrue(validate(silent, [dict(wrong[0], new='2027-05-01 10:30')], self.base)[0])
+
+    def test_disagreeing_sources_leave_the_time_empty_without_questions(self):
+        report = self.report(page('10:30 Старт на 10 км'))
+        other = deepcopy(report['sources'][0])
+        other.update(source=f'programme-start-{RID}-2', url='https://reg.place/events/proverka')
+        other['fields'][0]['observed'] = '2027-05-01 11:00'
+        report['sources'].append(other)
+        result = p.classify(p.normalize(report, self.base, {})[0], day=DAY, auto_apply='on')
+        self.assertEqual((result['automatic'], result['owner']), ([], []))
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -1,0 +1,265 @@
+"""Время старта из программы на странице площадки или организатора (20.12.2026).
+
+Один читатель для всех: строка «старт» с часами и названной дистанцией (или раздел дистанции,
+под которым стоит «старт»), в день старта 2027 года. Одно время на все дистанции берётся,
+только когда программа прямо пишет об общем старте. Всё сомнительное пропускаем без вопросов.
+
+Заполняются только пустые времена взрослых личных дистанций: записанное значение этот
+читатель не подтверждает и не оспаривает.
+"""
+from datetime import date
+from functools import partial
+import re
+from urllib.parse import urlsplit
+
+from bs4 import BeautifulSoup
+
+from work.course_data import is_relay_course
+
+PREFIX = 'programme-start-'
+# Сайты, где формат программы проверен на живых страницах. Страница берётся из ссылок карточки.
+HOSTS = frozenset({'krasmarafon.ru', 'racetime.online', 'reg.place', 'myrace.info', 'auroratrail.run',
+                   'sib-events.ru', 'k-run.ru', 'turgoyak-sport.ru', 'taigatrail.run', 'startrail.ru',
+                   'winerunning.ru'})
+MONTHS = ('января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября',
+          'ноября', 'декабря')
+ENGLISH = ('january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october',
+           'november', 'december')
+WEEKDAYS = ('понедельник', 'вторник', 'среда', 'четверг', 'пятница', 'суббота', 'воскресенье')
+MONTH = '|'.join(MONTHS)
+WEEKDAY = '|'.join(WEEKDAYS)
+CLOCK = r'([01]?\d|2[0-3])[:.]([0-5]\d)(?![:.]?\d)'
+# Заголовок дня: строка, которая начинается датой и не несёт ничего, кроме года и дня недели.
+DAY_LINE = re.compile(rf'(?:(?:{WEEKDAY}),?\s*)?(\d{{1,2}})\s+({MONTH})(?:\s+(20\d\d))?(?:\s*(?:года|г\.?))?'
+                      rf'(?:\s*[,(—–-]\s*(?:{WEEKDAY})\)?)?\s*[:.]?', re.I)
+NUMERIC_DAY_LINE = re.compile(r'(\d\d)\.(\d\d)\.(20\d\d)\s*(?:г\.?|года)?\s*[:.]?')
+WEEKDAY_DATE = re.compile(rf'(?<!\d)(\d{{1,2}})\s+({MONTH})(?:\s+2027)?(?:\s*(?:года|г\.))?\s*[,(]\s*({WEEKDAY})', re.I)
+DATE_LIKE = re.compile(rf'(?<!\d)\d{{1,2}}\s+(?:{MONTH})|(?<!\d)\d\d\.\d\d\.20\d\d', re.I)
+# Часы в начале строки: «19:30 Старт…», «10.10 – Старт…». Диапазон «12:00-12:05» — не старт.
+LEADING = re.compile(rf'^(?:в\s+)?{CLOCK}(?!\s*[-–—]\s*\d{{1,2}}[:.]\d\d)\s*[-–—:|.]?\s*(?=\D)')
+INLINE = re.compile(rf'\bстарт\w{{0,3}}\b[^.;:]{{0,60}}?(?:\bв\s+|[—–:-]\s*){CLOCK}', re.I)
+START = re.compile(r'\bстарт(?:ы|уют|ует)?\b', re.I)
+# Не старт взрослой личной дистанции.
+OTHER = re.compile(r'дет(?:и|ей|ям|ск)|ребен|ребён|малыш|подрост|юнош|девуш|мальчик|девочк|\bг\.\s?р|\bлет\b|'
+                   r'школ|ходьб|эстафет|каникросс|велос|\bbike\b|лыж|самокат|инклюзив|'
+                   r'трансфер|отправлен|выезд|выдач|брифинг|награжд|открыти|закрыти|регистрац|разминк|'
+                   r'накопител|кластер|сбор |проверк|контрольн|от старта|до старта|после старта|финиш\w* не', re.I)
+UNSURE = re.compile(r'предварительн|ориентировочн|уточня|уточнен|примерно|около|[~≈]\s*\d{1,2}[:.]\d\d', re.I)
+UNSURE_PAGE = re.compile(r'предварительн\w*\s+(?:расписани|программ|тайминг)|'
+                         r'(?:расписани\w|программ\w|тайминг|врем\w\s+старт\w*)[^.]{0,40}?'
+                         r'(?:предварительн|ориентировочн|уточня)', re.I)
+COMMON = re.compile(r'\bвсе(?:х)?\s+дистанци|\bобщий\s+старт\b|\bстарт\s+общий\b', re.I)
+SECTION = re.compile(r'^(?:длина\s+дистанции|дистанци[яи])\b', re.I)
+RESET = re.compile(r'^(?:общая\s+программа|расписание|программа|дополнительн)', re.I)
+DISTANCES = re.compile(r'(?<![\d.,+])((?:\d{1,3}(?:[.,]\d+)?\s*(?:(?:км|km|[кk])\b)?\s*(?:,|и|\+|/)\s*)*'
+                       r'\d{1,3}(?:[.,]\d+)?)\s*(?:км|km|[кk])(?![\w])', re.I)
+LETTER = re.compile(r'\bдистанци\w*\s+(?:на\s+)?«?(XS|XL|S|M|L)(?![\w])', re.I)
+# Контрольное время после часов старта — не повод пропускать строку.
+CUTOFF = re.compile(r'[,;.]\s*(?:контрольное\s+время|лимит).*$', re.I)
+START_AT = re.compile(rf'\bстарт[^;]{{0,80}}?(?:\bв\s+|[—–]\s*в?\s*){CLOCK}', re.I)
+MILE = re.compile(r'\b(?:1\s+)?мил[яи]\b', re.I)
+
+
+def lines(data):
+    """Видимые строки страницы: абзацы, строки списков и таблиц; отдельные часы склеены с подписью."""
+    page = BeautifulSoup(data, 'html.parser')
+    title = page.title.get_text(' ') if page.title else ''
+    for node in page.select('script,style,template,noscript,title'):
+        node.decompose()
+    for node in page.find_all(['br', 'p', 'div', 'li', 'tr', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'section']):
+        node.insert_before('\n'); node.append('\n')
+    # «18:00» и подпись в соседних метках reg.place иначе слипаются в одно слово.
+    for node in page.find_all(['td', 'th', 'span']):
+        node.append(' ')
+    rows = [' '.join(row.split()) for row in page.get_text('').split('\n')]
+    rows = [row for row in rows if row]
+    joined = []
+    for row in rows:
+        if joined and re.fullmatch(rf'(?:в\s+)?{CLOCK}\s*[-–—:|]?', joined[-1]) and not re.match(r'\d', row):
+            joined[-1] += ' ' + row
+        else:
+            joined.append(row)
+    return ' '.join(title.split()), joined
+
+
+def season_confirmed(text, dates):
+    """Страница называет день старта именно 2027 года."""
+    first, last = (date.fromisoformat(d) for d in dates)
+    month, english = MONTHS[first.month - 1], ENGLISH[first.month - 1]
+    day = rf'0?{first.day}'
+    span = rf'(?:\s*[-–—]\s*\d{{1,2}})?'
+    return bool(re.search(rf'(?<!\d){day}{span}\s+(?:{month}|{english})\s+2027|'
+                          rf'(?<!\d){first.day:02d}\.{first.month:02d}\.2027', text, re.I)
+                or first != last and re.search(rf'(?<!\d){day}\s*[-–—]\s*0?{last.day}\s+{month}\s+2027', text, re.I))
+
+
+def weekdays_match(text):
+    """«18 июня (четверг)» в 2027 году — пятница: программа осталась от прошлого сезона."""
+    for day, month, weekday in WEEKDAY_DATE.findall(text):
+        try:
+            actual = date(2027, MONTHS.index(month.lower()) + 1, int(day)).weekday()
+        except ValueError:
+            return False
+        if WEEKDAYS[actual] != weekday.lower():
+            return False
+    return True
+
+
+def header_day(row):
+    """День из строки-заголовка: дата 2027 года, '' для другого сезона, None — не заголовок."""
+    if match := DAY_LINE.fullmatch(row):
+        day, month, year = int(match[1]), MONTHS.index(match[2].lower()) + 1, match[3]
+    elif match := NUMERIC_DAY_LINE.fullmatch(row):
+        day, month, year = int(match[1]), int(match[2]), match[3]
+    else:
+        return None
+    try:
+        return date(2027, month, day).isoformat() if year in (None, '2027') else ''
+    except ValueError:
+        return ''
+
+
+def lengths(text):
+    found = []
+    for match in DISTANCES.finditer(text):
+        found += [float(v.replace(',', '.')) for v in re.findall(r'\d+(?:[.,]\d+)?', match[1])]
+    if MILE.search(text):
+        found.append(1.609)
+    return found
+
+
+def named_slots(row, section, slots):
+    """Дистанции, названные в строке: километрами или буквой («дистанцию L»); иначе — раздела."""
+    result = []
+    for letter in LETTER.findall(row):
+        matches = [s for s in slots if (s.get('name') or '').split(' · ')[0] == letter.upper()]
+        if len(matches) == 1:
+            result += matches
+    for length in lengths(row) or ([] if result else section):
+        matches = [s for s in slots if same_length(length, s['km'])]
+        if len(matches) == 1:
+            result += matches
+    return result
+
+
+def same_length(named, km):
+    if abs(named - km) < 0.05:
+        return True
+    return any(named == short and low <= km <= high for short, low, high in ((21, 21, 21.11), (42, 42, 42.2)))
+
+
+def read(data, race):
+    """{номер дистанции: ('2027-ММ-ДД ЧЧ:ММ', строка программы)} для взрослых личных дистанций."""
+    dates = race['dates']
+    title, rows = lines(data)
+    text = ' '.join([title, *rows])
+    if not season_confirmed(text, dates) or not weekdays_match(text) or UNSURE_PAGE.search(text):
+        return {}
+    slots = [s for s in race.get('slots', []) if s.get('audience', 'adult') == 'adult' and not is_relay_course(s)]
+    single = dates[0] == dates[1]
+    current, section, common = dates[0] if single else None, [], []
+    found, against = {}, {}
+    previous = ''
+    for row in rows:
+        if (day := header_day(row)) is not None:
+            current, section = day, []
+            previous = row
+            continue
+        if SECTION.match(row) and not LEADING.match(row) and len(row) < 160:
+            section = lengths(row)
+            previous = row
+            continue
+        if RESET.match(row):
+            section = []
+        row = CUTOFF.sub('', row)
+        # Фраза вроде «основной старт на 5 и 10 км — в 21:00» спорит с расписанием той же страницы.
+        for sentence in re.split(r'(?<=[.!?])\s+(?=[А-ЯЁA-Z])', row):
+            if said := START_AT.search(sentence):
+                for slot in named_slots(sentence, [], slots):
+                    against.setdefault(slot['id'], set()).add(f'{int(said[1]):02d}:{said[2]}')
+        leading = LEADING.match(row)
+        inline = None if leading else INLINE.search(row)
+        clock = leading or inline
+        # «Старт» заголовком и «Все дистанции — в 23:30» под ним.
+        headed = bool(START.fullmatch(previous.rstrip(':')) and COMMON.match(row))
+        if headed and not clock:
+            clock = re.search(rf'\bв\s+{CLOCK}', row)
+        previous = row
+        if not clock or not (START.search(row) or headed) or OTHER.search(row) or UNSURE.search(row):
+            continue
+        rest = row[clock.end():] if leading else row
+        # Дата внутри строки («старт 14.02 в 11:30») или вторые часы — не простая строка программы.
+        if DATE_LIKE.search(rest) or re.search(r'(?<![\d.])\d{1,2}:\d\d', rest if leading else row[clock.end():]):
+            continue
+        time = f'{int(clock[1]):02d}:{clock[2]}'
+        if not current or not dates[0] <= current <= dates[1] or time == '00:00':
+            continue
+        value = f'{current} {time}'
+        if COMMON.search(row) and not lengths(rest):
+            common.append((value, row))
+            continue
+        for slot in named_slots(rest, section, slots):
+            found.setdefault(slot['id'], {}).setdefault(value, row)
+    if common:
+        for slot in slots:
+            for value, row in common:
+                # Отдельное время дистанции уточняет общее; два разных общих старта не выбираем.
+                if len({v for v, _ in common}) > 1:
+                    break
+                found.setdefault(slot['id'], {}).setdefault(value, row)
+    result = {}
+    for slot in slots:
+        values = found.get(slot['id'], {})
+        if len(values) != 1:
+            continue
+        value, row = next(iter(values.items()))
+        # День дистанции — часть её привязки: перенос на другой день идёт только через проверку.
+        if value[:10] == slot.get('date', dates[0]) and against.get(slot['id'], set()) <= {value[11:]}:
+            result[slot['id']] = (value, row)
+    return result
+
+
+def waiting(race):
+    """Взрослые личные дистанции без времени старта."""
+    return [s for s in race.get('slots', []) if type(s.get('id')) is int and not s.get('time')
+            and s.get('audience', 'adult') == 'adult' and not is_relay_course(s)]
+
+
+def parse(data, baseline):
+    from pilot.check_sources import make_field
+    values = read(data, baseline)
+    fields = []
+    for slot in waiting(baseline):
+        if slot['id'] not in values:
+            continue
+        value, row = values[slot['id']]
+        fields.append(dict(make_field('slot_start', value, None, row,
+                                      slot.get('name') or f"{slot['km']:g} км"),
+                           slot_id=slot['id'], slot_km=slot['km'], slot_relay=False, slot_audience='adult'))
+    return fields
+
+
+def pages(race):
+    """Адреса страниц карточки, где читается программа."""
+    result = []
+    for link in race.get('links', ()):
+        parts = urlsplit(link or '')
+        host = (parts.hostname or '').removeprefix('www.')
+        if (parts.scheme != 'https' or host not in HOSTS or parts.path in ('', '/')
+                or parts.path.lower().endswith(('.pdf', '.doc', '.docx'))):
+            continue
+        if link not in result:
+            result.append(link)
+    return result
+
+
+def definitions(baselines):
+    from pilot.check_sources import Source
+    result = []
+    for name, race in baselines.items():
+        if not waiting(race):
+            continue
+        for number, url in enumerate(pages(race), 1):
+            # Без обязательных полей: молчащая страница не считается сбоем и не заменяет другие источники.
+            result.append(Source(f"{PREFIX}{race['id']}-{number}", name, url, 'text/html', partial(parse), ()))
+    return result
