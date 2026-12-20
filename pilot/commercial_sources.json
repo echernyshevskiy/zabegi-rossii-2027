@@ -1795,6 +1795,47 @@
       "provider": "toplist",
       "url": "https://toplist.run/race/fury-trail-2027-2026"
     },
+    "92": {
+      "provider": "aurora",
+      "url": "https://auroratrail.run/",
+      "bindings": {
+        "07KM": {
+          "id": 1,
+          "km": 7.5,
+          "name": null,
+          "title": "МЕТЕОР",
+          "distance_id": "meteor"
+        },
+        "17KM": {
+          "id": 2,
+          "km": 17,
+          "name": null,
+          "title": "ЛУЧ",
+          "distance_id": "luch"
+        },
+        "30KM": {
+          "id": 3,
+          "km": 30,
+          "name": null,
+          "title": "СИЯНИЕ",
+          "distance_id": "siyanie"
+        },
+        "40KM": {
+          "id": 4,
+          "km": 40,
+          "name": null,
+          "title": "КОРОНА",
+          "distance_id": "korona"
+        },
+        "58KM": {
+          "id": 5,
+          "km": 58,
+          "name": null,
+          "title": "ГАНДВИК",
+          "distance_id": "gandvik"
+        }
+      }
+    },
     "141": {
       "provider": "myrace",
       "title": "SNOWY LYNX 2027",
