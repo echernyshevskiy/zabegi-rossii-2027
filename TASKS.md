@@ -1,0 +1,65 @@
+# Задачи: что сделано, что в работе, что можно взять
+
+Общий список для владельца, исполнителя (Codex), Claude и всех, кто помогает с календарём.
+Подробности — в PR по ссылке, здесь только суть. Список ведётся с 14 декабря 2026 года.
+
+## Как вести
+
+1. **Перед началом** прочитайте «В работе» и «Сделано», чтобы не делать одно и то же дважды.
+2. **Взяли задачу** — сразу откройте черновик PR и впишите в этом же PR строку в «В работе».
+   До слияния её видно в [открытых PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pulls), поэтому посмотрите и туда.
+3. **Закончили** — в том же PR перенесите строку в «Сделано»: что изменилось, кто сделал, ссылка на PR.
+   Если сделана часть, так и напишите, а остаток верните в «Можно взять» или «Ждём».
+4. Одна строка — одна задача, а не каждый PR. Автообновления календаря и обновления библиотек сюда не пишем.
+5. При конфликте слияния в этом файле оставляйте обе строки.
+6. Файл открыт всем: без имён частных лиц, контактов, паролей и ключей.
+
+## В работе
+
+| Задача | Кто | Где |
+|---|---|---|
+| Описания 20 стартов без текста и обрезанная подпись детского забега в Волгограде | Claude | [#455](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/455), ждёт слияния |
+
+## Можно взять
+
+| Задача | Что известно |
+|---|---|
+| Перечитать карточки без описания до 29 декабря | №129, №136, №178, №251, №266, №282: на страницах не было фактов. Список — `no_text` в `pilot/card_completeness_reasons.json`. Появился текст — написать описание, не появился — обновить даты после чтения страниц |
+| Перечитать причины пробелов в ценах, времени и дистанциях | Записаны в том же файле, действуют до 28 декабря |
+| №16 «Майская гроза»: сверить время старта | В календаре 5 и 10 км — 09:00. На сайте организатора 10 км — 10:00, 5 км — 10:10, на площадке регистрации — 09:30 и 11:15 |
+
+## Ждём
+
+| Задача | Чего ждём |
+|---|---|
+| №134 «Золотая верста», 3 км | В программе 3 июля, в билете 4 июля. Нужен ответ организатора или новое положение |
+| №122 Fury Trail, короткая дистанция | В календаре 5 км, в положении 6 км. Нужно подтверждение длины, которое может прочитать сборщик |
+| №265–270 Open Band | Подробности этапов 2027 года; у №266 «Мгла» ещё нет места |
+| №260 и №261 ZELRUN | Содержание на официальном сайте. Владелец решил пока оставить без описания |
+| №182 и №215 CITY RUN | Подтверждение даты. Силино: на площадке 27 марта, в тексте организатора 18 апреля. Измайлово: 5 и 7 августа |
+
+## Сделано
+
+| Дата | Что сделано | Кто | PR |
+|---|---|---|---|
+| 20.12 | Время детских стартов берётся из сверенного положения. На сайте исправлены детские забеги в Крыму (№111) и Волгограде (№281) | Claude | [#452](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/452), [#454](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/454) |
+| 20.12 | Принимаются положения до 10 МБ и сверенные файлы с двумя годами в тексте. Исправлено время 10 км Сириуса (№9) и «Пепина Шафранного» (№120) | Claude | [#453](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/453), [#454](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/454) |
+| 20.12 | Разобрана очередь: из 28 вопросов осталось 2 (№122 и №134). Исправлено время Челябинска и Волгограда, добавлены 4 дистанции у №253, №263 и №281 | Claude | [#449](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/449), [#451](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/451) |
+| 20.12 | Цены Ростовского полумарафона-гандикапа (№178) | Исполнитель | [#447](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/447), [#448](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/448) |
+| 20.12 | ЗаБег.РФ в Зеленоградске (№28): четыре дистанции и цены | Исполнитель | [#440](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/440), [#442](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/442), [#446](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/446) |
+| 19.12 | Общие отметки команды обновляются сами и повторяют отправку после сбоя | Claude | [#443](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/443) |
+| 19.12 | Заявка участника принимает дату в разных форматах | Claude | [#441](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/441) |
+| 19.12 | Проверка PR и сверка не обрываются на медленных сайтах | Claude | [#439](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/439), [#444](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/444) |
+| 19.12 | Описания 11 новых стартов. [Задача](reviews/new-race-descriptions-task-2026-12-19.md): остались регулярные описания новых стартов | Исполнитель | [#437](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/437) |
+| 19.12 | Марафон в песках (№288) — по заявке участника | Claude | [#436](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/436), [#438](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/438) |
+| 18.12 | Вкладка «Статистика» в таблице команды | Claude | [#424](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/424) |
+| 18.12 | Цены и регистрация у стартов, которые сборщик не читал. [Задача](reviews/price-coverage-task-2026-12-18.md), [итог](reviews/price-coverage-2026-12-18.md) | Исполнитель | [#380](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/380), [#382](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/382)–[#387](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/387), [#389](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/389), [#390](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/390), [#411](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/411)–[#413](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/413), [#415](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/415), [#417](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/417), [#418](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/418), [#423](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/423), [#425](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/425), [#427](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/427) |
+| 18.12 | Новые старты с reg.place добавляются сами, у карточек агрегатора прямая ссылка на регистрацию | Claude | [#393](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/393), [#394](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/394), [#410](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/410), [#414](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/414) |
+| 18.12 | Семь трейлов Open Band (№264–270) | Claude | [#388](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/388), [#391](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/391) |
+| 17.12 | Старты ZELRUN | Copilot, Claude | [#364](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/364)–[#366](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/366), [#375](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/375), [#377](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/377) |
+| 16.12 | Тревоги источников и расхождения времени. [Задача](reviews/source-alerts-task-2026-12-16.md), [проверка](reviews/source-alerts-schedule-2026-12-16.md) | Исполнитель | [#334](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/334)–[#336](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/336) |
+| 16.12 | Summer Wild Fest (№257) и Пустынный марафон в Петре (№254) — по заявкам участников | Claude | [#327](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/327), [#328](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/328), [#340](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/340), [#341](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/341) |
+| 16.12 | Название «Старты 2027» и новый README | Claude | [#337](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/337), [#342](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/342) |
+| 14–15.12 | Описания российских и зарубежных стартов. [Задача](reviews/race-descriptions-task-2026-12-15.md) | Исполнитель | [#281](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/281)–[#285](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/285), [#287](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/287)–[#292](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/292), [#294](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/294)–[#297](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/297), [#305](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/305), [#306](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/306) |
+| 14–15.12 | Единый состав карточки и еженедельный отчёт о пробелах. [Задача](reviews/card-completeness-task-2026-12-14.md) | Исполнитель | [#277](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/277)–[#279](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/279) |
+| 14–15.12 | Сборщик: приоритет стартам команды, ориентиры на карте, тип покрытия, меньше ложных вопросов | Claude | [#270](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/270)–[#274](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/274), [#286](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/286), [#301](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/301), [#303](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/303), [#304](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/304) |
