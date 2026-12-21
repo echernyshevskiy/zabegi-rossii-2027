@@ -1208,6 +1208,50 @@
         "course_changes": 19,
         "season_announcement": 1
       }
+    },
+    "2026-12-21": {
+      "day": "2026-12-21",
+      "checked_at": "2026-12-21T07:19:35.924005+00:00",
+      "pending": 13,
+      "ready": 0,
+      "executor": 13,
+      "documents": 0,
+      "older_than_14": 0,
+      "unknown_age": 0,
+      "complete": false,
+      "source_errors": 16,
+      "sources": {
+        "toplist-134": 1,
+        "toplist-commerce-122": 1,
+        "russiarunning-commerce-291": 1,
+        "russiarunning-commerce-294": 2,
+        "russiarunning-commerce-298": 1,
+        "russiarunning-commerce-300": 1,
+        "probeg-index": 1,
+        "russiarunning-commerce-306": 1,
+        "russiarunning-commerce-308": 1,
+        "official-292": 3
+      },
+      "source_labels": {
+        "toplist-134": "Золотая верста",
+        "toplist-commerce-122": "Fury Trail",
+        "russiarunning-commerce-291": "Пробег «Пулково — Пушкин»",
+        "russiarunning-commerce-294": "БСТ Ультра Трейл",
+        "russiarunning-commerce-298": "Дигория Ультра Трейл",
+        "russiarunning-commerce-300": "Марафон «Джейрах»",
+        "probeg-index": "Трейл-забег «O-Trail. Дигория Ультра Трейл»",
+        "russiarunning-commerce-306": "ЗаБег.РФ · Тюмень",
+        "russiarunning-commerce-308": "ЗаБег.РФ · Липецк",
+        "official-292": "Volyn' Ultra Trail"
+      },
+      "old_sources": {},
+      "fields": {
+        "course_changes": 7,
+        "lineup": 1,
+        "date_range": 1,
+        "course_binding": 1,
+        "price_rub": 3
+      }
     }
   }
 }
