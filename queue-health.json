@@ -1211,7 +1211,7 @@
     },
     "2026-12-21": {
       "day": "2026-12-21",
-      "checked_at": "2026-12-21T19:38:19.857032+00:00",
+      "checked_at": "2026-12-21T19:56:53.025903+00:00",
       "pending": 13,
       "ready": 0,
       "executor": 10,
@@ -1223,14 +1223,14 @@
       "sources": {
         "toplist-commerce-122": 1,
         "russiarunning-commerce-298": 1,
-        "official-292": 3,
-        "russiarunning-commerce-294": 2,
-        "russiarunning-commerce-291": 1,
         "probeg-index": 1,
-        "russiarunning-commerce-308": 1,
-        "russiarunning-commerce-300": 1,
+        "russiarunning-commerce-291": 1,
         "russiarunning-commerce-306": 1,
-        "toplist-134": 1
+        "toplist-134": 1,
+        "russiarunning-commerce-294": 2,
+        "official-292": 3,
+        "russiarunning-commerce-308": 1,
+        "russiarunning-commerce-300": 1
       },
       "source_labels": {
         "toplist-134": "Золотая верста",
@@ -1246,11 +1246,11 @@
       },
       "old_sources": {},
       "fields": {
-        "price_rub": 3,
-        "date_range": 1,
+        "course_binding": 1,
         "lineup": 1,
+        "date_range": 1,
         "course_changes": 7,
-        "course_binding": 1
+        "price_rub": 3
       }
     }
   }
