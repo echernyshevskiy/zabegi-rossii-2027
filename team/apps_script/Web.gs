@@ -91,14 +91,23 @@ function teamTestCatalog_() {
   return { version: 1, races: [{ id: 900001, name: 'Проверка этапа 1 — вымышленный забег',
     distances: [{ id: 11, name: 'Тестовая дистанция А' }, { id: 12, name: 'Тестовая дистанция Б' }] }] };
 }
+// В кэше только номера: [номер старта, номера дистанций…] на старт. С названиями каталог
+// перестал бы помещаться в предел CacheService (100 КБ) примерно после 480 стартов.
+function teamPackCatalog_(catalog) { return catalog.races.map(r => [r.id, ...r.distances.map(d => d.id)]); }
+function teamUnpackCatalog_(packed) {
+  return { version: 1, races: packed.map(([id, ...distances]) =>
+    ({ id, name: '', distances: distances.map(d => ({ id: d, name: '' })) })) };
+}
+// Из кэша названия приходят пустыми: записи отметок нужны только номера.
 // fresh — явное действие владельца: скачать каталог сейчас, без часовой паузы между попытками.
+// Только такой вызов гарантирует названия (нужны спискам точек поддержки).
 function teamCatalog_(config, now, fresh) {
   if (config.mode === 'test') return teamTestCatalog_();
   if (!/^https:\/\/[^\s?#]+\/races\.json$/.test(config.catalogUrl)) TeamCore.fail('not_configured');
   const source = teamHash_(config.catalogUrl, 'catalog');
-  const cacheKey = 'catalog:' + source;
+  const cacheKey = 'catalog-ids:' + source;
   const cached = teamGetCache_(cacheKey);
-  if (cached && !fresh) { try { return TeamCore.catalog(cached); } catch (_) {} }
+  if (cached && !fresh) { try { return TeamCore.catalog(teamUnpackCatalog_(cached)); } catch (_) {} }
   const p = teamProps_();
   const last = Number(p.getProperty('TEAM_CATALOG_ATTEMPT_AT'));
   // Время последней попытки долговечно: раннее вытеснение кэша не вызывает повторных загрузок.
@@ -110,7 +119,7 @@ function teamCatalog_(config, now, fresh) {
     const text = response.getContentText();
     if (text.length > 250000) return null;
     const catalog = TeamCore.catalog(JSON.parse(text));
-    teamPutCache_(cacheKey, catalog, 3600, 95000);
+    teamPutCache_(cacheKey, teamPackCatalog_(catalog), 3600, 95000);
     return catalog;
   } catch (_) { return null; }
 }
