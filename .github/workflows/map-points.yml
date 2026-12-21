@@ -69,6 +69,6 @@ jobs:
           fi
           mkdir -p .pilot
           cat > .pilot/map-points-body.md <<'BODY'
-          Сборщик нашёл в OpenStreetMap ориентиры для стартов без точки на карте: по колонке места, только в пределах региона старта. Точки помечены `precision: area` и `auto: true`, у каждой ссылка на объект OSM. Меняется только `work/map_locations.json`. Слияние выполняет владелец.
+          Сборщик нашёл в OpenStreetMap ориентиры для стартов без точки на карте: по колонке места, только в пределах региона старта. Точки помечены `precision: area` и `auto: true`, у каждой ссылка на объект OSM. Меняется только `work/map_locations.json`. PR сольётся сам после обязательных проверок, если он только добавляет такие точки и `AUTO_APPLY` включён; иначе остаётся владельцу.
           BODY
           gh pr create --base main --head "$branch" --title 'Ориентиры на карте для стартов без точки' --body-file .pilot/map-points-body.md >> "$GITHUB_STEP_SUMMARY"
