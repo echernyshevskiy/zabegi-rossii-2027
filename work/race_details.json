@@ -6800,7 +6800,9 @@
           ]
         ],
         "price": 800,
-        "priceSource": "https://myrace.info/events/2178"
+        "priceSource": "https://myrace.info/events/2178",
+        "date": "2027-07-17",
+        "time": "10:40"
       },
       {
         "km": 5,
@@ -6812,7 +6814,9 @@
           ]
         ],
         "price": 1090,
-        "priceSource": "https://myrace.info/events/2178"
+        "priceSource": "https://myrace.info/events/2178",
+        "date": "2027-07-17",
+        "time": "11:10"
       },
       {
         "km": 10,
@@ -6824,7 +6828,9 @@
           ]
         ],
         "price": 1090,
-        "priceSource": "https://myrace.info/events/2178"
+        "priceSource": "https://myrace.info/events/2178",
+        "date": "2027-07-17",
+        "time": "11:05"
       },
       {
         "km": 21.1,
@@ -6836,7 +6842,9 @@
           ]
         ],
         "price": 1290,
-        "priceSource": "https://myrace.info/events/2178"
+        "priceSource": "https://myrace.info/events/2178",
+        "date": "2027-07-17",
+        "time": "11:00"
       }
     ]
   },
@@ -6865,7 +6873,9 @@
           ]
         ],
         "price": 1790,
-        "priceSource": "https://myrace.info/events/2178"
+        "priceSource": "https://myrace.info/events/2178",
+        "date": "2027-07-17",
+        "time": "10:00"
       },
       {
         "km": 25,
@@ -6877,7 +6887,9 @@
           ]
         ],
         "price": 1690,
-        "priceSource": "https://myrace.info/events/2178"
+        "priceSource": "https://myrace.info/events/2178",
+        "date": "2027-07-17",
+        "time": "10:00"
       },
       {
         "km": 45,
@@ -6889,7 +6901,9 @@
           ]
         ],
         "price": 1890,
-        "priceSource": "https://myrace.info/events/2178"
+        "priceSource": "https://myrace.info/events/2178",
+        "date": "2027-07-17",
+        "time": "06:30"
       }
     ]
   },
@@ -7001,7 +7015,9 @@
           ]
         ],
         "price": 4000,
-        "priceSource": "https://myrace.info/events/2167"
+        "priceSource": "https://myrace.info/events/2167",
+        "date": "2027-02-14",
+        "time": "11:45"
       },
       {
         "km": 11,
@@ -7011,7 +7027,9 @@
             11,
             ""
           ]
-        ]
+        ],
+        "date": "2027-02-14",
+        "time": "11:30"
       },
       {
         "km": 22,
@@ -7023,7 +7041,9 @@
           ]
         ],
         "price": 6000,
-        "priceSource": "https://myrace.info/events/2167"
+        "priceSource": "https://myrace.info/events/2167",
+        "date": "2027-02-14",
+        "time": "11:00"
       },
       {
         "km": 42,
@@ -7035,7 +7055,9 @@
           ]
         ],
         "price": 6500,
-        "priceSource": "https://myrace.info/events/2167"
+        "priceSource": "https://myrace.info/events/2167",
+        "date": "2027-02-14",
+        "time": "10:00"
       }
     ],
     "state": "open",
@@ -7167,7 +7189,10 @@
             7.5,
             ""
           ]
-        ]
+        ],
+        "price": 2000,
+        "date": "2027-03-13",
+        "time": "12:00"
       },
       {
         "km": 17,
@@ -7177,7 +7202,10 @@
             17,
             ""
           ]
-        ]
+        ],
+        "price": 3000,
+        "date": "2027-03-13",
+        "time": "11:00"
       },
       {
         "km": 30,
@@ -7187,7 +7215,10 @@
             30,
             ""
           ]
-        ]
+        ],
+        "price": 4000,
+        "date": "2027-03-13",
+        "time": "10:00"
       },
       {
         "km": 40,
@@ -7197,7 +7228,10 @@
             40,
             ""
           ]
-        ]
+        ],
+        "price": 4000,
+        "date": "2027-03-13",
+        "time": "10:00"
       },
       {
         "km": 58,
@@ -7207,7 +7241,10 @@
             58,
             ""
           ]
-        ]
+        ],
+        "price": 7000,
+        "date": "2027-03-13",
+        "time": "07:00"
       }
     ]
   },
@@ -8253,7 +8290,8 @@
             3.6,
             "Золотая грива · 3К"
           ]
-        ]
+        ],
+        "price": 2200
       },
       {
         "km": 7,
@@ -8266,7 +8304,8 @@
             7,
             "Быстрая Пальна · 7 км"
           ]
-        ]
+        ],
+        "price": 3000
       },
       {
         "km": 20,
@@ -8279,7 +8318,8 @@
             20,
             "Дорогой ветра · 20 км"
           ]
-        ]
+        ],
+        "price": 3700
       }
     ],
     "trailTerrain": {
@@ -10556,7 +10596,9 @@
             ""
           ]
         ],
-        "price": 990
+        "price": 990,
+        "date": "2027-03-27",
+        "time": "19:30"
       },
       {
         "km": 5,
@@ -10567,7 +10609,9 @@
             ""
           ]
         ],
-        "price": 2790
+        "price": 2790,
+        "date": "2027-03-27",
+        "time": "20:15"
       }
     ],
     "state": "open",
@@ -10591,7 +10635,9 @@
           ]
         ],
         "price": 1100,
-        "priceSource": "https://sib-events.ru/reg/medovyy-zabeg-2027/"
+        "priceSource": "https://sib-events.ru/reg/medovyy-zabeg-2027/",
+        "date": "2027-05-10",
+        "time": "11:00"
       },
       {
         "km": 10,
@@ -10603,7 +10649,9 @@
           ]
         ],
         "price": 1400,
-        "priceSource": "https://sib-events.ru/reg/medovyy-zabeg-2027/"
+        "priceSource": "https://sib-events.ru/reg/medovyy-zabeg-2027/",
+        "date": "2027-05-10",
+        "time": "11:00"
       },
       {
         "km": 21.1,
@@ -10615,9 +10663,17 @@
           ]
         ],
         "price": 1500,
-        "priceSource": "https://sib-events.ru/reg/medovyy-zabeg-2027/"
+        "priceSource": "https://sib-events.ru/reg/medovyy-zabeg-2027/",
+        "date": "2027-05-10",
+        "time": "11:00"
       }
-    ]
+    ],
+    "state": "open",
+    "registrationCheck": {
+      "on": "2026-12-21",
+      "state": "open",
+      "url": "https://sib-events.ru/reg/medovyy-zabeg-2027/"
+    }
   },
   "Красочный забег · Красноярск": {
     "description": "Красочный забег проходит по аллеям Татышев-парка. По ходу пробега участников осыпают краской. Формат подходит для совместного старта с друзьями или семьёй и даёт повод прийти в одежде, которую можно испачкать.",
@@ -10666,7 +10722,9 @@
             ""
           ]
         ],
-        "price": 990
+        "price": 990,
+        "date": "2027-07-11",
+        "time": "09:00"
       },
       {
         "km": 7,
@@ -10677,7 +10735,9 @@
             ""
           ]
         ],
-        "price": 1740
+        "price": 1740,
+        "date": "2027-07-11",
+        "time": "10:00"
       }
     ],
     "state": "open",
@@ -10745,7 +10805,9 @@
             ""
           ]
         ],
-        "price": 990
+        "price": 990,
+        "date": "2027-10-24",
+        "time": "12:30"
       },
       {
         "km": 5,
@@ -10756,7 +10818,9 @@
             ""
           ]
         ],
-        "price": 1590
+        "price": 1590,
+        "date": "2027-10-24",
+        "time": "11:30"
       }
     ],
     "state": "open",
@@ -22366,7 +22430,8 @@
           "source": "new-race-271",
           "url": "https://racetime.online/ti/RostovSotka2027",
           "code": "distance:10.0"
-        }
+        },
+        "price": 1300
       },
       {
         "km": 100.0,
@@ -22383,7 +22448,8 @@
           "source": "new-race-271",
           "url": "https://racetime.online/ti/RostovSotka2027",
           "code": "distance:100.0"
-        }
+        },
+        "price": 2200
       },
       {
         "km": 2.0,
@@ -22400,7 +22466,8 @@
           "source": "new-race-271",
           "url": "https://racetime.online/ti/RostovSotka2027",
           "code": "distance:2.0"
-        }
+        },
+        "price": 650
       },
       {
         "km": 3.0,
@@ -22417,7 +22484,8 @@
           "source": "new-race-271",
           "url": "https://racetime.online/ti/RostovSotka2027",
           "code": "distance:3.0"
-        }
+        },
+        "price": 650
       },
       {
         "km": 50.0,
@@ -22434,7 +22502,8 @@
           "source": "new-race-271",
           "url": "https://racetime.online/ti/RostovSotka2027",
           "code": "distance:50.0"
-        }
+        },
+        "price": 1800
       }
     ],
     "state": "open",
@@ -22482,7 +22551,8 @@
           "url": "https://reg.place/events/sergievtrail-zima27",
           "code": "race:18265"
         },
-        "price": 2800
+        "price": 2800,
+        "time": "18:20"
       },
       {
         "km": 12.0,
@@ -22500,7 +22570,8 @@
           "url": "https://reg.place/events/sergievtrail-zima27",
           "code": "race:18266"
         },
-        "price": 3200
+        "price": 3200,
+        "time": "18:00"
       },
       {
         "km": 0.5,
@@ -22604,7 +22675,8 @@
           "source": "new-race-273",
           "url": "https://reg.place/events/msqbluoq",
           "code": "race:18378"
-        }
+        },
+        "time": "12:10"
       },
       {
         "km": 10.0,
@@ -22621,7 +22693,8 @@
           "source": "new-race-273",
           "url": "https://reg.place/events/msqbluoq",
           "code": "race:18379"
-        }
+        },
+        "time": "12:00"
       },
       {
         "km": 23.0,
@@ -22638,7 +22711,8 @@
           "source": "new-race-273",
           "url": "https://reg.place/events/msqbluoq",
           "code": "race:18380"
-        }
+        },
+        "time": "11:30"
       },
       {
         "km": 0.5,
@@ -24379,7 +24453,7 @@
     "descriptionSource": "https://marathondessables.com/en/event/mds-legendary-2027"
   },
   "Рождественский полумарафон в Красноярске": {
-    "state": "closed",
+    "state": "soldout",
     "regUrl": "https://krasmarafon.ru/0701",
     "slots": [
       {
@@ -24416,7 +24490,12 @@
       }
     ],
     "description": "Зимний старт на острове Отдыха: трасса идёт кругами по острову, старт и финиш — на Центральном стадионе. Участники приходят и в новогодних костюмах — для них есть отдельный конкурс.",
-    "descriptionSource": "https://krasmarafon.ru/0701"
+    "descriptionSource": "https://krasmarafon.ru/0701",
+    "registrationCheck": {
+      "on": "2026-12-21",
+      "state": "soldout",
+      "url": "https://krasmarafon.ru/0701"
+    }
   },
   "Муромский трейл — зимний": {
     "state": "open",
