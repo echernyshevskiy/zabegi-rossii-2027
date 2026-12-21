@@ -810,8 +810,7 @@
           ]
         ],
         "time": "12:00",
-        "price": 3390,
-        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=5842d7e2-18c4-43b0-b4e2-3dd726c270f6"
+        "price": 3590
       },
       {
         "km": 10,
@@ -824,8 +823,7 @@
           ]
         ],
         "time": "08:40",
-        "price": 3390,
-        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=5842d7e2-18c4-43b0-b4e2-3dd726c270f6"
+        "price": 3590
       },
       {
         "km": 21.1,
@@ -838,8 +836,7 @@
           ]
         ],
         "time": "08:00",
-        "price": 3890,
-        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=5842d7e2-18c4-43b0-b4e2-3dd726c270f6"
+        "price": 4490
       },
       {
         "km": 42.2,
@@ -852,8 +849,7 @@
           ]
         ],
         "time": "08:00",
-        "price": 4290,
-        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=5842d7e2-18c4-43b0-b4e2-3dd726c270f6"
+        "price": 4990
       },
       {
         "km": 1.2,
@@ -2291,7 +2287,7 @@
     "slots": [
       {
         "km": 4.9,
-        "price": 3500,
+        "price": 4500,
         "ascent": 270,
         "limit": 120,
         "id": 1,
@@ -2304,7 +2300,7 @@
       },
       {
         "km": 17,
-        "price": 6000,
+        "price": 7000,
         "ascent": 770,
         "limit": 300,
         "id": 2,
@@ -2317,7 +2313,7 @@
       },
       {
         "km": 30,
-        "price": 8000,
+        "price": 9000,
         "ascent": 1150,
         "limit": 480,
         "id": 3,
@@ -2330,7 +2326,7 @@
       },
       {
         "km": 50,
-        "price": 10000,
+        "price": 11000,
         "ascent": 2200,
         "limit": 810,
         "id": 4,
@@ -2343,7 +2339,7 @@
       },
       {
         "km": 70,
-        "price": 14500,
+        "price": 16000,
         "ascent": 2400,
         "limit": 1050,
         "id": 5,
@@ -28610,7 +28606,8 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZaBegRF2027",
           "code": "53d3480d-14bf-41d6-9428-5d2704269777"
         },
-        "label": "21,1 км"
+        "label": "21,1 км",
+        "price": 2800
       },
       {
         "km": 5,
@@ -28628,7 +28625,8 @@
           "source": "new-race-327",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZaBegRF2027",
           "code": "5c4d625c-d0bb-456d-97f8-8e403d9766e4"
-        }
+        },
+        "price": 1800
       },
       {
         "km": 10,
@@ -28646,7 +28644,8 @@
           "source": "new-race-327",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZaBegRF2027",
           "code": "63d93280-2bda-43ba-8182-9b17e2620a95"
-        }
+        },
+        "price": 2000
       }
     ],
     "state": "open",
@@ -28675,6 +28674,26 @@
       "on": "2026-12-21",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZaBegRF2027"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZaBegRF2027"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZaBegRF2027"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZaBegRF2027"
+      }
     }
   },
   "ЗаБег.РФ · Ставрополь": {
@@ -28694,7 +28713,8 @@
           "source": "new-race-328",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=StavropolskiypolumarafonKAVKAZRUNZABEGRF2027",
           "code": "10km_SPM"
-        }
+        },
+        "price": 3100
       },
       {
         "km": 21,
@@ -28711,7 +28731,8 @@
           "source": "new-race-328",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=StavropolskiypolumarafonKAVKAZRUNZABEGRF2027",
           "code": "21km_SPM"
-        }
+        },
+        "price": 3500
       },
       {
         "km": 5,
@@ -28728,7 +28749,8 @@
           "source": "new-race-328",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=StavropolskiypolumarafonKAVKAZRUNZABEGRF2027",
           "code": "5km_SPM"
-        }
+        },
+        "price": 2800
       },
       {
         "km": 0.5,
@@ -28799,6 +28821,38 @@
       "on": "2026-12-21",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=StavropolskiypolumarafonKAVKAZRUNZABEGRF2027"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=StavropolskiypolumarafonKAVKAZRUNZABEGRF2027"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=StavropolskiypolumarafonKAVKAZRUNZABEGRF2027"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=StavropolskiypolumarafonKAVKAZRUNZABEGRF2027"
+      },
+      "missing:4": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 4,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=StavropolskiypolumarafonKAVKAZRUNZABEGRF2027"
+      },
+      "missing:5": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 5,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=StavropolskiypolumarafonKAVKAZRUNZABEGRF2027"
+      }
     }
   },
   "ЗаБег.РФ · Владимир": {
@@ -28897,7 +28951,8 @@
           "code": "10km"
         },
         "label": "10 км",
-        "minAge": 18
+        "minAge": 18,
+        "price": 2550
       },
       {
         "km": 21,
@@ -28916,7 +28971,8 @@
           "code": "21km"
         },
         "label": "21,1 км",
-        "minAge": 18
+        "minAge": 18,
+        "price": 2800
       },
       {
         "km": 0.5,
@@ -28956,7 +29012,8 @@
           "code": "5km"
         },
         "label": "5 км",
-        "minAge": 16
+        "minAge": 16,
+        "price": 2150
       }
     ],
     "state": "open",
@@ -28985,6 +29042,32 @@
       "on": "2026-12-21",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VoronezhskiypolumarafonZaBegRF2027"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VoronezhskiypolumarafonZaBegRF2027"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VoronezhskiypolumarafonZaBegRF2027"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VoronezhskiypolumarafonZaBegRF2027"
+      },
+      "missing:4": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 4,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VoronezhskiypolumarafonZaBegRF2027"
+      }
     }
   }
 }
