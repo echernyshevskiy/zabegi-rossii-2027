@@ -18,6 +18,8 @@ POINT = dict(lat=55.62, lon=37.6, precision='area', auto=True, source='https://w
 SLUG = 'zabegi-bot'
 BRANCH = 'pilot/map-points-' + 'a' * 64
 MAIN, FORK, HEAD = 'm' * 40, 'f' * 40, 'h' * 40
+PARK = dict(osm_type='way', osm_id=123, lat='55.62', lon='37.6', category='leisure', type='park',
+            addresstype='park', name='Парк Сосенки', display_name='Парк Сосенки, район Котловка, Москва')
 REQUIRED = ('build-and-test', 'Current catalogue prices', 'Current registration status',
             'Current schedule and course facts')
 
@@ -65,7 +67,8 @@ def pr(**changes):
 
 
 class Finish(unittest.TestCase):
-    def run_finish(self, current=None, files=(m.FILE,), main_points=None, new=None, enabled='on', merged=True):
+    def run_finish(self, current=None, files=(m.FILE,), main_points=None, new=None, enabled='on', merged=True,
+                   osm=(PARK,)):
         current = current or pr()
         calls = []
         files_at = {FORK: json.dumps(BEFORE), MAIN: json.dumps(BEFORE if main_points is None else main_points),
@@ -92,7 +95,7 @@ class Finish(unittest.TestCase):
         views = iter([current, current, dict(current, state='MERGED' if merged else 'OPEN')])
         with patch.object(m, 'command', command), patch.object(m, 'git', git), \
                 patch.object(m, 'view', lambda repo, n: next(views)), patch('builtins.print'):
-            m.finish('owner/repo', SLUG, enabled, REGIONS)
+            m.finish('owner/repo', SLUG, enabled, REGIONS, fetch=osm if callable(osm) else lambda url: list(osm))
         return [c for c in calls if c[:3] == ('gh', 'pr', 'merge')]
 
     def test_green_pr_with_only_new_landmarks_is_merged_at_its_head(self):
@@ -121,6 +124,18 @@ class Finish(unittest.TestCase):
         self.assertEqual(self.run_finish(main_points={**BEFORE, '2': POINT}), [])
         self.assertEqual(self.run_finish(new=after(lat=59.94, lon=30.31)), [])
 
+    def test_osm_object_is_rechecked_before_merge(self):
+        street = dict(PARK, category='highway', type='residential', name='Сосенская улица')
+        moved = dict(PARK, lat='55.70')
+
+        def offline(url):
+            raise OSError('timeout')
+
+        for name, osm in (('улица вместо парка', (street,)), ('объект сдвинут', (moved,)),
+                          ('объекта нет', ()), ('OSM недоступен', offline)):
+            with self.subTest(name):
+                self.assertEqual(self.run_finish(osm=osm), [])
+
     def test_merge_that_did_not_complete_is_disarmed(self):
         current = pr()
         calls = []
@@ -136,7 +151,7 @@ class Finish(unittest.TestCase):
 
         with patch.object(m, 'command', command), patch.object(m, 'git', git), \
                 patch.object(m, 'view', lambda repo, n: next(views)), patch('builtins.print'):
-            m.finish('owner/repo', SLUG, 'on', REGIONS)
+            m.finish('owner/repo', SLUG, 'on', REGIONS, fetch=lambda url: [PARK])
         self.assertIn(('gh', 'pr', 'merge', '490', '--repo', 'owner/repo', '--disable-auto'), calls)
 
 

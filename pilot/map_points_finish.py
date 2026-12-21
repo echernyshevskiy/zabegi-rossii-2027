@@ -7,7 +7,9 @@
 - PR меняет один файл и только добавляет точки: прежние записи те же, у `main` файл
   с момента ответвления не менялся;
 - каждая новая точка — `precision: area`, `auto: true`, ссылка на объект OpenStreetMap,
-  для российского старта без точки и внутри его региона.
+  для российского старта без точки и внутри его региона;
+- объект OSM по ссылке перечитан заново и годится как ориентир по правилам поиска
+  (`pilot/map_points.py`: тип объекта, его имя и контекст места, без центров районов).
 Иначе PR остаётся открытым для владельца. Выключатель `AUTO_APPLY=off` действует и здесь.
 """
 import argparse
@@ -17,7 +19,7 @@ import os
 import re
 
 from pilot.auto_apply_live import PR_FIELDS, command, git, green, view
-from pilot.map_points import in_region, load_regions, missing
+from pilot.map_points import in_region, load_regions, lookup, missing, recheck, rows
 
 FILE = 'work/map_locations.json'
 BRANCH = re.compile(r'pilot/map-points-[0-9a-f]{64}')
@@ -64,11 +66,26 @@ def refusal(before, after, races_text, regions):
     return None
 
 
+def osm_refusal(before, after, races_text, regions, fetch=None):
+    """Перечитать объекты OSM новых точек; None — все подтверждены."""
+    added = {key: value for key, value in after.items() if key not in before}
+    places = {r[0]: (r[9], r[3]) for r in rows(races_text)}
+    try:
+        objects = lookup([point['source'] for point in added.values()], fetch)
+    except (OSError, ValueError) as error:
+        return f'не удалось перепроверить объекты OSM ({str(error)[:120]})'
+    for key, point in added.items():
+        place, code = places[key]
+        if why := recheck(place, code, point, objects.get(point['source']), regions):
+            return f'№{key}: {why}'
+    return None
+
+
 def show(ref, path):
     return git('show', f'{ref}:{path}')
 
 
-def finish(repo, slug, enabled, regions=None):
+def finish(repo, slug, enabled, regions=None, fetch=None):
     if enabled != 'on':
         print('AUTO_APPLY выключен; ориентиры ждут владельца.')
         return
@@ -98,7 +115,8 @@ def finish(repo, slug, enabled, regions=None):
             print(f"Ориентиры: файл точек не читается; ждёт владельца: {pr['url']}")
             continue
         regions = regions if regions is not None else load_regions()
-        why = refusal(before, after, show(main, 'work/races.txt').removeprefix('\ufeff'), regions)
+        races_text = show(main, 'work/races.txt').removeprefix('\ufeff')
+        why = refusal(before, after, races_text, regions) or osm_refusal(before, after, races_text, regions, fetch)
         if why:
             print(f"Ориентиры: {why}; ждёт владельца: {pr['url']}")
             continue
