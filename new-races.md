@@ -1,4 +1,4 @@
-# Найдено, не добавлено: 282
+# Найдено, не добавлено: 289
 
 Ответ в #41: `добавить 4, 7`. Номера постоянные; перед PR карточка проверяется заново.
 
@@ -29,6 +29,13 @@
 | 32 | 2027-07-23 | Golden Ring Ultra Trail 100 2026 · Владимирская область, Суздаль | [источник](https://1begovoy.ru/events/golden-ring-ultra-trail-100-2026-vladimirskaya-oblast-suzdal-2027) | Неоднозначное сопоставление с существующим стартом; автоперенос без первоисточника запрещён |
 | 33 | 2027-07-31 | Забег «Иркутск Динамо трейл» · Иркутск · Иркутская | [источник](https://1begovoy.ru/events/zabeg-irkutsk-dinamo-treil-irkutsk-2027) · [источник](https://probeg.org/event/82260/) | Нет ссылки на знакомую площадку регистрации |
 | 34 | 2027-07-31 | Горный ультрамарафон Alpindustria Elbrus Race · Кабардино-Балкарская Республика, Терскол | [источник](https://1begovoy.ru/events/gornyi-ultramarafon-alpindustria-elbrus-race-kabardino-balkarskaya-respublika-terskol-2027) | Нет ссылки на знакомую площадку регистрации |
+| 35 | 2027-05-22 | ЗаБег.РФ · Барнаул · Барнаул | [источник](https://reg.russiarunning.com/event/ZaBegRF2027) | Автоприменение выключено или партия отложена |
+| 38 | 2027-05-22 | ЗаБег.РФ · Ульяновск · Ульяновск | [источник](https://xn--80acghh.xn--p1ai/) | Автоприменение выключено или партия отложена |
+| 40 | 2027-05-22 | ЗаБег.РФ · Владимир · Владимир | [источник](https://racetime.online/orgevent33/zabegrf2027) | Автоприменение выключено или партия отложена |
+| 41 | 2027-05-22 | ЗаБег.РФ · Ставрополь · Ставрополь | [источник](https://reg.russiarunning.com/event/StavropolskiypolumarafonKAVKAZRUNZABEGRF2027?scrollToTop=1) | Автоприменение выключено или партия отложена |
+| 43 | 2027-05-22 | ЗаБег.РФ · Воронеж · Воронеж | [источник](https://reg.russiarunning.com/event/VoronezhskiypolumarafonZaBegRF2027) | Автоприменение выключено или партия отложена |
+| 55 | 2027-05-22 | ЗаБег.РФ · Кемерово · Кемерово | [источник](https://xn--80acghh.xn--p1ai/) | Автоприменение выключено или партия отложена |
+| 60 | 2027-05-22 | ЗаБег.РФ · Владивосток · Владивосток | [источник](https://xn--80acghh.xn--p1ai/) | Автоприменение выключено или партия отложена |
 | 61 | 2027-01-05 | Крымский Зимний Ультра Трейл · Ходжа Сала | [источник](https://get.run/races/europe/russia/krym/khodzha-sala/krymskiy-zimniy-ultra-treyl/) | Нет ссылки на знакомую площадку регистрации |
 | 62 | 2027-04-11 | Химкинский Лес. “Юбилей” · Химки | [источник](https://get.run/races/europe/russia/moskovskaya/khimki/khimkinskiy-les-yubiley/) | Нет ссылки на знакомую площадку регистрации |
 | 63 | 2027-04-17 | Марафон &quot;Беги&quot; · Челябинск | [источник](https://get.run/races/europe/russia/chelyabinskaya/chelyabinsk/marafon-begi/) | Нет ссылки на знакомую площадку регистрации |
