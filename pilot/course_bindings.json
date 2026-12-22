@@ -1610,7 +1610,11 @@
       "fields": {
         "slot_start|storm2027t20": {"id":5,"catalogue":{"km":20,"name":"Трейл · 20 км","date":"2027-03-06","audience":null}},
         "slot_start|storm2027t12": {"id":6,"catalogue":{"km":12,"name":"Трейл · 12 км","date":"2027-03-06","audience":null}},
-        "slot_start|storm2027500m": {"id":2,"catalogue":{"km":0.5,"name":"Детский · 500 м","date":"2027-03-06","audience":"kids"}}
+        "slot_start|storm2027500m": {"id":2,"catalogue":{"km":0.5,"name":"Детский · 500 м","date":"2027-03-06","audience":"kids"}},
+        "slot_start|storm2027t6": {"id":7,"catalogue":{"km":7,"name":"Трейл · 7 км","date":"2027-03-06","audience":null}},
+        "slot_start|strom2027dt": {"id":4,"catalogue":{"km":7,"name":"Догтрейл · 7 км","date":"2027-03-06","audience":null}},
+        "slot_start|storm2027morj": {"id":1,"catalogue":{"km":1,"name":"Забег моржей · 1 км","date":"2027-03-06","audience":null}},
+        "slot_start|storm20271km": {"id":3,"catalogue":{"km":1,"name":"Детский · 1 км","date":"2027-03-06","audience":"kids"}}
       },
       "inventory": {}
     },

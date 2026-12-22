@@ -37,9 +37,9 @@ def local_day(at):
     return timestamp(at).astimezone(MOSCOW).date()
 
 
-def assessment(expected, facts, manual, today, **identity):
+def assessment(expected, facts, manual, today, kind=None, **identity):
     known = expected is not None
-    confirmed, conflict = confirmations(facts, expected)
+    confirmed, conflict = confirmations(facts, expected, kind)
     manual_on, _ = confirmations(manual, expected)
     return dict(identity, known=known, expected=expected,
                 evidence=[dict(source=f['source'], url=f['url'], last_observed=f['last_observed'],
@@ -100,7 +100,7 @@ def units_for(field, race, facts, manual, today):
                 # placeholder guard may leave it unconfirmed, but never missing.
                 expected = datetime.strptime(f'{day} 00:00', '%Y-%m-%d %H:%M').strftime('%Y-%m-%d %H:%M')
             matching = [f for f in select('slot_start') if type(f.get('slot_id')) is int and f['slot_id']==slot['id']]
-        result.append(assessment(expected, matching, [], today, course_id=slot['id'], km=km))
+        result.append(assessment(expected, matching, [], today, 'slot_start' if field == 'times' else None, course_id=slot['id'], km=km))
     return result
 
 
