@@ -1,6 +1,7 @@
 """Interpret explicit registration controls without guessing platform enum codes."""
 
 from datetime import datetime, timedelta, timezone
+import re
 
 
 def text_status(text):
@@ -15,6 +16,59 @@ def text_status(text):
         'registration opens soon':'planned', 'registration will open soon':'planned',
         'регистрация скоро откроется':'planned',
     }.get(text)
+
+
+_HEAD_WORDS = r'(?:внимание|друзья|увы|к сожалению|уважаемые участники)'
+_CLOSED_SENTENCE = re.compile(
+    rf'(?:{_HEAD_WORDS}[,!:\s-]*)*регистраци[яи]\s+'
+    r'(?:на\s+(?:(?:всё\s+|все\s+|данное\s+|это\s+|наше\s+)?(?:мероприяти[ея]|забег|старт|соревновани[ея])|все\s+дистанции)\s+)?'
+    r'(?:уже\s+|полностью\s+)?(?:закрыта|завершена)'
+    r'(?:\s+на\s+(?:всё|все)\s+(?:мероприяти[ея]|дистанции))?')
+ANNOUNCEMENT_SENTENCES = 3
+CLOSED_PROOF = 'Регистрация закрыта'
+
+
+def description_text(node):
+    """Видимый текст описания, абзацы через перевод строки."""
+    if node is None:
+        return ''
+    parts = []
+    for string in node.find_all(string=True):
+        chain = [string.parent, *string.parent.parents]
+        if any(getattr(p, 'attrs', None) is not None and (
+                p.has_attr('hidden') or p.get('aria-hidden') == 'true'
+                or re.search(r'display\s*:\s*none|visibility\s*:\s*hidden', p.get('style', ''), re.I))
+               for p in chain):
+            continue
+        if string.strip():
+            parts.append(' '.join(string.split()))
+    return '\n'.join(parts)
+
+
+def announced_closed(description):
+    """Организатор прямо пишет в начале описания, что регистрация на всё мероприятие закрыта.
+
+    Только короткое самостоятельное предложение среди первых трёх. Условное и будущее
+    («закрывается при…», «будет закрыта…»), срок, одна дистанция, онлайн-запись и рассказ
+    о прошлом годе не подходят, поэтому и не совпадают с шаблоном целиком.
+    """
+    sentences = [s.strip(' \t«»"“”-–—:;,') for s in re.split(r'[.!?…\n]+', description or '')]
+    sentences = [' '.join(s.casefold().split()) for s in sentences if s.strip()]
+    return any(_CLOSED_SENTENCE.fullmatch(s) for s in sentences[:ANNOUNCEMENT_SENTENCES])
+
+
+def myrace_state(badge_states, description):
+    """Статус MyRace: прямое объявление о закрытии важнее метки «открыта» и кнопки записи.
+
+    Возвращает (состояние, доказательство) или (None, None), если метки нет и объявления нет.
+    Метки «мест нет», «ещё не открыта» и противоречивые метки объявлением не перебиваются.
+    """
+    states = set(badge_states) - {None}
+    if len(states) <= 1 and states <= {'open', 'closed'} and announced_closed(description):
+        return 'closed', CLOSED_PROOF
+    if len(states) == 1:
+        return next(iter(states)), None
+    return None, None
 
 
 def window(opens, closes, now):

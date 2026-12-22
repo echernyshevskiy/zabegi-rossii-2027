@@ -137,12 +137,14 @@ def parse_myrace(data,baseline,*,event,today=None):
     observations+=matrix(page,baseline)
     fields=price_fields(observations,baseline,proof='Именная активность и её опубликованный взнос MyRace')
     states={text_status(text(n)) for n in page.select('a.push-right,span.push-right,.event-header .badge,.event-status')} - {None}
-    if len(states)==1:
+    from pilot.registration_status import myrace_state,description_text
+    state,announced=myrace_state(states,description_text(page.select_one('.event-about')))
+    if state:
         from pilot.check_sources import MOSCOW,unavailable_field
-        today=today or datetime.now(MOSCOW).date();state=states.pop()
+        today=today or datetime.now(MOSCOW).date()
         if today.isoformat()>dates[1]:state='closed'
         if state=='open' and baseline.get('deadline') and today.isoformat()>baseline['deadline']:fields.append(unavailable_field('registration','Открытая регистрация противоречит опубликованному сроку календаря'))
-        else:fields.append(dict(make_field('registration',state,baseline.get('state'),'Явный статус MyRace'),explicit=True))
+        else:fields.append(dict(make_field('registration',state,baseline.get('state'),announced or 'Явный статус MyRace'),explicit=True))
     return fields
 
 def parse_rr_api(data,baseline,*,event,companion,now=None):
