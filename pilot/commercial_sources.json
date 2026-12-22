@@ -2068,6 +2068,27 @@
         }
       }
     },
+    "275": {
+      "provider": "limetime",
+      "url": "https://racetime.online/Kaluga_beg/losi2027",
+      "title": "ЛОСЬ. ТРЕЙЛ 2027",
+      "aliases": {
+        "7К": 7.0,
+        "15K": 15.0
+      },
+      "bindings": {
+        "7К": {
+          "id": 2,
+          "km": 7.0,
+          "name": "7К"
+        },
+        "15K": {
+          "id": 1,
+          "km": 15.0,
+          "name": "15K"
+        }
+      }
+    },
     "150": {
       "provider": "ironstar_multi",
       "url": "https://iron-star.com/event/rosa-run-2027",

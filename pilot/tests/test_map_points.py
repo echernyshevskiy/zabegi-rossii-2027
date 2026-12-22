@@ -153,6 +153,28 @@ class LandmarkRulesTests(unittest.TestCase):
         self.assertIsNone(locate('Татарово', 'VLA', REGIONS, fetch))
 
 
+    def test_crimea_is_searched_without_the_country_limit_but_stays_inside_its_outline(self):
+        """22.12.2026: в OSM Крым под кодом страны ua, а в Natural Earth его нет среди российских регионов."""
+        urls = []
+
+        def fetch(url):
+            urls.append(url)
+            return [hit(44.9521, 34.1025, 'relation', 3030295, 'Симферополь, Республика Крым')]
+        point = locate('Симферополь', 'CR', REGIONS, fetch)
+        self.assertEqual(point, dict(lat=44.9521, lon=34.1025, precision='area', auto=True,
+                                     source='https://www.openstreetmap.org/relation/3030295'))
+        self.assertNotIn('countrycodes', parse_qs(urlsplit(urls[0]).query))
+        urls.clear()
+        locate('Москва', 'MOS', REGIONS, lambda url: urls.append(url) or [])
+        self.assertEqual(parse_qs(urlsplit(urls[0]).query)['countrycodes'], ['ru'])
+        # Контур по-прежнему проверяется: одноимённый объект вне Крыма не принимается.
+        far = hit(55.7, 37.6, 'relation', 5, 'Симферополь, Москва')
+        self.assertIsNone(locate('Симферополь', 'CR', REGIONS, lambda url: [far]))
+        for lat, lon in ((44.9521, 34.1025), (44.5121, 33.5990), (44.4988, 34.1689)):
+            self.assertTrue(in_region(lon, lat, 'CR', REGIONS))
+        self.assertFalse(in_region(30.0, 50.0, 'CR', REGIONS))
+        self.assertEqual([r[0] for r in missing('1|03-21||CR|||U|C|Полумарафон|Симферополь|||||\n', {}, REGIONS)], ['1'])
+
 
 if __name__ == '__main__':
     unittest.main()

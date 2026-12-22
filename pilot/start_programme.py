@@ -20,7 +20,7 @@ PREFIX = 'programme-start-'
 # Сайты, где формат программы проверен на живых страницах. Страница берётся из ссылок карточки.
 HOSTS = frozenset({'krasmarafon.ru', 'racetime.online', 'reg.place', 'myrace.info', 'auroratrail.run',
                    'sib-events.ru', 'k-run.ru', 'turgoyak-sport.ru', 'taigatrail.run', 'startrail.ru',
-                   'winerunning.ru'})
+                   'winerunning.ru', 'toplist.run'})
 MONTHS = ('января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября',
           'ноября', 'декабря')
 ENGLISH = ('january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october',
@@ -58,6 +58,9 @@ LETTER = re.compile(r'\bдистанци\w*\s+(?:на\s+)?«?(XS|XL|S|M|L)(?![\w
 CUTOFF = re.compile(r'[,;.]\s*(?:контрольное\s+время|лимит).*$', re.I)
 START_AT = re.compile(rf'\bстарт[^;]{{0,80}}?(?:\bв\s+|[—–]\s*в?\s*){CLOCK}', re.I)
 MILE = re.compile(r'\b(?:1\s+)?мил[яи]\b', re.I)
+# Racetime (22.12.2026): под заголовком «Дистанции» — список «3,2 км, 6,4 км, 9,6 км.», сразу за ним — «старт 10:00».
+LIST_ROW = re.compile(r'(?:\d{1,3}(?:[.,]\d+)?\s*км\s*(?:,|;|и)?\s*)+\.?', re.I)
+BARE_START = re.compile(rf'старт\s+{CLOCK}\.?', re.I)
 
 
 def lines(data):
@@ -148,7 +151,7 @@ def same_length(named, km):
     return any(named == short and low <= km <= high for short, low, high in ((21, 21, 21.11), (42, 42, 42.2)))
 
 
-def read(data, race):
+def read(data, race, bare_start=False):
     """{номер дистанции: ('2027-ММ-ДД ЧЧ:ММ', строка программы)} для взрослых личных дистанций."""
     dates = race['dates']
     title, rows = lines(data)
@@ -160,7 +163,19 @@ def read(data, race):
     current, section, common = dates[0] if single else None, [], []
     found, against = {}, {}
     previous = ''
+    listed = []
     for row in rows:
+        # Список дистанций сразу под заголовком «Дистанции» и «старт ЧЧ:ММ» следующей строкой — старт этого списка.
+        if LIST_ROW.fullmatch(row) and SECTION.match(previous) and not LEADING.match(row):
+            listed, previous = lengths(row), row
+            continue
+        if listed and (bare := BARE_START.fullmatch(row)) and current and dates[0] <= current <= dates[1]:
+            if (time := f'{int(bare[1]):02d}:{bare[2]}') != '00:00':
+                for slot in named_slots('', listed, slots):
+                    found.setdefault(slot['id'], {}).setdefault(f'{current} {time}', row)
+            listed, previous = [], row
+            continue
+        listed = []
         if (day := header_day(row)) is not None:
             current, section = day, []
             previous = row
@@ -198,6 +213,10 @@ def read(data, race):
         if COMMON.search(row) and not lengths(rest):
             common.append((value, row))
             continue
+        # TopList (решение владельца 22.12.2026, №114): одна строка «10:00 старт» в программе одного дня — общий старт.
+        if bare_start and single and not lengths(rest) and re.fullmatch(r'старт(?:\s+забега)?', rest.strip(' .:-–—'), re.I):
+            common.append((value, row))
+            continue
         for slot in named_slots(rest, section, slots):
             found.setdefault(slot['id'], {}).setdefault(value, row)
     if common:
@@ -225,9 +244,9 @@ def waiting(race):
             and s.get('audience', 'adult') == 'adult' and not is_relay_course(s)]
 
 
-def parse(data, baseline):
+def parse(data, baseline, bare_start=False):
     from pilot.check_sources import make_field
-    values = read(data, baseline)
+    values = read(data, baseline, bare_start)
     fields = []
     for slot in waiting(baseline):
         if slot['id'] not in values:
@@ -261,5 +280,6 @@ def definitions(baselines):
             continue
         for number, url in enumerate(pages(race), 1):
             # Без обязательных полей: молчащая страница не считается сбоем и не заменяет другие источники.
-            result.append(Source(f"{PREFIX}{race['id']}-{number}", name, url, 'text/html', partial(parse), ()))
+            result.append(Source(f"{PREFIX}{race['id']}-{number}", name, url, 'text/html',
+                                  partial(parse, bare_start=urlsplit(url).hostname == 'toplist.run'), ()))
     return result

@@ -21,12 +21,17 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 WORK = Path('work')
+CRIMEA = Path(__file__).with_name('crimea_regions.json')
 SEARCH = 'https://nominatim.openstreetmap.org/search?'
 USER_AGENT = 'zabegi-calendar-map-points/1.0'
 LIMIT = 60
 TOLERANCE_KM = 30
 # Федеральная территория отделена от края позже, чем нарисованы контуры Natural Earth.
 REGION_ALIASES = {'SIR': 'KDA'}
+# Крым и Севастополь (код календаря CR): в Natural Earth это не российские регионы, а в OSM адрес
+# Крыма стоит под кодом страны ua. Для них ограничение страны в поиске снимается, а точка по-прежнему
+# обязана лежать в контуре региона (`in_region`, контур — pilot/crimea_regions.json).
+NO_COUNTRY_LIMIT = frozenset({'CR'})
 
 
 def rows(text):
@@ -60,9 +65,11 @@ def queries(place, region_name=''):
     return list(dict.fromkeys(result))
 
 
-def search(query, fetch=None):
-    url = SEARCH + urlencode({'q': query, 'format': 'jsonv2', 'countrycodes': 'ru', 'limit': 3,
-                              'accept-language': 'ru'})
+def search(query, fetch=None, *, countries='ru'):
+    params = {'q': query, 'format': 'jsonv2', 'limit': 3, 'accept-language': 'ru'}
+    if countries:
+        params['countrycodes'] = countries
+    url = SEARCH + urlencode(params)
     if fetch:
         return fetch(url)
     time.sleep(1.1)  # правило Nominatim: не больше одного запроса в секунду
@@ -91,6 +98,8 @@ def load_regions(path=WORK / 'natural-earth-admin1.geojson'):
         polygons = geometry['coordinates'] if geometry['type'] == 'MultiPolygon' else [geometry['coordinates']]
         regions.setdefault(code, []).extend(polygon[0] for polygon in polygons)
         NAMES.setdefault(code, p.get('name_ru') or '')
+    regions.setdefault('CR', []).extend(json.loads(CRIMEA.read_text(encoding='utf-8'))['rings'])
+    NAMES.setdefault('CR', 'Крым')
     return regions
 
 
@@ -211,7 +220,7 @@ def locate(place, code, regions, fetch=None, budget=None):
             if budget[0] <= 0:
                 return None
             budget[0] -= 1
-        found = candidates(query, search(query, fetch), code, regions)
+        found = candidates(query, search(query, fetch, countries=None if code in NO_COUNTRY_LIMIT else 'ru'), code, regions)
         if not found:
             continue
         if spread_km(found) > AMBIGUOUS_KM:
