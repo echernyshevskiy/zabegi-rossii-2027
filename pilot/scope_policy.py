@@ -108,7 +108,17 @@ def entry_out_of_scope(item, baselines):
     if race is None:
         return False
     slots = {s.get('id'): s for s in race.get('slots', [])}
-    ids = {o.get('slot_id') for o in item.get('observations', []) if o.get('decision') != 'ignored'}
+    from pilot.course_identity import bindings
+    ids = set()
+    for o in item.get('observations', []):
+        if o.get('decision') == 'ignored':
+            continue
+        if o.get('slot_id') is None and o.get('source_code'):
+            # Чтение без номера, но с кодом, который человек уже привязал к дистанции (course_bindings.json).
+            rule = bindings().get(o['source'], {}).get('fields', {}).get(f"{field}|{o['source_code']}")
+            ids.add(rule['id'] if rule and bindings()[o['source']].get('race_id') == race.get('id') else None)
+        else:
+            ids.add(o.get('slot_id'))
     ids.discard(None)
     proof = (item.get('proposal_evidence') or {}).get('slot_id')
     if proof is not None:

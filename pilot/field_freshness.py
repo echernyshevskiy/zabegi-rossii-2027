@@ -179,11 +179,35 @@ def update_freshness(report, baselines, previous, revisions):
     return {'version': 1, 'policy_version':2, 'fields': entries, 'history': history}
 
 
-def confirmations(entries, expected):
+def service_row(row):
+    """Чтение времени старта, похожее на общее время площадки из service_times.
+
+    В журнале нет кода дистанции, поэтому сверяется только значение: лишнее исключение лишь убирает чтение
+    из расчёта допуска. Служебное время не должно участвовать в выборе самого раннего."""
+    from pilot.check_sources import SOURCE_REGISTRY
+    rule = SOURCE_REGISTRY['service_times'].get(str(row.get('race_id')), {})
+    return (not row['source'].startswith('regulation-') and row['last_observed']['value'] in rule.get('values', ()))
+
+
+def confirmations(entries, expected, kind=None):
     if not entries or expected is None:
         return (None, False)
     rank = max(row['rank'] for row in entries)
     strongest = [row for row in entries if row['rank'] == rank]
+    if kind == 'slot_start':
+        # Расхождение времени старта до 30 минут в один день — не расхождение (решение владельца 22.12.2026).
+        # В расчёт идут только свежие чтения: журнал хранит и давние, например служебное время площадки
+        # до того, как оно было признано служебным. Если свежие чтения не спорят друг с другом и с
+        # календарём, остаётся прежний разбор.
+        from pilot import start_tolerance
+        newest = max(timestamp(row['last_observed']['at']) for row in entries)
+        live = [row for row in entries if (newest - timestamp(row['last_observed']['at'])).days <= STALE_AFTER_DAYS
+                and not service_row(row)]
+        seen = [row['last_observed']['value'] for row in live]
+        if len({*seen, expected}) > 1 and start_tolerance.earliest([*seen, expected]) is not None:
+            stamps = [timestamp(saved['at']).astimezone(MOSCOW).date() for row in live
+                      if (saved := row['last_confirmed']) and saved['value'] == expected]
+            return (max(stamps, default=None), False)
     conflict = any(row['last_observed']['value'] != expected for row in strongest)
     stamps = [timestamp(saved['at']).astimezone(MOSCOW).date() for row in strongest
               if (saved := row['last_confirmed']) and saved['value'] == expected]
@@ -216,7 +240,7 @@ def race_cells(race, facts, today):
     for slot in race['slots']:
         sid=slot['id'];day=slot.get('date',race['dates'][0])
         if slot.get('time'):
-            starts.append(confirmations([f for f in by_kind['slot_start'] if f.get('slot_id')==sid],f"{day} {slot['time']}"))
+            starts.append(confirmations([f for f in by_kind['slot_start'] if f.get('slot_id')==sid],f"{day} {slot['time']}",'slot_start'))
         if 'price' in slot:
             prices.append(confirmations([f for f in by_kind['price_rub'] if f.get('slot_id')==sid],slot['price']))
     full_list = confirmations(by_kind['distances_km'], race.get('distances') or None)

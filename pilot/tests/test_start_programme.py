@@ -169,10 +169,20 @@ class WholeWay(unittest.TestCase):
         report = self.report(page('10:30 Старт на 10 км'))
         other = deepcopy(report['sources'][0])
         other.update(source=f'programme-start-{RID}-2', url='https://reg.place/events/proverka')
-        other['fields'][0]['observed'] = '2027-05-01 11:00'
+        other['fields'][0]['observed'] = '2027-05-01 11:31'  # больше 30 минут: допуск 22.12.2026 не действует
         report['sources'].append(other)
         result = p.classify(p.normalize(report, self.base, {})[0], day=report['day'], auto_apply='on')
         self.assertEqual((result['automatic'], result['owner']), ([], []))
+
+    def test_sources_within_30_minutes_give_the_earlier_time(self):
+        report = self.report(page('10:30 Старт на 10 км'))
+        other = deepcopy(report['sources'][0])
+        other.update(source=f'programme-start-{RID}-2', url='https://reg.place/events/proverka')
+        other['fields'][0]['observed'] = '2027-05-01 11:00'
+        report['sources'].append(other)
+        result = p.classify(p.normalize(report, self.base, {})[0], day=report['day'], auto_apply='on')
+        self.assertEqual([c['new'] for c in result['automatic']], ['2027-05-01 10:30'])
+        self.assertEqual(result['owner'], [])
 
 
 if __name__ == '__main__':

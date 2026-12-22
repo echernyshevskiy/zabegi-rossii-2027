@@ -116,6 +116,12 @@ def service_time_reason(field, source, race_id, verified_documents):
             and ('slots' not in rule or slot_code(field) in rule['slots'])
             and ('document' not in rule or race_id in verified_documents)):
         return rule['reason']
+    if (field['field'] == 'slot_start' and source.startswith('programme-') and 'slots' in rule
+            and field['observed'] in rule.get('values', ()) and slot_code(field) in rule['slots']
+            and ('document' not in rule or race_id in verified_documents)):
+        # Запись редактора о конкретной дистанции действует и для программы организатора: автоприменение
+        # уже считает такое время служебным (autopilot.normalize), очередь не должна спорить с ним (22.12.2026).
+        return rule['reason']
     return None
 
 
@@ -406,6 +412,32 @@ def consolidate_course_inventory_questions(entries, fresh, decisions, day):
                                       resolved_by=canonical, duplicate_of=canonical)
 
 
+TOLERANCE_RESOLVED_BY = 'start-tolerance-2026-12-22'
+
+
+def start_tolerance_note(item):
+    """Вопрос о времени старта не нужен: источники и календарь расходятся не больше чем на 30 минут.
+
+    Нужна однозначная привязка каждого прочитанного времени; служебное время площадки (`ignored`) в
+    расчёт не входит. Описание выбора возвращается для журнала, либо None, когда допуск не применим."""
+    from pilot import start_tolerance
+    if item['category'] != 'change' or item['field'] != 'slot_start' or start_tolerance.moment(item['current']) is None:
+        return None
+    live = [e for e in item['observations'] if e.get('decision') != 'ignored']
+    if (not live or any(e.get('decision') not in ('unchanged', 'candidate', 'observed_only') or e.get('identity_error')
+                        or e.get('slot_id') is None or start_tolerance.moment(e['value']) is None for e in live)
+            or len({e['slot_id'] for e in live}) != 1):
+        return None
+    values = [e['value'] for e in live]
+    chosen = start_tolerance.earliest(values)
+    if (chosen is None or not start_tolerance.within_tolerance([item['current'], chosen])
+            or len({*values, item['current']}) == 1):  # согласие источников — не расхождение, отмечать нечего
+        return None
+    return dict(rule=start_tolerance.RULE, chosen=chosen, current=item['current'],
+                reason=start_tolerance.explain(values + [item['current']], min([chosen, item['current']], key=start_tolerance.moment)),
+                considered=sorted({(e['source'], e['value']) for e in live}))
+
+
 def decide_entry(key, item, old, decisions):
     observations = item['observations']
     highest = max(evidence['rank'] for evidence in observations)
@@ -437,6 +469,9 @@ def decide_entry(key, item, old, decisions):
     if provenance:revision_data.append(provenance)
     revision=fingerprint(revision_data)
     stamp = max(evidence['checked_at'] for evidence in observations)
+    tolerance = start_tolerance_note(item) if key not in decisions else None  # решение редактора главнее
+    if tolerance:
+        relevant = False
     state = 'pending' if relevant else 'resolved'
     confirmed_current = any(evidence['value'] == item['current'] for evidence in concrete)
     disagreeing_secondary = any(evidence['rank'] < highest and evidence['value'] != item['current']
@@ -455,6 +490,8 @@ def decide_entry(key, item, old, decisions):
                 proposal_evidence=next((evidence for evidence in concrete if evidence['value'] == selected), None),
                 decision_note=decision.get('note', '') if decision.get('revision') == revision else '',
                 decision_url=decision.get('url', '') if decision.get('revision') == revision else '')
+    if tolerance:
+        item.update(resolved_by=TOLERANCE_RESOLVED_BY, tolerance=tolerance)
     return item
 
 
@@ -613,6 +650,24 @@ def update_queue(report, baselines, previous, decisions):
                                 decision_note=decision.get('note', ''), decision_url=decision.get('url', ''))
             if outcome == 'approve':
                 entries[key].update(proposed=selected, proposal_evidence=matching[0])
+    # Вопрос, записанный по коду программы до того, как её чтение привязали к дистанции, закрывается:
+    # то же чтение теперь идёт по постоянному номеру (course-N), там и сверяется.
+    bound_codes = defaultdict(set)
+    for item in groups.values():
+        for proof in item['observations']:
+            if proof.get('source_code') and proof.get('slot_id') is not None:
+                bound_codes[proof['source'], proof['source_code']].add(proof['slot_id'])
+    for target, item in list(entries.items()):
+        if target in fresh or target in decisions or item['field'] != 'slot_start' or item['status'] != 'pending':
+            continue
+        live = [o for o in item.get('observations', []) if o.get('decision') != 'ignored']
+        if not live or any(o.get('slot_id') is not None or not o.get('source_code') for o in live):
+            continue  # речь только о вопросах по коду, где ни одно чтение не было привязано к дистанции
+        ids = [bound_codes.get((o['source'], o['source_code']), set()) for o in live]
+        if all(len(found) == 1 for found in ids) and len({next(iter(found)) for found in ids}) == 1:
+            sid = next(iter(ids[0]))
+            entries[target] = dict(item, status='resolved', identity_migration=True,
+                                   resolved_by=f"{item['race_id']}:slot_start:course-{sid}")
     observed_ids={}
     for target in fresh:
         for proof in entries[target].get('observations',[]):

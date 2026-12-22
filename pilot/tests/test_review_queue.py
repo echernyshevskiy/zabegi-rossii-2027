@@ -50,14 +50,16 @@ class ReviewQueueChecks(unittest.TestCase):
         # clause has no clock and cannot be bound to a permanent course ID.
         source=self.sources['programme-8'];race=self.baselines[source.race]
         missing=dict(make_field('slot_start',None,None,'Время не опубликовано','Детский · 1 км'),
-                     slot_code='storm20271km',slot_km=1,slot_relay=False,slot_audience='kids')
+                     slot_code='storm2027unbound',slot_km=1,slot_relay=False,slot_audience='kids')  # код без привязки: у storm20271km она есть с 22.12.2026
         slot=race['slots'][0];old=race['dates'][0]+' '+slot.get('time','10:00')
-        valid=dict(make_field('slot_start',race['dates'][0]+' 10:05',old,'Явное время','contract'),
+        from datetime import datetime,timedelta  # сдвиг больше 30 минут: меньшее расхождение с 22.12.2026 не вопрос
+        later=(datetime.strptime(old,'%Y-%m-%d %H:%M')+timedelta(minutes=45)).strftime('%Y-%m-%d %H:%M')
+        valid=dict(make_field('slot_start',later,old,'Явное время','contract'),
                    slot_id=slot['id'],slot_km=slot['km'])
         result=self.source(source.key,missing,valid)
         from pilot.review_queue import field_observations
         observations=dict(field_observations(dict(sources=[result]),self.baselines,self.sources,set()))
-        absent=next(item for key,item in observations.items() if key.endswith(':storm20271km'))
+        absent=next(item for key,item in observations.items() if key.endswith(':storm2027unbound'))
         self.assertIsNone(absent['observations'][0]['value'])
         self.assertEqual(absent['observations'][0]['decision'],'review')
         self.assertIsNotNone(absent['observations'][0]['identity_error'])
@@ -252,7 +254,8 @@ class ReviewQueueChecks(unittest.TestCase):
         previous, _ = self.update(self.source(source, old_lineup))
         observed = 'Слоты календаря найдены на площадке'
         lineup = make_field('lineup', observed, observed, observed)
-        start = dict(make_field('slot_start', '2027-01-07 09:20', '2027-01-07 09:00', 'timing', 'Эстафета'),
+        # 40 минут: расхождение до 30 минут с 22.12.2026 не вопрос (pilot/start_tolerance.py), а тест про эстафету
+        start = dict(make_field('slot_start', '2027-01-07 09:40', '2027-01-07 09:00', 'timing', 'Эстафета'),
                      slot_km=12,slot_id=2, slot_code='relay12', slot_relay=True)
         report = self.source(source, lineup, start, checked='2026-12-05T08:00:00Z')
         updated, _ = self.update(report, previous=previous)
@@ -262,4 +265,4 @@ class ReviewQueueChecks(unittest.TestCase):
         race = self.baselines['Зимний забег DAGRUN']
         detail = {'slots': deepcopy(race['slots'])}
         self.assertTrue(apply_field(proposed, [], detail, race))
-        self.assertEqual([slot['time'] for slot in detail['slots'] if slot['km'] == 12], ['09:00', '09:20'])
+        self.assertEqual([slot['time'] for slot in detail['slots'] if slot['km'] == 12], ['09:00', '09:40'])

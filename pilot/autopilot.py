@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 
 from pilot.ascent import MAX_ASCENT
 from pilot.auto_apply import digest, identity, value_key, rollback_blocks, trusted_url, moscow_day
+from pilot import start_tolerance
 
 MAX_RUN=60
 MAX_RACE=15
@@ -69,18 +70,40 @@ def choice_value(value, field):
     return value
 
 
+def tolerant_start(peers, field):
+    """Время старта: расхождение до 30 минут в один день — берём самое раннее (решение владельца 22.12.2026).
+
+    Служебное время площадки сюда не доходит: best_evidence его уже отбросил. Возвращает пары того же
+    ранга с самым ранним временем и описание выбора либо None, когда допуск не применим."""
+    if field != 'slot_start':
+        return None
+    values = [e['value'] for e in peers]
+    chosen = start_tolerance.earliest(values)
+    if chosen is None:
+        return None
+    return [e for e in peers if e['value'] == chosen], dict(
+        rule=start_tolerance.RULE, chosen=chosen, reason=start_tolerance.explain(values, chosen),
+        considered=sorted(({'source': e['source'], 'url': e['url'], 'value': e['value']} for e in peers),
+                          key=lambda row: (row['value'], row['source'], row['url'])))
+
+
 def choose(evidence, *, field=None):
     peers = best_evidence(evidence)
     if not peers:
         return None, False
+    note = None
     if len({digest(choice_value(e['value'], field)) for e in peers}) > 1:
-        return None, True
+        tolerated = tolerant_start(peers, field)
+        if tolerated is None:
+            return None, True
+        peers, note = tolerated
     # Prefer explicit evidence, then choose a stable source and proof independently of transport order.
-    return max(peers, key=lambda e: (
+    proof = max(peers, key=lambda e: (
         bool(e.get('explicit')), e['source'], e['url'],
         digest({k: v for k, v in e.items() if k != 'checked_at'}),
         at(e['checked_at']),
-    )), False
+    ))
+    return (dict(proof, tolerance=note) if note else proof), False
 
 
 def describe_conflict(peers):
@@ -96,8 +119,18 @@ def bind(field,race,result):
     return stable_slot(result,field,race)
 
 
+def unread_sources(report,races,registry):
+    """Источники первого и второго ранга, которые в этом прогоне не прочитались, по названию старта."""
+    unread=defaultdict(set)
+    for result in report.get('sources',[]):
+        if result.get('race') in races and 'error' in result and source_rank(result['source'],result['url'],registry) in (1,2):
+            unread[result['race']].add(result['source'])
+    return unread
+
+
 def normalize(report,races,registry,documents=None,*,include_confirmed=False):
     groups={};inventory=[]
+    unread=unread_sources(report,races,registry)
     for result in [*report.get('sources',[]),*report.get('document_schedules',[]),*report.get('document_facts',[])]:
         race=races.get(result.get('race'))
         if not race:continue
@@ -151,6 +184,7 @@ def normalize(report,races,registry,documents=None,*,include_confirmed=False):
                 subject=f.get('subject','event'),old=old,evidence=[]))
             if adult_courses(race):group['race_courses']=adult_courses(race)
             if field=='slot_start' and slot:group['slot_day']=slot.get('date',race['dates'][0])
+            if field=='slot_start' and unread.get(result['race']):group['unread_sources']=sorted(unread[result['race']])
             group['evidence'].append(proof)
             from pilot.scope_policy import PRICE_LADDER_FIELDS
             if 'tariff_schedule' not in PRICE_LADDER_FIELDS and field=='price_rub' and sid is not None and rank in (1,2) and (f.get('valid_from') or f.get('valid_through')):
@@ -262,6 +296,10 @@ def reason(change,*,day,blocked):
             # День дистанции входит в её привязку (course_bindings): перенос на другой день программы
             # меняет, какую дистанцию узнаёт сборщик, поэтому только через проверку (15.12.2026, Пермь).
             if change.get('slot_day') and stamp.date().isoformat()!=change['slot_day']:return 'Смена дня дистанции — через проверку'
+            # Нет качания: время, на котором держалось более раннее значение, не поднимается до позднего,
+            # пока источник этого значения не прочитан (решение владельца 22.12.2026).
+            if change.get('unread_sources') and start_tolerance.later_within(change['old'],new):
+                return 'Источник с более ранним временем не прочитан: опубликованное время не поднимается'
         except (ValueError,TypeError):return 'Неверное время'
     if field=='date_range':
         try:
