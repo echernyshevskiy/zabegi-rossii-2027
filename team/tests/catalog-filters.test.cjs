@@ -145,3 +145,17 @@ test('organizer list: not a native select, stays open until a row is chosen, no 
   assert.deepEqual(calls,['change:brand','open:false','focus']);
   assert.match(template,/if \(!matchMedia\('\(pointer: coarse\)'\)\.matches\) get\('organizer-search'\)\.focus/);
 });
+
+test('team filters: «Хотят» includes bought slots, «Бегут» only bought slots', () => {
+  const context = vm.createContext({});
+  vm.runInContext(`const quickFilters=new Set();
+    const teamActivity={like:{want:2,run:0},slot:{want:0,run:1},both:{want:1,run:3},none:{want:0,run:0}};
+    const stableKey=race=>race,legacyRaceKey=race=>race;
+  ` + source.slice(source.indexOf('function matchesTeamFilters('), source.indexOf('function teamLabel(')), context);
+  const shown = (...filters) => vm.runInContext(`quickFilters.clear();${JSON.stringify(filters)}.forEach(f=>quickFilters.add(f));
+    ['like','slot','both','none','unknown'].filter(matchesTeamFilters).join()`, context);
+  assert.equal(shown(), 'like,slot,both,none,unknown');
+  assert.equal(shown('teamWant'), 'like,slot,both');
+  assert.equal(shown('teamRun'), 'slot,both');
+  assert.equal(shown('teamWant', 'teamRun'), 'slot,both');
+});
