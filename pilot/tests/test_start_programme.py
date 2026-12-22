@@ -107,6 +107,24 @@ class Recognition(unittest.TestCase):
         self.assertEqual(times('<h2>Старт</h2>', 'Все дистанции — в 23:30.',
                                'Основной старт на 5 и 10 км — в 21:00 с площади.'), {3: '2027-05-01 23:30'})
 
+    def test_racetime_start_line_under_the_distance_list(self):
+        """Racetime (22.12.2026, №172): «Дистанции» → список км → «старт 10:00» — старт перечисленных дистанций."""
+        fixture = Path(__file__).parent / 'fixtures/start_programme_racetime_172.html'
+        base = dict(race(slot(2, 6.4), slot(3, 9.6), dates=('2027-01-07', '2027-01-07')))
+        self.assertEqual({sid: value for sid, (value, _) in read(fixture.read_bytes(), base).items()},
+                         {2: '2027-01-07 10:00', 3: '2027-01-07 10:00'})
+        one_day = race(slot(1, 5), slot(2, 10))
+        listed = ('<h2>Дистанции</h2>', '<p>5 км, 10 км.</p>', '<p>старт 10:00</p>')
+        self.assertEqual(times(*listed, base=one_day), {1: '2027-05-01 10:00', 2: '2027-05-01 10:00'})
+        # Список без заголовка «Дистанции», другая строка между списком и стартом, лишняя дистанция: ничего не угадываем.
+        self.assertEqual(times('<p>5 км, 10 км.</p>', '<p>старт 10:00</p>', base=one_day), {})
+        self.assertEqual(times('<h2>Дистанции</h2>', '<p>5 км, 10 км.</p>', '<p>Парк</p>', '<p>старт 10:00</p>',
+                               base=one_day), {})
+        self.assertEqual(times(*listed, base=race(slot(1, 5))), {1: '2027-05-01 10:00'})
+        self.assertEqual(times('<h2>Дистанции</h2>', '<p>5 км, 10 км.</p>', '<p>старт 10:00</p>', '<p>старт 11:00</p>',
+                               base=one_day), {1: '2027-05-01 10:00', 2: '2027-05-01 10:00'})
+        self.assertEqual(times('<h2>Дистанции</h2>', '<p>5 км, 10 км.</p>', '<p>старт 00:00</p>', base=one_day), {})
+
     def test_equal_lengths_are_not_guessed(self):
         base = race(slot(1, 10, name='Асфальт'), slot(2, 10, name='Трейл'))
         self.assertEqual(times('09:00 Старт на 10 км', base=base), {})

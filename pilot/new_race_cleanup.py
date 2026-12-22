@@ -71,6 +71,8 @@ def place_name(place):
     text = re.sub('[\u200b-\u200d\u2060\ufeff]', '', str(place or ''))  # невидимые символы площадки
     text = ' '.join(text.replace('_', ',').split())
     text = re.sub(r'"([^"]+)"', r'«\1»', text).replace(' - ', ' — ')
+    # «Солонешенский районе с. Солонешное» (22.12.2026): район и село, слипшиеся без запятой, и лишнее «е».
+    text = re.sub(r'(?i)\b(район)е?\s+(?=(?:с|д|п|х|ст)\.\s*[^\W\d_])', r'\1, ', text)
     regions = {_fold(n) for names in _place_rules()['regions'].values() for n in names}
     if ' · ' in text and any(r.startswith(_fold(text.rsplit(' · ', 1)[1])) for r in regions):
         text = text.rsplit(' · ', 1)[0]  # «Ростов-на-Дону · Ростовская»

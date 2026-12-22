@@ -35,6 +35,19 @@ class Refusal(unittest.TestCase):
     def test_new_landmark_inside_the_region_is_accepted(self):
         self.assertIsNone(self.check(after()))
 
+    def test_crimea_point_is_read_the_same_way_as_in_the_search(self):
+        """22.12.2026: Крым есть в контурах `load_regions`, поэтому автослияние понимает его точки так же, как поиск."""
+        rows = ROWS + '\n5|03-21||CR|||U|C|Симферопольский полумарафон|Симферополь|Орг||||'
+        point = dict(POINT, lat=44.952146, lon=34.102486, source='https://www.openstreetmap.org/relation/3030295')
+        self.assertIsNone(self.check({**BEFORE, '5': point}, rows=rows))
+        self.assertEqual(self.check({**BEFORE, '5': dict(point, lat=55.75, lon=37.62)}, rows=rows),
+                         '№5: точка вне региона старта')
+        city = dict(osm_type='relation', osm_id=3030295, lat='44.952146', lon='34.102486', category='place',
+                    type='city', addresstype='city', name='Симферополь',
+                    display_name='Симферополь, городской округ Симферополь, Республика Крым')
+        self.assertIsNone(m.osm_refusal(BEFORE, {**BEFORE, '5': point}, rows, REGIONS,
+                                        fetch=lambda url: [city]))
+
     def test_everything_else_waits_for_the_owner(self):
         cases = {
             'прежняя точка изменена': {**after(), '3': dict(BEFORE['3'], lat=55.8)},

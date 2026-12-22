@@ -58,6 +58,9 @@ LETTER = re.compile(r'\bдистанци\w*\s+(?:на\s+)?«?(XS|XL|S|M|L)(?![\w
 CUTOFF = re.compile(r'[,;.]\s*(?:контрольное\s+время|лимит).*$', re.I)
 START_AT = re.compile(rf'\bстарт[^;]{{0,80}}?(?:\bв\s+|[—–]\s*в?\s*){CLOCK}', re.I)
 MILE = re.compile(r'\b(?:1\s+)?мил[яи]\b', re.I)
+# Racetime (22.12.2026): под заголовком «Дистанции» — список «3,2 км, 6,4 км, 9,6 км.», сразу за ним — «старт 10:00».
+LIST_ROW = re.compile(r'(?:\d{1,3}(?:[.,]\d+)?\s*км\s*(?:,|;|и)?\s*)+\.?', re.I)
+BARE_START = re.compile(rf'старт\s+{CLOCK}\.?', re.I)
 
 
 def lines(data):
@@ -160,7 +163,19 @@ def read(data, race):
     current, section, common = dates[0] if single else None, [], []
     found, against = {}, {}
     previous = ''
+    listed = []
     for row in rows:
+        # Список дистанций сразу под заголовком «Дистанции» и «старт ЧЧ:ММ» следующей строкой — старт этого списка.
+        if LIST_ROW.fullmatch(row) and SECTION.match(previous) and not LEADING.match(row):
+            listed, previous = lengths(row), row
+            continue
+        if listed and (bare := BARE_START.fullmatch(row)) and current and dates[0] <= current <= dates[1]:
+            if (time := f'{int(bare[1]):02d}:{bare[2]}') != '00:00':
+                for slot in named_slots('', listed, slots):
+                    found.setdefault(slot['id'], {}).setdefault(f'{current} {time}', row)
+            listed, previous = [], row
+            continue
+        listed = []
         if (day := header_day(row)) is not None:
             current, section = day, []
             previous = row
