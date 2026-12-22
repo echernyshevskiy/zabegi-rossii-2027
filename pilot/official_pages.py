@@ -102,8 +102,26 @@ def registration_form(page, rule, prices, today, dates):
     return None
 
 
+def card_matches(page, rule):
+    """Карточка дистанции на странице организатора: заголовок под её постоянным кодом остался прежним.
+
+    Правило `card` (`selector`, `pattern`) защищает привязку по коду карточки площадки: если организатор
+    подставил под тот же код другую дистанцию, время не читается.
+    """
+    from pilot.check_sources import visible_text
+    card=rule.get('card')
+    if not card:
+        return True
+    titles=[visible_text(node) for node in page.select(card['selector'])]
+    return len(titles)==1 and re.fullmatch(card['pattern'],titles[0],re.I|re.S) is not None
+
+
 def page_starts(page, baseline, rules, dates):
-    """Время старта из строк расписания: `day` — заголовок дня, `pattern` — строка именно этой дистанции."""
+    """Время старта из строк расписания: `day` — заголовок дня, `pattern` — строка именно этой дистанции.
+
+    Если в `pattern` есть группа `date` (в ней год 2027: «22 мая 2027»), день берётся из самой строки, а
+    не из заголовка дня; такая строка принадлежит одной карточке дистанции (`card`) и называет её длину.
+    """
     from pilot.check_sources import extract_date, make_field, unavailable_field, visible_text
     from pilot.course_identity import slot_by_id
     fields=[]
@@ -113,12 +131,15 @@ def page_starts(page, baseline, rules, dates):
             fields.append(unavailable_field('slot_start','Постоянный номер дистанции из реестра не найден'));continue
         subject=slot.get('name') or f"{slot['km']:g} км"
         day,found=dates[0] if dates[0]==dates[1] else None,set()
-        for node in page.select(rule['selector']):
+        for node in page.select(rule['selector']) if card_matches(page,rule) else ():
             text=visible_text(node)
             if heading:=re.fullmatch(r'(?:понедельник|вторник|среда|четверг|пятница|суббота|воскресенье), (\d{1,2} [а-яё]+)',text,re.I):
                 day=extract_date(heading[1]+' 2027',expected_year=2027)[0]
-            elif (match:=re.fullmatch(rule['pattern'],text,re.I)) and day:
-                found.add(f"{day} {match['time']}")
+            elif match:=re.fullmatch(rule['pattern'],text,re.I|re.S):
+                own=extract_date(match['date'],expected_year=2027)[0] if 'date' in match.groupdict() else day
+                # В карточке одна строка старта с датой: вторая («волна», «этап») — уже не простой случай.
+                if 'date' in match.groupdict() and len(re.findall(r'\bстарт\s+\d{1,2}\s+[а-яё]+\s+20\d\d',text,re.I))!=1:continue
+                if own:found.add(f"{own} {int(match['time'][:-3]):02d}:{match['time'][-2:]}")
         if len(found)!=1 or not dates[0]<=next(iter(found))[:10]<=dates[1]:
             fields.append(dict(unavailable_field('slot_start','Старт дистанции не найден в расписании однозначно',subject),slot_id=slot['id'],slot_km=slot['km']))
             continue
@@ -200,8 +221,9 @@ def parse_page(data, baseline, *, event, today=None):
         else:
             fields.append(unavailable_field('registration','Нет однозначного явного статуса; ссылка на регистрацию не доказывает наличие мест'))
     fields.extend(prices)
-    if event.get('starts') and current_season:
-        fields.extend(page_starts(page,baseline,event['starts'],dates))
+    # Строка старта с собственной датой («22 мая 2027») доказывает сезон сама; остальные ждут даты события.
+    if event.get('starts') and (current_season or all(r.get('dated') for r in event['starts'])):
+        fields.extend(page_starts(page,baseline,event['starts'],dates if current_season else baseline['dates']))
     if selector:=event.get('document_selector'):
         from pilot.document_links import page_links
         links={r['url']:r for node in page.select(selector) for r in page_links(str(node),event['url'])}

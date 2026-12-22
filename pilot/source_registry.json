@@ -1823,7 +1823,8 @@
     "official-122": "secondary",
     "official-24": "organizer",
     "official-13": "organizer",
-    "official-13-5km": "organizer"
+    "official-13-5km": "organizer",
+    "official-98": "organizer"
   },
   "discovery_aliases": {
     "https://probeg.org/event/109288/": 260,
@@ -3580,6 +3581,33 @@
         "2027-06-04",
         "2027-06-06"
       ]
+    },
+    "66": {
+      "url": "https://altai-trail.ru/waut/rules/",
+      "sha256": "7489a6c1ccd0f8db58fb8113948f6ec7c58676d745320f6719faea0bb62aef0d",
+      "facts": [
+        {
+          "field": "slot_start",
+          "slot": "waut-ultra",
+          "slot_id": 3,
+          "km": 81,
+          "value": "2027-02-26 08:00"
+        },
+        {
+          "field": "slot_start",
+          "slot": "waut-x3",
+          "slot_id": 4,
+          "km": 100,
+          "value": "2027-02-25 09:00"
+        }
+      ],
+      "media_type": "text/html",
+      "reviewed_on": "2026-12-22",
+      "dates": [
+        "2027-02-25",
+        "2027-02-27"
+      ],
+      "organizer_site": "https://www.altai-trail.ru/waut/"
     }
   },
   "service_times": {
@@ -4675,6 +4703,75 @@
           "columns": {
             "team": 2
           }
+        }
+      ]
+    },
+    "98": {
+      "url": "https://www.edge-ultra.ru/",
+      "identity": {
+        "selector": ".t754__title",
+        "pattern": "АЛОЛЬ 5К .*"
+      },
+      "starts": [
+        {
+          "selector": "#t754__product-1498486363994 .t754__descr",
+          "id": 1,
+          "dated": true,
+          "card": {
+            "selector": "#t754__product-1498486363994 .t754__title",
+            "pattern": "АЛОЛЬ 5К .*"
+          },
+          "pattern": ".*Старт (?P<date>\\d{1,2} мая 2027)\\s?г\\.? в (?P<time>\\d{1,2}:\\d{2})\\b.*Фактическая протяженность(?: дистанции)? 5\\.3\\s?км.*"
+        },
+        {
+          "selector": "#t754__product-1693664877121 .t754__descr",
+          "id": 2,
+          "dated": true,
+          "card": {
+            "selector": "#t754__product-1693664877121 .t754__title",
+            "pattern": "АЛОЛЬ 10К .*"
+          },
+          "pattern": ".*Старт (?P<date>\\d{1,2} мая 2027)\\s?г\\.? в (?P<time>\\d{1,2}:\\d{2})\\b.*Фактическая протяженность(?: дистанции)? 10\\.9\\s?км.*"
+        },
+        {
+          "selector": "#t754__product-1757865446204 .t754__descr",
+          "id": 4,
+          "dated": true,
+          "card": {
+            "selector": "#t754__product-1757865446204 .t754__title",
+            "pattern": "ЛЕГКИЙ АЛОЛЬ 30К \\(30км\\) .*"
+          },
+          "pattern": ".*Старт (?P<date>\\d{1,2} мая 2027)\\s?г\\.? в (?P<time>\\d{1,2}:\\d{2})\\b.*"
+        },
+        {
+          "selector": "#t754__product-1693665219626 .t754__descr",
+          "id": 5,
+          "dated": true,
+          "card": {
+            "selector": "#t754__product-1693665219626 .t754__title",
+            "pattern": "ЛЕСНОЙ МАРАФОН 50К \\(57км\\) .*"
+          },
+          "pattern": ".*Старт (?P<date>\\d{1,2} мая 2027)\\s?г\\.? в (?P<time>\\d{1,2}:\\d{2})\\b.*"
+        },
+        {
+          "selector": "#t754__product-1790800544180 .t754__descr",
+          "id": 6,
+          "dated": true,
+          "card": {
+            "selector": "#t754__product-1790800544180 .t754__title",
+            "pattern": "АЛОЛЬ УЛЬТРА 100К ЭКСТРИМ \\(107км\\) .*"
+          },
+          "pattern": ".*Старт (?P<date>\\d{1,2} мая 2027)\\s?г\\.? в (?P<time>\\d{1,2}:\\d{2})\\b.*"
+        },
+        {
+          "selector": "#t754__product-1755109220251 .t754__descr",
+          "id": 7,
+          "dated": true,
+          "card": {
+            "selector": "#t754__product-1755109220251 .t754__title",
+            "pattern": "АЛОЛЬ УЛЬТРА 180К НЕРЕАЛЬНЫЙ .*"
+          },
+          "pattern": ".*Старт (?P<date>\\d{1,2} мая 2027)\\s?г\\.? в (?P<time>\\d{1,2}:\\d{2})\\b.*Фактическая протяженность(?: дистанции)? 179\\.4\\s?км.*"
         }
       ]
     }
