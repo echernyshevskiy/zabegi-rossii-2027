@@ -167,7 +167,8 @@ function matchesTeamFilters(race) {
   const wants=quickFilters.has('teamWant'), runs=quickFilters.has('teamRun');
   if (!wants&&!runs) return true;
   const {want,run}=teamMarks(race);
-  return (wants&&want>0)||(runs&&run>0);
+  // Купивший слот тоже хочет бежать: «Хотят» включает покупки. «Бегут» сужает до покупок, в том числе вместе с «Хотят».
+  return run>0||(!runs&&want>0);
 }
 function teamMarks(race) {
   const key=stableKey(race);
