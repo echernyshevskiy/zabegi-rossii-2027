@@ -1779,7 +1779,8 @@
             81,
             ""
           ]
-        ]
+        ],
+        "time": "08:00"
       },
       {
         "km": 100,
@@ -1794,7 +1795,8 @@
             100,
             "100 км · три этапа"
           ]
-        ]
+        ],
+        "time": "09:00"
       }
     ],
     "terrain": "Зимние горные маршруты из Тюнгура к Белухе и обратно. Участникам 100 км предусмотрены две ночёвки в горном приюте.",
@@ -6946,7 +6948,8 @@
             5.3,
             ""
           ]
-        ]
+        ],
+        "time": "12:00"
       },
       {
         "km": 10.9,
@@ -6957,7 +6960,8 @@
             10.9,
             ""
           ]
-        ]
+        ],
+        "time": "12:00"
       },
       {
         "km": 21,
@@ -6978,7 +6982,8 @@
             30,
             ""
           ]
-        ]
+        ],
+        "time": "12:00"
       },
       {
         "km": 57,
@@ -6989,7 +6994,8 @@
             57,
             ""
           ]
-        ]
+        ],
+        "time": "12:00"
       },
       {
         "km": 107,
@@ -7000,7 +7006,8 @@
             107,
             ""
           ]
-        ]
+        ],
+        "time": "06:00"
       },
       {
         "km": 179.4,
@@ -7011,7 +7018,8 @@
             179.4,
             ""
           ]
-        ]
+        ],
+        "time": "16:00"
       }
     ]
   },
@@ -8564,7 +8572,9 @@
     "trailTerrain": {
       "kind": "plain",
       "source": "https://reg.russiarunning.com/file/8c18165a-1bdc-45ef-a000-e216dcd4203e/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D1%82%D1%80%D0%B5%D0%B8%CC%86%D0%BB%20%D0%9F%D0%9E%D0%9C%D0%90%20%D0%A0%D0%90%D0%9D%20%D0%9A%D0%90%D0%9F-%202027.pdf/download"
-    }
+    },
+    "deadline": "2027-07-16",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=POMARUNCUP2027"
   },
   "Wolf Trail Backyard Ultra «Волчьими тропами»": {
     "description": "Лесной фестиваль у города Бор объединяет ночной трейл, гонку на выбывание и отдельный забег в один круг. В гонке на выбывание следующий круг начинается каждый час. Участник остаётся в зачёте, пока успевает завершать круги до нового старта.",
@@ -8624,7 +8634,9 @@
     "trailTerrain": {
       "kind": "plain",
       "source": "https://reg.russiarunning.com/file/2ef2357c-9a56-42d4-9c0e-c95b7c700b54/%D0%91%D1%8D%D0%BA%D1%8F%D1%80%D0%B4%20%D0%A1%D0%9A%D0%9A%D0%9D%D0%9D%202027%20%E2%80%94%2014.7.26.pdf/download"
-    }
+    },
+    "deadline": "2027-08-07",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=WOLFTRAIL2027"
   },
   "Fury Trail": {
     "description": "Летний трейл в Приангарье у горнолыжного комплекса «Ангарская гора». Бежать предстоит через сосновый лес с зарослями папоротника. Организаторы рассчитывали трассы на бегунов любого уровня подготовки.",
@@ -8860,7 +8872,10 @@
       }
     ],
     "terrain": "По положению, примерно половина трассы проходит по асфальту, половина — по грунту. Маршруты идут по терренкурам и дорогам национального парка.",
-    "startPoint": "Долина Роз, Национальный парк «Кисловодский»."
+    "startPoint": "Долина Роз, Национальный парк «Кисловодский».",
+    "deadline": "2027-10-08",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KislovodskiymarafonKAVKAZRUN2027",
+    "deadlineTime": "19:00"
   },
   "Сердце Горностая": {
     "description": "Рождественский благотворительный трейл стартует у визит-центра «Серебряный лог» в Красноярске. Участники сами делают стартовые номера, а собранные средства передают благотворительному фонду. По итогам забега отдельного награждения призёров нет.",
@@ -11352,7 +11367,8 @@
             ""
           ]
         ],
-        "price": 2600
+        "price": 2600,
+        "time": "10:20"
       },
       {
         "km": 10,
@@ -11364,7 +11380,8 @@
             ""
           ]
         ],
-        "price": 3000
+        "price": 3000,
+        "time": "10:15"
       },
       {
         "km": 14,
@@ -11376,7 +11393,8 @@
             ""
           ]
         ],
-        "price": 3300
+        "price": 3300,
+        "time": "10:15"
       },
       {
         "km": 20,
@@ -11388,7 +11406,8 @@
             ""
           ]
         ],
-        "price": 3800
+        "price": 3800,
+        "time": "09:30"
       },
       {
         "km": 30,
@@ -11400,7 +11419,8 @@
             ""
           ]
         ],
-        "price": 4300
+        "price": 4300,
+        "time": "09:30"
       }
     ],
     "regulationUrl": "https://myrace.info/static/2eabaaa2-730b-4cac-aad5-d505b6d73649.pdf",
@@ -11409,6 +11429,15 @@
       "on": "2026-12-07",
       "state": "open",
       "url": "https://myrace.info/events/2256"
+    },
+    "autopilotNotes": {
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://myrace.info/static/2eabaaa2-730b-4cac-aad5-d505b6d73649.pdf",
+        "observed": "724d24167ddc63b569f03dbcc360d75c7a8ea7177001dd9f486db9d0965fa970"
+      }
     }
   },
   "ROSA RUN": {
@@ -11571,7 +11600,9 @@
             "5 км"
           ]
         ],
-        "price": 2500
+        "price": 2500,
+        "date": "2027-06-05",
+        "time": "18:00"
       }
     ],
     "autopilotNotes": {},
@@ -11596,7 +11627,9 @@
             "5 км"
           ]
         ],
-        "price": 2500
+        "price": 2500,
+        "date": "2027-06-05",
+        "time": "17:00"
       }
     ],
     "autopilotNotes": {},
@@ -11622,7 +11655,9 @@
             "5 км"
           ]
         ],
-        "price": 2500
+        "price": 2500,
+        "date": "2027-08-21",
+        "time": "15:00"
       }
     ],
     "autopilotNotes": {},
@@ -12831,7 +12866,10 @@
       "on": "2026-12-10",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Kolyvantreyl2027"
-    }
+    },
+    "deadline": "2027-08-01",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Kolyvantreyl2027",
+    "deadlineTime": "09:50"
   },
   "Пельменный кубок · 1 этап": {
     "description": "Первый этап новогоднего кубка по бегу проходит в Глазове. Результат на длинной дистанции идёт в общий зачёт серии вместе с результатами двух следующих этапов, в Воткинске и Ижевске.",
@@ -14756,7 +14794,8 @@
           "url": "https://iron-star.com/event/manstar-sirius-2027",
           "code": "km:5.0"
         },
-        "price": 2500
+        "price": 2500,
+        "time": "16:00"
       }
     ],
     "state": "open",
@@ -14801,7 +14840,8 @@
           "url": "https://iron-star.com/event/ironlady-sirius-2027",
           "code": "km:5.0"
         },
-        "price": 2500
+        "price": 2500,
+        "time": "17:00"
       }
     ],
     "state": "open",
@@ -20608,7 +20648,9 @@
         "slot_id": 4,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TreylfestMinvody2027"
       }
-    }
+    },
+    "deadline": "2027-09-30",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TreylfestMinvody2027"
   },
   "Кросс Гребени": {
     "slots": [
@@ -20854,7 +20896,9 @@
         "slot_id": 6,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=isetultratrail2027"
       }
-    }
+    },
+    "deadline": "2027-09-09",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=isetultratrail2027"
   },
   "X юбилейный полумарафон «Бегущая Вологда»": {
     "description": "Зимний беговой фестиваль в Вологде проходит в два дня. На полумарафоне разыгрывается чемпионат области. В программу также входят северная ходьба, забег для участников с ограниченными возможностями здоровья и парад беговых клубов.",
@@ -21018,7 +21062,9 @@
         "slot_id": 5,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda"
       }
-    }
+    },
+    "deadline": "2027-12-10",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda"
   },
   "Пустынный марафон в Петре": {
     "state": "open",
@@ -25459,7 +25505,9 @@
         "slot_id": 4,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OTreylDigoriya2027"
       }
-    }
+    },
+    "deadline": "2027-07-20",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OTreylDigoriya2027"
   },
   "Угреша-трейл": {
     "state": "open",
@@ -29323,6 +29371,237 @@
         "slot_id": 4,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VoronezhskiypolumarafonZaBegRF2027"
       }
+    }
+  },
+  "Новогодний забег": {
+    "slots": [
+      {
+        "km": 10,
+        "name": "10 км",
+        "date": "2027-01-01",
+        "time": "09:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            10,
+            "10 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-331",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NewYear2027",
+          "code": "10km"
+        }
+      }
+    ],
+    "state": "closed",
+    "regUrl": "https://reg.russiarunning.com/event/NewYear2027",
+    "addedOn": "2026-12-23",
+    "newUntil": "2027-01-06",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "NewYear2027",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NewYear2027",
+        "name": "Новогодний забег в Краснодаре",
+        "place": "Краснодар"
+      },
+      "card_digest": "cffda7fc73e9adcbcfc0f3775995c3f47458acfa071529290825ab1fd96a3ff1",
+      "rules_digest": "41e2ff909e6bb07c30afc709fdc919d368764a412392e5276f3806ae93e92e5e",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/d7d1dcfe-a432-42e3-8190-e5ebf6d81bc1/2027_%D0%9D%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D0%B4%D0%BD%D0%B8%D0%B9_%D0%97%D0%B0%D0%B1%D0%B5%D0%B3_1.pdf/download",
+    "registrationCheck": {
+      "on": "2026-12-23",
+      "state": "closed",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NewYear2027"
+    }
+  },
+  "Рождественский забег 07.01.": {
+    "slots": [
+      {
+        "km": 5,
+        "name": "Спортивный забег на дистанцию 5 км",
+        "date": "2027-01-07",
+        "time": "08:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            5,
+            "Спортивный забег на дистанцию 5 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-332",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026",
+          "code": "2026-5"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/ROZhDESTVENSKIYZABEG202707012026",
+    "addedOn": "2026-12-23",
+    "newUntil": "2027-01-06",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "ROZhDESTVENSKIYZABEG202707012026",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026",
+        "name": "Рождественский забег",
+        "place": "Волгоград"
+      },
+      "card_digest": "8a90b26e462d2c26ee81f5d728f5e3751a9eff79302cf70f909aa16f7f76db8d",
+      "rules_digest": "41e2ff909e6bb07c30afc709fdc919d368764a412392e5276f3806ae93e92e5e",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/37419bce-7644-4fc5-925b-7655c294bdf0/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%202027.pdf/download",
+    "registrationCheck": {
+      "on": "2026-12-23",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026"
+    }
+  },
+  "HARD RUN": {
+    "slots": [
+      {
+        "km": 10,
+        "name": "10 км",
+        "date": "2027-02-22",
+        "time": "02:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            10,
+            "10 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-333",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+          "code": "10km"
+        }
+      },
+      {
+        "km": 0.8,
+        "name": "Детская миля",
+        "date": "2027-02-22",
+        "time": "06:00",
+        "id": 2,
+        "legacyKeys": [
+          [
+            0.8,
+            "Детская миля"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-333",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+          "code": "1km"
+        },
+        "audience": "kids",
+        "label": "Детская миля · 800 м"
+      },
+      {
+        "km": 25,
+        "name": "25 км",
+        "date": "2027-02-22",
+        "time": "01:00",
+        "id": 3,
+        "legacyKeys": [
+          [
+            25,
+            "25 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-333",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+          "code": "25km"
+        }
+      },
+      {
+        "km": 50,
+        "name": "50 км",
+        "date": "2027-02-22",
+        "id": 4,
+        "legacyKeys": [
+          [
+            50,
+            "50 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-333",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+          "code": "50km"
+        }
+      },
+      {
+        "km": 1.2,
+        "name": "Детская Элита",
+        "date": "2027-02-22",
+        "time": "05:00",
+        "id": 5,
+        "legacyKeys": [
+          [
+            1.2,
+            "Детская Элита"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-333",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+          "code": "elite_kids"
+        },
+        "audience": "kids",
+        "label": "Детская Элита · 1,2 км"
+      },
+      {
+        "km": 6,
+        "name": "КубГАУ Эстафета 2*3 км",
+        "date": "2027-02-22",
+        "disciplineCode": "run-relay",
+        "id": 6,
+        "legacyKeys": [
+          [
+            6,
+            "КубГАУ Эстафета 2*3 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-333",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+          "code": "kubGAU"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/HARDRUN2027",
+    "addedOn": "2026-12-23",
+    "newUntil": "2027-01-06",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "HARDRUN2027",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+        "name": "Городской ультрамарафон Hard Run",
+        "place": "Краснодар"
+      },
+      "card_digest": "cb942a1f83e61222051591c9fe057402173f6ee270f3965b41b814aac17fd3aa",
+      "rules_digest": "41e2ff909e6bb07c30afc709fdc919d368764a412392e5276f3806ae93e92e5e",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/cb035d96-4cb5-415f-9b6d-0223f2aff5ee/HARD__RUN__2027.pdf/download",
+    "registrationCheck": {
+      "on": "2026-12-23",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027"
     }
   }
 }
