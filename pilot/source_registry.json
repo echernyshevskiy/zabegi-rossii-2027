@@ -4880,6 +4880,105 @@
           }
         ]
       }
+    },
+    "304": {
+      "code": "zabegrfyalta27",
+      "title": "ЗаБег.РФ Ялта",
+      "date_pattern": "(?P<date>22\\s+мая\\s+2027)",
+      "profile": {
+        "times": [
+          {
+            "slot_id": 1,
+            "code": "desyatka",
+            "identity": {
+              "name": "10км",
+              "km": 10
+            },
+            "pattern": "(?P<time>\\d{1,2}:\\d{2})\\s+Старт забега на дистанции 10 км"
+          },
+          {
+            "slot_id": 3,
+            "code": "psbpyat",
+            "identity": {
+              "name": "ПСБ 5км",
+              "km": 5
+            },
+            "pattern": "(?P<time>\\d{1,2}:\\d{2})\\s+Старт забега на дистанции ПСБ 5 км"
+          }
+        ]
+      }
+    },
+    "309": {
+      "code": "zabegptz2027",
+      "title": "РанКарьяла",
+      "date_pattern": "(?P<date>22\\s+мая\\s+2027)",
+      "profile": {
+        "times": [
+          {
+            "slot_id": 1,
+            "code": "5run",
+            "identity": {
+              "name": "ПСБ 5км бег",
+              "km": 5
+            },
+            "pattern": "(?P<time>\\d{1,2}:\\d{2})\\s*-\\s*Старт на дистанции «кросс 5 км»"
+          },
+          {
+            "slot_id": 2,
+            "code": "run10",
+            "identity": {
+              "name": "10км",
+              "km": 10
+            },
+            "pattern": "(?P<time>\\d{1,2}:\\d{2})\\s*-\\s*Старт на дистанции «кросс 5 км»,.{0,80}?«кросс 10 км»"
+          },
+          {
+            "slot_id": 3,
+            "code": "run21",
+            "identity": {
+              "name": "21км",
+              "km": 21.1
+            },
+            "pattern": "(?P<time>\\d{1,2}:\\d{2})\\s*-\\s*Старт на дистанции «кросс 5 км»,.{0,120}?«кросс 21,1 км»"
+          }
+        ]
+      }
+    },
+    "310": {
+      "code": "VolgogradskiyPolumarafonZaBegRF22052027",
+      "title": "Волгоградский Полумарафон",
+      "date_pattern": "(?P<date>22\\s+мая\\s+2027)",
+      "profile": {
+        "times": [
+          {
+            "slot_id": 1,
+            "code": "10",
+            "identity": {
+              "name": "10 км",
+              "km": 10
+            },
+            "pattern": "(?P<time>\\d{1,2}:\\d{2})\\s+старт забегов на дистанции 5 км, 10 км"
+          },
+          {
+            "slot_id": 2,
+            "code": "21",
+            "identity": {
+              "name": "21,097 км (Полумарафон)",
+              "km": 21.1
+            },
+            "pattern": "(?P<time>\\d{1,2}:\\d{2})\\s+старт забегов на дистанции 5 км, 10 км, 21,1 км"
+          },
+          {
+            "slot_id": 3,
+            "code": "5",
+            "identity": {
+              "name": "ПСБ 5 км",
+              "km": 5
+            },
+            "pattern": "(?P<time>\\d{1,2}:\\d{2})\\s+старт забегов на дистанции 5 км"
+          }
+        ]
+      }
     }
   },
   "document_visual_reviews": [
