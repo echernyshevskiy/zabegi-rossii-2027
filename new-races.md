@@ -1,4 +1,4 @@
-# Найдено, не добавлено: 340
+# Найдено, не добавлено: 354
 
 Ответ в #41: `добавить 4, 7`. Номера постоянные; перед PR карточка проверяется заново.
 
@@ -344,3 +344,17 @@
 | 526 | 2027-09-05 | Кубок МСМК - Флюры Гимаевой · Екатеринбург | [источник](https://get.run/races/europe/russia/sverdlovskaya/ekaterinburg/kubok-msmk-flyury-gimaevoy/) | Нет ссылки на знакомую площадку регистрации |
 | 527 | 2027-08-07 | День Физкультурника Орджоникидзевского района · Екатеринбург | [источник](https://get.run/races/europe/russia/sverdlovskaya/ekaterinburg/den-fizkulturnika-ordzhonikidzevskogo-rayona/) | Нет ссылки на знакомую площадку регистрации |
 | 528 | 2027-01-02 | Пробежка по Лужнецкой набережной за медаль · Москва | [источник](https://get.run/races/europe/russia/moskovskaya/moskva/probezhka-po-luzhnetskoy-naberezhnoy/) | Нет ссылки на знакомую площадку регистрации |
+| 529 | 2027-01-23 | Чемпионат зимнего кросса · Великий Новгород | [источник](https://fatracing.ru/tipacyclo/weekend/2027/winter#new_tab) | Нет ссылки на знакомую площадку регистрации |
+| 530 | 2027-05-29 | Первоуральск Опен · Первоуральск | [источник](https://get.run/races/europe/russia/sverdlovskaya/pervouralsk/gornyy-probeg-keb-gepard/) | Нет ссылки на знакомую площадку регистрации |
+| 531 | 2027-04-19 | Дикие Просторы · Екатеринбург | [источник](https://get.run/races/europe/russia/sverdlovskaya/ekaterinburg/dikie-prostory/) | Нет ссылки на знакомую площадку регистрации |
+| 532 | 2027-04-25 | Петергоф Трейл · Санкт-Петербург | [источник](https://reg.russiarunning.com/event/PeterhofTrail#new_tab) | Primary city does not match candidate |
+| 534 | 2027-04-11 | Арена Полумарафон · Санкт-Петербург | [источник](https://marathonec.ru/arena-polumarafon-3/) | Нет ссылки на знакомую площадку регистрации |
+| 535 | 2027-04-17 | Сибайский полумарафон · Сибай | [источник](https://marathonec.ru/sibajsky-polumarafon/) | Нет ссылки на знакомую площадку регистрации |
+| 536 | 2027-01-07 | Рождественский полумарафон SIM · Омск | [источник](https://marathonec.ru/rozhdestvensky-polumarafon/) | Нет ссылки на знакомую площадку регистрации |
+| 537 | 2027-01-07 | Всероссийские соревнования по лёгкой атлетике «Рождественские старты» — Мемориал Э. С. Яламова · Екатеринбург | [источник](https://get.run/races/europe/russia/sverdlovskaya/ekaterinburg/rozhdestvenskie-starty-memorial-e-s-yalamova/) | Нет ссылки на знакомую площадку регистрации |
+| 538 | 2027-06-04 | Каменск Ультра Трейл 3.60 · Каменск-Уральский | [источник](https://get.run/races/europe/russia/sverdlovskaya/kamensk-uralskiy/kamensk-ultra-treyl-3-60/) | Нет ссылки на знакомую площадку регистрации |
+| 539 | 2027-01-03 | Костюмированный забег «Сарапульская верста» · Сарапул | [источник](https://reg.russiarunning.com/event/Sarapylversta2027#new_tab) | No explicit adult running distance |
+| 540 | 2027-02-14 | Яратам Run (Любовь на бегу) · Уфа | [источник](https://reg.russiarunning.com/event/loverun2027#new_tab) | Ambiguous legacy course identity |
+| 541 | 2027-03-08 | Beauty Run · Краснодар | [источник](https://reg.russiarunning.com/event/BEAUTYRUN2027#new_tab) | No explicit adult running distance |
+| 542 | 2027-02-07 | Пробег памяти Игоря Александровича Буркова · Екатеринбург | [источник](https://get.run/races/europe/russia/sverdlovskaya/ekaterinburg/probeg-pamyati-igorya-aleksandrovicha-burkova/) | Нет ссылки на знакомую площадку регистрации |
+| 543 | 2027-05-01 | Hard Trail Mud · Санкт-Петербург | [источник](https://reg.russiarunning.com/event/mud2027#new_tab) | Primary city does not match candidate |

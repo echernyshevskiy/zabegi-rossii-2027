@@ -1313,6 +1313,54 @@
         "km": 4,
         "course_changes": 9
       }
+    },
+    "2026-12-23": {
+      "day": "2026-12-23",
+      "checked_at": "2026-12-22T22:02:09.104591+00:00",
+      "pending": 17,
+      "ready": 0,
+      "executor": 17,
+      "documents": 0,
+      "older_than_14": 0,
+      "unknown_age": 0,
+      "complete": false,
+      "source_errors": 17,
+      "sources": {
+        "toplist-134": 1,
+        "toplist-commerce-122": 1,
+        "russiarunning-commerce-291": 1,
+        "russiarunning-commerce-294": 2,
+        "russiarunning-commerce-300": 1,
+        "probeg-index": 1,
+        "russiarunning-commerce-306": 1,
+        "russiarunning-commerce-308": 1,
+        "russiarunning-commerce-328": 1,
+        "marathonec": 1,
+        "new-race-329": 1,
+        "official-commerce-150": 5
+      },
+      "source_labels": {
+        "toplist-134": "Золотая верста",
+        "toplist-commerce-122": "Fury Trail",
+        "russiarunning-commerce-291": "Пробег «Пулково — Пушкин»",
+        "russiarunning-commerce-294": "БСТ Ультра Трейл",
+        "russiarunning-commerce-300": "Марафон «Джейрах»",
+        "probeg-index": "Трейл-забег «O-Trail. Дигория Ультра Трейл»",
+        "russiarunning-commerce-306": "ЗаБег.РФ · Тюмень",
+        "russiarunning-commerce-308": "ЗаБег.РФ · Липецк",
+        "russiarunning-commerce-328": "ЗаБег.РФ · Ставрополь",
+        "marathonec": "Nikola-Lenivets Winter Wild Trail",
+        "new-race-329": "ЗаБег.РФ · Владимир",
+        "official-commerce-150": "ROSA RUN"
+      },
+      "old_sources": {},
+      "fields": {
+        "course_changes": 9,
+        "lineup": 1,
+        "date_range": 2,
+        "course_binding": 1,
+        "km": 4
+      }
     }
   }
 }
