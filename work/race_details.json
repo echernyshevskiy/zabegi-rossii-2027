@@ -101,7 +101,9 @@
     ],
     "bib": "Комиссия по допуску работает 6 января с 10:00 до 20:00.",
     "regulationUrl": "https://reg.russiarunning.com/file/5f9c93eb-f851-4d46-b9c9-abb80e484681/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD-2027.pdf/download",
-    "autopilotNotes": {}
+    "autopilotNotes": {},
+    "deadline": "2026-12-27",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ICE2027"
   },
   "Baikal Ice Trail": {
     "description": "Зимний забег по льду Байкала у посёлка Старая Ангасолка на Кругобайкальской железной дороге. Фестиваль длится три дня, массовые старты — во второй. В участие входят проживание, питание и баня с купанием в проруби; есть и однодневный вариант без проживания.",
@@ -280,7 +282,9 @@
       }
     ],
     "regulationUrl": "https://reg.russiarunning.com/file/10ce2b0c-d817-46a5-b3ce-c1c45d5a9d90/3_Polozhenie_Nochnoi_zabeg_Evropa-Aziya_2027.pdf/download",
-    "autopilotNotes": {}
+    "autopilotNotes": {},
+    "deadline": "2027-09-11",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegLaserNightRun2027"
   },
   "Майская гроза": {
     "description": "Весенний забег в Екатеринбурге открывает сезон серии «Европа-Азия». Взрослые и подростки бегут две дистанции, для детей до 12 лет проводят отдельный старт. Результат каждого участника фиксирует чип в номере.",
@@ -396,7 +400,9 @@
         "priceSource": "https://reg.russiarunning.com/file/5663f5dd-a302-4764-98ff-43bd30f27e30/5_Polozhenie_Seryye_nochi_2027.pdf/download"
       }
     ],
-    "autopilotNotes": {}
+    "autopilotNotes": {},
+    "deadline": "2027-06-19",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoypolumarafonSERYENOChI2027"
   },
   "Трейл «Шигирский идол»": {
     "description": "Трейл проходит по лесным тропам в окрестностях Дегтярска. Маршрут проложен по пересечённой местности с подъёмами, для которых организаторы рекомендуют трейловую обувь.",
@@ -460,7 +466,9 @@
       "source": "https://ea-m.org/events/shigirskiy-idol-2027"
     },
     "regulationUrl": "https://reg.russiarunning.com/file/775720f0-9301-4a58-b3aa-42b9ee9e8446/6_Polozhenie_Shigirskiy_idol_2027.pdf/download",
-    "autopilotNotes": {}
+    "autopilotNotes": {},
+    "deadline": "2027-07-04",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TreylShigirskiyidol2027"
   },
   "СберПрайм Казанский марафон": {
     "description": "Шоссейный марафон проходит по центру Казани: на маршруте видны Кремль и центр семьи «Казан». На площадке марафона работает спортивная выставка. В семейной программе есть отдельные старты для малышей, которые ещё только ползают.",
@@ -3656,7 +3664,10 @@
       "source": "https://pushkin-run.ru/whitenights2027"
     },
     "regulationUrl": "https://reg.russiarunning.com/file/15dc6f07-e55c-4236-b915-7b3a17203836/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%91%D0%B0%D0%BB%D1%82%D0%B8%D0%B9%D1%81%D0%BA%D0%B8%D0%B9%20%D1%82%D1%80%D0%B5%D0%B9%D0%BB%202027.pdf/download",
-    "autopilotNotes": {}
+    "autopilotNotes": {},
+    "deadline": "2027-06-24",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BaltiyskiytreylBelyenochi2027",
+    "deadlineTime": "19:00"
   },
   "ЗаБег.РФ · Зеленоградск": {
     "description": "Калининградскую область во всероссийском полумарафоне «ЗаБег.РФ» представляет Зеленоградск. Старт синхронный: бегуны выходят на трассу одновременно с участниками в других городах страны.",
@@ -5355,7 +5366,10 @@
         "url": "https://pushkin-run.ru/pavlovskautumn2027",
         "observed": "f37913f2ab43bdc7cba207e70efe136fb61f6589c68ea25e6eaf430bb9695376"
       }
-    }
+    },
+    "deadline": "2027-09-30",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OsenniyPavlovskiyzabeg2027",
+    "deadlineTime": "14:00"
   },
   "Эстафета по Садовому кольцу": {
     "description": "История московской эстафеты началась в двадцатых годах прошлого века. После долгого перерыва её вернули в городской календарь. По Садовому кольцу бегут и команды, передающие эстафету по этапам, и участники личного зачёта.",
@@ -6580,7 +6594,10 @@
         "price": 3100
       }
     ],
-    "autopilotNotes": {}
+    "autopilotNotes": {},
+    "deadline": "2027-07-22",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Nochnoyzabeg2027",
+    "deadlineTime": "19:20"
   },
   "Lake Ice Race · Гонка по льду": {
     "description": "Зимний фестиваль на Тургояке. Озёрные маршруты идут по льду к острову Веры, а горный вариант продолжается подъёмом на хребет Заозёрный и спуском по его северному склону. В программе также есть ночной забег с налобными фонарями.",
@@ -7167,7 +7184,10 @@
       "on": "2026-12-15",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ICERUN27"
-    }
+    },
+    "deadline": "2027-02-12",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ICERUN27",
+    "deadlineTime": "19:00"
   },
   "Aurora Trail": {
     "description": "Зимний трейл проходит по сопкам над Белым морем. Линейный маршрут ведёт из Лувеньги в Кандалакшу: участники бегут по морскому льду, затем поднимаются на заснеженные сопки. Есть и более пологий маршрут по тропе здоровья.",
@@ -7445,7 +7465,9 @@
       "on": "2026-12-13",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ULTRATREYLTRIDTsATKA2027"
-    }
+    },
+    "deadline": "2027-09-05",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ULTRATREYLTRIDTsATKA2027"
   },
   "Хехцир Трейл · весна": {
     "description": "Весенний трейл в окрестностях Хабаровска проходит по лесным маршрутам Хехцира. На трассах подъёмы чередуются со спусками и переправами через ручьи. Форматы отличаются рельефом и подходят бегунам с разным опытом.",
@@ -7992,7 +8014,9 @@
       "kind": "mountain",
       "source": "https://crimeatrail.com/winter-trail"
     },
-    "autopilotNotes": {}
+    "autopilotNotes": {},
+    "deadline": "2026-12-23",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=cwut27"
   },
   "Тульский зимний трейл": {
     "description": "Зимний трейл открывает сезон серии SWIMSUPRUN. Участники начинают забег у лыжного центра «Веденино» на Косой Горе, на юге Тулы.",
@@ -8162,7 +8186,9 @@
     ],
     "startPoint": "Махачкала, проспект Петра I. Финиш основной дистанции — ТЦ «Волна», Каспийск.",
     "bib": "6 января, 10:00–20:00. Махачкала, ул. Ярагского, 30, ТЦ «7 Континент», 3-й этаж.",
-    "autopilotNotes": {}
+    "autopilotNotes": {},
+    "deadline": "2027-01-06",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZimniyzabegDAGRUN2027"
   },
   "Novgorod ICE": {
     "description": "Зимний забег Новгородского бегового клуба в Великом Новгороде. Программа разделена на дневные и ночной старты. У двух маршрутов одинаковой длины раздельные зачёты, поэтому можно выбрать бег при свете дня или в темноте.",
@@ -8324,7 +8350,9 @@
     "trailTerrain": {
       "kind": "plain",
       "source": "https://reg.russiarunning.com/event/argamak2027"
-    }
+    },
+    "deadline": "2027-05-28",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=argamak2027"
   },
   "Марафон «Алые паруса»": {
     "description": "На марафоне «Алые паруса» бегут по круговой трассе между петербургскими парками. Яхтенный мост соединяет участки маршрута на Крестовском острове и у парка 300-летия Санкт-Петербурга. В фестивале также участвуют любители северной ходьбы.",
@@ -8453,7 +8481,10 @@
         "price": 2000
       }
     ],
-    "regulationUrl": "https://reg.russiarunning.com/file/ad82a9dc-09af-47d7-9b8b-ce331a53e506/%D0%9C%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%90%D0%BB%D1%8B%D0%B5%20%D0%9F%D0%B0%D1%80%D1%83%D1%81%D0%B0%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%202027.pdf/download"
+    "regulationUrl": "https://reg.russiarunning.com/file/ad82a9dc-09af-47d7-9b8b-ce331a53e506/%D0%9C%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%20%D0%90%D0%BB%D1%8B%D0%B5%20%D0%9F%D0%B0%D1%80%D1%83%D1%81%D0%B0%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%202027.pdf/download",
+    "deadline": "2027-06-26",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SCARLETSAILS2027",
+    "deadlineTime": "16:00"
   },
   "PŌMA RUN CUP": {
     "description": "Беговой фестиваль проходит в яблоневом саду Ciderland в Суздальском районе. Вокруг сада проложены трассы, а в программу входят выступления музыкантов. На время фестиваля организаторы открывают палаточный лагерь.",
@@ -10028,7 +10059,7 @@
     "startPoint": "Центр отдыха «Салаирские Плёсы».",
     "autopilotNotes": {
       "date_range:event": {
-        "kind": "review",
+        "kind": "aggregator",
         "field": "date_range",
         "slot_id": null,
         "url": "https://toplist.run/race/treil-zolotaya-versta-2027",
@@ -11778,7 +11809,9 @@
     },
     "regulationUrl": "https://reg.russiarunning.com/file/51b0be32-3184-4920-94d8-7c7c57983ed5/88%20%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B5%20%D0%9F%D1%80%D1%83%D0%B4%D1%8B%2006.01.2027%20rr.pdf/download",
     "registrationNote": "Повторные старты до 2 миль включительно — 11:30. На 5, 10, 15 км и полумарафоне — 12:00.",
-    "autopilotNotes": {}
+    "autopilotNotes": {},
+    "deadline": "2027-01-05",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=88ProbegMarafonPokrovskiePrudyRozhdestvo202706012027"
   },
   "Рождественский забег «А побегать?»": {
     "description": "Клубный рождественский пробег проходит в Перовском сквере у станции Кусково. На ровном круге чередуются асфальт и брусчатка. Результаты длинных дистанций идут в зачёт КЛБ-матча.",
@@ -12053,7 +12086,9 @@
     },
     "regulationUrl": "https://reg.russiarunning.com/file/ba324824-e588-4805-b4cd-7bcef704ef88/181%20%D0%B1%D0%B8%D1%82%D1%86%D0%B5%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BF%D1%80%D1%8F%D0%BC%D0%B0%D1%8F%2010.01.2027%20rr.pdf/download",
     "registrationNote": "Повторные старты до 2 миль включительно — 12:30. На 5, 10, 15 км и полумарафоне — 13:00.",
-    "autopilotNotes": {}
+    "autopilotNotes": {},
+    "deadline": "2027-01-09",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=181ProbegMarafonBittsevskayaPryamayaRozhdestvo202710012027"
   },
   "Восточный гороскоп — Год Козы": {
     "description": "Клубный забег в Перовском сквере приурочен к Новому году по лунному календарю. Участники бегут по ровному кругу, на котором асфальт чередуется с брусчаткой.",
@@ -12540,7 +12575,9 @@
       "on": "2026-12-10",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BlagotvoritelnyymarafonBEGIGEROY2027"
-    }
+    },
+    "deadline": "2027-05-19",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BlagotvoritelnyymarafonBEGIGEROY2027"
   },
   "Кросс «Еловка»": {
     "description": "Кросс проходит в лесном массиве Еловка на окраине Оренбурга. К стартовому городку идут пешком от Загородного шоссе. Для двух взрослых маршрутов предусмотрен общий старт.",
@@ -13169,7 +13206,9 @@
         "slot_id": 7,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301"
       }
-    }
+    },
+    "deadline": "2026-12-28",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301"
   },
   "Новогодний забег · Перовский сквер": {
     "description": "Клубный новогодний забег проходит в Перовском сквере недалеко от станции Кусково. На ровном круге чередуются асфальт и брусчатка. Результаты на длинных дистанциях идут в зачёт КЛБ-матча.",
@@ -13474,7 +13513,9 @@
         "slot_id": 5,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenVotkinsk"
       }
-    }
+    },
+    "deadline": "2027-01-03",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenVotkinsk"
   },
   "Рождественский забег": {
     "description": "В Ростове-на-Дону Рождественский забег проходит по аллеям парка имени Октября и экопарка «Первая миля». Ростовские организаторы проводят его одновременно с таким же забегом команды Волгоградского марафона.",
@@ -13722,7 +13763,9 @@
         "slot_id": 5,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenIzhevsk"
       }
-    }
+    },
+    "deadline": "2027-01-05",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenIzhevsk"
   },
   "О-трейл «Эстафета поколений»": {
     "description": "Командный трейл в Лермонтове посвящён памяти павших в битве за Кавказ. В эстафете беговые этапы сочетаются со стрельбой из лазерного оружия.",
@@ -13895,7 +13938,9 @@
         "slot_id": 6,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027"
       }
-    }
+    },
+    "deadline": "2027-02-11",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027"
   },
   "Арктический марафон · Архангельск": {
     "description": "Зимний марафон стартует на набережной Северной Двины в Архангельске. В программе есть командная эстафета «Стая» для смешанных четвёрок. Организаторы также проводят самостоятельный онлайн-забег.",
@@ -14056,7 +14101,9 @@
         "slot_id": 5,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IVAKTIChESKIYZABEG"
       }
-    }
+    },
+    "deadline": "2027-02-25",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IVAKTIChESKIYZABEG"
   },
   "Девочки бегут": {
     "description": "Клубный забег проходит в Перовском сквере по ровному кругу с асфальтом и брусчаткой. Участники получают тематическую медаль. Организаторы также предлагают пробежать выбранную дистанцию самостоятельно.",
@@ -16024,7 +16071,9 @@
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOETUShINOMARAFON2027"
       }
-    }
+    },
+    "deadline": "2027-09-06",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOETUShINOMARAFON2027"
   },
   "125 районов-марафонов — Капотня": {
     "description": "Этап в Капотне ведёт по асфальтовой дорожке вдоль Москвы-реки, по территории прибрежного заказника. Формат старта раздельный: каждый бегун выходит на маршрут в пределах общего интервала.",
@@ -16137,7 +16186,9 @@
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOEMARAFON"
       }
-    }
+    },
+    "deadline": "2027-09-08",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOEMARAFON"
   },
   "125 районов-марафонов — Якиманка": {
     "description": "Маршрут этапа «Якиманка» захватывает Пушкинскую и Крымскую набережные. Бежать предстоит по асфальту вдоль Москвы-реки, мимо Андреевского моста. Участники начинают пробег не одновременно.",
@@ -16250,7 +16301,9 @@
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YaKIMANKAMARAFON"
       }
-    }
+    },
+    "deadline": "2027-09-13",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YaKIMANKAMARAFON"
   },
   "125 районов-марафонов — Раменки": {
     "description": "В Раменках маршрут идёт вдоль воды по Воробьёвской набережной. Асфальт здесь чередуется со специальной прорезиненной дорожкой. Участники выбирают момент старта в пределах общего окна.",
@@ -16363,7 +16416,9 @@
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=RAMENKIMARAFON2027"
       }
-    }
+    },
+    "deadline": "2027-09-15",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=RAMENKIMARAFON2027"
   },
   "125 районов-марафонов — Ярославский": {
     "description": "Круг в Ярославском районе проложен по дорожкам вдоль внешней стороны Малыгинского сквера. На маршруте есть асфальт и брусчатка. Бегуны выходят на трассу в выбранный момент в пределах стартового окна.",
@@ -16476,7 +16531,9 @@
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YaROSLAVSKIYMARAFON"
       }
-    }
+    },
+    "deadline": "2027-09-20",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YaROSLAVSKIYMARAFON"
   },
   "Фили-Давыдково марафон": {
     "description": "Фили-Давыдковский этап проходит по брусчатке вокруг Мазиловского пруда. Круг начинается со стороны метро «Пионерская». Это районный пробег серии CITY RUN с раздельным стартом.",
@@ -16819,7 +16876,9 @@
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ALTUFEVSKIYMARAFON2027"
       }
-    }
+    },
+    "deadline": "2027-06-07",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ALTUFEVSKIYMARAFON2027"
   },
   "Хамовники марафон": {
     "description": "Маршрут в Хамовниках идёт по набережной Москвы-реки от Лужников в сторону Кремля. Асфальт чередуется с беговой дорожкой, местами встречается брусчатка. Пробег проходит в формате раздельного старта.",
@@ -16932,7 +16991,9 @@
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KhAMOVNIKIMARAFON"
       }
-    }
+    },
+    "deadline": "2027-06-09",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KhAMOVNIKIMARAFON"
   },
   "Ховрино марафон": {
     "description": "В Ховрине участники бегут по кругу вдоль границ Грачёвского парка. Это районный пробег CITY RUN, на котором бегуны начинают дистанцию в выбранный момент в пределах стартового окна.",
@@ -17045,7 +17106,9 @@
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KhOVRINOMARAFON"
       }
-    }
+    },
+    "deadline": "2027-06-14",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KhOVRINOMARAFON"
   },
   "Хорошёво-Мнёвники марафон": {
     "description": "Этап в Хорошёво-Мнёвниках проходит по бульвару Генерала Карбышева. Участники повторяют круг по брусчатке и могут начинать пробег в разное время в рамках общего стартового окна.",
@@ -17158,7 +17221,9 @@
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KhOROShYoVOMNYoVNIKIMARAFON"
       }
-    }
+    },
+    "deadline": "2027-06-21",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KhOROShYoVOMNYoVNIKIMARAFON"
   },
   "Бескудниковский марафон": {
     "description": "Бескудниковский этап идёт вокруг парка Святослава Фёдорова. Брусчатка на круге чередуется с асфальтом. Участники стартуют раздельно и проходят круг столько раз, сколько требует выбранная дистанция.",
@@ -17271,7 +17336,9 @@
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BESKUDNIKOVSKIYZABEG2026"
       }
-    }
+    },
+    "deadline": "2027-06-23",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BESKUDNIKOVSKIYZABEG2026"
   },
   "Хорошёвский марафон": {
     "description": "На Ходынском поле участники бегут по дорожкам вдоль периметра парка. Покрытие меняется с асфальта на брусчатку. Это районный этап CITY RUN с возможностью выбрать момент выхода на маршрут.",
@@ -17384,7 +17451,9 @@
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KhOROShYoVSKIYMARAFON"
       }
-    }
+    },
+    "deadline": "2027-06-28",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KhOROShYoVSKIYMARAFON"
   },
   "Басманный марафон": {
     "description": "Басманный марафон — пробег по кругу в саду Баумана. Трасса идёт по брусчатым дорожкам вдоль края сада. Участники выбирают своё время старта внутри отведённого организаторами интервала.",
@@ -17497,7 +17566,9 @@
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BASMANNYYMARAFON2027"
       }
-    }
+    },
+    "deadline": "2027-06-30",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BASMANNYYMARAFON2027"
   },
   "Царицыно марафон": {
     "description": "Царицынский этап проходит по кругу в парке Сосенки. Бегуны собираются со стороны скейт-парка и проходят маршрут по брусчатке. Старт раздельный, в отведённом организаторами интервале.",
@@ -17610,7 +17681,9 @@
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TsARITsYNOMARAFON"
       }
-    }
+    },
+    "deadline": "2027-07-05",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TsARITsYNOMARAFON"
   },
   "Беговой марафон": {
     "description": "Беговой марафон проходит по брусчатым дорожкам сквера «Грушевая аллея». Трасса проложена по внешней стороне сквера. Можно начать пробег в удобный момент в рамках общего стартового окна.",
@@ -17723,7 +17796,9 @@
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BEGOVOYMARAFON2027"
       }
-    }
+    },
+    "deadline": "2027-07-07",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BEGOVOYMARAFON2027"
   },
   "Черёмушки марафон": {
     "description": "В Черёмушках этап проходит по дорожкам вокруг парка 70-летия Победы. Асфальт на маршруте чередуется с брусчаткой. Старт раздельный: можно присоединиться к пробегу в пределах общего окна.",
@@ -17836,7 +17911,9 @@
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ChERYoMUShKIMARAFON"
       }
-    }
+    },
+    "deadline": "2027-07-12",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ChERYoMUShKIMARAFON"
   },
   "Бибирево марафон": {
     "description": "Бибиревский этап проложен по периметру парка Света. На одном круге есть асфальт и брусчатка. Участники пробегают выбранную дистанцию с раздельного старта, в пределах общего интервала.",
@@ -17949,7 +18026,9 @@
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BIBIREVOMARAFON2027"
       }
-    }
+    },
+    "deadline": "2027-07-14",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BIBIREVOMARAFON2027"
   },
   "Чертаново Северное марафон": {
     "description": "В Северном Чертанове пробег проходит по дорожкам парка на Кировоградском бульваре. Круг сочетает асфальт и брусчатку. Каждый участник начинает дистанцию в выбранный момент в отведённом интервале.",
@@ -18062,7 +18141,9 @@
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ChERTANOVOSEVERNOEMARAFON"
       }
-    }
+    },
+    "deadline": "2027-07-19",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ChERTANOVOSEVERNOEMARAFON"
   },
   "Братеево марафон": {
     "description": "Маршрут Братеевского марафона идёт через Братеевскую пойму к парку у реки Городни. Бегуны проходят по асфальту и брусчатке. В рамках серии участники могут выбрать момент старта.",
@@ -18175,7 +18256,9 @@
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BRATEEVOMARAFON2027"
       }
-    }
+    },
+    "deadline": "2027-07-21",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BRATEEVOMARAFON2027"
   },
   "Чертаново Центральное марафон": {
     "description": "Этап в Центральном Чертанове проходит по асфальтовым дорожкам вокруг парка 30-летия Победы. Пробег устроен кругами. Участники выходят на трассу в разное время в пределах общего окна.",
@@ -18288,7 +18371,9 @@
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ChERTANOVOTsENTRALNOEMARAFON"
       }
-    }
+    },
+    "deadline": "2027-07-26",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ChERTANOVOTsENTRALNOEMARAFON"
   },
   "Строгино марафон": {
     "description": "В Строгине трасса проходит вдоль Большого Строгинского затона. На набережной чередуются асфальт и брусчатка. Начать пробег можно в выбранный момент в пределах общего окна CITY RUN.",
@@ -18401,7 +18486,9 @@
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MARINOMARAFON2027"
       }
-    }
+    },
+    "deadline": "2027-07-28",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MARINOMARAFON2027"
   },
   "Чертаново Южное марафон": {
     "description": "Чертановский этап идёт по брусчатке вокруг Варшавских прудов. Трасса проходит вдоль границы парка, а бегуны собираются со стороны Первого Варшавского пруда. Старт на маршруте раздельный.",
@@ -18627,7 +18714,9 @@
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IZMAYLOVOMARAFON2027"
       }
-    }
+    },
+    "deadline": "2027-08-04",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IZMAYLOVOMARAFON2027"
   },
   "Щукино марафон": {
     "description": "В Щукине бегуны описывают круг по периметру парка. Участки асфальта перемежаются дорожками со специальным беговым покрытием. Пробег проходит в формате раздельного старта.",
@@ -18740,7 +18829,9 @@
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ShchUKINOMARAFON"
       }
-    }
+    },
+    "deadline": "2027-08-09",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ShchUKINOMARAFON"
   },
   "Метрогородок марафон": {
     "description": "Метрогородок марафон проходит по асфальту Абрамцевской просеки в национальном парке «Лосиный остров». Как и на других этапах серии CITY RUN, участники выходят на маршрут раздельно.",
@@ -18853,7 +18944,9 @@
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=METROGORODOKMARAFON2027"
       }
-    }
+    },
+    "deadline": "2027-08-11",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=METROGORODOKMARAFON2027"
   },
   "Южное Медведково марафон": {
     "description": "Круг в Южном Медведкове идёт по парку Чермянка. Асфальтовые дорожки на нём сменяются брусчаткой и деревянным настилом. Участники выходят на трассу по отдельности, в отведённом интервале.",
@@ -18966,7 +19059,9 @@
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOEMEDVEDKOVOMARAFON"
       }
-    }
+    },
+    "deadline": "2027-08-23",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOEMEDVEDKOVOMARAFON"
   },
   "Можайский марафон": {
     "description": "Можайский пробег проходит по брусчатке вокруг Богдановского пруда. Трасса огибает прибрежный сквер, а точка сбора находится у воды. Участники начинают бег раздельно, в пределах общего стартового окна.",
@@ -19079,7 +19174,9 @@
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MOZhAYSKIYMARAFON2027"
       }
-    }
+    },
+    "deadline": "2027-08-25",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MOZhAYSKIYMARAFON2027"
   },
   "Орехово-Борисово Южное марафон": {
     "description": "Трасса районного пробега проходит в парке «Шмелёвский ручей». Под ногами на круге чередуются асфальт и деревянные настилы. Участники выбирают момент начала в рамках общего окна.",
@@ -19192,7 +19289,9 @@
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOETUShINOMARAFON"
       }
-    }
+    },
+    "deadline": "2027-08-30",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOETUShINOMARAFON"
   },
   "Токийский марафон": {
     "description": "Трасса начинается у здания правительства Токио и заканчивается у Токийского вокзала. Между этими точками бегуны минуют ворота Каминаримон в Асакусе, район Рёгоку и торговые улицы Гиндзы.",
@@ -20206,7 +20305,9 @@
         "slot_id": 4,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BegushchiyNalchik16052027"
       }
-    }
+    },
+    "deadline": "2027-05-14",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BegushchiyNalchik16052027"
   },
   "Осакский марафон": {
     "description": "Марафон начинается у здания правительства префектуры Осака. Финиш расположен в парке Осакского замка. На трассе фиксируют промежуточные результаты, в том числе на отметке полумарафона.",
@@ -21084,7 +21185,10 @@
         "slot_id": 4,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027"
       }
-    }
+    },
+    "deadline": "2027-05-22",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027",
+    "deadlineTime": "07:00"
   },
   "Фестиваль бега «Южный ветер»- V Открытый чемпионат г. Ростова-на-Дону по марафону": {
     "description": "На гребном канале «Дон» в Ростове-на-Дону проходит фестиваль, в программу которого входит открытый чемпионат города по марафону. Для детей предусмотрены соревновательный и несоревновательный забеги.",
@@ -23067,7 +23171,9 @@
         "slot_id": 1,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DesyatyyKubokbegovogoklubaChelRunners"
       }
-    }
+    },
+    "deadline": "2027-02-20",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DesyatyyKubokbegovogoklubaChelRunners"
   },
   "Симферопольский полумарафон": {
     "description": "Весенний полумарафон в Симферополе со стартом в парке имени Гагарина. Перед основными дистанциями проходят отдельные забеги для детей и подростков. К участию допускают и воспитанников спортивных школ, и обычных любителей бега.",
@@ -23222,7 +23328,9 @@
         "slot_id": 5,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Simferopolskiypolumarafon2027"
       }
-    }
+    },
+    "deadline": "2027-03-08",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Simferopolskiypolumarafon2027"
   },
   "Бабушкинский марафон": {
     "description": "Районный забег CITY RUN в Бабушкинском парке. Короткий круг идёт по периметру парка, по брусчатке и асфальту. Стартуют у детской площадки в несколько волн — днём и вечером, поэтому время старта можно выбрать.",
@@ -23337,7 +23445,9 @@
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BABUShKINSKIYMARAFON2027"
       }
-    }
+    },
+    "deadline": "2027-06-16",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BABUShKINSKIYMARAFON2027"
   },
   "Южное Бутово марафон": {
     "description": "Забег по внешним дорожкам парка «Южное Бутово», в серии CITY RUN о районах Москвы. Круг здесь длиннее, чем на многих других этапах, покрытие — асфальт и брусчатка. Участники собираются на деревянном настиле рядом с метро «Улица Горчакова».",
@@ -23452,7 +23562,9 @@
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOEBUTOVOMARAFON"
       }
-    }
+    },
+    "deadline": "2027-08-16",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOEBUTOVOMARAFON"
   },
   "Южнопортовый марафон": {
     "description": "Трасса соединяет Южнопортовый сквер и набережную: бегуны повторяют круг по асфальту и брусчатке. Место встречи — памятник к 90-летию района в центре сквера. Это этап московской серии CITY RUN с несколькими стартовыми волнами в будний день.",
@@ -23567,7 +23679,9 @@
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOPORTOVYYMARAFON"
       }
-    }
+    },
+    "deadline": "2027-08-18",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNOPORTOVYYMARAFON"
   },
   "38 Волгоград марафон": {
     "description": "Городской марафон с многолетней историей проходит в центре Волгограда. Стартовый городок расположен недалеко от набережной, аллеи Героев и панорамы «Сталинградская битва». Марафонскую дистанцию можно разделить с командой в эстафете, для детей есть отдельный забег.",
@@ -23781,7 +23895,9 @@
         "slot_id": 7,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=38VOLGOGRADMARAFON2027"
       }
-    }
+    },
+    "deadline": "2027-05-06",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=38VOLGOGRADMARAFON2027"
   },
   "Степной Волк": {
     "slots": [
@@ -24238,7 +24354,9 @@
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=POKROVSKOESTREShNEVOMARAFON2027"
       }
-    }
+    },
+    "deadline": "2027-09-01",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=POKROVSKOESTREShNEVOMARAFON2027"
   },
   "Солонешное трейл": {
     "description": "Трейл по горным тропам Солонешенского района Алтайского края. В этих местах находится Денисова пещера, известная археологическими находками. Участникам рекомендуют бежать с загруженным треком, а для детей и подростков проводят отдельный короткий старт.",
@@ -24492,7 +24610,9 @@
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YaSENEVOMARAFON"
       }
-    }
+    },
+    "deadline": "2027-09-22",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YaSENEVOMARAFON"
   },
   "Марафон в песках": {
     "state": "soldout",
