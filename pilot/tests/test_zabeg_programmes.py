@@ -1,15 +1,18 @@
 """Программы городов ЗаБег.РФ на Russia Running: время дистанций читается из `programHtml`."""
 from copy import deepcopy
 import json
+import re
 from pathlib import Path
 from unittest import TestCase
 
 from pilot.check_sources import SOURCE_REGISTRY, load_baselines, parse_api_programme
 
 CITIES = {
-    '304': {1: '2027-05-22 09:10', 3: '2027-05-22 09:20'},  # Ялта: 21,1 км не читаем — билет и программа расходятся
+    '304': {1: '2027-05-22 09:10', 2: '2027-05-22 09:00', 3: '2027-05-22 09:20'},  # 21,1 км: билет 09:10, берём раннее
     '309': {1: '2027-05-22 09:00', 2: '2027-05-22 09:00', 3: '2027-05-22 09:00'},
     '310': {1: '2027-05-22 09:00', 2: '2027-05-22 09:00', 3: '2027-05-22 09:00'},
+    '328': {1: '2027-05-22 09:15', 2: '2027-05-22 09:00', 3: '2027-05-22 09:25'},  # в программе нет года
+    '330': {1: '2027-05-22 09:00', 2: '2027-05-22 09:00', 3: '2027-05-22 12:15', 4: '2027-05-22 08:00'},  # расписание в описании
 }
 
 
@@ -31,13 +34,17 @@ class ZabegProgrammeTests(TestCase):
 
     def test_wrong_day_year_or_event_code_confirms_nothing(self):
         for key in CITIES:
+            field = SOURCE_REGISTRY['api_programmes'][key].get('field', 'programHtml')
             for kind in ('code', 'day', 'year'):
                 payload = deepcopy(self.payloads[key])
                 if kind == 'code':
                     payload['code'] = 'other'
+                elif kind == 'day':
+                    payload[field] = re.sub(r'(?<!\d)22(\s+мая)', r'23\1', payload[field])
+                elif key not in ('328', '330'):
+                    payload[field] = payload[field].replace('2027', '2026')
                 else:
-                    payload['programHtml'] = payload['programHtml'].replace('22', '23', 1) if kind == 'day' \
-                        else payload['programHtml'].replace('2027', '2026')
+                    continue  # у №328 и №330 года в дате программы нет — он берётся из дат события
                 with self.subTest(city=key, kind=kind), self.assertRaises(ValueError):
                     self.parse(key, payload)
 

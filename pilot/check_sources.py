@@ -1032,8 +1032,13 @@ def parse_api_programme(data, baseline, *, event):
     dates = [published_datetime(payload[key]).date().isoformat() for key in ('beginDate','endDate')]
     if dates[0] != dates[1] or not dates[0].startswith('2027-'):
         raise SourceError('Programme requires a single confirmed day in 2027')
-    text = visible_text(BeautifulSoup(payload.get('programHtml') or '', 'html.parser'))
+    # Программа обычно в programHtml; у части городов расписание лежит в другом поле (`field`) и дата без года.
+    text = visible_text(BeautifulSoup(payload.get(event.get('field', 'programHtml')) or '', 'html.parser'))
     found = list(re.finditer(event['date_pattern'], text, re.I))
+    if len(found) == 1 and not re.search(r'20\d{2}', found[0]['date']):
+        # Год берётся из дат события, которые уже проверены выше; шаблон даты допускает и запись с годом.
+        text = text[:found[0].end('date')] + ' ' + dates[0][:4] + text[found[0].end('date'):]
+        found = list(re.finditer(event['date_pattern'], text, re.I))
     if len(found) != 1 or extract_date(found[0]['date'], expected_year=2027) != dates:
         raise SourceError('Programme date conflicts with event date or is missing')
     profile = dict(event['profile'], dates=[event['date_pattern']])
