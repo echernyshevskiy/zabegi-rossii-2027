@@ -242,10 +242,15 @@ def definitions(baselines):
             return ('date_range','distances_km','registration','price_rub') if profile['html_kind']=='otime' else ('date_range',)
         if provider=='reviewed_platform':return ('date_range','distances_km','registration')
         return ('date_range','distances_km') if provider=='ironstar_primary' else ('date_range',)
+    def media_type(profile):
+        # Карточка RussiaRunning по адресу /api/ приходит данными, а не страницей (22.12.2026, №300).
+        if profile.get('provider')=='reviewed_platform' and profile['primary']['provider']=='russiarunning':return 'application/json'
+        if profile.get('provider') in PAGE_PROVIDERS and profile['url'].startswith('https://reg.russiarunning.com/api/'):return 'application/json'
+        return 'text/html'
     from pilot.abroad_additions import parse_lottery_watch
     known=[(rid,profile) for rid,profile in profiles().items() if applies(profile,rid,names)]
     return [*(Source('announcement-'+rid,names[int(rid)],profile['url'],
-                     'application/json' if profile.get('provider')=='reviewed_platform' and profile['primary']['provider']=='russiarunning' else 'text/html',
+                     media_type(profile),
                      partial(parse_announcement,profile=profile),
                      checks(profile))
               for rid,profile in known),
