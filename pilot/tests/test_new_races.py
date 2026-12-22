@@ -105,6 +105,28 @@ class Queue(unittest.TestCase):
         with patch.object(n,'target',return_value=ROUTE):after,changes=n.update(q,state,out['work/races.txt'],json.loads(out['work/race_details.json']),fetch=lambda _:raw(),now=NOW)
         self.assertFalse(changes);self.assertEqual(after['counts'],dict(closed=2))
 
+    def test_starts_of_an_unmerged_proposal_are_read_again_first(self):
+        # 21.12.2026: второй прогон не перечитал семь городов, и их PR остался без слияния.
+        first,second=candidate('a'),candidate('b')
+        def route(row):return dict(ROUTE,url=ROUTE['url']+'#'+row['id'])
+        def run(previous,awaiting,when):
+            seen=[]
+            def fetch(url):seen.append(url[-1]);return raw()
+            with patch.object(n,'target',side_effect=route),patch.object(n,'rules',return_value=dict(n.rules(),max_requests=1)):
+                state,changes=n.update(dict(entries={r['id']:deepcopy(r) for r in (first,second)}),previous,RACES,{},fetch=fetch,now=when,awaiting=awaiting)
+            return state,[c['race'] for c in changes],seen
+        state,names,seen=run({},(),NOW);self.assertEqual((names,seen),([ROUTE['name']],['a']))
+        later=datetime(2026,12,10,13,tzinfo=timezone.utc)
+        self.assertEqual(run(state,{ROUTE['name']},later)[1:],([ROUTE['name']],['a']))
+        self.assertEqual(run(state,(),later)[2],['b'])
+
+    def test_only_the_last_open_proposal_is_awaited(self):
+        plan=dict(changes=[dict(field='race_addition',race='Новый'),dict(field='price_rub',race='Старый')])
+        self.assertEqual(n.awaiting_merge(dict(current='k'),dict(proposals=dict(k=plan))),{'Новый'})
+        for outcome in ('merged','closed'):
+            self.assertEqual(n.awaiting_merge(dict(current='k'),dict(proposals=dict(k=dict(plan,outcome=outcome)))),set())
+        self.assertEqual(n.awaiting_merge({},{}),set())
+
     def test_failure_never_uses_old_success(self):
         q=dict(entries={'a':candidate()})
         with patch.object(n,'target',return_value=ROUTE):state,_=n.update(q,{},RACES,{},fetch=lambda _:raw(),now=NOW)

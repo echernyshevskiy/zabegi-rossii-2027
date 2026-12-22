@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import patch
 
 from pilot.check_sources import Source,make_field,rr_inventory,inventory_fields,myrace_inventory
-from pilot.course_inventory import update_inventory,compare,catalogue_gaps
+from pilot.course_inventory import update_inventory,compare,catalogue_gaps,matched_by_length
 from pilot.review_queue import classify_field,fingerprint
 from bs4 import BeautifulSoup
 from datetime import datetime
@@ -13,6 +13,37 @@ from pilot.scope_policy import legacy_scope
 def course(code,km,name=None,**extra):
     return dict(code=code,name=name or code,km=km,date='2027-05-01',relay=False,audience='adult',
                 catalog_id=None,variants=[{'code':code,'name':name or code}],**extra)
+
+
+class LengthMatching(unittest.TestCase):
+    """Подписи площадки «Гулар 45 км» и календаря «45 км» — одна дистанция, если длина и день единственные."""
+    def ids(self,rows,slots):
+        return [r['catalog_id'] for r in matched_by_length(rows,slots)]
+
+    def slot(self,sid,km,name='',date='2027-05-01'):
+        return dict(id=sid,km=km,name=name,date=date)
+
+    def test_unique_length_and_day(self):
+        rows=[course('a',45,'Гулар 45 км'),course('b',7,'Тауита 7 км')]
+        self.assertEqual(self.ids(rows,[self.slot(1,7,'7 км'),self.slot(3,45,'45 км')]),[3,1])
+        self.assertIsNone(rows[0]['catalog_id'])  # пара не сохраняется в снимке
+
+    def test_real_differences_remain_questions(self):
+        cases=[('Тез-Баир',55,self.slot(1,53,'Тез-Баир · 53 км')),          # другая длина
+               ('Ляжги 4',4,self.slot(1,4,'4 км','2027-05-02')),             # другой день
+               ('5 км',5,dict(id=1,km=5,name='5 км')),                       # день в календаре не указан
+               ('Гулар 45 км',45,self.slot(1,45,'Орцахуа 45 км')),           # другое название
+               ('Скандинавская ходьба 5 км',5,self.slot(1,5,'5 км')),
+               ('5 км / Онлайн-забег',5,self.slot(1,5,'5 км'))]
+        for name,km,slot in cases:
+            with self.subTest(name):self.assertEqual(self.ids([course('a',km,name)],[slot]),[None])
+
+    def test_ambiguity_on_either_side(self):
+        ages=[course('a',5,'5 км 14-59 лет'),course('b',5,'5 км 60-69 лет')]
+        self.assertEqual(self.ids(ages,[self.slot(1,5,'5 км')]),[None,None])
+        self.assertEqual(self.ids(ages[:1],[self.slot(1,5),self.slot(2,5)]),[None])
+        bound=dict(course('c',5,'5 км'),catalog_id=1)
+        self.assertEqual(self.ids([bound,ages[0]],[self.slot(1,5)]),[1,None])
 
 
 class InventoryChecks(unittest.TestCase):

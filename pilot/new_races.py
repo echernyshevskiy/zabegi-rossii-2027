@@ -200,7 +200,13 @@ def proposal_rows(proposals):
     return rows
 
 
-def update(queue,previous,races,details,*,fetch=request,now=None,proposals=()):
+def awaiting_merge(previous_auto,auto):
+    """Новые старты последнего предложения, которое ещё не слито и не закрыто."""
+    plan=auto.get('proposals',{}).get(previous_auto.get('current'),{})
+    return set() if plan.get('outcome') else {c['race'] for c in plan.get('changes',[]) if c['field']=='race_addition'}
+
+
+def update(queue,previous,races,details,*,fetch=request,now=None,proposals=(),awaiting=()):
     now=now or datetime.now(timezone.utc);stamp=now.isoformat();day=moscow_day(stamp).isoformat();config=rules()
     state=deepcopy(previous or dict(version=1,next_number=1,entries={}))
     existing=rows(races);rid=next_race_id(int(r[0]) for r in existing)-1;changes=[]
@@ -213,7 +219,12 @@ def update(queue,previous,races,details,*,fetch=request,now=None,proposals=()):
         entry=state['entries'].setdefault(row['id'],dict(number=state['next_number'],id=row['id']))
         if entry['number']==state['next_number']:state['next_number']+=1
         entry.update(revision=row['revision'],race=row['race'],start=row['start'],place=row.get('discovery_members',[{}])[0].get('place',''),row=deepcopy(row))
-    selected=sorted(candidates,key=lambda r:(state['entries'][r['id']].get('last_attempt',''),r['start'],r['id']))
+    # Сливается только PR последнего прогона, поэтому старты из ещё не слитого предложения
+    # перечитываются первыми и попадают в новое, а не ждут конца очереди чтения (22.12.2026).
+    def waiting(r):
+        entry=state['entries'][r['id']]
+        return entry.get('disposition')=='automatic' and bool(entry.get('card')) and catalog_name(entry['card']) in awaiting
+    selected=sorted(candidates,key=lambda r:(not waiting(r),state['entries'][r['id']].get('last_attempt',''),r['start'],r['id']))
     routes={};keys=[];official=None
     def resolve(route):
         nonlocal official
@@ -317,8 +328,10 @@ def prepare():
         p=folder/name;return json.loads(p.read_text(encoding='utf-8')) if p.exists() else default
     queue=load('review-state.json',{});details=json.loads(Path('work/race_details.json').read_text(encoding='utf-8-sig'));races=Path('work/races.txt').read_text(encoding='utf-8-sig')
     from pilot.proposal_queue import load as load_proposals
-    state,additions=update(queue,load('previous-new-races.json',{}),races,details,proposals=load_proposals(folder/'proposals.json'))
-    auto=load('auto-state.json',{});old=auto.get('current');plan=auto.get('proposals',{}).get(old,{})
+    auto=load('auto-state.json',{})
+    state,additions=update(queue,load('previous-new-races.json',{}),races,details,proposals=load_proposals(folder/'proposals.json'),
+                           awaiting=awaiting_merge(load('previous-auto-state.json',{}),auto))
+    old=auto.get('current');plan=auto.get('proposals',{}).get(old,{})
     candidates, earlier_executor = package_candidates(
         plan.get('changes', []), additions, load('auto-preview.json', {}).get('executor', [])
     )

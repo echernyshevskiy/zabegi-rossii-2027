@@ -331,7 +331,7 @@ class CloseAppliedTests(unittest.TestCase):
         self.run_git('checkout', '-q', 'main')
         return head
 
-    def closed(self, pr=None, later=None, enabled='on'):
+    def closed(self, pr=None, later=None, enabled='on', state=None):
         pr, calls = pr or self.pr, []
         def command(*args):
             calls.append(args)
@@ -342,7 +342,7 @@ class CloseAppliedTests(unittest.TestCase):
             return '' if args[0] == 'fetch' else self.run_git(*args)
         with patch.object(live, 'command', side_effect=command), patch.object(live, 'git', side_effect=git), \
              patch.object(live, 'view', return_value=later or pr):
-            live.close_applied('owner/repo', 'catalog-bot', enabled)
+            live.close_applied('owner/repo', 'catalog-bot', enabled, state)
         self.calls = calls
         return [c for c in calls if c[:3] == ('gh', 'pr', 'close')]
 
@@ -363,6 +363,38 @@ class CloseAppliedTests(unittest.TestCase):
         head = self.branch({'a': 4500, 'b': 5500})
         self.commit({'a': 4500, 'b': 5000})
         self.assertEqual(self.closed(dict(self.pr, headRefOid=head)), [])
+
+    def superseded(self, *, url='https://example.org/new', head_extra=None, current='', retired=False, price=4500):
+        """Старый PR с новым стартом и ценой; в main то же пришло следующим прогоном."""
+        def details(checked, price):
+            route = {'route': {'url': 'https://example.org/new'}, 'checked_at': checked}
+            return {'Старый': {'slots': [{'id': 1, 'price': price}]}, 'Новый': {'newRaceSource': route}}
+        races = {'work/races.txt': '1|05-01\n'}
+        self.base = self.commit({'Старый': {'slots': [{'id': 1, 'price': 4000}]}}, races)
+        old = details('первый прогон', 4500)
+        head = self.branch(old, {**races, **(head_extra or {})})
+        plan = dict(base_sha=self.base, files={
+            self.DATA: live.digest(json.dumps(old, indent=2) + '\n'), 'work/races.txt': live.digest(races['work/races.txt'])},
+            changes=[dict(race='Старый', race_id=1, field='price_rub', slot_id=1, subject='slot:1', old=4000, new=4500),
+                     dict(race='Новый', race_id=2, field='race_addition', slot_id=None, subject='event', old=None,
+                          new=dict(row='2|', detail=old['Новый'], distance_ids=[]))])
+        fresh = details('второй прогон', price)
+        fresh['Новый']['newRaceSource']['route']['url'] = url
+        fresh['Новый']['retiredRace'] = retired
+        self.commit(fresh, races)
+        key = live.plan_id(plan)
+        pr = dict(self.pr, headRefOid=head, headRefName='pilot/auto-' + key)
+        return self.closed(pr, state=dict(proposals={key: plan}, current=key if current == 'same' else current))
+
+    def test_pr_replaced_by_the_next_run_is_closed_despite_another_check_time(self):
+        # PR №496, 21.12.2026: те же города предложены заново, у карточек другое время проверки.
+        self.assertEqual(len(self.superseded()), 1)
+
+    def test_replaced_pr_stays_open_when_anything_differs(self):
+        for case in (dict(url='https://example.org/other'), dict(retired=True), dict(price=4700),
+                     dict(current='same'), dict(head_extra={'pilot/code.py': 'x = 1\n'})):
+            with self.subTest(case):
+                self.assertEqual(self.superseded(**case), [])
 
     def test_files_outside_the_calendar_and_empty_prs_stay_open(self):
         extra = {'pilot/code.py': 'changed = True\n'}
