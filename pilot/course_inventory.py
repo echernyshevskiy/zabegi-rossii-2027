@@ -38,6 +38,41 @@ def catalogue_options(records):
     return [row for row in records if counts(row)]
 
 
+OTHER_START = re.compile(r'онлайн|online|виртуальн|virtual|ходьб|nordic|каникросс|велос|\bbike\b|лыж|самокат|рогейн|ориентир', re.I)
+COURSE_WORD = re.compile(r'[^\W\d_]{3,}')
+LENGTH_WORDS = {'забег', 'дистанция', 'трейл', 'бег', 'run', 'trail'}
+
+
+def course_words(name):
+    return set(COURSE_WORD.findall((name or '').casefold().replace('ё', 'е'))) - LENGTH_WORDS
+
+
+def matched_by_length(records, slots):
+    """Pair a source course with the only catalogue course of the same length and day.
+
+    Used solely to count composition gaps: the pair is never saved and never binds
+    a price or a start time. The length must be equal without rounding, the day explicit
+    on both sides, and the match unique on both sides, bound courses included. When both
+    names carry a title («Гулар», «Тауита»), the titles must share a word.
+    """
+    def key(row):
+        return row.get('km'), row.get('date')
+
+    taken = {r['catalog_id'] for r in records if r.get('catalog_id') is not None}
+    result = []
+    for row in records:
+        same = [s for s in slots if key(s) == key(row)]
+        if (row.get('catalog_id') is None and None not in key(row) and not row.get('mapping_changed')
+                and not row['relay'] and row['audience'] != 'kids' and not OTHER_START.search(row['name'])
+                and len(same) == 1 and same[0]['id'] not in taken
+                and sum(key(r) == key(row) for r in records) == 1):
+            title, source = course_words(same[0].get('name')), course_words(row['name'])
+            if not title or not source or title & source:
+                row = dict(row, catalog_id=same[0]['id'])
+        result.append(row)
+    return result
+
+
 def compare_reviewed_reference(reference, records):
     """Apply a pinned interpretation to the identical raw reference for comparison."""
     reviewed = {row['code']: row for row in records
@@ -117,7 +152,9 @@ def update_inventory(report,baselines,previous,decisions):
         gap_records=catalogue_options(records) if key.startswith(('russiarunning-', 'new-race-')) and scope=='running_courses' else records
         # Детские старты не сверяются: их появление, исчезновение и пробелы не создают вопросов.
         # С 15.12 — и детские без пометки (название, до 1 км), и эстафеты: см. pilot/scope_policy.py.
-        gap=catalogue_gaps(composition(gap_records,race['slots']),dict(race,slots=composition_slots(race['slots'])),scope,rows[0].get('tracked_ids',[]))
+        gap_slots=composition_slots(race['slots']);gap_records=composition(gap_records,race['slots'])
+        if key.startswith('russiarunning-') and scope=='running_courses':gap_records=matched_by_length(gap_records,gap_slots)
+        gap=catalogue_gaps(gap_records,dict(race,slots=gap_slots),scope,rows[0].get('tracked_ids',[]))
         signature=fingerprint([{k:s.get(k) for k in ('id','name','km','date','audience','disciplineCode')} for s in race['slots']])
         if original and original.get('dismissed_catalog')==signature and original.get('dismissed_source')==fingerprint(records):
             gap={}

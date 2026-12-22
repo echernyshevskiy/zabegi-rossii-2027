@@ -19,9 +19,9 @@ ROOT = Path(__file__).parents[2]
 class BotIdentityTests(TestCase):
     def test_github_confirmed_bot_owns_commits_and_git_auth(self):
         user = {'id': 12345, 'login': 'catalog-bot[bot]', 'type': 'Bot'}
-        with patch('subprocess.check_output', return_value=json.dumps(user).encode()) as api, patch('subprocess.run') as run:
+        with patch('pilot.bot_identity.read', return_value=json.dumps(user)) as api, patch('subprocess.run') as run:
             configure('catalog-bot')
-        api.assert_called_once_with(['gh', 'api', 'users/catalog-bot[bot]'])
+        api.assert_called_once_with('users/catalog-bot[bot]')
         self.assertEqual([c.args[0] for c in run.call_args_list], [
             ['git', 'config', 'user.name', 'catalog-bot[bot]'],
             ['git', 'config', 'user.email', '12345+catalog-bot[bot]@users.noreply.github.com'],
@@ -33,13 +33,13 @@ class BotIdentityTests(TestCase):
         for user in ({'id': 12345, 'login': 'owner', 'type': 'User'},
                      {'id': '12345', 'login': 'catalog-bot[bot]', 'type': 'Bot'},
                      {'id': 12345, 'login': 'catalog-bot[bot]', 'type': 'User'}):
-            with patch('subprocess.check_output', return_value=json.dumps(user).encode()), patch('subprocess.run') as run:
+            with patch('pilot.bot_identity.read', return_value=json.dumps(user)), patch('subprocess.run') as run:
                 with self.assertRaises(ValueError):
                     configure('catalog-bot')
                 run.assert_not_called()
 
     def test_invalid_slug_rejected_before_api_or_git(self):
-        with patch('subprocess.check_output') as api:
+        with patch('pilot.bot_identity.read') as api:
             with self.assertRaises(ValueError):
                 configure('bot;echo bad')
             api.assert_not_called()

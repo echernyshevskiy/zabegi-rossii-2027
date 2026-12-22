@@ -5,12 +5,14 @@ import os
 import re
 import subprocess
 
+from pilot.github_read import read
+
 
 def configure(slug):
     if not re.fullmatch(r'[a-z0-9][a-z0-9-]*', slug):
         raise ValueError('Некорректное имя приложения GitHub')
     login = slug + '[bot]'
-    user = json.loads(subprocess.check_output(['gh', 'api', f'users/{login}']))
+    user = json.loads(read(f'users/{login}'))
     if type(user.get('id')) is not int or user['id'] <= 0 or user.get('login') != login or user.get('type') != 'Bot':
         raise ValueError('GitHub не подтвердил учётную запись приложения')
     subprocess.run(['git', 'config', 'user.name', login], check=True)

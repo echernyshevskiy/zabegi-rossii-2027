@@ -26,7 +26,8 @@ def command(*args):
 
 
 def api(path):
-    return json.loads(command('gh', 'api', '--method', 'GET', path))
+    from pilot.github_read import read
+    return json.loads(read(path))
 
 
 def git(*args):
@@ -406,7 +407,31 @@ def already_applied(main, head):
     return merged.stdout.strip() == git('rev-parse', main + '^{tree}')
 
 
-def close_applied(repo, slug, enabled):
+def values_in_main(plan, main, head):
+    """Все правки предложения уже есть в main, хотя файлы целиком не совпадают.
+
+    Так бывает, когда следующий прогон предложил то же вместе с новыми правками: у новых
+    стартов другое время проверки и номер. Ветка должна точно совпадать с записанным планом.
+    """
+    paths = set(git('diff', '--name-only', git('merge-base', main, head), head).splitlines())
+    if (not paths or not paths <= set(plan['files'])
+            or any(digest(git('show', f'{head}:{p}') + '\n') != wanted for p, wanted in plan['files'].items())):
+        return False
+    details = json.loads(git('show', f'{main}:{FILES[0]}'))
+    races = git('show', f'{main}:{FILES[1]}')
+    changes = [c for c in plan['changes'] if c['field'] != 'source_notes']
+
+    def present(change):
+        if change['field'] != 'race_addition':
+            return field_value(details, change, races) == change['new']
+        current = details.get(change['race'], {})
+        url = change['new']['detail'].get('newRaceSource', {}).get('route', {}).get('url')
+        return (bool(url) and not current.get('retiredRace')
+                and current.get('newRaceSource', {}).get('route', {}).get('url') == url)
+    return bool(changes) and all(map(present, changes))
+
+
+def close_applied(repo, slug, enabled, state=None):
     """Закрыть автоматические PR от старой main, все правки которых в ней уже есть."""
     if enabled != 'on':
         return
@@ -418,7 +443,10 @@ def close_applied(repo, slug, enabled):
         main = git('ls-remote', '--heads', 'origin', 'refs/heads/main').split()[0]
         head = initial['headRefOid']
         git('fetch', '--no-tags', 'origin', main, head)
-        if not already_applied(main, head):
+        key = initial['headRefName'].removeprefix('pilot/auto-')
+        plan = (state or {}).get('proposals', {}).get(key)
+        if not already_applied(main, head) and not (
+                plan and state.get('current') != key and plan_id(plan) == key and values_in_main(plan, main, head)):
             continue
         latest = view(repo, initial['number'])
         if not bot_pr(latest, slug, initial['headRefName']) or latest['headRefOid'] != head:
@@ -478,7 +506,8 @@ def main():
     parser.add_argument('--key', default='')
     args = parser.parse_args()
     if args.mode == 'close-applied':
-        close_applied(os.environ['GITHUB_REPOSITORY'], os.environ['APP_SLUG'], os.environ.get('AUTO_APPLY', 'off'))
+        saved = json.loads(args.state.read_text(encoding='utf-8')) if args.state.exists() else None
+        close_applied(os.environ['GITHUB_REPOSITORY'], os.environ['APP_SLUG'], os.environ.get('AUTO_APPLY', 'off'), saved)
         return
     state = json.loads(args.state.read_text(encoding='utf-8'))
     params = dict(repo=os.environ['GITHUB_REPOSITORY'], slug=os.environ['APP_SLUG'], state=state,

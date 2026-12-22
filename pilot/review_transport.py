@@ -11,7 +11,8 @@ def command(*args):
 
 
 def api(path):
-    return json.loads(command('gh', 'api', '--method', 'GET', path))
+    from pilot.github_read import read
+    return json.loads(read(path))
 
 
 def write(method, path, value):
@@ -22,8 +23,8 @@ def write(method, path, value):
 
 
 def comments(repo):
-    pages = json.loads(command('gh', 'api', '--paginate', '--slurp',
-                               f'repos/{repo}/issues/{ISSUE}/comments?per_page=100'))
+    from pilot.github_read import read
+    pages = json.loads(read('--paginate', '--slurp', f'repos/{repo}/issues/{ISSUE}/comments?per_page=100'))
     return [row for page in pages for row in page]
 
 

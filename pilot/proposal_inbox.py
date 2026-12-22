@@ -133,7 +133,8 @@ def evaluate(proposal,races,source_check=None):
 
 
 def api(path):
-    return json.loads(subprocess.check_output(['gh','api','--paginate','--slurp',path],text=True,encoding='utf-8',timeout=60))
+    from pilot.github_read import read
+    return json.loads(read('--paginate','--slurp',path))
 
 
 def flatten(pages):return [v for page in pages for v in page] if pages and isinstance(pages[0],list) else pages
