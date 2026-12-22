@@ -139,6 +139,68 @@ class Recognition(unittest.TestCase):
         self.assertEqual(definitions({NAME: race(slot(1, 5), links=('https://toplist.run/race/x',))})[0].url,
                          'https://toplist.run/race/x')
 
+    def test_ironstar_programme_table(self):
+        """IRONSTAR (22.12.2026, №151–153, 180, 181): «Начало · Конец · Мероприятие», старт — строка «Забег <БРЕНД>»."""
+        fixture = Path(__file__).parent / 'fixtures/start_programme_ironstar_voronezh.html'
+        html = fixture.read_text(encoding='utf-8')
+        day = ('2027-06-05', '2027-06-05')
+
+        def got(title, *slots, source=html, dates=day):
+            base = race(*(slots or (slot(1, 5),)), dates=dates)
+            return {sid: value for sid, (value, _) in read(source, base, name=title).items()}
+
+        self.assertEqual(got('MANSTAR Воронеж'), {1: '2027-06-05 18:00'})
+        self.assertEqual(got('IRONLADY Воронеж'), {1: '2027-06-05 17:00'})
+        # Без названия старта, с чужим брендом или с двумя взрослыми дистанциями ничего не угадывается.
+        self.assertEqual(got(''), {})
+        self.assertEqual(got('STARKIDS Воронеж'), {})
+        self.assertEqual(got('MANSTAR Воронеж', slot(1, 5), slot(2, 10)), {})
+        # Детская дистанция не мешает: взрослая одна.
+        self.assertEqual(got('MANSTAR Воронеж', slot(1, 5), slot(2, 1, audience='kids')), {1: '2027-06-05 18:00'})
+        # Старт на другой день, чем у дистанции или карточки, не берётся.
+        self.assertEqual(got('MANSTAR Воронеж', dates=('2027-06-06', '2027-06-06')), {})
+        self.assertEqual(got('MANSTAR Воронеж', slot(1, 5, date='2027-06-06'), dates=('2027-06-05', '2027-06-06')), {})
+        # Прошлый год, день недели не сходится, предварительное расписание, второй старт с другим временем.
+        self.assertEqual(got('MANSTAR Воронеж', source=html.replace('2027', '2026')), {})
+        self.assertEqual(got('MANSTAR Воронеж', source=html.replace('05.06.2027, суббота', '05.06.2027, пятница')), {})
+        self.assertEqual(got('MANSTAR Воронеж', source=html.replace('<h1>', '<p>Предварительное расписание</p><h1>')), {})
+        twice = html.replace('<tr><td>18:00</td>', '<tr><td>19:10</td><td></td><td>Забег MANSTAR</td><td>Парк</td></tr><tr><td>18:00</td>')
+        self.assertEqual(got('MANSTAR Воронеж', source=twice), {})
+        # Служебные строки с тем же брендом — не старты.
+        for row in ('<td>16:45</td><td></td><td>Разминка для участников IRONLADY и MANSTAR</td><td>Сцена</td>',
+                    '<td>19:00</td><td>19:30</td><td>Церемония награждения забегов IRONLADY, MANSTAR</td><td>Сцена</td>',
+                    '<td>15:00</td><td>20:00</td><td>Выдача стартовых пакетов MANSTAR</td><td>ЭКСПО</td>',
+                    '<td>00:00</td><td></td><td>Забег MANSTAR</td><td>Парк</td>',
+                    '<td>18:40</td><td>18:00</td><td>Забег MANSTAR</td><td>Парк</td>'):
+            only = html.split('<h3>05.06.2027')[0] + '<h3>05.06.2027, суббота</h3><table><tr>' + row + '</tr></table>'
+            self.assertEqual(got('MANSTAR Воронеж', source=only), {}, row)
+        # Другая запись старта: «Старт забега MANSTAR» без часов окончания.
+        short = html.replace('<td>18:00</td><td>18:40</td><td>Забег MANSTAR</td>', '<td>18:00</td><td></td><td>Старт забега MANSTAR</td>')
+        self.assertEqual(got('MANSTAR Воронеж', source=short), {1: '2027-06-05 18:00'})
+
+    def test_ironstar_reads_the_programme_page_of_the_event(self):
+        links = ('https://iron-star.com/event/manstar-voronezh-2027', 'https://iron-star.com/event/manstar-voronezh-2027/',
+                 'https://iron-star.com/', 'https://iron-star.com/event/f/sport-is-run', 'http://iron-star.com/event/x-2027')
+        source = definitions({NAME: race(slot(1, 5), links=links)})
+        self.assertEqual([s.url for s in source], ['https://iron-star.com/event/manstar-voronezh-2027/program'])
+        self.assertEqual(source[0].checks, ())
+
+    def test_reviewed_regulation_of_149_matches_the_catalogue(self):
+        """№149: положение (PDF MyRace) сверено 22.12.2026; изменённый файл фактов не даёт."""
+        from pilot.catalogue_snapshot import load_baselines
+        from pilot.check_sources import SOURCE_REGISTRY, parse_reviewed_regulation
+        document = SOURCE_REGISTRY['regulations']['149']
+        baseline = next(r for r in load_baselines().values() if r['id'] == 149)
+        slots = {s['id']: s for s in baseline['slots']}
+        self.assertEqual({f['slot_id']: f['value'][11:] for f in document['facts']},
+                         {1: '10:20', 2: '10:15', 3: '10:15', 4: '09:30', 5: '09:30'})
+        for fact in document['facts']:
+            slot = slots[fact['slot_id']]
+            self.assertEqual((fact['km'], fact['value'][:10]), (slot['km'], slot.get('date', baseline['dates'][0])))
+        changed = parse_reviewed_regulation(b'%PDF-1.4 other edition', baseline, document=document)
+        self.assertEqual([f['field'] for f in changed], ['regulation_revision'])
+        self.assertNotEqual(changed[0]['decision'], 'unchanged')
+
     def test_equal_lengths_are_not_guessed(self):
         base = race(slot(1, 10, name='Асфальт'), slot(2, 10, name='Трейл'))
         self.assertEqual(times('09:00 Старт на 10 км', base=base), {})

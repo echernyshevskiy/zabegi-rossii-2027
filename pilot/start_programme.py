@@ -20,7 +20,7 @@ PREFIX = 'programme-start-'
 # Сайты, где формат программы проверен на живых страницах. Страница берётся из ссылок карточки.
 HOSTS = frozenset({'krasmarafon.ru', 'racetime.online', 'reg.place', 'myrace.info', 'auroratrail.run',
                    'sib-events.ru', 'k-run.ru', 'turgoyak-sport.ru', 'taigatrail.run', 'startrail.ru',
-                   'winerunning.ru', 'toplist.run'})
+                   'winerunning.ru', 'toplist.run', 'iron-star.com'})
 MONTHS = ('января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября',
           'ноября', 'декабря')
 ENGLISH = ('january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october',
@@ -61,6 +61,12 @@ MILE = re.compile(r'\b(?:1\s+)?мил[яи]\b', re.I)
 # Racetime (22.12.2026): под заголовком «Дистанции» — список «3,2 км, 6,4 км, 9,6 км.», сразу за ним — «старт 10:00».
 LIST_ROW = re.compile(r'(?:\d{1,3}(?:[.,]\d+)?\s*км\s*(?:,|;|и)?\s*)+\.?', re.I)
 BARE_START = re.compile(rf'старт\s+{CLOCK}\.?', re.I)
+# IRONSTAR (22.12.2026): страница «Программа» — таблица «Начало · Конец · Мероприятие · Место» под заголовком дня
+# «05.06.2027, суббота»; старт забега — строка «18:00 18:40 Забег MANSTAR Адмиралтейская площадь».
+TABLE_DAY = re.compile(rf'(\d\d)\.(\d\d)\.(20\d\d),\s*({WEEKDAY})', re.I)
+TABLE_ROW = re.compile(rf'{CLOCK}(?:\s+{CLOCK})?\s+(?:старт\s+забега|забег|старт)\s+([A-Z][A-Z0-9]{{3,}})\b', re.I)
+KIDS_ROW = re.compile(r'дет|мальчик|девочк|юнош|\bлет\b|эстафет|ходьб', re.I)
+BRAND = re.compile(r'(?<![A-Za-z0-9])[A-Z][A-Z0-9]{3,}(?![A-Za-z0-9])')
 
 
 def lines(data):
@@ -151,7 +157,38 @@ def same_length(named, km):
     return any(named == short and low <= km <= high for short, low, high in ((21, 21, 21.11), (42, 42, 42.2)))
 
 
-def read(data, race, bare_start=False):
+def table_starts(rows, name, slots, dates):
+    """Старт «забега <БРЕНД>» в таблице программы дня: бренд назван и в названии старта, дистанция одна.
+
+    День берётся из заголовка «ДД.ММ.2027, день недели» (день недели обязан совпасть), строка с другим
+    брендом (детский забег, разминка «для участников IRONLADY и MANSTAR», награждение) не читается.
+    """
+    brands = set(BRAND.findall(name))
+    found = {}
+    if len(slots) != 1 or not brands:
+        return found
+    day = None
+    for row in rows:
+        if head := TABLE_DAY.fullmatch(row):
+            try:
+                stamp = date(int(head[3]), int(head[2]), int(head[1]))
+            except ValueError:
+                day = ''
+                continue
+            day = stamp.isoformat() if head[3] == '2027' and WEEKDAYS[stamp.weekday()] == head[4].lower() else ''
+            continue
+        match = TABLE_ROW.match(row)
+        if (not match or not day or not dates[0] <= day <= dates[1] or match[5].upper() not in brands
+                or KIDS_ROW.search(row)):
+            continue
+        time = f'{int(match[1]):02d}:{match[2]}'
+        if match[3] and (int(match[3]), int(match[4])) <= (int(match[1]), int(match[2])) or time == '00:00':
+            continue
+        found.setdefault(slots[0]['id'], {}).setdefault(f'{day} {time}', row)
+    return found
+
+
+def read(data, race, bare_start=False, name=''):
     """{номер дистанции: ('2027-ММ-ДД ЧЧ:ММ', строка программы)} для взрослых личных дистанций."""
     dates = race['dates']
     title, rows = lines(data)
@@ -219,6 +256,9 @@ def read(data, race, bare_start=False):
             continue
         for slot in named_slots(rest, section, slots):
             found.setdefault(slot['id'], {}).setdefault(value, row)
+    for slot_id, values in table_starts(rows, name, slots, dates).items():
+        for value, row in values.items():
+            found.setdefault(slot_id, {}).setdefault(value, row)
     if common:
         for slot in slots:
             for value, row in common:
@@ -244,9 +284,9 @@ def waiting(race):
             and s.get('audience', 'adult') == 'adult' and not is_relay_course(s)]
 
 
-def parse(data, baseline, bare_start=False):
+def parse(data, baseline, bare_start=False, name=''):
     from pilot.check_sources import make_field
-    values = read(data, baseline, bare_start)
+    values = read(data, baseline, bare_start, name)
     fields = []
     for slot in waiting(baseline):
         if slot['id'] not in values:
@@ -267,6 +307,11 @@ def pages(race):
         if (parts.scheme != 'https' or host not in HOSTS or parts.path in ('', '/')
                 or parts.path.lower().endswith(('.pdf', '.doc', '.docx'))):
             continue
+        # IRONSTAR: расписание лежит на отдельной странице «Программа» события.
+        if host == 'iron-star.com':
+            if not re.fullmatch(r'/event/[a-z0-9-]+/?', parts.path):
+                continue
+            link = f"https://iron-star.com{parts.path.rstrip('/')}/program"
         if link not in result:
             result.append(link)
     return result
@@ -281,5 +326,5 @@ def definitions(baselines):
         for number, url in enumerate(pages(race), 1):
             # Без обязательных полей: молчащая страница не считается сбоем и не заменяет другие источники.
             result.append(Source(f"{PREFIX}{race['id']}-{number}", name, url, 'text/html',
-                                  partial(parse, bare_start=urlsplit(url).hostname == 'toplist.run'), ()))
+                                  partial(parse, bare_start=urlsplit(url).hostname == 'toplist.run', name=name), ()))
     return result
