@@ -3533,6 +3533,53 @@
           "evidence": "Положение подтверждает 4 км 24 января. Текущее название и допуск с 14 лет подтверждает программа ВинРан, билет «Тепло - 4км» опубликован на MyRace."
         }
       ]
+    },
+    "149": {
+      "url": "https://myrace.info/static/2eabaaa2-730b-4cac-aad5-d505b6d73649.pdf",
+      "sha256": "8391484d898371550b6e453ec05bbc66695af18822177fe81e00162752753d5b",
+      "facts": [
+        {
+          "field": "slot_start",
+          "slot": "course-1",
+          "slot_id": 1,
+          "km": 3,
+          "value": "2027-06-05 10:20"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-2",
+          "slot_id": 2,
+          "km": 10,
+          "value": "2027-06-05 10:15"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-3",
+          "slot_id": 3,
+          "km": 14,
+          "value": "2027-06-05 10:15"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-4",
+          "slot_id": 4,
+          "km": 20,
+          "value": "2027-06-05 09:30"
+        },
+        {
+          "field": "slot_start",
+          "slot": "course-5",
+          "slot_id": 5,
+          "km": 30,
+          "value": "2027-06-05 09:30"
+        }
+      ],
+      "media_type": "application/pdf",
+      "reviewed_on": "2026-12-22",
+      "dates": [
+        "2027-06-04",
+        "2027-06-06"
+      ]
     }
   },
   "service_times": {
