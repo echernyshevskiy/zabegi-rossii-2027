@@ -202,6 +202,9 @@ def render_body(plan, run_url):
     labels = {'open': 'открыта', 'planned': 'ожидается', 'soldout': 'лимит исчерпан',
               'closed': 'закрыта', 'unknown': 'нет подтверждения'}
     def display(v):
+        if isinstance(v, dict) and set(v) == {'date', 'time'}:
+            from pilot.registration_deadline import label
+            return table_cell('до ' + label(v))
         return table_cell(labels.get(v, v) if isinstance(v, str) else v)
     lines = ['# Автообновление календаря', '',
              'Только подтверждённые категории владельца. Слияние выполняет приложение после четырёх зелёных проверок.', '',
@@ -219,7 +222,10 @@ def render_body(plan, run_url):
         if c['field'] == 'source_notes':
             # Служебные пометки — словари на тысячи знаков; в описании хватает их числа.
             old, value = f"пометок: {len(c['old'] or {})}", f"{len(c['new'] or {})}"
-        rows.append(f"| {table_cell(subject)} | {FIELD_NAMES.get(c['field'],c['field'])} | {old} → {value} | {links} |")
+        if c['field'] == 'registration_deadline' and c['new'] is None:
+            value = 'срок снят: запись открыта, прежний срок прошёл'
+        names = dict(FIELD_NAMES, registration_deadline='Срок приёма заявок')
+        rows.append(f"| {table_cell(subject)} | {names.get(c['field'],c['field'])} | {old} → {value} | {links} |")
     size = sum(map(len, lines)) + 1000
     for i, row in enumerate(rows):
         if size + len(row) + 1 > BODY_LIMIT:

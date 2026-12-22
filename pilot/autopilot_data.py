@@ -17,6 +17,9 @@ def value(details,change,races=None):
     if field=='registration':return d.get('state')
     if field=='source_notes':return d.get('autopilotNotes',{})
     if field=='cancellation':return d.get('cancelled',False)
+    if field=='registration_deadline':
+        from pilot.registration_deadline import current
+        return current(d)[0]
     if field=='date_range':
         if races:
             rows=[r for r in csv.reader(StringIO(races),delimiter='|',quoting=csv.QUOTE_NONE) if r and r[0]==str(change['race_id'])]
@@ -56,6 +59,15 @@ def patch(changes,details,races,registry=None,*,rollback=False):
             ensure_new(new,'\n'.join(lines),details)
             lines.append(new['row']);details[c['race']]=deepcopy(new['detail']);registry['races'][str(c['race_id'])]=new['distance_ids'];registered=True;continue
         if field=='source_notes':d['autopilotNotes']=deepcopy(new);continue
+        if field=='registration_deadline':
+            # deadlineSource отличает срок, прочитанный с площадки, от внесённого вручную: его проверяют перед слиянием.
+            if new is None:
+                for key in ('deadline','deadlineTime','deadlineSource'):d.pop(key,None)
+            else:
+                d['deadline']=new['date'];d['deadlineSource']=proof['url']
+                if new['time']:d['deadlineTime']=new['time']
+                else:d.pop('deadlineTime',None)
+            continue
         if field=='cancellation':d['cancelled']=new;continue
         if field=='registration':
             d['state']=new

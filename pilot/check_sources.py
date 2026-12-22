@@ -747,6 +747,31 @@ def russiarunning_registration_window(slots, *, incomplete_lineup):
     return make_field('registration_window', [first, last], None, proof, review=bool(incomplete_lineup))
 
 
+def russiarunning_deadline(slots, registrations, baseline, payload, *, now):
+    """Срок приёма заявок для календаря: общий срок взрослых дистанций (`pilot/registration_deadline.py`).
+
+    Поля нет, если общий срок поставить нельзя: сайт тогда ничего не показывает и ничего не закрывает.
+    Исключение — запись, которую организатор открыл снова: ранее прочитанный срок уже прошёл, а
+    взрослая дистанция открыта, и нового общего срока нет; тогда устаревший срок снимается."""
+    from pilot import registration_deadline as rule
+    moment = now.astimezone(timezone.utc).replace(tzinfo=None)
+    value, why = rule.derive(slots, baseline, platform=rule.platform_offset(payload), now=moment)
+    if value is not None:
+        adult = sum(rule.slot_kind(row, km, baseline) == 'adult' for row, _, km in slots)
+        return [dict(make_field('registration_deadline', value, None,
+                                f'{adult} взрослых слотов: registrationCloseDate, время площадки — UTC'), explicit=True)]
+    saved = baseline.get('registration_deadline') or {}
+    old, source = ({'date': saved['date'], 'time': saved.get('time')} if saved.get('date') else None), saved.get('source')
+    reopened = any(state['state'] == 'open' and rule.slot_kind(row, km, baseline) == 'adult'
+                   for (row, _, km), state in zip(slots, registrations))
+    zone = rule.site_offset(baseline)
+    if old and source and reopened and rule.moment(old) <= moment + zone:
+        return [dict(make_field('registration_deadline', None, None,
+                                f'Запись открыта, прежний срок прошёл, нового общего срока нет: {why}'),
+                     explicit=True, clears=True)]
+    return []
+
+
 def parse_russiarunning_api(data, baseline, *, code, course_map=None, now=None):
     payload = json.loads(data)
     if not isinstance(payload, dict) or payload.get('code') != code:
@@ -814,6 +839,8 @@ def parse_russiarunning_api(data, baseline, *, code, course_map=None, now=None):
         for row in registrations:
             if row['state']=='open':
                 row.update(state=None,reason='Сроки регистрации противоречат программе площадки')
+    else:
+        fields.extend(russiarunning_deadline(slots,registrations,baseline,payload,now=now))
     state = registration_aggregate(registrations)
     if state:
         count=sum(row['state']==state for row in registrations)
@@ -1533,7 +1560,7 @@ def russiarunning_api_source(key, race, code, html_identity=None, course_map=Non
     fallback = Source(key, race, f'https://events.run-rus.com/event/{code}', 'text/html',
                       partial(parse_registration_page, identity=html_identity), ('date_range',)) if html_identity else None
     return Source(key, race, url, 'application/json', partial(parse_russiarunning_api, code=code, course_map=course_map),
-                  ('date_range', 'lineup','distances_km', 'slot_start', 'registration_window', 'registration','course_inventory'), fallback=fallback)
+                  ('date_range', 'lineup','distances_km', 'slot_start', 'registration_window', 'registration_deadline', 'registration','course_inventory'), fallback=fallback)
 
 
 def reviewed_regulations():
@@ -1608,6 +1635,13 @@ SOURCES = (
 )
 
 
+def baseline_deadline(detail):
+    """Срок приёма заявок из карточки: дата, часы и площадка, с которой его прочитала автоматика."""
+    if not detail.get('deadline'):
+        return None
+    return dict(date=detail['deadline'], time=detail.get('deadlineTime') or None, source=detail.get('deadlineSource'))
+
+
 def load_baselines():
     details = json.loads((ROOT / 'work/race_details.json').read_text(encoding='utf-8-sig'))
     result = {}
@@ -1615,13 +1649,15 @@ def load_baselines():
         for row in csv.reader(stream, delimiter='|', quoting=csv.QUOTE_NONE):
             if not row or row[0].startswith('#'):
                 continue
-            race_id, start, end, _, _, _, _, _, name, place, _, distances, _, evidence, *site = row
+            race_id, start, end, region, _, _, _, _, name, place, _, distances, _, evidence, *site = row
             detail = details.get(name, {})
             if detail.get('retiredRace'):continue
             slots = detail.get('slots', [])
             result[name] = {'id': int(race_id), 'dates': ['2027-' + start, '2027-' + (end or start)], 'slots': slots,
                             'distances': catalog_distances(distances, slots),
                             'prices': {slot['km']: slot['price'] for slot in slots if 'price' in slot},
+                            'region': region, 'utc_offset': detail.get('utcOffset'),
+                            'registration_deadline': baseline_deadline(detail),
                             'state': detail.get('state'), 'cancelled': detail.get('cancelled',False), 'autopilotNotes': detail.get('autopilotNotes',{}), 'place': place, 'source_place': detail.get('newRaceSource',{}).get('route',{}).get('place'), 'registration_check': detail.get('registrationCheck'),
                             'regulation_url': detail.get('regulationUrl'),
                             'links': [evidence, *site, detail.get('regUrl'), detail.get('dataUrl'), detail.get('profile')]}
@@ -1874,7 +1910,7 @@ def snapshot_signature():
              'pilot/race_additions.py','pilot/race_additions.json','pilot/reviewed_additions.py','pilot/late_season_sources.py','pilot/calendar_discovery.py',
              'pilot/discovery_groups.py','pilot/review_queue.py',
              'pilot/discovery_primary.py','pilot/zabeg_series.py',
-             'pilot/source_transport.py','pilot/ascent.py','pilot/start_programme.py','pilot/course_identity.py','pilot/course_bindings.json','pilot/course_key_aliases.json','pilot/proposal_validation.py',
+             'pilot/source_transport.py','pilot/ascent.py','pilot/registration_deadline.py','pilot/start_programme.py','pilot/course_identity.py','pilot/course_bindings.json','pilot/course_key_aliases.json','pilot/proposal_validation.py',
              'pilot/primary_platforms.py','pilot/commercial.py','pilot/ironstar_prices.py','pilot/commercial_sources.json','pilot/tier_monitor.py','pilot/organizer_priorities.json','work/organizers.json','pilot/new_race_sources.py','pilot/candidate_cards.py','pilot/new_race_rules.json','pilot/new_race_cleanup.py','pilot/place_regions.json',
              'pilot/course_matching.py', 'pilot/course_reviews.json', 'pilot/document_links.py', 'pilot/document_monitor.py',
              'pilot/document_schedule.py','pilot/document_facts.py','pilot/executor_review.py','pilot/document_courses.py','pilot/document_schedules.json','requirements-pilot.txt')
