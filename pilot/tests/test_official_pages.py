@@ -96,11 +96,16 @@ class OfficialPages(unittest.TestCase):
         fixtures=json.loads(gzip.decompress((FIXTURES/'official-pages.json.gz').read_bytes()))
         fixtures['68']=(FIXTURES/'commercial'/'golden-68.html').read_text(encoding='utf-8')
         fixtures['292'] = VOLYN_FIXTURE.read_text(encoding='utf-8')
+        fixtures['98'] = (FIXTURES/'official_edge_ultra_alol.html').read_text(encoding='utf-8')
         baselines={v['id']:v for v in load_baselines().values()}
         baselines[292] = VOLYN_BASELINE
         for key,event in SOURCE_REGISTRY['official_events'].items():
             if key in ('13','13-5km'):continue  # своя копия страницы: test_moscow_half.py
             fields=parse_page(fixtures[key],baselines[int(key)],event=event)
+            if key=='98':  # без даты события: у каждой карточки дистанции своя дата, см. test_times_2026_12_22.py
+                self.assertEqual({f['slot_id'] for f in fields if f['field']=='slot_start' and f['decision']!='review'},
+                                 {r['id'] for r in event['starts']})
+                continue
             if 'date' not in event:
                 self.assertEqual(key,'65')
                 self.assertEqual([f['field'] for f in fields],['regulation_links'])

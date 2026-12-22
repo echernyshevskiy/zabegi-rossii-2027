@@ -117,6 +117,23 @@ def reviewed(result, registry, race):
                 and result.get('regulation_current') is not False)
 
 
+def organizer_site_page(result, registry, race):
+    """Положение лежит на сайте организатора, а карточка ведёт на этот же сайт (решение владельца 22.12.2026, №66).
+
+    Запись `regulations` явно называет страницу сайта организатора (`organizer_site`); карточка должна
+    ссылаться именно на неё, а положение — лежать на том же домене. Ранг других источников не меняется:
+    страница TopList по-прежнему агрегатор, и без этой записи правило не действует ни для одного старта.
+    """
+    from urllib.parse import urlsplit
+    document = registry.get('regulations', {}).get(str(race.get('id')), {})
+    site = document.get('organizer_site')
+    if not isinstance(site, str) or not reviewed(result, registry, race):
+        return False
+    host = lambda url: (urlsplit(url).hostname or '').removeprefix('www.')
+    return (urlsplit(site).scheme == 'https' and urlsplit(document['url']).scheme == 'https'
+            and bool(host(site)) and host(site) == host(document['url']) and site in race.get('links', ()))
+
+
 def support(result, report, registry, race):
     """Do not trust a bare document_verified flag supplied by a result."""
     from pilot.autopilot import source_rank
@@ -127,6 +144,9 @@ def support(result, report, registry, race):
     if result.get('reused') or not (result.get('document_validation') == 'valid' or reviewed(result, registry, race)): return False
     doc_dates = [f['observed'] for f in result.get('fields',[]) if f['field']=='date_range' and f.get('decision')!='review']
     if doc_dates != [race['dates']]: return False
+    if organizer_site_page(result, registry, race):
+        from pilot.auto_apply import moscow_day
+        return moscow_day(result['checked_at']).isoformat() == report.get('day')
     source_race=dict(load_baselines().get(result['race'],{}),**race) if 'links' not in race else race
     source_race.setdefault('links',[])
     configured = {s.key:s for s in configured_sources({result['race']:source_race})}
