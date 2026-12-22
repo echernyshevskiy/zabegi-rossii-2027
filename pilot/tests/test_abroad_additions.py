@@ -208,6 +208,26 @@ class LotteryWatchTests(unittest.TestCase):
                 self.assertTrue(missing['announced'])
                 self.assertIn('пропал', missing['note'])
 
+    def test_russiarunning_api_page_is_read_as_data(self):
+        # №300: адрес отдаёт JSON, а сборщик ждал HTML и каждый раз отклонял ответ.
+        rid = '300'
+        profile = profiles()[rid]
+        name = profile['row'].split('|')[8]
+        sources = {s.key: s for s in definitions({name: {'id': int(rid)}})}
+        source = sources['announcement-' + rid]
+        self.assertEqual(source.media_type, 'application/json')
+        dates = ['2027-09-25', '2027-09-26']
+        data = b'{"beginDate":"2027-09-25T00:00:00","endDate":"2027-09-26T00:00:00","description":"<p>x</p>"}'
+        fields = parse_announcement(data, dict(dates=dates), profile=profile)
+        self.assertEqual(fields[0]['field'], 'date_range')
+        with self.assertRaises(Exception):
+            parse_announcement(data.replace(b'09-25', b'09-24'), dict(dates=dates), profile=profile)
+        for key, other in profiles().items():
+            if other.get('provider') in ('reviewed_abroad', 'reviewed_pages') and '/api/' not in other['url']:
+                row = other['row'].split('|')[8]
+                found = [s for s in definitions({row: {'id': int(key)}}) if s.key == 'announcement-' + key]
+                self.assertTrue(all(s.media_type == 'text/html' for s in found), key)
+
     def test_lottery_sources_go_to_announcements_queue(self):
         from pilot.review_queue import raw_discoveries
         rid, profile = next(iter(self.watched.items()))

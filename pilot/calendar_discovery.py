@@ -68,10 +68,15 @@ def checked_page(data, key):
     page = BeautifulSoup(data, 'html.parser')
     selectors = {'ironstar-index': 'a.event-item', 'runc-index': '.marathon-tiles-item',
                  'firstbegovoy-index': 'li:has(h2)',
-                 'getrun-index': '[itemtype="https://schema.org/Event"]',
+                 'getrun-index': 'article.rc-row',
                  'probeg-index': 'article.calendar-item'}
     if not page.select(selectors[key]):
         raise ValueError(f'{key}: calendar cards missing; not a verified empty season')
+    if key == 'getrun-index':
+        # Вкладка «Актуальные» называет число карточек: меньше на странице — список неполный.
+        total = text(page.select_one('[data-rc-tab-btn="act"] .rc-seg__cnt')).replace('\xa0', '').replace(' ', '')
+        if not total.isdecimal() or int(total) != len(page.select(selectors[key])):
+            raise ValueError('Get.run: number of cards does not match the calendar counter')
     if key == 'probeg-index' and not page.select_one('select[name="country"] option[value="RU"][selected]'):
         raise ValueError('ProБЕГ: Russian calendar scope not confirmed')
     if key == 'firstbegovoy-index' and not page.select_one('select[name="sport"] option[value="run"][selected]'):
@@ -208,22 +213,28 @@ def extract(key, data, baselines):
             distances = ', '.join(text(x) for x in divs if 'text-xs' in x.get('class', []))
             yield record(key, text(card.select_one('h2')), text(divs[0]), place, details['href'], distances)
     elif key == 'getrun-index':
-        for card in page.select('[itemtype="https://schema.org/Event"]'):
-            anchor, start = card.select_one('a[itemprop="url"]'), card.select_one('[itemprop="startDate"]')
-            notes = card.select('.race_notes .article')
-            if not anchor or not start or len(notes) < 2:
+        # Разметка сайта с декабря 2026: строка .rc-row, полная дата — в кнопке «В план».
+        for card in page.select('article.rc-row'):
+            anchor, button = card.select_one('.rc-title a[href]'), card.select_one('[data-plan-date]')
+            notes = card.select('.rc-sub span:not(.rc-dot)')
+            if not anchor or not button or not notes:
                 raise ValueError('Get.run: event metadata changed')
             if not urlsplit(safe_link(URLS[key], anchor['href'])).path.startswith('/races/europe/russia/'):
                 continue
-            kind = text(notes[1])
-            if not re.search(r'трейловый|городской|скайранинг', kind, re.I) or NON_RUNNING.search(kind):
+            # Тип забега сайт указывает не всегда; без него вид определяется по названию.
+            kind = text(notes[1]) if len(notes) > 1 else ''
+            if kind and not re.search(r'трейловый|городской|скайранинг', kind, re.I) or NON_RUNNING.search(kind):
                 continue
-            when = start.get('content', '')
-            visible = text(card.select_one('.price_val'))
-            if visible and dated(visible) != dated(when):
+            when = dated(button['data-plan-date'])
+            visible = re.fullmatch(r'(\d{1,2}) ([а-я]{3})[а-я]*\.?', text(card.select_one('.rc-date__day')).casefold())
+            if not when or not visible:
+                raise ValueError('Get.run: event date changed')
+            day = date.fromisoformat(when)
+            if (int(visible[1]), visible[2]) != (day.day, MONTHS[day.month - 1][:3]) or card.get('data-ym') != when[:7]:
                 raise ValueError('Get.run: structured and visible dates disagree')
-            yield record(key, text(card.select_one('[itemprop="name"]')), when, text(notes[0]), anchor['href'],
-                         ', '.join(text(x) for x in card.select('span.label')), kind='trail' if 'трейл' in kind.casefold() else 'road')
+            yield record(key, text(anchor), when, text(notes[0]), anchor['href'],
+                         ', '.join(text(x) for x in card.select('.rc-dist')),
+                         kind='trail' if 'трейл' in kind.casefold() else 'road' if kind else None)
     elif key == 'probeg-index':
         for card in page.select('article.calendar-item'):
             anchor, when = card.select_one('h3 a[href]'), text(card.select_one('.when-line'))

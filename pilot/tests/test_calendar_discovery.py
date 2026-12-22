@@ -144,11 +144,25 @@ class CalendarDiscoveryTests(TestCase):
                     parse(data, {}, key=key)
         key = 'getrun-index'
         with self.assertRaisesRegex(ValueError, 'dates disagree'):
-            self.leads(key, sample(key).replace(b'2027-01-23', b'2027-01-24'))
+            self.leads(key, sample(key).replace(b'23.01.2027', b'24.01.2027'))
+        with self.assertRaisesRegex(ValueError, 'dates disagree'):
+            self.leads(key, sample(key).replace(b'23.01.2027', b'23.01.2028'))
+        with self.assertRaisesRegex(ValueError, 'does not match the calendar counter'):
+            self.leads(key, sample(key).replace(b'rc-seg__cnt">6<', b'rc-seg__cnt">7<'))
         for payload in ([], {'values': [None]}, {'values': [dict(public=True, event_public_id='zabeg2027',
                                                               public_id='zabeg2027_1', city=None)]}):
             with self.assertRaises(ValueError):
                 self.leads('zabeg-index', json.dumps(payload).encode())
+
+    def test_getrun_rows_keep_kind_place_and_distances(self):
+        rows = {r['name']: r for r in self.leads('getrun-index')}
+        self.assertNotIn('DAB Vertical Winter Night', rows)  # Забег по лестнице: ни городской, ни трейловый.
+        ice = rows['Lake Ice Race']
+        self.assertEqual((ice['date'], ice['place'], ice['categories']), ('2027-01-23', 'Миасс', ['trejl']))
+        self.assertEqual(ice['distances'], '500 м, 1 км, 3 км, 10 км, 20 км')
+        self.assertEqual(ice['link'], 'https://get.run/races/europe/russia/chelyabinskaya/miass/lake-ice-race/')
+        self.assertEqual(rows['Солонешное трейл']['categories'], ['trejl'])  # Без типа — по названию.
+        self.assertEqual(rows['Зимний полумарафон «Европа-Азия»']['categories'], ['shosse'])
 
     def test_shared_series_link_is_not_proof_of_same_event(self):
         key = 'firstbegovoy-index'
