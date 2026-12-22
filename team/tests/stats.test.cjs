@@ -18,7 +18,7 @@ test('статистика: пустые данные дают нули, про�
   assert.equal(s.activity.changes,0);assert.equal(s.daily.length,30);assert.equal(s.weekly.length,12);
   assert.deepEqual([s.topWant,s.topRun,s.together],[[],[],[]]);
   const layout=h.plain(h.ctx.teamStatsLayout_(s));
-  assert.equal(layout.charts.length,6);
+  assert.equal(layout.charts.length,7);assert.deepEqual(s.topInterest,[]);
   assert.ok(layout.charts.every(c=>c.size>=2));
   assert.ok(layout.rows.every(row=>row.length===4&&!row.some(v=>v===null||Number.isNaN(v))));
   assert.ok(layout.rows.some(row=>row[0]==='Доступ включён'&&row[3]==='—'));
@@ -68,6 +68,29 @@ test('статистика: заявки и обращения по статус
   assert.equal(s.queues[1].data,null);
   assert.equal(JSON.stringify(s).includes('секрет'),false);
 });
+test('статистика: топ по «Хочу» или покупке считает человека один раз, сортирует и ограничивает десятью',()=>{
+  const h=harness(),s=compute(h,{people:[person(1),person(2),person(3)],marks:[
+    mark(1),mark(1,{kind:'купил',distanceId:1}),mark(1,{kind:'купил',distanceId:2}), // лайк и две дистанции — один человек
+    mark(2),mark(3,{kind:'купил',distanceId:1}),mark(2,{raceId:2})]});
+  assert.deepEqual(s.topInterest.map(r=>[r.name,r.want,r.run]),[['Весенний',1,2],['=ОСЕННИЙ',1,0]]);
+  assert.deepEqual(s.topWant.map(r=>[r.name,r.want]),[['=ОСЕННИЙ',1],['Весенний',1]]); // прежний топ не изменился
+  const many=[],ids=[];for(let id=1;id<=12;id++){ids.push(person(id));many.push(mark(id,{raceId:100+id}));}
+  const big=compute(h,{people:ids,marks:[...many,mark(1,{raceId:112})]});
+  assert.equal(big.topInterest.length,10);assert.equal(big.topInterest[0].id,112);
+  const layout=h.plain(h.ctx.teamStatsLayout_(big));
+  const at=layout.rows.findIndex(r=>r[0]==='Топ-10 по «Хочу» или покупке');
+  assert.deepEqual(layout.rows[at+1],['Забег','Всего участников','Хотят','Купили']);
+  assert.deepEqual(layout.rows[at+2].slice(1),[2,2,0]);
+});
+test('статистика: семь графиков в нужном порядке, ничего не потеряно и не накладывается',()=>{
+  const h=harness(),layout=h.plain(h.ctx.teamStatsLayout_(compute(h)));
+  assert.deepEqual(layout.charts.map(c=>c.title),['Изменения отметок по дням','Активные и новые участники по неделям',
+    'Топ-10 забегов по «Хочу» или покупке, участников','Топ-10 забегов по «Хочу пробежать», участников',
+    'Топ-10 забегов по купленным слотам, участников','Отметки по месяцам забегов','Отметки по типу трассы']);
+  h.ctx.teamStatsRender_(h.book,layout);
+  const rows=h.sheets.get('Статистика').charts.map(c=>c.position?.row).filter(Boolean);
+  assert.equal(new Set(rows).size,rows.length);
+});
 test('статистика: лист строится по таблице без ников и текстов, исходные листы не меняются, повтор не плодит графики',()=>{
   const h=harness(),key=h.add(1,'СекретныйНик');h.add(2);
   h.state.now=stamp('2026-12-17T09:00:00Z');h.post(h.make(key));
@@ -78,7 +101,7 @@ test('статистика: лист строится по таблице без
   const source=before();h.state.ui=true;
   h.state.now=NOW;h.ctx.refreshTeamStats();h.ctx.refreshTeamStats();
   const sheet=h.sheets.get('Статистика'),text=sheetText(sheet);
-  assert.equal(sheet.charts.length,6);assert.equal(sheet.protections.length,1);assert.equal(before(),source);
+  assert.equal(sheet.charts.length,7);assert.equal(sheet.protections.length,1);assert.equal(before(),source);
   assert.equal(h.sheets.has('Обращения гостей'),false);
   for(const secret of ['СекретныйНик','Секретный забег','контакт','комментарий',h.sheets.get('Участники').cells[1][2],key])assert.equal(text.includes(secret),false);
   assert.match(text,/Обновлено \(по Москве\) \| 19\.12\.2026 12:00/);

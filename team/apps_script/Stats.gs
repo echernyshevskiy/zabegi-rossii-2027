@@ -100,6 +100,8 @@ function teamStatsCompute_(input) {
   const list = [...races.values()].map(race => ({ ...race, name: raceName(race.id) }));
   const order = (a, b) => a.name.localeCompare(b.name, 'ru') || a.id - b.id;
   const top = field => list.filter(race => race[field]).sort((a, b) => b[field] - a[field] || order(a, b)).slice(0, 10);
+  // Хотят или купили: группы «хочу без покупки» и «купили» не пересекаются, поэтому людей ровно want + run.
+  const interest = list.filter(race => race.want + race.run).sort((a, b) => (b.want + b.run) - (a.want + a.run) || order(a, b)).slice(0, 10);
   const together = list.filter(race => race.want + race.run >= 2)
     .sort((a, b) => (b.want + b.run) - (a.want + a.run) || order(a, b));
 
@@ -136,7 +138,7 @@ function teamStatsCompute_(input) {
       removedWant: removed.filter(row => row.kind === 'хочу').length,
       removedRun: removed.filter(row => row.kind === 'купил').length,
       removed30: removed.filter(row => teamStatsDay_(row.at) >= today - 29).length },
-    topWant: top('want'), topRun: top('run'), together,
+    topInterest: interest, topWant: top('want'), topRun: top('run'), together,
     months: split(value => TEAM_STATS_MONTHS[value[0] - 1], TEAM_STATS_MONTHS),
     regions: split(value => value[1], []).sort((a, b) => (b.want + b.run) - (a.want + a.run) || a.name.localeCompare(b.name, 'ru')),
     kinds: split(value => TEAM_STATS_KINDS[value[2]], Object.values(TEAM_STATS_KINDS).slice(0, 4)),
@@ -195,7 +197,10 @@ function teamStatsLayout_(stats) {
   add('Снято покупок за всё время', m.removedRun);
   add('Снято отметок за 30 дней', m.removed30);
 
-  section('Топ-10 по «Хочу»');
+  section('Топ-10 по «Хочу» или покупке');
+  const topInterest = table(['Забег', 'Всего участников', 'Хотят', 'Купили'], stats.topInterest.map(r => [r.name, r.want + r.run, r.want, r.run]), 'Пока нет отметок');
+  chart('BAR', 'Топ-10 забегов по «Хочу» или покупке, участников', topInterest, [1, 2]);
+  section('Топ-10 по «Хочу» (без тех, кто уже купил слот)');
   const topWant = table(['Забег', 'Хотят'], stats.topWant.map(r => [r.name, r.want]), 'Пока нет отметок');
   chart('BAR', 'Топ-10 забегов по «Хочу пробежать», участников', topWant, [1, 2]);
   section('Топ-10 по покупкам');
@@ -229,8 +234,9 @@ function teamStatsLayout_(stats) {
     add('Всего', queue.data.total);
     add('Ещё не разобрано', queue.data.open);
   }
-  // Первыми на экране — динамика и топы, затем разрезы.
-  const sequence = [4, 5, 0, 1, 2, 3];
+  // Порядок создания: 0 хочу-или-покупка, 1 хочу, 2 покупки, 3 месяцы, 4 трасса, 5 дни, 6 недели.
+  // На экране: дни и недели, новый топ, прежние топы, затем разрезы.
+  const sequence = [5, 6, 0, 1, 2, 3, 4];
   return { rows, headings, headers, charts: sequence.map(i => charts[i]) };
 }
 
