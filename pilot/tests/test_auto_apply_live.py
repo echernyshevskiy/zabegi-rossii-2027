@@ -551,6 +551,123 @@ class LedgerTests(unittest.TestCase):
         self.assertEqual(state['proposals'][key]['outcome'], 'merged')
         self.assertEqual(len(state['tracked']), 1)
 
+    @staticmethod
+    def in_repo(directory):
+        real_run = subprocess.run
+        def run(args, **kwargs):
+            if args[:2] == ['git', 'merge-base']:
+                args = ['git', '-C', str(directory), *args[1:]]
+            return real_run(args, **kwargs)
+        return run
+
+    def merged_after_head_repo(self, directory):
+        """Настоящий git: head (17:13) и слияние PR (17:21) на следующем коммите."""
+        repo = Path(directory)
+        def git(*args, when=None):
+            env = dict(os.environ, GIT_COMMITTER_DATE=when, GIT_AUTHOR_DATE=when) if when else None
+            return subprocess.check_output(['git', '-C', str(repo), *args], text=True, encoding='utf-8',
+                                           env=env).strip()
+        git('init', '-q')
+        git('config', 'user.name', 'Fixture')
+        git('config', 'user.email', 'fixture@example.org')
+        details, _ = data()
+        change = classify([deepcopy(saved()['price'])], day=DAY, auto_apply='on')['automatic'][0]
+        def commit(value, when):
+            details[change['race']]['slots'][0]['price'] = value
+            (repo / 'work').mkdir(exist_ok=True)
+            (repo / 'work/race_details.json').write_text(json.dumps(details), encoding='utf-8')
+            (repo / 'work/races.txt').write_text('# calendar\n', encoding='utf-8')
+            git('add', '.')
+            git('commit', '-qm', str(value), when=when)
+            return git('rev-parse', 'HEAD')
+        head = commit(1000, '2026-12-22T17:13:00+00:00')
+        merged = commit(change['new'], '2026-12-22T17:21:00+00:00')
+        plan = dict(base_sha=head, changes=[change], files={})
+        state = live.load_state()
+        state['proposals']['key'] = plan
+        pr = dict(merged_at='2026-12-22T17:21:00Z', merge_commit_sha=merged, state='closed',
+                  html_url='https://github.com/owner/repo/pull/512')
+        return git, state, plan, pr, head, merged, change
+
+    def test_merge_after_head_is_left_for_the_next_run(self):
+        for known in (True, False):
+            with self.subTest(commit_is_in_local_copy=known), tempfile.TemporaryDirectory() as directory:
+                git, state, plan, pr, head, merged, change = self.merged_after_head_repo(directory)
+                if known:
+                    git('update-ref', 'refs/heads/side', merged)
+                    git('reset', '-q', '--hard', head)
+                else:
+                    pr['merge_commit_sha'] = 'c' * 40   # GitHub назвал коммит, которого здесь нет
+                before = deepcopy(state)
+                with patch.object(live, 'api', return_value=[pr]), patch.object(live, 'git', side_effect=git):
+                    state = live.reconcile(state, 'owner/repo', head)
+                self.assertNotIn('outcome', state['proposals']['key'])   # не 'closed' и не 'merged'
+                self.assertEqual(state['tracked'], {})        # чужой коммит в историю не попал
+                self.assertEqual(state['history'], [])
+                self.assertEqual(state['proposals'], before['proposals'])
+
+    def test_next_run_settles_the_proposal_left_by_the_previous_one(self):
+        with tempfile.TemporaryDirectory() as directory:
+            git, state, plan, pr, head, merged, change = self.merged_after_head_repo(directory)
+            with patch.object(live, 'api', return_value=[pr]), patch.object(live, 'git', side_effect=git), \
+                 patch.object(live.subprocess, 'run', side_effect=self.in_repo(directory)):
+                state = live.reconcile(state, 'owner/repo', head)
+                self.assertNotIn('outcome', state['proposals']['key'])
+                state = live.reconcile(state, 'owner/repo', merged)   # следующий прогон: слияние уже в main
+            self.assertEqual(state['proposals']['key']['outcome'], 'merged')
+            self.assertEqual(state['proposals']['key']['merge_sha'], merged)
+            self.assertEqual([t['since'] for t in state['tracked'].values()], [merged])
+
+    def test_owner_rollback_after_a_late_merge_is_still_found(self):
+        with tempfile.TemporaryDirectory() as directory:
+            git, state, plan, pr, head, merged, change = self.merged_after_head_repo(directory)
+            with patch.object(live, 'api', return_value=[pr]), patch.object(live, 'git', side_effect=git), \
+                 patch.object(live.subprocess, 'run', side_effect=self.in_repo(directory)):
+                state = live.reconcile(state, 'owner/repo', head)
+                details = json.loads((Path(directory) / 'work/race_details.json').read_text(encoding='utf-8'))
+                details[change['race']]['slots'][0]['price'] = 1000
+                (Path(directory) / 'work/race_details.json').write_text(json.dumps(details), encoding='utf-8')
+                git('commit', '-qam', 'rollback', when='2026-12-22T18:00:00+00:00')
+                reverted = git('rev-parse', 'HEAD')
+                state = live.reconcile(state, 'owner/repo', reverted)
+            self.assertEqual(state['proposals']['key']['outcome'], 'merged')
+            self.assertEqual(state['history'][0]['kind'], 'rollback')
+
+    def test_values_that_differ_from_a_merge_inside_head_still_fail(self):
+        with tempfile.TemporaryDirectory() as directory:
+            git, state, plan, pr, head, merged, change = self.merged_after_head_repo(directory)
+            plan['changes'][0] = dict(change, new=change['new'] + 1)
+            with patch.object(live, 'api', return_value=[pr]), patch.object(live, 'git', side_effect=git):
+                with self.assertRaisesRegex(ValueError, 'не совпадает с записанным'):
+                    live.reconcile(state, 'owner/repo', merged)
+
+    def test_missing_commit_that_must_be_in_head_still_fails(self):
+        with tempfile.TemporaryDirectory() as directory:
+            git, state, plan, pr, head, merged, change = self.merged_after_head_repo(directory)
+            pr.update(merge_commit_sha='c' * 40, merged_at='2026-12-22T17:00:00Z')   # старше head
+            with patch.object(live, 'api', return_value=[pr]), patch.object(live, 'git', side_effect=git):
+                with self.assertRaisesRegex(ValueError, 'не входит в её историю'):
+                    live.reconcile(state, 'owner/repo', head)
+            pr.update(merge_commit_sha=merged, merged_at='2026-12-22T17:00:00Z')    # есть, но не предок head
+            git('reset', '-q', '--hard', head)
+            with patch.object(live, 'api', return_value=[pr]), patch.object(live, 'git', side_effect=git):
+                with self.assertRaisesRegex(ValueError, 'не входит в её историю'):
+                    live.reconcile(state, 'owner/repo', head)
+
+    def test_package_built_on_an_old_base_is_not_published_after_a_late_merge(self):
+        plan, files = plan_for()
+        key = live.plan_id(plan)
+        state = live.load_state()
+        state['proposals'][key] = plan
+        state['current'] = key
+        def git(*args):
+            return 'c' * 40 + '\tHEAD' if args[0] == 'ls-remote' else ''   # main уже ушла вперёд
+        with patch.object(live, 'git', side_effect=git), patch.object(live, 'command') as command, \
+             patch.object(live.subprocess, 'run') as run:
+            live.publish('owner/repo', 'catalog-bot', Path('.'), state, key, 'on')
+        command.assert_not_called()
+        run.assert_not_called()
+
     def test_source_change_releases_veto_but_stale_or_uncertain_evidence_does_not(self):
         change = saved()['price']
         state = live.load_state()

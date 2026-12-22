@@ -85,11 +85,33 @@ def inspect_history(state, head):
             tracked['since'] = head
 
 
+def merge_position(merged, merged_at, head):
+    """'inside' — слияние в истории head; 'later' — слилось уже после того, как прогон взял head.
+
+    Прогон живёт 10–20 минут и работает на main, снятой в начале. PR сборщика мог слиться
+    за это время: GitHub уже называет его коммит, а в локальной копии коммита нет (или он
+    не предок head). Это не ошибка данных. Ошибка — когда слияние старше самого head, но
+    предком head не является: тогда история или журнал неверны, и прогон должен краснеть.
+    """
+    try:
+        git('merge-base', '--is-ancestor', merged, head)
+        return 'inside'
+    except subprocess.CalledProcessError as error:
+        if error.returncode not in (1, 128):
+            raise
+    head_time = datetime.fromisoformat(git('show', '-s', '--format=%cI', head))
+    if datetime.fromisoformat(merged_at.replace('Z', '+00:00')) >= head_time:
+        return 'later'
+    raise ValueError(f'Слитый PR ({merged[:12]}) старше {head[:12]}, но не входит в её историю')
+
+
 def reconcile(state, repo, head):
     """Record merges, then inspect every main commit since each applied value.
 
     Reading every intermediate value also catches a revert followed by a reapply
     between collector runs. A squash merge is located using GitHub's merge SHA.
+    A merge that landed after this run took `head` is left without an outcome and
+    settled by the next run, once the merge commit is in its history.
     """
     state = load_state(state)
     inspect_history(state, head)
@@ -108,6 +130,9 @@ def reconcile(state, repo, head):
                 plan['outcome'] = 'closed'
             continue
         merged = pr['merge_commit_sha']
+        if merge_position(merged, pr['merged_at'], head) == 'later':
+            print(f"PR {pr.get('html_url', merged)} слился после начала прогона; итог — в следующем прогоне.")
+            continue
         merged_details = json.loads(git('show', f'{merged}:work/race_details.json'))
         if not all(field_value(merged_details, c, git('show', f'{merged}:work/races.txt')) == c['new'] for c in plan['changes']):
             raise ValueError('Слитый PR не совпадает с записанным предложением')
