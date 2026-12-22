@@ -16,7 +16,7 @@ from pilot.review_transport import ISSUE, api, command, comments, owner_comment,
 FILES = ('pilot/review_decisions.json', 'work/race_details.json', 'work/races.txt', 'work/distance_ids.json')
 POLICY = ('pilot/source_registry.json', 'pilot/document_schedules.json', 'pilot/check_sources.py',
           'pilot/catalog_patch.py', 'pilot/review_commands.py', 'pilot/owner_decisions.py', 'pilot/course_additions.py',
-          'pilot/autopilot.py','pilot/autopilot_data.py','pilot/rollback.py','pilot/ascent.py',
+          'pilot/autopilot.py','pilot/autopilot_data.py','pilot/rollback.py','pilot/ascent.py','pilot/registration_deadline.py',
           'pilot/commercial.py','pilot/commercial_sources.json','pilot/tier_monitor.py',
           'pilot/document_facts.py','pilot/executor_review.py',
           'pilot/new_races.py','pilot/candidate_cards.py','pilot/new_race_commands.py','pilot/new_race_rules.json','pilot/new_race_cleanup.py','pilot/place_regions.json','pilot/zabeg_series.py',

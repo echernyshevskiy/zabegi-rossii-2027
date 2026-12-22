@@ -21,6 +21,38 @@ def changed_states(before,after):
     return changes
 
 
+def changed_deadlines(before,after):
+    """Сроки приёма заявок, которые автоматика записала или изменила: (старт, срок или None, площадка).
+
+    Срок с `deadlineSource` прочитан с площадки и подтверждается свежим чтением. Срок без пометки
+    внесён человеком, его проверяет обычный разбор PR; снять пометку вместе со сроком может только человек."""
+    from pilot.registration_deadline import current
+    changes=[]
+    for name,old in before.items():
+        was,now=current(old),current(after.get(name,{}))
+        if was==now:continue
+        if now[1] is not None or (was[1] is not None and now[0] is None):
+            changes.append((name,now[0],now[1]))
+    return changes
+
+
+def validate_deadlines(report,changes,baselines):
+    """Срок принимается, только если свежее чтение площадки даёт ровно его и тот же адрес источника."""
+    from pilot.autopilot_validation import conflict_reason, selected
+    failures=[]
+    for name,expected,source in changes:
+        choice=selected(report,baselines,name,'registration_deadline')
+        if choice is None:
+            failures.append(f'{name}: срок приёма заявок не подтверждён свежим чтением площадки')
+        elif conflict_reason(choice):
+            failures.append(f'{name}: '+conflict_reason(choice))
+        elif choice['new']!=expected:
+            failures.append(f'{name}: срок расходится с площадкой')
+        elif expected is not None and choice['selected']['url']!=source:
+            failures.append(f'{name}: адрес источника срока не совпадает с прочитанным')
+    return failures
+
+
 def validate(report,changes,baselines):
     definitions={s.key:s for s in configured_sources(baselines) if 'registration' in s.checks}
     failures=[]
@@ -62,10 +94,12 @@ def main():
     # Переименованный старт сравниваем с его прежней записью по постоянному ID.
     from pilot.race_additions import reviewed_update_names
     abroad=reviewed_update_names(base,head)  # статус зарубежных подтверждает проверка дат по страницам профиля
-    changes=[c for c in changed_states(align_renamed(read(base),read_races(base),read_races(head)),read(head)) if c[0] not in abroad]
-    if not changes:
+    aligned=align_renamed(read(base),read_races(base),read_races(head))
+    changes=[c for c in changed_states(aligned,read(head)) if c[0] not in abroad]
+    deadlines=[c for c in changed_deadlines(aligned,read(head)) if c[0] not in abroad]
+    if not changes and not deadlines:
         print('No registration states changed.');return
-    baselines=load_baselines();names={name for name,_ in changes}
+    baselines=load_baselines();names={name for name,*_ in [*changes,*deadlines]}
     selected=[s for s in configured_sources(baselines) if s.race in names and 'registration' in s.checks]
     def collect():
         with ThreadPoolExecutor(max_workers=4) as executor:
@@ -73,9 +107,9 @@ def main():
     report=collect_with_retry(collect)
     from pilot.autopilot_validation import shared_choices
     with shared_choices(report, baselines):
-        failures=validate(report,changes,baselines)
+        failures=validate(report,changes,baselines)+validate_deadlines(report,deadlines,baselines)
     if failures:raise ValueError('Регистрация не подтверждена свежими данными: '+'; '.join(failures)+'. '+RECHECK)
-    print(f'Confirmed current registration states for {len(changes)} events.')
+    print(f'Confirmed current registration states for {len(changes)} events and deadlines for {len(deadlines)}.')
 
 
 if __name__=='__main__':main()

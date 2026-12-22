@@ -11,7 +11,7 @@ from work.course_data import is_relay_course
 
 
 TRACKED = {'date_range', 'slot_start', 'distances_km', 'km', 'time_limit_min','price_rub', 'registration',
-           'regulation_revision', 'document_read', 'lineup'}
+           'regulation_revision', 'document_read', 'lineup', 'registration_deadline'}
 REGISTRATION_STATES = {'open', 'closed', 'soldout', 'planned'}
 STALE_AFTER_DAYS = 7
 
@@ -22,6 +22,9 @@ def comparable(field, value):
         return value if isinstance(value, str) and len(value) == 64 and all(c in '0123456789abcdef' for c in value) else None
     if field == 'registration':
         return value if isinstance(value, str) and value in REGISTRATION_STATES else None
+    if field == 'registration_deadline':
+        from pilot.registration_deadline import label, valid_value
+        return label(value) if valid_value(value) else None
     if field == 'date_range':
         if isinstance(value, list) and len(value) == 2 and all(isinstance(day, str) for day in value):
             try:
@@ -98,10 +101,15 @@ def report_facts(report, baselines, documents):
             value = comparable(name, field.get('matched_distances') if name == 'lineup' else field['observed'])
             if name == 'document_read':
                 classified = (f"{race['id']}:document_read:event", name, value, 'event')
+            if name == 'registration_deadline':
+                # Срок читается как событие целиком; прочитанное значение подтверждает записанное в календаре.
+                classified = (f"{race['id']}:registration_deadline:event", name, value, 'event')
             if classified is None or value is None:
                 continue
             target, _, _, subject = classified
-            current = comparable(name, field.get('matched_distances') if name == 'lineup' else field['baseline'])
+            current = comparable(name, field.get('matched_distances') if name == 'lineup' else
+                                 race.get('registration_deadline') and {k: race['registration_deadline'][k] for k in ('date', 'time')}
+                                 if name == 'registration_deadline' else field['baseline'])
             km = km_value(field.get('slot_km'))
             if name in ('slot_start', 'price_rub') and km is None:
                 continue
@@ -261,6 +269,8 @@ def race_cells(race, facts, today):
         freshness_cell([confirmations(by_kind['registration'], race.get('state'))], today),
         freshness_cell([confirmations([f for f in by_kind['time_limit_min'] if f.get('slot_id')==s['id']],s['limit'])
                         for s in race['slots'] if type(s.get('limit')) is int],today),
+        freshness_cell([confirmations(by_kind['registration_deadline'],comparable(
+            'registration_deadline',race.get('registration_deadline') and {k: race['registration_deadline'][k] for k in ('date', 'time')}))],today),
     )
 
 
@@ -276,8 +286,8 @@ def render_freshness(state, baselines, today):
         'при неполном охвате. Расхождение отмечается отдельно.',
         '', f"Изменений ранее прочитанных значений в журнале — **{len(state['history'])}**.",
         '[Журнал по источникам и отдельным дистанциям](freshness.json) · [Очередь правок](README.md)', '',
-        '| Забег | Даты | Время старта | Дистанции | Цена | Статус регистрации | Лимиты времени |',
-        '|---|---|---|---|---|---|---|',
+        '| Забег | Даты | Время старта | Дистанции | Цена | Статус регистрации | Лимиты времени | Срок приёма заявок |',
+        '|---|---|---|---|---|---|---|---|',
     ]
     for name, race in sorted(baselines.items(), key=lambda item: (item[1]['dates'][0], item[0])):
         cells = race_cells(race, by_race[race['id']], today)

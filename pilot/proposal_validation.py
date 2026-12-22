@@ -38,6 +38,10 @@ def failures(report,change,baselines):
     if field=='registration':
         from pilot.validate_draft_registration import validate
         return validate(report,[(name,change['new'])],baselines)
+    if field=='registration_deadline':
+        from pilot.validate_draft_registration import validate_deadlines
+        proof=change.get('selected') or change['evidence'][0]
+        return validate_deadlines(report,[(name,change['new'],proof['url'])],baselines)
     if field=='tariff_schedule':
         from pilot.validate_draft_prices import validate_tariffs
         return validate_tariffs(report, [(name, sid, change['new'])], baselines)
@@ -51,11 +55,12 @@ def failures(report,change,baselines):
 def validate_files(report,baselines,before,races,files):
     """Validate the actual generated diff, including implicit price expiry changes."""
     from pilot.validate_draft_prices import changed_prices,changed_price_dates,validate,validate_price_dates,validate_tariffs
-    from pilot.validate_draft_registration import changed_states,validate as registration
+    from pilot.validate_draft_registration import changed_states,changed_deadlines,validate as registration,validate_deadlines
     from pilot.validate_draft_courses import catalogue,changed_fields,validate as courses
     after=json.loads(files['work/race_details.json'])
     errors=validate(report,changed_prices(before,after),baselines)+validate_price_dates(report,changed_price_dates(before,after),baselines)
     errors+=registration(report,changed_states(before,after),baselines)
+    errors+=validate_deadlines(report,changed_deadlines(before,after),baselines)
     old=catalogue(races,before);new=catalogue(files.get('work/races.txt',races),after)
     changes=changed_fields(old,{rid:r for rid,r in new.items() if rid in old})
     errors+=courses(report,changes,baselines)[0]
