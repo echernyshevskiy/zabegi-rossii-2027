@@ -125,6 +125,20 @@ class Recognition(unittest.TestCase):
                                base=one_day), {1: '2027-05-01 10:00', 2: '2027-05-01 10:00'})
         self.assertEqual(times('<h2>Дистанции</h2>', '<p>5 км, 10 км.</p>', '<p>старт 00:00</p>', base=one_day), {})
 
+    def test_toplist_single_bare_start_line_is_the_common_start(self):
+        """TopList (решение владельца 22.12.2026, №114): «10:00 старт» одной строкой — общий старт; на других сайтах — нет."""
+        base = race(slot(1, 4.6), slot(2, 9.3), dates=('2027-01-10', '2027-01-10'))
+        rows = ('<h2>Программа соревнований</h2>', '<p>10 января 2027</p>', '<p>09:00 регистрация и выдача номеров</p>',
+                '<p>10:00 старт</p>', '<p>12:00 окончание контрольного времени</p>')
+        html = page(*rows, header='10 января 2027')
+        self.assertEqual({s: v for s, (v, _) in read(html, base, True).items()},
+                         {1: '2027-01-10 10:00', 2: '2027-01-10 10:00'})
+        self.assertEqual(read(html, base), {})
+        two = page(*rows, '<p>11:00 старт</p>', header='10 января 2027')
+        self.assertEqual(read(two, base, True), {})
+        self.assertEqual(definitions({NAME: race(slot(1, 5), links=('https://toplist.run/race/x',))})[0].url,
+                         'https://toplist.run/race/x')
+
     def test_equal_lengths_are_not_guessed(self):
         base = race(slot(1, 10, name='Асфальт'), slot(2, 10, name='Трейл'))
         self.assertEqual(times('09:00 Старт на 10 км', base=base), {})
