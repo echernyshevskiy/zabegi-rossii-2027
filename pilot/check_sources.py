@@ -32,7 +32,7 @@ from pypdf.errors import PdfReadError
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from work.course_data import catalog_distances, is_relay_course
-from pilot.registration_status import text_status, rr_course, aggregate as registration_aggregate
+from pilot.registration_status import text_status, rr_course, aggregate as registration_aggregate, myrace_state, description_text
 from pilot.toplist_payload import read_event as read_toplist_event
 from pilot.course_matching import catalogue_gaps, apply_reviews
 
@@ -385,15 +385,15 @@ def parse_myrace(data, baseline, *, event=None, today=None):
     checkout = f"/checkout/start/{event['id']}"
     badges = [visible_text(node) for node in page.select('a.push-right, span.push-right, .event-header .badge, .event-status') if displayed(node)]
     states = {text_status(text) for text in badges} - {None}
-    if len(states) == 1:
-        state=states.pop()
+    state, announced = myrace_state(states, description_text(page.select_one('.event-about')))
+    if state:
         checked_day=(today or datetime.now(MOSCOW).date()).isoformat()
         if checked_day>ranges[1]:
             state='closed'
         if state=='open' and baseline.get('deadline') and checked_day>baseline['deadline']:
             fields.append(unavailable_field('registration','Площадка показывает открытую регистрацию после срока в календаре'))
         else:
-            fields.append(make_field('registration', state, baseline.get('state'), ' / '.join(badges)))
+            fields.append(make_field('registration', state, baseline.get('state'), announced or ' / '.join(badges)))
     elif len(states) > 1:
         fields.append(unavailable_field('registration', 'Противоречивые статусы регистрации в карточке'))
     if header.select_one(f'a[href="{checkout}"]'):

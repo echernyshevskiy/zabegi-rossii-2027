@@ -134,8 +134,10 @@ def myrace(data,route,rules,now):
         if len(prices)==1:s['price']=prices.pop()
         slots.append(s)
     states={text_status(visible_text(n)) for n in page.select('a.push-right,span.push-right,.event-header .badge,.event-status')} - {None}
+    from pilot.registration_status import myrace_state,description_text
+    state=myrace_state(states,description_text(page.select_one('.event-about')))[0] if len(states)<=1 else None
     return dict(name=name,dates=dates,place=place,organizer='',regulation_links=[],provider='myrace',source_url=route['url'],source_rank=1,
-                regUrl=route['url'],site=route['url'],kind=kind(name),slots=slots,state=states.pop() if len(states)==1 else 'unknown')
+                regUrl=route['url'],site=route['url'],kind=kind(name),slots=slots,state=state or 'unknown')
 
 
 def organizer(data,route,rules,now):
