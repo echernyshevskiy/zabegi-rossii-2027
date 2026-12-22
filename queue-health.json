@@ -1255,28 +1255,31 @@
     },
     "2026-12-22": {
       "day": "2026-12-22",
-      "checked_at": "2026-12-21T23:38:26.236080+00:00",
-      "pending": 16,
+      "checked_at": "2026-12-22T07:35:22.164399+00:00",
+      "pending": 17,
       "ready": 0,
-      "executor": 16,
+      "executor": 17,
       "documents": 0,
       "older_than_14": 4,
       "unknown_age": 0,
       "complete": false,
-      "source_errors": 2,
+      "source_errors": 16,
       "sources": {
-        "programme-8": 4,
-        "toplist-134": 1,
-        "toplist-commerce-122": 1,
-        "russiarunning-commerce-291": 1,
-        "russiarunning-commerce-294": 2,
-        "russiarunning-commerce-298": 1,
-        "russiarunning-commerce-300": 1,
+        "russiarunning-commerce-328": 1,
         "probeg-index": 1,
+        "russiarunning-commerce-300": 1,
+        "marathonec": 1,
         "russiarunning-commerce-306": 1,
         "russiarunning-commerce-308": 1,
-        "russiarunning-commerce-328": 1,
-        "marathonec": 1
+        "russiarunning-commerce-294": 2,
+        "russiarunning-commerce-291": 1,
+        "russiarunning-commerce-3": 1,
+        "programme-3": 1,
+        "russiarunning-3": 1,
+        "russiarunning-commerce-298": 1,
+        "toplist-commerce-122": 1,
+        "programme-8": 4,
+        "toplist-134": 1
       },
       "source_labels": {
         "programme-8": "HARD TRAIL STORM",
@@ -1290,17 +1293,20 @@
         "russiarunning-commerce-306": "ЗаБег.РФ · Тюмень",
         "russiarunning-commerce-308": "ЗаБег.РФ · Липецк",
         "russiarunning-commerce-328": "ЗаБег.РФ · Ставрополь",
-        "marathonec": "Nikola-Lenivets Winter Wild Trail"
+        "marathonec": "Nikola-Lenivets Winter Wild Trail",
+        "russiarunning-3": "Рождественский полумарафон",
+        "russiarunning-commerce-3": "Рождественский полумарафон",
+        "programme-3": "Рождественский полумарафон"
       },
       "old_sources": {
         "programme-8": 4
       },
       "fields": {
-        "slot_start": 4,
         "course_changes": 8,
+        "course_binding": 1,
         "lineup": 1,
         "date_range": 2,
-        "course_binding": 1
+        "slot_start": 5
       }
     }
   }
