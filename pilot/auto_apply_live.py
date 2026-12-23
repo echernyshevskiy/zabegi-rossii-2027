@@ -206,6 +206,7 @@ def patch_data(changes, details, races, registry=None):
             if slot.get('date', change['start']) != day:
                 raise ValueError('Заполнение времени не может менять день дистанции')
             slot['time'] = time
+            slot.pop('heldTime', None)
         elif change['field'] == 'time_limit_min':
             slot['limit'] = change['new']
         else:
