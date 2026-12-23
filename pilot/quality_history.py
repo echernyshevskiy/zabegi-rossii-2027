@@ -5,6 +5,8 @@ from datetime import date, timedelta
 from hashlib import sha256
 import json
 
+from pilot.auto_apply import moscow_day
+
 
 def update_history(previous, report, queue, previous_queue, run_url=''):
     if previous and (previous.get('version') != 1 or not isinstance(previous.get('runs'), list)):
@@ -21,7 +23,7 @@ def update_history(previous, report, queue, previous_queue, run_url=''):
     old = previous_queue.get('entries', {})
     pending = {key for key, item in entries.items() if item['status'] == 'pending'}
     old_pending = {key for key, item in old.items() if item['status'] == 'pending'}
-    ages = [(day - date.fromisoformat(entries[key]['first_seen'][:10])).days for key in pending]
+    ages = [(day - moscow_day(entries[key]['first_seen'])).days for key in pending]
     row = {'id': identity, 'day': report['day'], 'checked_at': checked, 'url': run_url,
            'trigger': report.get('trigger', 'manual'), 'status': report.get('status', 'unknown'),
            'workflow_event': report.get('workflow_event', 'unknown'),
