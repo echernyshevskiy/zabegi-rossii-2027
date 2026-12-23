@@ -127,6 +127,7 @@ def apply_field(item, columns, detail, race):
         if len(matches) != 1 or not start <= day <= matches[0].get('end', end) <= end:
             return False
         matches[0].update(date=day, time=change.strftime('%H:%M'))
+        matches[0].pop('heldTime', None)
         return True
     return False
 

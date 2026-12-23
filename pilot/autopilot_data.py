@@ -115,6 +115,7 @@ def patch(changes,details,races,registry=None,*,rollback=False):
                 day,time=new.split(' ')
                 if not c['start']<=day<=c['end']:raise ValueError('День дистанции вне программы')
                 s.update(date=day,time=time)
+                s.pop('heldTime',None)  # задержанное ночное время (night_start) больше не нужно
         else:
             key={'tariff_schedule':'tariffs','price_rub':'price','price_until':'priceUntil','time_limit_min':'limit'}[field]
             if new is None:s.pop(key,None)

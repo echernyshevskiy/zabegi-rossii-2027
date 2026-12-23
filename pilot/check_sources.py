@@ -1583,7 +1583,8 @@ def parse_reviewed_regulation(data, baseline, *, document):
     for fact in document['facts']:
         value = fact['value']
         measurement = fact['field'] == 'km'
-        day = fact['date'] if measurement else value[:10]
+        duration = fact['field'] == 'time_limit_min'  # минуты: день, как и у длины, записан отдельно
+        day = fact['date'] if measurement or duration else value[:10]
         slots = [slot for slot in baseline['slots']
                  if type(fact.get('slot_id')) is int and slot['id']==fact['slot_id']
                  and slot['km'] in (fact['km'], fact.get('previous_km')) and slot.get('date', baseline['dates'][0]) == day
@@ -1595,12 +1596,14 @@ def parse_reviewed_regulation(data, baseline, *, document):
         known = None
         if measurement:
             known = slot['km']
+        elif duration:
+            known = slot.get('limit') if slot else None
         elif slot and slot.get('time'):
             known = f"{day} {slot['time']}"
         fields.append(dict(make_field(fact['field'], value, known, fact.get('evidence', 'Сверено по программе положения 2027 года'),
                                       f"{fact['km']:g} км"), slot_code=fact['slot'], slot_km=slot['km'] if slot else fact['km'],
                            slot_audience=fact.get('audience'), slot_id=fact.get('slot_id')))
-        if len(slots)==1 and known is None and fact['field']=='slot_start':
+        if len(slots)==1 and known is None and fact['field'] in ('slot_start','time_limit_min'):
             fields[-1]['decision']='candidate'
     if document.get('additions'):
         from pilot.course_additions import reviewed_sequence
@@ -1686,6 +1689,7 @@ def configured_sources(baselines):
                ('regulation_revision',) + (('distances_km',) if 'distances_km' in document else ())
                + (('date_range',) if 'dates' in document else ())
                + (('km',) if any(f['field']=='km' for f in document['facts']) else ())
+               + (('time_limit_min',) if any(f['field']=='time_limit_min' for f in document['facts']) else ())
                + (('course_addition',) if document.get('additions') else ()), timeout=document.get('timeout',20))
         for key, document in reviewed_regulations().items() if int(key) in names
     )
