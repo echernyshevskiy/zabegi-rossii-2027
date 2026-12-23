@@ -1908,7 +1908,7 @@ def snapshot_signature():
     paths = ('work/races.txt', 'work/race_details.json', 'work/course_data.py',
              'pilot/source_registry.json', 'pilot/check_sources.py', 'pilot/official_pages.py', 'pilot/runc_pages.py', 'pilot/regplace.py',
              'pilot/race_additions.py','pilot/race_additions.json','pilot/reviewed_additions.py','pilot/late_season_sources.py','pilot/calendar_discovery.py',
-             'pilot/discovery_groups.py','pilot/review_queue.py',
+             'pilot/discovery_groups.py','pilot/review_queue.py','pilot/night_start.py',
              'pilot/discovery_primary.py','pilot/zabeg_series.py',
              'pilot/source_transport.py','pilot/ascent.py','pilot/registration_deadline.py','pilot/start_programme.py','pilot/course_identity.py','pilot/course_bindings.json','pilot/course_key_aliases.json','pilot/proposal_validation.py',
              'pilot/primary_platforms.py','pilot/commercial.py','pilot/ironstar_prices.py','pilot/commercial_sources.json','pilot/tier_monitor.py','pilot/organizer_priorities.json','work/organizers.json','pilot/new_race_sources.py','pilot/candidate_cards.py','pilot/new_race_rules.json','pilot/new_race_cleanup.py','pilot/place_regions.json',

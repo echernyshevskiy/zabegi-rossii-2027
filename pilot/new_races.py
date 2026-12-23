@@ -117,6 +117,7 @@ def canonical_card(card):
 
 
 def materialize(card,rid,day,route,*,owner=False,identity_version=2):
+    from pilot import night_start
     if identity_version==2:card=canonical_card(card)
     elif identity_version!=1:raise ValueError('Unknown course identity version')
     config=rules()
@@ -147,6 +148,7 @@ def materialize(card,rid,day,route,*,owner=False,identity_version=2):
         slot.update(course_fields(slot['name'],slot['km'],kids=source['audience']=='kids'))
         slots.append(slot)
     if len({(s['km'],s['name']) for s in slots})!=len(slots):raise ValueError('Ambiguous legacy course identity')
+    night_start.hold_new(slots,first)  # ночное детское время — вопрос в очереди, а не публикация
     detail=dict(slots=slots,state=card['state'],regUrl=card['regUrl'],addedOn=day,newUntil=(date.fromisoformat(day)+timedelta(days=config['new_label_days'])).isoformat(),
         newRaceSource=dict(route=route,card_digest=digest(card),rules_digest=digest(config),owner=owner),useSlotDistances=True)
     if identity_version==2:detail['newRaceSource']['identity_version']=2
