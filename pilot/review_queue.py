@@ -13,6 +13,7 @@ from pilot.check_sources import (
     DISCOVERY_SOURCES, KITS, SOURCE_REGISTRY, configured_sources, event_url_key, evidence_url, race_name_key, location_key,
     reviewed_regulations,
 )
+from pilot import night_start
 
 
 FIELD_NAMES = {
@@ -20,6 +21,7 @@ FIELD_NAMES = {
     'tariff_schedule':'Опубликованные тарифы', 'source_notes':'Пометки источников', 'cancellation':'Отмена старта',
     'price_rub': 'Взнос, ₽', 'date_range': 'Даты забега', 'distances_km': 'Дистанции, км',
     'registration': 'Статус регистрации', 'slot_start': 'Время старта', 'km': 'Длина дистанции',
+    'night_start': 'Ночное время старта',
     'ascent_m': 'Набор высоты, м', 'lineup': 'Состав дистанций', 'regulation_revision': 'Редакция положения',
     'registration_signal': 'Признак регистрации',
     'season_announcement': 'Анонс сезона',
@@ -520,6 +522,15 @@ def update_queue(report, baselines, previous, decisions):
     from pilot.scope_policy import entry_out_of_scope, RESOLVED_BY
     # Отключённые решением владельца вопросы не создаются, прежние открытые закрываются.
     groups = {key: item for key, item in groups.items() if not entry_out_of_scope(item, baselines)}
+    # Ночное детское время спрашивается по самому календарю, в том числе у детских дистанций,
+    # — по стартам, источники которых есть в этом отчёте.
+    read = {name: baselines[name] for name in (r.get('race') for r in report.get('sources', ())) if name in baselines}
+    if read:
+        groups.update(night_start.questions(read, max(r['checked_at'] for r in report['sources'])))
+        ids = {race['id'] for race in read.values()}
+        for key, item in list(entries.items()):
+            if item['field'] == 'night_start' and item['status'] == 'pending' and item['race_id'] in ids and key not in groups:
+                entries[key] = dict(item, status='resolved', resolved_by='catalogue')
     for key, item in list(entries.items()):
         if item.get('status') == 'pending' and key not in decisions and entry_out_of_scope(item, baselines):
             entries[key] = dict(item, status='resolved', resolved_by=RESOLVED_BY)

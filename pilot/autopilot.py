@@ -12,6 +12,7 @@ from urllib.parse import urlsplit
 from pilot.ascent import MAX_ASCENT
 from pilot.auto_apply import digest, identity, value_key, rollback_blocks, trusted_url, read_in_run
 from pilot import start_tolerance
+from pilot import night_start
 
 MAX_RUN=60
 MAX_RACE=15
@@ -195,7 +196,11 @@ def normalize(report,races,registry,documents=None,*,include_confirmed=False):
                 # Срок, внесённый вручную и закрывающий запись в тот же миг, — не расхождение: ничего не пишем.
                 from pilot.registration_deadline import same_moment
                 if old and not group['old_source'] and f['observed'] and same_moment(old,f['observed']):group['old']=f['observed']
-            if field=='slot_start' and slot:group['slot_day']=slot.get('date',race['dates'][0])
+            if field=='slot_start' and slot:
+                group['slot_day']=slot.get('date',race['dates'][0])
+                if isinstance(f['observed'],str) and night_start.night(f['observed'][11:]):
+                    group['night_reasons']={**group.get('night_reasons',{}),f['observed']:night_start.reason(
+                        race['id'],slot,f['observed'],night_start.doubtful_kids_days(race['id'],race['slots'],race['dates'][0]))}
             if field=='slot_start' and unread.get(result['race']):group['unread_sources']=sorted(unread[result['race']])
             group['evidence'].append(proof)
             from pilot.scope_policy import PRICE_LADDER_FIELDS
@@ -311,6 +316,7 @@ def reason(change,*,day,blocked):
             # День дистанции входит в её привязку (course_bindings): перенос на другой день программы
             # меняет, какую дистанцию узнаёт сборщик, поэтому только через проверку (15.12.2026, Пермь).
             if change.get('slot_day') and stamp.date().isoformat()!=change['slot_day']:return 'Смена дня дистанции — через проверку'
+            if not proof.get('document_verified') and (doubt:=change.get('night_reasons',{}).get(new)):return doubt
             # Нет качания: время, на котором держалось более раннее значение, не поднимается до позднего,
             # пока источник этого значения не прочитан (решение владельца 22.12.2026).
             if change.get('unread_sources') and start_tolerance.later_within(change['old'],new):
