@@ -1316,28 +1316,31 @@
     },
     "2026-12-23": {
       "day": "2026-12-23",
-      "checked_at": "2026-12-23T07:18:46.760334+00:00",
-      "pending": 17,
+      "checked_at": "2026-12-23T17:01:25.792760+00:00",
+      "pending": 27,
       "ready": 0,
-      "executor": 17,
+      "executor": 27,
       "documents": 0,
       "older_than_14": 0,
       "unknown_age": 0,
       "complete": false,
       "source_errors": 20,
       "sources": {
-        "russiarunning-commerce-294": 2,
-        "probeg-index": 1,
-        "toplist-commerce-122": 1,
-        "russiarunning-commerce-300": 1,
+        "russiarunning-commerce-333": 1,
         "russiarunning-commerce-328": 1,
-        "russiarunning-commerce-308": 1,
-        "marathonec": 1,
+        "russiarunning-commerce-291": 1,
         "new-race-329": 1,
-        "russiarunning-commerce-306": 1,
-        "official-commerce-150": 5,
+        "calendar": 8,
+        "toplist-commerce-122": 1,
+        "marathonec": 1,
         "toplist-134": 1,
-        "russiarunning-commerce-291": 1
+        "russiarunning-commerce-294": 2,
+        "russiarunning-commerce-331": 1,
+        "official-commerce-150": 5,
+        "russiarunning-commerce-308": 1,
+        "russiarunning-commerce-306": 1,
+        "probeg-index": 1,
+        "russiarunning-commerce-300": 1
       },
       "source_labels": {
         "toplist-134": "Золотая верста",
@@ -1351,15 +1354,19 @@
         "russiarunning-commerce-328": "ЗаБег.РФ · Ставрополь",
         "marathonec": "Nikola-Lenivets Winter Wild Trail",
         "new-race-329": "ЗаБег.РФ · Владимир",
-        "official-commerce-150": "ROSA RUN"
+        "official-commerce-150": "ROSA RUN",
+        "russiarunning-commerce-331": "Новогодний забег",
+        "russiarunning-commerce-333": "HARD RUN",
+        "calendar": "HARD RUN"
       },
       "old_sources": {},
       "fields": {
-        "course_binding": 1,
+        "course_changes": 11,
         "lineup": 1,
-        "course_changes": 9,
-        "km": 4,
-        "date_range": 2
+        "date_range": 2,
+        "night_start": 8,
+        "course_binding": 1,
+        "km": 4
       }
     }
   }
