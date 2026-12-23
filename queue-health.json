@@ -1368,6 +1368,48 @@
         "course_binding": 1,
         "km": 4
       }
+    },
+    "2026-12-24": {
+      "day": "2026-12-24",
+      "checked_at": "2026-12-23T22:06:45.967500+00:00",
+      "pending": 16,
+      "ready": 0,
+      "executor": 16,
+      "documents": 0,
+      "older_than_14": 0,
+      "unknown_age": 0,
+      "complete": false,
+      "source_errors": 42,
+      "sources": {
+        "toplist-134": 1,
+        "probeg-index": 1,
+        "russiarunning-commerce-306": 1,
+        "russiarunning-commerce-308": 1,
+        "russiarunning-commerce-328": 1,
+        "marathonec": 1,
+        "official-commerce-150": 5,
+        "russiarunning-commerce-331": 1,
+        "calendar": 4
+      },
+      "source_labels": {
+        "toplist-134": "Золотая верста",
+        "probeg-index": "Трейл-забег «O-Trail. Дигория Ультра Трейл»",
+        "russiarunning-commerce-306": "ЗаБег.РФ · Тюмень",
+        "russiarunning-commerce-308": "ЗаБег.РФ · Липецк",
+        "russiarunning-commerce-328": "ЗаБег.РФ · Ставрополь",
+        "marathonec": "Nikola-Lenivets Winter Wild Trail",
+        "official-commerce-150": "ROSA RUN",
+        "russiarunning-commerce-331": "Новогодний забег",
+        "calendar": "Трейлфест «Южный слон»"
+      },
+      "old_sources": {},
+      "fields": {
+        "course_changes": 5,
+        "date_range": 2,
+        "course_binding": 1,
+        "night_start": 4,
+        "km": 4
+      }
     }
   }
 }
