@@ -232,7 +232,7 @@ def cell_text(cell):
         stamps=[u['matched_on'] for u in cell['units'] if u.get('matched_fresh')]
         parts.append(f"известные дистанции {cell['matched_units']}/{cell['total']} · {min(stamps)}")
     if cell.get('inventory_last_seen'):
-        parts.append('состав отслеживается · '+cell['inventory_last_seen'][:10])
+        parts.append('состав отслеживается · '+local_day(cell['inventory_last_seen']).isoformat())
     if cell['sources']:
         parts.append(' '.join(f"[{table_cell(s['id'])}]({safe_link(s['url'])})" for s in cell['sources']))
     return ' · '.join(parts)

@@ -2,6 +2,7 @@
 from contextlib import contextmanager
 from contextvars import ContextVar
 from copy import deepcopy
+from pilot.auto_apply import moscow_day
 from pilot.check_sources import SOURCE_REGISTRY
 from pilot.autopilot import best_evidence,describe_conflict,normalize,reason
 
@@ -33,19 +34,26 @@ def choices(report,baselines):
 
 
 def selected(report,baselines,name,field,sid=None,km=None):
+    return explained(report,baselines,name,field,sid=sid,km=km)[0]
+
+
+def explained(report,baselines,name,field,sid=None,km=None):
+    """(выбранное чтение, None) или (None, почему оно отклонено; None — подходящего чтения нет)."""
     try:
-        if field in {'price_rub','price_until','tariff_schedule','slot_start','time_limit_min','km','ascent_m'} and type(sid) is not int:return None
+        if field in {'price_rub','price_until','tariff_schedule','slot_start','time_limit_min','km','ascent_m'} and type(sid) is not int:return None,None
         candidates=[c for c in choices(report,baselines) if c['race']==name and c['field']==field and (sid is None or c['slot_id']==sid)]
         if km is not None:
             slots=[s for s in baselines[name]['slots'] if s['id']==sid]
-            if len(slots)!=1 or slots[0]['km']!=km:return None
-        if len(candidates)!=1:return None
+            if len(slots)!=1 or slots[0]['km']!=km:return None,None
+        if len(candidates)!=1:return None,None
         c=deepcopy(candidates[0])
         if c['conflict']:
-            return c
-        day=report.get('day') or c['selected']['checked_at'][:10]
-        return c if reason(c,day=day,blocked=set()) is None else None
-    except (KeyError,ValueError,TypeError):return None
+            return c,None
+        # Время проверки записано по UTC, а «день прогона» — московский: срез даты с 00:00 до 03:00 врёт.
+        day=report.get('day') or moscow_day(c['selected']['checked_at']).isoformat()
+        why=reason(c,day=day,blocked=set())
+        return (c,None) if why is None else (None,why)
+    except (KeyError,ValueError,TypeError):return None,None
 
 
 def confirms(report,baselines,name,field,expected,sid=None,km=None):

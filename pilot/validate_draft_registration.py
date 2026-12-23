@@ -38,12 +38,13 @@ def changed_deadlines(before,after):
 
 def validate_deadlines(report,changes,baselines):
     """Срок принимается, только если свежее чтение площадки даёт ровно его и тот же адрес источника."""
-    from pilot.autopilot_validation import conflict_reason, selected
+    from pilot.autopilot_validation import conflict_reason, explained
     failures=[]
     for name,expected,source in changes:
-        choice=selected(report,baselines,name,'registration_deadline')
+        choice,why=explained(report,baselines,name,'registration_deadline')
         if choice is None:
-            failures.append(f'{name}: срок приёма заявок не подтверждён свежим чтением площадки')
+            failures.append(f'{name}: срок приёма заявок не подтверждён свежим чтением площадки'
+                            +(f' ({why})' if why else ''))
         elif conflict_reason(choice):
             failures.append(f'{name}: '+conflict_reason(choice))
         elif choice['new']!=expected:

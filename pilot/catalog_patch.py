@@ -3,6 +3,7 @@
 from datetime import date, datetime
 from math import isfinite
 
+from pilot.auto_apply import moscow_day
 from work.course_data import catalog_distances, is_relay_course
 
 
@@ -72,7 +73,7 @@ def apply_field(item, columns, detail, race):
         if new not in ('open', 'closed', 'soldout', 'planned') or detail.get('state') != old:
             return False
         detail['state'] = new
-        detail['registrationCheck'] = {'on': evidence['checked_at'][:10], 'state': new, 'url': evidence['url']}
+        detail['registrationCheck'] = {'on': moscow_day(evidence['checked_at']).isoformat(), 'state': new, 'url': evidence['url']}
         return True
     if field == 'distances_km':
         if (old != catalog_distances(columns[11], slots) or not isinstance(new, list) or not new

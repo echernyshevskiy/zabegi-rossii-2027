@@ -8,6 +8,7 @@ import json
 import re
 from urllib.parse import quote, urlsplit
 
+from pilot.auto_apply import moscow_day
 from pilot.check_sources import (
     DISCOVERY_SOURCES, KITS, SOURCE_REGISTRY, configured_sources, event_url_key, evidence_url, race_name_key, location_key,
     reviewed_regulations,
@@ -831,6 +832,6 @@ def render_queue(state, title='Очередь проверки календар�
             subject = f" · {table_cell(row['subject'])}" if row['subject'] != 'event' else ''
             record = f"{table_cell(row['start'])} · {table_cell(row['race'])}"
             lines.append(f"| {record} | {field}{subject} | {table_cell(row['current'])} | {'<br>'.join(dict.fromkeys(evidence))} "
-                         f"| {table_cell(row['last_seen'][:10])} | {table_cell(row['id'])} |")
+                         f"| {table_cell(moscow_day(row['last_seen']).isoformat())} | {table_cell(row['id'])} |")
         lines.append('')
     return '\n'.join(lines) + '\n'

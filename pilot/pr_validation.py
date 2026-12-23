@@ -1,5 +1,6 @@
 """Trusted PR metadata and one delayed retry for unavailable live sources."""
 
+from datetime import datetime, timezone
 import json
 import os
 from pathlib import Path
@@ -58,16 +59,32 @@ def unavailable(report):
         row.get('error_phase') == 'download' or row.get('validation') == 'error')]
 
 
-def collect_with_retry(collect, *, sleep=None):
-    """Retry a failed download once; mismatched values never trigger a retry."""
+def today():
+    from pilot.auto_apply import moscow_day
+    return moscow_day(datetime.now(timezone.utc).isoformat())
+
+
+def within_one_day(collect, clock):
+    """Чтения одного отчёта должны относиться к одному московскому дню. Сбор, начатый до полуночи и
+    законченный после, повторяется целиком: иначе ранние чтения отклоняются как вчерашние."""
+    started = clock()
     report = collect()
+    if clock() != started:
+        print('Во время чтения наступила полночь по Москве; источники читаются заново.', flush=True)
+        report = collect()
+    return report
+
+
+def collect_with_retry(collect, *, sleep=None, clock=today):
+    """Retry a failed download once; mismatched values never trigger a retry."""
+    report = within_one_day(collect, clock)
     failed = unavailable(report)
     if not failed:
         return report
     print('Источник не ответил: ' + '; '.join(str(row.get('url', row.get('source'))) for row in failed), flush=True)
     print('Одна автоматическая повторная попытка через 3 минуты.', flush=True)
     (sleep or time.sleep)(180)
-    report = collect()
+    report = within_one_day(collect, clock)
     failed = unavailable(report)
     if failed:
         sources = '; '.join(f"{row.get('race') or row.get('source', 'Документ')} — {row.get('url', '')}" for row in failed)
