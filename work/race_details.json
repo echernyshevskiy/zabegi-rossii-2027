@@ -29605,6 +29605,25 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
           "code": "kubGAU"
         }
+      },
+      {
+        "id": 7,
+        "name": "3 км",
+        "km": 3,
+        "date": "2027-02-22",
+        "time": "11:00",
+        "limit": 40,
+        "legacyKeys": [
+          [
+            3,
+            "3 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-333",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+          "code": "3km"
+        }
       }
     ],
     "state": "open",
