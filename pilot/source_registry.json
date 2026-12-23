@@ -1863,6 +1863,110 @@
     "пятигорска": "пятигорск"
   },
   "regulations": {
+    "306": {
+      "url": "https://reg.russiarunning.com/file/10ae3710-d4fb-4d8c-a119-7e37325483c2/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A2%D1%8E%D0%BC%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027.pdf/download",
+      "sha256": "540701e76ba41f8e162f98a82704f07847bd99aad7440f281e55638931c11663",
+      "dates": [
+        "2027-05-22",
+        "2027-05-22"
+      ],
+      "facts": [],
+      "reviewed_on": "2026-12-23",
+      "additions": [
+        {
+          "slot": {
+            "id": 8,
+            "name": "3 км забег ЭКОНОМ",
+            "label": "3 км",
+            "km": 3,
+            "date": "2027-05-22",
+            "minAge": 13,
+            "legacyKeys": [
+              [
+                3,
+                "3 км забег ЭКОНОМ"
+              ]
+            ],
+            "sourceBinding": {
+              "source": "new-race-306",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TyumenskiypolumarafonZaBegRF2027",
+              "code": "26810e52-dc63-4d14-aa20-a61ef8143498"
+            }
+          },
+          "evidence": "Положение 2027: дистанция 3 км, от 13 лет, 22 мая. «ЭКОНОМ» и «ОПТИМУМ» на площадке — варианты покупки одной дистанции."
+        }
+      ]
+    },
+    "308": {
+      "url": "https://reg.russiarunning.com/file/52c28ac3-153b-464b-9bbd-295225f048f1/%D0%9B%D0%9F%20%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%202027.pdf/download",
+      "sha256": "2925c9d6eb26752eeb464ca3c8effa07fb9d9fb1fe68f90dcfd0be2299b7bb44",
+      "dates": [
+        "2027-05-22",
+        "2027-05-22"
+      ],
+      "facts": [],
+      "reviewed_on": "2026-12-23",
+      "additions": [
+        {
+          "slot": {
+            "id": 8,
+            "name": "1 км (15+ лет)",
+            "label": "1 км",
+            "km": 1,
+            "date": "2027-05-22",
+            "time": "09:10",
+            "minAge": 15,
+            "legacyKeys": [
+              [
+                1,
+                "1 км (15+ лет)"
+              ]
+            ],
+            "sourceBinding": {
+              "source": "new-race-308",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=lipetsk2027",
+              "code": "87b77008-3082-4b40-aac2-5e29748855e9"
+            }
+          },
+          "evidence": "Положение 2027: 1 км для участников 15 лет и старше, 22 мая, старт 09:10."
+        }
+      ]
+    },
+    "328": {
+      "url": "https://reg.russiarunning.com/file/3e30f64e-d44e-47da-96b9-38fb2e9f0741/%20%D0%A1%D1%82%D0%B0%D0%B2%D1%80%D0%BE%D0%BF%D0%BE%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B8%CC%86%20%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027%20%D0%BF%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5.pdf/download",
+      "sha256": "70aff477a65e3ff800907ff69f31bc68327a3ade7a9bbbf901afdb17da94052e",
+      "dates": [
+        "2027-05-22",
+        "2027-05-22"
+      ],
+      "facts": [],
+      "reviewed_on": "2026-12-23",
+      "additions": [
+        {
+          "slot": {
+            "id": 6,
+            "name": "1 км",
+            "label": "1,3 км",
+            "km": 1.3,
+            "date": "2027-05-22",
+            "time": "09:30",
+            "minAge": 5,
+            "legacyKeys": [
+              [
+                1.3,
+                "1 км"
+              ]
+            ],
+            "sourceBinding": {
+              "source": "new-race-328",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=StavropolskiypolumarafonKAVKAZRUNZABEGRF2027",
+              "code": "1kmSPM"
+            }
+          },
+          "evidence": "Положение 2027: «1 км (фактическая длина 1,3 км)», от 5 лет, 22 мая, старт 09:30; площадка называет 1,3 км."
+        }
+      ]
+    },
     "16": {
       "url": "https://reg.russiarunning.com/file/e0b1da04-0be3-4e41-b7c9-8f72b0603324/1_Polozhenie_Maiskaya_groza_2027.pdf/download",
       "sha256": "f0b3fe299a33340c38c5ca17d48d93fb3d45953df1981da4b3808f396d335ef9",
@@ -3699,6 +3803,17 @@
     }
   },
   "service_times": {
+    "291": {
+      "values": [
+        "2027-01-17 09:30"
+      ],
+      "slots": [
+        "99a7592b-1f6e-4f5b-93f2-cfef7ab16d92",
+        "6851a378-442d-4d6c-8bde-fd4b901b6739",
+        "b3b70d75-a7e1-480d-820b-6fd24b7c13ef"
+      ],
+      "reason": "Площадка ставит всем билетам общее 09:30; по положению 2027 дистанции 10 и 5 км стартуют в 09:30, а 2 км — в 09:35."
+    },
     "179": {
       "values": [
         "2027-03-28 05:00"
