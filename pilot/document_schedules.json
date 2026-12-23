@@ -684,5 +684,28 @@
         ]
       }
     ]
+  },
+  "122": {
+    "url": "https://disk.yandex.ru/d/RbrjONfWR4Wdcw",
+    "source": "toplist-commerce-122",
+    "dates": [
+      "FURY TRAIL 2027\\s*Дата:\\s*(?P<date>\\d{1,2}\\s+[а-яё]+\\s+20\\d{2})"
+    ],
+    "times": [],
+    "course_facts": [
+      {
+        "slot_id": 1,
+        "identity": {
+          "name": "",
+          "audience": "adult"
+        },
+        "field": "km",
+        "pattern": "(?P<value>\\d+(?:[.,]\\d+)?)\\s*км,\\s*1250\\s*м,\\s*600\\s*м",
+        "identity_km": [
+          5,
+          6
+        ]
+      }
+    ]
   }
 }

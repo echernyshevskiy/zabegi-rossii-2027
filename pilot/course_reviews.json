@@ -1294,6 +1294,28 @@
     }
   },
   "122": {
+    "46203": {
+      "expected": {
+        "name": "6 км / +175 м",
+        "km": 6,
+        "raw_km": null,
+        "date": "2027-08-22",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "46203",
+            "name": "6 км / +175 м"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 1
+      },
+      "note": "Положение 2027: дистанция 6 км — взрослая короткая дистанция календаря (ID 1).",
+      "url": "https://disk.yandex.ru/d/RbrjONfWR4Wdcw",
+      "checked_at": "2026-12-23"
+    },
     "46204": {
       "expected": {
         "name": "12.7 км / +405 м",
