@@ -28,4 +28,9 @@ def route(url):
     match = re.fullmatch(r'/events/([A-Za-z0-9_-]{1,160})(?:/registration)?/?', p.path or '')
     if p.hostname == 'reg.place' and match:
         return dict(provider='regplace', url='https://reg.place/events/' + match[1])
+    # Карточка события grom.place (23.12.2026); страница регистрации ведёт на ту же карточку.
+    match = (re.fullmatch(r'/competitions/([A-Za-z0-9_-]{1,160})/?', p.path or '')
+             or re.fullmatch(r'/competition/registration/[0-9]{1,9}-([A-Za-z0-9_-]{1,160})/?', p.path or ''))
+    if p.hostname == 'grom.place' and match:
+        return dict(provider='grom', url='https://grom.place/competitions/' + match[1])
     return None

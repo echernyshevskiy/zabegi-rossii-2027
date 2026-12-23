@@ -19,6 +19,8 @@ def reviewed_url(url):
     if p.hostname=='probeg.org':return not p.query and bool(re.fullmatch(r'/event/[1-9][0-9]*/',p.path))
     if p.hostname == 'reg.place':
         return not p.query and bool(re.fullmatch(r'/events/[A-Za-z0-9_-]{1,160}', p.path))
+    if p.hostname == 'grom.place':
+        return not p.query and bool(re.fullmatch(r'/competitions/[A-Za-z0-9_-]{1,160}', p.path))
     if p.hostname == 'racetime.online':
         return not p.query and bool(re.fullmatch(r'/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', p.path))
     if p.hostname == 'reg.russiarunning.com' and p.path == '/api/events/detailedEvent':
@@ -200,4 +202,13 @@ def regplace(data, expected):
     if len(days) not in (1, 2) or days[0] > days[-1] or any(not day.startswith('2027-') for day in days):
         raise ValueError('reg.place dates are outside the explicit 2027 season')
     return dict(name=name, dates=[days[0], days[-1]], place=regplace_place(address),
+                organizer='', distances_km=[], regulation_links=[])
+
+
+def grom(data, expected):
+    """Основные факты карточки grom.place: название, дата, место. Организатор на карточке не указан."""
+    from pilot.grom import read
+    facts = read(data, expected['url'], with_courses=False)
+    identity(facts['title'], facts['place'], expected)
+    return dict(name=facts['title'], dates=facts['dates'], place=facts['place'],
                 organizer='', distances_km=[], regulation_links=[])

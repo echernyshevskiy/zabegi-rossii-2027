@@ -16,7 +16,11 @@ URLS = {
     'zabeg-index': 'https://xn--80acghh.xn--p1ai/cities.json',
     'getrun-index': 'https://get.run/races/europe/russia/',
     'probeg-index': 'https://probeg.org/races/country/RU/?date_region=2&hide_parkruns=1',
+    # Главная без параметров показывает все предстоящие события (robots.txt закрывает /*?*).
+    'grom-index': 'https://grom.place/',
 }
+# Виды спорта фильтра grom.place. Берётся только «Бег»; незнакомый вид — ошибка, а не пропуск.
+GROM_SPORTS = {'Бег', 'Лыжи', 'Триатлон', 'Дуатлон', 'Акватлон', 'Плавание', 'Велогонка', 'Борьба'}
 MONTHS = 'января февраля марта апреля мая июня июля августа сентября октября ноября декабря'.split()
 NON_RUNNING = re.compile(r'триатлон|дуатлон|акватлон|плавани|лыж|велогон|ходьб|каникросс|с питомцем|с собаками|быстрый п[её]с|swim|triathlon|aquathlon|indoor|в помещении|манеж|стадион', re.I)
 VIRTUAL = re.compile(r'виртуальн|онлайн.забег|virtual|абонемент', re.I)
@@ -69,7 +73,8 @@ def checked_page(data, key):
     selectors = {'ironstar-index': 'a.event-item', 'runc-index': '.marathon-tiles-item',
                  'firstbegovoy-index': 'li:has(h2)',
                  'getrun-index': 'article.rc-row',
-                 'probeg-index': 'article.calendar-item'}
+                 'probeg-index': 'article.calendar-item',
+                 'grom-index': 'section.competitions__item'}
     if not page.select(selectors[key]):
         raise ValueError(f'{key}: calendar cards missing; not a verified empty season')
     if key == 'getrun-index':
@@ -235,6 +240,24 @@ def extract(key, data, baselines):
             yield record(key, text(anchor), when, text(notes[0]), anchor['href'],
                          ', '.join(text(x) for x in card.select('.rc-dist')),
                          kind='trail' if 'трейл' in kind.casefold() else 'road' if kind else None)
+    elif key == 'grom-index':
+        for card in page.select('section.competitions__item'):
+            anchor = card.select_one('a.competitions__item-link[href]')
+            sport = card.select('.competitions__category [data-category]')
+            name = text(card.select_one('.competitions__title'))
+            when = dated(text(card.select_one('.competitions__date')))
+            place = text(card.select_one('.competitions__address--desktop')).replace(' ,', ',')
+            if not anchor or len(sport) != 1 or text(sport[0]) not in GROM_SPORTS or not name or not when or not place:
+                raise ValueError('Grom: event card changed: вид, дата, название или место не читаются' +
+                                 (f' ({name})' if name else ''))
+            if (sport[0].get('data-category') == 'run') != (text(sport[0]) == 'Бег'):
+                raise ValueError('Grom: event card changed: вид спорта противоречив (' + name + ')')
+            if text(sport[0]) != 'Бег':
+                continue
+            if not re.fullmatch(r'https://grom\.place/competitions/[A-Za-z0-9_-]+', anchor['href']):
+                raise ValueError('Grom: event card changed: незнакомый адрес события (' + name + ')')
+            yield record(key, name, when, place, anchor['href'],
+                         ', '.join(text(x) for x in card.select('.competitions__description li')))
     elif key == 'probeg-index':
         for card in page.select('article.calendar-item'):
             anchor, when = card.select_one('h3 a[href]'), text(card.select_one('.when-line'))
@@ -310,6 +333,7 @@ def parse(data, baselines, *, key):
                     category='ambiguous' if old_title_year else
                     'date_conflict' if matched else 'ambiguous' if possible else 'new')
         fields.append(make_field('race_lead', lead, None, f'{day} · {name} · {place}'))
-    if not dated_cards:
+    # Зимой на grom.place может не быть ни одного забега — это не поломка: карточки уже проверены.
+    if not dated_cards and key != 'grom-index':
         raise ValueError(f'{key}: no explicitly dated calendar cards; manual inspection required')
     return fields

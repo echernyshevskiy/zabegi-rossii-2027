@@ -23,11 +23,13 @@ from pilot.calendar_discovery import dated
 from pilot.check_sources import SOURCE_REGISTRY, event_url_key, location_key, race_name_key
 from pilot.proposal_inbox import public_target
 from pilot.zabeg_series import formats_url
-from pilot.primary_platforms import route as platform_route, reviewed_url, russiarunning, racetime, regplace
+from pilot.primary_platforms import route as platform_route, reviewed_url, russiarunning, racetime, regplace, grom
 
 
 HERO_URL = 'https://xn--80acghh.xn--p1ai/cities.json'
 MAX_BYTES = 2_000_000
+# Карточки grom.place несут картинки прямо в странице (до 4,6 МБ, 23.12.2026).
+HOST_LIMITS = {'grom.place': 8_000_000}
 
 
 def fingerprint(value):
@@ -104,14 +106,15 @@ def request(url):
         expected = 'application/json' if json_resource else 'text/html'
         if response.status != 200 or expected not in response.getheader('Content-Type', '').lower():
             raise ValueError('Primary source did not return the reviewed content type with HTTP 200')
-        raw = response.read(MAX_BYTES + 1)
+        limit = HOST_LIMITS.get(parsed.hostname, MAX_BYTES)
+        raw = response.read(limit + 1)
         length = response.getheader('Content-Length', '')
         if length.isdecimal() and len(raw) < int(length):
             raise ValueError('Truncated primary-source response')
         if response.getheader('Content-Encoding', '').lower() == 'gzip':
             with gzip.GzipFile(fileobj=BytesIO(raw)) as reader:
-                raw = reader.read(MAX_BYTES + 1)
-        if not raw.strip() or len(raw) > MAX_BYTES:
+                raw = reader.read(limit + 1)
+        if not raw.strip() or len(raw) > limit:
             raise ValueError('Empty or oversized primary source')
         return raw
     finally:
@@ -255,7 +258,7 @@ def update(queue, previous=None, *, load=request, now=None, max_requests=10):
             item['latest'] = dict(status='unavailable', checked_at=stamp, url=route['url'], reason=error)
             continue
         try:
-            facts = {'ironstar': ironstar, 'zabeg': zabeg, 'russiarunning': russiarunning, 'racetime': racetime, 'regplace': regplace}[route['provider']](data, route)
+            facts = {'ironstar': ironstar, 'zabeg': zabeg, 'russiarunning': russiarunning, 'racetime': racetime, 'regplace': regplace, 'grom': grom}[route['provider']](data, route)
             status = 'confirmed_core' if facts['dates'][0] == row['start'] else 'date_conflict'
             result = dict(status=status, checked_at=stamp, url=route['url'], facts=facts,
                           sha256=hashlib.sha256(data).hexdigest(), facts_sha256=fingerprint(facts),

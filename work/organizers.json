@@ -61,6 +61,12 @@
       "name": "Open Band",
       "aliases": ["Open Band Трейлы", "Open Band Trails", "OBT"],
       "sources": ["https://openband.run/", "https://reg.place/events/buran2027"]
+    },
+    {
+      "id": "grom",
+      "name": "Гром",
+      "aliases": ["GROM"],
+      "sources": ["https://grom.place/competitions/vesennij-grom-2027", "https://grom.place/competitions/osennij-grom-2027"]
     }
   ]
 }

@@ -1795,6 +1795,9 @@ TRANSPORT = Transport()
 
 
 def size_limit(source):
+    # Карточки grom.place несут картинки прямо в странице (до 4,6 МБ, 23.12.2026).
+    if urlsplit(source.url).hostname == 'grom.place':
+        return max(MAX_BYTES, 8_000_000)
     return MAX_DOCUMENT_BYTES if source.key.startswith('regulation-') else MAX_BYTES
 
 
@@ -1809,6 +1812,8 @@ def fetch_remote(source, opener):
     if source.key in CALENDAR_URLS:
         request.add_header('Accept-Encoding', 'gzip')
         request.add_header('Accept-Language', 'ru-RU,ru;q=0.9')
+    elif urlsplit(source.url).hostname == 'grom.place':
+        request.add_header('Accept-Encoding', 'gzip')
     if urlsplit(source.url).hostname == 'myrace.info':
         request.add_header('Accept-Language', 'en-US,en;q=0.9')
     for attempt in range(2):
@@ -1910,7 +1915,7 @@ def source_checks(source, result):
 
 def snapshot_signature():
     paths = ('work/races.txt', 'work/race_details.json', 'work/course_data.py',
-             'pilot/source_registry.json', 'pilot/check_sources.py', 'pilot/official_pages.py', 'pilot/runc_pages.py', 'pilot/regplace.py',
+             'pilot/source_registry.json', 'pilot/check_sources.py', 'pilot/official_pages.py', 'pilot/runc_pages.py', 'pilot/regplace.py', 'pilot/grom.py',
              'pilot/race_additions.py','pilot/race_additions.json','pilot/reviewed_additions.py','pilot/late_season_sources.py','pilot/calendar_discovery.py',
              'pilot/discovery_groups.py','pilot/review_queue.py','pilot/night_start.py',
              'pilot/discovery_primary.py','pilot/zabeg_series.py',

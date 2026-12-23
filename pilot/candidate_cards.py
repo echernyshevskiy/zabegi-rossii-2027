@@ -238,9 +238,33 @@ def regplace(data,route,rules,now):
                 kind=kind(facts['name'],'',description),slots=slots,state=state)
 
 
+def grom(data,route,rules,now):
+    """Карточка события grom.place (23.12.2026). Код дистанции — disciplineIds из ссылки регистрации."""
+    from pilot.grom import read
+    from pilot.primary_platforms import grom as core
+    facts=core(data,route);page=read(data,route['url']);slots=[]
+    if facts['dates'][0]!=facts['dates'][1]:raise ValueError('Multi-day event needs explicit course days')
+    for c in page['courses']:
+        who=audience(c['name'],c['km'],rules,c['max_age'])
+        if who=='unknown' and c['min_age'] is not None and c['min_age']>=18:who='adult'
+        if who=='unknown':continue
+        slot=dict(code=c['code'],km=c['km'],name=c['name'],date=facts['dates'][0],audience=who)
+        if c['time']:slot['time']=c['time']
+        if c['price'] is not None:slot['price']=c['price']
+        if c['min_age'] is not None:slot['minAge']=c['min_age']
+        if c['max_age'] is not None:slot['maxAge']=c['max_age']
+        if c['relay']:slot['disciplineCode']='run-relay'
+        # Женский старт не должен выглядеть обычной взрослой дистанцией.
+        if c['sex']=='Ж' and who=='adult':slot['label']=f"{c['km']:g}".replace('.',',')+' км, женский старт'
+        slots.append(slot)
+    state='open' if page['registration'] and page['deadline'] and now.date().isoformat()<page['deadline'] else 'unknown'
+    return dict(facts,provider='grom',source_url=route['url'],source_rank=1,regUrl=page['registration'] or route['url'],
+                site=route['url'],kind=kind(facts['name']),slots=slots,state=state)
+
+
 def extract(data,route,rules,now=None):
     now=now or datetime.now(timezone.utc)
-    parser={'russiarunning':russiarunning,'racetime':racetime,'myrace':myrace,'ironstar':organizer,'zabeg':organizer,'probeg':probeg,'regplace':regplace}.get(route['provider'])
+    parser={'russiarunning':russiarunning,'racetime':racetime,'myrace':myrace,'ironstar':organizer,'zabeg':organizer,'probeg':probeg,'regplace':regplace,'grom':grom}.get(route['provider'])
     if parser is None:raise ValueError('Unsupported complete-card adapter')
     # Город ЗаБег.РФ из официального списка (20.12.2026): форматы Лиги Героев или площадка города.
     series=route.get('series')=='zabeg'

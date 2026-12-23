@@ -90,6 +90,21 @@ def ensure_new(new,races,details):
         raise ValueError('Старт уже есть в календаре: совпал первоисточник или название и место')
 
 
+def held_by_profile(existing_ids):
+    """Старты с проверенным профилем страниц, чьи данные ещё не в каталоге (номер зарезервирован).
+
+    Без этого автодобавление взяло бы тот же старт под следующим номером до PR с данными.
+    """
+    from pilot.race_additions import PAGE_PROVIDERS,profiles
+    held={}
+    for rid,profile in profiles().items():
+        if profile.get('provider') not in PAGE_PROVIDERS or int(rid) in existing_ids:continue
+        columns=profile['row'].split('|')
+        for url in (profile.get('url'),profile['detail'].get('regUrl'),*columns[13:]):
+            if identity:=event_identity(url):held[identity]=int(rid)
+    return held
+
+
 def allowed(card,config):
     if card['provider'] not in config['automatic_providers']+config['tier_a_providers']:return False
     if card['provider'] in config['tier_a_providers']:
@@ -228,6 +243,7 @@ def update(queue,previous,races,details,*,fetch=request,now=None,proposals=(),aw
         return entry.get('disposition')=='automatic' and bool(entry.get('card')) and catalog_name(entry['card']) in awaiting
     selected=sorted(candidates,key=lambda r:(not waiting(r),state['entries'][r['id']].get('last_attempt',''),r['start'],r['id']))
     routes={};keys=[];official=None
+    held=held_by_profile({int(r[0]) for r in existing})
     def resolve(route):
         nonlocal official
         if official is None:
@@ -251,6 +267,8 @@ def update(queue,previous,races,details,*,fetch=request,now=None,proposals=(),aw
             entry.update(disposition='closed',reason=reason);continue
         # Связь с заявкой едет в newRaceSource.route: по ней сайт выдаёт подтверждение и задача закрывается.
         if route and row.get('proposal'):route=dict(route,proposal=deepcopy(row['proposal']))
+        if route and (number:=held.get(event_identity(route.get('url')))) is not None:
+            entry.update(disposition='closed',reason=f'Ждёт PR с данными по проверенному профилю №{number}');entry.pop('card',None);continue
         if route and route['provider']=='children':entry.update(disposition='closed',reason='Только детский старт');continue
         if route and route['provider'] in config['automatic_providers']+config['tier_a_providers'] and len(routes)<config['max_requests']:
             routes[row['id']]=route;keys.append(row['id'])

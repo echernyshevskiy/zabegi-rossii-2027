@@ -329,28 +329,60 @@ def parse_limetime(data,baseline,*,event):
 
 
 def parse_grom(data, baseline, *, event, today=None):
-    from pilot.check_sources import MOSCOW, displayed, extract_date, make_field, unavailable_field
+    from pilot.check_sources import MOSCOW, displayed, extract_date, make_field, race_name_key, unavailable_field
 
     page = BeautifulSoup(data, 'html.parser')
     title = text(page.select_one('.competitions__title'))
-    if title != event['title']:
+    # Подключённый сам старт называется в каталоге без года сезона.
+    if (race_name_key(title) != race_name_key(event['title'])) if event.get('auto') else (title != event['title']):
         raise ValueError('Grom event identity changed')
     dates = extract_date(text(page.select_one('.competitions__date')), expected_year=2027)
     if dates != baseline['dates']:
         raise ValueError('Grom event date differs from the catalogue')
     deadline = text(page.select_one('.information-modal__registration-date'))
-    match = re.fullmatch(r'до (\d{1,2} [а-яё]+ 2026) года', deadline, re.I)
+    match = re.fullmatch(r'до (\d{1,2} [а-яё]+ (202[67])) года', deadline, re.I)
     if not match:
         return [unavailable_field('registration', 'Срок подачи заявок Grom отсутствует или неоднозначен')]
-    end, _ = extract_date(match[1], expected_year=2026)
+    end, _ = extract_date(match[1], expected_year=int(match[2]))
     today = today or datetime.now(MOSCOW).date()
     active = {a.get('href') for a in page.select('a[data-button-registration="registration-active"]')
               if displayed(a) and a.get('aria-disabled') != 'true' and text(a) == 'Регистрация'}
-    if today.isoformat() >= end or active != {event['registration_url']}:
+    expected = event.get('registration_url')
+    if expected is None and len(active) == 1:
+        slug = event['url'].rsplit('/', 1)[1]
+        link = next(iter(active)) or ''
+        if re.fullmatch(r'https://grom\.place/competition/registration/\d+-' + re.escape(slug), link):
+            expected = link
+    if today.isoformat() >= end or active != {expected}:
         return [unavailable_field('registration', 'Действующая форма регистрации Grom не подтверждена')]
-    return [dict(make_field('registration', 'open', baseline.get('state'),
-                           'Действующая форма регистрации Grom и опубликованный срок подачи заявок'),
-                 explicit=True)]
+    fields = [dict(make_field('registration', 'open', baseline.get('state'),
+                              'Действующая форма регистрации Grom и опубликованный срок подачи заявок'),
+                   explicit=True)]
+    if event.get('prices'):
+        fields += grom_prices(data, baseline, url=event['url'])
+    return fields
+
+
+def grom_prices(data, baseline, *, url):
+    from pilot.check_sources import check_price, unavailable_field
+    from pilot.grom import read
+
+    fields = []
+    for row in read(data, url)['courses']:
+        known = [slot for slot in baseline['slots']
+                 if slot.get('audience', 'adult') == 'adult' and slot['km'] == row['km'] and slot.get('name') == row['name']]
+        if len(known) != 1:
+            continue
+        if row['price'] is None:
+            if 'price' in known[0]:
+                fields.append(dict(unavailable_field('price_rub', 'Grom: действующая ступень цены не определяется по странице'),
+                                   subject=row['name'], slot_km=row['km'], slot_id=known[0]['id']))
+            continue
+        field = check_price(f"{row['price']} ₽", baseline, row['km'], row['name'], sid=known[0]['id'])
+        if field['decision'] != 'review':
+            field['evidence'] = 'Grom: действующая цена дистанции без сервисного сбора'
+        fields.append(field)
+    return fields
 
 
 def parse_toplist_public(data,baseline,*,event):
@@ -472,6 +504,9 @@ def definitions(baselines):
             urls={u.rstrip('/') for u in baseline.get('links',[]) if u and re.fullmatch(r'https://iron-star\.com/event/(?:manstar|ironlady)-[a-z0-9-]+-2027/?',u)}
             if len(urls)==1:definitions[rid]=dict(provider='ironstar',url=urls.pop(),title=name)
         if rid not in definitions:
+            from pilot.grom import event_url
+            if url:=event_url(baseline.get('links',[])):definitions[rid]=dict(provider='grom',url=url,title=name,auto=True,prices=True)
+        if rid not in definitions:
             urls={u.rstrip('/') for u in baseline.get('links',[]) if u and re.fullmatch(r'https://(?:www\.)?toplist\.run/race/[A-Za-z0-9_-]+/?',u)}
             if len(urls)==1:definitions[rid]=dict(provider='toplist',url=urls.pop())
     names={str(r['id']):name for name,r in baselines.items()};result=[]
@@ -503,7 +538,8 @@ def definitions(baselines):
                                  timeout=25, connect_timeout=10, companion=paired))
         elif provider=='grom':
             result.append(Source(key_name,names[rid],event['url'],'text/html',
-                                 partial(parse_grom,event=event),('registration',),timeout=25,connect_timeout=10))
+                                 partial(parse_grom,event=event),('registration',)+(('price_rub',) if event.get('prices') else ()),
+                                 timeout=25,connect_timeout=10))
         elif provider=='ironstar':
             from pilot.ironstar_prices import parse as parse_ironstar
             result.append(Source(key_name,names[rid],event['url'],'text/html',partial(parse_ironstar,event=event),('price_rub','registration','date_range'),timeout=30,connect_timeout=10))
