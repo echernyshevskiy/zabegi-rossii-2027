@@ -9,7 +9,7 @@ import re
 import subprocess
 
 from pilot.pr_checks import failed as failed_checks
-from pilot.auto_apply import digest, moscow_day
+from pilot.auto_apply import digest, moscow_day, read_in_run
 from pilot.review_transport import ISSUE, api, command, comments, post_once, trusted_comment, write
 
 MARKER = re.compile(r'<!-- catalog-digest:([0-9a-f]{64}) -->')
@@ -70,7 +70,7 @@ def recommendation(row, *, day=None, failures=()):
     obs = [e for e in row['observations'] if e.get('decision') != 'ignored']
     if day:
         try:
-            stale = any(moscow_day(e['checked_at']).isoformat() != day or e['url'] in failures for e in obs)
+            stale = any(not read_in_run(e['checked_at'], day) or e['url'] in failures for e in obs)
         except (KeyError, ValueError, TypeError):
             stale = True
         if stale:

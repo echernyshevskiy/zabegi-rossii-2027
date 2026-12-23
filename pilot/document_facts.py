@@ -137,7 +137,7 @@ def organizer_site_page(result, registry, race):
 def support(result, report, registry, race):
     """Do not trust a bare document_verified flag supplied by a result."""
     from pilot.autopilot import source_rank
-    from pilot.auto_apply import moscow_day
+    from pilot.auto_apply import read_in_run
     from pilot.document_monitor import document_key
     from pilot.check_sources import configured_sources,load_baselines
     if report.get('input') != 'live' or result.get('error') or not result.get('document_edition'): return False
@@ -145,8 +145,8 @@ def support(result, report, registry, race):
     doc_dates = [f['observed'] for f in result.get('fields',[]) if f['field']=='date_range' and f.get('decision')!='review']
     if doc_dates != [race['dates']]: return False
     if organizer_site_page(result, registry, race):
-        from pilot.auto_apply import moscow_day
-        return moscow_day(result['checked_at']).isoformat() == report.get('day')
+        from pilot.auto_apply import read_in_run
+        return read_in_run(result['checked_at'], report.get('day'))
     source_race=dict(load_baselines().get(result['race'],{}),**race) if 'links' not in race else race
     source_race.setdefault('links',[])
     configured = {s.key:s for s in configured_sources({result['race']:source_race})}
@@ -154,7 +154,7 @@ def support(result, report, registry, race):
         source = configured.get(row['source'])
         if not source or source.url != row['url'] or row.get('race') != result['race']: continue
         if source_rank(row['source'],row['url'],registry) != 1 or row.get('error') or row.get('primary_error') or row.get('reused'): continue
-        if moscow_day(row['checked_at']).isoformat() != report.get('day') or moscow_day(result['checked_at']).isoformat() != report.get('day'): continue
+        if not (read_in_run(row['checked_at'], report.get('day')) and read_in_run(result['checked_at'], report.get('day'))): continue
         primary_dates = [f['observed'] for f in row.get('fields',[]) if f['field']=='date_range' and f.get('decision')!='review']
         links = [link['url'] for f in row.get('fields',[]) if f['field']=='regulation_links' and f.get('decision')=='observed_only' for link in f['observed']]
         if primary_dates == doc_dates and any(document_key(u)==document_key(result['url']) for u in links): return True

@@ -335,7 +335,9 @@ def prepare():
     candidates, earlier_executor = package_candidates(
         plan.get('changes', []), additions, load('auto-preview.json', {}).get('executor', [])
     )
-    preview=classify(candidates,day=moscow_day(state['checked_at']),auto_apply=os.environ.get('AUTO_APPLY','off'),history=auto.get('history',[]))
+    # День пакета — день прогона: карточки могли читать уже после полуночи.
+    run_day=load('report.json',{}).get('day') or moscow_day(state['checked_at']).isoformat()
+    preview=classify(candidates,day=run_day,auto_apply=os.environ.get('AUTO_APPLY','off'),history=auto.get('history',[]))
     from pilot.proposal_validation import partition,write_executor
     from pilot.check_sources import load_baselines
     accepted,refused=partition(load('report.json',{}),preview['automatic'],load_baselines(),details,races)

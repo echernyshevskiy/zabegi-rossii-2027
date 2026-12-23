@@ -1,7 +1,7 @@
 """Offline policy preview. No catalogue writes, GitHub calls or merge capability."""
 
 from collections import Counter
-from datetime import date, datetime, timedelta, timezone
+from datetime import date, datetime, time, timedelta, timezone
 from hashlib import sha256
 import json
 from urllib.parse import urlsplit
@@ -31,11 +31,31 @@ def rollback_blocks(history):
             for key, value in blocked.items()}
 
 
-def moscow_day(stamp):
+# Предел задания compare в source-pilot.yml: дольше прогон идти не может.
+RUN_LIMIT = timedelta(minutes=18)
+
+
+def moscow_time(stamp):
     value = datetime.fromisoformat(stamp.replace('Z', '+00:00'))
     if value.tzinfo is None:
         raise ValueError('A source check must include a timezone')
-    return value.astimezone(MOSCOW).date()
+    return value.astimezone(MOSCOW)
+
+
+def moscow_day(stamp):
+    return moscow_time(stamp).date()
+
+
+def read_in_run(stamp, day):
+    """Свежо ли чтение для прогона дня `day`: тот же день по Москве или следующий, но не позже
+    RUN_LIMIT после полуночи — так читает прогон, начатый до неё. Вчерашнее чтение не проходит."""
+    checked = moscow_time(stamp)
+    if not day:
+        return False
+    if isinstance(day, str):
+        day = date.fromisoformat(day)
+    midnight = datetime.combine(day + timedelta(days=1), time(), MOSCOW)
+    return checked.date() == day or midnight <= checked < midnight + RUN_LIMIT
 
 
 def trusted_url(url):
@@ -74,7 +94,7 @@ def reason(change, *, day, blocked):
     if not usable:
         return 'Нет однозначного наблюдения'
     try:
-        if any(moscow_day(e['checked_at']) != day for e in usable):
+        if not all(read_in_run(e['checked_at'], day) for e in usable):
             return 'Наблюдение устарело для дня прогона по Москве'
     except (KeyError, ValueError, TypeError):
         return 'Не подтверждено время проверки источника'

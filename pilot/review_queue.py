@@ -387,7 +387,7 @@ def retire_legacy_price_questions(entries, groups, checked_prices, decisions):
 
 
 def consolidate_course_inventory_questions(entries, fresh, decisions, day):
-    from pilot.auto_apply import moscow_day
+    from pilot.auto_apply import moscow_day, read_in_run
 
     pairs = defaultdict(dict)
     for key in sorted(fresh):
@@ -399,9 +399,10 @@ def consolidate_course_inventory_questions(entries, fresh, decisions, day):
         source = re.fullmatch(r'(russiarunning|toplist)(-commerce)?-(\d+)', evidence['source'])
         if not source or source[3] != str(item['race_id']) or evidence['decision'] != 'candidate':
             continue
-        checked = moscow_day(evidence['checked_at']).isoformat()
-        if day and day != checked:
+        if day and not read_in_run(evidence['checked_at'], day):
             continue
+        # Два чтения одного прогона по разные стороны полуночи остаются парой.
+        checked = day or moscow_day(evidence['checked_at']).isoformat()
         reference = item['subject'].rsplit(':', 2)[-2:]
         signature = (item['race_id'], source[1], evidence['url'], checked,
                      tuple(reference), item['revision'])

@@ -5,14 +5,15 @@ The policy stays pure; GitHub writes happen only in publish/finish.
 """
 import argparse
 from copy import deepcopy
-from datetime import datetime, timezone
+from datetime import date, datetime, timedelta, timezone
 import json
 import os
 from pathlib import Path
 import re
 import subprocess
 
-from pilot.auto_apply import classify, digest, identity, moscow_day, reason, rollback_blocks, value_key
+from pilot.auto_apply import (RUN_LIMIT, classify, digest, identity, moscow_day, moscow_time, read_in_run,
+                              reason, rollback_blocks, value_key)
 
 FILES = ('work/race_details.json', 'work/races.txt')
 REQUIRED = {'build-and-test', 'Current catalogue prices', 'Current registration status',
@@ -159,12 +160,12 @@ def source_history(state, observations, day):
         evidence = [e for e in change['evidence'] if not e.get('service')]
         if (not evidence or any(e.get('unavailable') or e.get('suspicious')
                                 or e.get('decision') == 'review' or e['value'] != change['new']
-                                or moscow_day(e['checked_at']).isoformat() != day for e in evidence)):
+                                or not read_in_run(e['checked_at'], day) for e in evidence)):
             continue
         if change['field'] in ('slot_start', 'time_limit_min'):
             verified = change.get('binding_verified') and any(e.get('document_verified') for e in evidence)
         else:
-            verified = reason(change, day=moscow_day(evidence[0]['checked_at']), blocked=set()) is None
+            verified = reason(change, day=date.fromisoformat(day), blocked=set()) is None
         if verified and any(json.loads(key)[0] == identity(change) for key in blocked) and value_key(change) not in blocked:
             state['history'].append(dict(change, kind='source_observed'))
     return state
@@ -330,6 +331,22 @@ def prepare_current(report, documents, races_context, registry, details, races, 
     return state, preview, plan, files
 
 
+def publication_day(changes, now=None):
+    """День, по правилам которого пакет проверяется перед PR и перед слиянием: сегодня по Москве.
+    Сразу после полуночи — вчера, если все чтения пакета моложе предела прогона."""
+    now = now or datetime.now(timezone.utc)
+    today = moscow_day(now.isoformat())
+    yesterday = today - timedelta(days=1)
+    try:
+        # derived-notes — пометка самого сборщика с условным временем, а не чтение источника.
+        read = [moscow_time(e['checked_at']) for c in changes for e in c['evidence']
+                if e.get('source') != 'derived-notes']
+    except (KeyError, ValueError, TypeError, AttributeError):
+        return today.isoformat()
+    crossed = any(at.date() == yesterday for at in read) and all(now - at <= RUN_LIMIT for at in read)
+    return (yesterday if crossed else today).isoformat()
+
+
 def verify_patch(plan, base_details, base_races, head_files, day):
     if not re.fullmatch(r'[0-9a-f]{40}', plan['base_sha']):
         raise ValueError('Некорректная база предложения')
@@ -365,7 +382,7 @@ def read_plan_patch(plan, head):
     # git helper strips trailing newlines; semantic files use one final newline.
     verify_patch(plan, json.loads(git('show', f'{base}:{FILES[0]}')),
                  git('show', f'{base}:{FILES[1]}') + '\n', head_files,
-                 moscow_day(datetime.now(timezone.utc).isoformat()).isoformat())
+                 publication_day(plan['changes']))
 
 
 def finish(repo, slug, state, enabled):
@@ -500,7 +517,7 @@ def publish(repo, slug, directory, state, key, enabled):
     files = {p: (directory / Path(p).name).read_text(encoding='utf-8') for p in plan['files']}
     verify_patch(plan, json.loads(git('show', f'{main}:{FILES[0]}')),
                  git('show', f'{main}:{FILES[1]}') + '\n', files,
-                 moscow_day(datetime.now(timezone.utc).isoformat()).isoformat())
+                 publication_day(plan['changes']))
     branch = 'pilot/auto-' + key
     prior = json.loads(command('gh', 'pr', 'list', '--repo', repo, '--head', branch,
                                '--base', 'main', '--state', 'all', '--json', PR_FIELDS))
