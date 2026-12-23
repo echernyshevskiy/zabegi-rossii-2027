@@ -70,12 +70,14 @@ def collect_fresh(selected, previous_documents, previous_inventory=None):
     groups = defaultdict(list)
     for source in sources:
         groups[source.url, source.media_type].append(source)
+    # День отчёта — по началу чтения, как в прогоне: после полуночи read_in_run принимает оба дня.
+    day = moscow_day(datetime.now(timezone.utc).isoformat()).isoformat()
     with ThreadPoolExecutor(max_workers=4) as pool:
         batches = pool.map(lambda group: check_group(group, baselines, None), groups.values())
         results = [r for batch in batches for r in batch]
     invalidate_superseded_documents(results, baselines, sources)
     report = dict(input='live', trigger='manual', status='partial' if any('error' in r for r in results) else 'complete',
-                  day=moscow_day(datetime.now(timezone.utc).isoformat()).isoformat(), sources=results,
+                  day=day, sources=results,
                   document_checked_at=datetime.now(timezone.utc).isoformat())
     update(report, baselines, previous_documents, {})
     update_inventory(report, baselines, previous_inventory or {}, {})
