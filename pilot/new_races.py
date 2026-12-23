@@ -244,6 +244,8 @@ def update(queue,previous,races,details,*,fetch=request,now=None,proposals=(),aw
     selected=sorted(candidates,key=lambda r:(not waiting(r),state['entries'][r['id']].get('last_attempt',''),r['start'],r['id']))
     routes={};keys=[];official=None
     held=held_by_profile({int(r[0]) for r in existing})
+    # Карточка grom.place уже в каталоге: другая дата у агрегатора не делает старт новым.
+    published={identity for r in existing for url in r[13:] if (identity:=event_identity(url)) and identity[0]=='grom'}
     def resolve(route):
         nonlocal official
         if official is None:
@@ -269,6 +271,8 @@ def update(queue,previous,races,details,*,fetch=request,now=None,proposals=(),aw
         if route and row.get('proposal'):route=dict(route,proposal=deepcopy(row['proposal']))
         if route and (number:=held.get(event_identity(route.get('url')))) is not None:
             entry.update(disposition='closed',reason=f'Ждёт PR с данными по проверенному профилю №{number}');entry.pop('card',None);continue
+        if route and route['provider']=='grom' and event_identity(route['url']) in published:
+            entry.update(disposition='closed',reason='Старт уже есть в календаре');entry.pop('card',None);continue
         if route and route['provider']=='children':entry.update(disposition='closed',reason='Только детский старт');continue
         if route and route['provider'] in config['automatic_providers']+config['tier_a_providers'] and len(routes)<config['max_requests']:
             routes[row['id']]=route;keys.append(row['id'])

@@ -169,6 +169,14 @@ class GromAdditionTests(TestCase):
         self.assertIn('№334', state['entries']['g']['reason'])
 
 
+    def test_published_start_is_not_offered_again_because_of_the_aggregator_date(self):
+        row = finding('a', 'probeg-index', 'https://probeg.org/event/1/', '2027-04-17')
+        row['discovery_members'][0]['primary_urls'] = [SPRING]
+        catalogue = f'334|04-24||MOS|||U|C|Весенний гром|Москва|Гром|||{SPRING}|{SPRING}\n'
+        state, changes = update(dict(entries=dict(a=row)), None, catalogue, {}, fetch=self.fail, now=NOW)
+        self.assertEqual((changes, state['entries']['a']['reason']), ([], 'Старт уже есть в календаре'))
+
+
 class GromDailyCheckTests(TestCase):
     def baseline(self):
         detail = materialize(card(), 334, '2026-12-23', dict(route(SPRING)))['detail']

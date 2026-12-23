@@ -157,7 +157,10 @@ def read(data, url, *, with_courses=True):
     if category.get('data-category') != 'run' or text(category) != 'Бег':
         raise ValueError('Grom: вид соревнования — не бег')
     raw = text(one(page, '.competitions__date', 'дата'))
-    dates = extract_date(raw, expected_year=2027)
+    try:
+        dates = extract_date(raw, expected_year=2027)
+    except ValueError as error:
+        raise ValueError('Grom: дата на карточке не относится к сезону 2027: ' + raw[:40]) from error
     place = text(one(page, '.competitions__address--desktop', 'место')).replace(' ,', ',')
     closes = re.fullmatch(r'до (\d{1,2} [а-яё]+ (202[67])) года', text(page.select_one('.information-modal__registration-date')), re.I)
     deadline = extract_date(closes[1], expected_year=int(closes[2]))[0] if closes else None
