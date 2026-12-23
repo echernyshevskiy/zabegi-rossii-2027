@@ -1316,7 +1316,7 @@
     },
     "2026-12-23": {
       "day": "2026-12-23",
-      "checked_at": "2026-12-22T22:02:09.104591+00:00",
+      "checked_at": "2026-12-23T07:18:46.760334+00:00",
       "pending": 17,
       "ready": 0,
       "executor": 17,
@@ -1324,20 +1324,20 @@
       "older_than_14": 0,
       "unknown_age": 0,
       "complete": false,
-      "source_errors": 17,
+      "source_errors": 20,
       "sources": {
-        "toplist-134": 1,
-        "toplist-commerce-122": 1,
-        "russiarunning-commerce-291": 1,
         "russiarunning-commerce-294": 2,
-        "russiarunning-commerce-300": 1,
         "probeg-index": 1,
-        "russiarunning-commerce-306": 1,
-        "russiarunning-commerce-308": 1,
+        "toplist-commerce-122": 1,
+        "russiarunning-commerce-300": 1,
         "russiarunning-commerce-328": 1,
+        "russiarunning-commerce-308": 1,
         "marathonec": 1,
         "new-race-329": 1,
-        "official-commerce-150": 5
+        "russiarunning-commerce-306": 1,
+        "official-commerce-150": 5,
+        "toplist-134": 1,
+        "russiarunning-commerce-291": 1
       },
       "source_labels": {
         "toplist-134": "Золотая верста",
@@ -1355,11 +1355,11 @@
       },
       "old_sources": {},
       "fields": {
-        "course_changes": 9,
-        "lineup": 1,
-        "date_range": 2,
         "course_binding": 1,
-        "km": 4
+        "lineup": 1,
+        "course_changes": 9,
+        "km": 4,
+        "date_range": 2
       }
     }
   }

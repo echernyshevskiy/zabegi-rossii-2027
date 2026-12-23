@@ -360671,6 +360671,4982 @@
         "work/races.txt": "83cb0ad66d31089468f385120eb9a8f89e954393a946d829f28e1f83eef6c6f0",
         "work/distance_ids.json": "42ae2dc604ecb9a86fd742d57baf97085253c8d696da0fe8f6d1baef422ee33a"
       }
+    },
+    "5c31d109b2c5ee2f7ef9dbfd38905f7676104f16324027f6f593d06f24cdb68c": {
+      "base_sha": "e8384c038e37bbb485e175e968ffc0e221ad9016",
+      "changes": [
+        {
+          "policy_version": 2,
+          "race": "Winter Altai Ultra Trail",
+          "race_id": 66,
+          "field": "slot_start",
+          "start": "2027-02-25",
+          "end": "2027-02-27",
+          "slot_id": 3,
+          "binding_verified": true,
+          "subject": "81 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "regulation-66",
+              "url": "https://altai-trail.ru/waut/rules/",
+              "rank": 3,
+              "role": "document",
+              "value": "2027-02-26 08:00",
+              "checked_at": "2026-12-23T07:14:31.578148+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 81,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Сверено по программе положения 2027 года",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": true,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "slot_day": "2027-02-26",
+          "new": "2027-02-26 08:00",
+          "selected": {
+            "source": "regulation-66",
+            "url": "https://altai-trail.ru/waut/rules/",
+            "rank": 3,
+            "role": "document",
+            "value": "2027-02-26 08:00",
+            "checked_at": "2026-12-23T07:14:31.578148+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 81,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Сверено по программе положения 2027 года",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": true,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": true
+        },
+        {
+          "policy_version": 2,
+          "race": "Winter Altai Ultra Trail",
+          "race_id": 66,
+          "field": "slot_start",
+          "start": "2027-02-25",
+          "end": "2027-02-27",
+          "slot_id": 4,
+          "binding_verified": true,
+          "subject": "100 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "regulation-66",
+              "url": "https://altai-trail.ru/waut/rules/",
+              "rank": 3,
+              "role": "document",
+              "value": "2027-02-25 09:00",
+              "checked_at": "2026-12-23T07:14:31.578148+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 100,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Сверено по программе положения 2027 года",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": true,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "slot_day": "2027-02-25",
+          "new": "2027-02-25 09:00",
+          "selected": {
+            "source": "regulation-66",
+            "url": "https://altai-trail.ru/waut/rules/",
+            "rank": 3,
+            "role": "document",
+            "value": "2027-02-25 09:00",
+            "checked_at": "2026-12-23T07:14:31.578148+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 100,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Сверено по программе положения 2027 года",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": true,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": true
+        },
+        {
+          "policy_version": 2,
+          "race": "ЗаБег.РФ · Пермь",
+          "race_id": 305,
+          "field": "price_rub",
+          "start": "2027-05-22",
+          "end": "2027-05-22",
+          "slot_id": 1,
+          "binding_verified": true,
+          "subject": "10 км",
+          "old": 2600,
+          "evidence": [
+            {
+              "source": "russiarunning-commerce-305",
+              "url": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=ee37e4f0-509b-415b-a480-b91c5f8a0ae2",
+              "rank": 1,
+              "role": "primary",
+              "value": 2900,
+              "checked_at": "2026-12-23T07:14:02.278052+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 10,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Публичная цена физлица RussiaRunning; UUID билета проверен свежим описанием события",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "new": 2900,
+          "selected": {
+            "source": "russiarunning-commerce-305",
+            "url": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=ee37e4f0-509b-415b-a480-b91c5f8a0ae2",
+            "rank": 1,
+            "role": "primary",
+            "value": 2900,
+            "checked_at": "2026-12-23T07:14:02.278052+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 10,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Публичная цена физлица RussiaRunning; UUID билета проверен свежим описанием события",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": true,
+          "sharp_price": false,
+          "old_tariff": {}
+        },
+        {
+          "policy_version": 2,
+          "race": "ЗаБег.РФ · Владивосток",
+          "race_id": 326,
+          "field": "price_rub",
+          "start": "2027-05-22",
+          "end": "2027-05-22",
+          "slot_id": 2,
+          "binding_verified": true,
+          "subject": "10 км",
+          "old": 2576,
+          "evidence": [
+            {
+              "source": "new-race-326",
+              "url": "https://heroleague.ru/api/event_format/event/zabeg2027_2013348",
+              "rank": 1,
+              "role": "primary",
+              "value": 2774,
+              "checked_at": "2026-12-23T07:14:06.346154+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 10,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Точная дистанция первоисточника",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "new": 2774,
+          "selected": {
+            "source": "new-race-326",
+            "url": "https://heroleague.ru/api/event_format/event/zabeg2027_2013348",
+            "rank": 1,
+            "role": "primary",
+            "value": 2774,
+            "checked_at": "2026-12-23T07:14:06.346154+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 10,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Точная дистанция первоисточника",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": true,
+          "sharp_price": false,
+          "old_tariff": {}
+        },
+        {
+          "policy_version": 2,
+          "race": "MANSTAR Воронеж",
+          "race_id": 151,
+          "field": "slot_start",
+          "start": "2027-06-05",
+          "end": "2027-06-05",
+          "slot_id": 1,
+          "binding_verified": true,
+          "subject": "5 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "programme-start-151-1",
+              "url": "https://iron-star.com/event/manstar-voronezh-2027/program",
+              "rank": 1,
+              "role": "primary",
+              "value": "2027-06-05 18:00",
+              "checked_at": "2026-12-23T07:14:41.372807+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 5,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "18:00 18:40 Забег MANSTAR Адмиралтейская площадь, г. Воронеж",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "slot_day": "2027-06-05",
+          "new": "2027-06-05 18:00",
+          "selected": {
+            "source": "programme-start-151-1",
+            "url": "https://iron-star.com/event/manstar-voronezh-2027/program",
+            "rank": 1,
+            "role": "primary",
+            "value": "2027-06-05 18:00",
+            "checked_at": "2026-12-23T07:14:41.372807+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 5,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "18:00 18:40 Забег MANSTAR Адмиралтейская площадь, г. Воронеж",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": true
+        },
+        {
+          "policy_version": 2,
+          "race": "IRONLADY Воронеж",
+          "race_id": 152,
+          "field": "slot_start",
+          "start": "2027-06-05",
+          "end": "2027-06-05",
+          "slot_id": 1,
+          "binding_verified": true,
+          "subject": "5 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "programme-start-152-1",
+              "url": "https://iron-star.com/event/ironlady-voronezh-2027/program",
+              "rank": 1,
+              "role": "primary",
+              "value": "2027-06-05 17:00",
+              "checked_at": "2026-12-23T07:14:42.162669+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 5,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "17:00 17:40 Забег IRONLADY Адмиралтейская площадь, г. Воронеж",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "slot_day": "2027-06-05",
+          "new": "2027-06-05 17:00",
+          "selected": {
+            "source": "programme-start-152-1",
+            "url": "https://iron-star.com/event/ironlady-voronezh-2027/program",
+            "rank": 1,
+            "role": "primary",
+            "value": "2027-06-05 17:00",
+            "checked_at": "2026-12-23T07:14:42.162669+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 5,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "17:00 17:40 Забег IRONLADY Адмиралтейская площадь, г. Воронеж",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": true
+        },
+        {
+          "policy_version": 2,
+          "race": "MANSTAR Нижний Новгород",
+          "race_id": 153,
+          "field": "slot_start",
+          "start": "2027-08-21",
+          "end": "2027-08-21",
+          "slot_id": 1,
+          "binding_verified": true,
+          "subject": "5 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "programme-start-153-1",
+              "url": "https://iron-star.com/event/manstar-nizhniy-novgorod-2027/program",
+              "rank": 1,
+              "role": "primary",
+              "value": "2027-08-21 15:00",
+              "checked_at": "2026-12-23T07:14:42.374945+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 5,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "15:00 Старт забега MANSTAR наб. Гребного канала (судейская вышка, кафе \"Совок\")",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "slot_day": "2027-08-21",
+          "new": "2027-08-21 15:00",
+          "selected": {
+            "source": "programme-start-153-1",
+            "url": "https://iron-star.com/event/manstar-nizhniy-novgorod-2027/program",
+            "rank": 1,
+            "role": "primary",
+            "value": "2027-08-21 15:00",
+            "checked_at": "2026-12-23T07:14:42.374945+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 5,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "15:00 Старт забега MANSTAR наб. Гребного канала (судейская вышка, кафе \"Совок\")",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": true
+        },
+        {
+          "policy_version": 2,
+          "race": "MANSTAR Сириус",
+          "race_id": 180,
+          "field": "slot_start",
+          "start": "2027-10-01",
+          "end": "2027-10-01",
+          "slot_id": 1,
+          "binding_verified": true,
+          "subject": "5 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "programme-start-180-1",
+              "url": "https://iron-star.com/event/manstar-sirius-2027/program",
+              "rank": 1,
+              "role": "primary",
+              "value": "2027-10-01 16:00",
+              "checked_at": "2026-12-23T07:14:43.993042+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 5.0,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "16:00 17:00 Забег MANSTAR Олимпийский проспект, 7",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "slot_day": "2027-10-01",
+          "new": "2027-10-01 16:00",
+          "selected": {
+            "source": "programme-start-180-1",
+            "url": "https://iron-star.com/event/manstar-sirius-2027/program",
+            "rank": 1,
+            "role": "primary",
+            "value": "2027-10-01 16:00",
+            "checked_at": "2026-12-23T07:14:43.993042+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 5.0,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "16:00 17:00 Забег MANSTAR Олимпийский проспект, 7",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": true
+        },
+        {
+          "policy_version": 2,
+          "race": "IRONLADY Сириус",
+          "race_id": 181,
+          "field": "slot_start",
+          "start": "2027-10-01",
+          "end": "2027-10-01",
+          "slot_id": 1,
+          "binding_verified": true,
+          "subject": "5 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "programme-start-181-1",
+              "url": "https://iron-star.com/event/ironlady-sirius-2027/program",
+              "rank": 1,
+              "role": "primary",
+              "value": "2027-10-01 17:00",
+              "checked_at": "2026-12-23T07:14:44.116773+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 5.0,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "17:00 18:00 Забег IRONLADY Олимпийский проспект, 7",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "slot_day": "2027-10-01",
+          "new": "2027-10-01 17:00",
+          "selected": {
+            "source": "programme-start-181-1",
+            "url": "https://iron-star.com/event/ironlady-sirius-2027/program",
+            "rank": 1,
+            "role": "primary",
+            "value": "2027-10-01 17:00",
+            "checked_at": "2026-12-23T07:14:44.116773+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 5.0,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "17:00 18:00 Забег IRONLADY Олимпийский проспект, 7",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": true
+        },
+        {
+          "policy_version": 2,
+          "race": "Alol Ultra Trail Unreal",
+          "race_id": 98,
+          "field": "slot_start",
+          "start": "2027-05-21",
+          "end": "2027-05-22",
+          "slot_id": 1,
+          "binding_verified": true,
+          "subject": "5.3 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "official-98",
+              "url": "https://www.edge-ultra.ru/",
+              "rank": 1,
+              "role": "primary",
+              "value": "2027-05-22 12:00",
+              "checked_at": "2026-12-23T07:15:57.987503+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 5.3,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Расписание организатора: 2027-05-22 12:00",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "race_courses": 7,
+          "slot_day": "2027-05-22",
+          "new": "2027-05-22 12:00",
+          "selected": {
+            "source": "official-98",
+            "url": "https://www.edge-ultra.ru/",
+            "rank": 1,
+            "role": "primary",
+            "value": "2027-05-22 12:00",
+            "checked_at": "2026-12-23T07:15:57.987503+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 5.3,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Расписание организатора: 2027-05-22 12:00",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Alol Ultra Trail Unreal",
+          "race_id": 98,
+          "field": "slot_start",
+          "start": "2027-05-21",
+          "end": "2027-05-22",
+          "slot_id": 2,
+          "binding_verified": true,
+          "subject": "10.9 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "official-98",
+              "url": "https://www.edge-ultra.ru/",
+              "rank": 1,
+              "role": "primary",
+              "value": "2027-05-22 12:00",
+              "checked_at": "2026-12-23T07:15:57.987503+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 10.9,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Расписание организатора: 2027-05-22 12:00",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "race_courses": 7,
+          "slot_day": "2027-05-22",
+          "new": "2027-05-22 12:00",
+          "selected": {
+            "source": "official-98",
+            "url": "https://www.edge-ultra.ru/",
+            "rank": 1,
+            "role": "primary",
+            "value": "2027-05-22 12:00",
+            "checked_at": "2026-12-23T07:15:57.987503+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 10.9,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Расписание организатора: 2027-05-22 12:00",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Alol Ultra Trail Unreal",
+          "race_id": 98,
+          "field": "slot_start",
+          "start": "2027-05-21",
+          "end": "2027-05-22",
+          "slot_id": 4,
+          "binding_verified": true,
+          "subject": "30 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "official-98",
+              "url": "https://www.edge-ultra.ru/",
+              "rank": 1,
+              "role": "primary",
+              "value": "2027-05-22 12:00",
+              "checked_at": "2026-12-23T07:15:57.987503+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 30,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Расписание организатора: 2027-05-22 12:00",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "race_courses": 7,
+          "slot_day": "2027-05-22",
+          "new": "2027-05-22 12:00",
+          "selected": {
+            "source": "official-98",
+            "url": "https://www.edge-ultra.ru/",
+            "rank": 1,
+            "role": "primary",
+            "value": "2027-05-22 12:00",
+            "checked_at": "2026-12-23T07:15:57.987503+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 30,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Расписание организатора: 2027-05-22 12:00",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Alol Ultra Trail Unreal",
+          "race_id": 98,
+          "field": "slot_start",
+          "start": "2027-05-21",
+          "end": "2027-05-22",
+          "slot_id": 5,
+          "binding_verified": true,
+          "subject": "57 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "official-98",
+              "url": "https://www.edge-ultra.ru/",
+              "rank": 1,
+              "role": "primary",
+              "value": "2027-05-22 12:00",
+              "checked_at": "2026-12-23T07:15:57.987503+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 57,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Расписание организатора: 2027-05-22 12:00",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "race_courses": 7,
+          "slot_day": "2027-05-22",
+          "new": "2027-05-22 12:00",
+          "selected": {
+            "source": "official-98",
+            "url": "https://www.edge-ultra.ru/",
+            "rank": 1,
+            "role": "primary",
+            "value": "2027-05-22 12:00",
+            "checked_at": "2026-12-23T07:15:57.987503+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 57,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Расписание организатора: 2027-05-22 12:00",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Alol Ultra Trail Unreal",
+          "race_id": 98,
+          "field": "slot_start",
+          "start": "2027-05-21",
+          "end": "2027-05-22",
+          "slot_id": 6,
+          "binding_verified": true,
+          "subject": "107 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "official-98",
+              "url": "https://www.edge-ultra.ru/",
+              "rank": 1,
+              "role": "primary",
+              "value": "2027-05-22 06:00",
+              "checked_at": "2026-12-23T07:15:57.987503+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 107,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Расписание организатора: 2027-05-22 06:00",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "race_courses": 7,
+          "slot_day": "2027-05-22",
+          "new": "2027-05-22 06:00",
+          "selected": {
+            "source": "official-98",
+            "url": "https://www.edge-ultra.ru/",
+            "rank": 1,
+            "role": "primary",
+            "value": "2027-05-22 06:00",
+            "checked_at": "2026-12-23T07:15:57.987503+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 107,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Расписание организатора: 2027-05-22 06:00",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Alol Ultra Trail Unreal",
+          "race_id": 98,
+          "field": "slot_start",
+          "start": "2027-05-21",
+          "end": "2027-05-22",
+          "slot_id": 7,
+          "binding_verified": true,
+          "subject": "179.4 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "official-98",
+              "url": "https://www.edge-ultra.ru/",
+              "rank": 1,
+              "role": "primary",
+              "value": "2027-05-21 16:00",
+              "checked_at": "2026-12-23T07:15:57.987503+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 179.4,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Расписание организатора: 2027-05-21 16:00",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "race_courses": 7,
+          "slot_day": "2027-05-21",
+          "new": "2027-05-21 16:00",
+          "selected": {
+            "source": "official-98",
+            "url": "https://www.edge-ultra.ru/",
+            "rank": 1,
+            "role": "primary",
+            "value": "2027-05-21 16:00",
+            "checked_at": "2026-12-23T07:15:57.987503+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 179.4,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Расписание организатора: 2027-05-21 16:00",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Каменск Урбан Трейл",
+          "race_id": 149,
+          "field": "slot_start",
+          "start": "2027-06-04",
+          "end": "2027-06-06",
+          "slot_id": 1,
+          "binding_verified": true,
+          "subject": "3 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "regulation-149",
+              "url": "https://myrace.info/static/2eabaaa2-730b-4cac-aad5-d505b6d73649.pdf",
+              "rank": 3,
+              "role": "document",
+              "value": "2027-06-05 10:20",
+              "checked_at": "2026-12-23T07:15:47.259286+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 3,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Сверено по программе положения 2027 года",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": true,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "race_courses": 5,
+          "slot_day": "2027-06-05",
+          "new": "2027-06-05 10:20",
+          "selected": {
+            "source": "regulation-149",
+            "url": "https://myrace.info/static/2eabaaa2-730b-4cac-aad5-d505b6d73649.pdf",
+            "rank": 3,
+            "role": "document",
+            "value": "2027-06-05 10:20",
+            "checked_at": "2026-12-23T07:15:47.259286+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 3,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Сверено по программе положения 2027 года",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": true,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Каменск Урбан Трейл",
+          "race_id": 149,
+          "field": "slot_start",
+          "start": "2027-06-04",
+          "end": "2027-06-06",
+          "slot_id": 2,
+          "binding_verified": true,
+          "subject": "10 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "regulation-149",
+              "url": "https://myrace.info/static/2eabaaa2-730b-4cac-aad5-d505b6d73649.pdf",
+              "rank": 3,
+              "role": "document",
+              "value": "2027-06-05 10:15",
+              "checked_at": "2026-12-23T07:15:47.259286+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 10,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Сверено по программе положения 2027 года",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": true,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "race_courses": 5,
+          "slot_day": "2027-06-05",
+          "new": "2027-06-05 10:15",
+          "selected": {
+            "source": "regulation-149",
+            "url": "https://myrace.info/static/2eabaaa2-730b-4cac-aad5-d505b6d73649.pdf",
+            "rank": 3,
+            "role": "document",
+            "value": "2027-06-05 10:15",
+            "checked_at": "2026-12-23T07:15:47.259286+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 10,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Сверено по программе положения 2027 года",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": true,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Каменск Урбан Трейл",
+          "race_id": 149,
+          "field": "slot_start",
+          "start": "2027-06-04",
+          "end": "2027-06-06",
+          "slot_id": 3,
+          "binding_verified": true,
+          "subject": "14 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "regulation-149",
+              "url": "https://myrace.info/static/2eabaaa2-730b-4cac-aad5-d505b6d73649.pdf",
+              "rank": 3,
+              "role": "document",
+              "value": "2027-06-05 10:15",
+              "checked_at": "2026-12-23T07:15:47.259286+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 14,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Сверено по программе положения 2027 года",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": true,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "race_courses": 5,
+          "slot_day": "2027-06-05",
+          "new": "2027-06-05 10:15",
+          "selected": {
+            "source": "regulation-149",
+            "url": "https://myrace.info/static/2eabaaa2-730b-4cac-aad5-d505b6d73649.pdf",
+            "rank": 3,
+            "role": "document",
+            "value": "2027-06-05 10:15",
+            "checked_at": "2026-12-23T07:15:47.259286+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 14,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Сверено по программе положения 2027 года",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": true,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Каменск Урбан Трейл",
+          "race_id": 149,
+          "field": "slot_start",
+          "start": "2027-06-04",
+          "end": "2027-06-06",
+          "slot_id": 4,
+          "binding_verified": true,
+          "subject": "20 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "regulation-149",
+              "url": "https://myrace.info/static/2eabaaa2-730b-4cac-aad5-d505b6d73649.pdf",
+              "rank": 3,
+              "role": "document",
+              "value": "2027-06-05 09:30",
+              "checked_at": "2026-12-23T07:15:47.259286+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 20,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Сверено по программе положения 2027 года",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": true,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "race_courses": 5,
+          "slot_day": "2027-06-05",
+          "new": "2027-06-05 09:30",
+          "selected": {
+            "source": "regulation-149",
+            "url": "https://myrace.info/static/2eabaaa2-730b-4cac-aad5-d505b6d73649.pdf",
+            "rank": 3,
+            "role": "document",
+            "value": "2027-06-05 09:30",
+            "checked_at": "2026-12-23T07:15:47.259286+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 20,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Сверено по программе положения 2027 года",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": true,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Каменск Урбан Трейл",
+          "race_id": 149,
+          "field": "slot_start",
+          "start": "2027-06-04",
+          "end": "2027-06-06",
+          "slot_id": 5,
+          "binding_verified": true,
+          "subject": "30 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "regulation-149",
+              "url": "https://myrace.info/static/2eabaaa2-730b-4cac-aad5-d505b6d73649.pdf",
+              "rank": 3,
+              "role": "document",
+              "value": "2027-06-05 09:30",
+              "checked_at": "2026-12-23T07:15:47.259286+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 30,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Сверено по программе положения 2027 года",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": true,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "race_courses": 5,
+          "slot_day": "2027-06-05",
+          "new": "2027-06-05 09:30",
+          "selected": {
+            "source": "regulation-149",
+            "url": "https://myrace.info/static/2eabaaa2-730b-4cac-aad5-d505b6d73649.pdf",
+            "rank": 3,
+            "role": "document",
+            "value": "2027-06-05 09:30",
+            "checked_at": "2026-12-23T07:15:47.259286+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 30,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Сверено по программе положения 2027 года",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": true,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "PŌMA RUN CUP",
+          "race_id": 120,
+          "field": "registration_deadline",
+          "start": "2027-07-17",
+          "end": "2027-07-18",
+          "slot_id": null,
+          "binding_verified": false,
+          "subject": "event",
+          "old": null,
+          "evidence": [
+            {
+              "source": "russiarunning-poma",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=POMARUNCUP2027",
+              "rank": 1,
+              "role": "primary",
+              "value": {
+                "date": "2027-07-16",
+                "time": null
+              },
+              "checked_at": "2026-12-23T07:12:53.785601+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "4 взрослых слотов: registrationCloseDate, время площадки — UTC",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            },
+            {
+              "source": "russiarunning-commerce-120",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=POMARUNCUP2027",
+              "rank": 1,
+              "role": "primary",
+              "value": {
+                "date": "2027-07-16",
+                "time": null
+              },
+              "checked_at": "2026-12-23T07:12:53.791659+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "4 взрослых слотов: registrationCloseDate, время площадки — UTC",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "old_source": null,
+          "new": {
+            "date": "2027-07-16",
+            "time": null
+          },
+          "selected": {
+            "source": "russiarunning-poma",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=POMARUNCUP2027",
+            "rank": 1,
+            "role": "primary",
+            "value": {
+              "date": "2027-07-16",
+              "time": null
+            },
+            "checked_at": "2026-12-23T07:12:53.785601+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": false,
+            "slot_km": null,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "4 взрослых слотов: registrationCloseDate, время площадки — UTC",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Дигория Ультра Трейл",
+          "race_id": 298,
+          "field": "registration_deadline",
+          "start": "2027-07-31",
+          "end": "2027-08-01",
+          "slot_id": null,
+          "binding_verified": false,
+          "subject": "event",
+          "old": null,
+          "evidence": [
+            {
+              "source": "russiarunning-commerce-298",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OTreylDigoriya2027",
+              "rank": 1,
+              "role": "primary",
+              "value": {
+                "date": "2027-07-20",
+                "time": null
+              },
+              "checked_at": "2026-12-23T07:15:33.867371+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "8 взрослых слотов: registrationCloseDate, время площадки — UTC",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "old_source": null,
+          "new": {
+            "date": "2027-07-20",
+            "time": null
+          },
+          "selected": {
+            "source": "russiarunning-commerce-298",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OTreylDigoriya2027",
+            "rank": 1,
+            "role": "primary",
+            "value": {
+              "date": "2027-07-20",
+              "time": null
+            },
+            "checked_at": "2026-12-23T07:15:33.867371+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": false,
+            "slot_km": null,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "8 взрослых слотов: registrationCloseDate, время площадки — UTC",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Колывань трейл",
+          "race_id": 167,
+          "field": "registration_deadline",
+          "start": "2027-08-07",
+          "end": "2027-08-07",
+          "slot_id": null,
+          "binding_verified": false,
+          "subject": "event",
+          "old": null,
+          "evidence": [
+            {
+              "source": "russiarunning-commerce-167",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Kolyvantreyl2027",
+              "rank": 1,
+              "role": "primary",
+              "value": {
+                "date": "2027-08-01",
+                "time": "09:50"
+              },
+              "checked_at": "2026-12-23T07:15:25.454527+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "4 взрослых слотов: registrationCloseDate, время площадки — UTC",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "old_source": null,
+          "new": {
+            "date": "2027-08-01",
+            "time": "09:50"
+          },
+          "selected": {
+            "source": "russiarunning-commerce-167",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Kolyvantreyl2027",
+            "rank": 1,
+            "role": "primary",
+            "value": {
+              "date": "2027-08-01",
+              "time": "09:50"
+            },
+            "checked_at": "2026-12-23T07:15:25.454527+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": false,
+            "slot_km": null,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "4 взрослых слотов: registrationCloseDate, время площадки — UTC",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Wolf Trail Backyard Ultra «Волчьими тропами»",
+          "race_id": 121,
+          "field": "registration_deadline",
+          "start": "2027-08-13",
+          "end": "2027-08-15",
+          "slot_id": null,
+          "binding_verified": false,
+          "subject": "event",
+          "old": null,
+          "evidence": [
+            {
+              "source": "russiarunning-121",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=WOLFTRAIL2027",
+              "rank": 1,
+              "role": "primary",
+              "value": {
+                "date": "2027-08-07",
+                "time": null
+              },
+              "checked_at": "2026-12-23T07:14:48.111607+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "3 взрослых слотов: registrationCloseDate, время площадки — UTC",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            },
+            {
+              "source": "russiarunning-commerce-121",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=WOLFTRAIL2027",
+              "rank": 1,
+              "role": "primary",
+              "value": {
+                "date": "2027-08-07",
+                "time": null
+              },
+              "checked_at": "2026-12-23T07:14:48.117672+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "3 взрослых слотов: registrationCloseDate, время площадки — UTC",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "old_source": null,
+          "new": {
+            "date": "2027-08-07",
+            "time": null
+          },
+          "selected": {
+            "source": "russiarunning-commerce-121",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=WOLFTRAIL2027",
+            "rank": 1,
+            "role": "primary",
+            "value": {
+              "date": "2027-08-07",
+              "time": null
+            },
+            "checked_at": "2026-12-23T07:14:48.117672+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": false,
+            "slot_km": null,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "3 взрослых слотов: registrationCloseDate, время площадки — UTC",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Исеть Ультра Трейл",
+          "race_id": 252,
+          "field": "registration_deadline",
+          "start": "2027-09-11",
+          "end": "2027-09-12",
+          "slot_id": null,
+          "binding_verified": false,
+          "subject": "event",
+          "old": null,
+          "evidence": [
+            {
+              "source": "russiarunning-commerce-252",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=isetultratrail2027",
+              "rank": 1,
+              "role": "primary",
+              "value": {
+                "date": "2027-09-09",
+                "time": null
+              },
+              "checked_at": "2026-12-23T07:15:28.803576+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "4 взрослых слотов: registrationCloseDate, время площадки — UTC",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "old_source": null,
+          "new": {
+            "date": "2027-09-09",
+            "time": null
+          },
+          "selected": {
+            "source": "russiarunning-commerce-252",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=isetultratrail2027",
+            "rank": 1,
+            "role": "primary",
+            "value": {
+              "date": "2027-09-09",
+              "time": null
+            },
+            "checked_at": "2026-12-23T07:15:28.803576+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": false,
+            "slot_km": null,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "4 взрослых слотов: registrationCloseDate, время площадки — UTC",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Кисловодский марафон KAVKAZ.RUN",
+          "race_id": 123,
+          "field": "registration_deadline",
+          "start": "2027-10-09",
+          "end": "2027-10-10",
+          "slot_id": null,
+          "binding_verified": false,
+          "subject": "event",
+          "old": null,
+          "evidence": [
+            {
+              "source": "russiarunning-123",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KislovodskiymarafonKAVKAZRUN2027",
+              "rank": 1,
+              "role": "primary",
+              "value": {
+                "date": "2027-10-08",
+                "time": "19:00"
+              },
+              "checked_at": "2026-12-23T07:14:48.382259+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "8 взрослых слотов: registrationCloseDate, время площадки — UTC",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            },
+            {
+              "source": "russiarunning-commerce-123",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KislovodskiymarafonKAVKAZRUN2027",
+              "rank": 1,
+              "role": "primary",
+              "value": {
+                "date": "2027-10-08",
+                "time": "19:00"
+              },
+              "checked_at": "2026-12-23T07:14:48.393135+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "8 взрослых слотов: registrationCloseDate, время площадки — UTC",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "race_courses": 8,
+          "old_source": null,
+          "new": {
+            "date": "2027-10-08",
+            "time": "19:00"
+          },
+          "selected": {
+            "source": "russiarunning-commerce-123",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KislovodskiymarafonKAVKAZRUN2027",
+            "rank": 1,
+            "role": "primary",
+            "value": {
+              "date": "2027-10-08",
+              "time": "19:00"
+            },
+            "checked_at": "2026-12-23T07:14:48.393135+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": false,
+            "slot_km": null,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "8 взрослых слотов: registrationCloseDate, время площадки — UTC",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Трейлфест Минводы",
+          "race_id": 250,
+          "field": "registration_deadline",
+          "start": "2027-10-09",
+          "end": "2027-10-09",
+          "slot_id": null,
+          "binding_verified": false,
+          "subject": "event",
+          "old": null,
+          "evidence": [
+            {
+              "source": "russiarunning-commerce-250",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TreylfestMinvody2027",
+              "rank": 1,
+              "role": "primary",
+              "value": {
+                "date": "2027-09-30",
+                "time": null
+              },
+              "checked_at": "2026-12-23T07:15:28.544931+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "3 взрослых слотов: registrationCloseDate, время площадки — UTC",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "old_source": null,
+          "new": {
+            "date": "2027-09-30",
+            "time": null
+          },
+          "selected": {
+            "source": "russiarunning-commerce-250",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TreylfestMinvody2027",
+            "rank": 1,
+            "role": "primary",
+            "value": {
+              "date": "2027-09-30",
+              "time": null
+            },
+            "checked_at": "2026-12-23T07:15:28.544931+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": false,
+            "slot_km": null,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "3 взрослых слотов: registrationCloseDate, время площадки — UTC",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "X юбилейный полумарафон «Бегущая Вологда»",
+          "race_id": 253,
+          "field": "registration_deadline",
+          "start": "2027-12-11",
+          "end": "2027-12-12",
+          "slot_id": null,
+          "binding_verified": false,
+          "subject": "event",
+          "old": null,
+          "evidence": [
+            {
+              "source": "russiarunning-commerce-253",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda",
+              "rank": 1,
+              "role": "primary",
+              "value": {
+                "date": "2027-12-10",
+                "time": null
+              },
+              "checked_at": "2026-12-23T07:15:29.119409+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "5 взрослых слотов: registrationCloseDate, время площадки — UTC",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "race_courses": 5,
+          "old_source": null,
+          "new": {
+            "date": "2027-12-10",
+            "time": null
+          },
+          "selected": {
+            "source": "russiarunning-commerce-253",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda",
+            "rank": 1,
+            "role": "primary",
+            "value": {
+              "date": "2027-12-10",
+              "time": null
+            },
+            "checked_at": "2026-12-23T07:15:29.119409+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": false,
+            "slot_km": null,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "5 взрослых слотов: registrationCloseDate, время площадки — UTC",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Каменск Урбан Трейл",
+          "race_id": 149,
+          "field": "source_notes",
+          "old": {},
+          "new": {
+            "executor:document": {
+              "kind": "review",
+              "field": "document",
+              "slot_id": null,
+              "url": "https://myrace.info/static/2eabaaa2-730b-4cac-aad5-d505b6d73649.pdf",
+              "observed": "724d24167ddc63b569f03dbcc360d75c7a8ea7177001dd9f486db9d0965fa970"
+            }
+          },
+          "slot_id": null,
+          "subject": "event",
+          "start": "2027-06-04",
+          "end": "2027-06-06",
+          "evidence": [
+            {
+              "source": "derived-notes",
+              "rank": 1,
+              "role": "primary",
+              "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027",
+              "value": {
+                "executor:document": {
+                  "kind": "review",
+                  "field": "document",
+                  "slot_id": null,
+                  "url": "https://myrace.info/static/2eabaaa2-730b-4cac-aad5-d505b6d73649.pdf",
+                  "observed": "724d24167ddc63b569f03dbcc360d75c7a8ea7177001dd9f486db9d0965fa970"
+                }
+              },
+              "checked_at": "2026-12-23T12:00:00+03:00",
+              "decision": "candidate"
+            }
+          ],
+          "tier_a": false,
+          "selected": {
+            "source": "derived-notes",
+            "rank": 1,
+            "role": "primary",
+            "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027",
+            "value": {
+              "executor:document": {
+                "kind": "review",
+                "field": "document",
+                "slot_id": null,
+                "url": "https://myrace.info/static/2eabaaa2-730b-4cac-aad5-d505b6d73649.pdf",
+                "observed": "724d24167ddc63b569f03dbcc360d75c7a8ea7177001dd9f486db9d0965fa970"
+              }
+            },
+            "checked_at": "2026-12-23T12:00:00+03:00",
+            "decision": "candidate"
+          }
+        }
+      ],
+      "files": {
+        "work/race_details.json": "86b91742e5b03ab7b70abf751f5f8ee3dc2293ae897001dfff4668b941e72ada",
+        "work/races.txt": "4a3229bc16b06ec4cf1c6007ba8ca7f2f8251611f9208f3ffd7de58d173f4fb1"
+      }
+    },
+    "4297a4b5b1a00e8417e1ce4b8b71e5e43692764f9e0abcc939eacf76fc423ee9": {
+      "base_sha": "e8384c038e37bbb485e175e968ffc0e221ad9016",
+      "changes": [
+        {
+          "source_card": {
+            "name": "Новогодний забег 2027",
+            "dates": [
+              "2027-01-01",
+              "2027-01-01"
+            ],
+            "place": "Краснодар",
+            "organizer": "ООО КОМРАДС",
+            "distances_km": [],
+            "regulation_links": [
+              "https://reg.russiarunning.com/file/d7d1dcfe-a432-42e3-8190-e5ebf6d81bc1/2027_%D0%9D%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D0%B4%D0%BD%D0%B8%D0%B9_%D0%97%D0%B0%D0%B1%D0%B5%D0%B3_1.pdf/download"
+            ],
+            "provider": "russiarunning",
+            "source_url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NewYear2027",
+            "source_rank": 1,
+            "regUrl": "https://reg.russiarunning.com/event/NewYear2027",
+            "site": "https://reg.russiarunning.com/event/NewYear2027",
+            "kind": "U",
+            "slots": [
+              {
+                "code": "10km",
+                "km": 10,
+                "name": "10 км",
+                "date": "2027-01-01",
+                "audience": "adult",
+                "time": "09:00"
+              }
+            ],
+            "state": "closed"
+          },
+          "policy_version": 2,
+          "race": "Новогодний забег",
+          "race_id": 331,
+          "slot_id": null,
+          "subject": "event",
+          "field": "race_addition",
+          "old": null,
+          "new": {
+            "row": "331|01-01||KDA|||U|C|Новогодний забег|Краснодар|Комрадс|||https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NewYear2027|https://reg.russiarunning.com/event/NewYear2027",
+            "detail": {
+              "slots": [
+                {
+                  "km": 10,
+                  "name": "10 км",
+                  "date": "2027-01-01",
+                  "time": "09:00",
+                  "id": 1,
+                  "legacyKeys": [
+                    [
+                      10,
+                      "10 км"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-331",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NewYear2027",
+                    "code": "10km"
+                  }
+                }
+              ],
+              "state": "closed",
+              "regUrl": "https://reg.russiarunning.com/event/NewYear2027",
+              "addedOn": "2026-12-23",
+              "newUntil": "2027-01-06",
+              "newRaceSource": {
+                "route": {
+                  "provider": "russiarunning",
+                  "code": "NewYear2027",
+                  "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NewYear2027",
+                  "name": "Новогодний забег в Краснодаре",
+                  "place": "Краснодар"
+                },
+                "card_digest": "cffda7fc73e9adcbcfc0f3775995c3f47458acfa071529290825ab1fd96a3ff1",
+                "rules_digest": "41e2ff909e6bb07c30afc709fdc919d368764a412392e5276f3806ae93e92e5e",
+                "owner": false,
+                "identity_version": 2
+              },
+              "useSlotDistances": true,
+              "regulationUrl": "https://reg.russiarunning.com/file/d7d1dcfe-a432-42e3-8190-e5ebf6d81bc1/2027_%D0%9D%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D0%B4%D0%BD%D0%B8%D0%B9_%D0%97%D0%B0%D0%B1%D0%B5%D0%B3_1.pdf/download",
+              "registrationCheck": {
+                "on": "2026-12-23",
+                "state": "closed",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NewYear2027"
+              }
+            },
+            "distance_ids": [
+              1
+            ]
+          },
+          "start": "2027-01-01",
+          "end": "2027-01-01",
+          "evidence": [
+            {
+              "source": "new-race-331",
+              "rank": 1,
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NewYear2027",
+              "checked_at": "2026-12-23T07:18:09.436954+00:00",
+              "value": {
+                "row": "331|01-01||KDA|||U|C|Новогодний забег|Краснодар|Комрадс|||https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NewYear2027|https://reg.russiarunning.com/event/NewYear2027",
+                "detail": {
+                  "slots": [
+                    {
+                      "km": 10,
+                      "name": "10 км",
+                      "date": "2027-01-01",
+                      "time": "09:00",
+                      "id": 1,
+                      "legacyKeys": [
+                        [
+                          10,
+                          "10 км"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-331",
+                        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NewYear2027",
+                        "code": "10km"
+                      }
+                    }
+                  ],
+                  "state": "closed",
+                  "regUrl": "https://reg.russiarunning.com/event/NewYear2027",
+                  "addedOn": "2026-12-23",
+                  "newUntil": "2027-01-06",
+                  "newRaceSource": {
+                    "route": {
+                      "provider": "russiarunning",
+                      "code": "NewYear2027",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NewYear2027",
+                      "name": "Новогодний забег в Краснодаре",
+                      "place": "Краснодар"
+                    },
+                    "card_digest": "cffda7fc73e9adcbcfc0f3775995c3f47458acfa071529290825ab1fd96a3ff1",
+                    "rules_digest": "41e2ff909e6bb07c30afc709fdc919d368764a412392e5276f3806ae93e92e5e",
+                    "owner": false,
+                    "identity_version": 2
+                  },
+                  "useSlotDistances": true,
+                  "regulationUrl": "https://reg.russiarunning.com/file/d7d1dcfe-a432-42e3-8190-e5ebf6d81bc1/2027_%D0%9D%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D0%B4%D0%BD%D0%B8%D0%B9_%D0%97%D0%B0%D0%B1%D0%B5%D0%B3_1.pdf/download",
+                  "registrationCheck": {
+                    "on": "2026-12-23",
+                    "state": "closed",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NewYear2027"
+                  }
+                },
+                "distance_ids": [
+                  1
+                ]
+              },
+              "decision": "candidate"
+            }
+          ],
+          "selected": {
+            "source": "new-race-331",
+            "rank": 1,
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NewYear2027",
+            "checked_at": "2026-12-23T07:18:09.436954+00:00",
+            "value": {
+              "row": "331|01-01||KDA|||U|C|Новогодний забег|Краснодар|Комрадс|||https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NewYear2027|https://reg.russiarunning.com/event/NewYear2027",
+              "detail": {
+                "slots": [
+                  {
+                    "km": 10,
+                    "name": "10 км",
+                    "date": "2027-01-01",
+                    "time": "09:00",
+                    "id": 1,
+                    "legacyKeys": [
+                      [
+                        10,
+                        "10 км"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-331",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NewYear2027",
+                      "code": "10km"
+                    }
+                  }
+                ],
+                "state": "closed",
+                "regUrl": "https://reg.russiarunning.com/event/NewYear2027",
+                "addedOn": "2026-12-23",
+                "newUntil": "2027-01-06",
+                "newRaceSource": {
+                  "route": {
+                    "provider": "russiarunning",
+                    "code": "NewYear2027",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NewYear2027",
+                    "name": "Новогодний забег в Краснодаре",
+                    "place": "Краснодар"
+                  },
+                  "card_digest": "cffda7fc73e9adcbcfc0f3775995c3f47458acfa071529290825ab1fd96a3ff1",
+                  "rules_digest": "41e2ff909e6bb07c30afc709fdc919d368764a412392e5276f3806ae93e92e5e",
+                  "owner": false,
+                  "identity_version": 2
+                },
+                "useSlotDistances": true,
+                "regulationUrl": "https://reg.russiarunning.com/file/d7d1dcfe-a432-42e3-8190-e5ebf6d81bc1/2027_%D0%9D%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D0%B4%D0%BD%D0%B8%D0%B9_%D0%97%D0%B0%D0%B1%D0%B5%D0%B3_1.pdf/download",
+                "registrationCheck": {
+                  "on": "2026-12-23",
+                  "state": "closed",
+                  "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NewYear2027"
+                }
+              },
+              "distance_ids": [
+                1
+              ]
+            },
+            "decision": "candidate"
+          },
+          "tier_a": false
+        },
+        {
+          "source_card": {
+            "name": "РОЖДЕСТВЕНСКИЙ ЗАБЕГ 2027 07.01.2027",
+            "dates": [
+              "2027-01-07",
+              "2027-01-07"
+            ],
+            "place": "Волгоград",
+            "organizer": "ИП Чирков Дмитрий Викторович",
+            "distances_km": [],
+            "regulation_links": [
+              "https://reg.russiarunning.com/file/37419bce-7644-4fc5-925b-7655c294bdf0/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%202027.pdf/download"
+            ],
+            "provider": "russiarunning",
+            "source_url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026",
+            "source_rank": 1,
+            "regUrl": "https://reg.russiarunning.com/event/ROZhDESTVENSKIYZABEG202707012026",
+            "site": "https://reg.russiarunning.com/event/ROZhDESTVENSKIYZABEG202707012026",
+            "kind": "U",
+            "slots": [
+              {
+                "code": "2026-5",
+                "km": 5,
+                "name": "Спортивный забег на дистанцию 5 км",
+                "date": "2027-01-07",
+                "audience": "adult",
+                "time": "08:00"
+              }
+            ],
+            "state": "open"
+          },
+          "policy_version": 2,
+          "race": "Рождественский забег 07.01.",
+          "race_id": 332,
+          "slot_id": null,
+          "subject": "event",
+          "field": "race_addition",
+          "old": null,
+          "new": {
+            "row": "332|01-07||VGG|||U|C|Рождественский забег 07.01.|Волгоград||||https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026|https://reg.russiarunning.com/event/ROZhDESTVENSKIYZABEG202707012026",
+            "detail": {
+              "slots": [
+                {
+                  "km": 5,
+                  "name": "Спортивный забег на дистанцию 5 км",
+                  "date": "2027-01-07",
+                  "time": "08:00",
+                  "id": 1,
+                  "legacyKeys": [
+                    [
+                      5,
+                      "Спортивный забег на дистанцию 5 км"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-332",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026",
+                    "code": "2026-5"
+                  }
+                }
+              ],
+              "state": "open",
+              "regUrl": "https://reg.russiarunning.com/event/ROZhDESTVENSKIYZABEG202707012026",
+              "addedOn": "2026-12-23",
+              "newUntil": "2027-01-06",
+              "newRaceSource": {
+                "route": {
+                  "provider": "russiarunning",
+                  "code": "ROZhDESTVENSKIYZABEG202707012026",
+                  "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026",
+                  "name": "Рождественский забег",
+                  "place": "Волгоград"
+                },
+                "card_digest": "8a90b26e462d2c26ee81f5d728f5e3751a9eff79302cf70f909aa16f7f76db8d",
+                "rules_digest": "41e2ff909e6bb07c30afc709fdc919d368764a412392e5276f3806ae93e92e5e",
+                "owner": false,
+                "identity_version": 2
+              },
+              "useSlotDistances": true,
+              "regulationUrl": "https://reg.russiarunning.com/file/37419bce-7644-4fc5-925b-7655c294bdf0/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%202027.pdf/download",
+              "registrationCheck": {
+                "on": "2026-12-23",
+                "state": "open",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026"
+              }
+            },
+            "distance_ids": [
+              1
+            ]
+          },
+          "start": "2027-01-07",
+          "end": "2027-01-07",
+          "evidence": [
+            {
+              "source": "new-race-332",
+              "rank": 1,
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026",
+              "checked_at": "2026-12-23T07:18:09.436954+00:00",
+              "value": {
+                "row": "332|01-07||VGG|||U|C|Рождественский забег 07.01.|Волгоград||||https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026|https://reg.russiarunning.com/event/ROZhDESTVENSKIYZABEG202707012026",
+                "detail": {
+                  "slots": [
+                    {
+                      "km": 5,
+                      "name": "Спортивный забег на дистанцию 5 км",
+                      "date": "2027-01-07",
+                      "time": "08:00",
+                      "id": 1,
+                      "legacyKeys": [
+                        [
+                          5,
+                          "Спортивный забег на дистанцию 5 км"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-332",
+                        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026",
+                        "code": "2026-5"
+                      }
+                    }
+                  ],
+                  "state": "open",
+                  "regUrl": "https://reg.russiarunning.com/event/ROZhDESTVENSKIYZABEG202707012026",
+                  "addedOn": "2026-12-23",
+                  "newUntil": "2027-01-06",
+                  "newRaceSource": {
+                    "route": {
+                      "provider": "russiarunning",
+                      "code": "ROZhDESTVENSKIYZABEG202707012026",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026",
+                      "name": "Рождественский забег",
+                      "place": "Волгоград"
+                    },
+                    "card_digest": "8a90b26e462d2c26ee81f5d728f5e3751a9eff79302cf70f909aa16f7f76db8d",
+                    "rules_digest": "41e2ff909e6bb07c30afc709fdc919d368764a412392e5276f3806ae93e92e5e",
+                    "owner": false,
+                    "identity_version": 2
+                  },
+                  "useSlotDistances": true,
+                  "regulationUrl": "https://reg.russiarunning.com/file/37419bce-7644-4fc5-925b-7655c294bdf0/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%202027.pdf/download",
+                  "registrationCheck": {
+                    "on": "2026-12-23",
+                    "state": "open",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026"
+                  }
+                },
+                "distance_ids": [
+                  1
+                ]
+              },
+              "decision": "candidate"
+            }
+          ],
+          "selected": {
+            "source": "new-race-332",
+            "rank": 1,
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026",
+            "checked_at": "2026-12-23T07:18:09.436954+00:00",
+            "value": {
+              "row": "332|01-07||VGG|||U|C|Рождественский забег 07.01.|Волгоград||||https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026|https://reg.russiarunning.com/event/ROZhDESTVENSKIYZABEG202707012026",
+              "detail": {
+                "slots": [
+                  {
+                    "km": 5,
+                    "name": "Спортивный забег на дистанцию 5 км",
+                    "date": "2027-01-07",
+                    "time": "08:00",
+                    "id": 1,
+                    "legacyKeys": [
+                      [
+                        5,
+                        "Спортивный забег на дистанцию 5 км"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-332",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026",
+                      "code": "2026-5"
+                    }
+                  }
+                ],
+                "state": "open",
+                "regUrl": "https://reg.russiarunning.com/event/ROZhDESTVENSKIYZABEG202707012026",
+                "addedOn": "2026-12-23",
+                "newUntil": "2027-01-06",
+                "newRaceSource": {
+                  "route": {
+                    "provider": "russiarunning",
+                    "code": "ROZhDESTVENSKIYZABEG202707012026",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026",
+                    "name": "Рождественский забег",
+                    "place": "Волгоград"
+                  },
+                  "card_digest": "8a90b26e462d2c26ee81f5d728f5e3751a9eff79302cf70f909aa16f7f76db8d",
+                  "rules_digest": "41e2ff909e6bb07c30afc709fdc919d368764a412392e5276f3806ae93e92e5e",
+                  "owner": false,
+                  "identity_version": 2
+                },
+                "useSlotDistances": true,
+                "regulationUrl": "https://reg.russiarunning.com/file/37419bce-7644-4fc5-925b-7655c294bdf0/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%202027.pdf/download",
+                "registrationCheck": {
+                  "on": "2026-12-23",
+                  "state": "open",
+                  "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026"
+                }
+              },
+              "distance_ids": [
+                1
+              ]
+            },
+            "decision": "candidate"
+          },
+          "tier_a": false
+        },
+        {
+          "source_card": {
+            "name": "HARD RUN 2027",
+            "dates": [
+              "2027-02-22",
+              "2027-02-22"
+            ],
+            "place": "Краснодар",
+            "organizer": "ООО КОМРАДС",
+            "distances_km": [],
+            "regulation_links": [
+              "https://reg.russiarunning.com/file/cb035d96-4cb5-415f-9b6d-0223f2aff5ee/HARD__RUN__2027.pdf/download"
+            ],
+            "provider": "russiarunning",
+            "source_url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+            "source_rank": 1,
+            "regUrl": "https://reg.russiarunning.com/event/HARDRUN2027",
+            "site": "https://reg.russiarunning.com/event/HARDRUN2027",
+            "kind": "U",
+            "slots": [
+              {
+                "code": "10km",
+                "km": 10,
+                "name": "10 км",
+                "date": "2027-02-22",
+                "audience": "adult",
+                "time": "02:00"
+              },
+              {
+                "code": "1km",
+                "km": 0.8,
+                "name": "Детская миля",
+                "date": "2027-02-22",
+                "audience": "kids",
+                "time": "06:00"
+              },
+              {
+                "code": "25km",
+                "km": 25,
+                "name": "25 км",
+                "date": "2027-02-22",
+                "audience": "adult",
+                "time": "01:00"
+              },
+              {
+                "code": "50km",
+                "km": 50,
+                "name": "50 км",
+                "date": "2027-02-22",
+                "audience": "adult"
+              },
+              {
+                "code": "elite_kids",
+                "km": 1.2,
+                "name": "Детская Элита",
+                "date": "2027-02-22",
+                "audience": "kids",
+                "time": "05:00"
+              },
+              {
+                "code": "kubGAU",
+                "km": 6,
+                "name": "КубГАУ Эстафета 2*3 км",
+                "date": "2027-02-22",
+                "audience": "adult",
+                "disciplineCode": "run-relay"
+              }
+            ],
+            "state": "open"
+          },
+          "policy_version": 2,
+          "race": "HARD RUN",
+          "race_id": 333,
+          "slot_id": null,
+          "subject": "event",
+          "field": "race_addition",
+          "old": null,
+          "new": {
+            "row": "333|02-22||KDA|||U|C|HARD RUN|Краснодар|Комрадс|||https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027|https://reg.russiarunning.com/event/HARDRUN2027",
+            "detail": {
+              "slots": [
+                {
+                  "km": 10,
+                  "name": "10 км",
+                  "date": "2027-02-22",
+                  "time": "02:00",
+                  "id": 1,
+                  "legacyKeys": [
+                    [
+                      10,
+                      "10 км"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-333",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+                    "code": "10km"
+                  }
+                },
+                {
+                  "km": 0.8,
+                  "name": "Детская миля",
+                  "date": "2027-02-22",
+                  "time": "06:00",
+                  "id": 2,
+                  "legacyKeys": [
+                    [
+                      0.8,
+                      "Детская миля"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-333",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+                    "code": "1km"
+                  },
+                  "audience": "kids",
+                  "label": "Детская миля · 800 м"
+                },
+                {
+                  "km": 25,
+                  "name": "25 км",
+                  "date": "2027-02-22",
+                  "time": "01:00",
+                  "id": 3,
+                  "legacyKeys": [
+                    [
+                      25,
+                      "25 км"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-333",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+                    "code": "25km"
+                  }
+                },
+                {
+                  "km": 50,
+                  "name": "50 км",
+                  "date": "2027-02-22",
+                  "id": 4,
+                  "legacyKeys": [
+                    [
+                      50,
+                      "50 км"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-333",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+                    "code": "50km"
+                  }
+                },
+                {
+                  "km": 1.2,
+                  "name": "Детская Элита",
+                  "date": "2027-02-22",
+                  "time": "05:00",
+                  "id": 5,
+                  "legacyKeys": [
+                    [
+                      1.2,
+                      "Детская Элита"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-333",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+                    "code": "elite_kids"
+                  },
+                  "audience": "kids",
+                  "label": "Детская Элита · 1,2 км"
+                },
+                {
+                  "km": 6,
+                  "name": "КубГАУ Эстафета 2*3 км",
+                  "date": "2027-02-22",
+                  "disciplineCode": "run-relay",
+                  "id": 6,
+                  "legacyKeys": [
+                    [
+                      6,
+                      "КубГАУ Эстафета 2*3 км"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-333",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+                    "code": "kubGAU"
+                  }
+                }
+              ],
+              "state": "open",
+              "regUrl": "https://reg.russiarunning.com/event/HARDRUN2027",
+              "addedOn": "2026-12-23",
+              "newUntil": "2027-01-06",
+              "newRaceSource": {
+                "route": {
+                  "provider": "russiarunning",
+                  "code": "HARDRUN2027",
+                  "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+                  "name": "Городской ультрамарафон Hard Run",
+                  "place": "Краснодар"
+                },
+                "card_digest": "cb942a1f83e61222051591c9fe057402173f6ee270f3965b41b814aac17fd3aa",
+                "rules_digest": "41e2ff909e6bb07c30afc709fdc919d368764a412392e5276f3806ae93e92e5e",
+                "owner": false,
+                "identity_version": 2
+              },
+              "useSlotDistances": true,
+              "regulationUrl": "https://reg.russiarunning.com/file/cb035d96-4cb5-415f-9b6d-0223f2aff5ee/HARD__RUN__2027.pdf/download",
+              "registrationCheck": {
+                "on": "2026-12-23",
+                "state": "open",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027"
+              }
+            },
+            "distance_ids": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ]
+          },
+          "start": "2027-02-22",
+          "end": "2027-02-22",
+          "evidence": [
+            {
+              "source": "new-race-333",
+              "rank": 1,
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+              "checked_at": "2026-12-23T07:18:09.436954+00:00",
+              "value": {
+                "row": "333|02-22||KDA|||U|C|HARD RUN|Краснодар|Комрадс|||https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027|https://reg.russiarunning.com/event/HARDRUN2027",
+                "detail": {
+                  "slots": [
+                    {
+                      "km": 10,
+                      "name": "10 км",
+                      "date": "2027-02-22",
+                      "time": "02:00",
+                      "id": 1,
+                      "legacyKeys": [
+                        [
+                          10,
+                          "10 км"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-333",
+                        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+                        "code": "10km"
+                      }
+                    },
+                    {
+                      "km": 0.8,
+                      "name": "Детская миля",
+                      "date": "2027-02-22",
+                      "time": "06:00",
+                      "id": 2,
+                      "legacyKeys": [
+                        [
+                          0.8,
+                          "Детская миля"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-333",
+                        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+                        "code": "1km"
+                      },
+                      "audience": "kids",
+                      "label": "Детская миля · 800 м"
+                    },
+                    {
+                      "km": 25,
+                      "name": "25 км",
+                      "date": "2027-02-22",
+                      "time": "01:00",
+                      "id": 3,
+                      "legacyKeys": [
+                        [
+                          25,
+                          "25 км"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-333",
+                        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+                        "code": "25km"
+                      }
+                    },
+                    {
+                      "km": 50,
+                      "name": "50 км",
+                      "date": "2027-02-22",
+                      "id": 4,
+                      "legacyKeys": [
+                        [
+                          50,
+                          "50 км"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-333",
+                        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+                        "code": "50km"
+                      }
+                    },
+                    {
+                      "km": 1.2,
+                      "name": "Детская Элита",
+                      "date": "2027-02-22",
+                      "time": "05:00",
+                      "id": 5,
+                      "legacyKeys": [
+                        [
+                          1.2,
+                          "Детская Элита"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-333",
+                        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+                        "code": "elite_kids"
+                      },
+                      "audience": "kids",
+                      "label": "Детская Элита · 1,2 км"
+                    },
+                    {
+                      "km": 6,
+                      "name": "КубГАУ Эстафета 2*3 км",
+                      "date": "2027-02-22",
+                      "disciplineCode": "run-relay",
+                      "id": 6,
+                      "legacyKeys": [
+                        [
+                          6,
+                          "КубГАУ Эстафета 2*3 км"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-333",
+                        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+                        "code": "kubGAU"
+                      }
+                    }
+                  ],
+                  "state": "open",
+                  "regUrl": "https://reg.russiarunning.com/event/HARDRUN2027",
+                  "addedOn": "2026-12-23",
+                  "newUntil": "2027-01-06",
+                  "newRaceSource": {
+                    "route": {
+                      "provider": "russiarunning",
+                      "code": "HARDRUN2027",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+                      "name": "Городской ультрамарафон Hard Run",
+                      "place": "Краснодар"
+                    },
+                    "card_digest": "cb942a1f83e61222051591c9fe057402173f6ee270f3965b41b814aac17fd3aa",
+                    "rules_digest": "41e2ff909e6bb07c30afc709fdc919d368764a412392e5276f3806ae93e92e5e",
+                    "owner": false,
+                    "identity_version": 2
+                  },
+                  "useSlotDistances": true,
+                  "regulationUrl": "https://reg.russiarunning.com/file/cb035d96-4cb5-415f-9b6d-0223f2aff5ee/HARD__RUN__2027.pdf/download",
+                  "registrationCheck": {
+                    "on": "2026-12-23",
+                    "state": "open",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027"
+                  }
+                },
+                "distance_ids": [
+                  1,
+                  2,
+                  3,
+                  4,
+                  5,
+                  6
+                ]
+              },
+              "decision": "candidate"
+            }
+          ],
+          "selected": {
+            "source": "new-race-333",
+            "rank": 1,
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+            "checked_at": "2026-12-23T07:18:09.436954+00:00",
+            "value": {
+              "row": "333|02-22||KDA|||U|C|HARD RUN|Краснодар|Комрадс|||https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027|https://reg.russiarunning.com/event/HARDRUN2027",
+              "detail": {
+                "slots": [
+                  {
+                    "km": 10,
+                    "name": "10 км",
+                    "date": "2027-02-22",
+                    "time": "02:00",
+                    "id": 1,
+                    "legacyKeys": [
+                      [
+                        10,
+                        "10 км"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-333",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+                      "code": "10km"
+                    }
+                  },
+                  {
+                    "km": 0.8,
+                    "name": "Детская миля",
+                    "date": "2027-02-22",
+                    "time": "06:00",
+                    "id": 2,
+                    "legacyKeys": [
+                      [
+                        0.8,
+                        "Детская миля"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-333",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+                      "code": "1km"
+                    },
+                    "audience": "kids",
+                    "label": "Детская миля · 800 м"
+                  },
+                  {
+                    "km": 25,
+                    "name": "25 км",
+                    "date": "2027-02-22",
+                    "time": "01:00",
+                    "id": 3,
+                    "legacyKeys": [
+                      [
+                        25,
+                        "25 км"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-333",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+                      "code": "25km"
+                    }
+                  },
+                  {
+                    "km": 50,
+                    "name": "50 км",
+                    "date": "2027-02-22",
+                    "id": 4,
+                    "legacyKeys": [
+                      [
+                        50,
+                        "50 км"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-333",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+                      "code": "50km"
+                    }
+                  },
+                  {
+                    "km": 1.2,
+                    "name": "Детская Элита",
+                    "date": "2027-02-22",
+                    "time": "05:00",
+                    "id": 5,
+                    "legacyKeys": [
+                      [
+                        1.2,
+                        "Детская Элита"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-333",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+                      "code": "elite_kids"
+                    },
+                    "audience": "kids",
+                    "label": "Детская Элита · 1,2 км"
+                  },
+                  {
+                    "km": 6,
+                    "name": "КубГАУ Эстафета 2*3 км",
+                    "date": "2027-02-22",
+                    "disciplineCode": "run-relay",
+                    "id": 6,
+                    "legacyKeys": [
+                      [
+                        6,
+                        "КубГАУ Эстафета 2*3 км"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-333",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+                      "code": "kubGAU"
+                    }
+                  }
+                ],
+                "state": "open",
+                "regUrl": "https://reg.russiarunning.com/event/HARDRUN2027",
+                "addedOn": "2026-12-23",
+                "newUntil": "2027-01-06",
+                "newRaceSource": {
+                  "route": {
+                    "provider": "russiarunning",
+                    "code": "HARDRUN2027",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+                    "name": "Городской ультрамарафон Hard Run",
+                    "place": "Краснодар"
+                  },
+                  "card_digest": "cb942a1f83e61222051591c9fe057402173f6ee270f3965b41b814aac17fd3aa",
+                  "rules_digest": "41e2ff909e6bb07c30afc709fdc919d368764a412392e5276f3806ae93e92e5e",
+                  "owner": false,
+                  "identity_version": 2
+                },
+                "useSlotDistances": true,
+                "regulationUrl": "https://reg.russiarunning.com/file/cb035d96-4cb5-415f-9b6d-0223f2aff5ee/HARD__RUN__2027.pdf/download",
+                "registrationCheck": {
+                  "on": "2026-12-23",
+                  "state": "open",
+                  "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027"
+                }
+              },
+              "distance_ids": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ]
+            },
+            "decision": "candidate"
+          },
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Winter Altai Ultra Trail",
+          "race_id": 66,
+          "field": "slot_start",
+          "start": "2027-02-25",
+          "end": "2027-02-27",
+          "slot_id": 3,
+          "binding_verified": true,
+          "subject": "81 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "regulation-66",
+              "url": "https://altai-trail.ru/waut/rules/",
+              "rank": 3,
+              "role": "document",
+              "value": "2027-02-26 08:00",
+              "checked_at": "2026-12-23T07:14:31.578148+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 81,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Сверено по программе положения 2027 года",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": true,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "slot_day": "2027-02-26",
+          "new": "2027-02-26 08:00",
+          "selected": {
+            "source": "regulation-66",
+            "url": "https://altai-trail.ru/waut/rules/",
+            "rank": 3,
+            "role": "document",
+            "value": "2027-02-26 08:00",
+            "checked_at": "2026-12-23T07:14:31.578148+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 81,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Сверено по программе положения 2027 года",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": true,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": true
+        },
+        {
+          "policy_version": 2,
+          "race": "Winter Altai Ultra Trail",
+          "race_id": 66,
+          "field": "slot_start",
+          "start": "2027-02-25",
+          "end": "2027-02-27",
+          "slot_id": 4,
+          "binding_verified": true,
+          "subject": "100 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "regulation-66",
+              "url": "https://altai-trail.ru/waut/rules/",
+              "rank": 3,
+              "role": "document",
+              "value": "2027-02-25 09:00",
+              "checked_at": "2026-12-23T07:14:31.578148+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 100,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Сверено по программе положения 2027 года",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": true,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "slot_day": "2027-02-25",
+          "new": "2027-02-25 09:00",
+          "selected": {
+            "source": "regulation-66",
+            "url": "https://altai-trail.ru/waut/rules/",
+            "rank": 3,
+            "role": "document",
+            "value": "2027-02-25 09:00",
+            "checked_at": "2026-12-23T07:14:31.578148+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 100,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Сверено по программе положения 2027 года",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": true,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": true
+        },
+        {
+          "policy_version": 2,
+          "race": "ЗаБег.РФ · Пермь",
+          "race_id": 305,
+          "field": "price_rub",
+          "start": "2027-05-22",
+          "end": "2027-05-22",
+          "slot_id": 1,
+          "binding_verified": true,
+          "subject": "10 км",
+          "old": 2600,
+          "evidence": [
+            {
+              "source": "russiarunning-commerce-305",
+              "url": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=ee37e4f0-509b-415b-a480-b91c5f8a0ae2",
+              "rank": 1,
+              "role": "primary",
+              "value": 2900,
+              "checked_at": "2026-12-23T07:14:02.278052+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 10,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Публичная цена физлица RussiaRunning; UUID билета проверен свежим описанием события",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "new": 2900,
+          "selected": {
+            "source": "russiarunning-commerce-305",
+            "url": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=ee37e4f0-509b-415b-a480-b91c5f8a0ae2",
+            "rank": 1,
+            "role": "primary",
+            "value": 2900,
+            "checked_at": "2026-12-23T07:14:02.278052+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 10,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Публичная цена физлица RussiaRunning; UUID билета проверен свежим описанием события",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": true,
+          "sharp_price": false,
+          "old_tariff": {}
+        },
+        {
+          "policy_version": 2,
+          "race": "ЗаБег.РФ · Владивосток",
+          "race_id": 326,
+          "field": "price_rub",
+          "start": "2027-05-22",
+          "end": "2027-05-22",
+          "slot_id": 2,
+          "binding_verified": true,
+          "subject": "10 км",
+          "old": 2576,
+          "evidence": [
+            {
+              "source": "new-race-326",
+              "url": "https://heroleague.ru/api/event_format/event/zabeg2027_2013348",
+              "rank": 1,
+              "role": "primary",
+              "value": 2774,
+              "checked_at": "2026-12-23T07:14:06.346154+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 10,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Точная дистанция первоисточника",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "new": 2774,
+          "selected": {
+            "source": "new-race-326",
+            "url": "https://heroleague.ru/api/event_format/event/zabeg2027_2013348",
+            "rank": 1,
+            "role": "primary",
+            "value": 2774,
+            "checked_at": "2026-12-23T07:14:06.346154+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 10,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Точная дистанция первоисточника",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": true,
+          "sharp_price": false,
+          "old_tariff": {}
+        },
+        {
+          "policy_version": 2,
+          "race": "MANSTAR Воронеж",
+          "race_id": 151,
+          "field": "slot_start",
+          "start": "2027-06-05",
+          "end": "2027-06-05",
+          "slot_id": 1,
+          "binding_verified": true,
+          "subject": "5 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "programme-start-151-1",
+              "url": "https://iron-star.com/event/manstar-voronezh-2027/program",
+              "rank": 1,
+              "role": "primary",
+              "value": "2027-06-05 18:00",
+              "checked_at": "2026-12-23T07:14:41.372807+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 5,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "18:00 18:40 Забег MANSTAR Адмиралтейская площадь, г. Воронеж",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "slot_day": "2027-06-05",
+          "new": "2027-06-05 18:00",
+          "selected": {
+            "source": "programme-start-151-1",
+            "url": "https://iron-star.com/event/manstar-voronezh-2027/program",
+            "rank": 1,
+            "role": "primary",
+            "value": "2027-06-05 18:00",
+            "checked_at": "2026-12-23T07:14:41.372807+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 5,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "18:00 18:40 Забег MANSTAR Адмиралтейская площадь, г. Воронеж",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": true
+        },
+        {
+          "policy_version": 2,
+          "race": "IRONLADY Воронеж",
+          "race_id": 152,
+          "field": "slot_start",
+          "start": "2027-06-05",
+          "end": "2027-06-05",
+          "slot_id": 1,
+          "binding_verified": true,
+          "subject": "5 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "programme-start-152-1",
+              "url": "https://iron-star.com/event/ironlady-voronezh-2027/program",
+              "rank": 1,
+              "role": "primary",
+              "value": "2027-06-05 17:00",
+              "checked_at": "2026-12-23T07:14:42.162669+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 5,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "17:00 17:40 Забег IRONLADY Адмиралтейская площадь, г. Воронеж",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "slot_day": "2027-06-05",
+          "new": "2027-06-05 17:00",
+          "selected": {
+            "source": "programme-start-152-1",
+            "url": "https://iron-star.com/event/ironlady-voronezh-2027/program",
+            "rank": 1,
+            "role": "primary",
+            "value": "2027-06-05 17:00",
+            "checked_at": "2026-12-23T07:14:42.162669+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 5,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "17:00 17:40 Забег IRONLADY Адмиралтейская площадь, г. Воронеж",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": true
+        },
+        {
+          "policy_version": 2,
+          "race": "MANSTAR Нижний Новгород",
+          "race_id": 153,
+          "field": "slot_start",
+          "start": "2027-08-21",
+          "end": "2027-08-21",
+          "slot_id": 1,
+          "binding_verified": true,
+          "subject": "5 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "programme-start-153-1",
+              "url": "https://iron-star.com/event/manstar-nizhniy-novgorod-2027/program",
+              "rank": 1,
+              "role": "primary",
+              "value": "2027-08-21 15:00",
+              "checked_at": "2026-12-23T07:14:42.374945+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 5,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "15:00 Старт забега MANSTAR наб. Гребного канала (судейская вышка, кафе \"Совок\")",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "slot_day": "2027-08-21",
+          "new": "2027-08-21 15:00",
+          "selected": {
+            "source": "programme-start-153-1",
+            "url": "https://iron-star.com/event/manstar-nizhniy-novgorod-2027/program",
+            "rank": 1,
+            "role": "primary",
+            "value": "2027-08-21 15:00",
+            "checked_at": "2026-12-23T07:14:42.374945+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 5,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "15:00 Старт забега MANSTAR наб. Гребного канала (судейская вышка, кафе \"Совок\")",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": true
+        },
+        {
+          "policy_version": 2,
+          "race": "MANSTAR Сириус",
+          "race_id": 180,
+          "field": "slot_start",
+          "start": "2027-10-01",
+          "end": "2027-10-01",
+          "slot_id": 1,
+          "binding_verified": true,
+          "subject": "5 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "programme-start-180-1",
+              "url": "https://iron-star.com/event/manstar-sirius-2027/program",
+              "rank": 1,
+              "role": "primary",
+              "value": "2027-10-01 16:00",
+              "checked_at": "2026-12-23T07:14:43.993042+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 5.0,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "16:00 17:00 Забег MANSTAR Олимпийский проспект, 7",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "slot_day": "2027-10-01",
+          "new": "2027-10-01 16:00",
+          "selected": {
+            "source": "programme-start-180-1",
+            "url": "https://iron-star.com/event/manstar-sirius-2027/program",
+            "rank": 1,
+            "role": "primary",
+            "value": "2027-10-01 16:00",
+            "checked_at": "2026-12-23T07:14:43.993042+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 5.0,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "16:00 17:00 Забег MANSTAR Олимпийский проспект, 7",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": true
+        },
+        {
+          "policy_version": 2,
+          "race": "IRONLADY Сириус",
+          "race_id": 181,
+          "field": "slot_start",
+          "start": "2027-10-01",
+          "end": "2027-10-01",
+          "slot_id": 1,
+          "binding_verified": true,
+          "subject": "5 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "programme-start-181-1",
+              "url": "https://iron-star.com/event/ironlady-sirius-2027/program",
+              "rank": 1,
+              "role": "primary",
+              "value": "2027-10-01 17:00",
+              "checked_at": "2026-12-23T07:14:44.116773+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 5.0,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "17:00 18:00 Забег IRONLADY Олимпийский проспект, 7",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "slot_day": "2027-10-01",
+          "new": "2027-10-01 17:00",
+          "selected": {
+            "source": "programme-start-181-1",
+            "url": "https://iron-star.com/event/ironlady-sirius-2027/program",
+            "rank": 1,
+            "role": "primary",
+            "value": "2027-10-01 17:00",
+            "checked_at": "2026-12-23T07:14:44.116773+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 5.0,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "17:00 18:00 Забег IRONLADY Олимпийский проспект, 7",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": true
+        },
+        {
+          "policy_version": 2,
+          "race": "Alol Ultra Trail Unreal",
+          "race_id": 98,
+          "field": "slot_start",
+          "start": "2027-05-21",
+          "end": "2027-05-22",
+          "slot_id": 1,
+          "binding_verified": true,
+          "subject": "5.3 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "official-98",
+              "url": "https://www.edge-ultra.ru/",
+              "rank": 1,
+              "role": "primary",
+              "value": "2027-05-22 12:00",
+              "checked_at": "2026-12-23T07:15:57.987503+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 5.3,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Расписание организатора: 2027-05-22 12:00",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "race_courses": 7,
+          "slot_day": "2027-05-22",
+          "new": "2027-05-22 12:00",
+          "selected": {
+            "source": "official-98",
+            "url": "https://www.edge-ultra.ru/",
+            "rank": 1,
+            "role": "primary",
+            "value": "2027-05-22 12:00",
+            "checked_at": "2026-12-23T07:15:57.987503+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 5.3,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Расписание организатора: 2027-05-22 12:00",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Alol Ultra Trail Unreal",
+          "race_id": 98,
+          "field": "slot_start",
+          "start": "2027-05-21",
+          "end": "2027-05-22",
+          "slot_id": 2,
+          "binding_verified": true,
+          "subject": "10.9 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "official-98",
+              "url": "https://www.edge-ultra.ru/",
+              "rank": 1,
+              "role": "primary",
+              "value": "2027-05-22 12:00",
+              "checked_at": "2026-12-23T07:15:57.987503+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 10.9,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Расписание организатора: 2027-05-22 12:00",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "race_courses": 7,
+          "slot_day": "2027-05-22",
+          "new": "2027-05-22 12:00",
+          "selected": {
+            "source": "official-98",
+            "url": "https://www.edge-ultra.ru/",
+            "rank": 1,
+            "role": "primary",
+            "value": "2027-05-22 12:00",
+            "checked_at": "2026-12-23T07:15:57.987503+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 10.9,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Расписание организатора: 2027-05-22 12:00",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Alol Ultra Trail Unreal",
+          "race_id": 98,
+          "field": "slot_start",
+          "start": "2027-05-21",
+          "end": "2027-05-22",
+          "slot_id": 4,
+          "binding_verified": true,
+          "subject": "30 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "official-98",
+              "url": "https://www.edge-ultra.ru/",
+              "rank": 1,
+              "role": "primary",
+              "value": "2027-05-22 12:00",
+              "checked_at": "2026-12-23T07:15:57.987503+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 30,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Расписание организатора: 2027-05-22 12:00",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "race_courses": 7,
+          "slot_day": "2027-05-22",
+          "new": "2027-05-22 12:00",
+          "selected": {
+            "source": "official-98",
+            "url": "https://www.edge-ultra.ru/",
+            "rank": 1,
+            "role": "primary",
+            "value": "2027-05-22 12:00",
+            "checked_at": "2026-12-23T07:15:57.987503+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 30,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Расписание организатора: 2027-05-22 12:00",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Alol Ultra Trail Unreal",
+          "race_id": 98,
+          "field": "slot_start",
+          "start": "2027-05-21",
+          "end": "2027-05-22",
+          "slot_id": 5,
+          "binding_verified": true,
+          "subject": "57 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "official-98",
+              "url": "https://www.edge-ultra.ru/",
+              "rank": 1,
+              "role": "primary",
+              "value": "2027-05-22 12:00",
+              "checked_at": "2026-12-23T07:15:57.987503+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 57,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Расписание организатора: 2027-05-22 12:00",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "race_courses": 7,
+          "slot_day": "2027-05-22",
+          "new": "2027-05-22 12:00",
+          "selected": {
+            "source": "official-98",
+            "url": "https://www.edge-ultra.ru/",
+            "rank": 1,
+            "role": "primary",
+            "value": "2027-05-22 12:00",
+            "checked_at": "2026-12-23T07:15:57.987503+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 57,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Расписание организатора: 2027-05-22 12:00",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Alol Ultra Trail Unreal",
+          "race_id": 98,
+          "field": "slot_start",
+          "start": "2027-05-21",
+          "end": "2027-05-22",
+          "slot_id": 6,
+          "binding_verified": true,
+          "subject": "107 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "official-98",
+              "url": "https://www.edge-ultra.ru/",
+              "rank": 1,
+              "role": "primary",
+              "value": "2027-05-22 06:00",
+              "checked_at": "2026-12-23T07:15:57.987503+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 107,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Расписание организатора: 2027-05-22 06:00",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "race_courses": 7,
+          "slot_day": "2027-05-22",
+          "new": "2027-05-22 06:00",
+          "selected": {
+            "source": "official-98",
+            "url": "https://www.edge-ultra.ru/",
+            "rank": 1,
+            "role": "primary",
+            "value": "2027-05-22 06:00",
+            "checked_at": "2026-12-23T07:15:57.987503+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 107,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Расписание организатора: 2027-05-22 06:00",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Alol Ultra Trail Unreal",
+          "race_id": 98,
+          "field": "slot_start",
+          "start": "2027-05-21",
+          "end": "2027-05-22",
+          "slot_id": 7,
+          "binding_verified": true,
+          "subject": "179.4 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "official-98",
+              "url": "https://www.edge-ultra.ru/",
+              "rank": 1,
+              "role": "primary",
+              "value": "2027-05-21 16:00",
+              "checked_at": "2026-12-23T07:15:57.987503+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 179.4,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Расписание организатора: 2027-05-21 16:00",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "race_courses": 7,
+          "slot_day": "2027-05-21",
+          "new": "2027-05-21 16:00",
+          "selected": {
+            "source": "official-98",
+            "url": "https://www.edge-ultra.ru/",
+            "rank": 1,
+            "role": "primary",
+            "value": "2027-05-21 16:00",
+            "checked_at": "2026-12-23T07:15:57.987503+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 179.4,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Расписание организатора: 2027-05-21 16:00",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Каменск Урбан Трейл",
+          "race_id": 149,
+          "field": "slot_start",
+          "start": "2027-06-04",
+          "end": "2027-06-06",
+          "slot_id": 1,
+          "binding_verified": true,
+          "subject": "3 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "regulation-149",
+              "url": "https://myrace.info/static/2eabaaa2-730b-4cac-aad5-d505b6d73649.pdf",
+              "rank": 3,
+              "role": "document",
+              "value": "2027-06-05 10:20",
+              "checked_at": "2026-12-23T07:15:47.259286+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 3,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Сверено по программе положения 2027 года",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": true,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "race_courses": 5,
+          "slot_day": "2027-06-05",
+          "new": "2027-06-05 10:20",
+          "selected": {
+            "source": "regulation-149",
+            "url": "https://myrace.info/static/2eabaaa2-730b-4cac-aad5-d505b6d73649.pdf",
+            "rank": 3,
+            "role": "document",
+            "value": "2027-06-05 10:20",
+            "checked_at": "2026-12-23T07:15:47.259286+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 3,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Сверено по программе положения 2027 года",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": true,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Каменск Урбан Трейл",
+          "race_id": 149,
+          "field": "slot_start",
+          "start": "2027-06-04",
+          "end": "2027-06-06",
+          "slot_id": 2,
+          "binding_verified": true,
+          "subject": "10 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "regulation-149",
+              "url": "https://myrace.info/static/2eabaaa2-730b-4cac-aad5-d505b6d73649.pdf",
+              "rank": 3,
+              "role": "document",
+              "value": "2027-06-05 10:15",
+              "checked_at": "2026-12-23T07:15:47.259286+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 10,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Сверено по программе положения 2027 года",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": true,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "race_courses": 5,
+          "slot_day": "2027-06-05",
+          "new": "2027-06-05 10:15",
+          "selected": {
+            "source": "regulation-149",
+            "url": "https://myrace.info/static/2eabaaa2-730b-4cac-aad5-d505b6d73649.pdf",
+            "rank": 3,
+            "role": "document",
+            "value": "2027-06-05 10:15",
+            "checked_at": "2026-12-23T07:15:47.259286+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 10,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Сверено по программе положения 2027 года",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": true,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Каменск Урбан Трейл",
+          "race_id": 149,
+          "field": "slot_start",
+          "start": "2027-06-04",
+          "end": "2027-06-06",
+          "slot_id": 3,
+          "binding_verified": true,
+          "subject": "14 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "regulation-149",
+              "url": "https://myrace.info/static/2eabaaa2-730b-4cac-aad5-d505b6d73649.pdf",
+              "rank": 3,
+              "role": "document",
+              "value": "2027-06-05 10:15",
+              "checked_at": "2026-12-23T07:15:47.259286+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 14,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Сверено по программе положения 2027 года",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": true,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "race_courses": 5,
+          "slot_day": "2027-06-05",
+          "new": "2027-06-05 10:15",
+          "selected": {
+            "source": "regulation-149",
+            "url": "https://myrace.info/static/2eabaaa2-730b-4cac-aad5-d505b6d73649.pdf",
+            "rank": 3,
+            "role": "document",
+            "value": "2027-06-05 10:15",
+            "checked_at": "2026-12-23T07:15:47.259286+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 14,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Сверено по программе положения 2027 года",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": true,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Каменск Урбан Трейл",
+          "race_id": 149,
+          "field": "slot_start",
+          "start": "2027-06-04",
+          "end": "2027-06-06",
+          "slot_id": 4,
+          "binding_verified": true,
+          "subject": "20 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "regulation-149",
+              "url": "https://myrace.info/static/2eabaaa2-730b-4cac-aad5-d505b6d73649.pdf",
+              "rank": 3,
+              "role": "document",
+              "value": "2027-06-05 09:30",
+              "checked_at": "2026-12-23T07:15:47.259286+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 20,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Сверено по программе положения 2027 года",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": true,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "race_courses": 5,
+          "slot_day": "2027-06-05",
+          "new": "2027-06-05 09:30",
+          "selected": {
+            "source": "regulation-149",
+            "url": "https://myrace.info/static/2eabaaa2-730b-4cac-aad5-d505b6d73649.pdf",
+            "rank": 3,
+            "role": "document",
+            "value": "2027-06-05 09:30",
+            "checked_at": "2026-12-23T07:15:47.259286+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 20,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Сверено по программе положения 2027 года",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": true,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Каменск Урбан Трейл",
+          "race_id": 149,
+          "field": "slot_start",
+          "start": "2027-06-04",
+          "end": "2027-06-06",
+          "slot_id": 5,
+          "binding_verified": true,
+          "subject": "30 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "regulation-149",
+              "url": "https://myrace.info/static/2eabaaa2-730b-4cac-aad5-d505b6d73649.pdf",
+              "rank": 3,
+              "role": "document",
+              "value": "2027-06-05 09:30",
+              "checked_at": "2026-12-23T07:15:47.259286+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 30,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Сверено по программе положения 2027 года",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": true,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "race_courses": 5,
+          "slot_day": "2027-06-05",
+          "new": "2027-06-05 09:30",
+          "selected": {
+            "source": "regulation-149",
+            "url": "https://myrace.info/static/2eabaaa2-730b-4cac-aad5-d505b6d73649.pdf",
+            "rank": 3,
+            "role": "document",
+            "value": "2027-06-05 09:30",
+            "checked_at": "2026-12-23T07:15:47.259286+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 30,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Сверено по программе положения 2027 года",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": true,
+            "clears": false,
+            "service": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "PŌMA RUN CUP",
+          "race_id": 120,
+          "field": "registration_deadline",
+          "start": "2027-07-17",
+          "end": "2027-07-18",
+          "slot_id": null,
+          "binding_verified": false,
+          "subject": "event",
+          "old": null,
+          "evidence": [
+            {
+              "source": "russiarunning-poma",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=POMARUNCUP2027",
+              "rank": 1,
+              "role": "primary",
+              "value": {
+                "date": "2027-07-16",
+                "time": null
+              },
+              "checked_at": "2026-12-23T07:12:53.785601+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "4 взрослых слотов: registrationCloseDate, время площадки — UTC",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            },
+            {
+              "source": "russiarunning-commerce-120",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=POMARUNCUP2027",
+              "rank": 1,
+              "role": "primary",
+              "value": {
+                "date": "2027-07-16",
+                "time": null
+              },
+              "checked_at": "2026-12-23T07:12:53.791659+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "4 взрослых слотов: registrationCloseDate, время площадки — UTC",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "old_source": null,
+          "new": {
+            "date": "2027-07-16",
+            "time": null
+          },
+          "selected": {
+            "source": "russiarunning-poma",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=POMARUNCUP2027",
+            "rank": 1,
+            "role": "primary",
+            "value": {
+              "date": "2027-07-16",
+              "time": null
+            },
+            "checked_at": "2026-12-23T07:12:53.785601+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": false,
+            "slot_km": null,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "4 взрослых слотов: registrationCloseDate, время площадки — UTC",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Дигория Ультра Трейл",
+          "race_id": 298,
+          "field": "registration_deadline",
+          "start": "2027-07-31",
+          "end": "2027-08-01",
+          "slot_id": null,
+          "binding_verified": false,
+          "subject": "event",
+          "old": null,
+          "evidence": [
+            {
+              "source": "russiarunning-commerce-298",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OTreylDigoriya2027",
+              "rank": 1,
+              "role": "primary",
+              "value": {
+                "date": "2027-07-20",
+                "time": null
+              },
+              "checked_at": "2026-12-23T07:15:33.867371+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "8 взрослых слотов: registrationCloseDate, время площадки — UTC",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "old_source": null,
+          "new": {
+            "date": "2027-07-20",
+            "time": null
+          },
+          "selected": {
+            "source": "russiarunning-commerce-298",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OTreylDigoriya2027",
+            "rank": 1,
+            "role": "primary",
+            "value": {
+              "date": "2027-07-20",
+              "time": null
+            },
+            "checked_at": "2026-12-23T07:15:33.867371+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": false,
+            "slot_km": null,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "8 взрослых слотов: registrationCloseDate, время площадки — UTC",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Колывань трейл",
+          "race_id": 167,
+          "field": "registration_deadline",
+          "start": "2027-08-07",
+          "end": "2027-08-07",
+          "slot_id": null,
+          "binding_verified": false,
+          "subject": "event",
+          "old": null,
+          "evidence": [
+            {
+              "source": "russiarunning-commerce-167",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Kolyvantreyl2027",
+              "rank": 1,
+              "role": "primary",
+              "value": {
+                "date": "2027-08-01",
+                "time": "09:50"
+              },
+              "checked_at": "2026-12-23T07:15:25.454527+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "4 взрослых слотов: registrationCloseDate, время площадки — UTC",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "old_source": null,
+          "new": {
+            "date": "2027-08-01",
+            "time": "09:50"
+          },
+          "selected": {
+            "source": "russiarunning-commerce-167",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Kolyvantreyl2027",
+            "rank": 1,
+            "role": "primary",
+            "value": {
+              "date": "2027-08-01",
+              "time": "09:50"
+            },
+            "checked_at": "2026-12-23T07:15:25.454527+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": false,
+            "slot_km": null,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "4 взрослых слотов: registrationCloseDate, время площадки — UTC",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Wolf Trail Backyard Ultra «Волчьими тропами»",
+          "race_id": 121,
+          "field": "registration_deadline",
+          "start": "2027-08-13",
+          "end": "2027-08-15",
+          "slot_id": null,
+          "binding_verified": false,
+          "subject": "event",
+          "old": null,
+          "evidence": [
+            {
+              "source": "russiarunning-121",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=WOLFTRAIL2027",
+              "rank": 1,
+              "role": "primary",
+              "value": {
+                "date": "2027-08-07",
+                "time": null
+              },
+              "checked_at": "2026-12-23T07:14:48.111607+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "3 взрослых слотов: registrationCloseDate, время площадки — UTC",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            },
+            {
+              "source": "russiarunning-commerce-121",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=WOLFTRAIL2027",
+              "rank": 1,
+              "role": "primary",
+              "value": {
+                "date": "2027-08-07",
+                "time": null
+              },
+              "checked_at": "2026-12-23T07:14:48.117672+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "3 взрослых слотов: registrationCloseDate, время площадки — UTC",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "old_source": null,
+          "new": {
+            "date": "2027-08-07",
+            "time": null
+          },
+          "selected": {
+            "source": "russiarunning-commerce-121",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=WOLFTRAIL2027",
+            "rank": 1,
+            "role": "primary",
+            "value": {
+              "date": "2027-08-07",
+              "time": null
+            },
+            "checked_at": "2026-12-23T07:14:48.117672+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": false,
+            "slot_km": null,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "3 взрослых слотов: registrationCloseDate, время площадки — UTC",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Исеть Ультра Трейл",
+          "race_id": 252,
+          "field": "registration_deadline",
+          "start": "2027-09-11",
+          "end": "2027-09-12",
+          "slot_id": null,
+          "binding_verified": false,
+          "subject": "event",
+          "old": null,
+          "evidence": [
+            {
+              "source": "russiarunning-commerce-252",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=isetultratrail2027",
+              "rank": 1,
+              "role": "primary",
+              "value": {
+                "date": "2027-09-09",
+                "time": null
+              },
+              "checked_at": "2026-12-23T07:15:28.803576+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "4 взрослых слотов: registrationCloseDate, время площадки — UTC",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "old_source": null,
+          "new": {
+            "date": "2027-09-09",
+            "time": null
+          },
+          "selected": {
+            "source": "russiarunning-commerce-252",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=isetultratrail2027",
+            "rank": 1,
+            "role": "primary",
+            "value": {
+              "date": "2027-09-09",
+              "time": null
+            },
+            "checked_at": "2026-12-23T07:15:28.803576+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": false,
+            "slot_km": null,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "4 взрослых слотов: registrationCloseDate, время площадки — UTC",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Кисловодский марафон KAVKAZ.RUN",
+          "race_id": 123,
+          "field": "registration_deadline",
+          "start": "2027-10-09",
+          "end": "2027-10-10",
+          "slot_id": null,
+          "binding_verified": false,
+          "subject": "event",
+          "old": null,
+          "evidence": [
+            {
+              "source": "russiarunning-123",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KislovodskiymarafonKAVKAZRUN2027",
+              "rank": 1,
+              "role": "primary",
+              "value": {
+                "date": "2027-10-08",
+                "time": "19:00"
+              },
+              "checked_at": "2026-12-23T07:14:48.382259+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "8 взрослых слотов: registrationCloseDate, время площадки — UTC",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            },
+            {
+              "source": "russiarunning-commerce-123",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KislovodskiymarafonKAVKAZRUN2027",
+              "rank": 1,
+              "role": "primary",
+              "value": {
+                "date": "2027-10-08",
+                "time": "19:00"
+              },
+              "checked_at": "2026-12-23T07:14:48.393135+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "8 взрослых слотов: registrationCloseDate, время площадки — UTC",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "race_courses": 8,
+          "old_source": null,
+          "new": {
+            "date": "2027-10-08",
+            "time": "19:00"
+          },
+          "selected": {
+            "source": "russiarunning-commerce-123",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KislovodskiymarafonKAVKAZRUN2027",
+            "rank": 1,
+            "role": "primary",
+            "value": {
+              "date": "2027-10-08",
+              "time": "19:00"
+            },
+            "checked_at": "2026-12-23T07:14:48.393135+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": false,
+            "slot_km": null,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "8 взрослых слотов: registrationCloseDate, время площадки — UTC",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Трейлфест Минводы",
+          "race_id": 250,
+          "field": "registration_deadline",
+          "start": "2027-10-09",
+          "end": "2027-10-09",
+          "slot_id": null,
+          "binding_verified": false,
+          "subject": "event",
+          "old": null,
+          "evidence": [
+            {
+              "source": "russiarunning-commerce-250",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TreylfestMinvody2027",
+              "rank": 1,
+              "role": "primary",
+              "value": {
+                "date": "2027-09-30",
+                "time": null
+              },
+              "checked_at": "2026-12-23T07:15:28.544931+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "3 взрослых слотов: registrationCloseDate, время площадки — UTC",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "old_source": null,
+          "new": {
+            "date": "2027-09-30",
+            "time": null
+          },
+          "selected": {
+            "source": "russiarunning-commerce-250",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TreylfestMinvody2027",
+            "rank": 1,
+            "role": "primary",
+            "value": {
+              "date": "2027-09-30",
+              "time": null
+            },
+            "checked_at": "2026-12-23T07:15:28.544931+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": false,
+            "slot_km": null,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "3 взрослых слотов: registrationCloseDate, время площадки — UTC",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "X юбилейный полумарафон «Бегущая Вологда»",
+          "race_id": 253,
+          "field": "registration_deadline",
+          "start": "2027-12-11",
+          "end": "2027-12-12",
+          "slot_id": null,
+          "binding_verified": false,
+          "subject": "event",
+          "old": null,
+          "evidence": [
+            {
+              "source": "russiarunning-commerce-253",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda",
+              "rank": 1,
+              "role": "primary",
+              "value": {
+                "date": "2027-12-10",
+                "time": null
+              },
+              "checked_at": "2026-12-23T07:15:29.119409+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "5 взрослых слотов: registrationCloseDate, время площадки — UTC",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "race_courses": 5,
+          "old_source": null,
+          "new": {
+            "date": "2027-12-10",
+            "time": null
+          },
+          "selected": {
+            "source": "russiarunning-commerce-253",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda",
+            "rank": 1,
+            "role": "primary",
+            "value": {
+              "date": "2027-12-10",
+              "time": null
+            },
+            "checked_at": "2026-12-23T07:15:29.119409+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": false,
+            "slot_km": null,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "5 взрослых слотов: registrationCloseDate, время площадки — UTC",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Каменск Урбан Трейл",
+          "race_id": 149,
+          "field": "source_notes",
+          "old": {},
+          "new": {
+            "executor:document": {
+              "kind": "review",
+              "field": "document",
+              "slot_id": null,
+              "url": "https://myrace.info/static/2eabaaa2-730b-4cac-aad5-d505b6d73649.pdf",
+              "observed": "724d24167ddc63b569f03dbcc360d75c7a8ea7177001dd9f486db9d0965fa970"
+            }
+          },
+          "slot_id": null,
+          "subject": "event",
+          "start": "2027-06-04",
+          "end": "2027-06-06",
+          "evidence": [
+            {
+              "source": "derived-notes",
+              "rank": 1,
+              "role": "primary",
+              "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027",
+              "value": {
+                "executor:document": {
+                  "kind": "review",
+                  "field": "document",
+                  "slot_id": null,
+                  "url": "https://myrace.info/static/2eabaaa2-730b-4cac-aad5-d505b6d73649.pdf",
+                  "observed": "724d24167ddc63b569f03dbcc360d75c7a8ea7177001dd9f486db9d0965fa970"
+                }
+              },
+              "checked_at": "2026-12-23T12:00:00+03:00",
+              "decision": "candidate"
+            }
+          ],
+          "tier_a": false,
+          "selected": {
+            "source": "derived-notes",
+            "rank": 1,
+            "role": "primary",
+            "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027",
+            "value": {
+              "executor:document": {
+                "kind": "review",
+                "field": "document",
+                "slot_id": null,
+                "url": "https://myrace.info/static/2eabaaa2-730b-4cac-aad5-d505b6d73649.pdf",
+                "observed": "724d24167ddc63b569f03dbcc360d75c7a8ea7177001dd9f486db9d0965fa970"
+              }
+            },
+            "checked_at": "2026-12-23T12:00:00+03:00",
+            "decision": "candidate"
+          }
+        }
+      ],
+      "files": {
+        "work/race_details.json": "7299869efb1e9bd9e1e5203a311fb200abd4917d89631be4292864b004772330",
+        "work/races.txt": "83cb0ad66d31089468f385120eb9a8f89e954393a946d829f28e1f83eef6c6f0",
+        "work/distance_ids.json": "42ae2dc604ecb9a86fd742d57baf97085253c8d696da0fe8f6d1baef422ee33a"
+      }
     }
   },
   "history": [
@@ -492149,7 +497125,7 @@
       "since": "e8384c038e37bbb485e175e968ffc0e221ad9016"
     }
   },
-  "current": "42f5f6796bdc004cd675528b6f9370ca070486e600d0a7bc861904e256730432",
+  "current": "4297a4b5b1a00e8417e1ce4b8b71e5e43692764f9e0abcc939eacf76fc423ee9",
   "conflicts": {
     "b3e19722184b5517e0f02e3cc174c3aee64c34d3195beba15e39138f8d1e17db": {
       "first_seen": "2026-12-10",
