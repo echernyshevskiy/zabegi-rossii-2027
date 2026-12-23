@@ -116,11 +116,14 @@ def parse_multi(data,baseline,*,event,now=None):
         if year!='2027':raise ValueError('IRONSTAR programme season changed')
         day=f'{year}-{month}-{day}';km=float(km.replace(',','.'));km=int(km) if km==int(km) else km
         days.append(day)
-        records.append(dict(code=code,name=name,km=km,date=day,relay=False,audience='adult',catalog_id=None,
-                            variants=[dict(code=code,name=name)]))
         slot=next((s for s in baseline['slots'] if s.get('sourceBinding',{}).get('code')==code
                    and s['sourceBinding'].get('url','').rstrip('/')==event['url'].rstrip('/')),None)
-        bound=dict(slot_code=code,slot_km=km,slot_day=day,slot_relay=False,slot_audience='adult')
+        records.append(dict(code=code,name=name,km=km,date=day,relay=False,audience='adult',
+                            catalog_id=slot.get('id') if slot and slot.get('date',day)==day else None,
+                            variants=[dict(code=code,name=name)]))
+        # Привязанную дистанцию определяет код предложения, поэтому уточнённая площадкой длина
+        # не должна отрывать от неё цену и время: сама длина остаётся отдельным вопросом «km».
+        bound=dict(slot_code=code,slot_km=slot['km'] if slot else km,slot_day=day,slot_relay=False,slot_audience='adult')
         if slot is not None:bound['slot_id']=slot['id']
         old=lambda k:slot.get(k) if slot else None
         fields.append(dict(make_field('km',km,old('km'),' '.join(found[0]),name),**bound))

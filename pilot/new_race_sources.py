@@ -52,6 +52,21 @@ def comparison_lengths(data, route, baseline, card, reviewed):
     return sorted(observed), sorted(known)
 
 
+def reviewed_binding(record, bound, baseline, url):
+    """Сверенная редактором привязка из course_bindings.json: площадка переименовала
+    дистанцию, а название в календаре остаётся прежним ради отметок участников."""
+    from pilot.course_identity import bindings, catalogue_matches
+
+    entry = bindings().get(f"new-race-{baseline.get('id')}", {})
+    if entry.get('race_id') != baseline.get('id') or entry.get('url') != url:
+        return []
+    rule = entry.get('inventory', {}).get(record['code'])
+    if not rule or any(record.get(key) != value for key, value in rule['observed'].items()):
+        return []
+    return [slot for slot in bound if slot.get('id') == rule['id']
+            and catalogue_matches(slot, rule['catalogue'], baseline)]
+
+
 def parse(data,baseline,*,route,identity_version=None):
     from pilot.candidate_cards import extract
     from pilot.new_races import rules
@@ -73,8 +88,11 @@ def parse(data,baseline,*,route,identity_version=None):
         bound=[b for b in baseline.get('slots',[]) if b.get('sourceBinding',{}).get('code')==s['code'] and b.get('sourceBinding',{}).get('url')==route['url']]
         reviewed_length = review['km'] if review else s['km']
         matched=[b for b in bound if b['km'] in (s['km'], reviewed_length) and b.get('name')==s['name'] and b.get('date',baseline['dates'][0])==s['date'] and b.get('audience','adult')==s['audience']]
+        record=dict(code=s['code'],name=s['name'],km=s['km'],date=s['date'],audience=s['audience'],relay=s.get('disciplineCode')=='run-relay',variants=[dict(code=s['code'],name=s['name'])])
+        matched=matched or reviewed_binding(record,bound,baseline,route['url'])
         sid=matched[0]['id'] if len(matched)==1 else None
-        record=dict(code=s['code'],name=s['name'],km=s['km'],date=s['date'],audience=s['audience'],mapping_changed=bool(bound and not matched),relay=s.get('disciplineCode')=='run-relay',variants=[dict(code=s['code'],name=s['name'])],**({'catalog_id':sid} if sid else {}))
+        record['mapping_changed']=bool(bound and not matched)
+        if sid:record['catalog_id']=sid
         if sid is not None and review and review['catalog_id']==sid:
             record['reviewed_catalogue'] = dict(km=reviewed_length, relay=review['relay'])
         inventory.append(record)
