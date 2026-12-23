@@ -7234,7 +7234,7 @@
             ""
           ]
         ],
-        "price": 3000,
+        "price": 4000,
         "date": "2027-03-13",
         "time": "11:00"
       },
@@ -12546,8 +12546,7 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BlagotvoritelnyymarafonBEGIGEROY2027",
           "code": "21km"
         },
-        "price": 3400,
-        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=23b510b1-25b1-4544-af88-7a33cc613ee9"
+        "price": 4200
       },
       {
         "km": 42.2,
@@ -25974,7 +25973,7 @@
         "name": "ПСБ 5 км",
         "date": "2027-05-22",
         "minAge": 16,
-        "price": 2350,
+        "price": 2504,
         "id": 4,
         "legacyKeys": [
           [
@@ -29417,6 +29416,17 @@
       "on": "2026-12-23",
       "state": "closed",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NewYear2027"
+    },
+    "deadline": "2026-12-31",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NewYear2027",
+    "deadlineTime": "19:00",
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NewYear2027"
+      }
     }
   },
   "Рождественский забег 07.01.": {
@@ -29437,7 +29447,8 @@
           "source": "new-race-332",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026",
           "code": "2026-5"
-        }
+        },
+        "price": 2800
       }
     ],
     "state": "open",
@@ -29463,6 +29474,16 @@
       "on": "2026-12-23",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026"
+    },
+    "deadline": "2027-01-04",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026",
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026"
+      }
     }
   },
   "HARD RUN": {
@@ -29483,7 +29504,9 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
           "code": "10km"
         },
-        "heldTime": "02:00"
+        "time": "12:30",
+        "price": 3490,
+        "limit": 90
       },
       {
         "km": 0.8,
@@ -29503,7 +29526,7 @@
         },
         "audience": "kids",
         "label": "Детская миля · 800 м",
-        "heldTime": "06:00"
+        "time": "10:20"
       },
       {
         "km": 25,
@@ -29521,7 +29544,9 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
           "code": "25km"
         },
-        "heldTime": "01:00"
+        "time": "12:00",
+        "price": 3790,
+        "limit": 180
       },
       {
         "km": 50,
@@ -29538,7 +29563,10 @@
           "source": "new-race-333",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
           "code": "50km"
-        }
+        },
+        "price": 4490,
+        "time": "09:00",
+        "limit": 390
       },
       {
         "km": 1.2,
@@ -29558,7 +29586,7 @@
         },
         "audience": "kids",
         "label": "Детская Элита · 1,2 км",
-        "heldTime": "05:00"
+        "time": "10:00"
       },
       {
         "km": 6,
@@ -29602,6 +29630,99 @@
       "on": "2026-12-23",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027"
+    },
+    "deadline": "2027-02-21",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+    "deadlineTime": "23:00",
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027"
+      },
+      "missing:4": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 4,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027"
+      },
+      "missing:5": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 5,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027"
+      },
+      "missing:6": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 6,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027"
+      },
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://reg.russiarunning.com/file/cb035d96-4cb5-415f-9b6d-0223f2aff5ee/HARD__RUN__2027.pdf/download",
+        "observed": "724d24167ddc63b569f03dbcc360d75c7a8ea7177001dd9f486db9d0965fa970"
+      }
+    }
+  },
+  "Контрольная десятка (1 этап)": {
+    "slots": [
+      {
+        "km": 10.0,
+        "name": "10 км",
+        "date": "2027-01-05",
+        "id": 1,
+        "legacyKeys": [
+          [
+            10.0,
+            "10 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-334",
+          "url": "https://racetime.online/ti/Contr10ka2027-1",
+          "code": "distance:10.0"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://racetime.online/ti/Contr10ka2027-1",
+    "addedOn": "2026-12-23",
+    "newUntil": "2027-01-06",
+    "newRaceSource": {
+      "route": {
+        "provider": "racetime",
+        "url": "https://racetime.online/ti/Contr10ka2027-1",
+        "name": "Контрольная десятка",
+        "place": "Ростов-на-Дону · Ростовская",
+        "direct": true,
+        "date": "2027-01-05"
+      },
+      "card_digest": "4e36c303610daa4b5ae0ce57ea4d0e36477382f18921b14963f7fa114de97287",
+      "rules_digest": "41e2ff909e6bb07c30afc709fdc919d368764a412392e5276f3806ae93e92e5e",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "registrationCheck": {
+      "on": "2026-12-23",
+      "state": "open",
+      "url": "https://racetime.online/ti/Contr10ka2027-1"
     }
   }
 }
