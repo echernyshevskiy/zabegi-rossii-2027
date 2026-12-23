@@ -10,7 +10,7 @@ import json
 from urllib.parse import urlsplit
 
 from pilot.ascent import MAX_ASCENT
-from pilot.auto_apply import digest, identity, value_key, rollback_blocks, trusted_url, moscow_day
+from pilot.auto_apply import digest, identity, value_key, rollback_blocks, trusted_url, read_in_run
 from pilot import start_tolerance
 
 MAX_RUN=60
@@ -269,7 +269,7 @@ def reason(change,*,day,blocked):
     if proof is None:return 'Нет однозначного источника'
     if proof['value']!=new:return 'Предложение не совпадает с выбранным источником'
     try:
-        if moscow_day(proof['checked_at'])!=day:return 'Источник не проверен в день прогона'
+        if not read_in_run(proof['checked_at'],day):return 'Источник не проверен в день прогона'
     except (KeyError,ValueError,TypeError):return 'Не подтверждено время источника'
     if field=='race_addition':
         if proof['rank']!=1:return 'Новый старт требует первоисточника'

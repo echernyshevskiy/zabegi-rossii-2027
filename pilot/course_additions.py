@@ -96,7 +96,7 @@ def read_organizer_proof(data, baseline, *, proof):
 def confirm(report, race, slot):
     """A complete current regulation and its current platform link must both match."""
     from pilot.check_sources import configured_sources
-    from pilot.auto_apply import moscow_day
+    from pilot.auto_apply import read_in_run
     day = report.get('day')
     if not day:
         raise ValueError('Нет дня свежей проверки новой дистанции')
@@ -116,7 +116,7 @@ def confirm(report, race, slot):
     for source in report.get('sources', []):
         known = definitions.get(source.get('source'))
         try:
-            fresh = moscow_day(source['checked_at']).isoformat() == day
+            fresh = read_in_run(source['checked_at'], day)
         except (ValueError,KeyError,TypeError):
             fresh = False
         if (not known or known.race != race['name'] or known.url != source.get('url')

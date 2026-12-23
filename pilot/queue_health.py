@@ -5,7 +5,7 @@ from datetime import date, datetime, timedelta, timezone
 import json
 from pathlib import Path
 
-from pilot.auto_apply import moscow_day
+from pilot.auto_apply import moscow_day, read_in_run
 from pilot.daily_digest import decision_inbox, timestamp
 
 STAGE3_DAY = date(2026,12,8)
@@ -15,6 +15,9 @@ OBSERVATION_START = STAGE3_DAY+timedelta(days=14)
 def measure(queue,report,*,files,baselines,automatic=(),in_progress=(),now=None):
     now = now or datetime.now(timezone.utc)
     day = moscow_day(now.isoformat()).isoformat()
+    # Прогон, начатый до полуночи, измеряется своим днём: иначе следующий день остаётся неполным.
+    if report.get('day') and read_in_run(now.isoformat(), report['day']):
+        day = report['day']
     questions,executor,documents=decision_inbox(queue,day,files=files,baselines=baselines,
         failures=[s['url'] for s in report.get('sources',[]) if 'error' in s],
         automatic=automatic,in_progress=in_progress)
