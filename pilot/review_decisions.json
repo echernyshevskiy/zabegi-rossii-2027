@@ -668,5 +668,47 @@
     "outcome": "dismiss",
     "note": "Билет «Тепло - 4км» — это дистанция ID 3 календаря. Прежняя строка «Веселые Муми-тролли - 4км» была ошибкой площадки: детские старты — 500 и 1000 м.",
     "url": "https://winerunning.ru/glintwein"
+  },
+  "300:course_changes:inventory russiarunning commerce 300 s5 ea5acbbf513c": {
+    "revision": "9feb06badf4fe6bf3ba9657592d6b0a268a896fc6d09d1092509d24fb7eafcaf",
+    "outcome": "dismiss",
+    "note": "«Ляжги 4» — дистанция 4 км календаря (ID 2). Площадка ставит ей 25.09 09:00, положение и программа площадки — 26.09 09:00: это ошибка даты в билете, календарь не меняется. Решение 23.12.2026.",
+    "url": "https://reg.russiarunning.com/file/b0b638b1-cfa8-4b14-b51c-e9979ea4b01f/download"
+  },
+  "294:course_changes:inventory russiarunning commerce 294 s5 bb8a5cb07dc0": {
+    "revision": "70822395784364e348bfc690684f0d12050cf9905e9469ea5f960582c9e2b0f2",
+    "outcome": "dismiss",
+    "note": "Состав БСТ Ультра Трейл не менялся: билеты «Тез-баир» (55) и «БСТ» (125) привязаны к дистанциям 53 км (ID 4) и 120 км (ID 6). Решение 23.12.2026.",
+    "url": "https://reg.russiarunning.com/event/BSTUltraTreyl2027"
+  },
+  "150:km:rosa peak": {
+    "revision": "9dc899e217ef265bd2e58d168a5cd1f0f2f5eb18f120ac1e7f1a7dabc7cc2294",
+    "outcome": "dismiss",
+    "note": "Вопрос без постоянного номера дистанции заменён вопросом «150:km:course-4»: уточнение длины PEAK разбирается там. Решение 23.12.2026.",
+    "url": "https://iron-star.com/event/rosa-run-2027"
+  },
+  "150:km:rosa green trail": {
+    "revision": "d4c6e0ef8c824a938cbdb56ce544905dcd5a6081b5823a9954c5536857a2f49d",
+    "outcome": "dismiss",
+    "note": "Вопрос без постоянного номера дистанции заменён вопросом «150:km:course-3»: уточнение длины GREEN разбирается там. Решение 23.12.2026.",
+    "url": "https://iron-star.com/event/rosa-run-2027"
+  },
+  "150:km:rosa red trail": {
+    "revision": "d4c3a8c1d8eec624f3e99b446d8e6b300e7d94abb8abad17f66cb5da42678a11",
+    "outcome": "dismiss",
+    "note": "Вопрос без постоянного номера дистанции заменён вопросом «150:km:course-5»: уточнение длины RED разбирается там. Решение 23.12.2026.",
+    "url": "https://iron-star.com/event/rosa-run-2027"
+  },
+  "150:km:rosa black trail": {
+    "revision": "7afbb9eb03449cbd6ccc3d47eeae91ad3ef0906dc128dc850f9dd490f972acc6",
+    "outcome": "dismiss",
+    "note": "Вопрос без постоянного номера дистанции заменён вопросом «150:km:course-1»: уточнение длины BLACK разбирается там. Решение 23.12.2026.",
+    "url": "https://iron-star.com/event/rosa-run-2027"
+  },
+  "329:course_changes:inventory new race 329 s5 f0b917eb1162": {
+    "revision": "a90bcc499389e789dbe6bad689e4f57691f3a8cf28ad70df8d7b7be75ffdebb3",
+    "outcome": "dismiss",
+    "note": "Площадка убрала из названия приписку о марафоне: «5 км» — та же дистанция ID 3 календаря. Название в календаре не меняется ради отметок участников. Решение 23.12.2026.",
+    "url": "https://racetime.online/orgevent33/zabegrf2027"
   }
 }

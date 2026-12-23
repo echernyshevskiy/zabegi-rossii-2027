@@ -1432,5 +1432,141 @@
       "url": "https://reg.russiarunning.com/event/Simferopolskiypolumarafon2027",
       "checked_at": "2026-12-20"
     }
+  },
+  "291": {
+    "0e1ee18b-ded7-4ad3-bad9-eebfdc2607db": {
+      "expected": {
+        "name": "5 км 60-69 лет (на 31.12.2027)",
+        "km": 5,
+        "raw_km": 5,
+        "date": "2027-01-17",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "0e1ee18b-ded7-4ad3-bad9-eebfdc2607db",
+            "name": "5 км 60-69 лет (на 31.12.2027)"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 2
+      },
+      "note": "Положение 2027: дистанции 10, 5 и 2 км; возрастная группа «5 км 60-69 лет (на 31.12.2027)» — вариант дистанции 5 км календаря (ID 2), а не отдельная дистанция.",
+      "url": "https://reg.russiarunning.com/event/56ylegkoatleticheskiyprobegPulkovoPushkin",
+      "checked_at": "2026-12-23"
+    },
+    "88671a29-bfbd-4d5e-b310-ed4672a77b18": {
+      "expected": {
+        "name": "5 км 14-59 лет (на 31.12.2027)",
+        "km": 5,
+        "raw_km": 5,
+        "date": "2027-01-17",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "88671a29-bfbd-4d5e-b310-ed4672a77b18",
+            "name": "5 км 14-59 лет (на 31.12.2027)"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 2
+      },
+      "note": "Положение 2027: дистанции 10, 5 и 2 км; возрастная группа «5 км 14-59 лет (на 31.12.2027)» — вариант дистанции 5 км календаря (ID 2), а не отдельная дистанция.",
+      "url": "https://reg.russiarunning.com/event/56ylegkoatleticheskiyprobegPulkovoPushkin",
+      "checked_at": "2026-12-23"
+    },
+    "99a7592b-1f6e-4f5b-93f2-cfef7ab16d92": {
+      "expected": {
+        "name": "2 км (открытая группа)",
+        "km": 2,
+        "raw_km": 2,
+        "date": "2027-01-17",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "99a7592b-1f6e-4f5b-93f2-cfef7ab16d92",
+            "name": "2 км (открытая группа)"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 3
+      },
+      "note": "Положение 2027: дистанции 10, 5 и 2 км; возрастная группа «2 км (открытая группа)» — вариант дистанции 2 км календаря (ID 3), а не отдельная дистанция.",
+      "url": "https://reg.russiarunning.com/event/56ylegkoatleticheskiyprobegPulkovoPushkin",
+      "checked_at": "2026-12-23"
+    },
+    "6851a378-442d-4d6c-8bde-fd4b901b6739": {
+      "expected": {
+        "name": "2 км 70 лет и старше (на 31.12.2027)",
+        "km": 2,
+        "raw_km": 2,
+        "date": "2027-01-17",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "6851a378-442d-4d6c-8bde-fd4b901b6739",
+            "name": "2 км 70 лет и старше (на 31.12.2027)"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 3
+      },
+      "note": "Положение 2027: дистанции 10, 5 и 2 км; возрастная группа «2 км 70 лет и старше (на 31.12.2027)» — вариант дистанции 2 км календаря (ID 3), а не отдельная дистанция.",
+      "url": "https://reg.russiarunning.com/event/56ylegkoatleticheskiyprobegPulkovoPushkin",
+      "checked_at": "2026-12-23"
+    },
+    "b3b70d75-a7e1-480d-820b-6fd24b7c13ef": {
+      "expected": {
+        "name": "2 км 9-13 лет (на 31.12.2027)",
+        "km": 2,
+        "raw_km": 2,
+        "date": "2027-01-17",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "b3b70d75-a7e1-480d-820b-6fd24b7c13ef",
+            "name": "2 км 9-13 лет (на 31.12.2027)"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 3
+      },
+      "note": "Положение 2027: дистанции 10, 5 и 2 км; возрастная группа «2 км 9-13 лет (на 31.12.2027)» — вариант дистанции 2 км календаря (ID 3), а не отдельная дистанция.",
+      "url": "https://reg.russiarunning.com/event/56ylegkoatleticheskiyprobegPulkovoPushkin",
+      "checked_at": "2026-12-23"
+    }
+  },
+  "306": {
+    "817e0b11-2293-47ad-a986-88c13d87f0df": {
+      "expected": {
+        "name": "3 км забег ОПТИМУМ",
+        "km": 3,
+        "raw_km": 3,
+        "date": "2027-05-22",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "817e0b11-2293-47ad-a986-88c13d87f0df",
+            "name": "3 км забег ОПТИМУМ"
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 8
+      },
+      "note": "Положение 2027: одна дистанция 3 км. «ОПТИМУМ» — вариант покупки той же дистанции, что и «ЭКОНОМ» (ID 8), а не отдельная дистанция.",
+      "url": "https://reg.russiarunning.com/event/TyumenskiypolumarafonZaBegRF2027",
+      "checked_at": "2026-12-23"
+    }
   }
 }

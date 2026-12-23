@@ -131,7 +131,11 @@ def inventory_field(records, *, scope='running_courses', tracked_ids=()):
 def inventory_fields(field,baseline):
     from pilot.course_identity import bind_inventory
     field=bind_inventory(field,baseline)
-    rules=COURSE_REVIEWS.get(str(baseline.get('id')), {})
+    # Правило о дистанции, которой ещё нет в календаре, ждёт её добавления: раньше времени
+    # оно только задавало бы лишний вопрос о привязке к несуществующему номеру.
+    ids={slot.get('id') for slot in baseline.get('slots',[])}
+    rules={code:rule for code,rule in COURSE_REVIEWS.get(str(baseline.get('id')), {}).items()
+           if rule['set'].get('catalog_id') is None or rule['set']['catalog_id'] in ids}
     if rules:
         field['observed']=apply_reviews(field['observed'],rules)
         field['schema']=4 if any('catalogue_group' in r['set'] or r.get('conditions') for r in rules.values()) else 3

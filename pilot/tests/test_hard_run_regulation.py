@@ -5,11 +5,14 @@ from unittest import TestCase
 from unittest.mock import patch
 import json
 
-from pilot import autopilot_data, night_start
+from pilot import autopilot_data, course_additions, night_start
 from pilot.auto_apply import classify
 from pilot.autopilot import normalize
+from pilot.course_identity import bind_inventory
+from pilot.document_monitor import aliases_for, inspect
 from pilot.check_sources import (SOURCE_REGISTRY, Source, check_source, configured_sources, make_field,
                                  parse_reviewed_regulation)
+from pilot.validate_draft_courses import service_hour
 
 NAME, DAY, RUN_DAY = 'HARD RUN', '2027-02-22', '2026-12-23'
 CARD = 'https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027'
@@ -113,3 +116,77 @@ class HardRunRegulationTests(TestCase):
         self.assertIn('предварительным', document['notes'])
         fields = parse_reviewed_regulation(RAW, self.race, document=self.document)
         self.assertEqual({f['slot_id'] for f in fields if f['field'] == 'time_limit_min'}, set(LIMITS))
+
+
+def with_short_course():
+    """№333 после PR с данными: прежние дистанции и запись из проверенного предложения."""
+    value = race()
+    value['slots'] += [deepcopy(slot) for slot, _, _ in course_additions.proposals(333, RUN_DAY)]
+    return value
+
+
+class HardRunShortCourseTests(TestCase):
+    setUp = HardRunRegulationTests.setUp
+    changes = HardRunRegulationTests.changes
+
+    def card_fields(self, data, baseline):
+        fields = HardRunRegulationTests.card_fields(self, data, baseline)
+        if any(s['id'] == 7 for s in baseline['slots']):  # часы 3 км в карточке — тоже заглушка
+            fields.append(dict(make_field('slot_start', f'{DAY} 03:00', None, 'Карточка первоисточника'),
+                               slot_id=7, slot_km=3, explicit=True))
+        return fields
+
+    def test_three_km_course_is_the_next_number_with_its_own_code(self):
+        found = list(course_additions.reviewed_sequence(race(), RUN_DAY))
+        self.assertEqual([(s['id'], s['name'], s['km'], s['time'], s['limit'], s['sourceBinding']['code'], old)
+                          for s, _, _, old in found], [(7, '3 км', 3, '11:00', 40, '3km', None)])
+
+    def test_walk_of_the_same_length_is_not_bound_to_the_running_course(self):
+        rows = [dict(code=code, name=name, km=3, date=DAY, audience='unknown', relay=False,
+                     variants=[dict(code=code)])
+                for name, code in (('3 км - Северная ходьба', 'scandy_3km'), ('3 км', '3km'))]
+        race_now = dict(with_short_course(), _binding_source='new-race-333', _binding_url=CARD)
+        bound = bind_inventory(dict(observed=rows), race_now, admitted=True)['observed']
+        self.assertEqual({row['code']: row.get('catalog_id') for row in bound}, {'3km': 7, 'scandy_3km': None})
+
+    def test_placeholder_hour_never_replaces_the_regulation_start(self):
+        result, rows = self.changes(baseline=with_short_course())
+        self.assertFalse([c for c in result['automatic'] + result.get('executor', []) if c['slot_id'] == 7])
+        self.assertEqual({(f['field'], f['decision']) for f in rows[1]['fields']
+                          if f.get('slot_id') == 7 and f['field'] != 'course_addition'},
+                         {('slot_start', 'unchanged'), ('time_limit_min', 'unchanged')})
+        self.assertTrue(service_hour(333, 7, f'{DAY} 03:00'))
+        empty = with_short_course()
+        del empty['slots'][-1]['time']
+        result, _ = self.changes(baseline=empty)
+        self.assertEqual([c['new'] for c in result['automatic'] if c['field'] == 'slot_start' and c['slot_id'] == 7],
+                         [f'{DAY} 11:00'])
+
+    def test_other_courses_get_the_same_values_as_before(self):
+        result, _ = self.changes(baseline=with_short_course())
+        self.assertEqual(sorted((c['field'], c['slot_id'], c['new']) for c in result['automatic']),
+                         sorted([('slot_start', sid, f'{DAY} {clock}') for sid, clock in TIMES.items()]
+                                + [('time_limit_min', sid, minutes) for sid, minutes in LIMITS.items()]))
+
+
+class HardRunScanReviewTests(TestCase):
+    """Страницы положения — картинки: без визуальной сверки контроль документов отклоняет и файл, и факты."""
+
+    def read(self, data=RAW):
+        rule = next(r for r in SOURCE_REGISTRY['document_visual_reviews']
+                    if r['url'] == SOURCE_REGISTRY['regulations']['333']['url'])
+        self.assertEqual((rule['sha256'], rule['pages']), (SOURCE_REGISTRY['regulations']['333']['sha256'], 13))
+        rule = dict(rule, sha256=sha256(RAW).hexdigest())
+
+        def scan(body, *args, **kwargs):
+            return dict(format='pdf', sha256=sha256(body).hexdigest(), edition=sha256(body).hexdigest(), pages=13,
+                        validation='needs_ocr', reason='Нет текста')
+
+        with patch.dict(SOURCE_REGISTRY, document_visual_reviews=[rule]), \
+                patch('pilot.document_monitor.inspect_content', side_effect=scan):
+            return inspect(rule['url'], set(), aliases_for(dict(race(), name=NAME), {}),
+                           lambda *a: (data, 'application/pdf'))
+
+    def test_reviewed_scan_is_accepted_only_as_the_exact_file(self):
+        self.assertEqual((self.read()['validation'], self.read()['season']), ('valid', 2027))
+        self.assertEqual(self.read(RAW + b' changed')['validation'], 'needs_ocr')

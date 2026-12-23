@@ -4195,6 +4195,35 @@
       "url": "https://volgogradmarathon.ru/",
       "fields": {},
       "inventory": {}
+    },
+    "new-race-329": {
+      "race_id": 329,
+      "url": "https://racetime.online/orgevent33/zabegrf2027",
+      "fields": {},
+      "inventory": {
+        "distance:5.0": {
+          "id": 3,
+          "catalogue": {
+            "km": 5.0,
+            "name": "5 км. Марафон 800 пройдет во второй раз",
+            "date": "2027-05-22",
+            "audience": null
+          },
+          "observed": {
+            "name": "5 км",
+            "km": 5.0,
+            "date": "2027-05-22",
+            "relay": false,
+            "audience": "adult",
+            "variants": [
+              {
+                "code": "distance:5.0",
+                "name": "5 км"
+              }
+            ]
+          }
+        }
+      }
     }
   }
 }

@@ -112,7 +112,7 @@ class GromCardTests(TestCase):
             ('Эстафета (7км+5км+9км)', 21, '11:00', 9000, 'adult')])
 
     def test_women_kids_and_relay_stay_what_they_are(self):
-        detail = materialize(card(), 334, '2026-12-23', dict(route(SPRING)))['detail']
+        detail = materialize(card(), 335, '2026-12-23', dict(route(SPRING)))['detail']
         slots = {s['name']: s for s in detail['slots']}
         self.assertEqual(slots['5 км (girls)']['label'], '5 км, женский старт')
         self.assertEqual(slots['1 км (kids)']['audience'], 'kids')
@@ -161,26 +161,26 @@ class GromAdditionTests(TestCase):
         self.assertEqual(state['entries']['a']['disposition'], 'weekly')
 
     def test_start_waiting_for_its_reviewed_profile_is_not_added_twice(self):
-        profile = dict(provider='reviewed_pages', url=SPRING, detail={}, row='334|04-24||MOS|||U|C|Весенний гром|Москва|Гром|||'
+        profile = dict(provider='reviewed_pages', url=SPRING, detail={}, row='335|04-24||MOS|||U|C|Весенний гром|Москва|Гром|||'
                        + SPRING + '|' + SPRING)
-        state, changes = run_update([finding('g', 'grom-index', SPRING, '2027-04-24')], {'334': profile})
+        state, changes = run_update([finding('g', 'grom-index', SPRING, '2027-04-24')], {'335': profile})
         self.assertEqual(changes, [])
         self.assertEqual(state['entries']['g']['disposition'], 'closed')
-        self.assertIn('№334', state['entries']['g']['reason'])
+        self.assertIn('№335', state['entries']['g']['reason'])
 
 
     def test_published_start_is_not_offered_again_because_of_the_aggregator_date(self):
         row = finding('a', 'probeg-index', 'https://probeg.org/event/1/', '2027-04-17')
         row['discovery_members'][0]['primary_urls'] = [SPRING]
-        catalogue = f'334|04-24||MOS|||U|C|Весенний гром|Москва|Гром|||{SPRING}|{SPRING}\n'
+        catalogue = f'335|04-24||MOS|||U|C|Весенний гром|Москва|Гром|||{SPRING}|{SPRING}\n'
         state, changes = update(dict(entries=dict(a=row)), None, catalogue, {}, fetch=self.fail, now=NOW)
         self.assertEqual((changes, state['entries']['a']['reason']), ([], 'Старт уже есть в календаре'))
 
 
 class GromDailyCheckTests(TestCase):
     def baseline(self):
-        detail = materialize(card(), 334, '2026-12-23', dict(route(SPRING)))['detail']
-        return dict(id=334, dates=['2027-04-24', '2027-04-24'], state='open', slots=detail['slots'],
+        detail = materialize(card(), 335, '2026-12-23', dict(route(SPRING)))['detail']
+        return dict(id=335, dates=['2027-04-24', '2027-04-24'], state='open', slots=detail['slots'],
                     links=[SPRING], distances=[], prices={})
 
     def test_registration_and_prices_of_a_connected_start(self):
@@ -197,4 +197,4 @@ class GromDailyCheckTests(TestCase):
     def test_sources_appear_without_another_code_change(self):
         from pilot.commercial import definitions
         sources = {s.key: s for s in definitions({'Весенний гром': self.baseline()})}
-        self.assertEqual(sources['official-commerce-334'].checks, ('registration', 'price_rub'))
+        self.assertEqual(sources['official-commerce-335'].checks, ('registration', 'price_rub'))
