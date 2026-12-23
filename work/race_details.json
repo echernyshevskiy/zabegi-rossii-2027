@@ -14563,7 +14563,6 @@
         "name": "Детский трейл",
         "label": "Детский трейл · 500 м",
         "date": "2027-03-28",
-        "time": "05:00",
         "id": 3,
         "legacyKeys": [
           [
@@ -14576,7 +14575,8 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST",
           "code": "73a07304-b6e7-46ec-92db-e0f4f8c321df"
         },
-        "audience": "kids"
+        "audience": "kids",
+        "heldTime": "05:00"
       },
       {
         "km": 25,
@@ -14603,7 +14603,6 @@
         "name": "Арабский скакун + футболка",
         "label": "Арабский скакун + футболка · 9 км",
         "date": "2027-03-28",
-        "time": "05:00",
         "id": 5,
         "legacyKeys": [
           [
@@ -14616,14 +14615,14 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST",
           "code": "9c944767-0dae-49bb-8725-1369c6942970"
         },
-        "price": 5500
+        "price": 5500,
+        "heldTime": "05:00"
       },
       {
         "km": 9,
         "name": "Арабский скакун",
         "label": "Арабский скакун · 9 км",
         "date": "2027-03-28",
-        "time": "05:00",
         "id": 6,
         "legacyKeys": [
           [
@@ -14636,7 +14635,8 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST",
           "code": "9f80534e-f35f-47f7-a8e7-56f44f4ecd7c"
         },
-        "price": 4000
+        "price": 4000,
+        "heldTime": "05:00"
       },
       {
         "km": 25,
@@ -14697,7 +14697,7 @@
         "price": 2000,
         "priceUntil": "2026-12-31",
         "priceSource": "https://reg.russiarunning.com/file/7511c571-3b56-4ac6-81c0-739863e17c72/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%AE%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%A1%D0%BB%D0%BE%D0%BD%20%D0%A4%D0%B5%D1%81%D1%82%202027.pdf/download",
-        "time": "05:00"
+        "heldTime": "05:00"
       }
     ],
     "state": "open",
@@ -29471,7 +29471,6 @@
         "km": 10,
         "name": "10 км",
         "date": "2027-02-22",
-        "time": "02:00",
         "id": 1,
         "legacyKeys": [
           [
@@ -29483,13 +29482,13 @@
           "source": "new-race-333",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
           "code": "10km"
-        }
+        },
+        "heldTime": "02:00"
       },
       {
         "km": 0.8,
         "name": "Детская миля",
         "date": "2027-02-22",
-        "time": "06:00",
         "id": 2,
         "legacyKeys": [
           [
@@ -29503,13 +29502,13 @@
           "code": "1km"
         },
         "audience": "kids",
-        "label": "Детская миля · 800 м"
+        "label": "Детская миля · 800 м",
+        "heldTime": "06:00"
       },
       {
         "km": 25,
         "name": "25 км",
         "date": "2027-02-22",
-        "time": "01:00",
         "id": 3,
         "legacyKeys": [
           [
@@ -29521,7 +29520,8 @@
           "source": "new-race-333",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
           "code": "25km"
-        }
+        },
+        "heldTime": "01:00"
       },
       {
         "km": 50,
@@ -29544,7 +29544,6 @@
         "km": 1.2,
         "name": "Детская Элита",
         "date": "2027-02-22",
-        "time": "05:00",
         "id": 5,
         "legacyKeys": [
           [
@@ -29558,7 +29557,8 @@
           "code": "elite_kids"
         },
         "audience": "kids",
-        "label": "Детская Элита · 1,2 км"
+        "label": "Детская Элита · 1,2 км",
+        "heldTime": "05:00"
       },
       {
         "km": 6,
