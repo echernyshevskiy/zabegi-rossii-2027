@@ -30,7 +30,7 @@ class WebBuildTests(unittest.TestCase):
                 'sourceBinding': {'url': 'https://example.org/course'},
                 'priceSource': 'https://example.org/price',
                 'priceUntil': '2027-04-01',
-            }],
+            }, {'id': 2, 'heldTime': '05:00'}],
         }
         records = [{'id': 1, 'source': 'https://example.org/race', 'detail': details}, {'id': 2}]
         original = json.loads(json.dumps(records))
@@ -38,7 +38,7 @@ class WebBuildTests(unittest.TestCase):
             {'id': 1, 'source': 'https://example.org/race', 'detail': {
                 'description': 'Race description',
                 'registrationNote': 'Registration details',
-                'slots': [{'id': 1, 'price': 0, 'time': '09:00', 'priceUntil': '2027-04-01'}],
+                'slots': [{'id': 1, 'price': 0, 'time': '09:00', 'priceUntil': '2027-04-01'}, {'id': 2}],
             }},
             {'id': 2},
         ])
@@ -94,6 +94,9 @@ class WebBuildTests(unittest.TestCase):
                     payload,
                     r'"(?:autopilotNotes|sourceBinding|newRaceSource|regulationUrl|priceSource|descriptionSource)":',
                 )
+            for path in output.parent.rglob('*'):  # служебные часы не публикуются ни одним файлом
+                if path.is_file():
+                    self.assertNotIn(b'heldTime', path.read_bytes(), path.name)
             self.assertIn('teamPendingMarksHandler=applyPendingTeamMarks', js)
             self.assertIn('contact-open', js)
             self.assertNotIn('const TeamRead=', js)

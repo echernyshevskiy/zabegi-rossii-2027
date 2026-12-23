@@ -16,6 +16,7 @@ EDITORIAL_FIELDS = frozenset({
     'priceSource',
     'ascentSource',
     'descriptionSource',
+    'heldTime',  # прочитанное, но не опубликованное время (pilot/night_start.py)
 })
 
 
