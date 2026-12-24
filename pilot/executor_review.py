@@ -133,7 +133,9 @@ def route_queue(queue, report, baselines=None):
         if row['status']!='pending': continue
         observations=row.get('observations',[])
         document=row['field'] in ('regulation_changes','regulation_link','regulation_revision','schedule_review')
-        document |= bool(observations) and all(o.get('source','').startswith('regulation-') or o.get('source')=='rules' for o in observations)
+        # Новая дистанция читается только из положения, но это правка календаря: она остаётся в очереди.
+        document |= (row['field']!='course_addition' and bool(observations)
+                     and all(o.get('source','').startswith('regulation-') or o.get('source')=='rules' for o in observations))
         if document:
             row.update(status='resolved',resolved_by='executor-documents-stage4');routed+=1
             rid=row['race_id']

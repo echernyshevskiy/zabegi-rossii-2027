@@ -242,6 +242,15 @@ class WorkBudget(unittest.TestCase):
         work.route_queue(q,{});self.assertEqual(len(q['executor_documents']),1)
         work.route_queue(q,dict(executor_documents_checked=[900],executor_documents=[]));self.assertFalse(q['executor_documents'])
 
+    def test_new_distance_from_regulation_stays_a_queue_question(self):
+        proof=[dict(source='regulation-900',url=URL)]
+        rows={field:dict(status='pending',field=field,race_id=900,race=NAME,observations=proof)
+              for field in ('course_addition','slot_start')}
+        q=dict(entries=deepcopy(rows))
+        self.assertEqual(work.route_queue(q,{}),1)
+        self.assertEqual(q['entries']['course_addition'],rows['course_addition'])
+        self.assertEqual(q['entries']['slot_start']['resolved_by'],'executor-documents-stage4')
+
     def test_deferred_note_is_published_and_only_fresh_resolution_clears_it(self):
         r=report();r.update(executor_documents=[dict(race_id=900,subject='15 минут',urls=[URL])],executor_documents_checked=[])
         changes,_=autopilot.annotate([],r,base(),{},r['day'])

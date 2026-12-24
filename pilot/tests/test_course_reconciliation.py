@@ -17,7 +17,6 @@ class CourseReconciliation(TestCase):
                         date='2027-01-07', relay=False, audience='adult', catalog_id=1,
                         variants=[dict(code='fixed', name='Short')])
         self.reference = [dict(deepcopy(self.row), km=12, raw_km=12, catalog_id=1)]
-        self.decisions = {'900:km:course-1': dict(outcome='approve', value=11.5, revision='owner-revision')}
         self.source = Source('russiarunning-test', 'Example', 'https://example.org/race',
                              'application/json', None, ('course_inventory',))
         self.field = dict(make_field('course_inventory', [self.row], None, 'inventory'),
@@ -31,11 +30,10 @@ class CourseReconciliation(TestCase):
                          last_seen='2026-12-10T10:00:00Z', proposed=proposed,
                          observations=[dict(source=self.source.key, url=self.source.url, value=proposed)])
 
-    def covered(self, rows=None, reference=None, decisions=None):
+    def covered(self, rows=None, reference=None):
         rows = [self.row] if rows is None else rows
         reference = self.reference if reference is None else reference
-        return accepted_measurements(compare(reference, rows), reference, rows, self.race,
-                                     self.decisions if decisions is None else decisions)
+        return accepted_measurements(compare(reference, rows), reference, rows, self.race)
 
     def test_merged_explicit_and_derived_lengths_keep_original_history(self):
         for derived in (False, True):
@@ -47,15 +45,14 @@ class CourseReconciliation(TestCase):
                     row['raw_km'] = None
                 self.assertTrue(self.covered([row], reference))
         self.assertEqual(self.reference[0]['km'], 12)
-        self.assertEqual(self.decisions['900:km:course-1']['outcome'], 'approve')
 
-    def test_missing_dismissed_other_value_or_other_id_is_not_approval(self):
-        for decisions in ({}, {'900:km:course-2': self.decisions['900:km:course-1']},
-                          {'900:km:course-1': dict(outcome='dismiss', value=11.5, revision='r')},
-                          {'900:km:course-1': dict(outcome='approve', value=12, revision='r')},
-                          {'900:km:course-1': dict(outcome='approve', value=11.5)}):
-            with self.subTest(decisions=decisions):
-                self.assertFalse(self.covered(decisions=decisions))
+    def test_calendar_must_hold_the_platform_length_under_the_same_id(self):
+        for slots in ([dict(self.race['slots'][0], km=12)],
+                      [dict(self.race['slots'][0], id=2)],
+                      [dict(self.race['slots'][0], km=12), dict(self.race['slots'][0], id=2)]):
+            with self.subTest(slots=slots):
+                self.race['slots'] = slots
+                self.assertFalse(self.covered())
 
     def test_new_drift_or_identity_change_stays_visible(self):
         for key, value in [('km', 11.6), ('raw_km', 12), ('raw_km', None),
@@ -80,18 +77,18 @@ class CourseReconciliation(TestCase):
         previous = dict(version=1, sources={self.source.key: old})
         with patch('pilot.course_inventory.configured_sources', return_value=[self.source]):
             result = deepcopy(self.result)
-            state = update_inventory(dict(sources=[result]), {'Example': self.race}, previous, self.decisions)
+            state = update_inventory(dict(sources=[result]), {'Example': self.race}, previous, {})
             entry = state['sources'][self.source.key]
             self.assertEqual(entry['changes'], {})
             self.assertEqual(entry['reference'], self.reference)
             self.assertEqual(entry['catalogue_confirmed_changes'], old['changes'])
             self.assertEqual(result['fields'][-1]['observed'], {})
             repeated = deepcopy(self.result)
-            again = update_inventory(dict(sources=[repeated]), {'Example': self.race}, state, self.decisions)
+            again = update_inventory(dict(sources=[repeated]), {'Example': self.race}, state, {})
             self.assertEqual(len(repeated['fields']), 1)
             self.assertEqual(again['sources'][self.source.key]['catalogue_confirmed_changes'], old['changes'])
             failed = dict(deepcopy(self.result), error='timeout')
-            retained = update_inventory(dict(sources=[failed]), {'Example': self.race}, previous, self.decisions)
+            retained = update_inventory(dict(sources=[failed]), {'Example': self.race}, previous, {})
             self.assertEqual(retained['sources'][self.source.key]['changes'], old['changes'])
 
     def test_unapproved_gap_prevents_inventory_history_closure(self):
@@ -103,7 +100,7 @@ class CourseReconciliation(TestCase):
         result['fields'][0]['tracked_ids'] = [1, 2]
         with patch('pilot.course_inventory.configured_sources', return_value=[self.source]):
             state = update_inventory(dict(sources=[result]), {'Example': self.race},
-                                     dict(version=1, sources={self.source.key: old}), self.decisions)
+                                     dict(version=1, sources={self.source.key: old}), {})
         self.assertIn('catalogue_gaps', state['sources'][self.source.key]['changes'])
 
     def test_fresh_complete_explicit_binding_preserves_old_evidence(self):
