@@ -2,20 +2,25 @@
 
 Подтверждение основных фактов не означает добавление в каталог или подтверждение регистрации, цены и времени.
 
-Запросов: 10. Статусы: children_only: 4, confirmed_core: 4, deferred: 13, needs_adapter: 357, needs_review: 6
+Запросов: 10. Статусы: cached: 4, children_only: 4, confirmed_core: 2, deferred: 9, needs_adapter: 427, needs_review: 9
 
 | Кандидат / ID | Результат | Первоисточник |
 |---|---|---|
-| discovery:97d69bfc6f1db78b54b7 | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2296) |
-| discovery:d24e836a28a61ecdf941 | needs_review · RussiaRunning dates are outside the explicit 2027 season | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=cut2028) |
-| Альфа-Банк Донской марафон · 2027-09-19, 2027-09-19 · Ростов-на-Дону | confirmed_core | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Donskoymarafon2026) |
-| discovery:a7d5aba6fed31e232a23 | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2292) |
-| Костюмированный забег &quot;Сарапульская верста-2027&quot; · 2027-01-03, 2027-01-03 · 427960, Удмуртская Республика, г. Сарапул, ул. Красная площадь, д.8 | confirmed_core | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Sarapylversta2027) |
-| discovery:2a4cf6f33de250d086a9 | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2313) |
-| Яратам Run (Любовь на бегу) · 2027-02-14, 2027-02-14 · Уфа, парк Лесоводов | confirmed_core | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=loverun2027) |
-| discovery:46145639957ef8baa7f7 | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/1460) |
-| discovery:7d706c3b4eaf660aa303 | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2265) |
-| BEAUTY RUN 2027 · 2027-03-08, 2027-03-08 · Краснодар | confirmed_core | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BEAUTYRUN2027) |
+| discovery:4b1343240c77416eb81a | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2225) |
+| discovery:3977ca0fd16ca8e53105 | needs_review · Primary city does not match candidate | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PeterhofTrail) |
+| discovery:7d5da1c3b9309011870f | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2307) |
+| discovery:df3c2ef5da78ae237ede | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2307) |
+| Пробег &quot;Крещенские морозы&quot; · 2027-01-19, 2027-01-19 · Ростов-на-Дону | confirmed_core | [Источник](https://racetime.online/ti/Morozy2027) |
+| XII Офицерский марафон им. Н.Н.Быкова · 2027-02-23, 2027-02-23 · Ростов-на-Дону | confirmed_core | [Источник](https://racetime.online/ti/Oficermarathon2027) |
+| discovery:c11565db9e8ad7eafe0a | needs_review · RussiaRunning event is not explicitly running | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=6032027) |
+| discovery:f87f7235c0878fb6785a | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2309) |
+| discovery:16de7163d72b9fcb5867 | needs_review · Limetime dates are outside the explicit 2027 season | [Источник](https://racetime.online/mstera/ZabegRFMstera2026) |
+| discovery:a16460a13d5a929cb647 | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2302) |
+| discovery:b4aab67d3df22a64f7eb | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2227) |
+| Костюмированный забег &quot;Сарапульская верста-2027&quot; · 2027-01-03, 2027-01-03 · 427960, Удмуртская Республика, г. Сарапул, ул. Красная площадь, д.8 | cached | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Sarapylversta2027) |
+| Яратам Run (Любовь на бегу) · 2027-02-14, 2027-02-14 · Уфа, парк Лесоводов | cached | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=loverun2027) |
+| BEAUTY RUN 2027 · 2027-03-08, 2027-03-08 · Краснодар | cached | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BEAUTYRUN2027) |
+| Альфа-Банк Донской марафон · 2027-09-19, 2027-09-19 · Ростов-на-Дону | cached | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Donskoymarafon2026) |
 
 Найдены ссылки на положения. Содержание и сезон документов этим этапом не подтверждены:
 
