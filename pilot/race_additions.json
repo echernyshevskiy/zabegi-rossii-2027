@@ -6120,7 +6120,12 @@
             "price": 2800,
             "priceUntil": "2027-03-01",
             "priceSource": "https://hardadventure.ru/info2027mud",
-            "time": "14:00"
+            "time": "14:00",
+            "sourceBinding": {
+              "source": "programme-20",
+              "url": "https://hardadventure.ru/mud2027",
+              "code": "mud2027t6"
+            }
           },
           {
             "km": 12,
@@ -6135,7 +6140,12 @@
             "price": 3200,
             "priceUntil": "2027-03-01",
             "priceSource": "https://hardadventure.ru/info2027mud",
-            "time": "13:50"
+            "time": "13:50",
+            "sourceBinding": {
+              "source": "programme-20",
+              "url": "https://hardadventure.ru/mud2027",
+              "code": "mud2027t12"
+            }
           },
           {
             "name": "Догтрейл · 6 км",
@@ -6151,7 +6161,12 @@
             "price": 2800,
             "priceUntil": "2027-03-01",
             "priceSource": "https://hardadventure.ru/info2027mud",
-            "time": "11:00"
+            "time": "11:00",
+            "sourceBinding": {
+              "source": "programme-20",
+              "url": "https://hardadventure.ru/mud2027",
+              "code": "mud2027dt6"
+            }
           },
           {
             "name": "Детский · 500 м",
@@ -6168,7 +6183,12 @@
             "price": 1650,
             "priceUntil": "2027-03-01",
             "priceSource": "https://hardadventure.ru/info2027mud",
-            "time": "12:40"
+            "time": "12:40",
+            "sourceBinding": {
+              "source": "programme-20",
+              "url": "https://hardadventure.ru/mud2027",
+              "code": "mud2027500m"
+            }
           },
           {
             "name": "Детский · 1 км",
@@ -6184,7 +6204,12 @@
             "date": "2027-05-01",
             "price": 1650,
             "priceUntil": "2027-03-01",
-            "priceSource": "https://hardadventure.ru/info2027mud"
+            "priceSource": "https://hardadventure.ru/info2027mud",
+            "sourceBinding": {
+              "source": "programme-20",
+              "url": "https://hardadventure.ru/mud2027",
+              "code": "mud20271"
+            }
           }
         ],
         "regulationUrl": "https://hardadventure.ru/info2027mud",
@@ -6259,7 +6284,12 @@
             "price": 1650,
             "priceUntil": "2027-04-05",
             "priceSource": "https://hardadventure.ru/info2027rock",
-            "time": "11:45"
+            "time": "11:45",
+            "sourceBinding": {
+              "source": "programme-30",
+              "url": "https://hardadventure.ru/rock2027",
+              "code": "rock2027"
+            }
           },
           {
             "name": "Детский · 1 км",
@@ -6275,7 +6305,12 @@
             "date": "2027-06-05",
             "price": 1650,
             "priceUntil": "2027-04-05",
-            "priceSource": "https://hardadventure.ru/info2027rock"
+            "priceSource": "https://hardadventure.ru/info2027rock",
+            "sourceBinding": {
+              "source": "programme-30",
+              "url": "https://hardadventure.ru/rock2027",
+              "code": "rock20271"
+            }
           },
           {
             "name": "Трейл · 8 км",
@@ -6291,7 +6326,12 @@
             "price": 2800,
             "priceUntil": "2027-04-05",
             "priceSource": "https://hardadventure.ru/info2027rock",
-            "time": "13:30"
+            "time": "13:30",
+            "sourceBinding": {
+              "source": "programme-30",
+              "url": "https://hardadventure.ru/rock2027",
+              "code": "rock2027t7"
+            }
           },
           {
             "name": "Трейл · 14 км",
@@ -6307,7 +6347,12 @@
             "price": 3200,
             "priceUntil": "2027-04-05",
             "priceSource": "https://hardadventure.ru/info2027rock",
-            "time": "13:15"
+            "time": "13:15",
+            "sourceBinding": {
+              "source": "programme-30",
+              "url": "https://hardadventure.ru/rock2027",
+              "code": "rock2027t12"
+            }
           },
           {
             "name": "Трейл · 20 км",
@@ -6323,7 +6368,12 @@
             "price": 3900,
             "priceUntil": "2027-04-05",
             "priceSource": "https://hardadventure.ru/info2027rock",
-            "time": "13:00"
+            "time": "13:00",
+            "sourceBinding": {
+              "source": "programme-30",
+              "url": "https://hardadventure.ru/rock2027",
+              "code": "rock2027t20"
+            }
           }
         ],
         "regulationUrl": "https://hardadventure.ru/info2027rock",
@@ -6648,7 +6698,12 @@
             "price": 2800,
             "priceUntil": "2027-08-30",
             "priceSource": "https://hardadventure.ru/info2027night",
-            "time": "18:10"
+            "time": "18:10",
+            "sourceBinding": {
+              "source": "programme-63",
+              "url": "https://hardadventure.ru/night2027",
+              "code": "night2027t6"
+            }
           },
           {
             "km": 13,
@@ -6663,7 +6718,12 @@
             "price": 3200,
             "priceUntil": "2027-08-30",
             "priceSource": "https://hardadventure.ru/info2027night",
-            "time": "18:00"
+            "time": "18:00",
+            "sourceBinding": {
+              "source": "programme-63",
+              "url": "https://hardadventure.ru/night2027",
+              "code": "night2027t13"
+            }
           },
           {
             "name": "Догтрейл · 6,6 км",
@@ -6679,7 +6739,12 @@
             "price": 2800,
             "priceUntil": "2027-08-30",
             "priceSource": "https://hardadventure.ru/info2027night",
-            "time": "14:30"
+            "time": "14:30",
+            "sourceBinding": {
+              "source": "programme-63",
+              "url": "https://hardadventure.ru/night2027",
+              "code": "night2027dog"
+            }
           },
           {
             "name": "Детский · 500 м",
@@ -6696,7 +6761,12 @@
             "price": 1650,
             "priceUntil": "2027-08-30",
             "priceSource": "https://hardadventure.ru/info2027night",
-            "time": "16:20"
+            "time": "16:20",
+            "sourceBinding": {
+              "source": "programme-63",
+              "url": "https://hardadventure.ru/night2027",
+              "code": "night2027500m"
+            }
           },
           {
             "name": "Детский · 1 км",
@@ -6712,7 +6782,12 @@
             "date": "2027-10-30",
             "price": 1650,
             "priceUntil": "2027-08-30",
-            "priceSource": "https://hardadventure.ru/info2027night"
+            "priceSource": "https://hardadventure.ru/info2027night",
+            "sourceBinding": {
+              "source": "programme-63",
+              "url": "https://hardadventure.ru/night2027",
+              "code": "night20271"
+            }
           }
         ],
         "regulationUrl": "https://hardadventure.ru/info2027night",

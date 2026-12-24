@@ -4,6 +4,7 @@ from pathlib import Path
 
 from pilot.abroad_additions import check_profile
 from pilot.check_sources import SOURCE_REGISTRY, parse_html_programme
+from pilot.course_identity import bind_result
 from pilot.race_additions import profiles
 
 STAGES = {'20': 'mud', '30': 'rock', '54': 'swamp', '60': 'sand', '63': 'night'}
@@ -54,6 +55,11 @@ class HardTrail2027Test(unittest.TestCase):
             expected = {code: slot['time'] for code, rule in event['courses'].items()
                         for slot in detail['slots'] if slot['id'] == rule['id'] and 'time' in slot}
             self.assertEqual(read, expected)
+            # Каждое прочитанное время привязывается к своей дистанции.
+            result = dict(source=f'programme-{rid}', url=event['url'], fields=fields)
+            bound = {f['slot_code']: f['slot_id'] for f in bind_result(result, baseline)['fields']
+                     if f['field'] == 'slot_start' and f.get('slot_code') in expected}
+            self.assertEqual(bound, {code: event['courses'][code]['id'] for code in expected})
 
     def test_ticket_maps_point_to_profile_courses(self):
         for rid in ('20', '30'):
