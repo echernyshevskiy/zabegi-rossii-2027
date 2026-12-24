@@ -175,7 +175,6 @@
 | ЗаБег.РФ · Тюмень / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TyumenskiypolumarafonZaBegRF2027) |
 | ЗаБег.РФ · Тюмень / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TyumenskiypolumarafonZaBegRF2027) |
 | ЗаБег.РФ · Тюмень / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TyumenskiypolumarafonZaBegRF2027) |
-| ЗаБег.РФ · Тюмень / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TyumenskiypolumarafonZaBegRF2027) |
 | ЗаБег.РФ · Оренбург / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OrenburgHalfMarathonZaBegRF2027) |
 | ЗаБег.РФ · Оренбург / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OrenburgHalfMarathonZaBegRF2027) |
 | ЗаБег.РФ · Оренбург / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OrenburgHalfMarathonZaBegRF2027) |
@@ -303,7 +302,6 @@
 | Марафон «Джейрах» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=djeirah2027) |
 | Марафон «Джейрах» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=djeirah2027) |
 | Марафон «Джейрах» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=djeirah2027) |
-| Новогодний забег / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NewYear2027) |
 | Новогодний забег / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NewYear2027) |
 | Новогодний забег / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NewYear2027) |
 | Рождественский забег 07.01. / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026) |
