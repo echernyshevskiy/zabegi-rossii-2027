@@ -289,8 +289,13 @@ def inspect(url,hosts,aliases,loader=download,*,include_text=False):
     data,mime=loader(url,hosts)
     rules=[r for r in SOURCE_REGISTRY.get('document_archives',[]) if document_key(r['url'])==document_key(url)]
     if len(rules)>1:raise ValueError('Ambiguous reviewed archive selection')
-    info=inspect_content(data,mime,aliases,include_text=include_text,archive_selection=rules[0] if rules else None)
-    if info.get('validation')=='needs_ocr' and info.get('format')=='pdf':
+    info=inspect_content(data,mime,aliases,include_text=True,archive_selection=rules[0] if rules else None)
+    # Сломанный шрифт PDF отдаёт одни цифры и знаки: текст есть, букв положения в нём нет (№331).
+    # Такой файл, как и скан, читается только по сверке человеком той же редакции.
+    unreadable=info.get('validation')=='needs_ocr' or (info.get('validation')=='regulation_unconfirmed'
+                                                       and not re.search('[а-яё]',info.get('_text',''),re.I))
+    if not include_text:info.pop('_text',None);info.pop('_page_starts',None)
+    if unreadable and info.get('format')=='pdf':
         reviewed=[r for r in SOURCE_REGISTRY.get('document_visual_reviews',[])
                   if document_key(r['url'])==document_key(url) and r['sha256']==info['sha256'] and r['pages']==info.get('pages')]
         if len(reviewed)==1:

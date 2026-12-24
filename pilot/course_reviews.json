@@ -1590,5 +1590,29 @@
       "url": "https://reg.russiarunning.com/event/TyumenskiypolumarafonZaBegRF2027",
       "checked_at": "2026-12-23"
     }
+  },
+  "331": {
+    "skandy-": {
+      "expected": {
+        "name": "2,027 - Северная ходьба",
+        "km": 2,
+        "raw_km": 2,
+        "date": "2027-01-01",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "skandy-",
+            "name": "2,027 - Северная ходьба"
+          }
+        ]
+      },
+      "set": {
+        "exclude_from_catalogue": true
+      },
+      "note": "Северная ходьба в календарь не добавляется (решение владельца 23.12.2026 по №333, применено к №331). Изменение названия, длины, даты или вариантов вернёт вопрос.",
+      "url": "https://reg.russiarunning.com/file/d7d1dcfe-a432-42e3-8190-e5ebf6d81bc1/2027_%D0%9D%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D0%B4%D0%BD%D0%B8%D0%B9_%D0%97%D0%B0%D0%B1%D0%B5%D0%B3_1.pdf/download",
+      "checked_at": "2026-12-24"
+    }
   }
 }
