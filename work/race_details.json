@@ -11443,7 +11443,7 @@
     "slots": [
       {
         "id": 1,
-        "km": 28,
+        "km": 28.2,
         "name": "ROSA BLACK TRAIL",
         "date": "2027-10-10",
         "legacyKeys": [
@@ -11483,7 +11483,7 @@
       },
       {
         "id": 3,
-        "km": 9,
+        "km": 9.51,
         "name": "ROSA GREEN TRAIL",
         "date": "2027-10-10",
         "legacyKeys": [
@@ -11503,7 +11503,7 @@
       },
       {
         "id": 4,
-        "km": 7,
+        "km": 6.89,
         "name": "ROSA PEAK",
         "date": "2027-10-08",
         "legacyKeys": [
@@ -11523,7 +11523,7 @@
       },
       {
         "id": 5,
-        "km": 16,
+        "km": 16.3,
         "name": "ROSA RED TRAIL",
         "date": "2027-10-10",
         "legacyKeys": [
@@ -26444,6 +26444,26 @@
           "code": "fe8769c2-fe02-4361-bfb7-8a94f1573ec4"
         },
         "label": "5 км забег оптимум"
+      },
+      {
+        "id": 8,
+        "name": "3 км забег ЭКОНОМ",
+        "label": "3 км",
+        "km": 3,
+        "date": "2027-05-22",
+        "time": "14:30",
+        "minAge": 13,
+        "legacyKeys": [
+          [
+            3,
+            "3 км забег ЭКОНОМ"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-306",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TyumenskiypolumarafonZaBegRF2027",
+          "code": "26810e52-dc63-4d14-aa20-a61ef8143498"
+        }
       }
     ],
     "state": "open",
@@ -26785,6 +26805,26 @@
         "label": "10 км",
         "minAge": 18,
         "price": 1900
+      },
+      {
+        "id": 8,
+        "name": "1 км (15+ лет)",
+        "label": "1 км",
+        "km": 1,
+        "date": "2027-05-22",
+        "time": "09:10",
+        "minAge": 15,
+        "legacyKeys": [
+          [
+            1,
+            "1 км (15+ лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-308",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=lipetsk2027",
+          "code": "87b77008-3082-4b40-aac2-5e29748855e9"
+        }
       }
     ],
     "state": "open",
@@ -29016,6 +29056,26 @@
         "label": "500 м",
         "minAge": 7,
         "maxAge": 10
+      },
+      {
+        "id": 6,
+        "name": "1 км",
+        "label": "1,3 км",
+        "km": 1.3,
+        "date": "2027-05-22",
+        "time": "09:30",
+        "minAge": 5,
+        "legacyKeys": [
+          [
+            1.3,
+            "1 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-328",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=StavropolskiypolumarafonKAVKAZRUNZABEGRF2027",
+          "code": "1kmSPM"
+        }
       }
     ],
     "state": "open",
