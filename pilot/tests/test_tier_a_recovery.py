@@ -178,7 +178,7 @@ class FreshnessEvidence(TestCase):
         state=health.update({},B,now=NOW)
         unknown=next(g for g in state['gaps'] if g['race_id']==21)
         self.assertFalse(unknown['adult_ids']);self.assertTrue(unknown['price_reader'])
-        hard=next(g for g in state['gaps'] if g['race_id']==20)
+        hard=next(g for g in state['gaps'] if g['race_id']==54)
         self.assertFalse(hard['price_reader'])
         text=health.render(state);self.assertIn('Нет точного состава взрослых дистанций',text)
         self.assertEqual(state['fresh_prices_and_registration'],0)
