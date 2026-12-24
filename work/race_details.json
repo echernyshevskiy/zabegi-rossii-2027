@@ -7797,7 +7797,119 @@
     "trailTerrain": {
       "kind": "plain",
       "source": "https://hardadventure.ru/hardtrail2027"
-    }
+    },
+    "slots": [
+      {
+        "name": "Детский · 500 м",
+        "km": 0.5,
+        "id": 1,
+        "legacyKeys": [
+          [
+            0.5,
+            "Детский · 500 м"
+          ]
+        ],
+        "audience": "kids",
+        "date": "2027-06-05",
+        "price": 1650,
+        "priceUntil": "2027-04-05",
+        "priceSource": "https://hardadventure.ru/info2027rock",
+        "time": "11:45",
+        "sourceBinding": {
+          "source": "programme-30",
+          "url": "https://hardadventure.ru/rock2027",
+          "code": "rock2027"
+        }
+      },
+      {
+        "name": "Детский · 1 км",
+        "km": 1,
+        "id": 2,
+        "legacyKeys": [
+          [
+            1,
+            "Детский · 1 км"
+          ]
+        ],
+        "audience": "kids",
+        "date": "2027-06-05",
+        "price": 1650,
+        "priceUntil": "2027-04-05",
+        "priceSource": "https://hardadventure.ru/info2027rock",
+        "sourceBinding": {
+          "source": "programme-30",
+          "url": "https://hardadventure.ru/rock2027",
+          "code": "rock20271"
+        }
+      },
+      {
+        "name": "Трейл · 8 км",
+        "km": 8,
+        "id": 3,
+        "legacyKeys": [
+          [
+            8,
+            "Трейл · 8 км"
+          ]
+        ],
+        "date": "2027-06-05",
+        "price": 2800,
+        "priceUntil": "2027-04-05",
+        "priceSource": "https://hardadventure.ru/info2027rock",
+        "time": "13:30",
+        "sourceBinding": {
+          "source": "programme-30",
+          "url": "https://hardadventure.ru/rock2027",
+          "code": "rock2027t7"
+        }
+      },
+      {
+        "name": "Трейл · 14 км",
+        "km": 14,
+        "id": 4,
+        "legacyKeys": [
+          [
+            14,
+            "Трейл · 14 км"
+          ]
+        ],
+        "date": "2027-06-05",
+        "price": 3200,
+        "priceUntil": "2027-04-05",
+        "priceSource": "https://hardadventure.ru/info2027rock",
+        "time": "13:15",
+        "sourceBinding": {
+          "source": "programme-30",
+          "url": "https://hardadventure.ru/rock2027",
+          "code": "rock2027t12"
+        }
+      },
+      {
+        "name": "Трейл · 20 км",
+        "km": 20,
+        "id": 5,
+        "legacyKeys": [
+          [
+            20,
+            "Трейл · 20 км"
+          ]
+        ],
+        "date": "2027-06-05",
+        "price": 3900,
+        "priceUntil": "2027-04-05",
+        "priceSource": "https://hardadventure.ru/info2027rock",
+        "time": "13:00",
+        "sourceBinding": {
+          "source": "programme-30",
+          "url": "https://hardadventure.ru/rock2027",
+          "code": "rock2027t20"
+        }
+      }
+    ],
+    "regulationUrl": "https://hardadventure.ru/info2027rock",
+    "deadline": "2027-06-02",
+    "regUrl": "https://reg.russiarunning.com/event/rock2027",
+    "state": "open"
   },
   "HARD TRAIL SWAMP": {
     "description": "Августовский этап серии Hard Trail на Карельском перешейке. Для взрослых подготовлены маршруты разной протяжённости, для детей — отдельные короткие забеги. После финиша участников ждёт горячее питание.",
@@ -7805,7 +7917,89 @@
     "distanceRangeKm": [
       7,
       30
-    ]
+    ],
+    "slots": [
+      {
+        "name": "Детский · 500 м",
+        "km": 0.5,
+        "id": 1,
+        "legacyKeys": [
+          [
+            0.5,
+            "Детский · 500 м"
+          ]
+        ],
+        "audience": "kids",
+        "date": "2027-08-29",
+        "price": 1650,
+        "priceUntil": "2027-06-29",
+        "priceSource": "https://hardadventure.ru/info2027swamp"
+      },
+      {
+        "name": "Детский · 1 км",
+        "km": 1,
+        "id": 2,
+        "legacyKeys": [
+          [
+            1,
+            "Детский · 1 км"
+          ]
+        ],
+        "audience": "kids",
+        "date": "2027-08-29",
+        "price": 1650,
+        "priceUntil": "2027-06-29",
+        "priceSource": "https://hardadventure.ru/info2027swamp"
+      },
+      {
+        "name": "Трейл · 7 км",
+        "km": 7,
+        "id": 3,
+        "legacyKeys": [
+          [
+            7,
+            "Трейл · 7 км"
+          ]
+        ],
+        "date": "2027-08-29",
+        "price": 2800,
+        "priceUntil": "2027-06-29",
+        "priceSource": "https://hardadventure.ru/info2027swamp"
+      },
+      {
+        "name": "Трейл · 15 км",
+        "km": 15,
+        "id": 4,
+        "legacyKeys": [
+          [
+            15,
+            "Трейл · 15 км"
+          ]
+        ],
+        "date": "2027-08-29",
+        "price": 3200,
+        "priceUntil": "2027-06-29",
+        "priceSource": "https://hardadventure.ru/info2027swamp"
+      },
+      {
+        "name": "Трейл · 30 км",
+        "km": 30,
+        "id": 5,
+        "legacyKeys": [
+          [
+            30,
+            "Трейл · 30 км"
+          ]
+        ],
+        "date": "2027-08-29",
+        "price": 3900,
+        "priceUntil": "2027-06-29",
+        "priceSource": "https://hardadventure.ru/info2027swamp"
+      }
+    ],
+    "regulationUrl": "https://hardadventure.ru/info2027swamp",
+    "deadline": "2027-08-26",
+    "state": "planned"
   },
   "HARD TRAIL SAND": {
     "description": "Осенний этап серии Hard Trail проходит в Семиозерье на Карельском перешейке. В программу включены обычный трейл и отдельный каникросс, где бегун проходит трассу вместе с собакой.",
@@ -7817,7 +8011,104 @@
     "trailTerrain": {
       "kind": "plain",
       "source": "https://hardadventure.ru/hardtrail2027"
-    }
+    },
+    "slots": [
+      {
+        "name": "Детский · 500 м",
+        "km": 0.5,
+        "id": 1,
+        "legacyKeys": [
+          [
+            0.5,
+            "Детский · 500 м"
+          ]
+        ],
+        "audience": "kids",
+        "date": "2027-10-03",
+        "price": 1650,
+        "priceUntil": "2027-08-03",
+        "priceSource": "https://hardadventure.ru/info2027sand"
+      },
+      {
+        "name": "Детский · 1 км",
+        "km": 1,
+        "id": 2,
+        "legacyKeys": [
+          [
+            1,
+            "Детский · 1 км"
+          ]
+        ],
+        "audience": "kids",
+        "date": "2027-10-03",
+        "price": 1650,
+        "priceUntil": "2027-08-03",
+        "priceSource": "https://hardadventure.ru/info2027sand"
+      },
+      {
+        "name": "Трейл · 7 км",
+        "km": 7,
+        "id": 3,
+        "legacyKeys": [
+          [
+            7,
+            "Трейл · 7 км"
+          ]
+        ],
+        "date": "2027-10-03",
+        "price": 2800,
+        "priceUntil": "2027-08-03",
+        "priceSource": "https://hardadventure.ru/info2027sand"
+      },
+      {
+        "name": "Догтрейл · 7 км",
+        "km": 7,
+        "id": 4,
+        "legacyKeys": [
+          [
+            7,
+            "Догтрейл · 7 км"
+          ]
+        ],
+        "date": "2027-10-03",
+        "price": 2800,
+        "priceUntil": "2027-08-03",
+        "priceSource": "https://hardadventure.ru/info2027sand"
+      },
+      {
+        "name": "Трейл · 15 км",
+        "km": 15,
+        "id": 5,
+        "legacyKeys": [
+          [
+            15,
+            "Трейл · 15 км"
+          ]
+        ],
+        "date": "2027-10-03",
+        "price": 3200,
+        "priceUntil": "2027-08-03",
+        "priceSource": "https://hardadventure.ru/info2027sand"
+      },
+      {
+        "name": "Трейл · 30 км",
+        "km": 30,
+        "id": 6,
+        "legacyKeys": [
+          [
+            30,
+            "Трейл · 30 км"
+          ]
+        ],
+        "date": "2027-10-03",
+        "price": 3900,
+        "priceUntil": "2027-08-03",
+        "priceSource": "https://hardadventure.ru/info2027sand"
+      }
+    ],
+    "regulationUrl": "https://hardadventure.ru/info2027sand",
+    "deadline": "2027-09-30",
+    "state": "planned"
   },
   "Кросс «Лисья гора» · осень": {
     "description": "Осенняя «Лисья гора» входит в серию грунтовых кроссов Бегового сообщества. В предыдущем осеннем выпуске участники бежали в Царицыне. Кроме личного зачёта, организаторы тогда проводили командную эстафету.",
@@ -7843,7 +8134,17 @@
             6.6,
             ""
           ]
-        ]
+        ],
+        "date": "2027-10-30",
+        "price": 2800,
+        "priceUntil": "2027-08-30",
+        "priceSource": "https://hardadventure.ru/info2027night",
+        "time": "18:10",
+        "sourceBinding": {
+          "source": "programme-63",
+          "url": "https://hardadventure.ru/night2027",
+          "code": "night2027t6"
+        }
       },
       {
         "km": 13,
@@ -7853,9 +8154,86 @@
             13,
             ""
           ]
-        ]
+        ],
+        "date": "2027-10-30",
+        "price": 3200,
+        "priceUntil": "2027-08-30",
+        "priceSource": "https://hardadventure.ru/info2027night",
+        "time": "18:00",
+        "sourceBinding": {
+          "source": "programme-63",
+          "url": "https://hardadventure.ru/night2027",
+          "code": "night2027t13"
+        }
+      },
+      {
+        "name": "Догтрейл · 6,6 км",
+        "km": 6.6,
+        "id": 3,
+        "legacyKeys": [
+          [
+            6.6,
+            "Догтрейл · 6,6 км"
+          ]
+        ],
+        "date": "2027-10-30",
+        "price": 2800,
+        "priceUntil": "2027-08-30",
+        "priceSource": "https://hardadventure.ru/info2027night",
+        "time": "14:30",
+        "sourceBinding": {
+          "source": "programme-63",
+          "url": "https://hardadventure.ru/night2027",
+          "code": "night2027dog"
+        }
+      },
+      {
+        "name": "Детский · 500 м",
+        "km": 0.5,
+        "id": 4,
+        "legacyKeys": [
+          [
+            0.5,
+            "Детский · 500 м"
+          ]
+        ],
+        "audience": "kids",
+        "date": "2027-10-30",
+        "price": 1650,
+        "priceUntil": "2027-08-30",
+        "priceSource": "https://hardadventure.ru/info2027night",
+        "time": "16:20",
+        "sourceBinding": {
+          "source": "programme-63",
+          "url": "https://hardadventure.ru/night2027",
+          "code": "night2027500m"
+        }
+      },
+      {
+        "name": "Детский · 1 км",
+        "km": 1,
+        "id": 5,
+        "legacyKeys": [
+          [
+            1,
+            "Детский · 1 км"
+          ]
+        ],
+        "audience": "kids",
+        "date": "2027-10-30",
+        "price": 1650,
+        "priceUntil": "2027-08-30",
+        "priceSource": "https://hardadventure.ru/info2027night",
+        "sourceBinding": {
+          "source": "programme-63",
+          "url": "https://hardadventure.ru/night2027",
+          "code": "night20271"
+        }
       }
-    ]
+    ],
+    "regulationUrl": "https://hardadventure.ru/info2027night",
+    "deadline": "2027-10-27",
+    "state": "planned"
   },
   "ЗаБег.РФ · Красноярск": {
     "description": "Красноярский старт входит в программу всероссийского полумарафона «ЗаБег.РФ», который в один день проходит в разных городах. Участников распределяют по стартовым группам, а место в первой группе получают по подтверждённому результату.",
@@ -10426,7 +10804,17 @@
             6,
             ""
           ]
-        ]
+        ],
+        "date": "2027-05-01",
+        "price": 2800,
+        "priceUntil": "2027-03-01",
+        "priceSource": "https://hardadventure.ru/info2027mud",
+        "time": "14:00",
+        "sourceBinding": {
+          "source": "programme-20",
+          "url": "https://hardadventure.ru/mud2027",
+          "code": "mud2027t6"
+        }
       },
       {
         "km": 12,
@@ -10436,9 +10824,87 @@
             12,
             ""
           ]
-        ]
+        ],
+        "date": "2027-05-01",
+        "price": 3200,
+        "priceUntil": "2027-03-01",
+        "priceSource": "https://hardadventure.ru/info2027mud",
+        "time": "13:50",
+        "sourceBinding": {
+          "source": "programme-20",
+          "url": "https://hardadventure.ru/mud2027",
+          "code": "mud2027t12"
+        }
+      },
+      {
+        "name": "Догтрейл · 6 км",
+        "km": 6,
+        "id": 3,
+        "legacyKeys": [
+          [
+            6,
+            "Догтрейл · 6 км"
+          ]
+        ],
+        "date": "2027-05-01",
+        "price": 2800,
+        "priceUntil": "2027-03-01",
+        "priceSource": "https://hardadventure.ru/info2027mud",
+        "time": "11:00",
+        "sourceBinding": {
+          "source": "programme-20",
+          "url": "https://hardadventure.ru/mud2027",
+          "code": "mud2027dt6"
+        }
+      },
+      {
+        "name": "Детский · 500 м",
+        "km": 0.5,
+        "id": 4,
+        "legacyKeys": [
+          [
+            0.5,
+            "Детский · 500 м"
+          ]
+        ],
+        "audience": "kids",
+        "date": "2027-05-01",
+        "price": 1650,
+        "priceUntil": "2027-03-01",
+        "priceSource": "https://hardadventure.ru/info2027mud",
+        "time": "12:40",
+        "sourceBinding": {
+          "source": "programme-20",
+          "url": "https://hardadventure.ru/mud2027",
+          "code": "mud2027500m"
+        }
+      },
+      {
+        "name": "Детский · 1 км",
+        "km": 1,
+        "id": 5,
+        "legacyKeys": [
+          [
+            1,
+            "Детский · 1 км"
+          ]
+        ],
+        "audience": "kids",
+        "date": "2027-05-01",
+        "price": 1650,
+        "priceUntil": "2027-03-01",
+        "priceSource": "https://hardadventure.ru/info2027mud",
+        "sourceBinding": {
+          "source": "programme-20",
+          "url": "https://hardadventure.ru/mud2027",
+          "code": "mud20271"
+        }
       }
-    ]
+    ],
+    "regulationUrl": "https://hardadventure.ru/info2027mud",
+    "deadline": "2027-04-28",
+    "regUrl": "https://reg.russiarunning.com/event/mud2027",
+    "state": "open"
   },
   "Красочный забег": {
     "description": "На этом московском забеге вдоль трассы устраивают точки с цветной краской. В одном из предыдущих выпусков на этих точках работали волонтёры, а участники могли раскрасить одежду прямо по ходу пробега.",
