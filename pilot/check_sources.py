@@ -990,25 +990,29 @@ def parse_html_programme(data, baseline, *, event):
     require_title(visible_text(page.title), event['title'])
     if event.get('profile'):
         from pilot.document_schedule import extract_schedule
-        days = page.select(event['date_selector'])
+        # Без `date_selector` общей строки дат на странице нет: дни называет само расписание (`profile.dates`).
+        days = page.select(event['date_selector']) if event.get('date_selector') else None
         if event.get('schedule_heading'):
             headings = [h for h in page.select('h2') if visible_text(h) == event['schedule_heading']]
             schedules = [h.parent for h in headings]
         else:
             schedules = page.select(event['schedule_selector'])
-        if len(days) != 1 or len(schedules) != 1:
+        if (days is not None and len(days) != 1) or len(schedules) != 1:
             raise SourceError('Programme date/section is missing or ambiguous')
         for marker in event.get('identity_markers', []):
             require_title(visible_text(page), marker)
-        text = 'Даты события: '+visible_text(days[0])+' Программа события: '+visible_text(schedules[0])
+        text = visible_text(schedules[0])
+        if days is not None:
+            text = 'Даты события: '+visible_text(days[0])+' Программа события: '+text
         if event.get('single_day_rows'):
             from pilot.document_schedule import dates as programme_dates
             declared = re.findall(r'\b\d{2}\.\d{2}\.20\d{2}\b',visible_text(schedules[0]))
             header_days = programme_dates(visible_text(days[0]))
             if not declared or header_days[0] != header_days[1] or any(programme_dates(d) != header_days for d in declared):
                 raise SourceError('Programme rows conflict with the event day')
-        profile = dict(event['profile'], url=event['url'],
-                       dates=[r'Даты события:\s*(?P<date>.*?)\s+Программа события:'])
+        profile = dict(event['profile'], url=event['url'])
+        if days is not None:
+            profile['dates'] = [r'Даты события:\s*(?P<date>.*?)\s+Программа события:']
         parsed = extract_schedule(text, baseline, profile)
         fields = parsed['fields']
         if event.get('move_single_day_courses') and not parsed['issues']:
