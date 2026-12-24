@@ -29372,7 +29372,8 @@
         "km": 10,
         "name": "10 км",
         "date": "2027-01-01",
-        "time": "09:00",
+        "time": "11:30",
+        "limit": 120,
         "id": 1,
         "legacyKeys": [
           [
@@ -29384,6 +29385,25 @@
           "source": "new-race-331",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NewYear2027",
           "code": "10km"
+        }
+      },
+      {
+        "id": 2,
+        "name": "2,027 км",
+        "km": 2,
+        "date": "2027-01-01",
+        "time": "11:00",
+        "limit": 120,
+        "legacyKeys": [
+          [
+            2,
+            "2,027 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-331",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NewYear2027",
+          "code": "2km-"
         }
       }
     ],
