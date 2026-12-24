@@ -2108,6 +2108,71 @@
         "Tez-bair": {"id": 4, "name": "Тез-баир", "reported_km": 55, "km": 53, "source": "Положение 2027, программа площадки и сайт организатора: «Тез-Баир» 53 км, БСТ 120 км; в билетах площадки числа 55 и 125."},
         "bst": {"id": 6, "name": "БСТ", "reported_km": 125, "km": 120, "source": "Положение 2027, программа площадки и сайт организатора: «Тез-Баир» 53 км, БСТ 120 км; в билетах площадки числа 55 и 125."}
       }
+    },
+    "20": {
+      "provider": "russiarunning",
+      "code": "mud2027",
+      "course_map": {
+        "mud2027t6": {
+          "id": 1,
+          "name": "Т-6",
+          "reported_km": 6
+        },
+        "mud2027t12": {
+          "id": 2,
+          "name": "Т-12",
+          "reported_km": 12
+        },
+        "mud2027dt6": {
+          "id": 3,
+          "name": "Догтрейл 6км",
+          "reported_km": 6
+        },
+        "mud2027500m": {
+          "id": 4,
+          "name": "500м",
+          "reported_km": 500,
+          "km": 0.5
+        },
+        "mud20271": {
+          "id": 5,
+          "name": "1 км",
+          "reported_km": 1
+        }
+      }
+    },
+    "30": {
+      "provider": "russiarunning",
+      "code": "rock2027",
+      "course_map": {
+        "rock2027": {
+          "id": 1,
+          "name": "500м",
+          "reported_km": 0.5
+        },
+        "rock20271": {
+          "id": 2,
+          "name": "1 км",
+          "reported_km": 1
+        },
+        "rock2027t7": {
+          "id": 3,
+          "name": "Т-8",
+          "reported_km": 7,
+          "km": 8
+        },
+        "rock2027t12": {
+          "id": 4,
+          "name": "Т-14",
+          "reported_km": 12,
+          "km": 14
+        },
+        "rock2027t20": {
+          "id": 5,
+          "name": "Т-20",
+          "reported_km": 20
+        }
+      }
     }
   }
 }

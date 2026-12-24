@@ -6099,6 +6099,635 @@
           ]
         }
       ]
+    },
+    "20": {
+      "provider": "reviewed_pages",
+      "row": "20|05-01||LEN|||T|C|HARD TRAIL MUD|Карельский перешеек, точка старта уточняется|Hard Adventure||В программе также каникросс.|https://hardadventure.ru/hardtrail2027",
+      "detail": {
+        "description": "Весенний этап серии Hard Trail на Карельском перешейке. Помимо обычного трейла в программе есть отдельный зачёт для тех, кто проходит маршрут вместе с собакой. На финишах этапов организаторы предлагают горячее питание.",
+        "descriptionSource": "https://hardadventure.ru/hardtrail2027",
+        "slots": [
+          {
+            "km": 6,
+            "id": 1,
+            "legacyKeys": [
+              [
+                6,
+                ""
+              ]
+            ],
+            "date": "2027-05-01",
+            "price": 2800,
+            "priceUntil": "2027-03-01",
+            "priceSource": "https://hardadventure.ru/info2027mud"
+          },
+          {
+            "km": 12,
+            "id": 2,
+            "legacyKeys": [
+              [
+                12,
+                ""
+              ]
+            ],
+            "date": "2027-05-01",
+            "price": 3200,
+            "priceUntil": "2027-03-01",
+            "priceSource": "https://hardadventure.ru/info2027mud"
+          },
+          {
+            "name": "Догтрейл · 6 км",
+            "km": 6,
+            "id": 3,
+            "legacyKeys": [
+              [
+                6,
+                "Догтрейл · 6 км"
+              ]
+            ],
+            "date": "2027-05-01",
+            "price": 2800,
+            "priceUntil": "2027-03-01",
+            "priceSource": "https://hardadventure.ru/info2027mud"
+          },
+          {
+            "name": "Детский · 500 м",
+            "km": 0.5,
+            "id": 4,
+            "legacyKeys": [
+              [
+                0.5,
+                "Детский · 500 м"
+              ]
+            ],
+            "audience": "kids",
+            "date": "2027-05-01",
+            "price": 1650,
+            "priceUntil": "2027-03-01",
+            "priceSource": "https://hardadventure.ru/info2027mud"
+          },
+          {
+            "name": "Детский · 1 км",
+            "km": 1,
+            "id": 5,
+            "legacyKeys": [
+              [
+                1,
+                "Детский · 1 км"
+              ]
+            ],
+            "audience": "kids",
+            "date": "2027-05-01",
+            "price": 1650,
+            "priceUntil": "2027-03-01",
+            "priceSource": "https://hardadventure.ru/info2027mud"
+          }
+        ],
+        "regulationUrl": "https://hardadventure.ru/info2027mud",
+        "deadline": "2027-04-28",
+        "regUrl": "https://reg.russiarunning.com/event/mud2027",
+        "state": "open"
+      },
+      "distance_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "url": "https://hardadventure.ru/mud2027",
+      "date_fragment": "1 мая 2027",
+      "pages": [
+        {
+          "url": "https://hardadventure.ru/mud2027",
+          "fragments": [
+            "1 мая 2027",
+            "● ТРЕЙЛ 6 и 12км",
+            "● ДОГТРЕЙЛ 6км"
+          ]
+        },
+        {
+          "url": "https://hardadventure.ru/info2027mud",
+          "fragments": [
+            "Соревнования проводятся 1 мая 2027г.",
+            "T-12; Т-6; Догтрейл 6км; Детские забеги на 500м и 1км;",
+            "Период 1: Оплата до 1.03.2027 Период 2: Оплата 2.03.2027 - 18.04.2027 Период 3: Оплата 19.04.2027 - 28.04.2027",
+            "Т-12: Период 1: 3200р Период 2: 3500р Период 3: 3800р",
+            "Т-6, Догтрейл: Период 1: 2800р Период 2: 3100р Период 3: 3600р",
+            "Детские старты: Период 1: 1650р Период 2: 1850р Период 3: 2200р",
+            "Заявки принимаются до 28.04.2027г."
+          ]
+        }
+      ]
+    },
+    "30": {
+      "provider": "reviewed_pages",
+      "row": "30|06-05||LEN|61.159|29.689|T|C|HARD TRAIL ROCK|Озеро Ястребиное|Hard Adventure|||https://hardadventure.ru/hardtrail2027",
+      "detail": {
+        "description": "Летний этап Hard Trail у озера Ястребиного на Карельском перешейке. У серии несколько маршрутов разной сложности, поэтому здесь можно выбрать формат по опыту бега по пересечённой местности. На финишах этапов подают горячее питание.",
+        "descriptionSource": "https://hardadventure.ru/hardtrail2027",
+        "distanceRangeKm": [
+          7,
+          20
+        ],
+        "trailTerrain": {
+          "kind": "plain",
+          "source": "https://hardadventure.ru/hardtrail2027"
+        },
+        "slots": [
+          {
+            "name": "Детский · 500 м",
+            "km": 0.5,
+            "id": 1,
+            "legacyKeys": [
+              [
+                0.5,
+                "Детский · 500 м"
+              ]
+            ],
+            "audience": "kids",
+            "date": "2027-06-05",
+            "price": 1650,
+            "priceUntil": "2027-04-05",
+            "priceSource": "https://hardadventure.ru/info2027rock"
+          },
+          {
+            "name": "Детский · 1 км",
+            "km": 1,
+            "id": 2,
+            "legacyKeys": [
+              [
+                1,
+                "Детский · 1 км"
+              ]
+            ],
+            "audience": "kids",
+            "date": "2027-06-05",
+            "price": 1650,
+            "priceUntil": "2027-04-05",
+            "priceSource": "https://hardadventure.ru/info2027rock"
+          },
+          {
+            "name": "Трейл · 8 км",
+            "km": 8,
+            "id": 3,
+            "legacyKeys": [
+              [
+                8,
+                "Трейл · 8 км"
+              ]
+            ],
+            "date": "2027-06-05",
+            "price": 2800,
+            "priceUntil": "2027-04-05",
+            "priceSource": "https://hardadventure.ru/info2027rock"
+          },
+          {
+            "name": "Трейл · 14 км",
+            "km": 14,
+            "id": 4,
+            "legacyKeys": [
+              [
+                14,
+                "Трейл · 14 км"
+              ]
+            ],
+            "date": "2027-06-05",
+            "price": 3200,
+            "priceUntil": "2027-04-05",
+            "priceSource": "https://hardadventure.ru/info2027rock"
+          },
+          {
+            "name": "Трейл · 20 км",
+            "km": 20,
+            "id": 5,
+            "legacyKeys": [
+              [
+                20,
+                "Трейл · 20 км"
+              ]
+            ],
+            "date": "2027-06-05",
+            "price": 3900,
+            "priceUntil": "2027-04-05",
+            "priceSource": "https://hardadventure.ru/info2027rock"
+          }
+        ],
+        "regulationUrl": "https://hardadventure.ru/info2027rock",
+        "deadline": "2027-06-02",
+        "regUrl": "https://reg.russiarunning.com/event/rock2027",
+        "state": "open"
+      },
+      "distance_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "url": "https://hardadventure.ru/rock2027",
+      "date_fragment": "5 июня 2027",
+      "pages": [
+        {
+          "url": "https://hardadventure.ru/rock2027",
+          "fragments": [
+            "5 июня 2027",
+            "● ТРЕЙЛЫ 8, 14 и 20км"
+          ]
+        },
+        {
+          "url": "https://hardadventure.ru/info2027rock",
+          "fragments": [
+            "Соревнования проводятся 5 июня 2027г.",
+            "T-20; T-12; Т-7; Детские забеги на 500м и 1км;",
+            "Период 1: Оплата до 5.04.2027 Период 2: Оплата 6.04.2027 - 23.05.2027 Период 3: Оплата 24.05.2027 - 2.06.2027",
+            "Т-20: Период 1: 3900р Период 2: 4200р Период 3: 4500р",
+            "Т-12: Период 1: 3200р Период 2: 3500р Период 3: 3800р",
+            "Т-7: Период 1: 2800р Период 2: 3100р Период 3: 3600р",
+            "Детские старты: Период 1: 1650р Период 2: 1850р Период 3: 2200р",
+            "Заявки принимаются до 2.06.2027г."
+          ]
+        }
+      ]
+    },
+    "54": {
+      "provider": "reviewed_pages",
+      "row": "54|08-29||LEN|||T|C|HARD TRAIL SWAMP|Карельский перешеек, точка старта уточняется|Hard Adventure|||https://hardadventure.ru/hardtrail2027",
+      "detail": {
+        "description": "Августовский этап серии Hard Trail на Карельском перешейке. Для взрослых подготовлены маршруты разной протяжённости, для детей — отдельные короткие забеги. После финиша участников ждёт горячее питание.",
+        "descriptionSource": "https://hardadventure.ru/hardtrail2027",
+        "distanceRangeKm": [
+          7,
+          30
+        ],
+        "slots": [
+          {
+            "name": "Детский · 500 м",
+            "km": 0.5,
+            "id": 1,
+            "legacyKeys": [
+              [
+                0.5,
+                "Детский · 500 м"
+              ]
+            ],
+            "audience": "kids",
+            "date": "2027-08-29",
+            "price": 1650,
+            "priceUntil": "2027-06-29",
+            "priceSource": "https://hardadventure.ru/info2027swamp"
+          },
+          {
+            "name": "Детский · 1 км",
+            "km": 1,
+            "id": 2,
+            "legacyKeys": [
+              [
+                1,
+                "Детский · 1 км"
+              ]
+            ],
+            "audience": "kids",
+            "date": "2027-08-29",
+            "price": 1650,
+            "priceUntil": "2027-06-29",
+            "priceSource": "https://hardadventure.ru/info2027swamp"
+          },
+          {
+            "name": "Трейл · 7 км",
+            "km": 7,
+            "id": 3,
+            "legacyKeys": [
+              [
+                7,
+                "Трейл · 7 км"
+              ]
+            ],
+            "date": "2027-08-29",
+            "price": 2800,
+            "priceUntil": "2027-06-29",
+            "priceSource": "https://hardadventure.ru/info2027swamp"
+          },
+          {
+            "name": "Трейл · 15 км",
+            "km": 15,
+            "id": 4,
+            "legacyKeys": [
+              [
+                15,
+                "Трейл · 15 км"
+              ]
+            ],
+            "date": "2027-08-29",
+            "price": 3200,
+            "priceUntil": "2027-06-29",
+            "priceSource": "https://hardadventure.ru/info2027swamp"
+          },
+          {
+            "name": "Трейл · 30 км",
+            "km": 30,
+            "id": 5,
+            "legacyKeys": [
+              [
+                30,
+                "Трейл · 30 км"
+              ]
+            ],
+            "date": "2027-08-29",
+            "price": 3900,
+            "priceUntil": "2027-06-29",
+            "priceSource": "https://hardadventure.ru/info2027swamp"
+          }
+        ],
+        "regulationUrl": "https://hardadventure.ru/info2027swamp",
+        "deadline": "2027-08-26",
+        "state": "planned"
+      },
+      "distance_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "url": "https://hardadventure.ru/info2027swamp",
+      "date_fragment": "29 августа 2027",
+      "pages": [
+        {
+          "url": "https://hardadventure.ru/info2027swamp",
+          "fragments": [
+            "Соревнования проводятся 29 августа 2027г.",
+            "T-30; T-15; Т-7; Детские забеги на 500м и 1км;",
+            "Период 1: Оплата до 29.06.2027 Период 2: Оплата 30.06.2027 - 15.08.2027 Период 3: Оплата 16.08.2027 - 26.08.2027",
+            "Т-30: Период 1: 3900р Период 2: 4200р Период 3: 4500р",
+            "Т-15: Период 1: 3200р Период 2: 3500р Период 3: 3800р",
+            "Т-7: Период 1: 2800р Период 2: 3100р Период 3: 3600р",
+            "Детские старты: Период 1: 1650р Период 2: 1850р Период 3: 2200р",
+            "Заявки принимаются до 26.08.2027г."
+          ]
+        }
+      ]
+    },
+    "60": {
+      "provider": "reviewed_pages",
+      "row": "60|10-03||LEN|60.315|29.395|T|C|HARD TRAIL SAND|Семиозерье|Hard Adventure||В программе также каникросс.|https://hardadventure.ru/hardtrail2027",
+      "detail": {
+        "description": "Осенний этап серии Hard Trail проходит в Семиозерье на Карельском перешейке. В программу включены обычный трейл и отдельный каникросс, где бегун проходит трассу вместе с собакой.",
+        "descriptionSource": "https://hardadventure.ru/hardtrail2027",
+        "distanceRangeKm": [
+          6,
+          30
+        ],
+        "trailTerrain": {
+          "kind": "plain",
+          "source": "https://hardadventure.ru/hardtrail2027"
+        },
+        "slots": [
+          {
+            "name": "Детский · 500 м",
+            "km": 0.5,
+            "id": 1,
+            "legacyKeys": [
+              [
+                0.5,
+                "Детский · 500 м"
+              ]
+            ],
+            "audience": "kids",
+            "date": "2027-10-03",
+            "price": 1650,
+            "priceUntil": "2027-08-03",
+            "priceSource": "https://hardadventure.ru/info2027sand"
+          },
+          {
+            "name": "Детский · 1 км",
+            "km": 1,
+            "id": 2,
+            "legacyKeys": [
+              [
+                1,
+                "Детский · 1 км"
+              ]
+            ],
+            "audience": "kids",
+            "date": "2027-10-03",
+            "price": 1650,
+            "priceUntil": "2027-08-03",
+            "priceSource": "https://hardadventure.ru/info2027sand"
+          },
+          {
+            "name": "Трейл · 7 км",
+            "km": 7,
+            "id": 3,
+            "legacyKeys": [
+              [
+                7,
+                "Трейл · 7 км"
+              ]
+            ],
+            "date": "2027-10-03",
+            "price": 2800,
+            "priceUntil": "2027-08-03",
+            "priceSource": "https://hardadventure.ru/info2027sand"
+          },
+          {
+            "name": "Догтрейл · 7 км",
+            "km": 7,
+            "id": 4,
+            "legacyKeys": [
+              [
+                7,
+                "Догтрейл · 7 км"
+              ]
+            ],
+            "date": "2027-10-03",
+            "price": 2800,
+            "priceUntil": "2027-08-03",
+            "priceSource": "https://hardadventure.ru/info2027sand"
+          },
+          {
+            "name": "Трейл · 15 км",
+            "km": 15,
+            "id": 5,
+            "legacyKeys": [
+              [
+                15,
+                "Трейл · 15 км"
+              ]
+            ],
+            "date": "2027-10-03",
+            "price": 3200,
+            "priceUntil": "2027-08-03",
+            "priceSource": "https://hardadventure.ru/info2027sand"
+          },
+          {
+            "name": "Трейл · 30 км",
+            "km": 30,
+            "id": 6,
+            "legacyKeys": [
+              [
+                30,
+                "Трейл · 30 км"
+              ]
+            ],
+            "date": "2027-10-03",
+            "price": 3900,
+            "priceUntil": "2027-08-03",
+            "priceSource": "https://hardadventure.ru/info2027sand"
+          }
+        ],
+        "regulationUrl": "https://hardadventure.ru/info2027sand",
+        "deadline": "2027-09-30",
+        "state": "planned"
+      },
+      "distance_ids": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "url": "https://hardadventure.ru/info2027sand",
+      "date_fragment": "3 октября 2027",
+      "pages": [
+        {
+          "url": "https://hardadventure.ru/info2027sand",
+          "fragments": [
+            "Соревнования проводятся 3 октября 2027г.",
+            "T-30; T-15; Т-7; Догтрейл 7км; Детские забеги на 500м и 1км;",
+            "Период 1: Оплата до 3.08.2027 Период 2: Оплата 4.08.2027 - 19.09.2027 Период 3: Оплата 20.09.2027 - 30.09.2027",
+            "Т-30: Период 1: 3900р Период 2: 4200р Период 3: 4500р",
+            "Т-15: Период 1: 3200р Период 2: 3500р Период 3: 3800р",
+            "Т-7, Догтрейл: Период 1: 2800р Период 2: 3100р Период 3: 3600р",
+            "Детские старты: Период 1: 1650р Период 2: 1850р Период 3: 2200р",
+            "Заявки принимаются до 30.09.2027г."
+          ]
+        }
+      ]
+    },
+    "63": {
+      "provider": "reviewed_pages",
+      "row": "63|10-30||LEN|60.419|30.311|T|C|HARD TRAIL NIGHT|Лемболово|Hard Adventure||В программе также каникросс.|https://hardadventure.ru/hardtrail2027",
+      "detail": {
+        "description": "Осенний трейл в Лемболове закрывает серию Hard Trail на Карельском перешейке. Организаторы приурочили этап к Хэллоуину. Кроме обычного трейла, в программе есть догтрейл — отдельный старт для бегунов с собаками.",
+        "descriptionSource": "https://hardadventure.ru/hardtrail2027",
+        "trailTerrain": {
+          "kind": "plain",
+          "source": "https://hardadventure.ru/hardtrail2027"
+        },
+        "slots": [
+          {
+            "km": 6.6,
+            "id": 1,
+            "legacyKeys": [
+              [
+                6.6,
+                ""
+              ]
+            ],
+            "date": "2027-10-30",
+            "price": 2800,
+            "priceUntil": "2027-08-30",
+            "priceSource": "https://hardadventure.ru/info2027night"
+          },
+          {
+            "km": 13,
+            "id": 2,
+            "legacyKeys": [
+              [
+                13,
+                ""
+              ]
+            ],
+            "date": "2027-10-30",
+            "price": 3200,
+            "priceUntil": "2027-08-30",
+            "priceSource": "https://hardadventure.ru/info2027night"
+          },
+          {
+            "name": "Догтрейл · 6,6 км",
+            "km": 6.6,
+            "id": 3,
+            "legacyKeys": [
+              [
+                6.6,
+                "Догтрейл · 6,6 км"
+              ]
+            ],
+            "date": "2027-10-30",
+            "price": 2800,
+            "priceUntil": "2027-08-30",
+            "priceSource": "https://hardadventure.ru/info2027night"
+          },
+          {
+            "name": "Детский · 500 м",
+            "km": 0.5,
+            "id": 4,
+            "legacyKeys": [
+              [
+                0.5,
+                "Детский · 500 м"
+              ]
+            ],
+            "audience": "kids",
+            "date": "2027-10-30",
+            "price": 1650,
+            "priceUntil": "2027-08-30",
+            "priceSource": "https://hardadventure.ru/info2027night"
+          },
+          {
+            "name": "Детский · 1 км",
+            "km": 1,
+            "id": 5,
+            "legacyKeys": [
+              [
+                1,
+                "Детский · 1 км"
+              ]
+            ],
+            "audience": "kids",
+            "date": "2027-10-30",
+            "price": 1650,
+            "priceUntil": "2027-08-30",
+            "priceSource": "https://hardadventure.ru/info2027night"
+          }
+        ],
+        "regulationUrl": "https://hardadventure.ru/info2027night",
+        "deadline": "2027-10-27",
+        "state": "planned"
+      },
+      "distance_ids": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "url": "https://hardadventure.ru/night2027",
+      "date_fragment": "30 октября 2027",
+      "pages": [
+        {
+          "url": "https://hardadventure.ru/night2027",
+          "fragments": [
+            "30 октября 2027",
+            "● ТРЕЙЛЫ 6,6 и 13км",
+            "● ДОГТРЕЙЛ 6,6км"
+          ]
+        },
+        {
+          "url": "https://hardadventure.ru/info2027night",
+          "fragments": [
+            "Соревнования проводятся 30 октября 2027г.",
+            "T-13 с фонариками; Т-6,6 с фонариками; Догтрейл 6,6км;",
+            "Период 1: Оплата до 30.08.2027 Период 2: Оплата 1.09.2027 - 17.10.2027 Период 3: Оплата 18.10.2027 - 27.10.2027",
+            "Т-13: Период 1: 3200р Период 2: 3500р Период 3: 3800р",
+            "Т-6,6, Догтрейл: Период 1: 2800р Период 2: 3100р Период 3: 3600р",
+            "Детские старты: Период 1: 1650р Период 2: 1850р Период 3: 2200р",
+            "Заявки принимаются до 27.10.2027г."
+          ]
+        }
+      ]
     }
   }
 }
