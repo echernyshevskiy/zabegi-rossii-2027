@@ -29684,5 +29684,188 @@
       "state": "open",
       "url": "https://racetime.online/ti/Contr10ka2027-1"
     }
+  },
+  "Весенний гром": {
+    "state": "open",
+    "regUrl": "https://grom.place/competition/registration/244-vesennij-grom-2027",
+    "slots": [
+      {
+        "name": "21 км",
+        "km": 21,
+        "date": "2027-04-24",
+        "time": "11:00",
+        "price": 2500,
+        "minAge": 18,
+        "limit": 180,
+        "id": 1,
+        "legacyKeys": [
+          [
+            21,
+            "21 км"
+          ]
+        ]
+      },
+      {
+        "name": "10 км",
+        "km": 10,
+        "date": "2027-04-24",
+        "time": "11:00",
+        "price": 1800,
+        "minAge": 18,
+        "limit": 105,
+        "id": 2,
+        "legacyKeys": [
+          [
+            10,
+            "10 км"
+          ]
+        ]
+      },
+      {
+        "name": "5 км (girls)",
+        "km": 5,
+        "date": "2027-04-24",
+        "time": "10:00",
+        "price": 1200,
+        "label": "5 км, женский старт",
+        "minAge": 18,
+        "limit": 60,
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "5 км (girls)"
+          ]
+        ]
+      },
+      {
+        "name": "1 км (kids)",
+        "km": 1,
+        "date": "2027-04-24",
+        "time": "09:00",
+        "price": 750,
+        "label": "1 км",
+        "audience": "kids",
+        "maxAge": 17,
+        "id": 4,
+        "legacyKeys": [
+          [
+            1,
+            "1 км (kids)"
+          ]
+        ]
+      },
+      {
+        "name": "Эстафета (7км+5км+9км)",
+        "km": 21,
+        "date": "2027-04-24",
+        "time": "11:00",
+        "price": 9000,
+        "label": "Эстафета 7 + 5 + 9 км",
+        "disciplineCode": "run-relay",
+        "minAge": 18,
+        "id": 5,
+        "legacyKeys": [
+          [
+            21,
+            "Эстафета (7км+5км+9км)"
+          ]
+        ]
+      }
+    ],
+    "deadline": "2027-04-22",
+    "description": "Весенний старт серии grom на западе Москвы. По словам организатора, трасса идёт по ровным дорожкам парка с плоским рельефом. Эстафету бегут втроём, а на женской дистанции каждой участнице на финише дарят цветы.",
+    "descriptionSource": "https://grom.place/competitions/vesennij-grom-2027",
+    "regulationUrl": "https://docs.google.com/document/d/1T14t9taLEnHmmK8ennuy4nttFqhyGKcYb5EH-OmQ_eg/edit"
+  },
+  "Осенний гром": {
+    "state": "open",
+    "regUrl": "https://grom.place/competition/registration/245-osennij-grom-2027",
+    "slots": [
+      {
+        "name": "21 км",
+        "km": 21,
+        "date": "2027-10-16",
+        "time": "11:00",
+        "minAge": 18,
+        "id": 1,
+        "legacyKeys": [
+          [
+            21,
+            "21 км"
+          ]
+        ]
+      },
+      {
+        "name": "10 км",
+        "km": 10,
+        "date": "2027-10-16",
+        "time": "11:00",
+        "price": 2500,
+        "minAge": 18,
+        "id": 2,
+        "legacyKeys": [
+          [
+            10,
+            "10 км"
+          ]
+        ]
+      },
+      {
+        "name": "5 км (girls)",
+        "km": 5,
+        "date": "2027-10-16",
+        "time": "10:00",
+        "price": 2000,
+        "label": "5 км, женский старт",
+        "minAge": 18,
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "5 км (girls)"
+          ]
+        ]
+      },
+      {
+        "name": "1 км (kids)",
+        "km": 1,
+        "date": "2027-10-16",
+        "time": "09:00",
+        "price": 750,
+        "label": "1 км",
+        "audience": "kids",
+        "maxAge": 17,
+        "id": 4,
+        "legacyKeys": [
+          [
+            1,
+            "1 км (kids)"
+          ]
+        ]
+      },
+      {
+        "name": "Эстафета (6км+7км+8км)",
+        "km": 21,
+        "date": "2027-10-16",
+        "time": "11:00",
+        "price": 10000,
+        "label": "Эстафета 6 + 7 + 8 км",
+        "disciplineCode": "run-relay",
+        "minAge": 18,
+        "maxAge": 70,
+        "id": 5,
+        "legacyKeys": [
+          [
+            21,
+            "Эстафета (6км+7км+8км)"
+          ]
+        ]
+      }
+    ],
+    "deadline": "2027-10-14",
+    "description": "Осенний старт серии grom на западе Москвы, продолжение весеннего семейного праздника бега. Здесь есть забеги для детей и взрослых, отдельный женский старт и эстафета для команд из трёх человек.",
+    "descriptionSource": "https://grom.place/competitions/osennij-grom-2027",
+    "regulationUrl": "https://grom.place/pravila-uchastiya"
   }
 }
