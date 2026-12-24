@@ -4597,7 +4597,7 @@
         "rock2027t12",
         "rock2027t20"
       ],
-      "reason": "Площадка ставит всем билетам 10:00; по программе на сайте этапа старты позже и программа предварительная."
+      "reason": "Площадка ставит всем билетам 10:00; старты по программе на сайте этапа позже."
     }
   },
   "discovery_dismissed": [
@@ -4856,6 +4856,85 @@
             "pattern": "(?P<time>\\d{2}:\\d{2})\\s+Старт забега на дистанции 3 км\\b"
           }
         ]
+      }
+    },
+    "20": {
+      "url": "https://hardadventure.ru/mud2027",
+      "title": "HARD TRAIL MUD",
+      "courses": {
+        "mud2027t6": {
+          "id": 1,
+          "pattern": "Старт Т-6\\b"
+        },
+        "mud2027t12": {
+          "id": 2,
+          "pattern": "Старт Т-12\\b"
+        },
+        "mud2027dt6": {
+          "id": 3,
+          "pattern": "Старт Догтрейл 6км\\b"
+        },
+        "mud2027500m": {
+          "id": 4,
+          "pattern": "Детский забег на 500м\\b"
+        },
+        "mud20271": {
+          "id": 5,
+          "pattern": "Детский забег на 1км\\b"
+        }
+      }
+    },
+    "30": {
+      "url": "https://hardadventure.ru/rock2027",
+      "title": "HARD TRAIL ROCK",
+      "until": "HARD BEER MILE",
+      "courses": {
+        "rock2027": {
+          "id": 1,
+          "pattern": "Детский забег на 500м\\b"
+        },
+        "rock20271": {
+          "id": 2,
+          "pattern": "Детский забег на 1км\\b"
+        },
+        "rock2027t7": {
+          "id": 3,
+          "pattern": "Старт Т-8\\b"
+        },
+        "rock2027t12": {
+          "id": 4,
+          "pattern": "Старт Т-14\\b"
+        },
+        "rock2027t20": {
+          "id": 5,
+          "pattern": "Старт Т-20\\b"
+        }
+      }
+    },
+    "63": {
+      "url": "https://hardadventure.ru/night2027",
+      "title": "HARD TRAIL NIGHT",
+      "courses": {
+        "night2027t6": {
+          "id": 1,
+          "pattern": "Старт Т-6,6\\b"
+        },
+        "night2027t13": {
+          "id": 2,
+          "pattern": "Старт Т-13\\b"
+        },
+        "night2027dog": {
+          "id": 3,
+          "pattern": "Старт Догтрейл 6,6 ?км\\b"
+        },
+        "night2027500m": {
+          "id": 4,
+          "pattern": "Детский забег на 500м\\b"
+        },
+        "night20271": {
+          "id": 5,
+          "pattern": "Детский забег на 1км\\b"
+        }
       }
     }
   },

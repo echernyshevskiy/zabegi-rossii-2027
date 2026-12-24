@@ -1025,6 +1025,8 @@ def parse_html_programme(data, baseline, *, event):
     if len(sections) != 1:
         raise SourceError('Programme section is missing or ambiguous')
     text = visible_text(sections[0])
+    if until := event.get('until'):
+        text = text.split(until)[0]  # в том же блоке бывает программа другого старта (пивная миля)
     require_title(text, event.get('section_identity', event['title']))
     dates = extract_date(text, expected_year=SOURCE_REGISTRY['season'])
     if dates[0] != dates[1]:
