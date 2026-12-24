@@ -4637,6 +4637,41 @@
     }
   ],
   "html_programmes": {
+    "66": {
+      "url": "https://www.altai-trail.ru/waut/times/",
+      "title": "Программа мероприятия",
+      "identity_markers": [
+        "Старт WAUTx3",
+        "Старт WAUT ULTRA"
+      ],
+      "schedule_selector": "div.programm",
+      "profile": {
+        "dates": [
+          "(?P<date>25 февраля 2027) четверг",
+          "(?P<date>27 февраля 2027) суббота"
+        ],
+        "times": [
+          {
+            "slot_id": 1,
+            "code": "course-1",
+            "identity": {
+              "km": 21
+            },
+            "block": "(?P<date>27 февраля 2027) суббота (?P<body>.*?)(?= \\d{1,2} [а-я]+ 20\\d{2}|$)",
+            "pattern": "(?P<time>\\d{1,2}\\.\\d{2}): Старт WAUT MARATHON, HALF-MARATHON\\b"
+          },
+          {
+            "slot_id": 2,
+            "code": "course-2",
+            "identity": {
+              "km": 42
+            },
+            "block": "(?P<date>27 февраля 2027) суббота (?P<body>.*?)(?= \\d{1,2} [а-я]+ 20\\d{2}|$)",
+            "pattern": "(?P<time>\\d{1,2}\\.\\d{2}): Старт WAUT MARATHON, HALF-MARATHON\\b"
+          }
+        ]
+      }
+    },
     "56": {
       "url": "https://pushkin-run.ru/pushkin-spb-2027",
       "title": "ПЕТЕРБУРГСКИЙ МАРАФОН Пушкин - Петербург",
