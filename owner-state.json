@@ -1166,6 +1166,74 @@
       "merged_at": "2026-12-10T09:16:22Z",
       "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/109",
       "merged_automatically": true
+    },
+    "ded07de28f92488a08671152c530cd1a02bfac14a93c38a5935811043a7c391d": {
+      "base_sha": "e485bb34c2fd72f7f18ba0a9306c445ce6c865d0",
+      "policy": "3dcd76080e036acc0f0938c9c165c1f182083494d75517f847d714942a4b37e9",
+      "comment_id": 8031655098,
+      "comment_body": "отклонить discovery:71a1c003a2b855d85582",
+      "comment_url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/issues/41#issuecomment-8031655098",
+      "selected": [
+        {
+          "category": "date_conflict",
+          "race_id": 281,
+          "race": "Волгоград Марафон",
+          "start": "2027-05-09",
+          "field": "date_range",
+          "subject": "event",
+          "current": [
+            "2027-05-10",
+            "2027-05-10"
+          ],
+          "discovery_members": [
+            {
+              "id": "discovery:71a1c003a2b855d85582",
+              "native_key": "discovery:71a1c003a2b855d85582",
+              "source": "getrun-index",
+              "name": "Волгоград Марафон",
+              "place": "Волгоград",
+              "date": "2027-05-09",
+              "url": "https://get.run/races/europe/russia/volgogradskaya/volgograd/volgograd-marafon/",
+              "primary_urls": []
+            }
+          ],
+          "observations": [
+            {
+              "source": "getrun-index",
+              "url": "https://get.run/races/europe/russia/volgogradskaya/volgograd/volgograd-marafon/",
+              "value": "2027-05-09",
+              "rank": 0,
+              "evidence": "Волгоград · 1 км, 2 км, 5 км, 10 км, 21,097 км, 42,195 км · 38 Волгоград марафон",
+              "checked_at": "2026-12-24T11:40:53.584577+00:00"
+            }
+          ],
+          "id": "discovery:71a1c003a2b855d85582",
+          "status": "pending",
+          "revision": "6b24c52c8350858a4ead99eb3c77adac53af8555bce7a16e8d53c9ef2967736b",
+          "first_seen": "2026-12-24T10:48:55.204399+00:00",
+          "last_seen": "2026-12-24T11:40:53.584577+00:00",
+          "proposed": "2027-05-09",
+          "proposal_evidence": {
+            "source": "getrun-index",
+            "url": "https://get.run/races/europe/russia/volgogradskaya/volgograd/volgograd-marafon/",
+            "value": "2027-05-09",
+            "rank": 0,
+            "evidence": "Волгоград · 1 км, 2 км, 5 км, 10 км, 21,097 км, 42,195 км · 38 Волгоград марафон",
+            "checked_at": "2026-12-24T11:40:53.584577+00:00"
+          },
+          "decision_note": "",
+          "decision_url": ""
+        }
+      ],
+      "action": "отклонить",
+      "changes": [],
+      "files": {
+        "pilot/review_decisions.json": "64b5160add593bce415e93fe7264e73008e3aa3656400bbddbce394aa827336c",
+        "work/race_details.json": "5325dc5ea341bc45aab827ffe506d2002aecfd6e873344f436dcdd0e9f843a9a",
+        "work/races.txt": "70a34c5fa8b81552a3204c49aecf1abcc6800f5457262a14a722604deae2fc3e",
+        "work/distance_ids.json": "163a7c734e67178f21a9ddd669107b4a52df7f6bb87ff2016b92792be3537fdf"
+      },
+      "branch": "pilot/owner-8031655098-ded07de28f92488a08671152c530cd1a02bfac14a93c38a5935811043a7c391d"
     }
   },
   "latest": {
@@ -1182,6 +1250,7 @@
     "10:slot_start:крест-плюс": 7581085830,
     "10:slot_start:тау": 7581085830,
     "10:slot_start:траверс": 7581085830,
-    "51:km:course-1": 7581085830
+    "51:km:course-1": 7581085830,
+    "discovery:71a1c003a2b855d85582": 8031655098
   }
 }
