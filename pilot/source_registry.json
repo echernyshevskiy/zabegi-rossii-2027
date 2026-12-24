@@ -1906,7 +1906,156 @@
         "2027-05-22",
         "2027-05-22"
       ],
-      "facts": [],
+      "facts": [
+        {
+          "field": "slot_start",
+          "slot": "40db8a89-0b16-4370-942e-2e9525801182",
+          "slot_id": 1,
+          "km": 5,
+          "audience": "adult",
+          "value": "2027-05-22 07:55",
+          "identity": {
+            "name": "5 км (16+)",
+            "minAge": 16,
+            "sourceBinding": {
+              "source": "new-race-308",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=lipetsk2027",
+              "code": "40db8a89-0b16-4370-942e-2e9525801182"
+            }
+          },
+          "evidence": "П. 5.7 положения, расписание 22 мая: старт дистанции ПСБ 5 км (16 лет и старше) в 7:55."
+        },
+        {
+          "field": "slot_start",
+          "slot": "b2daaa69-7608-4746-9a44-ddb8cbb41912",
+          "slot_id": 5,
+          "km": 21.1,
+          "audience": "adult",
+          "value": "2027-05-22 09:00",
+          "identity": {
+            "name": "21.1 км (18+)",
+            "minAge": 18,
+            "sourceBinding": {
+              "source": "new-race-308",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=lipetsk2027",
+              "code": "b2daaa69-7608-4746-9a44-ddb8cbb41912"
+            }
+          },
+          "evidence": "П. 5.7 положения, расписание 22 мая: единовременный старт 21,1 и 10 км в 9:00."
+        },
+        {
+          "field": "slot_start",
+          "slot": "f2c5a8bf-9a05-4dfb-9d29-9a8fc1ee7e67",
+          "slot_id": 7,
+          "km": 10,
+          "audience": "adult",
+          "value": "2027-05-22 09:00",
+          "identity": {
+            "name": "10 км (18+)",
+            "minAge": 18,
+            "sourceBinding": {
+              "source": "new-race-308",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=lipetsk2027",
+              "code": "f2c5a8bf-9a05-4dfb-9d29-9a8fc1ee7e67"
+            }
+          },
+          "evidence": "П. 5.7 положения, расписание 22 мая: единовременный старт 21,1 и 10 км в 9:00."
+        },
+        {
+          "field": "slot_start",
+          "slot": "87b77008-3082-4b40-aac2-5e29748855e9",
+          "slot_id": 8,
+          "km": 1,
+          "audience": "adult",
+          "value": "2027-05-22 09:10",
+          "identity": {
+            "name": "1 км (15+ лет)",
+            "minAge": 15,
+            "sourceBinding": {
+              "source": "new-race-308",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=lipetsk2027",
+              "code": "87b77008-3082-4b40-aac2-5e29748855e9"
+            }
+          },
+          "evidence": "П. 5.7 положения, расписание 22 мая: старт «1 км», 15 лет и старше, в 9:10."
+        },
+        {
+          "field": "slot_start",
+          "slot": "9b78cd3b-bb3e-439e-9afc-946757aa8b64",
+          "slot_id": 4,
+          "km": 1,
+          "audience": "kids",
+          "value": "2027-05-22 09:25",
+          "identity": {
+            "name": "1 км (дети 10-14 лет)",
+            "minAge": 10,
+            "maxAge": 14,
+            "sourceBinding": {
+              "source": "new-race-308",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=lipetsk2027",
+              "code": "9b78cd3b-bb3e-439e-9afc-946757aa8b64"
+            }
+          },
+          "evidence": "П. 5.7 положения, расписание 22 мая: старт «1 км», 10–14 лет, в 9:25."
+        },
+        {
+          "field": "slot_start",
+          "slot": "857cacd3-f54d-477b-9f04-624073879f9e",
+          "slot_id": 3,
+          "km": 1,
+          "audience": "kids",
+          "value": "2027-05-22 11:45",
+          "identity": {
+            "name": "1 км (дети 6-9 лет)",
+            "minAge": 6,
+            "maxAge": 9,
+            "sourceBinding": {
+              "source": "new-race-308",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=lipetsk2027",
+              "code": "857cacd3-f54d-477b-9f04-624073879f9e"
+            }
+          },
+          "evidence": "П. 5.7 положения, расписание 22 мая: старт «1 км», 6–9 лет, в 11:45."
+        },
+        {
+          "field": "slot_start",
+          "slot": "cd303504-f18d-453e-bd99-37105310a848",
+          "slot_id": 6,
+          "km": 0.5,
+          "audience": "kids",
+          "value": "2027-05-22 12:00",
+          "identity": {
+            "name": "500м - Детский забег (3-5лет)",
+            "minAge": 3,
+            "maxAge": 5,
+            "sourceBinding": {
+              "source": "new-race-308",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=lipetsk2027",
+              "code": "cd303504-f18d-453e-bd99-37105310a848"
+            }
+          },
+          "evidence": "П. 5.7 положения, расписание 22 мая: старт дистанции 500 м (3–5 лет) в 12:00."
+        },
+        {
+          "field": "slot_start",
+          "slot": "567f030e-2e18-415e-bb3a-579331312ca7",
+          "slot_id": 2,
+          "km": 0.5,
+          "audience": "kids",
+          "value": "2027-05-22 12:10",
+          "identity": {
+            "name": "500м - Детский забег (6-8лет)",
+            "minAge": 6,
+            "maxAge": 8,
+            "sourceBinding": {
+              "source": "new-race-308",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=lipetsk2027",
+              "code": "567f030e-2e18-415e-bb3a-579331312ca7"
+            }
+          },
+          "evidence": "П. 5.7 положения, расписание 22 мая: старт дистанции 500 м (6–8 лет) в 12:10."
+        }
+      ],
       "reviewed_on": "2026-12-23",
       "additions": [
         {
@@ -4265,6 +4414,12 @@
         "polumarathon"
       ],
       "reason": "Билет площадки ставит полумарафону 09:10, программа на карточке — 09:00; расхождение до 30 минут, берётся более раннее время"
+    },
+    "308": {
+      "values": [
+        "2027-05-22 08:00"
+      ],
+      "reason": "08:00 в карточке площадки — начало мероприятия (п. 3.4 положения 2027: с 08:00 до 13:30) и забега «Безграничные возможности», а ПСБ 5 км по п. 5.7 стартует в 7:55."
     }
   },
   "discovery_dismissed": [
@@ -5235,6 +5390,15 @@
           "url": "https://reg.russiarunning.com/file/56a34daf-7754-4a74-9cf5-89751ead808f/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_86%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_7%20%D1%8F%D0%BD%D0%B2%D0%B0%D1%80%D1%8F%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%A0%D0%9E%D0%96%D0%94%D0%95%D0%A1%D0%A2%D0%92%D0%95%D0%9D%D0%A1%D0%9A%D0%98%D0%99.doc/download",
           "sha256": "97d7432c846960a848e95e1ec366b90124cb9fd0ad916460ebcd5432d460fb64",
           "alias": "86 забег «А ПОБЕГАТЬ?» в Перовском сквере"
+        }
+      ]
+    },
+    "308": {
+      "documents": [
+        {
+          "url": "https://reg.russiarunning.com/file/52c28ac3-153b-464b-9bbd-295225f048f1/%D0%9B%D0%9F%20%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%202027.pdf/download",
+          "sha256": "2925c9d6eb26752eeb464ca3c8effa07fb9d9fb1fe68f90dcfd0be2299b7bb44",
+          "alias": "ЗаБег.РФ в Липецкой области"
         }
       ]
     }
