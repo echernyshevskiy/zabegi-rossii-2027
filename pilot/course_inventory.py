@@ -169,7 +169,7 @@ def update_inventory(report,baselines,previous,decisions):
         # remaining question would lose its identity. Once accepted, a later
         # disappearance of the course is reported as any other.
         accepted = bool(added) and not changes
-        confirmed = deepcopy(changes) if accepted_measurements(changes,reference,records,race,decisions) else None
+        confirmed = deepcopy(changes) if accepted_measurements(changes,reference,records,race) else None
         if confirmed:
             changes={}
         field=make_field('course_changes',changes,{},'Изменения состава и вариантов площадки',subject)

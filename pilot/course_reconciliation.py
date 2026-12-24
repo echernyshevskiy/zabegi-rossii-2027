@@ -7,8 +7,11 @@ from pilot.field_freshness import timestamp
 from work.course_data import is_relay_course
 
 
-def accepted_measurements(changes, reference, records, race, decisions):
-    """An approved, merged length is no longer an outstanding inventory change."""
+def accepted_measurements(changes, reference, records, race):
+    """A changed length which the calendar already holds is no longer outstanding.
+
+    Owner rule: the same permanent ID now has the platform's length, however the
+    calendar got it — an approved question or a reviewed data PR."""
     if set(changes) != {'changed'} or not changes['changed']:
         return False
     before = {r['code']: r for r in reference}
@@ -29,13 +32,10 @@ def accepted_measurements(changes, reference, records, race, decisions):
         row = after[change['code']]
         sid = row.get('catalog_id')
         slots = [s for s in race['slots'] if s['id'] == sid]
-        decision = decisions.get(f"{race['id']}:km:course-{sid}", {})
         if (type(sid) is not int or len(slots) != 1 or row.get('mapping_changed')
                 or row.get('exclude_from_catalogue') or row.get('catalogue_group')
                 or row['km'] != slots[0]['km']
-                or (row.get('raw_km') is not None and row['raw_km'] != row['km'])
-                or decision.get('outcome') != 'approve' or not decision.get('revision')
-                or decision.get('value') != row['km']):
+                or (row.get('raw_km') is not None and row['raw_km'] != row['km'])):
             return False
         # Missing raw kilometres represent derived catalogue metadata, as on
         # MyRace. A change from/to explicit source kilometres is still a question.
