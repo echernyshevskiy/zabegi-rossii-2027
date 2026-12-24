@@ -8029,7 +8029,7 @@
       "source": "https://crimeatrail.com/winter-trail"
     },
     "autopilotNotes": {},
-    "deadline": "2026-12-23",
+    "deadline": "2027-01-03",
     "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=cwut27"
   },
   "Тульский зимний трейл": {
@@ -26659,7 +26659,7 @@
         "km": 5,
         "name": "5 км (16+)",
         "date": "2027-05-22",
-        "time": "08:00",
+        "time": "07:55",
         "id": 1,
         "legacyKeys": [
           [
@@ -26680,7 +26680,7 @@
         "km": 0.5,
         "name": "500м - Детский забег (6-8лет)",
         "date": "2027-05-22",
-        "time": "11:55",
+        "time": "12:10",
         "id": 2,
         "legacyKeys": [
           [
@@ -26702,7 +26702,7 @@
         "km": 1,
         "name": "1 км (дети 6-9 лет)",
         "date": "2027-05-22",
-        "time": "09:10",
+        "time": "11:45",
         "id": 3,
         "legacyKeys": [
           [
@@ -26767,7 +26767,7 @@
         "km": 0.5,
         "name": "500м - Детский забег (3-5лет)",
         "date": "2027-05-22",
-        "time": "11:45",
+        "time": "12:00",
         "id": 6,
         "legacyKeys": [
           [
@@ -26824,7 +26824,8 @@
           "source": "new-race-308",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=lipetsk2027",
           "code": "87b77008-3082-4b40-aac2-5e29748855e9"
-        }
+        },
+        "price": 1000
       }
     ],
     "state": "open",
@@ -26895,6 +26896,12 @@
         "kind": "missing",
         "field": "course",
         "slot_id": 7,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=lipetsk2027"
+      },
+      "missing:8": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 8,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=lipetsk2027"
       }
     },
@@ -27778,7 +27785,7 @@
         "name": "1 км",
         "date": "2027-05-22",
         "minAge": 6,
-        "price": 1842,
+        "price": 1978,
         "id": 1,
         "legacyKeys": [
           [
@@ -29075,7 +29082,8 @@
           "source": "new-race-328",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=StavropolskiypolumarafonKAVKAZRUNZABEGRF2027",
           "code": "1kmSPM"
-        }
+        },
+        "price": 2300
       }
     ],
     "state": "open",
@@ -29134,6 +29142,12 @@
         "kind": "missing",
         "field": "course",
         "slot_id": 5,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=StavropolskiypolumarafonKAVKAZRUNZABEGRF2027"
+      },
+      "missing:6": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 6,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=StavropolskiypolumarafonKAVKAZRUNZABEGRF2027"
       }
     },
@@ -29439,6 +29453,12 @@
         "kind": "missing",
         "field": "course",
         "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NewYear2027"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NewYear2027"
       }
     }
