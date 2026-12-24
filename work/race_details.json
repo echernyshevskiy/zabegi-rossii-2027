@@ -8648,14 +8648,16 @@
     },
     "slots": [
       {
-        "km": 5,
+        "km": 6,
         "id": 1,
         "legacyKeys": [
           [
             5,
             ""
           ]
-        ]
+        ],
+        "ascent": 175,
+        "ascentSource": "https://toplist.run/race/fury-trail-2027-2026"
       },
       {
         "km": 12,
@@ -8691,12 +8693,6 @@
       "url": "https://toplist.run/race/fury-trail-2027-2026"
     },
     "autopilotNotes": {
-      "missing:1": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 1,
-        "url": "https://toplist.run/race/fury-trail-2027-2026"
-      },
       "date_range:event": {
         "kind": "aggregator",
         "field": "date_range",
@@ -11551,38 +11547,7 @@
       "state": "open",
       "url": "https://iron-star.com/event/rosa-run-2027"
     },
-    "autopilotNotes": {
-      "missing:1": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 1,
-        "url": "https://iron-star.com/event/rosa-run-2027"
-      },
-      "missing:2": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 2,
-        "url": "https://iron-star.com/event/rosa-run-2027"
-      },
-      "missing:3": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 3,
-        "url": "https://iron-star.com/event/rosa-run-2027"
-      },
-      "missing:4": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 4,
-        "url": "https://iron-star.com/event/rosa-run-2027"
-      },
-      "missing:5": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 5,
-        "url": "https://iron-star.com/event/rosa-run-2027"
-      }
-    }
+    "autopilotNotes": {}
   },
   "MANSTAR Воронеж": {
     "description": "Мужской шоссейный забег проходит по набережной в центре Воронежа. Это отдельный беговой старт фестиваля IRONSTAR, в программу которого входят и соревнования по триатлону.",
@@ -24898,18 +24863,6 @@
         "field": "course",
         "slot_id": 1,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=56ylegkoatleticheskiyprobegPulkovoPushkin"
-      },
-      "missing:2": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 2,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=56ylegkoatleticheskiyprobegPulkovoPushkin"
-      },
-      "missing:3": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 3,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=56ylegkoatleticheskiyprobegPulkovoPushkin"
       }
     }
   },
@@ -25158,22 +25111,10 @@
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BSTUltraTreyl2027"
       },
-      "missing:4": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 4,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BSTUltraTreyl2027"
-      },
       "missing:5": {
         "kind": "missing",
         "field": "course",
         "slot_id": 5,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BSTUltraTreyl2027"
-      },
-      "missing:6": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 6,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BSTUltraTreyl2027"
       }
     }
@@ -29221,14 +29162,7 @@
       "state": "open",
       "url": "https://racetime.online/orgevent33/zabegrf2027"
     },
-    "autopilotNotes": {
-      "missing:3": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 3,
-        "url": "https://racetime.online/orgevent33/zabegrf2027"
-      }
-    }
+    "autopilotNotes": {}
   },
   "ЗаБег.РФ · Воронеж": {
     "description": "Воронежская трасса — круг около 10 км от Петровской набережной и Адмиралтейской площади, где расположен стартовый городок, до Северного моста и обратно. Полумарафон бегут в два круга. Среди дистанций есть и северная ходьба на 4 км.",
@@ -29623,7 +29557,8 @@
           "source": "new-race-333",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
           "code": "3km"
-        }
+        },
+        "price": 1990
       }
     ],
     "state": "open",
@@ -29696,6 +29631,12 @@
         "slot_id": null,
         "url": "https://reg.russiarunning.com/file/cb035d96-4cb5-415f-9b6d-0223f2aff5ee/HARD__RUN__2027.pdf/download",
         "observed": "724d24167ddc63b569f03dbcc360d75c7a8ea7177001dd9f486db9d0965fa970"
+      },
+      "missing:7": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 7,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027"
       }
     }
   },
