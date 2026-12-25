@@ -1306,6 +1306,74 @@
         "work/distance_ids.json": "658d4fe5bb11cf5851c370ac83bbaa943271b976ce6d7f415ede46363f15984e"
       },
       "branch": "pilot/owner-8060622899-22d6b68ce8724e5de0911fc2e55ee95e507c1742e9a097d574432984dde6c7ae"
+    },
+    "94c3cb34b47a8e27eecc9f89bf313b36f1501174209f0d239aa264dc5ea4f16f": {
+      "base_sha": "9c89300254fd768d8ed26e230df27eba81d86337",
+      "policy": "353bea2e6815ba40494e6f45de8c805126c1d7c7e6e6a79c4c3a7d130d3b6522",
+      "comment_id": 8060899455,
+      "comment_body": "отклонить discovery:1d28c120568c10e19b9d",
+      "comment_url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/issues/41#issuecomment-8060899455",
+      "selected": [
+        {
+          "category": "date_conflict",
+          "race_id": 147,
+          "race": "Вышний Волочек Race",
+          "start": "2027-07-31",
+          "field": "date_range",
+          "subject": "event",
+          "current": [
+            "2027-08-01",
+            "2027-08-01"
+          ],
+          "discovery_members": [
+            {
+              "id": "discovery:1d28c120568c10e19b9d",
+              "native_key": "discovery:1d28c120568c10e19b9d",
+              "source": "getrun-index",
+              "name": "Вышний Волочек Race",
+              "place": "Вышний Волочек",
+              "date": "2027-07-31",
+              "url": "https://get.run/races/europe/russia/tverskaya/vyshniy-volochek/vyshny-volochyok-race/",
+              "primary_urls": []
+            }
+          ],
+          "observations": [
+            {
+              "source": "getrun-index",
+              "url": "https://get.run/races/europe/russia/tverskaya/vyshniy-volochek/vyshny-volochyok-race/",
+              "value": "2027-07-31",
+              "rank": 0,
+              "evidence": "Вышний Волочек · 80,47 км · Вышний Волочёк Race",
+              "checked_at": "2026-12-25T08:24:02.342682+00:00"
+            }
+          ],
+          "id": "discovery:1d28c120568c10e19b9d",
+          "status": "pending",
+          "revision": "ab86638ee42a2b3ab607fba01207ce4743d6189a6a61421ede6cadb8162618e5",
+          "first_seen": "2026-12-25T07:41:13.404817+00:00",
+          "last_seen": "2026-12-25T08:24:02.342682+00:00",
+          "proposed": "2027-07-31",
+          "proposal_evidence": {
+            "source": "getrun-index",
+            "url": "https://get.run/races/europe/russia/tverskaya/vyshniy-volochek/vyshny-volochyok-race/",
+            "value": "2027-07-31",
+            "rank": 0,
+            "evidence": "Вышний Волочек · 80,47 км · Вышний Волочёк Race",
+            "checked_at": "2026-12-25T08:24:02.342682+00:00"
+          },
+          "decision_note": "",
+          "decision_url": ""
+        }
+      ],
+      "action": "отклонить",
+      "changes": [],
+      "files": {
+        "pilot/review_decisions.json": "cdf7ee6ead1799440dca39e7b5707db874d2202297a9e887bf4dd1fc0802c134",
+        "work/race_details.json": "76a19f324fce90e6d9743b031a0b091bfeeb662fed6f385f7bb3e798121af613",
+        "work/races.txt": "70a34c5fa8b81552a3204c49aecf1abcc6800f5457262a14a722604deae2fc3e",
+        "work/distance_ids.json": "658d4fe5bb11cf5851c370ac83bbaa943271b976ce6d7f415ede46363f15984e"
+      },
+      "branch": "pilot/owner-8060899455-94c3cb34b47a8e27eecc9f89bf313b36f1501174209f0d239aa264dc5ea4f16f"
     }
   },
   "latest": {
@@ -1324,6 +1392,7 @@
     "10:slot_start:траверс": 7581085830,
     "51:km:course-1": 7581085830,
     "discovery:71a1c003a2b855d85582": 8031655098,
-    "discovery:4523540f1504cd17100c": 8060622899
+    "discovery:4523540f1504cd17100c": 8060622899,
+    "discovery:1d28c120568c10e19b9d": 8060899455
   }
 }
