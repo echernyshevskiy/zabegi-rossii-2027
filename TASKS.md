@@ -30,6 +30,10 @@
 | Открытие регистрации HARD TRAIL: SWAMP, SAND, NIGHT (№54, 60, 63) | Сборщик сам её не заметит: ссылку на регистрацию нужно добавить в карточку. Можно научить его следить за страницами этапов ([#573](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/573)) |
 | Правило «до 30 минут — раннее время» | Не действует, когда расходятся билет и положение (№308, ПСБ 5 км: пришлось поправить вручную). Решить, распространять ли ([#567](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/567)) |
 | Новогодний забег в Краснодаре (№331), возраст | В положении 10 км — с 16 лет, в календаре не указано. Решает владелец ([#568](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/568)) |
+| Лимиты №94 «Ирәмәл Ярыш» и №98 Alol Ultra Trail | Лимиты опубликованы, но сборщик не читает такие файлы с Яндекс Диска и Google Диска. Нужна его доработка, владелец пока отложил. У №98 на 10,9, 21 и 30 км положение и сайт расходятся. [Отчёт](reviews/trail-limits-2026-12-25.md) ([#602](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/602)) |
+| №230 «Хоббитский полумарафон», набор высоты | Найдено 603 и 298 м. Сначала профиль, потом данные — двумя PR ([#601](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/601)) |
+| Ссылки на положения №4 и №23 | Отстали от площадки ([#594](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/594)) |
+| Вход из встроенного браузера Telegram | Владелец решил пока не делать |
 
 ## Ждём
 
@@ -40,8 +44,9 @@
 | Январские старты | Длины дистанций и цена №140, цены №114 и №172, время №275, цены и окончательное время №290: организаторы ещё не опубликовали ([#508](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/508)) |
 | Старты Golden Ultra (сайт goldenultra.ru) | Сигналы #517–#530 закрылись в ночь на 24.12, но утром сайт снова не ответил серверам GitHub. Если сбои продолжатся — разобраться |
 | Время старта: города ЗаБег.РФ, Завидово (№162, №163), IRONLADY Нижний Новгород (№161) | ЗаБег.РФ откроет время не позднее чем за 10 дней до 22 мая, IRONSTAR — после обновления программ. [Отчёт](reviews/start-times-2026-12-22.md) |
-| №66 Winter Altai, время 42 и 21 км | У организатора два времени: 09:00 в положении, 10:00 на странице «Расписание». Нужен ответ или правка организатора; владелец решил пока оставить без времени ([#576](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/576)) |
 | Расписание HARD TRAIL SWAMP и SAND (№54, 60) | Страниц этапов ещё нет, цены и дистанции взяты из положений ([#575](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/575)) |
+| №92 Aurora Trail, лимиты | Записаны в реестр, но 25.12 сайт организатора отказал сборщику. Появятся сами, когда сайт ответит ([#595](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/595)) |
+| №19 и №7, девять лимитов | Ближайший прогон сборщика после слияния [#602](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/602). №19, 16,8 км: в положении 7 ч 40 мин, на странице 7,5 ч — нужен ответ организатора |
 | №98 Alol Ultra Trail, «Ночной 20К» | На странице 20 км, в календаре 21 км. Нужен ответ организатора ([#515](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/515)) |
 | №134 «Золотая верста», 3 км | В программе 3 июля, в билете 4 июля. Нужен ответ организатора или новое положение |
 | №179 «Южный слон», время | На площадке 05:00 у 9 км, 3 км и детского трейла: похоже на заглушку, на сайте не показывается. Нужна программа организатора |
@@ -56,6 +61,13 @@
 
 | Дата | Что сделано | Кто | PR |
 |---|---|---|---|
+| 25.12 | Набор высоты: две партии, 50 значений. Массовый обход прекращён: возвращаться, когда выходят новые положения и страницы дистанций | Claude | [#593](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/593), [#601](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/601) |
+| 25.12 | Лимит времени: из положений и из программ на карточках RussiaRunning. Сборщик читает программы сам; если программа спорит с известным лимитом, ничего не берёт | Claude | [#593](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/593), [#595](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/595), [#597](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/597), [#598](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/598), [#601](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/601), [#603](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/603) |
+| 25.12 | Рождественский полумарафон в Омске (№3): новое положение, старты 13:00, 13:15 и 13:25, лимит полумарафона 3 часа | Claude | [#594](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/594), [#596](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/596) |
+| 25.12 | Справка в сводке дня, если у старта ближайших 30 дней заменили положение | Claude | [#599](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/599) |
+| 25.12 | Новогодний забег в Краснодаре (№331): сверена новая редакция положения, уточнено место | Claude | [#600](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/600) |
+| 25.12 | Даты Казанского марафона, «Вышний Волочёк Race» и Московского полумарафона (17–18 апреля) остаются как есть | Владелец | [#591](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/591), [#592](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/592), [#604](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/604) |
+| 24.12 | Winter Altai (№66), 42 и 21 км: 10:00 по странице «Расписание» организатора, решение владельца | Claude | [#578](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/578) |
 | 24.12 | Серия HARD TRAIL (№20, 30, 54, 60, 63): дистанции, цены и сроки заявок; время у MUD, ROCK и NIGHT — из предварительного расписания, владелец согласился | Claude | [#573](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/573), [#575](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/575) |
 | 24.12 | Новогодний забег в Краснодаре (№331): добавлен забег 2,027 км в 11:00, 10 км — в 11:30 вместо 09:00, лимит 2 часа. Время из предварительной программы, владелец согласился. Северную ходьбу не добавляли | Claude | [#568](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/568), [#569](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/569) |
 | 24.12 | ЗаБег.РФ в Липецке (№308): время трёх детских стартов и ПСБ 5 км — по положению | Claude | [#567](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/567), [#570](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/570) |
