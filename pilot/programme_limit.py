@@ -149,6 +149,15 @@ def bound_codes(result, race):
     return codes
 
 
+def known_limits(race):
+    """Уже известные лимиты: [(номер дистанции, минуты, из положения ли)] — календарь и сверенное положение."""
+    from pilot.check_sources import reviewed_regulations
+    known = [(s.get('id'), s['limit'], False) for s in race.get('slots', []) if s.get('limit') is not None]
+    document = reviewed_regulations().get(str(race.get('id')), {})
+    return known + [(f.get('slot_id'), f['value'], True) for f in document.get('facts', [])
+                    if f['field'] == 'time_limit_min']
+
+
 def fields(data, result, race):
     """Наблюдения `time_limit_min` по дистанциям, которые площадка связала с постоянным номером."""
     codes = bound_codes(result, race)
@@ -162,6 +171,13 @@ def fields(data, result, race):
         return []
     platform = {r.get('code'): str(r.get('raceDate'))[11:16] for r in payload.get('races') or () if isinstance(r, dict)}
     values = read(BeautifulSoup(html, 'html.parser').encode(), race)
+    # Программа, спорящая с известным лимитом хотя бы одной дистанции, не точна и для остальных. Читаем из неё
+    # только спорную пустую дистанцию из положения: автоматика её не подставит и спросит.
+    disputed = [(sid, regulation) for sid, value, regulation in known_limits(race)
+                if sid in values and values[sid][0] != value]
+    if disputed:
+        asked = {sid for sid, regulation in disputed if regulation}
+        waiting = [s for s in waiting if s['id'] in asked]
     found = []
     for slot in waiting:
         if slot['id'] not in values:

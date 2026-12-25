@@ -182,10 +182,27 @@ class WholeRoad(unittest.TestCase):
         result = p.classify(changes, day=DAY, auto_apply='on')
         self.assertIn((1, 135), [(c['slot_id'], c['new']) for c in result['automatic'] if c['field'] == 'time_limit_min'])
 
-    def test_recorded_limit_and_disagreeing_start_are_left_alone(self):
-        filled = race(limit=90)
+    def test_recorded_limit_that_matches_does_not_stop_the_others(self):
+        filled = race(limit=135)
         filled.pop('regulation_url')
         self.assertEqual({2: 135}, self.limits(self.observe(baseline=filled)))
+
+    def test_recorded_limit_that_disagrees_silences_the_whole_programme(self):
+        filled = race(limit=180)
+        filled.pop('regulation_url')
+        result = self.observe(baseline=filled)
+        self.assertEqual({}, self.limits(result))
+        state, _ = update_queue(self.report(result), {NAME: filled}, {}, {})
+        self.assertFalse([k for k in state['entries'] if 'time_limit_min' in k])
+
+    def test_reviewed_regulation_that_disagrees_keeps_only_the_disputed_distance(self):
+        fact = dict(field='time_limit_min', value=180, slot_id=1)
+        with patch.dict(SOURCE_REGISTRY['regulations'], {str(RID): dict(DOCUMENT, facts=[fact])}):
+            self.assertEqual({1: 135}, self.limits(self.observe()))
+        with patch.dict(SOURCE_REGISTRY['regulations'], {str(RID): dict(DOCUMENT, facts=[dict(fact, value=135)])}):
+            self.assertEqual({1: 135, 2: 135}, self.limits(self.observe()))
+
+    def test_disagreeing_start_is_left_alone(self):
         later = race()
         later.pop('regulation_url')
         later['slots'][0]['time'] = '10:30'
