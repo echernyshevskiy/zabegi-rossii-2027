@@ -47,8 +47,8 @@ class OrganizerSiteRegulation(TestCase):
 
     def test_toplist_stays_second_rank_and_other_races_are_not_affected(self):
         self.assertEqual(source_rank('toplist-66', 'https://toplist.run/race/winter-altai-ultra-trail-2027', self.registry), 2)
-        # Сайт организатора разрешён только поимённо: №66 (22.12), №6 и №92 (решение владельца 25.12.2026).
-        self.assertEqual(sorted(k for k, v in SOURCE_REGISTRY['regulations'].items() if 'organizer_site' in v), ['6', '66', '92'])
+        # Сайт организатора разрешён только поимённо: №66 (22.12), №6, №92, №19 и №7 (решения владельца 25.12.2026).
+        self.assertEqual(sorted(k for k, v in SOURCE_REGISTRY['regulations'].items() if 'organizer_site' in v), ['19', '6', '66', '7', '92'])
         no_flag = deepcopy(self.registry)
         del no_flag['regulations']['66']['organizer_site']
         self.assertEqual(self.starts(registry=no_flag), {})
