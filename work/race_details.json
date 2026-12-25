@@ -63,7 +63,7 @@
         "km": 3,
         "price": 1500,
         "date": "2027-01-07",
-        "time": "13:10",
+        "time": "13:00",
         "id": 1,
         "legacyKeys": [
           [
@@ -76,7 +76,7 @@
         "km": 10,
         "price": 2800,
         "date": "2027-01-07",
-        "time": "13:00",
+        "time": "13:25",
         "id": 2,
         "legacyKeys": [
           [
@@ -89,19 +89,28 @@
         "km": 21.1,
         "price": 3200,
         "date": "2027-01-07",
-        "time": "13:00",
+        "time": "13:15",
         "id": 3,
         "legacyKeys": [
           [
             21.1,
             ""
           ]
-        ]
+        ],
+        "limit": 180
       }
     ],
     "bib": "Комиссия по допуску работает 6 января с 10:00 до 20:00.",
     "regulationUrl": "https://reg.russiarunning.com/file/aa58e4e4-a13a-4ad7-a8b4-c7f6b84bfb9f/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD-2027.pdf/download",
-    "autopilotNotes": {},
+    "autopilotNotes": {
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://reg.russiarunning.com/file/aa58e4e4-a13a-4ad7-a8b4-c7f6b84bfb9f/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD-2027.pdf/download",
+        "observed": "724d24167ddc63b569f03dbcc360d75c7a8ea7177001dd9f486db9d0965fa970"
+      }
+    },
     "deadline": "2026-12-27",
     "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ICE2027"
   },
@@ -978,7 +987,8 @@
             ""
           ]
         ],
-        "ascent": 750
+        "ascent": 750,
+        "limit": 300
       },
       {
         "km": 19,
@@ -992,7 +1002,8 @@
             ""
           ]
         ],
-        "ascent": 1200
+        "ascent": 1200,
+        "limit": 480
       },
       {
         "km": 30.5,
@@ -1006,7 +1017,8 @@
             ""
           ]
         ],
-        "ascent": 2300
+        "ascent": 2300,
+        "limit": 660
       },
       {
         "km": 52,
@@ -6013,7 +6025,8 @@
           ]
         ],
         "date": "2027-05-01",
-        "price": 1400
+        "price": 1400,
+        "limit": 30
       },
       {
         "km": 5,
@@ -6025,7 +6038,8 @@
           ]
         ],
         "date": "2027-05-01",
-        "price": 2200
+        "price": 2200,
+        "limit": 45
       },
       {
         "km": 10,
@@ -6037,7 +6051,8 @@
           ]
         ],
         "date": "2027-05-01",
-        "price": 2500
+        "price": 2500,
+        "limit": 90
       },
       {
         "km": 21.1,
@@ -6049,7 +6064,8 @@
           ]
         ],
         "date": "2027-05-01",
-        "price": 2900
+        "price": 2900,
+        "limit": 180
       }
     ],
     "state": "open",
@@ -6146,7 +6162,8 @@
           ]
         ],
         "date": "2027-05-30",
-        "price": 1500
+        "price": 1500,
+        "limit": 30
       },
       {
         "km": 5,
@@ -6158,7 +6175,8 @@
           ]
         ],
         "date": "2027-05-30",
-        "price": 2300
+        "price": 2300,
+        "limit": 45
       },
       {
         "km": 10,
@@ -6170,7 +6188,8 @@
           ]
         ],
         "date": "2027-05-30",
-        "price": 2900
+        "price": 2900,
+        "limit": 90
       },
       {
         "km": 21.1,
@@ -6182,7 +6201,8 @@
           ]
         ],
         "date": "2027-05-30",
-        "price": 3200
+        "price": 3200,
+        "limit": 180
       },
       {
         "km": 42.2,
@@ -6194,7 +6214,8 @@
           ]
         ],
         "date": "2027-05-30",
-        "price": 3600
+        "price": 3600,
+        "limit": 300
       }
     ],
     "state": "open",
@@ -6223,7 +6244,8 @@
           ]
         ],
         "date": "2027-06-12",
-        "price": 1500
+        "price": 1500,
+        "limit": 30
       },
       {
         "km": 5,
@@ -6235,7 +6257,8 @@
           ]
         ],
         "date": "2027-06-12",
-        "price": 2300
+        "price": 2300,
+        "limit": 45
       },
       {
         "km": 10,
@@ -6247,7 +6270,8 @@
           ]
         ],
         "date": "2027-06-12",
-        "price": 2900
+        "price": 2900,
+        "limit": 90
       },
       {
         "km": 21.1,
@@ -6259,7 +6283,8 @@
           ]
         ],
         "date": "2027-06-12",
-        "price": 3200
+        "price": 3200,
+        "limit": 180
       }
     ],
     "state": "open",
@@ -6532,7 +6557,8 @@
             ""
           ]
         ],
-        "price": 1600
+        "price": 1600,
+        "limit": 30
       },
       {
         "km": 5,
@@ -6543,7 +6569,8 @@
             ""
           ]
         ],
-        "price": 2100
+        "price": 2100,
+        "limit": 45
       },
       {
         "km": 10,
@@ -6554,7 +6581,8 @@
             ""
           ]
         ],
-        "price": 2600
+        "price": 2600,
+        "limit": 90
       },
       {
         "km": 21.1,
@@ -6565,7 +6593,8 @@
             ""
           ]
         ],
-        "price": 3000
+        "price": 3000,
+        "limit": 180
       }
     ],
     "state": "open",
@@ -6573,6 +6602,15 @@
       "on": "2026-12-13",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Yaroslavl_27"
+    },
+    "autopilotNotes": {
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://reg.russiarunning.com/file/0d8d9de8-c3d3-4662-98f8-0766c2a04712/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%AF%D1%80%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D0%BB%D1%8C%20%D0%91%D0%97%D0%9A%202027.pdf/download",
+        "observed": "724d24167ddc63b569f03dbcc360d75c7a8ea7177001dd9f486db9d0965fa970"
+      }
     }
   },
   "Ночной забег PushkinRun": {
@@ -7127,7 +7165,8 @@
         ],
         "time": "10:55",
         "price": 6900,
-        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=1859fb4a-1a46-46af-be53-80c24a959f10"
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=1859fb4a-1a46-46af-be53-80c24a959f10",
+        "limit": 120
       },
       {
         "km": 10,
@@ -7140,7 +7179,8 @@
         ],
         "time": "10:45",
         "price": 6900,
-        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=1859fb4a-1a46-46af-be53-80c24a959f10"
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=1859fb4a-1a46-46af-be53-80c24a959f10",
+        "limit": 180
       },
       {
         "km": 15,
@@ -7154,7 +7194,8 @@
         "price": 7900,
         "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=1859fb4a-1a46-46af-be53-80c24a959f10",
         "date": "2027-02-13",
-        "time": "10:32"
+        "time": "10:32",
+        "limit": 210
       },
       {
         "km": 21.1,
@@ -7167,7 +7208,8 @@
         ],
         "time": "10:30",
         "price": 7900,
-        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=1859fb4a-1a46-46af-be53-80c24a959f10"
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=1859fb4a-1a46-46af-be53-80c24a959f10",
+        "limit": 240
       },
       {
         "km": 1,
@@ -7213,7 +7255,16 @@
     },
     "deadline": "2027-02-12",
     "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ICERUN27",
-    "deadlineTime": "19:00"
+    "deadlineTime": "19:00",
+    "autopilotNotes": {
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://reg.russiarunning.com/file/b5b9a839-8131-4c07-a4e7-408f3b447a2e/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%9B%D0%B5%D0%B4%D0%BE%D0%B2%D1%8B%D0%B8%CC%86_%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD_2027_%D1%81%D0%BA_%D0%B4%D0%BB%D1%8F_%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2_2610-2.pdf/download",
+        "observed": "724d24167ddc63b569f03dbcc360d75c7a8ea7177001dd9f486db9d0965fa970"
+      }
+    }
   },
   "Aurora Trail": {
     "description": "Зимний трейл проходит по сопкам над Белым морем. Линейный маршрут ведёт из Лувеньги в Кандалакшу: участники бегут по морскому льду, затем поднимаются на заснеженные сопки. Есть и более пологий маршрут по тропе здоровья.",
@@ -8654,7 +8705,8 @@
           ]
         ],
         "price": 6200,
-        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=24b89a7b-d837-4121-838b-dd7ed853f70b"
+        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=24b89a7b-d837-4121-838b-dd7ed853f70b",
+        "limit": 150
       },
       {
         "km": 21,
@@ -12048,7 +12100,7 @@
             "5 км"
           ]
         ],
-        "price": 2500,
+        "price": 3100,
         "date": "2027-06-05",
         "time": "18:00"
       }
@@ -26377,7 +26429,7 @@
         "name": "21.1 км",
         "date": "2027-05-22",
         "minAge": 18,
-        "price": 3671,
+        "price": 3938,
         "id": 3,
         "legacyKeys": [
           [
@@ -27452,7 +27504,7 @@
           "code": "run21"
         },
         "label": "21 км",
-        "price": 2200,
+        "price": 2400,
         "time": "09:00"
       }
     ],
@@ -27664,7 +27716,7 @@
         "name": "21.1 км",
         "date": "2027-05-22",
         "minAge": 18,
-        "price": 3570,
+        "price": 3850,
         "id": 3,
         "legacyKeys": [
           [
@@ -27752,7 +27804,7 @@
         "name": "10 км",
         "date": "2027-05-22",
         "minAge": 18,
-        "price": 2504,
+        "price": 2696,
         "id": 2,
         "legacyKeys": [
           [
@@ -28180,7 +28232,7 @@
         "name": "10 км",
         "date": "2027-05-22",
         "minAge": 18,
-        "price": 2706,
+        "price": 2914,
         "id": 2,
         "legacyKeys": [
           [
@@ -28394,7 +28446,7 @@
         "name": "10 км",
         "date": "2027-05-22",
         "minAge": 18,
-        "price": 2888,
+        "price": 3080,
         "id": 2,
         "legacyKeys": [
           [
@@ -28433,7 +28485,7 @@
         "name": "ПСБ 5 км",
         "date": "2027-05-22",
         "minAge": 16,
-        "price": 2228,
+        "price": 2384,
         "id": 4,
         "legacyKeys": [
           [
@@ -28520,7 +28572,7 @@
         "name": "21.1 км",
         "date": "2027-05-22",
         "minAge": 18,
-        "price": 4333,
+        "price": 4628,
         "id": 3,
         "legacyKeys": [
           [
@@ -28715,7 +28767,7 @@
         "name": "10 км",
         "date": "2027-05-22",
         "minAge": 18,
-        "price": 2774,
+        "price": 2972,
         "id": 2,
         "legacyKeys": [
           [
@@ -28734,7 +28786,7 @@
         "name": "21.1 км",
         "date": "2027-05-22",
         "minAge": 18,
-        "price": 3404,
+        "price": 3671,
         "id": 3,
         "legacyKeys": [
           [
@@ -28841,7 +28893,7 @@
         "name": "21.1 км",
         "date": "2027-05-22",
         "minAge": 18,
-        "price": 4070,
+        "price": 4328,
         "id": 3,
         "legacyKeys": [
           [
@@ -28861,7 +28913,7 @@
         "name": "ПСБ 5 км",
         "date": "2027-05-22",
         "minAge": 16,
-        "price": 2384,
+        "price": 2540,
         "id": 4,
         "legacyKeys": [
           [
@@ -29269,7 +29321,7 @@
         "name": "21.1 км",
         "date": "2027-05-22",
         "minAge": 18,
-        "price": 3671,
+        "price": 3938,
         "id": 3,
         "legacyKeys": [
           [
@@ -30450,5 +30502,93 @@
     "description": "Осенний старт серии grom на западе Москвы, продолжение весеннего семейного праздника бега. Здесь есть забеги для детей и взрослых, отдельный женский старт и эстафета для команд из трёх человек.",
     "descriptionSource": "https://grom.place/competitions/osennij-grom-2027",
     "regulationUrl": "https://grom.place/pravila-uchastiya"
+  },
+  "ЗаБег.РФ · Череповец": {
+    "slots": [
+      {
+        "km": 10,
+        "name": "10км",
+        "date": "2027-05-22",
+        "time": "11:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            10,
+            "10км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-337",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZaBeGRF22052027",
+          "code": "0f83f3be-cee3-46e2-b513-b32096ad5eb2"
+        },
+        "label": "10 км"
+      },
+      {
+        "km": 21.1,
+        "name": "21,1км",
+        "date": "2027-05-22",
+        "time": "11:30",
+        "id": 2,
+        "legacyKeys": [
+          [
+            21.1,
+            "21,1км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-337",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZaBeGRF22052027",
+          "code": "49134275-3d8f-49e9-92a6-4a64b7039316"
+        },
+        "label": "21,1 км"
+      },
+      {
+        "km": 5,
+        "name": "ПСБ 5км",
+        "date": "2027-05-22",
+        "time": "10:30",
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "ПСБ 5км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-337",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZaBeGRF22052027",
+          "code": "run5"
+        },
+        "label": "ПСБ 5 км"
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/ZaBeGRF22052027",
+    "addedOn": "2026-12-25",
+    "newUntil": "2027-01-08",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "ZaBeGRF22052027",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZaBeGRF22052027",
+        "series": "zabeg",
+        "name": "ЗаБег.РФ · Череповец",
+        "place": "Череповец",
+        "direct": true,
+        "date": "2027-05-22"
+      },
+      "card_digest": "a0d73c70a516dd4e48cde63928d519891daec43355ffd6a0c63ade200cc8def9",
+      "rules_digest": "262d789743efea763d9ad2366148130bab8f9d9a9b6e11d633ad88c03f1ea316",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/cd380ade-f0ad-4177-8e60-e7c5431e96ae/POLOZhENIE_proekt_ZABEGRF_2027.docx/download",
+    "registrationCheck": {
+      "on": "2026-12-25",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZaBeGRF22052027"
+    }
   }
 }
