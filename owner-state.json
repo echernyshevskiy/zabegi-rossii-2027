@@ -1238,6 +1238,74 @@
       "merged_at": "2026-12-24T11:49:40Z",
       "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/571",
       "merged_automatically": true
+    },
+    "22d6b68ce8724e5de0911fc2e55ee95e507c1742e9a097d574432984dde6c7ae": {
+      "base_sha": "902b744d203f57ffc8bef604e24096bd0ce1f542",
+      "policy": "353bea2e6815ba40494e6f45de8c805126c1d7c7e6e6a79c4c3a7d130d3b6522",
+      "comment_id": 8060622899,
+      "comment_body": "отклонить discovery:4523540f1504cd17100c",
+      "comment_url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/issues/41#issuecomment-8060622899",
+      "selected": [
+        {
+          "category": "date_conflict",
+          "race_id": 17,
+          "race": "Казанский марафон",
+          "start": "2027-04-30",
+          "field": "date_range",
+          "subject": "event",
+          "current": [
+            "2027-05-01",
+            "2027-05-03"
+          ],
+          "discovery_members": [
+            {
+              "id": "discovery:4523540f1504cd17100c",
+              "native_key": "discovery:4523540f1504cd17100c",
+              "source": "getrun-index",
+              "name": "Казанский марафон",
+              "place": "Казань",
+              "date": "2027-04-30",
+              "url": "https://get.run/races/europe/russia/tatarstan/kazan/kazanskiy-marafon/",
+              "primary_urls": []
+            }
+          ],
+          "observations": [
+            {
+              "source": "getrun-index",
+              "url": "https://get.run/races/europe/russia/tatarstan/kazan/kazanskiy-marafon/",
+              "value": "2027-04-30",
+              "rank": 0,
+              "evidence": "Казань · 3,2 км, 40 м, 300 м, 600 м, 10 км, 21,1 км · СберПрайм Казанский марафон",
+              "checked_at": "2026-12-25T08:10:45.287007+00:00"
+            }
+          ],
+          "id": "discovery:4523540f1504cd17100c",
+          "status": "pending",
+          "revision": "19732d1b5633e8ca97debe1a3953f2e043e395b49706be1b6f4acfabd038a803",
+          "first_seen": "2026-12-08T15:27:23.189666+00:00",
+          "last_seen": "2026-12-25T08:10:45.287007+00:00",
+          "proposed": "2027-04-30",
+          "proposal_evidence": {
+            "source": "getrun-index",
+            "url": "https://get.run/races/europe/russia/tatarstan/kazan/kazanskiy-marafon/",
+            "value": "2027-04-30",
+            "rank": 0,
+            "evidence": "Казань · 3,2 км, 40 м, 300 м, 600 м, 10 км, 21,1 км · СберПрайм Казанский марафон",
+            "checked_at": "2026-12-25T08:10:45.287007+00:00"
+          },
+          "decision_note": "",
+          "decision_url": ""
+        }
+      ],
+      "action": "отклонить",
+      "changes": [],
+      "files": {
+        "pilot/review_decisions.json": "38a5e45f3edaaefb11e41b7ab4624569d7652e4bf08625d6792d786809c4d035",
+        "work/race_details.json": "76a19f324fce90e6d9743b031a0b091bfeeb662fed6f385f7bb3e798121af613",
+        "work/races.txt": "70a34c5fa8b81552a3204c49aecf1abcc6800f5457262a14a722604deae2fc3e",
+        "work/distance_ids.json": "658d4fe5bb11cf5851c370ac83bbaa943271b976ce6d7f415ede46363f15984e"
+      },
+      "branch": "pilot/owner-8060622899-22d6b68ce8724e5de0911fc2e55ee95e507c1742e9a097d574432984dde6c7ae"
     }
   },
   "latest": {
@@ -1255,6 +1323,7 @@
     "10:slot_start:тау": 7581085830,
     "10:slot_start:траверс": 7581085830,
     "51:km:course-1": 7581085830,
-    "discovery:71a1c003a2b855d85582": 8031655098
+    "discovery:71a1c003a2b855d85582": 8031655098,
+    "discovery:4523540f1504cd17100c": 8060622899
   }
 }
