@@ -1927,6 +1927,294 @@
     "пятигорска": "пятигорск"
   },
   "regulations": {
+    "11": {
+      "url": "https://wildtrail.ru/dwt/statement",
+      "sha256": "34c21b536c6e9fedb50168ec037063dfd25134b6d5a17b03616aef16d301fc84",
+      "media_type": "text/html",
+      "reviewed_on": "2026-12-25",
+      "dates": [
+        "2027-04-09",
+        "2027-04-11"
+      ],
+      "facts": [
+        {
+          "field": "time_limit_min",
+          "slot": "2",
+          "slot_id": 2,
+          "km": 12.5,
+          "date": "2027-04-11",
+          "value": 300,
+          "evidence": "Сверено по положению 2027 года: раздел 12 «Временные лимиты»: GUNIB 12 — 5 часов"
+        },
+        {
+          "field": "time_limit_min",
+          "slot": "3",
+          "slot_id": 3,
+          "km": 19,
+          "date": "2027-04-11",
+          "value": 480,
+          "evidence": "Сверено по положению 2027 года: раздел 12 «Временные лимиты»: MAYAK 19 — 8 часов"
+        },
+        {
+          "field": "time_limit_min",
+          "slot": "4",
+          "slot_id": 4,
+          "km": 30.5,
+          "date": "2027-04-11",
+          "value": 660,
+          "evidence": "Сверено по положению 2027 года: раздел 12 «Временные лимиты»: KARADAKH 30 — 11 часов"
+        }
+      ]
+    },
+    "57": {
+      "url": "https://reg.russiarunning.com/file/0d8d9de8-c3d3-4662-98f8-0766c2a04712/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%AF%D1%80%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D0%BB%D1%8C%20%D0%91%D0%97%D0%9A%202027.pdf/download",
+      "sha256": "ba7f73c442195ffc7845fc859379aadb54e907ead25f7f03ebb4b9a21faeaa59",
+      "media_type": "application/pdf",
+      "reviewed_on": "2026-12-25",
+      "dates": [
+        "2027-09-05",
+        "2027-09-05"
+      ],
+      "facts": [
+        {
+          "field": "time_limit_min",
+          "slot": "1",
+          "slot_id": 1,
+          "km": 3,
+          "date": "2027-09-05",
+          "value": 30,
+          "evidence": "Сверено по положению 2027 года: раздел 4, таблица дистанций: 3 км — 30 минут"
+        },
+        {
+          "field": "time_limit_min",
+          "slot": "2",
+          "slot_id": 2,
+          "km": 5,
+          "date": "2027-09-05",
+          "value": 45,
+          "evidence": "Сверено по положению 2027 года: раздел 4, таблица дистанций: 5 км — 45 минут"
+        },
+        {
+          "field": "time_limit_min",
+          "slot": "3",
+          "slot_id": 3,
+          "km": 10,
+          "date": "2027-09-05",
+          "value": 90,
+          "evidence": "Сверено по положению 2027 года: раздел 4, таблица дистанций: 10 км — 90 минут"
+        },
+        {
+          "field": "time_limit_min",
+          "slot": "4",
+          "slot_id": 4,
+          "km": 21.1,
+          "date": "2027-09-05",
+          "value": 180,
+          "evidence": "Сверено по положению 2027 года: раздел 4, таблица дистанций: 21,1 км — 180 минут"
+        }
+      ]
+    },
+    "32": {
+      "url": "https://reg.russiarunning.com/file/c37ab8b3-0a13-4ba1-b6ed-8e3ce847ee33/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%9A%D0%BE%D1%81%D1%82%D1%80%D0%BE%D0%BC%D0%B0%20%D0%91%D0%97%D0%9A%202027.pdf/download",
+      "sha256": "2efe0854b7183ff9164d2aec51865cb468059dcb8397a0ae8e10bc25fdf035d1",
+      "media_type": "application/pdf",
+      "reviewed_on": "2026-12-25",
+      "dates": [
+        "2027-06-12",
+        "2027-06-12"
+      ],
+      "facts": [
+        {
+          "field": "time_limit_min",
+          "slot": "1",
+          "slot_id": 1,
+          "km": 3,
+          "date": "2027-06-12",
+          "value": 30,
+          "evidence": "Сверено по положению 2027 года: раздел 4, таблица дистанций: 3 км — 30 минут"
+        },
+        {
+          "field": "time_limit_min",
+          "slot": "2",
+          "slot_id": 2,
+          "km": 5,
+          "date": "2027-06-12",
+          "value": 45,
+          "evidence": "Сверено по положению 2027 года: раздел 4, таблица дистанций: 5 км — 45 минут"
+        },
+        {
+          "field": "time_limit_min",
+          "slot": "3",
+          "slot_id": 3,
+          "km": 10,
+          "date": "2027-06-12",
+          "value": 90,
+          "evidence": "Сверено по положению 2027 года: раздел 4, таблица дистанций: 10 км — 90 минут"
+        },
+        {
+          "field": "time_limit_min",
+          "slot": "4",
+          "slot_id": 4,
+          "km": 21.1,
+          "date": "2027-06-12",
+          "value": 180,
+          "evidence": "Сверено по положению 2027 года: раздел 4, таблица дистанций: 21,1 км — 180 минут"
+        }
+      ]
+    },
+    "29": {
+      "url": "https://reg.russiarunning.com/file/a83f8a32-a451-4901-94d8-0152b68af72b/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%9F%D0%B5%D1%80%D0%B5%D1%81%D0%BB%D0%B0%D0%B2%D0%BB%D1%8C-%D0%97%D0%B0%D0%BB%D0%B5%D1%81%D1%81%D0%BA%D0%B8%D0%B9%20%D0%91%D0%97%D0%9A%202027.pdf/download",
+      "sha256": "9e41621bf82c095962b0d3adeeebaa50c57021cf9d42080e8a8cd30d45b87bee",
+      "media_type": "application/pdf",
+      "reviewed_on": "2026-12-25",
+      "dates": [
+        "2027-05-30",
+        "2027-05-30"
+      ],
+      "facts": [
+        {
+          "field": "time_limit_min",
+          "slot": "1",
+          "slot_id": 1,
+          "km": 3,
+          "date": "2027-05-30",
+          "value": 30,
+          "evidence": "Сверено по положению 2027 года: раздел 4, таблица дистанций: 3 км — 30 минут"
+        },
+        {
+          "field": "time_limit_min",
+          "slot": "2",
+          "slot_id": 2,
+          "km": 5,
+          "date": "2027-05-30",
+          "value": 45,
+          "evidence": "Сверено по положению 2027 года: раздел 4, таблица дистанций: 5 км — 45 минут"
+        },
+        {
+          "field": "time_limit_min",
+          "slot": "3",
+          "slot_id": 3,
+          "km": 10,
+          "date": "2027-05-30",
+          "value": 90,
+          "evidence": "Сверено по положению 2027 года: раздел 4, таблица дистанций: 10 км — 90 минут"
+        },
+        {
+          "field": "time_limit_min",
+          "slot": "4",
+          "slot_id": 4,
+          "km": 21.1,
+          "date": "2027-05-30",
+          "value": 180,
+          "evidence": "Сверено по положению 2027 года: раздел 4, таблица дистанций: 21,1 км — 180 минут"
+        },
+        {
+          "field": "time_limit_min",
+          "slot": "5",
+          "slot_id": 5,
+          "km": 42.2,
+          "date": "2027-05-30",
+          "value": 300,
+          "evidence": "Сверено по положению 2027 года: раздел 4, таблица дистанций: 42,2 км — 300 минут"
+        }
+      ]
+    },
+    "18": {
+      "url": "https://reg.russiarunning.com/file/b01ec646-0ff6-4962-b1cf-9e13e0ea8115/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F%20%D0%A2%D1%83%D1%82%D0%B0%D0%B5%D0%B2%20%D0%91%D0%97%D0%9A%202027.pdf/download",
+      "sha256": "e4d93b54e692543edb3240d9d656574d0afa387c276eb0090105c3c7857442ea",
+      "media_type": "application/pdf",
+      "reviewed_on": "2026-12-25",
+      "dates": [
+        "2027-05-01",
+        "2027-05-01"
+      ],
+      "facts": [
+        {
+          "field": "time_limit_min",
+          "slot": "1",
+          "slot_id": 1,
+          "km": 3,
+          "date": "2027-05-01",
+          "value": 30,
+          "evidence": "Сверено по положению 2027 года: раздел 4, таблица дистанций: 3 км — 30 минут"
+        },
+        {
+          "field": "time_limit_min",
+          "slot": "2",
+          "slot_id": 2,
+          "km": 5,
+          "date": "2027-05-01",
+          "value": 45,
+          "evidence": "Сверено по положению 2027 года: раздел 4, таблица дистанций: 5 км — 45 минут"
+        },
+        {
+          "field": "time_limit_min",
+          "slot": "3",
+          "slot_id": 3,
+          "km": 10,
+          "date": "2027-05-01",
+          "value": 90,
+          "evidence": "Сверено по положению 2027 года: раздел 4, таблица дистанций: 10 км — 90 минут"
+        },
+        {
+          "field": "time_limit_min",
+          "slot": "4",
+          "slot_id": 4,
+          "km": 21.1,
+          "date": "2027-05-01",
+          "value": 180,
+          "evidence": "Сверено по положению 2027 года: раздел 4, таблица дистанций: 21,1 км — 180 минут"
+        }
+      ]
+    },
+    "89": {
+      "url": "https://reg.russiarunning.com/file/b5b9a839-8131-4c07-a4e7-408f3b447a2e/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%9B%D0%B5%D0%B4%D0%BE%D0%B2%D1%8B%D0%B8%CC%86_%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD_2027_%D1%81%D0%BA_%D0%B4%D0%BB%D1%8F_%D1%83%D1%87%D0%B0%D1%81%D1%82%D0%BD%D0%B8%D0%BA%D0%BE%D0%B2_2610-2.pdf/download",
+      "sha256": "b4b861a98ebd838626c9e3f7b227efa896cbf1a83b5ad73f5de6a8a4ff57ac7e",
+      "media_type": "application/pdf",
+      "reviewed_on": "2026-12-25",
+      "dates": [
+        "2027-02-13",
+        "2027-02-13"
+      ],
+      "facts": [
+        {
+          "field": "time_limit_min",
+          "slot": "1",
+          "slot_id": 1,
+          "km": 5,
+          "date": "2027-02-13",
+          "value": 120,
+          "evidence": "Сверено по положению 2027 года: раздел 4, стр. 3–4: 5 км — 2 часа"
+        },
+        {
+          "field": "time_limit_min",
+          "slot": "2",
+          "slot_id": 2,
+          "km": 10,
+          "date": "2027-02-13",
+          "value": 180,
+          "evidence": "Сверено по положению 2027 года: раздел 4, стр. 3–4: 10 км — 3 часа"
+        },
+        {
+          "field": "time_limit_min",
+          "slot": "3",
+          "slot_id": 3,
+          "km": 15,
+          "date": "2027-02-13",
+          "value": 210,
+          "evidence": "Сверено по положению 2027 года: раздел 4, стр. 3–4: 15 км — 3,5 часа"
+        },
+        {
+          "field": "time_limit_min",
+          "slot": "4",
+          "slot_id": 4,
+          "km": 21.1,
+          "date": "2027-02-13",
+          "value": 240,
+          "evidence": "Сверено по положению 2027 года: раздел 4, стр. 3–4: 21,1 км — 4 часа"
+        }
+      ]
+    },
     "306": {
       "url": "https://reg.russiarunning.com/file/10ae3710-d4fb-4d8c-a119-7e37325483c2/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A2%D1%8E%D0%BC%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027.pdf/download",
       "sha256": "540701e76ba41f8e162f98a82704f07847bd99aad7440f281e55638931c11663",
@@ -4364,7 +4652,20 @@
             "slot": "21km",
             "km": 21,
             "value": "2027-02-14 10:30"
+          },
+          {
+            "field": "time_limit_min",
+            "slot": "3",
+            "slot_id": 3,
+            "km": 15,
+            "date": "2027-02-13",
+            "value": 150,
+            "evidence": "Сверено по положению 2027 года: разделы II и VII, стр. 2 и 8: старт ночных 15 км в 22:30, трасса закрывается в 01:00 (вычислено)"
           }
+        ],
+        "dates": [
+          "2027-02-13",
+          "2027-02-14"
         ]
       }
     },
