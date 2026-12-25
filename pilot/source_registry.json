@@ -1927,6 +1927,36 @@
     "пятигорска": "пятигорск"
   },
   "regulations": {
+    "13": {
+      "url": "https://cdn.runc.run/uploads/page_section_card_files/17122026_MHM2027_Regulations.pdf",
+      "sha256": "6d6e96c547ace84d24efa41cfc2eb645286ac44d55ec3c058f55b913ee4cbf43",
+      "media_type": "application/pdf",
+      "reviewed_on": "2026-12-25",
+      "dates": [
+        "2027-04-17",
+        "2027-04-18"
+      ],
+      "facts": [
+        {
+          "field": "time_limit_min",
+          "slot": "1",
+          "slot_id": 1,
+          "km": 5,
+          "date": "2027-04-17",
+          "value": 60,
+          "evidence": "Сверено по положению 2027 года: программа соревнования: лимит прохождения дистанции 5 км — 1 час"
+        },
+        {
+          "field": "time_limit_min",
+          "slot": "2",
+          "slot_id": 2,
+          "km": 21.1,
+          "date": "2027-04-18",
+          "value": 180,
+          "evidence": "Сверено по положению 2027 года: программа соревнования: лимит прохождения дистанции 21,1 км — 3 часа"
+        }
+      ]
+    },
     "92": {
       "organizer_site": "https://auroratrail.run/",
       "url": "https://auroratrail.run/conditions",

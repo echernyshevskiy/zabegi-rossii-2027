@@ -1100,7 +1100,8 @@
             ""
           ]
         ],
-        "price": 6000
+        "price": 6000,
+        "ascent": 143
       },
       {
         "km": 11.3,
@@ -1126,7 +1127,8 @@
             ""
           ]
         ],
-        "price": 8500
+        "price": 8500,
+        "ascent": 772
       },
       {
         "km": 30.6,
@@ -1139,7 +1141,8 @@
             ""
           ]
         ],
-        "price": 11000
+        "price": 11000,
+        "ascent": 1157
       },
       {
         "km": 57.9,
@@ -1152,7 +1155,8 @@
             ""
           ]
         ],
-        "price": 14000
+        "price": 14000,
+        "ascent": 1854
       },
       {
         "km": 106,
@@ -1165,7 +1169,8 @@
             ""
           ]
         ],
-        "price": 17000
+        "price": 17000,
+        "ascent": 3585
       }
     ],
     "bib": "1 мая с 10:00 до 21:00, поляна «Красные грибы» в Кисловодском национальном парке.",
@@ -1717,7 +1722,8 @@
             ""
           ]
         ],
-        "price": 6500
+        "price": 6500,
+        "ascent": 100
       },
       {
         "km": 21.4,
@@ -1730,7 +1736,8 @@
             ""
           ]
         ],
-        "price": 7000
+        "price": 7000,
+        "ascent": 200
       },
       {
         "km": 33,
@@ -1743,7 +1750,8 @@
             ""
           ]
         ],
-        "price": 7500
+        "price": 7500,
+        "ascent": 310
       },
       {
         "km": 52,
@@ -1756,7 +1764,8 @@
             ""
           ]
         ],
-        "price": 9000
+        "price": 9000,
+        "ascent": 490
       }
     ],
     "transfer": "На 27 и 28 февраля заявлен платный трансфер, оформляется отдельно.",
@@ -6817,7 +6826,8 @@
             5,
             ""
           ]
-        ]
+        ],
+        "ascent": 80
       },
       {
         "km": 10,
@@ -6829,7 +6839,8 @@
           ]
         ],
         "price": 3700,
-        "priceSource": "https://myrace.info/events/2130"
+        "priceSource": "https://myrace.info/events/2130",
+        "ascent": 250
       },
       {
         "km": 27,
@@ -6841,7 +6852,8 @@
           ]
         ],
         "price": 5400,
-        "priceSource": "https://myrace.info/events/2130"
+        "priceSource": "https://myrace.info/events/2130",
+        "ascent": 1000
       }
     ]
   },
@@ -6999,7 +7011,8 @@
             ""
           ]
         ],
-        "time": "12:00"
+        "time": "12:00",
+        "ascent": 63
       },
       {
         "km": 10.9,
@@ -7011,7 +7024,8 @@
             ""
           ]
         ],
-        "time": "12:00"
+        "time": "12:00",
+        "ascent": 105
       },
       {
         "km": 21,
@@ -7021,7 +7035,8 @@
             21,
             ""
           ]
-        ]
+        ],
+        "ascent": 175
       },
       {
         "km": 30,
@@ -7033,7 +7048,8 @@
             ""
           ]
         ],
-        "time": "12:00"
+        "time": "12:00",
+        "ascent": 312
       },
       {
         "km": 57,
@@ -7045,7 +7061,8 @@
             ""
           ]
         ],
-        "time": "12:00"
+        "time": "12:00",
+        "ascent": 370
       },
       {
         "km": 107,
@@ -7057,7 +7074,8 @@
             ""
           ]
         ],
-        "time": "06:00"
+        "time": "06:00",
+        "ascent": 737
       },
       {
         "km": 179.4,
@@ -7069,7 +7087,8 @@
             ""
           ]
         ],
-        "time": "16:00"
+        "time": "16:00",
+        "ascent": 1424
       }
     ]
   },
@@ -11994,7 +12013,8 @@
         },
         "time": "08:30",
         "limit": 540,
-        "price": 11000
+        "price": 11000,
+        "ascent": 1940
       },
       {
         "id": 2,
@@ -12034,7 +12054,8 @@
         },
         "time": "09:30",
         "limit": 120,
-        "price": 7000
+        "price": 7000,
+        "ascent": 580
       },
       {
         "id": 4,
@@ -12054,7 +12075,8 @@
         },
         "time": "14:00",
         "limit": 180,
-        "price": 7000
+        "price": 7000,
+        "ascent": 1130
       },
       {
         "id": 5,
@@ -12074,7 +12096,8 @@
         },
         "time": "09:00",
         "limit": 390,
-        "price": 9000
+        "price": 9000,
+        "ascent": 1210
       }
     ],
     "registrationCheck": {
@@ -21090,7 +21113,8 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TreylfestMinvody2027",
           "code": "1"
         },
-        "price": 3000
+        "price": 3000,
+        "ascent": 1000
       },
       {
         "km": 10,
@@ -21109,7 +21133,8 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TreylfestMinvody2027",
           "code": "31d54772-c774-40dc-97b5-61037ffeee0f"
         },
-        "price": 2500
+        "price": 2500,
+        "ascent": 600
       },
       {
         "km": 1.5,
@@ -21147,7 +21172,8 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=TreylfestMinvody2027",
           "code": "dcdd7670-1c82-4610-8abc-8d39d12acc42"
         },
-        "price": 2000
+        "price": 2000,
+        "ascent": 200
       }
     ],
     "state": "open",
@@ -21344,7 +21370,8 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=isetultratrail2027",
           "code": "T10"
         },
-        "price": 3000
+        "price": 3000,
+        "ascent": 320
       },
       {
         "km": 28,
@@ -21363,7 +21390,8 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=isetultratrail2027",
           "code": "T30"
         },
-        "price": 4500
+        "price": 4500,
+        "ascent": 550
       },
       {
         "km": 54,
@@ -21382,7 +21410,8 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=isetultratrail2027",
           "code": "T50"
         },
-        "price": 5500
+        "price": 5500,
+        "ascent": 1000
       }
     ],
     "state": "open",
