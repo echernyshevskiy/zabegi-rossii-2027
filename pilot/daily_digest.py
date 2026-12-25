@@ -373,7 +373,7 @@ def _prepare_numbered(queue, before, day, *, applied=(), attention=(), failures=
     return state, snapshot
 
 
-def prepare(queue,before,day,*,repo=None,proposals=(),**options):
+def prepare(queue,before,day,*,repo=None,proposals=(),notices=(),**options):
     """Keep exact question/rollback allocation; render only new snapshots as news."""
     from pilot.daily_news import render,full_document
     from datetime import date
@@ -392,7 +392,9 @@ def prepare(queue,before,day,*,repo=None,proposals=(),**options):
     if proposals:snapshot['pending_proposals']=deepcopy(list(proposals))  # открытые заявки участников
     # Preserve the already preflighted canonical question rows and permanent IDs.
     question_rows=[line for line in snapshot['body'].splitlines() if line.startswith(('| № |','| --- |','| **'))]
-    meaningful=bool(snapshot['items'] or snapshot['conflict_questions'] or snapshot['applied'] or snapshot['source_alerts'] or snapshot['failed_auto_prs'] or abroad or proposals)
+    # Справка, а не вопрос: не входит в items и question_count.
+    if notices:snapshot['regulation_notices']=deepcopy(list(notices))
+    meaningful=bool(snapshot['items'] or snapshot['conflict_questions'] or snapshot['applied'] or snapshot['source_alerts'] or snapshot['failed_auto_prs'] or abroad or proposals or notices)
     if not meaningful:
         snapshot['body']=''
         return state,snapshot
@@ -530,6 +532,10 @@ def main():
             previous_digests['reported_automatic']=sorted(reported)
             previous_digests['reported_editorial']=sorted(editorial_reported)
         else:reported=set();editorial_reported=set()
+        from pilot import regulation_notice
+        shown=[snap for snap in (previous_digests or {}).get('days',{}).values()
+               if snap.get('body') and snap['body'].replace('\r\n','\n').strip() in posted_bodies] if previous_digests is not None else []
+        notices=regulation_notice.due(read('documents.json',{}).get('notices',[]),shown,report['day'])
         applied, attention = recent_changes(args.repo, read('auto-state.json', {}), owner_state, now,reported=reported,include_editorial=True,reported_editorial=editorial_reported)
         (folder / 'owner-state.json').write_text(json.dumps(owner_state, ensure_ascii=False, indent=2)+'\n', encoding='utf-8')
         attention += [dict(a,source_outage=True) for a in read('tier-health.json',{}).get('alerts',[])]
@@ -541,6 +547,7 @@ def main():
         state, snapshot = prepare(read('review-state.json', {}), previous_digests,
             report['day'],repo=args.repo, applied=applied, attention=attention,
             proposals=pending(load_proposals(folder / 'proposals.json'), now, read('new-races.json', {})),
+            notices=notices,
             failures=sorted(r['url'] for r in report['sources'] if 'error' in r),
             last_scheduled=last_run,
             files=files, baselines=baselines, automatic=preview.get('automatic', []),

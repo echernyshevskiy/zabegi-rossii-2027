@@ -408,6 +408,14 @@ def update(report,baselines,previous,decisions,*,loader=download):
     hosts.update(SOURCE_REGISTRY.get('document_hosts',{}))
     hosts.update({'reg.russiarunning.com','myrace.info','toplist.run'})
     batches=snapshots(report,baselines);jobs=[];outputs={};verified=set();worked=set()
+    # Справка для сводки: замена положения у ближайшего старта (до того, как старые ссылки перезапишутся).
+    from pilot import regulation_notice
+    definitions_by_key={s.key:s for s in definitions};notice_reviewed=reviewed_regulations()
+    carried=regulation_notice.carriers(batches,state,notice_reviewed)
+    saved_latest={rid:row.get('latest',{}) for rid,row in state['races'].items()}
+    unread={(str(row['race_id']),row['key']) for row in
+            regulation_notice.find(batches,carried,saved_latest,definitions_by_key,notice_reviewed,report.get('day'))
+            if not saved_latest.get(str(row['race_id']),{}).get(row['key'],{}).get('sha256')}
     now=report.get('document_checked_at') or max((r['checked_at'] for r in report['sources']),default=datetime.now(timezone.utc).isoformat())
     report['document_checked_at']=now
     run_started=time.monotonic()
@@ -473,7 +481,8 @@ def update(report,baselines,previous,decisions,*,loader=download):
             if isinstance(error,HTTPError):value['http_status']=error.code
             return rid,key,value
     # Bound work per run; deferred records retain the previous good snapshot.
-    jobs.sort(key=lambda j:(int(j[0]) not in tiers,batches[j[0]]['race']['dates'][0],state['races'].get(j[0],{}).get('latest',{}).get(j[1],{}).get('checked_at','')))
+    # Заменённые положения ближайших стартов читаются первыми, в пределах того же лимита.
+    jobs.sort(key=lambda j:((j[0],j[1]) not in unread,int(j[0]) not in tiers,batches[j[0]]['race']['dates'][0],state['races'].get(j[0],{}).get('latest',{}).get(j[1],{}).get('checked_at','')))
     groups={}
     for job in jobs[:MAX_DOCUMENTS]:groups.setdefault(job[0],[]).append(job)
     scheduled=transport_batches(list(groups.values()),url_of=lambda group:group[0][2])
@@ -652,6 +661,9 @@ def update(report,baselines,previous,decisions,*,loader=download):
                 result['regulation_current']=False
                 result['fields']=[unavailable_field('regulation_revision','Положение требует сверки названия, сезона или текущей ссылки')]
         if changes or old.get('changes') or executor_review:batch['result'].setdefault('fields',[]).append(field)
+    state['notice_carriers']=carried
+    state['notices']=regulation_notice.find(batches,carried,{rid:row.get('latest',{}) for rid,row in state['races'].items()},
+                                            definitions_by_key,notice_reviewed,report.get('day'))
     cutoff=datetime.fromisoformat(now)-timedelta(days=90)
     state['history']=[r for r in state.get('history',[]) if datetime.fromisoformat(r['at'])>=cutoff][-2000:]
     state['summary']=dict(documents=sum(counts.values()),races=len(state['races']),validation=counts,attempted=min(len(jobs),MAX_DOCUMENTS),
