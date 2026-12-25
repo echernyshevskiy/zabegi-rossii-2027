@@ -1374,6 +1374,187 @@
         "work/distance_ids.json": "658d4fe5bb11cf5851c370ac83bbaa943271b976ce6d7f415ede46363f15984e"
       },
       "branch": "pilot/owner-8060899455-94c3cb34b47a8e27eecc9f89bf313b36f1501174209f0d239aa264dc5ea4f16f"
+    },
+    "efd3bc418600f6c92ce721d5fb4b1530ee9c8fbda26c35403eb38a6b9b266ddc": {
+      "base_sha": "00f0e5ace855ed570cd01f79f7569e52460ce95c",
+      "policy": "c1f0fae4a0eeb1ab9d3b5096904d8e107897ed9c0dc8b0df687dd618c4131a67",
+      "comment_id": 8072988597,
+      "comment_body": "отклонить 13:date_range:event",
+      "comment_url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/issues/41#issuecomment-8072988597",
+      "selected": [
+        {
+          "category": "change",
+          "race_id": 13,
+          "race": "Московский полумарафон",
+          "field": "date_range",
+          "start": "2027-04-17",
+          "subject": "event",
+          "current": [
+            "2027-04-17",
+            "2027-04-18"
+          ],
+          "observations": [
+            {
+              "source": "regulation-13",
+              "url": "https://cdn.runc.run/uploads/page_section_card_files/17122026_MHM2027_Regulations.pdf",
+              "value": [
+                "2027-04-17",
+                "2027-04-18"
+              ],
+              "evidence": "Даты сверены по неизменившейся редакции положения 2027",
+              "rank": 3,
+              "decision": "unchanged",
+              "slot_km": null,
+              "identity_error": null,
+              "source_code": null,
+              "slot_relay": null,
+              "document_edition": "6d6e96c547ace84d24efa41cfc2eb645286ac44d55ec3c058f55b913ee4cbf43",
+              "extractor_signature": null,
+              "page": null,
+              "fragment": null,
+              "slot_id": null,
+              "tariff_verified": false,
+              "valid_from": null,
+              "valid_through": null,
+              "price_rub": null,
+              "move_single_day_courses": false,
+              "shift_times": null,
+              "name_change": null,
+              "checked_at": "2026-12-25T18:05:15.282296+00:00"
+            },
+            {
+              "source": "runningcommunity-13",
+              "url": "https://runc.run/",
+              "value": [
+                "2027-04-17",
+                "2027-04-18"
+              ],
+              "evidence": "Календарь Бегового сообщества",
+              "rank": 2,
+              "decision": "unchanged",
+              "slot_km": null,
+              "identity_error": null,
+              "source_code": null,
+              "slot_relay": null,
+              "document_edition": null,
+              "extractor_signature": null,
+              "page": null,
+              "fragment": null,
+              "slot_id": null,
+              "tariff_verified": false,
+              "valid_from": null,
+              "valid_through": null,
+              "price_rub": null,
+              "move_single_day_courses": false,
+              "shift_times": null,
+              "name_change": null,
+              "checked_at": "2026-12-25T18:05:15.282499+00:00"
+            },
+            {
+              "source": "official-13",
+              "url": "https://moscowhalf.runc.run/",
+              "value": [
+                "2027-04-17",
+                "2027-04-18"
+              ],
+              "evidence": "17 апреля - 18 апреля 2027",
+              "rank": 2,
+              "decision": "unchanged",
+              "slot_km": null,
+              "identity_error": null,
+              "source_code": null,
+              "slot_relay": null,
+              "document_edition": null,
+              "extractor_signature": null,
+              "page": null,
+              "fragment": null,
+              "slot_id": null,
+              "tariff_verified": false,
+              "valid_from": null,
+              "valid_through": null,
+              "price_rub": null,
+              "move_single_day_courses": false,
+              "shift_times": null,
+              "name_change": null,
+              "checked_at": "2026-12-25T18:05:15.282680+00:00"
+            },
+            {
+              "source": "official-13-5km",
+              "url": "https://moscowhalf5km.runc.run/",
+              "value": [
+                "2027-04-17",
+                "2027-04-18"
+              ],
+              "evidence": "17 апреля - 18 апреля 2027",
+              "rank": 2,
+              "decision": "unchanged",
+              "slot_km": null,
+              "identity_error": null,
+              "source_code": null,
+              "slot_relay": null,
+              "document_edition": null,
+              "extractor_signature": null,
+              "page": null,
+              "fragment": null,
+              "slot_id": null,
+              "tariff_verified": false,
+              "valid_from": null,
+              "valid_through": null,
+              "price_rub": null,
+              "move_single_day_courses": false,
+              "shift_times": null,
+              "name_change": null,
+              "checked_at": "2026-12-25T18:05:15.282843+00:00"
+            },
+            {
+              "source": "regulation-auto-13-a72f98e1e740",
+              "url": "https://cdn.runc.run/uploads/page_section_card_files/17122026_MHM2027_Regulations.pdf",
+              "value": [
+                "2027-04-17",
+                "2027-04-17"
+              ],
+              "evidence": "Дата проведения Соревнования: 17.04.2027",
+              "rank": 3,
+              "decision": "candidate",
+              "slot_km": null,
+              "identity_error": null,
+              "source_code": null,
+              "slot_relay": null,
+              "document_edition": "6d6e96c547ace84d24efa41cfc2eb645286ac44d55ec3c058f55b913ee4cbf43",
+              "extractor_signature": null,
+              "page": null,
+              "fragment": null,
+              "slot_id": null,
+              "tariff_verified": false,
+              "valid_from": null,
+              "valid_through": null,
+              "price_rub": null,
+              "move_single_day_courses": false,
+              "shift_times": null,
+              "name_change": null,
+              "checked_at": "2026-12-25T18:05:18.321957+00:00"
+            }
+          ],
+          "id": "13:date_range:event",
+          "status": "pending",
+          "revision": "5673e757d09c4e09568ba7dfc61ebcac508611ae5407cf13bb1fb1f0d494c9c4",
+          "first_seen": "2026-12-18T16:03:09.408944+00:00",
+          "last_seen": "2026-12-25T18:05:18.321957+00:00",
+          "proposed": null,
+          "proposal_evidence": null,
+          "decision_note": "",
+          "decision_url": ""
+        }
+      ],
+      "action": "отклонить",
+      "changes": [],
+      "files": {
+        "pilot/review_decisions.json": "0c7ba061ba2cacb84da81d0e462ef7557ecb22d97085394281a04f5576147f6c",
+        "work/race_details.json": "c0faf1b798ff462255f887998d41ba7e0516bd8dd08ab49bfca4a13ae365c5f4",
+        "work/races.txt": "6397b15867e3a8fd5f8f2c10c814dd8c8828197c76003673de4413d20ebb10bd",
+        "work/distance_ids.json": "57e95604d00527f5da0a130c9d98973ba6e9c7b4368e5184c3c714a1ca13a273"
+      },
+      "branch": "pilot/owner-8072988597-efd3bc418600f6c92ce721d5fb4b1530ee9c8fbda26c35403eb38a6b9b266ddc"
     }
   },
   "latest": {
@@ -1393,6 +1574,7 @@
     "51:km:course-1": 7581085830,
     "discovery:71a1c003a2b855d85582": 8031655098,
     "discovery:4523540f1504cd17100c": 8060622899,
-    "discovery:1d28c120568c10e19b9d": 8060899455
+    "discovery:1d28c120568c10e19b9d": 8060899455,
+    "13:date_range:event": 8072988597
   }
 }
