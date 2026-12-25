@@ -1103,7 +1103,8 @@
           ]
         ],
         "price": 6000,
-        "ascent": 143
+        "ascent": 143,
+        "limit": 120
       },
       {
         "km": 11.3,
@@ -1116,7 +1117,8 @@
             ""
           ]
         ],
-        "price": 8000
+        "price": 8000,
+        "limit": 300
       },
       {
         "km": 16.8,
@@ -1144,7 +1146,8 @@
           ]
         ],
         "price": 11000,
-        "ascent": 1157
+        "ascent": 1157,
+        "limit": 480
       },
       {
         "km": 57.9,
@@ -1158,7 +1161,8 @@
           ]
         ],
         "price": 14000,
-        "ascent": 1854
+        "ascent": 1854,
+        "limit": 780
       },
       {
         "km": 106,
@@ -1172,7 +1176,8 @@
           ]
         ],
         "price": 17000,
-        "ascent": 3585
+        "ascent": 3585,
+        "limit": 1080
       }
     ],
     "bib": "1 мая с 10:00 до 21:00, поляна «Красные грибы» в Кисловодском национальном парке.",
@@ -1725,7 +1730,8 @@
           ]
         ],
         "price": 6500,
-        "ascent": 100
+        "ascent": 100,
+        "limit": 150
       },
       {
         "km": 21.4,
@@ -1739,7 +1745,8 @@
           ]
         ],
         "price": 7000,
-        "ascent": 200
+        "ascent": 200,
+        "limit": 270
       },
       {
         "km": 33,
@@ -1753,7 +1760,8 @@
           ]
         ],
         "price": 7500,
-        "ascent": 310
+        "ascent": 310,
+        "limit": 360
       },
       {
         "km": 52,
@@ -1767,7 +1775,8 @@
           ]
         ],
         "price": 9000,
-        "ascent": 490
+        "ascent": 490,
+        "limit": 600
       }
     ],
     "transfer": "На 27 и 28 февраля заявлен платный трансфер, оформляется отдельно.",
@@ -7308,7 +7317,8 @@
         "price": 2000,
         "date": "2027-03-13",
         "time": "12:00",
-        "ascent": 100
+        "ascent": 100,
+        "limit": 240
       },
       {
         "km": 17,
@@ -7322,7 +7332,8 @@
         "price": 4000,
         "date": "2027-03-13",
         "time": "11:00",
-        "ascent": 600
+        "ascent": 600,
+        "limit": 300
       },
       {
         "km": 30,
@@ -7336,7 +7347,8 @@
         "price": 4000,
         "date": "2027-03-13",
         "time": "10:00",
-        "ascent": 1200
+        "ascent": 1200,
+        "limit": 360
       },
       {
         "km": 40,
@@ -7350,7 +7362,8 @@
         "price": 5000,
         "date": "2027-03-13",
         "time": "10:00",
-        "ascent": 1600
+        "ascent": 1600,
+        "limit": 480
       },
       {
         "km": 58,
@@ -7364,9 +7377,19 @@
         "price": 7000,
         "date": "2027-03-13",
         "time": "07:00",
-        "ascent": 1700
+        "ascent": 1700,
+        "limit": 720
       }
-    ]
+    ],
+    "autopilotNotes": {
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://auroratrail.run/conditions",
+        "observed": "724d24167ddc63b569f03dbcc360d75c7a8ea7177001dd9f486db9d0965fa970"
+      }
+    }
   },
   "Alpindustria Elbrus World Race": {
     "description": "Горный ультратрейл вокруг Эльбруса проходит по высокогорным участкам вдали от населённых пунктов. Затяжные подъёмы ведут почти к четырём тысячам метров. Трасса рассчитана на бегунов с опытом в горах.",
@@ -23740,7 +23763,7 @@
           "url": "https://racetime.online/Kaluga_beg/losi2027",
           "code": "distance:7.0"
         },
-        "price": 3190
+        "price": 2790
       }
     ],
     "state": "open",
@@ -30124,7 +30147,7 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026",
           "code": "2026-5"
         },
-        "price": 2800
+        "price": 3000
       }
     ],
     "state": "open",
