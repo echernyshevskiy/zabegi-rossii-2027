@@ -1415,37 +1415,47 @@
     },
     "2026-12-25": {
       "day": "2026-12-25",
-      "checked_at": "2026-12-25T14:35:47.035983+00:00",
+      "checked_at": "2026-12-25T16:58:11.852032+00:00",
       "pending": 9,
       "ready": 0,
-      "executor": 7,
+      "executor": 8,
       "documents": 0,
       "older_than_14": 1,
       "unknown_age": 0,
       "complete": false,
-      "source_errors": 17,
+      "source_errors": 18,
       "sources": {
-        "toplist-134": 1,
-        "getrun-index": 3,
-        "marathonec": 1,
         "calendar": 4,
-        "probeg-index": 1
+        "official-13": 1,
+        "getrun-index": 3,
+        "toplist-134": 1,
+        "regulation-13": 1,
+        "regulation-auto-13-a72f98e1e740": 1,
+        "runningcommunity-13": 1,
+        "probeg-index": 1,
+        "official-13-5km": 1,
+        "marathonec": 1
       },
       "source_labels": {
         "toplist-134": "Золотая верста",
         "probeg-index": "Трейл-забег «O-Trail. Дигория Ультра Трейл»",
         "marathonec": "Nikola-Lenivets Winter Wild Trail",
         "getrun-index": "Nikola-Lenivets Winter Wild Trail",
-        "calendar": "Трейлфест «Южный слон»"
+        "calendar": "Трейлфест «Южный слон»",
+        "official-13": "Московский полумарафон",
+        "official-13-5km": "Московский полумарафон",
+        "regulation-13": "Московский полумарафон",
+        "runningcommunity-13": "Московский полумарафон",
+        "regulation-auto-13-a72f98e1e740": "Московский полумарафон"
       },
       "old_sources": {
-        "getrun-index": 1,
-        "toplist-134": 1
+        "toplist-134": 1,
+        "getrun-index": 1
       },
       "fields": {
-        "course_changes": 1,
+        "date_range": 4,
         "night_start": 4,
-        "date_range": 4
+        "course_changes": 1
       }
     }
   }
