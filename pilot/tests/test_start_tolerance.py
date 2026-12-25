@@ -192,11 +192,12 @@ class QueueTests(unittest.TestCase):
         self.assertEqual(entry['status'], 'pending')
 
     def test_recorded_service_time_covers_the_organizer_programme_too(self):
-        # №3: 13:00 записано как общее время для дистанции «3»; программа организатора читает тот же код.
-        field = dict(field='slot_start', observed='2027-01-07 13:00', slot_code='3', evidence='x')
+        # №3: 13:00 записано как общее время для дистанций «10» и «21»; программа читает те же коды.
+        # С нового положения (25.12.2026) для «3» 13:00 — настоящий старт.
+        field = dict(field='slot_start', observed='2027-01-07 13:00', slot_code='10', evidence='x')
         self.assertTrue(service_time_reason(field, 'programme-3', 3, set()))
-        self.assertIsNone(service_time_reason(dict(field, observed='2027-01-07 13:10'), 'programme-3', 3, set()))
-        self.assertIsNone(service_time_reason(dict(field, slot_code='10'), 'programme-3', 3, set()))
+        self.assertIsNone(service_time_reason(dict(field, observed='2027-01-07 13:25'), 'programme-3', 3, set()))
+        self.assertIsNone(service_time_reason(dict(field, slot_code='3'), 'programme-3', 3, set()))
 
 
 class FreshnessTests(unittest.TestCase):

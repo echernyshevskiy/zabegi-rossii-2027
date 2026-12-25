@@ -3337,17 +3337,52 @@
       ]
     },
     "3": {
-      "url": "https://reg.russiarunning.com/file/5f9c93eb-f851-4d46-b9c9-abb80e484681/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD-2027.pdf/download",
-      "sha256": "8e79f55a2959b33903ffeaacc08e28b42983787387f5fca57b441f476a7ef829",
+      "url": "https://reg.russiarunning.com/file/aa58e4e4-a13a-4ad7-a8b4-c7f6b84bfb9f/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BF%D0%BE%D0%BB%D1%83%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD-2027.pdf/download",
+      "sha256": "2957258e30a60a5cd5ad64426bdd7b5f9f5a5de43a46a69d25a2c3d31d86e2f8",
+      "dates": [
+        "2027-01-07",
+        "2027-01-07"
+      ],
       "facts": [
         {
           "field": "slot_start",
           "slot": "3",
+          "slot_id": 1,
           "km": 3,
-          "value": "2027-01-07 13:10",
-          "slot_id": 1
+          "audience": "adult",
+          "value": "2027-01-07 13:00",
+          "evidence": "Раздел IV положения, расписание: 13:00 — старт забега на дистанции 3 км"
+        },
+        {
+          "field": "slot_start",
+          "slot": "10",
+          "slot_id": 2,
+          "km": 10,
+          "audience": "adult",
+          "value": "2027-01-07 13:25",
+          "evidence": "Раздел IV положения, расписание: 13:25 — старт забега на дистанции 10 км"
+        },
+        {
+          "field": "slot_start",
+          "slot": "21",
+          "slot_id": 3,
+          "km": 21.1,
+          "audience": "adult",
+          "value": "2027-01-07 13:15",
+          "evidence": "Раздел IV положения, расписание: 13:15 — старт забега на дистанции 21,0975 км"
+        },
+        {
+          "field": "time_limit_min",
+          "slot": "21",
+          "slot_id": 3,
+          "km": 21.1,
+          "audience": "adult",
+          "date": "2027-01-07",
+          "value": 180,
+          "evidence": "Раздел IV положения: лимит прохождения дистанции 21,0975 км — 3 часа"
         }
-      ]
+      ],
+      "reviewed_on": "2026-12-25"
     },
     "23": {
       "url": "https://reg.russiarunning.com/file/89ba86eb-4af9-4d47-bcc2-c3404d000358/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%A6%D0%B0%D1%80%D1%81%D0%BA%D0%BE%D1%81%D0%B5%D0%BB%D1%8C%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD%202027.pdf/download",
@@ -4837,9 +4872,10 @@
         "2027-01-07 13:00"
       ],
       "slots": [
-        "3"
+        "10",
+        "21"
       ],
-      "reason": "В программе 10 км и полумарафон стартуют в 13:00; для 3 км площадка показывает это же общее время, а программа и положение дают 13:10."
+      "reason": "Карточка RussiaRunning даёт 13:00 всем трём дистанциям — это начало первого забега (3 км). По положению и программе 2027 года полумарафон стартует в 13:15, 10 км — в 13:25."
     },
     "310": {
       "values": [
@@ -5190,6 +5226,26 @@
             "code": "3",
             "block": "(?P<date>7 января)(?P<body>.*)",
             "pattern": "(?P<time>\\d{2}:\\d{2})\\s+Старт забега на дистанции 3 км\\b"
+          },
+          {
+            "slot_id": 2,
+            "identity": {
+              "km": 10,
+              "audience": "adult"
+            },
+            "code": "10",
+            "block": "(?P<date>7 января)(?P<body>.*)",
+            "pattern": "(?P<time>\\d{2}:\\d{2})\\s+Старт забега на дистанции 10 км\\b"
+          },
+          {
+            "slot_id": 3,
+            "identity": {
+              "km": 21.1,
+              "audience": "adult"
+            },
+            "code": "21",
+            "block": "(?P<date>7 января)(?P<body>.*)",
+            "pattern": "(?P<time>\\d{2}:\\d{2})\\s+Старт забега на дистанции 21,0975 км\\b"
           }
         ]
       }
