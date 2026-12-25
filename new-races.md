@@ -1,4 +1,4 @@
-# Найдено, не добавлено: 673
+# Найдено, не добавлено: 672
 
 Ответ в #41: `добавить 4, 7`. Номера постоянные; перед PR карточка проверяется заново.
 
@@ -118,7 +118,6 @@
 | 184 | 2027-05-22 | Всероссийский полумарафон «ЗаБег.РФ» (Раменское) · Раменское | [источник](https://get.run/races/europe/russia/moskovskaya/ramenskoe/zabeg-rf-ramenskoe/) · [источник](https://probeg.org/event/84085/) | Нет ссылки на знакомую площадку регистрации |
 | 186 | 2027-05-22 | Всероссийский полумарафон «ЗаБег.РФ» (Самара) · Самара | [источник](https://get.run/races/europe/russia/samarskaya/samara/vserossiyskiy-polumarafon-zabeg-rf-samara/) · [источник](https://probeg.org/event/84097/) | Нет ссылки на знакомую площадку регистрации |
 | 188 | 2027-05-22 | Всероссийский полумарафон «Забег.рф» (Саранск) · Саранск · Мордовия | [источник](https://get.run/races/europe/russia/mordoviya/saransk/vserossiyskiy-polumarafon-zabeg-rf-saransk/) · [источник](https://probeg.org/event/84144/) | Нет ссылки на знакомую площадку регистрации |
-| 195 | 2027-05-22 | Всероссийский полумарафон «ЗаБег.РФ» (Череповец) · Череповец · Вологодская | [источник](https://get.run/races/europe/russia/vologodskaya/cherepovets/vserossiyskiy-polumarafon-zabeg-rf-cherepovets/) · [источник](https://probeg.org/event/84128/) | Нет ссылки на знакомую площадку регистрации |
 | 196 | 2027-05-22 | Всероссийский полумарафон «ЗаБег.РФ» (Чита) · Чита | [источник](https://get.run/races/europe/russia/zabaykalskiy-kray/chita/vserossiyskiy-polumarafon-zabeg-rf-chita/) · [источник](https://probeg.org/event/84131/) | Нет ссылки на знакомую площадку регистрации |
 | 197 | 2027-05-22 | Всероссийский полумарафон «ЗаБег.РФ» (Элиста) · Элиста | [источник](https://get.run/races/europe/russia/kalmykiya/elista/vserossiyskiy-polumarafon-zabeg-rf-elista/) · [источник](https://probeg.org/event/84134/) | Нет ссылки на знакомую площадку регистрации |
 | 198 | 2027-05-22 | Всероссийский полумарафон «Забег.рф» (Южно-Сахалинск) · Южно-Сахалинск | [источник](https://get.run/races/europe/russia/sakhalinskaya-oblast/yuzhno-sakhalinsk/vserossiyskiy-polumarafon-zabeg-rf-yuzhno-sakhalinsk/) · [источник](https://probeg.org/event/84101/) | Нет ссылки на знакомую площадку регистрации |

@@ -1415,7 +1415,7 @@
     },
     "2026-12-25": {
       "day": "2026-12-25",
-      "checked_at": "2026-12-25T13:45:17.624861+00:00",
+      "checked_at": "2026-12-25T14:35:47.035983+00:00",
       "pending": 9,
       "ready": 0,
       "executor": 7,
@@ -1423,12 +1423,12 @@
       "older_than_14": 1,
       "unknown_age": 0,
       "complete": false,
-      "source_errors": 14,
+      "source_errors": 17,
       "sources": {
+        "toplist-134": 1,
         "getrun-index": 3,
         "marathonec": 1,
         "calendar": 4,
-        "toplist-134": 1,
         "probeg-index": 1
       },
       "source_labels": {
@@ -1439,8 +1439,8 @@
         "calendar": "Трейлфест «Южный слон»"
       },
       "old_sources": {
-        "toplist-134": 1,
-        "getrun-index": 1
+        "getrun-index": 1,
+        "toplist-134": 1
       },
       "fields": {
         "course_changes": 1,
