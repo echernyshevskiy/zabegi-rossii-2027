@@ -102,7 +102,8 @@ class CourseAdditionTests(TestCase):
         self.assertEqual((slot['price'],slot['priceUntil']),(2000,'2026-12-31'))
         self.assertEqual(additions.proposals(179,'2027-01-01')[0][0]['price'],3000)
         self.assertNotIn('time',slot)
-        self.assertEqual(document['facts'],[])
+        # Лимиты из положения разрешены (25.12.2026); времени старта и прочих сведений в записи нет.
+        self.assertLessEqual({f['field'] for f in document['facts']},{'time_limit_min'})
         self.assertEqual(len(document['additions']),1)
 
     def test_live_confirmation_requires_fresh_pdf_hash_current_link_and_exact_value(self):
