@@ -3796,6 +3796,113 @@
         "2027-05-22"
       ]
     },
+    "19": {
+      "organizer_site": "https://wildtrail.ru/gk",
+      "url": "https://wildtrail.ru/gk/statement",
+      "sha256": "29097801f0c6904f8791e2c5143cb1ca77f4601f82a6730a9bebe0a69a16419e",
+      "media_type": "text/html",
+      "reviewed_on": "2026-12-25",
+      "dates": [
+        "2027-05-01",
+        "2027-05-02"
+      ],
+      "facts": [
+        {
+          "field": "time_limit_min",
+          "slot": "1",
+          "slot_id": 1,
+          "km": 4.7,
+          "date": "2027-05-02",
+          "value": 120,
+          "evidence": "Сверено по положению 2027 года: раздел 12 «Временные лимиты»: PARK 5 — 2 часа"
+        },
+        {
+          "field": "time_limit_min",
+          "slot": "2",
+          "slot_id": 2,
+          "km": 11.3,
+          "date": "2027-05-02",
+          "value": 300,
+          "evidence": "Сверено по положению 2027 года: раздел 12 «Временные лимиты»: TROPA KOSYGINA 11 — 5 часов"
+        },
+        {
+          "field": "time_limit_min",
+          "slot": "4",
+          "slot_id": 4,
+          "km": 30.6,
+          "date": "2027-05-02",
+          "value": 480,
+          "evidence": "Сверено по положению 2027 года: раздел 12 «Временные лимиты»: KABARDINKA 30 — 8 часов"
+        },
+        {
+          "field": "time_limit_min",
+          "slot": "5",
+          "slot_id": 5,
+          "km": 57.9,
+          "date": "2027-05-02",
+          "value": 780,
+          "evidence": "Сверено по положению 2027 года: раздел 12 «Временные лимиты»: KICHI-BALYK 60 — 13 часов"
+        },
+        {
+          "field": "time_limit_min",
+          "slot": "6",
+          "slot_id": 6,
+          "km": 106,
+          "date": "2027-05-02",
+          "value": 1080,
+          "evidence": "Сверено по положению 2027 года: раздел 12 «Временные лимиты»: BERMAMYT 105 — 18 часов"
+        }
+      ]
+    },
+    "7": {
+      "organizer_site": "https://wildtrail.ru/nlwwt",
+      "url": "https://wildtrail.ru/nlwwt/statementrun",
+      "sha256": "78a8b85d432300056e054421433386af935fd4afadc06a7ea62bb948720f70a3",
+      "media_type": "text/html",
+      "reviewed_on": "2026-12-25",
+      "dates": [
+        "2027-02-28",
+        "2027-02-28"
+      ],
+      "facts": [
+        {
+          "field": "time_limit_min",
+          "slot": "1",
+          "slot_id": 1,
+          "km": 10.3,
+          "date": "2027-02-28",
+          "value": 150,
+          "evidence": "Сверено по положению 2027 года: раздел 12 «Временные лимиты»: TRAIL 11 — 2,5 часа"
+        },
+        {
+          "field": "time_limit_min",
+          "slot": "2",
+          "slot_id": 2,
+          "km": 21.4,
+          "date": "2027-02-28",
+          "value": 270,
+          "evidence": "Сверено по положению 2027 года: раздел 12 «Временные лимиты»: TRAIL 25 — 4,5 часа"
+        },
+        {
+          "field": "time_limit_min",
+          "slot": "3",
+          "slot_id": 3,
+          "km": 33,
+          "date": "2027-02-28",
+          "value": 360,
+          "evidence": "Сверено по положению 2027 года: раздел 12 «Временные лимиты»: TRAIL 35 — 6 часов"
+        },
+        {
+          "field": "time_limit_min",
+          "slot": "4",
+          "slot_id": 4,
+          "km": 52,
+          "date": "2027-02-28",
+          "value": 600,
+          "evidence": "Сверено по положению 2027 года: раздел 12 «Временные лимиты»: TRAIL 55 — 10 часов"
+        }
+      ]
+    },
     "50": {
       "url": "https://calderatrail.com/statement",
       "sha256": "98200dae3846999e5fde3d366ac2001ca46b73f04d5213da78c4012df741cd7f",
