@@ -130,7 +130,8 @@
             10,
             ""
           ]
-        ]
+        ],
+        "limit": 210
       },
       {
         "km": 21,
@@ -143,7 +144,8 @@
             21,
             ""
           ]
-        ]
+        ],
+        "limit": 210
       }
     ],
     "startPoint": "149-й км Кругобайкальской железной дороги, Старая Ангасолка.",
@@ -8810,7 +8812,8 @@
             "Быстрая Пальна · 7 км"
           ]
         ],
-        "price": 3000
+        "price": 3000,
+        "limit": 250
       },
       {
         "km": 20,
@@ -8824,7 +8827,8 @@
             "Дорогой ветра · 20 км"
           ]
         ],
-        "price": 3700
+        "price": 3700,
+        "limit": 240
       }
     ],
     "trailTerrain": {
@@ -10857,7 +10861,8 @@
         "time": "10:00",
         "price": 3500,
         "priceUntil": "2027-01-18",
-        "priceSource": "https://moscowhalf5km.runc.run/"
+        "priceSource": "https://moscowhalf5km.runc.run/",
+        "limit": 60
       },
       {
         "km": 21.1,
@@ -10872,7 +10877,8 @@
         "price": 4500,
         "priceUntil": "2027-01-18",
         "priceSource": "https://moscowhalf.runc.run/",
-        "time": "09:00"
+        "time": "09:00",
+        "limit": 180
       }
     ],
     "state": "open",
@@ -15105,7 +15111,8 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST",
           "code": "455fe306-51a2-4a12-a2cf-b4752f29d23a"
         },
-        "price": 7000
+        "price": 7000,
+        "limit": 600
       },
       {
         "km": 0.5,
@@ -15145,7 +15152,8 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST",
           "code": "779c1209-d868-4928-8fb6-86b478a564b2"
         },
-        "price": 6000
+        "price": 6000,
+        "limit": 300
       },
       {
         "km": 9,
@@ -15165,7 +15173,8 @@
           "code": "9c944767-0dae-49bb-8725-1369c6942970"
         },
         "price": 5500,
-        "heldTime": "05:00"
+        "heldTime": "05:00",
+        "limit": 120
       },
       {
         "km": 9,
@@ -15185,7 +15194,8 @@
           "code": "9f80534e-f35f-47f7-a8e7-56f44f4ecd7c"
         },
         "price": 4000,
-        "heldTime": "05:00"
+        "heldTime": "05:00",
+        "limit": 120
       },
       {
         "km": 25,
@@ -15205,7 +15215,8 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST",
           "code": "b2024371-ec86-4d24-9444-d98e1adc1e65"
         },
-        "price": 7500
+        "price": 7500,
+        "limit": 300
       },
       {
         "km": 50,
@@ -15224,7 +15235,8 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST",
           "code": "db85882d-ede9-44a2-be99-15db475a7f4d"
         },
-        "price": 8500
+        "price": 8500,
+        "limit": 600
       },
       {
         "id": 9,
@@ -15246,7 +15258,8 @@
         "price": 2000,
         "priceUntil": "2026-12-31",
         "priceSource": "https://reg.russiarunning.com/file/7511c571-3b56-4ac6-81c0-739863e17c72/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%AE%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%A1%D0%BB%D0%BE%D0%BD%20%D0%A4%D0%B5%D1%81%D1%82%202027.pdf/download",
-        "heldTime": "05:00"
+        "heldTime": "05:00",
+        "limit": 60
       }
     ],
     "state": "open",
@@ -15320,6 +15333,13 @@
         "field": "course",
         "slot_id": 8,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST"
+      },
+      "executor:document": {
+        "kind": "review",
+        "field": "document",
+        "slot_id": null,
+        "url": "https://reg.russiarunning.com/file/7511c571-3b56-4ac6-81c0-739863e17c72/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%AE%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%A1%D0%BB%D0%BE%D0%BD%20%D0%A4%D0%B5%D1%81%D1%82%202027.pdf/download",
+        "observed": "724d24167ddc63b569f03dbcc360d75c7a8ea7177001dd9f486db9d0965fa970"
       }
     }
   },
@@ -25174,7 +25194,8 @@
         },
         "label": "Полумарафон · 21,1 км",
         "minAge": 18,
-        "price": 847
+        "price": 847,
+        "limit": 245
       },
       {
         "km": 5,
