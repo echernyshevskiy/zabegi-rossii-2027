@@ -1685,7 +1685,7 @@
     },
     "230": {
       "provider": "reviewed_abroad",
-      "reviewed_on": "2026-12-13",
+      "reviewed_on": "2026-12-25",
       "row": "230|03-20||W-NZL|-37.8578|175.6807|T|C|Хоббитский полумарафон|Хоббитон, Хинуэра|The Events Agency||Трейл по съёмочной площадке Хоббитона.|https://www.hobbitontours.com/halflingmarathon/|https://www.hobbitontours.com/halflingmarathon/",
       "detail": {
         "state": "soldout",
@@ -1698,6 +1698,7 @@
             "date": "2027-03-20",
             "time": "14:10",
             "price": 280,
+            "ascent": 603,
             "id": 1,
             "legacyKeys": [
               [
@@ -1711,6 +1712,7 @@
             "date": "2027-03-20",
             "time": "15:10",
             "price": 230,
+            "ascent": 298,
             "id": 2,
             "legacyKeys": [
               [
@@ -1745,7 +1747,10 @@
           "fragments": [
             "Journey through Hobbiton",
             "Waikato farmland",
-            "final aid station"
+            "final aid station",
+            "Middle-earth Halfling Marathon 2027 Halfling Marathon Course Map",
+            "Elevation gain: 603m Aid stations are at 5.6km",
+            "Elevation gain: 298m Aid stations are at 1.8km"
           ]
         }
       ]
