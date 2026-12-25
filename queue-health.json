@@ -1415,33 +1415,35 @@
     },
     "2026-12-25": {
       "day": "2026-12-25",
-      "checked_at": "2026-12-24T22:03:25.248463+00:00",
-      "pending": 7,
+      "checked_at": "2026-12-25T07:44:01.796775+00:00",
+      "pending": 9,
       "ready": 0,
-      "executor": 7,
+      "executor": 9,
       "documents": 0,
-      "older_than_14": 0,
+      "older_than_14": 1,
       "unknown_age": 0,
       "complete": false,
       "source_errors": 14,
       "sources": {
+        "calendar": 4,
         "toplist-134": 1,
-        "probeg-index": 1,
         "marathonec": 1,
-        "getrun-index": 1,
-        "calendar": 4
+        "getrun-index": 3,
+        "probeg-index": 1
       },
       "source_labels": {
         "toplist-134": "Золотая верста",
         "probeg-index": "Трейл-забег «O-Trail. Дигория Ультра Трейл»",
         "marathonec": "Nikola-Lenivets Winter Wild Trail",
-        "getrun-index": "Nikola-Lenivets Winter Wild Trail",
+        "getrun-index": "Вышний Волочек Race",
         "calendar": "Трейлфест «Южный слон»"
       },
-      "old_sources": {},
+      "old_sources": {
+        "getrun-index": 1
+      },
       "fields": {
+        "date_range": 4,
         "course_changes": 1,
-        "date_range": 2,
         "night_start": 4
       }
     }

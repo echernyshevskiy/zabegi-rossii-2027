@@ -371141,6 +371141,79 @@
       "merge_sha": "737aa2b003f762cc30254bfae46ae599a76de65a",
       "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/589",
       "merged_at": "2026-12-24T17:10:43Z"
+    },
+    "0185355263d7755403045ebc70050950011b65090ea9df5a094e561e18b4880d": {
+      "base_sha": "737aa2b003f762cc30254bfae46ae599a76de65a",
+      "changes": [
+        {
+          "policy_version": 2,
+          "race": "Aurora Trail",
+          "race_id": 92,
+          "field": "price_rub",
+          "start": "2027-03-13",
+          "end": "2027-03-13",
+          "slot_id": 4,
+          "binding_verified": true,
+          "subject": "40 км",
+          "old": 4000,
+          "evidence": [
+            {
+              "source": "official-commerce-92",
+              "url": "https://api.auroratrail.run/api/prices",
+              "rank": 1,
+              "role": "primary",
+              "value": 5000,
+              "checked_at": "2026-12-25T07:41:07.341474+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 40,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Текущий тариф API организатора, сверенный с кодом на странице",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "race_courses": 5,
+          "new": 5000,
+          "selected": {
+            "source": "official-commerce-92",
+            "url": "https://api.auroratrail.run/api/prices",
+            "rank": 1,
+            "role": "primary",
+            "value": 5000,
+            "checked_at": "2026-12-25T07:41:07.341474+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 40,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Текущий тариф API организатора, сверенный с кодом на странице",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": false,
+          "sharp_price": false,
+          "old_tariff": {}
+        }
+      ],
+      "files": {
+        "work/race_details.json": "76a19f324fce90e6d9743b031a0b091bfeeb662fed6f385f7bb3e798121af613",
+        "work/races.txt": "70a34c5fa8b81552a3204c49aecf1abcc6800f5457262a14a722604deae2fc3e"
+      }
     }
   },
   "history": [
@@ -509967,7 +510040,7 @@
       "since": "737aa2b003f762cc30254bfae46ae599a76de65a"
     }
   },
-  "current": "",
+  "current": "0185355263d7755403045ebc70050950011b65090ea9df5a094e561e18b4880d",
   "conflicts": {
     "b3e19722184b5517e0f02e3cc174c3aee64c34d3195beba15e39138f8d1e17db": {
       "first_seen": "2026-12-10",
