@@ -63,6 +63,11 @@ def best_evidence(evidence):
     usable=[e for e in evidence if (e.get('rank') in (1,2) or e.get('rank')==3 and e.get('document_verified')) and not any(e.get(k) for k in ('unavailable','suspicious','service'))
             and e.get('decision')!='review' and trusted_url(e.get('url',''))]
     if not usable:return []
+    # Лимит из программы площадки не перебивает положение: при расхождении ни то ни другое не берём.
+    documents=[e for e in evidence if e.get('rank')==3 and not e.get('unavailable')]
+    programme=[e for e in usable if e.get('programme_limit')]
+    if any(p['value']!=d['value'] for p in programme for d in documents):
+        return programme+[d for d in documents if trusted_url(d.get('url',''))]
     rank=min(e['rank'] for e in usable)
     return [e for e in usable if e['rank']==rank]
 
@@ -113,7 +118,9 @@ def choose(evidence, *, field=None):
 def describe_conflict(peers):
     observations = sorted({(e['source'], e['url'], json.dumps(e['value'], ensure_ascii=False, sort_keys=True))
                            for e in peers})
-    return 'Источники одного ранга расходятся: ' + '; '.join(
+    head = ('Программа на площадке расходится с положением: ' if len({e.get('rank') for e in peers}) > 1
+            else 'Источники одного ранга расходятся: ')
+    return head + '; '.join(
         f'{value} ({source}, {url})' for source, url, value in observations
     )
 
@@ -176,6 +183,7 @@ def normalize(report,races,registry,documents=None,*,include_confirmed=False):
                 explicit=f.get('explicit',True),valid_from=f.get('valid_from'),valid_through=f.get('valid_through'),
                 tariff_verified=f.get('tariff_verified',False),document_verified=auxiliary and field in ('slot_start','time_limit_min'),
                 clears=bool(f.get('clears')))
+            if f.get('programme_limit'):proof['programme_limit']=True
             if field=='registration' and rank==1:
                 from pilot.auto_apply_replay import explicit_status
                 proof['explicit']=bool(f.get('explicit') or explicit_status(result,f) or result['source'].startswith('official-'))

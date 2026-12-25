@@ -296,7 +296,9 @@ def field_observations(report, baselines, configured, verified_documents):
             key, field_name, value, subject = classified
             reason = service_time_reason(field, source.key, race['id'], verified_documents)
             decision = 'ignored' if reason else field['decision']
-            if (decision == 'observed_only' and field_name not in ('slot_start', 'km', 'ascent_m', 'price_rub')) or (
+            # Лимит из программы сам вопроса не создаёт, но виден в вопросе, если положение называет другой.
+            if (decision == 'observed_only' and field_name not in ('slot_start', 'km', 'ascent_m', 'price_rub')
+                    and not field.get('programme_limit')) or (
                     decision == 'review' and field_name == 'slot_start' and field['baseline'] is None
                     and isinstance(value,str) and value.endswith(' 00:00') and role_rank(field_name, source.key) < 2):
                 continue

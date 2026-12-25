@@ -1929,7 +1929,7 @@ def snapshot_signature():
              'pilot/race_additions.py','pilot/race_additions.json','pilot/reviewed_additions.py','pilot/late_season_sources.py','pilot/calendar_discovery.py',
              'pilot/discovery_groups.py','pilot/review_queue.py','pilot/night_start.py',
              'pilot/discovery_primary.py','pilot/zabeg_series.py',
-             'pilot/source_transport.py','pilot/ascent.py','pilot/registration_deadline.py','pilot/start_programme.py','pilot/course_identity.py','pilot/course_bindings.json','pilot/course_key_aliases.json','pilot/proposal_validation.py',
+             'pilot/source_transport.py','pilot/ascent.py','pilot/programme_limit.py','pilot/registration_deadline.py','pilot/start_programme.py','pilot/course_identity.py','pilot/course_bindings.json','pilot/course_key_aliases.json','pilot/proposal_validation.py',
              'pilot/primary_platforms.py','pilot/commercial.py','pilot/ironstar_prices.py','pilot/commercial_sources.json','pilot/tier_monitor.py','pilot/organizer_priorities.json','work/organizers.json','pilot/new_race_sources.py','pilot/candidate_cards.py','pilot/new_race_rules.json','pilot/new_race_cleanup.py','pilot/place_regions.json',
              'pilot/course_matching.py', 'pilot/course_reviews.json', 'pilot/document_links.py', 'pilot/document_monitor.py',
              'pilot/document_schedule.py','pilot/document_facts.py','pilot/executor_review.py','pilot/document_courses.py','pilot/document_schedules.json','requirements-pilot.txt')
@@ -1993,6 +1993,9 @@ def check_source(source, baseline, fixture_dir, *, shared=None):
             result=bind_result(result,baseline)
             from pilot.ascent import fields as ascent_fields
             result['fields'].extend(ascent_fields(result,baseline))
+            from pilot import programme_limit
+            if source.url.startswith(programme_limit.API):
+                result['fields'].extend(programme_limit.fields(data,result,baseline))
         if (any(f['field'] == 'course_addition' for f in result['fields'])
                 or (source.key.startswith('regulation-') and any(f['field']=='regulation_revision' for f in result['fields']))):
             result['document_edition'] = result['sha256']
