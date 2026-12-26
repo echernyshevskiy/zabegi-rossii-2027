@@ -2,18 +2,21 @@
 
 Подтверждение основных фактов не означает добавление в каталог или подтверждение регистрации, цены и времени.
 
-Запросов: 10. Статусы: children_only: 4, deferred: 12, needs_adapter: 429, needs_review: 10, unavailable: 1
+Запросов: 10. Статусы: children_only: 4, confirmed_core: 3, deferred: 17, needs_adapter: 442, needs_review: 7
 
 | Кандидат / ID | Результат | Первоисточник |
 |---|---|---|
-| discovery:b4aab67d3df22a64f7eb | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2227) |
-| discovery:7d5da1c3b9309011870f | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2307) |
-| discovery:df3c2ef5da78ae237ede | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2307) |
-| discovery:c11565db9e8ad7eafe0a | needs_review · RussiaRunning event is not explicitly running | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=6032027) |
-| discovery:4b1343240c77416eb81a | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2225) |
-| discovery:f87f7235c0878fb6785a | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2309) |
-| discovery:3977ca0fd16ca8e53105 | needs_review · Primary city does not match candidate | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PeterhofTrail) |
-| discovery:acf2e3aab365b109d038 | unavailable · ValueError | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=VecherniyzabegIVANKUPALATsvetokpaporotnika) |
-| discovery:97d69bfc6f1db78b54b7 | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2296) |
-| discovery:1f4145220dd28e0f6bfb | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2290) |
-| discovery:d24e836a28a61ecdf941 | needs_review · RussiaRunning dates are outside the explicit 2027 season | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=cut2028) |
+| discovery:d1d9bc6f94aecabb6ac5 | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2322) |
+| Пробег &quot;Крещенские морозы&quot; · 2027-01-19, 2027-01-19 · Ростов-на-Дону | confirmed_core | [Источник](https://racetime.online/ti/Morozy2027) |
+| XII Офицерский марафон им. Н.Н.Быкова · 2027-02-23, 2027-02-23 · Ростов-на-Дону | confirmed_core | [Источник](https://racetime.online/ti/Oficermarathon2027) |
+| discovery:7d706c3b4eaf660aa303 | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2265) |
+| discovery:0a37e68c6f27c7759fd1 | needs_review · RussiaRunning dates are outside the explicit 2027 season | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IIIpolumarafonRusskiySever) |
+| discovery:50b7bce4ebef3af450fa | needs_review · Grom: дата на карточке не относится к сезону 2027: 22 ноября 2025 | [Источник](https://grom.place/competitions/grom-10k-izmajlovo) |
+| discovery:a7d5aba6fed31e232a23 | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2292) |
+| Костюмированный забег &quot;Сарапульская верста-2027&quot; · 2027-01-03, 2027-01-03 · 427960, Удмуртская Республика, г. Сарапул, ул. Красная площадь, д.8 | confirmed_core | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Sarapylversta2027) |
+| discovery:2a4cf6f33de250d086a9 | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2313) |
+| discovery:040e0a5cc4f6df4a4d30 | needs_review · &#x27;myrace&#x27; | [Источник](https://myrace.info/events/2315) |
+
+Найдены ссылки на положения. Содержание и сезон документов этим этапом не подтверждены:
+
+- [Документ 1](https://reg.russiarunning.com/file/0d93ecf3-1f76-4d72-b860-381a6b8a5890/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%9A%D0%BE%D1%81%D1%82%D1%8E%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.pdf/download)

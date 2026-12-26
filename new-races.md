@@ -1,4 +1,4 @@
-# Найдено, не добавлено: 672
+# Найдено, не добавлено: 673
 
 Ответ в #41: `добавить 4, 7`. Номера постоянные; перед PR карточка проверяется заново.
 
@@ -676,3 +676,4 @@
 | 871 | 2027-08-18 | Большая Чуйская Тропа · с. Кош-Агач | [источник](https://get.run/races/europe/russia/altay/s-kosh-agach/bolshaya-chuyskaya-tropa/) | Нет ссылки на знакомую площадку регистрации |
 | 872 | 2027-08-21 | Norilsk Trail — Трейл на Таймыре · Норильск | [источник](https://get.run/races/europe/russia/krasnoyarskiy-kray/norilsk/norilsk-trail/) | Нет ссылки на знакомую площадку регистрации |
 | 873 | 2027-01-02 | Пробег по Лужнецкой набережной за медаль · Москва | [источник](https://get.run/races/europe/russia/moskovskaya/moskva/probeg-po-luzhnetskoy-naberezhnoy/) | Нет ссылки на знакомую площадку регистрации |
+| 874 | 2027-01-09 | Командная эстафета SUBZERO RELAY SPRINT · Salavat | [источник](https://myrace.info/events/2322) | Primary city does not match candidate |
