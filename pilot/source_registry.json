@@ -4242,8 +4242,25 @@
         "2027-01-03",
         "2027-01-03"
       ],
-      "facts": [],
-      "reviewed_on": "2026-12-17",
+      "facts": [
+        {
+          "field": "slot_start",
+          "slot": "030102",
+          "slot_id": 1,
+          "km": 0.5,
+          "value": "2027-01-03 12:15",
+          "audience": "kids"
+        },
+        {
+          "field": "slot_start",
+          "slot": "030103",
+          "slot_id": 2,
+          "km": 0.5,
+          "value": "2027-01-03 12:15",
+          "audience": "kids"
+        }
+      ],
+      "reviewed_on": "2026-12-26",
       "additions": [
         {
           "slot": {
@@ -4313,6 +4330,131 @@
             }
           },
           "evidence": "Положение 2027: 4 км, от 16 лет, 2027-01-03, старт 10:05. Подтверждён отдельный очный билет."
+        },
+        {
+          "slot": {
+            "id": 8,
+            "name": "300 метров",
+            "label": "300 м",
+            "km": 0.3,
+            "date": "2027-01-03",
+            "time": "12:15",
+            "minAge": 3,
+            "maxAge": 6,
+            "audience": "kids",
+            "legacyKeys": [
+              [
+                0.3,
+                "300 метров"
+              ]
+            ],
+            "sourceBinding": {
+              "source": "russiarunning-commerce-169",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
+              "code": "030101"
+            }
+          },
+          "evidence": "Положение 2027: 300 м, участники 3–6 лет, 2027-01-03, старт 12:15. Подтверждён отдельный очный билет."
+        },
+        {
+          "slot": {
+            "id": 9,
+            "name": "800 метров, юноши",
+            "label": "800 м, мальчики",
+            "km": 0.8,
+            "date": "2027-01-03",
+            "time": "12:15",
+            "minAge": 9,
+            "maxAge": 10,
+            "audience": "kids",
+            "legacyKeys": [
+              [
+                0.8,
+                "800 метров, юноши"
+              ]
+            ],
+            "sourceBinding": {
+              "source": "russiarunning-commerce-169",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
+              "code": "030104"
+            }
+          },
+          "evidence": "Положение 2027: 800 м, участники 9–10 лет, 2027-01-03, старт 12:15. Подтверждён отдельный очный билет."
+        },
+        {
+          "slot": {
+            "id": 10,
+            "name": "800 метров, девушки",
+            "label": "800 м, девочки",
+            "km": 0.8,
+            "date": "2027-01-03",
+            "time": "12:15",
+            "minAge": 9,
+            "maxAge": 10,
+            "audience": "kids",
+            "legacyKeys": [
+              [
+                0.8,
+                "800 метров, девушки"
+              ]
+            ],
+            "sourceBinding": {
+              "source": "russiarunning-commerce-169",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
+              "code": "296e5e33-02a0-4a23-9efb-de7bb979c79e"
+            }
+          },
+          "evidence": "Положение 2027: 800 м, участники 9–10 лет, 2027-01-03, старт 12:15. Подтверждён отдельный очный билет."
+        },
+        {
+          "slot": {
+            "id": 11,
+            "name": "900 метров, юноши",
+            "label": "900 м, мальчики",
+            "km": 0.9,
+            "date": "2027-01-03",
+            "time": "12:15",
+            "minAge": 11,
+            "maxAge": 12,
+            "audience": "kids",
+            "legacyKeys": [
+              [
+                0.9,
+                "900 метров, юноши"
+              ]
+            ],
+            "sourceBinding": {
+              "source": "russiarunning-commerce-169",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
+              "code": "030105"
+            }
+          },
+          "evidence": "Положение 2027: 900 м, участники 11–12 лет, 2027-01-03, старт 12:15. Подтверждён отдельный очный билет."
+        },
+        {
+          "slot": {
+            "id": 12,
+            "name": "900 метров, девушки",
+            "label": "900 м, девочки",
+            "km": 0.9,
+            "date": "2027-01-03",
+            "time": "12:15",
+            "minAge": 11,
+            "maxAge": 12,
+            "audience": "kids",
+            "legacyKeys": [
+              [
+                0.9,
+                "900 метров, девушки"
+              ]
+            ],
+            "sourceBinding": {
+              "source": "russiarunning-commerce-169",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
+              "code": "030106"
+            }
+          },
+          "evidence": "Положение 2027: 900 м, участники 11–12 лет, 2027-01-03, старт 12:15. Подтверждён отдельный очный билет."
         }
       ]
     },
@@ -4325,7 +4467,7 @@
         "2027-01-03"
       ],
       "facts": [],
-      "reviewed_on": "2026-12-17",
+      "reviewed_on": "2026-12-26",
       "additions": [
         {
           "slot": {
@@ -4349,6 +4491,29 @@
             }
           },
           "evidence": "Положение 2027: 3 км, от 10 лет, 2027-01-03, старт 10:00. Подтверждён отдельный очный билет."
+        },
+        {
+          "slot": {
+            "id": 5,
+            "name": "1 км (с 10 лет)",
+            "label": "1 км",
+            "km": 1,
+            "date": "2027-01-03",
+            "time": "10:00",
+            "minAge": 10,
+            "legacyKeys": [
+              [
+                1,
+                "1 км (с 10 лет)"
+              ]
+            ],
+            "sourceBinding": {
+              "source": "russiarunning-commerce-170",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027",
+              "code": "1"
+            }
+          },
+          "evidence": "Положение 2027: 1 км, от 10 лет, 2027-01-03, общий старт 10:00. Подтверждён отдельный очный билет."
         }
       ]
     },
@@ -4621,6 +4786,49 @@
       ],
       "notes": "Раздел 4 положения, включая расписание, назван предварительной программой. Предварительное время обычно не берётся; здесь исключение по образцу №333, решение по нему принимает владелец слиянием PR: в карточке площадки часы неверны (10 км в 09:00, 2 км в 01:00), а программа на той же странице называет те же 11:00 и 11:30. Страницы файла сверены глазами. Дистанция 2 км (номер 2) пропущена при автодобавлении как короткая без пометки возраста; владелец 24.12.2026 согласился добавить её. Северная ходьба не добавлена: сверенное решение в pilot/course_reviews.json. 25.12.2026 площадка заменила файл: сверена новая редакция, добавлен адрес сбора (Красная, 3, Казачья площадь); даты, старты, лимит и дистанции прежние (reviews/new-year-331-regulation-2026-12-25.md)."
     },
+    "332": {
+      "url": "https://reg.russiarunning.com/file/37419bce-7644-4fc5-925b-7655c294bdf0/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%202027.pdf/download",
+      "sha256": "c637158dbf9cacefe3b504c661dc37e98930fc893c572e2d00d2d82b71f2a02e",
+      "media_type": "application/pdf",
+      "reviewed_on": "2026-12-26",
+      "dates": [
+        "2027-01-07",
+        "2027-01-07"
+      ],
+      "facts": [
+        {
+          "field": "slot_start",
+          "slot": "2026-5",
+          "slot_id": 1,
+          "km": 5,
+          "value": "2027-01-07 12:15"
+        }
+      ],
+      "additions": [
+        {
+          "slot": {
+            "id": 2,
+            "name": "Карнавальный забег на дистанцию 1 км",
+            "label": "1 км",
+            "km": 1,
+            "date": "2027-01-07",
+            "time": "12:00",
+            "legacyKeys": [
+              [
+                1,
+                "Карнавальный забег на дистанцию 1 км"
+              ]
+            ],
+            "sourceBinding": {
+              "source": "russiarunning-commerce-332",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026",
+              "code": "2026"
+            }
+          },
+          "evidence": "Регламент 2027: забег на 1 км для всех желающих, 2027-01-07, старт 12:00. Подтверждён отдельный очный билет."
+        }
+      ]
+    },
     "333": {
       "url": "https://reg.russiarunning.com/file/cb035d96-4cb5-415f-9b6d-0223f2aff5ee/HARD__RUN__2027.pdf/download",
       "sha256": "4ddfd807b1481fb095bd5641b6e4ac3fdd9f924fcf66c5860f15e3e6145f0796",
@@ -4794,6 +5002,22 @@
         "2027-01-01 09:00"
       ],
       "reason": "Часы в карточке площадки неверны (10 км в 09:00, 2,027 км в 01:00, ходьба в 02:00); по положению и программе на той же странице старты в 11:00 и 11:30"
+    },
+    "169": {
+      "values": [
+        "2027-01-03 10:00"
+      ],
+      "slots": [
+        "030102",
+        "030103"
+      ],
+      "reason": "Площадка даёт 10:00 всем дистанциям; по положению 2027 года детские 300–900 м стартуют в 12:15."
+    },
+    "332": {
+      "values": [
+        "2027-01-07 08:00"
+      ],
+      "reason": "Время в карточке площадки (08:00) служебное: по регламенту и программе на той же странице 1 км стартует в 12:00, 5 км — в 12:15."
     },
     "333": {
       "values": [
