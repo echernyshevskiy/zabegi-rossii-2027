@@ -13610,7 +13610,7 @@
         "name": "500 метров, мальчики",
         "label": "500 м, мальчики",
         "date": "2027-01-03",
-        "time": "10:00",
+        "time": "12:15",
         "id": 1,
         "legacyKeys": [
           [
@@ -13630,7 +13630,7 @@
         "name": "500 метров, девочки",
         "label": "500 м, девочки",
         "date": "2027-01-03",
-        "time": "10:00",
+        "time": "12:15",
         "id": 2,
         "legacyKeys": [
           [
@@ -13924,6 +13924,36 @@
         "field": "course",
         "slot_id": 7,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301"
+      },
+      "missing:8": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 8,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301"
+      },
+      "missing:9": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 9,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301"
+      },
+      "missing:10": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 10,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301"
+      },
+      "missing:11": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 11,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301"
+      },
+      "missing:12": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 12,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301"
       }
     },
     "deadline": "2026-12-28",
@@ -14038,7 +14068,9 @@
           "source": "russiarunning-commerce-170",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027",
           "code": "1"
-        }
+        },
+        "price": 1197,
+        "limit": 135
       }
     ],
     "state": "open",
@@ -14087,6 +14119,12 @@
         "kind": "missing",
         "field": "course",
         "slot_id": 4,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027"
+      },
+      "missing:5": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 5,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027"
       }
     },
@@ -23875,7 +23913,7 @@
           "url": "https://racetime.online/Kaluga_beg/losi2027",
           "code": "distance:15.0"
         },
-        "price": 3190
+        "price": 2790
       },
       {
         "km": 7.0,
@@ -30264,7 +30302,7 @@
         "km": 5,
         "name": "Спортивный забег на дистанцию 5 км",
         "date": "2027-01-07",
-        "time": "08:00",
+        "time": "12:15",
         "id": 1,
         "legacyKeys": [
           [
@@ -30296,7 +30334,8 @@
           "source": "russiarunning-commerce-332",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026",
           "code": "2026"
-        }
+        },
+        "price": 1800
       }
     ],
     "state": "open",
@@ -30330,6 +30369,12 @@
         "kind": "missing",
         "field": "course",
         "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026"
       }
     }
