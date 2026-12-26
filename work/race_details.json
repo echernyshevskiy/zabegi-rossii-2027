@@ -4,7 +4,7 @@
     "descriptionSource": "https://newyear.sport.mos.ru/",
     "state": "open",
     "regUrl": "https://grom.place/competitions/novogodnij-zabeg-2027",
-    "deadline": "2026-12-29",
+    "deadline": "2026-12-27",
     "slots": [
       {
         "km": 5,
@@ -13562,7 +13562,7 @@
     },
     "useSlotDistances": true,
     "regulationUrl": "https://reg.russiarunning.com/file/79882c2b-906c-4c6c-9de9-cf417ea52cd7/%D0%BF%D0%B5%D0%BB%D1%8C%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D0%B1%D0%BE%D0%BA%202027.docx/download",
-    "registrationNote": "Забеги стартуют с 15:00.",
+    "registrationNote": "Время старта расходится: на странице регистрации — с 13:00, основные дистанции в 13:50; в положении — с 15:00. Проверьте у организатора.",
     "registrationCheck": {
       "on": "2026-12-11",
       "state": "open",
@@ -13747,6 +13747,116 @@
           "code": "030109"
         },
         "price": 1400
+      },
+      {
+        "id": 8,
+        "name": "300 метров",
+        "label": "300 м",
+        "km": 0.3,
+        "date": "2027-01-03",
+        "time": "12:15",
+        "minAge": 3,
+        "maxAge": 6,
+        "audience": "kids",
+        "legacyKeys": [
+          [
+            0.3,
+            "300 метров"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "russiarunning-commerce-169",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
+          "code": "030101"
+        }
+      },
+      {
+        "id": 9,
+        "name": "800 метров, юноши",
+        "label": "800 м, мальчики",
+        "km": 0.8,
+        "date": "2027-01-03",
+        "time": "12:15",
+        "minAge": 9,
+        "maxAge": 10,
+        "audience": "kids",
+        "legacyKeys": [
+          [
+            0.8,
+            "800 метров, юноши"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "russiarunning-commerce-169",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
+          "code": "030104"
+        }
+      },
+      {
+        "id": 10,
+        "name": "800 метров, девушки",
+        "label": "800 м, девочки",
+        "km": 0.8,
+        "date": "2027-01-03",
+        "time": "12:15",
+        "minAge": 9,
+        "maxAge": 10,
+        "audience": "kids",
+        "legacyKeys": [
+          [
+            0.8,
+            "800 метров, девушки"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "russiarunning-commerce-169",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
+          "code": "296e5e33-02a0-4a23-9efb-de7bb979c79e"
+        }
+      },
+      {
+        "id": 11,
+        "name": "900 метров, юноши",
+        "label": "900 м, мальчики",
+        "km": 0.9,
+        "date": "2027-01-03",
+        "time": "12:15",
+        "minAge": 11,
+        "maxAge": 12,
+        "audience": "kids",
+        "legacyKeys": [
+          [
+            0.9,
+            "900 метров, юноши"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "russiarunning-commerce-169",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
+          "code": "030105"
+        }
+      },
+      {
+        "id": 12,
+        "name": "900 метров, девушки",
+        "label": "900 м, девочки",
+        "km": 0.9,
+        "date": "2027-01-03",
+        "time": "12:15",
+        "minAge": 11,
+        "maxAge": 12,
+        "audience": "kids",
+        "legacyKeys": [
+          [
+            0.9,
+            "900 метров, девушки"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "russiarunning-commerce-169",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
+          "code": "030106"
+        }
       }
     ],
     "state": "open",
@@ -13909,6 +14019,26 @@
         },
         "price": 1197,
         "limit": 135
+      },
+      {
+        "id": 5,
+        "name": "1 км (с 10 лет)",
+        "label": "1 км",
+        "km": 1,
+        "date": "2027-01-03",
+        "time": "10:00",
+        "minAge": 10,
+        "legacyKeys": [
+          [
+            1,
+            "1 км (с 10 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "russiarunning-commerce-170",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027",
+          "code": "1"
+        }
       }
     ],
     "state": "open",
@@ -14089,7 +14219,7 @@
     },
     "useSlotDistances": true,
     "regulationUrl": "https://reg.russiarunning.com/file/72e14fbd-8d06-4631-a89b-aec6065d84e7/%D0%BF%D0%B5%D0%BB%D1%8C%D0%BC%D0%B5%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%BA%D1%83%D0%B1%D0%BE%D0%BA%202027.docx/download",
-    "registrationNote": "Забеги стартуют с 14:00.",
+    "registrationNote": "Время старта расходится: на странице регистрации — с 13:00, основные дистанции в 13:50; в положении — с 14:00. Проверьте у организатора.",
     "registrationCheck": {
       "on": "2026-12-11",
       "state": "open",
@@ -14378,7 +14508,8 @@
       }
     },
     "deadline": "2027-01-05",
-    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenIzhevsk"
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PelmenIzhevsk",
+    "registrationNote": "Забеги стартуют с 14:00, основные дистанции — в 15:00."
   },
   "О-трейл «Эстафета поколений»": {
     "description": "Командный трейл в Лермонтове посвящён памяти павших в битве за Кавказ. В эстафете беговые этапы сочетаются со стрельбой из лазерного оружия.",
@@ -30147,6 +30278,25 @@
           "code": "2026-5"
         },
         "price": 3000
+      },
+      {
+        "id": 2,
+        "name": "Карнавальный забег на дистанцию 1 км",
+        "label": "1 км",
+        "km": 1,
+        "date": "2027-01-07",
+        "time": "12:00",
+        "legacyKeys": [
+          [
+            1,
+            "Карнавальный забег на дистанцию 1 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "russiarunning-commerce-332",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026",
+          "code": "2026"
+        }
       }
     ],
     "state": "open",
