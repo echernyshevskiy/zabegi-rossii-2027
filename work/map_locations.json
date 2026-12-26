@@ -1,4 +1,10 @@
 {
+  "1": {
+    "lat": 55.714203,
+    "lon": 37.556424,
+    "precision": "venue",
+    "source": "https://grom.place/competitions/novogodnij-zabeg-2027"
+  },
   "4": {
     "lat": 44.083963,
     "lon": 43.032195,
@@ -148,6 +154,18 @@
     "lon": 92.872586,
     "precision": "area",
     "source": "https://www.openstreetmap.org/relation/1430616"
+  },
+  "111": {
+    "lat": 44.605489,
+    "lon": 33.793887,
+    "precision": "venue",
+    "source": "https://crimeatrail.com/winter-trail"
+  },
+  "112": {
+    "lat": 54.11356,
+    "lon": 37.524466,
+    "precision": "venue",
+    "source": "https://reg.russiarunning.com/event/TWT2027"
   },
   "113": {
     "lat": 42.983024,
@@ -389,11 +407,23 @@
     "precision": "area",
     "source": "https://www.openstreetmap.org/relation/1752948"
   },
+  "154": {
+    "lat": 55.826684,
+    "lon": 37.482719,
+    "precision": "venue",
+    "source": "https://reg.russiarunning.com/file/51b0be32-3184-4920-94d8-7c7c57983ed5/88%20%D0%9F%D0%BE%D0%BA%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B5%20%D0%9F%D1%80%D1%83%D0%B4%D1%8B%2006.01.2027%20rr.pdf/download"
+  },
+  "155": {
+    "lat": 55.742722,
+    "lon": 37.795223,
+    "precision": "venue",
+    "source": "https://reg.russiarunning.com/event/ROZhDESTVENSKIYZABEG2027"
+  },
   "156": {
-    "lat": 55.611613,
-    "lon": 37.568516,
-    "precision": "area",
-    "source": "https://www.openstreetmap.org/relation/1879580"
+    "lat": 55.637911,
+    "lon": 37.544575,
+    "precision": "venue",
+    "source": "https://reg.russiarunning.com/file/ba324824-e588-4805-b4cd-7bcef704ef88/181%20%D0%B1%D0%B8%D1%82%D1%86%D0%B5%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%BF%D1%80%D1%8F%D0%BC%D0%B0%D1%8F%2010.01.2027%20rr.pdf/download"
   },
   "159": {
     "lat": 48.681876,
@@ -450,34 +480,34 @@
     "source": "https://www.openstreetmap.org/relation/3442022"
   },
   "169": {
-    "lat": 56.088403,
-    "lon": 54.247809,
-    "precision": "area",
-    "source": "https://www.openstreetmap.org/relation/2730507"
+    "lat": 56.091667,
+    "lon": 54.238303,
+    "precision": "venue",
+    "source": "https://www.openstreetmap.org/relation/5488091"
   },
   "170": {
-    "lat": 55.742677,
-    "lon": 37.795664,
-    "precision": "area",
-    "source": "https://www.openstreetmap.org/relation/18949231"
+    "lat": 55.742722,
+    "lon": 37.795223,
+    "precision": "venue",
+    "source": "https://reg.russiarunning.com/event/NOVOGODNIYZABEG2027"
   },
   "171": {
-    "lat": 57.052505,
-    "lon": 53.990612,
-    "precision": "area",
-    "source": "https://www.openstreetmap.org/relation/1027529"
+    "lat": 57.072973,
+    "lon": 53.979241,
+    "precision": "venue",
+    "source": "https://www.openstreetmap.org/way/1391561466"
   },
   "172": {
-    "lat": 47.22226,
-    "lon": 39.719874,
-    "precision": "area",
-    "source": "https://www.openstreetmap.org/relation/1285772"
+    "lat": 47.260189,
+    "lon": 39.681567,
+    "precision": "venue",
+    "source": "https://www.openstreetmap.org/relation/13606215"
   },
   "173": {
-    "lat": 56.852973,
-    "lon": 53.210307,
-    "precision": "area",
-    "source": "https://www.openstreetmap.org/relation/954515"
+    "lat": 56.852814,
+    "lon": 53.205529,
+    "precision": "venue",
+    "source": "https://www.openstreetmap.org/relation/6638938"
   },
   "174": {
     "lat": 44.105047,
@@ -1008,17 +1038,16 @@
     "source": "https://www.openstreetmap.org/relation/14253147"
   },
   "289": {
-    "lat": 55.996844,
-    "lon": 92.873593,
-    "precision": "area",
-    "auto": true,
-    "source": "https://www.openstreetmap.org/relation/3989645"
+    "lat": 55.998354,
+    "lon": 92.884966,
+    "precision": "venue",
+    "source": "https://www.openstreetmap.org/relation/944055"
   },
   "290": {
-    "lat": 55.890611,
-    "lon": 42.139977,
-    "precision": "area",
-    "source": "https://www.openstreetmap.org/relation/7095152"
+    "lat": 55.907054,
+    "lon": 42.166464,
+    "precision": "venue",
+    "source": "https://racereg.ru/events/event_detail/muromskij-trejl-1/"
   },
   "291": {
     "lat": 59.745242,
@@ -1276,11 +1305,10 @@
     "source": "https://www.openstreetmap.org/relation/2746820"
   },
   "332": {
-    "lat": 48.708191,
-    "lon": 44.515335,
-    "precision": "area",
-    "auto": true,
-    "source": "https://www.openstreetmap.org/relation/3374767"
+    "lat": 48.727718,
+    "lon": 44.543993,
+    "precision": "venue",
+    "source": "https://www.openstreetmap.org/way/548723643"
   },
   "333": {
     "lat": 45.035153,
@@ -1290,10 +1318,9 @@
     "source": "https://www.openstreetmap.org/relation/7373058"
   },
   "334": {
-    "lat": 47.22226,
-    "lon": 39.719874,
-    "precision": "area",
-    "auto": true,
-    "source": "https://www.openstreetmap.org/relation/1285772"
+    "lat": 47.243307,
+    "lon": 39.698817,
+    "precision": "venue",
+    "source": "https://www.openstreetmap.org/relation/1991345"
   }
 }
