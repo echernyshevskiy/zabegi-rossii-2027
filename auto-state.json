@@ -388618,6 +388618,140 @@
       "merge_sha": "d62421d3a361f23d20a520e5eb9f12d2eda4709c",
       "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/630",
       "merged_at": "2026-12-26T16:13:36Z"
+    },
+    "9ee4c84f1a625fe00f5355b1f2d1d2a7815330fca156faf4f0c7a84c11444794": {
+      "base_sha": "d62421d3a361f23d20a520e5eb9f12d2eda4709c",
+      "changes": [
+        {
+          "policy_version": 2,
+          "race": "Энергия весны",
+          "race_id": 242,
+          "field": "registration",
+          "start": "2027-04-11",
+          "end": "2027-04-11",
+          "slot_id": null,
+          "binding_verified": false,
+          "subject": "event",
+          "old": "unknown",
+          "evidence": [
+            {
+              "source": "new-race-242",
+              "url": "https://racetime.online/orenburg/energiavesny2027",
+              "rank": 1,
+              "role": "primary",
+              "value": "open",
+              "checked_at": "2026-12-27T07:09:31.307951+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Явный статус площадки",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "new": "open",
+          "selected": {
+            "source": "new-race-242",
+            "url": "https://racetime.online/orenburg/energiavesny2027",
+            "rank": 1,
+            "role": "primary",
+            "value": "open",
+            "checked_at": "2026-12-27T07:09:31.307951+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": false,
+            "slot_km": null,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Явный статус площадки",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": true,
+          "old_registration_check": null
+        },
+        {
+          "policy_version": 2,
+          "race": "ЗаБег.РФ · Зеленоградск",
+          "race_id": 28,
+          "field": "price_rub",
+          "start": "2027-05-22",
+          "end": "2027-05-22",
+          "slot_id": 4,
+          "binding_verified": true,
+          "subject": "21.1 км",
+          "old": 3812,
+          "evidence": [
+            {
+              "source": "heroleague-formats-28",
+              "url": "https://heroleague.ru/api/event_format/event/zabeg2027_463828_2205",
+              "rank": 1,
+              "role": "primary",
+              "value": 4070,
+              "checked_at": "2026-12-27T07:09:08.847318+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 21.1,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Текущий публичный тариф Лиги Героев для точного кода бегового формата",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "new": 4070,
+          "selected": {
+            "source": "heroleague-formats-28",
+            "url": "https://heroleague.ru/api/event_format/event/zabeg2027_463828_2205",
+            "rank": 1,
+            "role": "primary",
+            "value": 4070,
+            "checked_at": "2026-12-27T07:09:08.847318+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 21.1,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Текущий публичный тариф Лиги Героев для точного кода бегового формата",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": true,
+          "sharp_price": false,
+          "old_tariff": {}
+        }
+      ],
+      "files": {
+        "work/race_details.json": "f87397a1da2e4d6b4a43b8ed53b127a5a487b1440c3403522d531e0f457432a5",
+        "work/races.txt": "fb095329151b10daba047aca885935d262243e7ddb8c14b48a0b76a51f46e6a6"
+      }
     }
   },
   "history": [
@@ -538831,7 +538965,7 @@
       "since": "d62421d3a361f23d20a520e5eb9f12d2eda4709c"
     }
   },
-  "current": "",
+  "current": "9ee4c84f1a625fe00f5355b1f2d1d2a7815330fca156faf4f0c7a84c11444794",
   "conflicts": {
     "b3e19722184b5517e0f02e3cc174c3aee64c34d3195beba15e39138f8d1e17db": {
       "first_seen": "2026-12-10",
@@ -538856,12 +538990,12 @@
     "2cf1cd5cf04bcec951f79d5cd94ba6d8e16f61958bf538fb1535991cef87e810": {
       "first_seen": "2026-12-14",
       "race_id": 79,
-      "last_seen": "2026-12-26"
+      "last_seen": "2026-12-27"
     },
     "76a56dc915e78be9d94d4ae1f266cf7e291101b8cd9cbfd04fc1415fb7335cc1": {
       "first_seen": "2026-12-14",
       "race_id": 79,
-      "last_seen": "2026-12-26"
+      "last_seen": "2026-12-27"
     }
   }
 }
