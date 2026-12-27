@@ -3800,7 +3800,7 @@
           "url": "https://heroleague.ru/api/event_format/event/zabeg2027_463828_2205",
           "code": "zabeg2027_463828_2205_21"
         },
-        "price": 3812
+        "price": 4070
       }
     ]
   },
@@ -20985,7 +20985,7 @@
         "label": "5 км"
       }
     ],
-    "state": "unknown",
+    "state": "open",
     "regUrl": "https://racetime.online/orenburg/energiavesny2027",
     "addedOn": "2026-12-13",
     "newUntil": "2026-12-27",
@@ -21001,7 +21001,12 @@
       "owner": false,
       "identity_version": 2
     },
-    "useSlotDistances": true
+    "useSlotDistances": true,
+    "registrationCheck": {
+      "on": "2026-12-27",
+      "state": "open",
+      "url": "https://racetime.online/orenburg/energiavesny2027"
+    }
   },
   "Бегущий Нальчик": {
     "description": "Шоссейный забег в Нальчике проходит по асфальту. В маршрут входят аллеи Атажукинского сада, с трассы открывается вид на Кавказский хребет. Для первого старта организаторы предлагают маршрут с ровным профилем.",
