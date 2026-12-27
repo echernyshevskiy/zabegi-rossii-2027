@@ -31022,5 +31022,575 @@
     ],
     "description": "Трейл по долинам и плато Каппадокии, среди скальных «дымоходов фей», со стартом и финишем в центре Ургюпа. Проводится с 2014 года и известен под прежним названием Cappadocia Ultra-Trail. Кроме личных дистанций есть командный зачёт.",
     "descriptionSource": "https://cappadociamagictrails.com/en/pages/argeus-travel-and-events"
+  },
+  "Римский марафон": {
+    "state": "soldout",
+    "originalName": "Run Rome The Marathon",
+    "utcOffset": "+01:00",
+    "regUrl": "https://www.runromethemarathon.com/en/",
+    "registrationNote": "На марафон открыт лист ожидания. На забег 5 км запись идёт отдельно.",
+    "slots": [
+      {
+        "km": 42.195,
+        "date": "2027-03-14",
+        "time": "08:30",
+        "limit": 420,
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      },
+      {
+        "km": 5,
+        "date": "2027-03-13",
+        "name": "Fun Run",
+        "id": 2,
+        "legacyKeys": [
+          [
+            5,
+            "Fun Run"
+          ]
+        ]
+      }
+    ],
+    "description": "Марафон проходит по историческому центру Рима: старт у Императорских форумов, на трассе площади Венеции, Навона и Испании и собор Святого Петра, финиш в Большом цирке. Накануне проводится городской забег, открытый для любого возраста.",
+    "descriptionSource": "https://www.runromethemarathon.com/en/home-2025-en-2/marathon/"
+  },
+  "Марафон Мон-Сен-Мишель": {
+    "state": "unknown",
+    "originalName": "Marathon du Mont Saint-Michel",
+    "utcOffset": "+01:00",
+    "regUrl": "https://montsaintmichel.gouv.fr/evenements/2027-marathon-du-mont-saint-michel",
+    "registrationNote": "Места на марафон и трейлы разыграны жеребьёвкой. На полумарафон и 10 км запись прямая, пока есть места: их наличие уточняйте у организатора.",
+    "lottery": {
+      "season": 2027,
+      "opens": "2026-10-13",
+      "closes": "2026-11-01",
+      "results": "2026-11-03",
+      "url": "https://montsaintmichel.gouv.fr/evenements/2027-marathon-du-mont-saint-michel"
+    },
+    "slots": [
+      {
+        "km": 90,
+        "date": "2027-03-20",
+        "name": "Ultra Trail",
+        "id": 1,
+        "legacyKeys": [
+          [
+            90,
+            "Ultra Trail"
+          ]
+        ]
+      },
+      {
+        "km": 45,
+        "date": "2027-03-20",
+        "name": "Trail de la Baie",
+        "id": 2,
+        "legacyKeys": [
+          [
+            45,
+            "Trail de la Baie"
+          ]
+        ]
+      },
+      {
+        "km": 42.195,
+        "date": "2027-03-21",
+        "id": 3,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      },
+      {
+        "km": 21.1,
+        "date": "2027-03-21",
+        "name": "Semi du Rivage",
+        "id": 4,
+        "legacyKeys": [
+          [
+            21.1,
+            "Semi du Rivage"
+          ]
+        ]
+      },
+      {
+        "km": 10,
+        "date": "2027-03-21",
+        "name": "Boucle de Cancale",
+        "id": 5,
+        "legacyKeys": [
+          [
+            10,
+            "Boucle de Cancale"
+          ]
+        ]
+      }
+    ],
+    "description": "Марафон стартует в бретонском Канкале и идёт вдоль залива к дамбе у аббатства Мон-Сен-Мишель. После восьмилетнего перерыва к дорожным дистанциям добавлены два трейла: ультра из Фужера и забег из Авранша.",
+    "descriptionSource": "https://montsaintmichel.gouv.fr/evenements/2027-marathon-du-mont-saint-michel"
+  },
+  "Марафон «Комрадс»": {
+    "state": "soldout",
+    "originalName": "Comrades Marathon",
+    "utcOffset": "+02:00",
+    "regUrl": "https://comrades.com/2027-entry-schedule",
+    "currency": "ZAR",
+    "registrationNote": "Приём заявок закончен. Замены разыгрываются только среди тех, кто подавал заявку в жеребьёвке. Длина около 90 км, точную объявят перед стартом. Сбор сервиса регистрации — сверх взноса.",
+    "slots": [
+      {
+        "km": 90,
+        "date": "2027-06-13",
+        "time": "05:00",
+        "price": 4500,
+        "limit": 720,
+        "id": 1,
+        "legacyKeys": [
+          [
+            90,
+            ""
+          ]
+        ]
+      }
+    ],
+    "description": "Сверхмарафон между Питермарицбургом и Дурбаном. В столетний год бегут «вниз»: от Питермарицбурга к побережью, с финишем на регбийном стадионе Kings Park в Дурбане.",
+    "descriptionSource": "https://comrades.com/race-information"
+  },
+  "Лох-Несский марафон": {
+    "state": "open",
+    "originalName": "Loch Ness Marathon",
+    "utcOffset": "+01:00",
+    "regUrl": "https://caledoniangroupevents.co.uk/loch-ness-marathon",
+    "slots": [
+      {
+        "km": 42.195,
+        "date": "2027-09-26",
+        "time": "10:00",
+        "limit": 420,
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      },
+      {
+        "km": 10,
+        "date": "2027-09-26",
+        "name": "River Ness 10K",
+        "time": "10:30",
+        "id": 2,
+        "legacyKeys": [
+          [
+            10,
+            "River Ness 10K"
+          ]
+        ]
+      },
+      {
+        "km": 5,
+        "date": "2027-09-26",
+        "name": "River Ness 5K",
+        "time": "09:30",
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "River Ness 5K"
+          ]
+        ]
+      }
+    ],
+    "description": "Марафон идёт из вересковых холмов вдоль юго-восточного берега озера Лох-Несс и заканчивается в Инвернессе, столице Шотландского нагорья. На старт участников привозят автобусами. Рядом проходят короткие забеги по берегу реки Несс.",
+    "descriptionSource": "https://caledoniangroupevents.co.uk/loch-ness-marathon/event/loch-ness-marathon"
+  },
+  "Алматы марафон": {
+    "state": "open",
+    "originalName": "Almaty Marathon",
+    "utcOffset": "+05:00",
+    "regUrl": "https://almaty-marathon.kz/en/events/almaty_marathon_2027/reg/",
+    "currency": "KZT",
+    "slots": [
+      {
+        "km": 42.195,
+        "date": "2027-10-03",
+        "price": 25000,
+        "limit": 360,
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      },
+      {
+        "km": 21.0975,
+        "date": "2027-10-03",
+        "price": 22000,
+        "limit": 180,
+        "id": 2,
+        "legacyKeys": [
+          [
+            21.0975,
+            ""
+          ]
+        ]
+      },
+      {
+        "km": 10,
+        "date": "2027-10-03",
+        "price": 20000,
+        "limit": 120,
+        "id": 3,
+        "legacyKeys": [
+          [
+            10,
+            ""
+          ]
+        ]
+      }
+    ],
+    "description": "Забег проводится с 2012 года. Трасса идёт по главным улицам Алматы с видом на Заилийский Алатау, старт на площади Абая, финиш на площади Республики. Часть взносов идёт на благотворительные проекты.",
+    "descriptionSource": "https://almaty-marathon.kz/en/events/almaty_marathon_2027/"
+  },
+  "Марафон Ниагарского водопада": {
+    "state": "unknown",
+    "originalName": "Niagara Falls International Marathon",
+    "utcOffset": "-04:00",
+    "regUrl": "https://niagarafallsmarathon.com/registration.html",
+    "registrationNote": "Открытие записи на 2027 год организатор пока не объявил. Время старта предварительное, трасса закрывается в 15:00.",
+    "slots": [
+      {
+        "km": 42.195,
+        "date": "2027-10-24",
+        "time": "08:15",
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      },
+      {
+        "km": 21.0975,
+        "date": "2027-10-24",
+        "time": "08:15",
+        "id": 2,
+        "legacyKeys": [
+          [
+            21.0975,
+            ""
+          ]
+        ]
+      },
+      {
+        "km": 10,
+        "date": "2027-10-24",
+        "time": "07:30",
+        "id": 3,
+        "legacyKeys": [
+          [
+            10,
+            ""
+          ]
+        ]
+      }
+    ],
+    "description": "Забег с 1974 года идёт вдоль водопада и реки Ниагара. Все дистанции теперь проходят целиком по канадской стороне: старт на бульваре Фоллсвью, финиш у конгресс-центра. Марафон даёт квалификацию на Бостон.",
+    "descriptionSource": "https://niagarafallsmarathon.com/marathon-event.html"
+  },
+  "Венецианский марафон": {
+    "state": "unknown",
+    "originalName": "Venicemarathon",
+    "utcOffset": "+02:00",
+    "regUrl": "https://www.venicemarathon.it/",
+    "slots": [
+      {
+        "km": 42.195,
+        "date": "2027-10-24",
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      }
+    ]
+  },
+  "Валенсийский полумарафон": {
+    "state": "soldout",
+    "originalName": "Valencia Half Marathon Trinidad Alfonso",
+    "utcOffset": "+02:00",
+    "regUrl": "https://www.valenciaciudaddelrunning.com/en/half/valencia-half-marathon-registration-info/",
+    "currency": "EUR",
+    "registrationNote": "Номера разыграны жеребьёвкой; работает лист ожидания, цена указана для него. Без национальной лицензии — ещё 4 евро.",
+    "slots": [
+      {
+        "km": 21.0975,
+        "date": "2027-10-24",
+        "time": "08:25",
+        "price": 100,
+        "limit": 165,
+        "id": 1,
+        "legacyKeys": [
+          [
+            21.0975,
+            ""
+          ]
+        ]
+      }
+    ],
+    "description": "Городской полумарафон в Валенсии известен быстрой трассой и мировыми рекордами. Стартовые номера распределяются заранее: сначала прошлогодним участникам, затем жеребьёвкой и по листу ожидания.",
+    "descriptionSource": "https://www.valenciaciudaddelrunning.com/en/half/presentation-half-marathon/"
+  },
+  "Марафон по Тропе инков к Мачу-Пикчу": {
+    "state": "open",
+    "originalName": "Inca Trail Marathon to Machu Picchu",
+    "utcOffset": "-05:00",
+    "regUrl": "https://www.eriksadventures.com/inca-trail-marathon-race-to-machu-picchu-peru/",
+    "registrationNote": "Отдельного взноса за забег нет: участие продаётся туром на 9 дней (3–12 ноября), за 3975 долларов с человека.",
+    "slots": [
+      {
+        "km": 42.195,
+        "date": "2027-11-08",
+        "time": "05:50",
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      },
+      {
+        "km": 21.0975,
+        "date": "2027-11-08",
+        "time": "06:30",
+        "id": 2,
+        "legacyKeys": [
+          [
+            21.0975,
+            ""
+          ]
+        ]
+      }
+    ],
+    "description": "Горный трейл в Андах с двумя высокими перевалами и спуском в тропический лес. Нынешняя трасса идёт не по классической Тропе инков, а мимо горы Салкантай, и заканчивается в Лукмабамбе, не доходя до Мачу-Пикчу. Участие — в составе тура.",
+    "descriptionSource": "https://www.eriksadventures.com/inca-trail-marathon-race-to-machu-picchu-peru/"
+  },
+  "Самаркандский марафон": {
+    "state": "open",
+    "originalName": "Samarkand Marathon",
+    "utcOffset": "+05:00",
+    "regUrl": "https://samarkandmarathon.uz/register/samarkandmarathon2027",
+    "currency": "UZS",
+    "deadline": "2027-11-05",
+    "deadlineTime": "23:59",
+    "slots": [
+      {
+        "km": 42.195,
+        "date": "2027-11-14",
+        "price": 350000,
+        "priceUntil": "2026-12-31",
+        "limit": 360,
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      },
+      {
+        "km": 21.0975,
+        "date": "2027-11-14",
+        "price": 300000,
+        "priceUntil": "2026-12-31",
+        "limit": 180,
+        "id": 2,
+        "legacyKeys": [
+          [
+            21.0975,
+            ""
+          ]
+        ]
+      },
+      {
+        "km": 10,
+        "date": "2027-11-13",
+        "price": 300000,
+        "priceUntil": "2026-12-31",
+        "limit": 100,
+        "id": 3,
+        "legacyKeys": [
+          [
+            10,
+            ""
+          ]
+        ]
+      },
+      {
+        "km": 5,
+        "date": "2027-11-13",
+        "price": 250000,
+        "priceUntil": "2026-12-31",
+        "limit": 50,
+        "id": 4,
+        "legacyKeys": [
+          [
+            5,
+            ""
+          ]
+        ]
+      },
+      {
+        "km": 2,
+        "date": "2027-11-13",
+        "price": 200000,
+        "priceUntil": "2026-12-31",
+        "limit": 20,
+        "id": 5,
+        "legacyKeys": [
+          [
+            2,
+            ""
+          ]
+        ]
+      }
+    ],
+    "description": "Международный благотворительный марафон в Самарканде: все дистанции стартуют и финишируют у площади Регистан. Старт привлекает внимание к доступности объектов культуры и искусства для людей с инвалидностью.",
+    "descriptionSource": "https://samarkandmarathon.uz/events/samarkandmarathon2027"
+  },
+  "Валенсийский марафон": {
+    "state": "closed",
+    "originalName": "Maratón Valencia Trinidad Alfonso",
+    "utcOffset": "+01:00",
+    "regUrl": "https://www.valenciaciudaddelrunning.com/en/marathon/registration-info/",
+    "currency": "EUR",
+    "registrationNote": "Заявки на жеребьёвку приняты, розыгрыш в январе. Цена — для выигравших; позже по листу ожидания 200 евро. Без национальной лицензии — ещё 4 евро.",
+    "lottery": {
+      "season": 2027,
+      "opens": "2026-12-15",
+      "closes": "2026-12-21",
+      "results": "2027-01-12",
+      "url": "https://www.valenciaciudaddelrunning.com/en/marathon/registration-info/"
+    },
+    "slots": [
+      {
+        "km": 42.195,
+        "date": "2027-12-05",
+        "time": "08:15",
+        "price": 180,
+        "limit": 330,
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      }
+    ],
+    "description": "Марафон с ровной быстрой трассой, которая начинается на площади Марафона и заканчивается на помосте над водой в Городе искусств и наук. Номера распределяются сначала прошлогодним участникам, затем жеребьёвкой.",
+    "descriptionSource": "https://www.valenciaciudaddelrunning.com/en/marathon/presentation/"
+  },
+  "Марафон Каймановых островов": {
+    "state": "open",
+    "originalName": "Cayman Islands Marathon",
+    "utcOffset": "-05:00",
+    "regUrl": "https://events.hakuapp.com/events/604564fb24fdc9c44341/registration_options",
+    "currency": "USD",
+    "slots": [
+      {
+        "km": 42.195,
+        "date": "2027-12-05",
+        "time": "04:30",
+        "price": 85,
+        "priceUntil": "2026-12-31",
+        "limit": 390,
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      },
+      {
+        "km": 21.0975,
+        "date": "2027-12-05",
+        "time": "05:00",
+        "price": 60,
+        "priceUntil": "2026-12-31",
+        "limit": 390,
+        "id": 2,
+        "legacyKeys": [
+          [
+            21.0975,
+            ""
+          ]
+        ]
+      }
+    ],
+    "description": "Небольшой карибский забег на острове Большой Кайман, стартующий до рассвета в Джорджтауне. Марафон проходят двумя кругами, самой многолюдной дистанцией остаётся половина. Трассы сертифицированы AIMS, марафон даёт квалификацию на Бостон.",
+    "descriptionSource": "https://www.caymanislandsmarathon.com/"
+  },
+  "Марафон Гонолулу": {
+    "state": "open",
+    "originalName": "JAL Honolulu Marathon",
+    "utcOffset": "-10:00",
+    "regUrl": "https://www.honolulumarathon.org/get-ready/how-to-enter/",
+    "slots": [
+      {
+        "km": 42.195,
+        "date": "2027-12-12",
+        "time": "05:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            42.195,
+            ""
+          ]
+        ]
+      },
+      {
+        "km": 10,
+        "date": "2027-12-12",
+        "name": "Start to Park 10K",
+        "time": "05:00",
+        "id": 2,
+        "legacyKeys": [
+          [
+            10,
+            "Start to Park 10K"
+          ]
+        ]
+      },
+      {
+        "km": 1.609,
+        "date": "2027-12-11",
+        "name": "Merrie Mile",
+        "time": "07:00",
+        "id": 3,
+        "legacyKeys": [
+          [
+            1.609,
+            "Merrie Mile"
+          ]
+        ]
+      }
+    ],
+    "description": "Марафон на Гавайях без лимита времени и квалификационных требований, поэтому подходит для первой дистанции. Старт затемно; в те же выходные проводят забег на 10 км по началу марафонской трассы и милю.",
+    "descriptionSource": "https://www.honolulumarathon.org/our-events/jal-honolulu-marathon/"
   }
 }
