@@ -1494,7 +1494,7 @@
     },
     "2026-12-27": {
       "day": "2026-12-27",
-      "checked_at": "2026-12-27T07:13:56.730938+00:00",
+      "checked_at": "2026-12-27T16:43:23.813561+00:00",
       "pending": 7,
       "ready": 0,
       "executor": 7,
@@ -1502,13 +1502,13 @@
       "older_than_14": 1,
       "unknown_age": 0,
       "complete": false,
-      "source_errors": 0,
+      "source_errors": 14,
       "sources": {
-        "toplist-134": 1,
-        "probeg-index": 1,
-        "marathonec": 1,
         "getrun-index": 1,
-        "calendar": 4
+        "toplist-134": 1,
+        "calendar": 4,
+        "marathonec": 1,
+        "probeg-index": 1
       },
       "source_labels": {
         "toplist-134": "Золотая верста",
@@ -1522,8 +1522,8 @@
       },
       "fields": {
         "course_changes": 1,
-        "date_range": 2,
-        "night_start": 4
+        "night_start": 4,
+        "date_range": 2
       }
     }
   }
