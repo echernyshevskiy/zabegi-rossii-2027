@@ -6835,6 +6835,165 @@
           ]
         }
       ]
+    },
+    "338": {
+      "provider": "reviewed_abroad",
+      "reviewed_on": "2026-12-28",
+      "row": "338|10-15|10-16|W-TUR|38.6301|34.9116|T|C|Каппадокийский ультратрейл|Ургюп, Каппадокия|Argeus Travel & Events||Трейл по долинам и плато Каппадокии.|https://cappadociamagictrails.com/|https://cappadociamagictrails.com/en/register",
+      "detail": {
+        "state": "open",
+        "originalName": "Salomon Cappadocia Magic Trails (Cappadocia Ultra-Trail)",
+        "currency": "TRY",
+        "utcOffset": "+03:00",
+        "regUrl": "https://cappadociamagictrails.com/en/register",
+        "deadline": "2027-10-05",
+        "deadlineTime": "17:00",
+        "registrationNote": "В цену входят обязательные страховка и взнос TAF — вместе 260 лир. Участникам старше 65 лет — скидка 50 %.",
+        "slots": [
+          {
+            "km": 117.66,
+            "date": "2027-10-16",
+            "time": "07:00",
+            "price": 9060,
+            "priceUntil": "2027-03-04",
+            "ascent": 3720,
+            "limit": 1440,
+            "id": 1,
+            "legacyKeys": [
+              [
+                117.66,
+                ""
+              ]
+            ]
+          },
+          {
+            "km": 62.97,
+            "date": "2027-10-16",
+            "time": "07:00",
+            "price": 7995,
+            "priceUntil": "2027-03-04",
+            "ascent": 2030,
+            "limit": 750,
+            "id": 2,
+            "legacyKeys": [
+              [
+                62.97,
+                ""
+              ]
+            ]
+          },
+          {
+            "km": 38.13,
+            "date": "2027-10-16",
+            "time": "10:00",
+            "price": 6185,
+            "priceUntil": "2027-03-04",
+            "ascent": 1122,
+            "limit": 420,
+            "id": 3,
+            "legacyKeys": [
+              [
+                38.13,
+                ""
+              ]
+            ]
+          },
+          {
+            "km": 14.61,
+            "date": "2027-10-15",
+            "time": "15:00",
+            "price": 4680,
+            "priceUntil": "2027-03-04",
+            "ascent": 301,
+            "limit": 240,
+            "id": 4,
+            "legacyKeys": [
+              [
+                14.61,
+                ""
+              ]
+            ]
+          }
+        ],
+        "description": "Трейл по долинам и плато Каппадокии, среди скальных «дымоходов фей», со стартом и финишем в центре Ургюпа. Проводится с 2014 года и известен под прежним названием Cappadocia Ultra-Trail. Кроме личных дистанций есть командный зачёт.",
+        "descriptionSource": "https://cappadociamagictrails.com/en/pages/argeus-travel-and-events"
+      },
+      "distance_ids": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "url": "https://cappadociamagictrails.com/en/pages/participation-terms-and-conditions",
+      "date_fragment": "Cappadocia Magic Trails · 14–17 October 2027",
+      "pages": [
+        {
+          "url": "https://cappadociamagictrails.com/en/pages/participation-terms-and-conditions",
+          "fragments": [
+            "Cappadocia Magic Trails · 14–17 October 2027. All times are local to Türkiye (GMT+3).",
+            "Friday 15 October 15:00 Race start MINI",
+            "Saturday 16 October 07:00 Race start ULTRA MEDIUM",
+            "Saturday 16 October 10:00 Race start SHORT"
+          ]
+        },
+        {
+          "url": "https://cappadociamagictrails.com/en/race/ultra",
+          "fragments": [
+            "117.66 km with 3,720 m of elevation gain",
+            "The race starts in Ürgüp town centre at 07:00 on 16 October 2027.",
+            "Runners must complete the course within 24 hours",
+            "23:59 on 4 March 2027 — TRY 8,800 + TRY 130 (TAF insurance) + TRY 130 (TAF participation fee)",
+            "Period 1 Valid — 15 Dec 2026 – 4 Mar 2027",
+            "by 17:00 on 5 October 2027"
+          ]
+        },
+        {
+          "url": "https://cappadociamagictrails.com/en/race/medium",
+          "fragments": [
+            "62.97 km with 2,030 m of ascent",
+            "The race starts in Ürgüp town centre at 07:00 on 16 October 2027.",
+            "You have 12 hours and 30 minutes to finish.",
+            "23:59 on 4 March 2027 — TRY 7,735 + TRY 130 (TAF insurance) + TRY 130 (TAF participation fee)",
+            "Period 1 Valid — 15 Dec 2026 – 4 Mar 2027",
+            "by 17:00 on 5 October 2027"
+          ]
+        },
+        {
+          "url": "https://cappadociamagictrails.com/en/race/short",
+          "fragments": [
+            "38.13 km with 1,122 m of ascent",
+            "The race starts in Ürgüp town centre at 10:00 on 16 October 2027.",
+            "You have 7 hours to finish.",
+            "23:59 on 4 March 2027 — TRY 5,925 + TRY 130 (TAF insurance) + TRY 130 (TAF participation fee)",
+            "Period 1 Valid — 15 Dec 2026 – 4 Mar 2027",
+            "by 17:00 on 5 October 2027"
+          ]
+        },
+        {
+          "url": "https://cappadociamagictrails.com/en/race/mini",
+          "fragments": [
+            "14.61 km with 301 m of ascent",
+            "The race starts in Ürgüp town centre at 15:00 on 15 October 2027.",
+            "You have 4 hours to finish.",
+            "23:59 on 4 March 2027 — TRY 4,420 + TRY 130 (TAF insurance) + TRY 130 (TAF participation fee)",
+            "Period 1 Valid — 15 Dec 2026 – 4 Mar 2027",
+            "by 17:00 on 5 October 2027"
+          ]
+        },
+        {
+          "url": "https://cappadociamagictrails.com/en/pages/argeus-travel-and-events",
+          "fragments": [
+            "Salomon Cappadocia Ultra-Trail®",
+            "Organised since 2014",
+            "Argeus Travel & Events"
+          ]
+        }
+      ],
+      "proposal": {
+        "issue": 633,
+        "request_id": "01a2b8d5-d064-705b-9af2-73d66b833761",
+        "proposal_digest": "3fd6d1ae06da22a4b1a8cb4f0fb3c9f07e54dd8f72909c7d3e951764d54b1365"
+      }
     }
   }
 }
