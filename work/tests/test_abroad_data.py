@@ -118,7 +118,7 @@ class AbroadBuildTests(unittest.TestCase):
         registry['races'].update({str(cls.ids[0]): [1], str(cls.ids[1]): [1]})
         (abroad/'distance_ids.json').write_text(json.dumps(registry, ensure_ascii=False), encoding='utf-8')
         # Курс ЦБ «на сегодня» (как при публикации): евро 90 ₽ — справочно 215 € ≈ 19 400 ₽.
-        cls.rates = {'date': moscow_today().isoformat(), 'rates': {'EUR': 90.0, 'USD': 80.0, 'GBP': 105.0, 'NZD': 45.0, 'AUD': 50.0, 'TRY': 1.6}}
+        cls.rates = {'date': moscow_today().isoformat(), 'rates': {'EUR': 90.0, 'USD': 80.0, 'GBP': 105.0, 'NZD': 45.0, 'AUD': 50.0, 'TRY': 1.6, 'ZAR': 4.5, 'KZT': 0.15, 'UZS': 0.0065}}
         (root/'rates.json').write_text(json.dumps(cls.rates), encoding='utf-8')
         cls.plain, cls.abroad = build(plain), build(abroad, '--cbr-rates', str(root/'rates.json'))
 
