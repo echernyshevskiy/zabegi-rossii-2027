@@ -61,7 +61,7 @@
     "slots": [
       {
         "km": 3,
-        "price": 1500,
+        "price": 2000,
         "date": "2027-01-07",
         "time": "13:00",
         "id": 1,
@@ -74,7 +74,7 @@
       },
       {
         "km": 10,
-        "price": 2800,
+        "price": 3000,
         "date": "2027-01-07",
         "time": "13:25",
         "id": 2,
@@ -87,7 +87,7 @@
       },
       {
         "km": 21.1,
-        "price": 3200,
+        "price": 3500,
         "date": "2027-01-07",
         "time": "13:15",
         "id": 3,
@@ -23918,7 +23918,7 @@
           "url": "https://racetime.online/Kaluga_beg/losi2027",
           "code": "distance:15.0"
         },
-        "price": 2790
+        "price": 3190
       },
       {
         "km": 7.0,
@@ -23936,7 +23936,7 @@
           "url": "https://racetime.online/Kaluga_beg/losi2027",
           "code": "distance:7.0"
         },
-        "price": 2790
+        "price": 3190
       }
     ],
     "state": "open",
@@ -29109,7 +29109,7 @@
         "name": "ПСБ 5 км",
         "date": "2027-05-22",
         "minAge": 16,
-        "price": 2197,
+        "price": 2350,
         "id": 4,
         "legacyKeys": [
           [
