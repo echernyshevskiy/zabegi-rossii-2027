@@ -30944,5 +30944,83 @@
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZaBeGRF22052027"
       }
     }
+  },
+  "Каппадокийский ультратрейл": {
+    "state": "open",
+    "originalName": "Salomon Cappadocia Magic Trails (Cappadocia Ultra-Trail)",
+    "currency": "TRY",
+    "utcOffset": "+03:00",
+    "regUrl": "https://cappadociamagictrails.com/en/register",
+    "deadline": "2027-10-05",
+    "deadlineTime": "17:00",
+    "registrationNote": "В цену входят обязательные страховка и взнос TAF — вместе 260 лир. Участникам старше 65 лет — скидка 50 %.",
+    "slots": [
+      {
+        "km": 117.66,
+        "date": "2027-10-16",
+        "time": "07:00",
+        "price": 9060,
+        "priceUntil": "2027-03-04",
+        "ascent": 3720,
+        "limit": 1440,
+        "id": 1,
+        "legacyKeys": [
+          [
+            117.66,
+            ""
+          ]
+        ]
+      },
+      {
+        "km": 62.97,
+        "date": "2027-10-16",
+        "time": "07:00",
+        "price": 7995,
+        "priceUntil": "2027-03-04",
+        "ascent": 2030,
+        "limit": 750,
+        "id": 2,
+        "legacyKeys": [
+          [
+            62.97,
+            ""
+          ]
+        ]
+      },
+      {
+        "km": 38.13,
+        "date": "2027-10-16",
+        "time": "10:00",
+        "price": 6185,
+        "priceUntil": "2027-03-04",
+        "ascent": 1122,
+        "limit": 420,
+        "id": 3,
+        "legacyKeys": [
+          [
+            38.13,
+            ""
+          ]
+        ]
+      },
+      {
+        "km": 14.61,
+        "date": "2027-10-15",
+        "time": "15:00",
+        "price": 4680,
+        "priceUntil": "2027-03-04",
+        "ascent": 301,
+        "limit": 240,
+        "id": 4,
+        "legacyKeys": [
+          [
+            14.61,
+            ""
+          ]
+        ]
+      }
+    ],
+    "description": "Трейл по долинам и плато Каппадокии, среди скальных «дымоходов фей», со стартом и финишем в центре Ургюпа. Проводится с 2014 года и известен под прежним названием Cappadocia Ultra-Trail. Кроме личных дистанций есть командный зачёт.",
+    "descriptionSource": "https://cappadociamagictrails.com/en/pages/argeus-travel-and-events"
   }
 }
