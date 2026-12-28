@@ -208,6 +208,21 @@ class LotteryWatchTests(unittest.TestCase):
                 self.assertTrue(missing['announced'])
                 self.assertIn('пропал', missing['note'])
 
+    def test_usual_lottery_period_names_a_page_of_the_profile(self):
+        usual = {rid: p for rid, p in profiles().items() if 'usual' in p.get('detail', {}).get('lottery', {})}
+        self.assertLessEqual({'221', '222', '223', '224', '225', '226', '227', '232'}, set(usual))
+        for rid, profile in usual.items():
+            with self.subTest(rid=rid):
+                self.assertIn(profile['detail']['lottery']['url'], [p['url'] for p in profile['pages']])
+
+    def test_qualifying_watch_speaks_of_selection_not_lottery(self):
+        watch = self.watched['223']['lottery_watch']
+        self.assertIn('Отбор 2028: блок об отборе без изменений', self.observe(watch, watch['current'])['note'])
+        announced = self.observe(watch, watch['current'].replace('2027', '2028'))
+        self.assertTrue(announced['announced'])
+        with self.assertRaises(ValueError):
+            check_lottery_watch({**watch, 'kind': 'ballot'})
+
     def test_russiarunning_api_page_is_read_as_data(self):
         # №300: адрес отдаёт JSON, а сборщик ждал HTML и каждый раз отклонял ответ.
         rid = '300'

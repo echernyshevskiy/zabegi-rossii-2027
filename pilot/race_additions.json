@@ -1166,7 +1166,12 @@
           }
         ],
         "description": "Трасса начинается у здания правительства Токио и заканчивается у Токийского вокзала. Между этими точками бегуны минуют ворота Каминаримон в Асакусе, район Рёгоку и торговые улицы Гиндзы.",
-        "descriptionSource": "https://www.marathon.tokyo/en/about/outline/"
+        "descriptionSource": "https://www.marathon.tokyo/en/about/outline/",
+        "lottery": {
+          "season": 2028,
+          "usual": "в августе",
+          "url": "https://www.marathon.tokyo/en/participants/guideline/"
+        }
       },
       "distance_ids": [
         1
@@ -1180,7 +1185,8 @@
             "Sunday, March 7, 2027",
             "International Participants: USD 230",
             "Start: 9:10 a.m.",
-            "7 hours(Start: 9:10 a.m. / Finish: 4:10 p.m.)"
+            "7 hours(Start: 9:10 a.m. / Finish: 4:10 p.m.)",
+            "(2) Application period:"
           ]
         },
         {
@@ -1223,7 +1229,12 @@
           }
         ],
         "description": "На ровной шоссейной трассе Берлинского марафона неоднократно устанавливали мировые рекорды. Незадолго до финиша бегуны проходят через Бранденбургские ворота. Вдоль маршрута выступают музыкальные группы.",
-        "descriptionSource": "https://www.generali-berlin-marathon.com/en/race-weekend/about-the-event"
+        "descriptionSource": "https://www.generali-berlin-marathon.com/en/race-weekend/about-the-event",
+        "lottery": {
+          "season": 2028,
+          "usual": "в октябре – начале ноября",
+          "url": "https://www.generali-berlin-marathon.com/en/registration/run"
+        }
       },
       "distance_ids": [
         1
@@ -1240,7 +1251,8 @@
         {
           "url": "https://www.generali-berlin-marathon.com/en/registration/run",
           "fragments": [
-            "Participation fee 215 €"
+            "Participation fee 215 €",
+            "Registration period for the lottery:"
           ]
         },
         {
@@ -1288,7 +1300,13 @@
           }
         ],
         "description": "Марафон идёт из Хопкинтона через пригороды Бостона и заканчивается на Бойлстон-стрит. В Ньютоне трасса поднимается на холм Хартбрейк. Для квалификационного отбора учитывают результат, показанный на другом марафоне.",
-        "descriptionSource": "https://www.baa.org/races/boston-marathon/info-for-spectators/"
+        "descriptionSource": "https://www.baa.org/races/boston-marathon/info-for-spectators/",
+        "lottery": {
+          "season": 2028,
+          "usual": "в сентябре",
+          "kind": "qualifying",
+          "url": "https://www.baa.org/races/boston-marathon/qualify/"
+        }
       },
       "distance_ids": [
         1
@@ -1299,7 +1317,8 @@
         {
           "url": "https://www.baa.org/races/boston-marathon/qualify/",
           "fragments": [
-            "the date of the 2027 Boston Marathon (April 19, 2027)"
+            "the date of the 2027 Boston Marathon (April 19, 2027)",
+            "during September’s registration period"
           ]
         },
         {
@@ -1316,7 +1335,14 @@
             "Heartbreak Hill"
           ]
         }
-      ]
+      ],
+      "lottery_watch": {
+        "season": 2028,
+        "kind": "qualifying",
+        "url": "https://www.baa.org/races/boston-marathon/qualify/",
+        "pattern": "Qualifier Registration for the \\d{4} Boston Marathon [^.]{0,80}\\.",
+        "current": "Qualifier Registration for the 2027 Boston Marathon has now closed."
+      }
     },
     "224": {
       "provider": "reviewed_abroad",
@@ -1341,7 +1367,12 @@
           }
         ],
         "description": "Из юго-восточного Лондона трасса ведёт мимо клипера «Катти Сарк» и пересекает Темзу по Тауэрскому мосту. Финиш расположен на улице Мэлл у Букингемского дворца.",
-        "descriptionSource": "https://www.londonmarathonevents.co.uk/london-marathon/course"
+        "descriptionSource": "https://www.londonmarathonevents.co.uk/london-marathon/course",
+        "lottery": {
+          "season": 2028,
+          "usual": "в конце апреля – начале мая",
+          "url": "https://www.londonmarathonevents.co.uk/london-marathon/article/ballot-2027-tcs-london-marathon-open-friday-24-april"
+        }
       },
       "distance_ids": [
         1
@@ -1368,6 +1399,12 @@
             "Tower Bridge",
             "The Mall",
             "Buckingham Palace"
+          ]
+        },
+        {
+          "url": "https://www.londonmarathonevents.co.uk/london-marathon/article/ballot-2027-tcs-london-marathon-open-friday-24-april",
+          "fragments": [
+            "open from 09:00 (British Summer Time) on Friday 24 April until 16:00 on Friday 1 May"
           ]
         }
       ],
@@ -1400,7 +1437,12 @@
           }
         ],
         "description": "У Кейптаунского марафона две стартовые площадки, у стадиона и на Бич-роуд. Потоки участников сходятся к общему финишу на Влей-роуд. Это первый африканский марафон в серии мировых мейджоров.",
-        "descriptionSource": "https://capetownmarathon.com/faq/"
+        "descriptionSource": "https://capetownmarathon.com/faq/",
+        "lottery": {
+          "season": 2028,
+          "usual": "в июне",
+          "url": "https://capetownmarathon.com/faq/"
+        }
       },
       "distance_ids": [
         1
@@ -1414,7 +1456,8 @@
             "The 42.2km Sanlam Cape Town Marathon (23 May 2027) has two starts",
             "The Stadium & Beach Road start",
             "Finish for all events is on Vlei Road",
-            "1st African Major"
+            "1st African Major",
+            "general ballot for the marathon, runs from"
           ]
         }
       ],
@@ -1448,7 +1491,12 @@
           }
         ],
         "description": "Марафон начинается на Миллер-стрит в Северном Сиднее. Бегуны пересекают мост Харбор-Бридж, проходят через город и финишируют у Сиднейского оперного театра.",
-        "descriptionSource": "https://www.tcssydneymarathon.com/marathon"
+        "descriptionSource": "https://www.tcssydneymarathon.com/marathon",
+        "lottery": {
+          "season": 2028,
+          "usual": "в конце сентября – середине октября",
+          "url": "https://www.tcssydneymarathon.com/marathon"
+        }
       },
       "distance_ids": [
         1
@@ -1463,7 +1511,8 @@
             "Mass participation Start 6:30am",
             "Miller Street, North Sydney",
             "Crossing the Sydney Harbour Bridge",
-            "The Sydney Opera House finish line"
+            "The Sydney Opera House finish line",
+            "When does the ballot open?"
           ]
         }
       ],
@@ -1499,7 +1548,12 @@
           }
         ],
         "description": "Ровная кольцевая трасса проходит через 29 районов Чикаго и возвращается в Грант-парк, где расположен старт. На этом маршруте неоднократно устанавливали мировые рекорды.",
-        "descriptionSource": "https://www.chicagomarathon.com/event-info/participant-information/course/"
+        "descriptionSource": "https://www.chicagomarathon.com/event-info/participant-information/course/",
+        "lottery": {
+          "season": 2028,
+          "usual": "в октябре",
+          "url": "https://www.chicagomarathon.com/apply/"
+        }
       },
       "distance_ids": [
         1
@@ -1511,7 +1565,8 @@
           "url": "https://www.chicagomarathon.com/apply/",
           "fragments": [
             "will take place on Sunday, October 10, 2027.",
-            "Non-U.S. residents, non-charity: $260 (USD)"
+            "Non-U.S. residents, non-charity: $260 (USD)",
+            "APPLICATION FOR A NON-GUARANTEED ENTRY (DRAWING)"
           ]
         },
         {
@@ -1877,7 +1932,12 @@
           }
         ],
         "description": "Марафон ведёт из Биг-Сура в Кармел по калифорнийскому шоссе вдоль Тихого океана. У моста Биксби, примерно на середине пути, для бегунов играет пианист.",
-        "descriptionSource": "https://www.bigsurmarathon.org/races/marathon/"
+        "descriptionSource": "https://www.bigsurmarathon.org/races/marathon/",
+        "lottery": {
+          "season": 2028,
+          "usual": "во второй половине августа – начале сентября",
+          "url": "https://www.bigsurmarathon.org/races/marathon/"
+        }
       },
       "distance_ids": [
         1,
@@ -1897,7 +1957,8 @@
             "Highway 1",
             "Big Sur to Carmel",
             "Bixby Bridge",
-            "pianist"
+            "pianist",
+            "Random marathon drawing opens"
           ]
         },
         {

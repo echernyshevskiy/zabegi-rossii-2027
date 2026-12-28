@@ -52,6 +52,21 @@ class AbroadFieldTests(unittest.TestCase):
             with self.subTest(broken=broken), self.assertRaises(AssertionError):
                 abroad_fields('Марафон', 'W-DEU', broken, COUNTRIES)
 
+    def test_lottery_without_dates_names_the_usual_period(self):
+        usual = {'season': 2028, 'usual': 'в октябре – начале ноября', 'url': 'https://example.org/lottery'}
+        for lottery in (usual, {**usual, 'kind': 'qualifying', 'usual': 'в сентябре'}):
+            self.assertEqual(abroad_fields('Марафон', 'W-DEU', {**BERLIN, 'lottery': lottery}, COUNTRIES),
+                             {'abroad': 'world'})
+        for broken in ({**usual, 'opens': '2027-10-01'},  # объявленные даты заменяют обычный период
+                       {**usual, 'results': '2027-12-03'},
+                       {key: value for key, value in usual.items() if key != 'season'},
+                       {key: value for key, value in usual.items() if key != 'url'},
+                       {**usual, 'extra': 1}, {**usual, 'kind': 'lottery'}, {**usual, 'usual': ''},
+                       {**usual, 'usual': 'обычно в октябре'}, {**usual, 'usual': 'в октябре.'},
+                       {**usual, 'usual': 'в октябре ' * 10}):
+            with self.subTest(broken=broken), self.assertRaises(AssertionError):
+                abroad_fields('Марафон', 'W-DEU', {**BERLIN, 'lottery': broken}, COUNTRIES)
+
     def test_flags_are_pictures_of_used_countries_only(self):
         codes = load_flag_codes(WORK/'natural-earth-countries.json')
         self.assertEqual((codes['W-DEU'], codes['W-KAZ']), ('de', 'kz'))

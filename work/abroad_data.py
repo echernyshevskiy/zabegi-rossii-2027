@@ -95,10 +95,19 @@ def abroad_fields(name, code, detail, countries):
         assert isinstance(original, str) and original.strip() == original and original and original != name, (name, 'originalName')
     if 'lottery' in detail:
         lottery = detail['lottery']
-        assert isinstance(lottery, dict) and set(lottery) <= {'season', 'opens', 'closes', 'results', 'url'}, (name, 'lottery')
+        assert isinstance(lottery, dict) and set(lottery) <= {'season', 'opens', 'closes', 'results', 'usual', 'kind', 'url'}, (name, 'lottery')
         assert type(lottery.get('season')) is int and 2027 <= lottery['season'] <= 2029, (name, 'lottery season')
+        assert lottery.get('kind', 'qualifying') == 'qualifying', (name, 'lottery kind')
         days = [lottery[key] for key in ('opens', 'closes', 'results') if key in lottery]
-        assert days and all(date.fromisoformat(day).isoformat() == day for day in days), (name, 'lottery dates')
-        assert days == sorted(days), (name, 'lottery dates out of order')
+        if 'usual' in lottery:
+            # Обычный период — ориентир по прошлым сезонам: вместе с объявленными датами не бывает.
+            usual = lottery['usual']
+            assert not days, (name, 'lottery usual together with dates')
+            assert (isinstance(usual, str) and usual == usual.strip() and 0 < len(usual) <= 60
+                    and not usual.endswith('.') and not usual.lower().startswith('обычно')), (name, 'lottery usual')
+            assert 'url' in lottery, (name, 'lottery usual without url')
+        else:
+            assert days and all(date.fromisoformat(day).isoformat() == day for day in days), (name, 'lottery dates')
+            assert days == sorted(days), (name, 'lottery dates out of order')
         assert lottery.get('url', 'https://').startswith('https://'), (name, 'lottery url')
     return fields
