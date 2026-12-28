@@ -241,7 +241,22 @@
       "kind": "plain",
       "source": "https://goldenultra.ru/files/regulations/zv_regulation_2027.pdf"
     },
-    "autopilotNotes": {}
+    "autopilotNotes": {
+      "price_rub:2": {
+        "kind": "conflict",
+        "field": "price_rub",
+        "slot_id": 2,
+        "url": "https://goldenultra.ru/waltz/",
+        "observed": "652b457bd1e3a1dcc216cb17d25727e1019dd31076480da81eeab94d0cc107cb"
+      },
+      "price_rub:1": {
+        "kind": "conflict",
+        "field": "price_rub",
+        "slot_id": 1,
+        "url": "https://goldenultra.ru/waltz/",
+        "observed": "c1244db96c02b6b69237c6da23220ec4d4f3bcd2d90aa90b8dddacc2ca4ab7e4"
+      }
+    }
   },
   "Ночной забег «Европа — Азия»": {
     "description": "Вечерний забег серии «Европа-Азия» проходит по освещённой трассе в Екатеринбурге. Организаторы рекомендуют светоотражающие элементы на одежде. На коротком взрослом маршруте младшие подростки бегут вместе со взрослым участником.",
@@ -28262,7 +28277,7 @@
         "name": "1 км",
         "date": "2027-05-22",
         "minAge": 6,
-        "price": 1626,
+        "price": 1744,
         "id": 1,
         "legacyKeys": [
           [
@@ -28641,7 +28656,7 @@
         "name": "ПСБ 5 км",
         "date": "2027-05-22",
         "minAge": 16,
-        "price": 2187,
+        "price": 2353,
         "id": 4,
         "legacyKeys": [
           [
@@ -29069,7 +29084,7 @@
         "name": "ПСБ 5 км",
         "date": "2027-05-22",
         "minAge": 16,
-        "price": 2353,
+        "price": 2518,
         "id": 4,
         "legacyKeys": [
           [
@@ -30410,7 +30425,7 @@
         "price": 1800
       }
     ],
-    "state": "open",
+    "state": "closed",
     "regUrl": "https://reg.russiarunning.com/event/ROZhDESTVENSKIYZABEG202707012026",
     "addedOn": "2026-12-23",
     "newUntil": "2027-01-06",
@@ -30430,8 +30445,8 @@
     "useSlotDistances": true,
     "regulationUrl": "https://reg.russiarunning.com/file/37419bce-7644-4fc5-925b-7655c294bdf0/%D0%A0%D0%B5%D0%B3%D0%BB%D0%B0%D0%BC%D0%B5%D0%BD%D1%82%20%D0%A0%D0%BE%D0%B6%D0%B4%D0%B5%D1%81%D1%82%D0%B2%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%202027.pdf/download",
     "registrationCheck": {
-      "on": "2026-12-23",
-      "state": "open",
+      "on": "2026-12-28",
+      "state": "closed",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026"
     },
     "deadline": "2027-01-04",
