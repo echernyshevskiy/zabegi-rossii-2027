@@ -262,6 +262,9 @@ def main():
     from pilot.race_additions import profiles as addition_profiles
     queue['abroad_date_alerts'] = update_abroad_date_alerts(
         report, baselines, addition_profiles(), previous.get('abroad_date_alerts', {}))
+    from pilot.abroad_card import update as update_abroad_card
+    queue['abroad_card_alerts'] = update_abroad_card(
+        report, baselines, addition_profiles(), previous.get('abroad_card_alerts', {}))
     from pilot.executor_review import route_queue
     route_queue(queue,report,baselines)
     from pilot.executor_review import render as render_executor

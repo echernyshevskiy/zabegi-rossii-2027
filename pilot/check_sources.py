@@ -1557,6 +1557,8 @@ class Source:
     connect_timeout: int | None = None
     companion: 'Source | Callable[[bytes], Source] | None' = None
     extra_media_types: tuple[str, ...] = ()
+    # Сверенная карточка: что из фрагментов профиля не найдено на странице (pilot/abroad_card.py).
+    card: Callable[[bytes], dict] | None = None
 
 
 def parse_registration_page(data, baseline, *, identity):
@@ -1805,6 +1807,9 @@ TRANSPORT = Transport()
 
 
 def size_limit(source):
+    if source.key.startswith('card-'):
+        from pilot.abroad_additions import LIMIT
+        return LIMIT
     # Карточки grom.place несут картинки прямо в странице (до 4,6 МБ, 23.12.2026).
     if urlsplit(source.url).hostname == 'grom.place':
         return max(MAX_BYTES, 8_000_000)
@@ -1861,10 +1866,29 @@ def fetch_remote(source, opener):
         time.sleep(3)
 
 
+def fetch_card(source):
+    """Остальные страницы сверенной карточки читаются так же, как при проверке PR (abroad_additions):
+    тот же запрос, иначе сайт может отдать другой язык или вид страницы. Перенаправление у зарубежного
+    профиля — ошибка, как и у первой страницы; у российского (выгрузка Google Docs) переход разрешён."""
+    from pilot.abroad_additions import reader
+    from pilot.race_additions import profiles
+    read = reader(profiles()[source.key.split('-')[1]])
+    for attempt in range(2):
+        try:
+            with TRANSPORT.request(source.url, temporary=is_temporary):
+                return read(source.url)
+        except (URLError, OSError, IncompleteRead) as error:
+            if attempt or not is_temporary(error):
+                raise
+        time.sleep(3)
+
+
 def fetch(source, opener, fixture_dir):
     if fixture_dir is not None:
         with (fixture_dir / (source.key + '.source')).open('rb') as reader:
             data = reader.read(size_limit(source) + 1)
+    elif source.key.startswith('card-'):
+        data = fetch_card(source)
     else:
         data = fetch_remote(source, opener)
         if source.key == 'myrace-index':
@@ -1926,7 +1950,7 @@ def source_checks(source, result):
 def snapshot_signature():
     paths = ('work/races.txt', 'work/race_details.json', 'work/course_data.py',
              'pilot/source_registry.json', 'pilot/check_sources.py', 'pilot/official_pages.py', 'pilot/runc_pages.py', 'pilot/regplace.py', 'pilot/grom.py',
-             'pilot/race_additions.py','pilot/race_additions.json','pilot/reviewed_additions.py','pilot/late_season_sources.py','pilot/calendar_discovery.py',
+             'pilot/race_additions.py','pilot/race_additions.json','pilot/price_steps.py','pilot/abroad_card.py','pilot/reviewed_additions.py','pilot/late_season_sources.py','pilot/calendar_discovery.py',
              'pilot/discovery_groups.py','pilot/review_queue.py','pilot/night_start.py',
              'pilot/discovery_primary.py','pilot/zabeg_series.py',
              'pilot/source_transport.py','pilot/ascent.py','pilot/programme_limit.py','pilot/registration_deadline.py','pilot/start_programme.py','pilot/course_identity.py','pilot/course_bindings.json','pilot/course_key_aliases.json','pilot/proposal_validation.py',
@@ -1957,6 +1981,20 @@ def recovery_sources(previous, source_list, *, day, snapshot, input_kind):
 SOURCE_EXCEPTIONS = (ValueError, HTTPException, URLError, OSError, PdfReadError)
 
 
+def read_card(source, opener, fixture_dir, data):
+    """Пропавшие фрагменты карточки; страницу с пропажей читаем ещё раз (сайт мог отдать другую)."""
+    result = source.card(data)
+    if not result['missing']:
+        return result
+    try:
+        if fixture_dir is None:
+            time.sleep(3)
+        from pilot.abroad_card import merge_reads
+        return merge_reads(result, source.card(fetch(source, opener, fixture_dir)))
+    except SOURCE_EXCEPTIONS:
+        return result
+
+
 def check_source(source, baseline, fixture_dir, *, shared=None):
     if source.race is not None:baseline=dict(baseline,_binding_source=source.key,_binding_url=source.url)
     result = {'source': source.key, 'race': source.race, 'url': source.url,
@@ -1969,6 +2007,8 @@ def check_source(source, baseline, fixture_dir, *, shared=None):
         result['download_seconds'] = round(time.monotonic() - started, 3)
         result['sha256'] = hashlib.sha256(data).hexdigest()
         stage = 'parse'
+        if source.card:
+            result['card'] = read_card(source, opener, fixture_dir, data)
         if source.companion:
             stage='companion'
             paired=source.companion(data) if callable(source.companion) else source.companion
@@ -2000,7 +2040,7 @@ def check_source(source, baseline, fixture_dir, *, shared=None):
                 or (source.key.startswith('regulation-') and any(f['field']=='regulation_revision' for f in result['fields']))):
             result['document_edition'] = result['sha256']
         # Страница программы читается только ради времени старта: ссылки на положения с неё не собираются.
-        if (source.race is not None and source.media_type=='text/html' and not source.key.startswith('programme-start-')
+        if (source.race is not None and source.media_type=='text/html' and not source.key.startswith(('programme-start-', 'card-'))
                 and not any(f['field']=='regulation_links' for f in result['fields'])):
             from pilot.document_links import page_links
             exclusions=SOURCE_REGISTRY.get('document_link_exclusions',{}).get(str(baseline['id']),[])
@@ -2074,7 +2114,8 @@ def run(fixture_dir=None, *, previous=None, trigger='manual'):
 
     groups = defaultdict(list)
     for source in selected:
-        key = source.key if fixture_dir is not None else (source.url, source.media_type, source.extra_media_types)
+        key = source.key if fixture_dir is not None else (source.url, source.media_type, source.extra_media_types,
+                                                         source.key.startswith('card-'))
         groups[key].append(source)
     TRANSPORT.reset()
     scheduled = transport_batches(groups.values()) if fixture_dir is None else [[group] for group in groups.values()]

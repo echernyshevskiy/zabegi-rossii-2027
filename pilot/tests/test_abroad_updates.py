@@ -126,7 +126,7 @@ class AbroadUpdateTests(unittest.TestCase):
             raise AssertionError('Зарубежный старт не сверяют по российским источникам')
         fetched = []
 
-        def fetch(url):
+        def fetch(url, **kwargs):
             fetched.append(url)
             return pages[url]
         out = io.StringIO()

@@ -1791,7 +1791,7 @@
           ]
         },
         {
-          "url": "https://www.asicsmarathondeparis.com/fr/preparer-mon-marathon/le-parcours/",
+          "url": "https://www.asicsmarathondeparis.com/fr/preparer-mon-marathon/le-parcours",
           "fragments": [
             "Champs-Élysées LE DÉPART SERA DONNÉ SUR LA PLUS BELLE AVENUE DU MONDE",
             "Champs-Élysées",
@@ -2936,7 +2936,7 @@
           ]
         },
         {
-          "url": "https://www.capetown.gov.za/Media-and-news/Two%20Oceans%20Marathon%20Week%20Essential%20logistics%20and%20road%20closures",
+          "url": "https://www.capetown.gov.za/media-and-news/two-oceans-marathon-week-essential-logistics-and-road-closures/",
           "fragments": [
             "Chapman's Peak and Constantia",
             "foot of Table Mountain",
@@ -6993,7 +6993,181 @@
         "issue": 633,
         "request_id": "01a2b8d5-d064-705b-9af2-73d66b833761",
         "proposal_digest": "3fd6d1ae06da22a4b1a8cb4f0fb3c9f07e54dd8f72909c7d3e951764d54b1365"
-      }
+      },
+      "price_steps": [
+        {
+          "slot_id": 1,
+          "price": 9760,
+          "from": "2027-03-05 00:00",
+          "until": "2027-05-04 23:59",
+          "url": "https://cappadociamagictrails.com/en/race/ultra",
+          "fragment": "5 March 2027 to 23:59 on 4 May 2027 — TRY 9,500 + TRY 130 (TAF insurance) + TRY 130 (TAF participation fee)",
+          "parts": [
+            9500,
+            130,
+            130
+          ],
+          "replaces": [
+            "23:59 on 4 March 2027 — TRY 8,800 + TRY 130 (TAF insurance) + TRY 130 (TAF participation fee)",
+            "Period 1 Valid — 15 Dec 2026 – 4 Mar 2027"
+          ]
+        },
+        {
+          "slot_id": 1,
+          "price": 10510,
+          "from": "2027-05-05 00:00",
+          "until": "2027-08-04 23:59",
+          "url": "https://cappadociamagictrails.com/en/race/ultra",
+          "fragment": "5 May 2027 to 23:59 on 4 August 2027 — TRY 10,250 + TRY 130 (TAF insurance) + TRY 130 (TAF participation fee)",
+          "parts": [
+            10250,
+            130,
+            130
+          ]
+        },
+        {
+          "slot_id": 1,
+          "price": 11260,
+          "from": "2027-08-05 00:00",
+          "until": "2027-10-06 17:00",
+          "url": "https://cappadociamagictrails.com/en/race/ultra",
+          "fragment": "5 August 2027 to 17:00 on 6 October 2027 — TRY 11,000 + TRY 130 (TAF insurance) + TRY 130 (TAF participation fee)",
+          "parts": [
+            11000,
+            130,
+            130
+          ]
+        },
+        {
+          "slot_id": 2,
+          "price": 8610,
+          "from": "2027-03-05 00:00",
+          "until": "2027-05-04 23:59",
+          "url": "https://cappadociamagictrails.com/en/race/medium",
+          "fragment": "5 March 2027 to 23:59 on 4 May 2027 — TRY 8,350 + TRY 130 (TAF insurance) + TRY 130 (TAF participation fee)",
+          "parts": [
+            8350,
+            130,
+            130
+          ],
+          "replaces": [
+            "23:59 on 4 March 2027 — TRY 7,735 + TRY 130 (TAF insurance) + TRY 130 (TAF participation fee)",
+            "Period 1 Valid — 15 Dec 2026 – 4 Mar 2027"
+          ]
+        },
+        {
+          "slot_id": 2,
+          "price": 9260,
+          "from": "2027-05-05 00:00",
+          "until": "2027-08-04 23:59",
+          "url": "https://cappadociamagictrails.com/en/race/medium",
+          "fragment": "5 May 2027 to 23:59 on 4 August 2027 — TRY 9,000 + TRY 130 (TAF insurance) + TRY 130 (TAF participation fee)",
+          "parts": [
+            9000,
+            130,
+            130
+          ]
+        },
+        {
+          "slot_id": 2,
+          "price": 10010,
+          "from": "2027-08-05 00:00",
+          "until": "2027-10-05 17:00",
+          "url": "https://cappadociamagictrails.com/en/race/medium",
+          "fragment": "5 August 2027 to 17:00 on 5 October 2027 — TRY 9,750 + TRY 130 (TAF insurance) + TRY 130 (TAF participation fee)",
+          "parts": [
+            9750,
+            130,
+            130
+          ]
+        },
+        {
+          "slot_id": 3,
+          "price": 6660,
+          "from": "2027-03-05 00:00",
+          "until": "2027-05-04 23:59",
+          "url": "https://cappadociamagictrails.com/en/race/short",
+          "fragment": "5 March 2027 to 23:59 on 4 May 2027 — TRY 6,400 + TRY 130 (TAF insurance) + TRY 130 (TAF participation fee)",
+          "parts": [
+            6400,
+            130,
+            130
+          ],
+          "replaces": [
+            "23:59 on 4 March 2027 — TRY 5,925 + TRY 130 (TAF insurance) + TRY 130 (TAF participation fee)",
+            "Period 1 Valid — 15 Dec 2026 – 4 Mar 2027"
+          ]
+        },
+        {
+          "slot_id": 3,
+          "price": 7160,
+          "from": "2027-05-05 00:00",
+          "until": "2027-08-04 23:59",
+          "url": "https://cappadociamagictrails.com/en/race/short",
+          "fragment": "5 May 2027 to 23:59 on 4 August 2027 — TRY 6,900 + TRY 130 (TAF insurance) + TRY 130 (TAF participation fee)",
+          "parts": [
+            6900,
+            130,
+            130
+          ]
+        },
+        {
+          "slot_id": 3,
+          "price": 7710,
+          "from": "2027-08-05 00:00",
+          "until": "2027-10-05 17:00",
+          "url": "https://cappadociamagictrails.com/en/race/short",
+          "fragment": "5 August 2027 to 17:00 on 5 October 2027 — TRY 7,450 + TRY 130 (TAF insurance) + TRY 130 (TAF participation fee)",
+          "parts": [
+            7450,
+            130,
+            130
+          ]
+        },
+        {
+          "slot_id": 4,
+          "price": 5035,
+          "from": "2027-03-05 00:00",
+          "until": "2027-05-04 23:59",
+          "url": "https://cappadociamagictrails.com/en/race/mini",
+          "fragment": "5 March 2027 to 23:59 on 4 May 2027 — TRY 4,775 + TRY 130 (TAF insurance) + TRY 130 (TAF participation fee)",
+          "parts": [
+            4775,
+            130,
+            130
+          ],
+          "replaces": [
+            "23:59 on 4 March 2027 — TRY 4,420 + TRY 130 (TAF insurance) + TRY 130 (TAF participation fee)",
+            "Period 1 Valid — 15 Dec 2026 – 4 Mar 2027"
+          ]
+        },
+        {
+          "slot_id": 4,
+          "price": 5415,
+          "from": "2027-05-05 00:00",
+          "until": "2027-08-04 23:59",
+          "url": "https://cappadociamagictrails.com/en/race/mini",
+          "fragment": "5 May 2027 to 23:59 on 4 August 2027 — TRY 5,155 + TRY 130 (TAF insurance) + TRY 130 (TAF participation fee)",
+          "parts": [
+            5155,
+            130,
+            130
+          ]
+        },
+        {
+          "slot_id": 4,
+          "price": 5860,
+          "from": "2027-08-05 00:00",
+          "until": "2027-10-05 17:00",
+          "url": "https://cappadociamagictrails.com/en/race/mini",
+          "fragment": "5 August 2027 to 17:00 on 5 October 2027 — TRY 5,600 + TRY 130 (TAF insurance) + TRY 130 (TAF participation fee)",
+          "parts": [
+            5600,
+            130,
+            130
+          ]
+        }
+      ]
     },
     "339": {
       "provider": "reviewed_abroad",
@@ -7496,11 +7670,11 @@
       "distance_ids": [
         1
       ],
-      "url": "https://www.aims-worldrunning.org/races/863.html",
+      "url": "https://aims-worldrunning.org/races/863.html",
       "date_fragment": "Venicemarathon Sun 24 October 2027",
       "pages": [
         {
-          "url": "https://www.aims-worldrunning.org/races/863.html",
+          "url": "https://aims-worldrunning.org/races/863.html",
           "fragments": [
             "Venicemarathon Sun 24 October 2027"
           ]
@@ -7736,6 +7910,98 @@
             "2 km 20 daqiqa"
           ]
         }
+      ],
+      "price_steps": [
+        {
+          "slot_id": 1,
+          "price": 400000,
+          "from": "2027-01-01 00:00",
+          "until": "2027-11-05 23:59",
+          "url": "https://samarkandmarathon.uz/events/samarkandmarathon2027",
+          "fragment": [
+            "Marafon 42.2 km 1 yanvar 2027, 00:00 dan: 400 000 soʻm",
+            "Marafon 42.2 km 400 000 soʻm",
+            "Marafon 42.2 km Marshrut 400 000 soʻm"
+          ],
+          "replaces": [
+            "350 000 soʻm",
+            "300 000 soʻm",
+            "250 000 soʻm",
+            "200 000 soʻm"
+          ]
+        },
+        {
+          "slot_id": 2,
+          "price": 350000,
+          "from": "2027-01-01 00:00",
+          "until": "2027-11-05 23:59",
+          "url": "https://samarkandmarathon.uz/events/samarkandmarathon2027",
+          "fragment": [
+            "Yarim Marafon 21.1 km 1 yanvar 2027, 00:00 dan: 350 000 soʻm",
+            "Yarim Marafon 21.1 km 350 000 soʻm",
+            "Yarim Marafon 21.1 km Marshrut 350 000 soʻm"
+          ],
+          "replaces": [
+            "350 000 soʻm",
+            "300 000 soʻm",
+            "250 000 soʻm",
+            "200 000 soʻm"
+          ]
+        },
+        {
+          "slot_id": 3,
+          "price": 350000,
+          "from": "2027-01-01 00:00",
+          "until": "2027-11-05 23:59",
+          "url": "https://samarkandmarathon.uz/events/samarkandmarathon2027",
+          "fragment": [
+            "Yugurish 10 km 1 yanvar 2027, 00:00 dan: 350 000 soʻm",
+            "Yugurish 10 km 350 000 soʻm",
+            "Yugurish 10 km Marshrut 350 000 soʻm"
+          ],
+          "replaces": [
+            "350 000 soʻm",
+            "300 000 soʻm",
+            "250 000 soʻm",
+            "200 000 soʻm"
+          ]
+        },
+        {
+          "slot_id": 4,
+          "price": 300000,
+          "from": "2027-01-01 00:00",
+          "until": "2027-11-05 23:59",
+          "url": "https://samarkandmarathon.uz/events/samarkandmarathon2027",
+          "fragment": [
+            "Yugurish 5 km 1 yanvar 2027, 00:00 dan: 300 000 soʻm",
+            "Yugurish 5 km 300 000 soʻm",
+            "Yugurish 5 km Marshrut 300 000 soʻm"
+          ],
+          "replaces": [
+            "350 000 soʻm",
+            "300 000 soʻm",
+            "250 000 soʻm",
+            "200 000 soʻm"
+          ]
+        },
+        {
+          "slot_id": 5,
+          "price": 250000,
+          "from": "2027-01-01 00:00",
+          "until": "2027-11-05 23:59",
+          "url": "https://samarkandmarathon.uz/events/samarkandmarathon2027",
+          "fragment": [
+            "Yugurish 2 km 1 yanvar 2027, 00:00 dan: 250 000 soʻm",
+            "Yugurish 2 km 250 000 soʻm",
+            "Yugurish 2 km Marshrut 250 000 soʻm"
+          ],
+          "replaces": [
+            "350 000 soʻm",
+            "300 000 soʻm",
+            "250 000 soʻm",
+            "200 000 soʻm"
+          ]
+        }
       ]
     },
     "349": {
@@ -7881,6 +8147,78 @@
             "AIMS-certified",
             "Boston Marathon-qualifying"
           ]
+        }
+      ],
+      "price_steps": [
+        {
+          "slot_id": 1,
+          "price": 105,
+          "from": "2027-01-01 00:00",
+          "until": "2027-08-31 23:59",
+          "url": "https://www.caymanislandsmarathon.com/race-information",
+          "fragment": "1 January to 31 August 2027 US$105 US$70 US$215",
+          "replaces": [
+            "Until 31 December 2026 US$85 US$60"
+          ]
+        },
+        {
+          "slot_id": 1,
+          "price": 115,
+          "from": "2027-09-01 00:00",
+          "until": "2027-10-31 23:59",
+          "url": "https://www.caymanislandsmarathon.com/race-information",
+          "fragment": "1 September to 31 October 2027 US$115 US$75 US$235"
+        },
+        {
+          "slot_id": 1,
+          "price": 125,
+          "from": "2027-11-01 00:00",
+          "until": "2027-11-28 23:59",
+          "url": "https://www.caymanislandsmarathon.com/race-information",
+          "fragment": "1 November to 28 November 2027 US$125 US$80 US$255"
+        },
+        {
+          "slot_id": 1,
+          "price": 135,
+          "from": "2027-11-29 00:00",
+          "until": "2027-12-01 23:59",
+          "url": "https://www.caymanislandsmarathon.com/race-information",
+          "fragment": "29 November to 1 December 2027 US$135 US$85 US$275"
+        },
+        {
+          "slot_id": 2,
+          "price": 70,
+          "from": "2027-01-01 00:00",
+          "until": "2027-08-31 23:59",
+          "url": "https://www.caymanislandsmarathon.com/race-information",
+          "fragment": "1 January to 31 August 2027 US$105 US$70 US$215",
+          "replaces": [
+            "Until 31 December 2026 US$85 US$60"
+          ]
+        },
+        {
+          "slot_id": 2,
+          "price": 75,
+          "from": "2027-09-01 00:00",
+          "until": "2027-10-31 23:59",
+          "url": "https://www.caymanislandsmarathon.com/race-information",
+          "fragment": "1 September to 31 October 2027 US$115 US$75 US$235"
+        },
+        {
+          "slot_id": 2,
+          "price": 80,
+          "from": "2027-11-01 00:00",
+          "until": "2027-11-28 23:59",
+          "url": "https://www.caymanislandsmarathon.com/race-information",
+          "fragment": "1 November to 28 November 2027 US$125 US$80 US$255"
+        },
+        {
+          "slot_id": 2,
+          "price": 85,
+          "from": "2027-11-29 00:00",
+          "until": "2027-12-01 23:59",
+          "url": "https://www.caymanislandsmarathon.com/race-information",
+          "fragment": "29 November to 1 December 2027 US$135 US$85 US$275"
         }
       ]
     },

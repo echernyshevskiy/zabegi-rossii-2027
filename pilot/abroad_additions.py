@@ -55,6 +55,8 @@ def check_profile(profile):
         raise ValueError('date_fragment — часть сверенного фрагмента первой страницы с датой 2027 года')
     if 'lottery_watch' in profile:
         check_lottery_watch(profile['lottery_watch'])
+    from pilot import price_steps
+    price_steps.check(profile)
 
 
 def check_lottery_watch(watch):
@@ -113,16 +115,49 @@ def parse_lottery_watch(data, baseline, *, race, watch):
                        None, block or 'Блок о лотерее не найден')]
 
 
-def request(url):
+def request(url, *, moved=True):
     with urlopen(Request(url, headers={'User-Agent': 'RunningCalendar/1.0'}), timeout=40) as response:
+        final = response.geturl()
+        if not moved and final != url:
+            raise ValueError(f'Страница {url} перенаправляет на {final}: запишите в профиль конечный адрес')
         html = response.read(LIMIT + 1)
     if len(html) > LIMIT:
         raise ValueError('Слишком большой ответ источника')
     return html
 
 
+def reader(profile, fetch=None):
+    """Чтение страниц при сверке. Зарубежному профилю перенаправление не годится: ежедневная
+    сверка по нему не переходит, и источник сразу стал бы «недоступен»."""
+    if fetch:
+        return fetch
+    if profile.get('provider') == 'reviewed_abroad':
+        return lambda url: request(url, moved=False)
+    return request
+
+
 def confirm(profile, fetch=None):
     """Каждая страница профиля читается заново; без ответа — ошибка, а не данные каталога."""
     check_profile(profile)
-    return [dict(url=page['url'], fragment=proof(page_text((fetch or request)(page['url'])), page))
-            for page in profile['pages']]
+    read = reader(profile, fetch)
+    result = [dict(url=page['url'], fragment=proof(page_text(read(page['url'])), page))
+              for page in profile['pages']]
+    if fetch is None and 'lottery_watch' in profile:
+        read(profile['lottery_watch']['url'])  # её ежедневно читают тем же правилом
+    return result
+
+
+def confirm_steps(profile, steps, fetch=None):
+    """Смена цены по расписанию: дата старта и фрагмент каждой ступени на живой странице.
+
+    Прежние фрагменты цен здесь не требуются: старая цена на странице законно исчезает.
+    """
+    from pilot import price_steps
+    check_profile(profile)
+    read = reader(profile, fetch)
+    pages = {url: page_text(read(url)) for url in dict.fromkeys([profile['url'], *(s['url'] for s in steps)])}
+    result = [dict(url=profile['url'], fragment=proof(pages[profile['url']], dict(fragments=[profile['date_fragment']])))]
+    for step in steps:
+        fragment = price_steps.found(step, pages[step['url']]) or price_steps.variants(step)[0]
+        result.append(dict(url=step['url'], fragment=proof(pages[step['url']], dict(fragments=[fragment]))))
+    return result
