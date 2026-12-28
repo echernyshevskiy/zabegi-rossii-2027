@@ -1,4 +1,4 @@
-# Найдено, не добавлено: 688
+# Найдено, не добавлено: 703
 
 Ответ в #41: `добавить 4, 7`. Номера постоянные; перед PR карточка проверяется заново.
 
@@ -692,3 +692,18 @@
 | 887 | 2027-09-03 | Rosa Wild Trail · Красная Поляна | [источник](https://get.run/races/europe/russia/krasnodarskiy-kray/krasnaya-polyana/rosa-wild-trail/) | Нет ссылки на знакомую площадку регистрации |
 | 888 | 2027-02-21 | Ледовый полумарафон «Бег к мечте. Лёд» · Ивановка | [источник](https://get.run/races/europe/russia/amurskaya-oblast/ivanovka-amurskaya/ledovyy-polumarafon-beg-k-mechte-lyed/) | Нет ссылки на знакомую площадку регистрации |
 | 889 | 2027-01-19 | Крещенский забег (ст. Убинская) · Убинская | [источник](https://get.run/races/europe/russia/krasnodarskiy-kray/ubinskaya/kreshchenskiy-zabeg-2/) | Нет ссылки на знакомую площадку регистрации |
+| 890 | 2027-02-21 | Гонка Героев Зима (Москва) · Москва | [источник](https://get.run/races/europe/russia/moskovskaya/moskva/gonka-geroev-zima-moskva/) | Нет ссылки на знакомую площадку регистрации |
+| 891 | 2027-06-26 | Стальной Характер (Пермь) · Пермь | [источник](https://get.run/races/europe/russia/permskiy-kray/perm/stalnoy-kharakter-perm/) | Нет ссылки на знакомую площадку регистрации |
+| 892 | 2027-05-29 | Гонка Героев (Уфа) · Уфа | [источник](https://get.run/races/europe/russia/bashkortostan/ufa/gonka-geroev-ufa/) | Нет ссылки на знакомую площадку регистрации |
+| 893 | 2027-08-07 | Стальной Характер (Томск) · Томск | [источник](https://get.run/races/europe/russia/tomskaya/tomsk/stalnoy-kharakter-tomsk/) | Нет ссылки на знакомую площадку регистрации |
+| 894 | 2027-07-24 | Гонка Героев (Менделеевск) · Менделеевск | [источник](https://get.run/races/europe/russia/tatarstan/mendeleevsk/gonka-geroev-mendeleevsk/) | Нет ссылки на знакомую площадку регистрации |
+| 895 | 2027-07-10 | Битва титанов: Восхождение на Олимп · Кемерово | [источник](https://get.run/races/europe/russia/kemerovskaya-oblast/kemerovo/bitva-titanov-voskhozhdenie-na-olimp/) | Нет ссылки на знакомую площадку регистрации |
+| 896 | 2027-06-05 | Петрозаводский «бесконечный» забег · Петрозаводск | [источник](https://get.run/races/europe/russia/kareliya/petrozavodsk/beskonechnyy-zabeg-2/) | Нет ссылки на знакомую площадку регистрации |
+| 897 | 2027-03-28 | EZh Extreme Race SPRING · Москва | [источник](https://get.run/races/europe/russia/moskovskaya/moskva/ezh-extreme-race-spring/) | Нет ссылки на знакомую площадку регистрации |
+| 898 | 2027-07-03 | Гонка Героев (Нижний Новгород) · Нижний Новгород | [источник](https://get.run/races/europe/russia/nizhegorodskaya/nizhniy-novgorod/gonka-geroev-nizhniy-novgorod/) | Нет ссылки на знакомую площадку регистрации |
+| 899 | 2027-01-09 | Зимний трейл «ЛосьТрейл» · Калуга | [источник](https://get.run/races/europe/russia/kaluzhskaya/kaluga/zimniy-treyl-los-treyl/) | Нет ссылки на знакомую площадку регистрации |
+| 900 | 2027-07-03 | Стальной Характер (Сургут) · Сургут | [источник](https://get.run/races/europe/russia/khanty-mansiyskiy-ao/surgut/stalnoy-kharakter-surgut/) | Нет ссылки на знакомую площадку регистрации |
+| 901 | 2027-02-23 | Трейлкросс «Будь готов!» · Васюринская | [источник](https://get.run/races/europe/russia/krasnodarskiy-kray/vasyurinskaya/treylkross-bud-gotov-/) | Нет ссылки на знакомую площадку регистрации |
+| 902 | 2027-08-28 | EZh Extreme MAD Race · Григорчиково | [источник](https://get.run/races/europe/russia/moskovskaya/grigorchikovo/ezh-extreme-mad-race/) | Нет ссылки на знакомую площадку регистрации |
+| 903 | 2027-06-19 | Стальной Характер (Тобольск) · Тобольск | [источник](https://get.run/races/europe/russia/tyumenskaya/tobolsk/stalnoy-kharakter-tobolsk/) | Нет ссылки на знакомую площадку регистрации |
+| 904 | 2027-04-17 | Гонка Героев (Москва) · Москва | [источник](https://get.run/races/europe/russia/moskovskaya/moskva/gonka-geroev-moskva/) | Нет ссылки на знакомую площадку регистрации |
