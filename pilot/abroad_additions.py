@@ -55,6 +55,8 @@ def check_profile(profile):
         raise ValueError('date_fragment — часть сверенного фрагмента первой страницы с датой 2027 года')
     if 'lottery_watch' in profile:
         check_lottery_watch(profile['lottery_watch'])
+    from pilot import price_steps
+    price_steps.check(profile)
 
 
 def check_lottery_watch(watch):
@@ -126,3 +128,18 @@ def confirm(profile, fetch=None):
     check_profile(profile)
     return [dict(url=page['url'], fragment=proof(page_text((fetch or request)(page['url'])), page))
             for page in profile['pages']]
+
+
+def confirm_steps(profile, steps, fetch=None):
+    """Смена цены по расписанию: дата старта и фрагмент каждой ступени на живой странице.
+
+    Прежние фрагменты цен здесь не требуются: старая цена на странице законно исчезает.
+    """
+    from pilot import price_steps
+    check_profile(profile)
+    pages = {url: page_text((fetch or request)(url)) for url in dict.fromkeys([profile['url'], *(s['url'] for s in steps)])}
+    result = [dict(url=profile['url'], fragment=proof(pages[profile['url']], dict(fragments=[profile['date_fragment']])))]
+    for step in steps:
+        fragment = price_steps.found(step, pages[step['url']]) or price_steps.variants(step)[0]
+        result.append(dict(url=step['url'], fragment=proof(pages[step['url']], dict(fragments=[fragment]))))
+    return result

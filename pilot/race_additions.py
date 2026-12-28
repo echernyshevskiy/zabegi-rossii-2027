@@ -86,7 +86,7 @@ def verify_structure(base,head,before,after):
     return result
 
 
-def reviewed_updates(base,head,before,after):
+def reviewed_updates(base,head,before,after,*,now=None):
     """Изменения уже добавленных зарубежных стартов: только точь-в-точь по профилю из main.
 
     Российский старт с профилем reviewed_pages редактор правит так же (два PR, данные точь-в-точь
@@ -96,6 +96,8 @@ def reviewed_updates(base,head,before,after):
     время, регистрацию) меняют в два PR: сначала профиль reviewed_abroad с новой карточкой
     и фрагментами страниц, потом данные. Данные должны совпасть с профилем полностью; тогда
     проверки PR не ищут российских источников, а заново читают страницы профиля (confirm).
+    Одно исключение с одним PR — цена по опубликованному расписанию (price_steps профиля в main):
+    в карточке меняются только цена и её срок у дистанций, чья ступень уже действует.
     Постоянные номера дистанций, их name и legacyKeys не меняются и не удаляются.
     """
     from pilot.abroad_additions import check_profile
@@ -122,6 +124,13 @@ def reviewed_updates(base,head,before,after):
         elif not profile or profile.get('provider')!='reviewed_abroad':
             raise ValueError(f'{rid}: зарубежная карточка меняется только по сверенному профилю в main')
         check_profile(profile)
+        if not domestic and new!=(profile['row'],profile['detail'],profile.get('distance_ids')):
+            from pilot import price_steps
+            steps=(price_steps.stepped_slots(old[1],new[1],profile,now)
+                   if (name,old[0],old[2])==(old_name,new[0],new[2]) else None)
+            if steps:
+                result.append(dict(race_id=rid,slot_id=None,field='price_step',old=before[rid],new=after[rid],profile=profile,steps=steps))
+                continue
         if (name!=old_name and not domestic or rows[rid]!=profile['row'] or details.get(name)!=profile['detail']
                 or ids.get(str(rid))!=profile.get('distance_ids')):
             raise ValueError(f'{rid}: изменение зарубежной карточки не совпадает со сверенным профилем')
@@ -164,6 +173,10 @@ def confirm(addition,fetch=None):
         card=profile['card']
         if card['detail']['newRaceSource']['owner']:raise ValueError('Owner addition needs exact consent validation')
         return verify(card,addition['race_id'],**({'fetch':fetch} if fetch else {}))
+    if addition.get('field')=='price_step':
+        from pilot.abroad_additions import confirm_steps
+        return dict(race_id=addition['race_id'],field='price_step',url=url,
+                    checked_at=datetime.now(timezone.utc).isoformat(),pages=confirm_steps(profile,addition['steps'],fetch=fetch))
     if profile.get('provider') in PAGE_PROVIDERS:
         from pilot.abroad_additions import confirm as confirm_abroad
         return dict(race_id=addition['race_id'],field=addition.get('field','race_addition'),url=url,
@@ -194,7 +207,7 @@ def confirm(addition,fetch=None):
                 text_sha256=profile['text_sha256'],fragment=fragment)
 
 
-def parse_announcement(data,baseline,*,profile):
+def parse_announcement(data,baseline,*,profile,now=None):
     from pilot.check_sources import SourceError,make_field
     if profile.get('provider')=='reviewed_html':
         from pilot.late_season_sources import observed,price_is_current
@@ -229,11 +242,34 @@ def parse_announcement(data,baseline,*,profile):
     row=profile['row'].split('|')
     # A static announcement confirms its announced dates, not today's registration state.
     # У однодневного старта дата окончания пустая — как в каталоге, это та же дата.
-    return [make_field('date_range',['2027-'+row[1],'2027-'+(row[2] or row[1])],baseline['dates'],fragment)]
+    return [make_field('date_range',['2027-'+row[1],'2027-'+(row[2] or row[1])],baseline['dates'],fragment),
+            *price_step_fields(data,baseline,profile=profile,url=profile['url'],now=now)]
 
 
-def definitions(baselines):
+def price_step_fields(data,baseline,*,profile,url,now=None):
+    """Цены действующих ступеней расписания, фрагмент которых сейчас есть на странице url."""
+    from pilot import price_steps
+    from pilot.abroad_additions import page_text
+    from pilot.check_sources import make_field
+    current=[s for s in price_steps.active(profile,now).values() if s['url']==url]
+    if not current:return []
+    text=page_text(data)
+    slots={s.get('id'):s for s in baseline.get('slots',[])}
+    result=[]
+    for step in current:
+        slot=slots.get(step['slot_id'])
+        fragment=price_steps.found(step,text)
+        if slot is None or fragment is None:continue  # цена не меняется; находку даёт abroad_card
+        field=make_field('price_rub',step['price'],slot.get('price'),fragment,f"{slot['km']:g} км")
+        field.update(slot_id=slot['id'],slot_km=slot['km'],slot_code=f"course-{slot['id']}",tariff_verified=True,explicit=True)
+        if 'until' in step:field['price_until']=step['until'][:10]
+        result.append(field)
+    return result
+
+
+def definitions(baselines,*,now=None):
     from functools import partial
+    from pilot import abroad_card, price_steps
     from pilot.check_sources import Source
     names={r['id']:n for n,r in baselines.items()}
     def checks(profile):
@@ -249,11 +285,23 @@ def definitions(baselines):
         return 'text/html'
     from pilot.abroad_additions import parse_lottery_watch
     known=[(rid,profile) for rid,profile in profiles().items() if applies(profile,rid,names)]
+    def card(profile,url):
+        return abroad_card.checker(profile,url,now) if profile.get('provider') in PAGE_PROVIDERS else None
+    def other_pages(rid,profile):
+        """Остальные страницы профиля (кроме первой): фрагменты карточки и ступени цен."""
+        if profile.get('provider') not in PAGE_PROVIDERS:return
+        urls=dict.fromkeys([*(p['url'] for p in profile['pages']),*price_steps.urls(profile)])
+        urls.pop(profile['url'],None)
+        for index,url in enumerate(urls,2):
+            if check:=card(profile,url):
+                yield Source(f'card-{rid}-{index}',names[int(rid)],url,media_type(dict(profile,url=url)),
+                             partial(price_step_fields,profile=profile,url=url,now=now),(),card=check)
     return [*(Source('announcement-'+rid,names[int(rid)],profile['url'],
                      media_type(profile),
-                     partial(parse_announcement,profile=profile),
-                     checks(profile))
+                     partial(parse_announcement,profile=profile,now=now),
+                     checks(profile),card=card(profile,profile['url']))
               for rid,profile in known),
+            *(source for rid,profile in known for source in other_pages(rid,profile)),
             # Лотерея следующего сезона: находка в «Анонсах организаторов», карточка не меняется.
             *(Source('lottery-'+rid,None,profile['lottery_watch']['url'],'text/html',
                      partial(parse_lottery_watch,race=names[int(rid)],watch=profile['lottery_watch']),('season_announcement',))

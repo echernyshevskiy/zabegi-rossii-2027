@@ -17,7 +17,13 @@ def failures(report,change,baselines):
         return [] if choice is not None and not conflict and choice['new'] == change['new'] else [
             conflict or 'Отмена не подтверждена первоисточником'
         ]
-    if field=='source_notes':return []  # Derived annotations, not source course facts.
+    if field=='source_notes':
+        # Зарубежная карточка проходит проверки PR только по профилю и расписанию цен: пометка сорвала бы весь пакет.
+        from pilot.race_additions import profiles
+        profile=profiles().get(str(change.get('race_id')),{})
+        if profile.get('provider')=='reviewed_abroad' and profile['row'].split('|')[8]==name:
+            return ['Зарубежная карточка меняется только по профилю и расписанию цен']
+        return []  # Derived annotations, not source course facts.
     if name not in baselines:return ['Старт отсутствует в доверенной базе']
     race=baselines[name]
     if field in ('price_rub','price_until','tariff_schedule','slot_start','time_limit_min','km','ascent_m'):

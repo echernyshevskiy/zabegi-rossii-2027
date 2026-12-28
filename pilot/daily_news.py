@@ -28,7 +28,8 @@ def change_line(row):
     from pilot.daily_digest import value
     before,after=value(row['old']),value(row['new'])
     if row['field']=='price_rub':
-        def rub(v):return 'не указано' if v is None else 'бесплатно' if v==0 else value(v)+' ₽'
+        sign=row.get('currency','₽')  # у зарубежных стартов — код валюты карточки
+        def rub(v):return 'не указано' if v is None else 'бесплатно' if v==0 else value(v)+' '+sign
         before,after=rub(row['old']),rub(row['new'])
     elif row['field']=='race_addition':
         before='нет в календаре' if row['old'] is None else 'есть в календаре'
@@ -183,6 +184,8 @@ def render(snapshot,question_rows,repo,detail_limit=15):
     lines.extend(render_regulation_notices(snapshot.get('regulation_notices', [])))
     from pilot.abroad_date_alerts import render as render_abroad_date_alerts
     lines.extend(render_abroad_date_alerts(snapshot.get('abroad_date_alerts', {})))
+    from pilot.abroad_card import render as render_abroad_card
+    lines.extend(render_abroad_card(snapshot.get('abroad_card_alerts', {}), detail_limit))
     from pilot.proposal_queue import render as render_proposals
     lines.extend(render_proposals(snapshot.get('pending_proposals', []), repo))
     if question_rows or conflicts:

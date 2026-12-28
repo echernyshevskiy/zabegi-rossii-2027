@@ -147,6 +147,9 @@ def write_executor_queue(folder, queue, reasons):
     from pilot.abroad_date_alerts import render as render_abroad_date_alerts
     if abroad := render_abroad_date_alerts(queue.get('abroad_date_alerts', {})):
         text += '\n' + '\n'.join(abroad)
+    from pilot import abroad_card
+    if changed := abroad_card.render(abroad_card.findings(queue.get('abroad_card_alerts', {}))):
+        text += '\n' + '\n'.join(changed)
     preflight = folder / 'preflight-rejections.md'
     if preflight.exists():
         text += '\n\n' + preflight.read_text(encoding='utf-8')
@@ -389,12 +392,21 @@ def prepare(queue,before,day,*,repo=None,proposals=(),notices=(),**options):
     snapshot['source_alerts']=[deepcopy(a) for a in options.get('attention',[]) if isinstance(a,dict) and a.get('source_outage') and a.get('hours',0)>48]
     if abroad := queue.get('abroad_date_alerts'):
         snapshot['abroad_date_alerts'] = deepcopy(abroad)
+    # Находка по всей карточке попадает в сводку один раз: снова — только если пропавшее изменилось.
+    from pilot import abroad_card
+    found = abroad_card.findings(queue.get('abroad_card_alerts', {}))
+    seen = next((state['days'][d]['abroad_card_seen'] for d in sorted(state['days'], reverse=True)
+                 if d < day and 'abroad_card_seen' in state['days'][d]), {})
+    snapshot['abroad_card_seen'] = {rid: abroad_card.signature(item) for rid, item in found.items()}
+    changed = {rid: item for rid, item in found.items() if seen.get(rid) != snapshot['abroad_card_seen'][rid]}
+    if changed:
+        snapshot['abroad_card_alerts'] = changed
     if proposals:snapshot['pending_proposals']=deepcopy(list(proposals))  # открытые заявки участников
     # Preserve the already preflighted canonical question rows and permanent IDs.
     question_rows=[line for line in snapshot['body'].splitlines() if line.startswith(('| № |','| --- |','| **'))]
     # Справка, а не вопрос: не входит в items и question_count.
     if notices:snapshot['regulation_notices']=deepcopy(list(notices))
-    meaningful=bool(snapshot['items'] or snapshot['conflict_questions'] or snapshot['applied'] or snapshot['source_alerts'] or snapshot['failed_auto_prs'] or abroad or proposals or notices)
+    meaningful=bool(snapshot['items'] or snapshot['conflict_questions'] or snapshot['applied'] or snapshot['source_alerts'] or snapshot['failed_auto_prs'] or abroad or changed or proposals or notices)
     if not meaningful:
         snapshot['body']=''
         return state,snapshot
@@ -404,6 +416,7 @@ def prepare(queue,before,day,*,repo=None,proposals=(),notices=(),**options):
     for row in snapshot['applied']:
         detail=details.get(row['race'],{})
         row['currently_unavailable']=bool(detail.get('cancelled') or detail.get('retiredRace'))
+        if detail.get('currency','RUB')!='RUB':row['currency']=detail['currency']
         public=detail.get('regUrl')
         if row['field']=='race_addition' and row['new']:public=row['new']['detail'].get('regUrl') or public
         if public:row['public_url']=public

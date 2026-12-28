@@ -54,7 +54,7 @@ def source_rank(key,url,registry):
     if key.startswith(('tariffs-','new-race-','official-commerce-','limetime-commerce-')):return 1
     from pilot.auto_apply_replay import role
     kind=role(key,registry)
-    if kind in ('registration','organizer') or key.startswith(('runningcommunity-','heroleague-','programme-','announcement-')):return 1
+    if kind in ('registration','organizer') or key.startswith(('runningcommunity-','heroleague-','programme-','announcement-','card-')):return 1
     if kind in ('secondary','discovery'):return 2
     return 0
 
@@ -184,6 +184,7 @@ def normalize(report,races,registry,documents=None,*,include_confirmed=False):
                 tariff_verified=f.get('tariff_verified',False),document_verified=auxiliary and field in ('slot_start','time_limit_min'),
                 clears=bool(f.get('clears')))
             if f.get('programme_limit'):proof['programme_limit']=True
+            if f.get('price_until'):proof['price_until']=f['price_until']  # ступень расписания цен
             if field=='registration' and rank==1:
                 from pilot.auto_apply_replay import explicit_status
                 proof['explicit']=bool(f.get('explicit') or explicit_status(result,f) or result['source'].startswith('official-'))
@@ -268,6 +269,7 @@ def normalize(report,races,registry,documents=None,*,include_confirmed=False):
             proof=next((e for e in group['evidence'] if e.get('identity_error')),None)
         if not proof:continue
         group.update(new=proof['value'],selected=proof,conflict=conflict)
+        if group['field']=='price_rub' and proof.get('price_until'):group['price_until']=proof['price_until']
         if include_confirmed or group['old']!=group['new'] or conflict:changes.append(group)
     return changes,{}
 
