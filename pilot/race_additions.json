@@ -1951,6 +1951,8 @@
           {
             "km": 42.195,
             "date": "2027-05-15",
+            "ascent": 1282,
+            "price": 150,
             "id": 1,
             "legacyKeys": [
               [
@@ -1958,34 +1960,40 @@
                 ""
               ]
             ],
-            "ascent": 1282
+            "priceUntil": "2027-03-01"
           },
           {
             "km": 21.1,
             "date": "2027-05-15",
+            "price": 150,
             "id": 2,
             "legacyKeys": [
               [
                 21.1,
                 ""
               ]
-            ]
+            ],
+            "priceUntil": "2027-03-01"
           },
           {
             "km": 8.5,
             "date": "2027-05-15",
+            "price": 75,
             "id": 3,
             "legacyKeys": [
               [
                 8.5,
                 ""
               ]
-            ]
+            ],
+            "priceUntil": "2027-03-01"
           }
         ],
         "description": "Трасса проходит по Великой Китайской стене у Хуанъягуаня и через окрестные деревни. На маршруте чередуются асфальт, грунт и каменные лестницы с 5164 ступенями. Для зарубежных участников старт входит в туристический пакет организатора.",
         "descriptionSource": "https://great-wall-marathon.com/race",
-        "registrationNote": "Иностранцы участвуют только с турпакетом организатора; стартовый взнос сверх пакета — 150 долларов США за марафон и половину и 75 за 8,5 км. При записи после 1 марта 2027 года добавляется ещё 150 долларов."
+        "registrationNote": "Иностранцы участвуют только с турпакетом организатора; стартовый взнос сверх пакета — 150 долларов США за марафон и половину и 75 за 8,5 км. При записи после 1 марта 2027 года добавляется ещё 150 долларов.",
+        "deadline": "2027-04-15",
+        "currency": "USD"
       },
       "distance_ids": [
         1,
@@ -2022,7 +2030,32 @@
           "url": "https://great-wall-marathon.com/package/great-wall-marathon-7-day-package",
           "fragments": [
             "USD 150 Marathon 42.2k USD 150 Half Marathon 21.1k USD 75 Fun Run 8,5k",
-            "USD 150 late entry fee will be applied to participants who register after 1 March 2027"
+            "USD 150 late entry fee will be applied to participants who register after 1 March 2027",
+            "Deadline to book and register with the Great Wall Marathon 2027 is 15 April 2027"
+          ]
+        }
+      ],
+      "price_steps": [
+        {
+          "slot_id": 1,
+          "price": 300,
+          "from": "2027-03-02 00:00",
+          "url": "https://great-wall-marathon.com/package/great-wall-marathon-7-day-package",
+          "fragment": "USD 150 late entry fee will be applied to participants who register after 1 March 2027",
+          "parts": [
+            150,
+            150
+          ]
+        },
+        {
+          "slot_id": 2,
+          "price": 300,
+          "from": "2027-03-02 00:00",
+          "url": "https://great-wall-marathon.com/package/great-wall-marathon-7-day-package",
+          "fragment": "USD 150 late entry fee will be applied to participants who register after 1 March 2027",
+          "parts": [
+            150,
+            150
           ]
         }
       ]
@@ -2218,18 +2251,20 @@
           {
             "km": 42.195,
             "date": "2027-06-19",
+            "ascent": 885,
+            "price": 375,
             "id": 1,
             "legacyKeys": [
               [
                 42.195,
                 ""
               ]
-            ],
-            "ascent": 885
+            ]
           },
           {
             "km": 21.1,
             "date": "2027-06-19",
+            "price": 375,
             "id": 2,
             "legacyKeys": [
               [
@@ -2241,7 +2276,8 @@
         ],
         "description": "Марафон проходит по песчаным и гравийным дорогам заповедника Энтабени в Южной Африке. Для зарубежных участников забег входит в туристический пакет с проживанием в заповеднике.",
         "descriptionSource": "https://big-five-marathon.com/race",
-        "registrationNote": "Иностранцы участвуют только с турпакетом организатора; стартовый взнос сверх пакета — 375 евро за марафон и половину."
+        "registrationNote": "Иностранцы участвуют только с турпакетом организатора; стартовый взнос сверх пакета — 375 евро за марафон и половину.",
+        "currency": "EUR"
       },
       "distance_ids": [
         1,
@@ -2978,34 +3014,37 @@
             "km": 42.195,
             "date": "2027-09-04",
             "time": "06:30",
+            "limit": 420,
+            "ascent": 1074,
+            "price": 350,
             "id": 1,
             "legacyKeys": [
               [
                 42.195,
                 ""
               ]
-            ],
-            "limit": 420,
-            "ascent": 1074
+            ]
           },
           {
             "km": 25,
             "date": "2027-09-04",
             "time": "06:30",
+            "limit": 420,
+            "ascent": 739,
+            "price": 350,
             "id": 2,
             "legacyKeys": [
               [
                 25,
                 ""
               ]
-            ],
-            "limit": 420,
-            "ascent": 739
+            ]
           }
         ],
         "description": "Старт — в древнем городе Петра: трасса проходит мимо высеченных в скалах гробниц и храмов и уходит в пустыню с затяжными подъёмами. Покрытие — грунтовые и асфальтовые дороги, песок.",
         "descriptionSource": "https://petra-desert-marathon.com/",
-        "registrationNote": "Иностранцы участвуют только с турпакетом организатора; стартовый взнос сверх пакета — 350 долларов США за марафон и 25 км."
+        "registrationNote": "Иностранцы участвуют только с турпакетом организатора; стартовый взнос сверх пакета — 350 долларов США за марафон и 25 км.",
+        "currency": "USD"
       },
       "distance_ids": [
         1,
@@ -8351,6 +8390,7 @@
             "ascent": 1206,
             "limit": 480,
             "minAge": 18,
+            "price": 230,
             "id": 1,
             "legacyKeys": [
               [
@@ -8365,6 +8405,7 @@
             "time": "05:40",
             "limit": 480,
             "minAge": 16,
+            "price": 160,
             "id": 2,
             "legacyKeys": [
               [
@@ -8378,6 +8419,7 @@
             "date": "2027-01-23",
             "time": "06:10",
             "limit": 480,
+            "price": 60,
             "id": 3,
             "legacyKeys": [
               [
@@ -8388,7 +8430,8 @@
           }
         ],
         "description": "Трейл на восточной оконечности Новой Зеландии, где рассвет встречают раньше других. Маршрут идёт по травянистым холмам, грунтовым дорогам, тропам и белому песку вдоль Тихого океана, старт и финиш — у спасательного клуба на набережной.",
-        "descriptionSource": "https://first-light-marathon.com/race"
+        "descriptionSource": "https://first-light-marathon.com/race",
+        "currency": "NZD"
       },
       "distance_ids": [
         1,
@@ -8457,6 +8500,7 @@
             "ascent": 1160,
             "limit": 480,
             "minAge": 18,
+            "price": 350,
             "id": 1,
             "legacyKeys": [
               [
@@ -8471,6 +8515,7 @@
             "time": "07:00",
             "limit": 480,
             "minAge": 16,
+            "price": 350,
             "id": 2,
             "legacyKeys": [
               [
@@ -8481,7 +8526,8 @@
           }
         ],
         "description": "Трейл в джунглях мексиканского штата Чьяпас: старт у древнего города майя Паленке, дальше — гравийные дороги, асфальт и узкие лесные тропы в горах. Участники бегут в жаре, а дистанции уходят на маршрут волнами.",
-        "descriptionSource": "https://lost-city-marathon.com/race"
+        "descriptionSource": "https://lost-city-marathon.com/race",
+        "currency": "USD"
       },
       "distance_ids": [
         1,
@@ -8542,6 +8588,7 @@
             "ascent": 696,
             "limit": 420,
             "minAge": 18,
+            "price": 300,
             "id": 1,
             "legacyKeys": [
               [
@@ -8556,6 +8603,7 @@
             "time": "22:30",
             "limit": 330,
             "minAge": 16,
+            "price": 300,
             "id": 2,
             "legacyKeys": [
               [
@@ -8566,7 +8614,8 @@
           }
         ],
         "description": "Ночной забег в гренландском Илулиссате под незаходящим солнцем. Маршрут идёт через цветной городок и вдоль ледового фьорда из списка ЮНЕСКО с айсбергами: асфальт сменяется грунтом, камнями и деревянными настилами.",
-        "descriptionSource": "https://icefjord-midnight-marathon.com/race"
+        "descriptionSource": "https://icefjord-midnight-marathon.com/race",
+        "currency": "EUR"
       },
       "distance_ids": [
         1,
@@ -8633,6 +8682,7 @@
             "ascent": 608,
             "limit": 450,
             "minAge": 18,
+            "price": 350,
             "id": 1,
             "legacyKeys": [
               [
@@ -8647,6 +8697,7 @@
             "time": "07:30",
             "limit": 450,
             "minAge": 15,
+            "price": 350,
             "id": 2,
             "legacyKeys": [
               [
@@ -8660,6 +8711,7 @@
             "date": "2027-07-03",
             "time": "07:35",
             "minAge": 8,
+            "price": 200,
             "id": 3,
             "legacyKeys": [
               [
@@ -8670,7 +8722,8 @@
           }
         ],
         "description": "Трейл в геотермальной местности на севере Исландии, вокруг озера Миватн. Трасса проходит по гребню кратера Хверфьядль, чёрному вулканическому песку, лавовым полям и тропам национального парка; сходить с размеченного пути запрещено.",
-        "descriptionSource": "https://iceland-volcano-marathon.com/race"
+        "descriptionSource": "https://iceland-volcano-marathon.com/race",
+        "currency": "EUR"
       },
       "distance_ids": [
         1,
@@ -8729,7 +8782,7 @@
         "originalName": "Polar Circle Marathon",
         "utcOffset": "-01:00",
         "regUrl": "https://polar-circle-marathon.com/registration",
-        "registrationNote": "Иностранцы участвуют только с турпакетом организатора.",
+        "registrationNote": "Иностранцы участвуют только с турпакетом организатора; стартовый взнос оплачивается отдельно, сверх пакета.",
         "slots": [
           {
             "km": 42.195,
@@ -8783,7 +8836,8 @@
             "Elevation gain 526 m",
             "Marathon: 18 years Half Marathon: 16 years",
             "Shoe spikes are mandatory for running on the ice.",
-            "The race starts near the ice sheet"
+            "The race starts near the ice sheet",
+            "without paying the race entry fee"
           ]
         },
         {
