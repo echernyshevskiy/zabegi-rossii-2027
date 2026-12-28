@@ -622,11 +622,17 @@ function raceDescription(info) {
 function aboutParagraphs(race,info) {
   return [...(raceDescription(info)?[]:noteParagraphs(race.note)),...logistics(info,race.place)];
 }
-// Лотерея на слот (мейджоры): даты приёма заявок и результатов на сезон, обычно следующий.
+// Лотерея на слот (мейджоры) или отбор по времени (Бостон): объявленные даты приёма заявок и результатов
+// на сезон, обычно следующий, а пока их нет — обычный период по прошлым сезонам.
 function lotteryDetails(lottery) {
   if (!lottery) return null;
+  const qualifying=lottery.kind==='qualifying';
   const box=make('p',{class:'race-lottery'});
-  box.append(make('strong',{},'Лотерея на '+lottery.season+' год'));
+  box.append(make('strong',{},(qualifying?'Отбор на '+lottery.season+' год по времени':'Лотерея на '+lottery.season+' год')));
+  if (lottery.usual) {
+    box.append(': '+(qualifying?'заявки ':'')+'обычно '+lottery.usual+'.');
+    return box;
+  }
   const span=lottery.opens&&lottery.closes?'заявки '+dateLabel(lottery.opens,true)+' – '+dateLabel(lottery.closes,true):
     lottery.opens?'заявки с '+dateLabel(lottery.opens,true):lottery.closes?'заявки до '+dateLabel(lottery.closes,true):'';
   const parts=[span,lottery.results?'результаты '+dateLabel(lottery.results,true):''].filter(Boolean);

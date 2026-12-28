@@ -6,7 +6,7 @@
 Ежедневная сверка ищет только date_fragment — часть фрагмента первой страницы с датой.
 
 Лотерея следующего сезона: в профиле `lottery_watch` — страница, шаблон блока о лотерее
-и его текущий текст. Блок изменился или пропал — находка «Анонсы организаторов»; карточку
+и его текущий текст (для отбора по времени — ещё `kind: qualifying`). Блок изменился или пропал — находка «Анонсы организаторов»; карточку
 и профиль обновляют владелец с Claude.
 """
 import re
@@ -60,7 +60,8 @@ def check_profile(profile):
 
 
 def check_lottery_watch(watch):
-    if (set(watch) != {'season', 'url', 'pattern', 'current'} or type(watch['season']) is not int
+    if (set(watch) - {'kind'} != {'season', 'url', 'pattern', 'current'} or watch.get('kind', 'qualifying') != 'qualifying'
+            or type(watch['season']) is not int
             or watch['season'] < 2028 or not str(watch['url']).startswith('https://')):
         raise ValueError('lottery_watch: сезон, страница https, шаблон и текущий текст блока о лотерее')
     if not isinstance(watch['current'], str) or re.fullmatch(watch['pattern'], watch['current']) is None:
@@ -106,13 +107,14 @@ def parse_lottery_watch(data, baseline, *, race, watch):
     """
     block = lottery_block(page_text(data), watch)
     changed = block != watch['current']
-    note = (f"Лотерея {watch['season']}: блок о лотерее без изменений" if not changed
-            else f"Лотерея {watch['season']}: блок о лотерее на официальной странице изменился" if block
-            else f"Лотерея {watch['season']}: прежний блок о лотерее пропал со страницы")
+    title, about = ('Отбор', 'блок об отборе') if watch.get('kind') == 'qualifying' else ('Лотерея', 'блок о лотерее')
+    note = (f"{title} {watch['season']}: {about} без изменений" if not changed
+            else f"{title} {watch['season']}: {about} на официальной странице изменился" if block
+            else f"{title} {watch['season']}: прежний {about} пропал со страницы")
     from pilot.check_sources import make_field
     return [make_field('season_announcement', {'announced': changed, 'organizer': race, 'season': watch['season'],
                                               'url': watch['url'], 'note': note},
-                       None, block or 'Блок о лотерее не найден')]
+                       None, block or f'{about.capitalize()} не найден')]
 
 
 def request(url, *, moved=True):
