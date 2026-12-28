@@ -1528,36 +1528,39 @@
     },
     "2026-12-28": {
       "day": "2026-12-28",
-      "checked_at": "2026-12-28T08:10:43.648887+00:00",
-      "pending": 7,
+      "checked_at": "2026-12-28T20:25:22.980194+00:00",
+      "pending": 9,
       "ready": 0,
-      "executor": 7,
+      "executor": 9,
       "documents": 0,
       "older_than_14": 1,
       "unknown_age": 0,
       "complete": false,
       "source_errors": 27,
       "sources": {
-        "probeg-index": 1,
         "calendar": 4,
+        "toplist-134": 1,
+        "official-commerce-67": 2,
         "marathonec": 1,
         "getrun-index": 1,
-        "toplist-134": 1
+        "probeg-index": 1
       },
       "source_labels": {
         "toplist-134": "Золотая верста",
         "probeg-index": "Трейл-забег «O-Trail. Дигория Ультра Трейл»",
         "marathonec": "Nikola-Lenivets Winter Wild Trail",
         "getrun-index": "Nikola-Lenivets Winter Wild Trail",
-        "calendar": "Трейлфест «Южный слон»"
+        "calendar": "Трейлфест «Южный слон»",
+        "official-commerce-67": "Зимний вальс. Чаепитие в Коломне"
       },
       "old_sources": {
         "toplist-134": 1
       },
       "fields": {
-        "night_start": 4,
         "date_range": 2,
-        "course_changes": 1
+        "course_changes": 1,
+        "night_start": 4,
+        "price_rub": 2
       }
     }
   }
