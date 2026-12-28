@@ -1984,7 +1984,8 @@
           }
         ],
         "description": "Трасса проходит по Великой Китайской стене у Хуанъягуаня и через окрестные деревни. На маршруте чередуются асфальт, грунт и каменные лестницы с 5164 ступенями. Для зарубежных участников старт входит в туристический пакет организатора.",
-        "descriptionSource": "https://great-wall-marathon.com/race"
+        "descriptionSource": "https://great-wall-marathon.com/race",
+        "registrationNote": "Иностранцы участвуют только с турпакетом организатора; стартовый взнос сверх пакета — 150 долларов США за марафон и половину и 75 за 8,5 км. При записи после 1 марта 2027 года добавляется ещё 150 долларов."
       },
       "distance_ids": [
         1,
@@ -2015,6 +2016,13 @@
           "url": "https://great-wall-marathon.com/registration",
           "fragments": [
             "must sign up for the tour package"
+          ]
+        },
+        {
+          "url": "https://great-wall-marathon.com/package/great-wall-marathon-7-day-package",
+          "fragments": [
+            "USD 150 Marathon 42.2k USD 150 Half Marathon 21.1k USD 75 Fun Run 8,5k",
+            "USD 150 late entry fee will be applied to participants who register after 1 March 2027"
           ]
         }
       ]
@@ -2232,7 +2240,8 @@
           }
         ],
         "description": "Марафон проходит по песчаным и гравийным дорогам заповедника Энтабени в Южной Африке. Для зарубежных участников забег входит в туристический пакет с проживанием в заповеднике.",
-        "descriptionSource": "https://big-five-marathon.com/race"
+        "descriptionSource": "https://big-five-marathon.com/race",
+        "registrationNote": "Иностранцы участвуют только с турпакетом организатора; стартовый взнос сверх пакета — 375 евро за марафон и половину."
       },
       "distance_ids": [
         1,
@@ -2261,6 +2270,12 @@
           "fragments": [
             "must sign up for the tour package",
             "stay in the heart of Entabeni"
+          ]
+        },
+        {
+          "url": "https://big-five-marathon.com/package/big-five-marathon-7-day-package",
+          "fragments": [
+            "EUR 375 Marathon 42.2k EUR 375 Half-marathon 21.1k"
           ]
         }
       ]
@@ -2988,8 +3003,9 @@
             "ascent": 739
           }
         ],
-        "description": "Старт — в древнем городе Петра: трасса проходит мимо высеченных в скалах гробниц и храмов и уходит в пустыню с затяжными подъёмами. Покрытие — грунтовые и асфальтовые дороги, песок. Участвовать можно только с турпакетом организатора, отдельного стартового взноса нет.",
-        "descriptionSource": "https://petra-desert-marathon.com/"
+        "description": "Старт — в древнем городе Петра: трасса проходит мимо высеченных в скалах гробниц и храмов и уходит в пустыню с затяжными подъёмами. Покрытие — грунтовые и асфальтовые дороги, песок.",
+        "descriptionSource": "https://petra-desert-marathon.com/",
+        "registrationNote": "Иностранцы участвуют только с турпакетом организатора; стартовый взнос сверх пакета — 350 долларов США за марафон и 25 км."
       },
       "distance_ids": [
         1,
@@ -3023,6 +3039,12 @@
           "fragments": [
             "REGISTRATION FOR 2027 IS OPEN",
             "all international runners must sign up for the tour package"
+          ]
+        },
+        {
+          "url": "https://petra-desert-marathon.com/package/petra-desert-marathon-2027-6-day-package",
+          "fragments": [
+            "USD 350 Marathon 42.2 km USD 350 Ultra Half Marathon 25 km"
           ]
         }
       ]
@@ -7654,7 +7676,7 @@
     "345": {
       "provider": "reviewed_abroad",
       "reviewed_on": "2026-12-28",
-      "row": "345|10-24||W-ITA|45.4340|12.3390|A|C|Венецианский марафон|Венеция|Venicemarathon||Осенний марафон в Венеции.|https://www.aims-worldrunning.org/races/863.html|https://www.venicemarathon.it/",
+      "row": "345|10-24||W-ITA|45.4340|12.3390|A|C|Венецианский марафон|Венеция|Venicemarathon||Осенний марафон в Венеции.|https://aims-worldrunning.org/races/863.html|https://www.venicemarathon.it/",
       "detail": {
         "state": "unknown",
         "originalName": "Venicemarathon",
