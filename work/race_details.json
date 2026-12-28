@@ -56,7 +56,7 @@
   "Рождественский полумарафон": {
     "description": "Зимний полумарафон по улицам заснеженного Омска открывает серию «Сибирский международный марафон». Забег проводят с начала девяностых годов. Его отличительная черта — бег по городу в сибирский мороз.",
     "descriptionSource": "https://events.run-rus.com/event/ICE2027",
-    "state": "open",
+    "state": "closed",
     "regUrl": "https://events.run-rus.com/event/ICE2027",
     "slots": [
       {
@@ -112,7 +112,12 @@
       }
     },
     "deadline": "2026-12-27",
-    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ICE2027"
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ICE2027",
+    "registrationCheck": {
+      "on": "2026-12-28",
+      "state": "closed",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ICE2027"
+    }
   },
   "Baikal Ice Trail": {
     "description": "Зимний забег по льду Байкала у посёлка Старая Ангасолка на Кругобайкальской железной дороге. Фестиваль длится три дня, массовые старты — во второй. В участие входят проживание, питание и баня с купанием в проруби; есть и однодневный вариант без проживания.",
