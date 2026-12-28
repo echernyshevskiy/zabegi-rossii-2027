@@ -1940,13 +1940,13 @@
     },
     "233": {
       "provider": "reviewed_abroad",
-      "reviewed_on": "2026-12-13",
-      "row": "233|05-15||W-CHN|40.2480|117.4430|T|C|Марафон на Великой Китайской стене|Хуанъягуань|Albatros Adventure Marathons||Асфальт и грунт, 5164 ступени по стене. Иностранцы участвуют только через турпакет организатора.|https://www.great-wall-marathon.com/|https://www.great-wall-marathon.com/",
+      "reviewed_on": "2026-12-28",
+      "row": "233|05-15||W-CHN|40.2480|117.4430|T|C|Марафон на Великой Китайской стене|Хуанъягуань|Albatros Adventure Marathons||Асфальт и грунт, 5164 ступени по стене. Иностранцы участвуют только через турпакет организатора.|https://great-wall-marathon.com/|https://great-wall-marathon.com/",
       "detail": {
         "state": "open",
         "originalName": "Great Wall Marathon",
         "utcOffset": "+08:00",
-        "regUrl": "https://www.great-wall-marathon.com/registration",
+        "regUrl": "https://great-wall-marathon.com/registration",
         "slots": [
           {
             "km": 42.195,
@@ -1957,7 +1957,8 @@
                 42.195,
                 ""
               ]
-            ]
+            ],
+            "ascent": 1282
           },
           {
             "km": 21.1,
@@ -2006,7 +2007,8 @@
             "Huangyaguan",
             "local villages",
             "gravel, asphalt and bricks",
-            "5,164 Steps."
+            "5,164 Steps.",
+            "Elevation gain 1282 m"
           ]
         },
         {
@@ -2197,13 +2199,13 @@
     },
     "235": {
       "provider": "reviewed_abroad",
-      "reviewed_on": "2026-12-13",
-      "row": "235|06-19||W-ZAF|-24.1880|28.0540|T|C|Марафон «Большая пятёрка»|Заповедник Энтабени|Albatros Adventure Marathons||Песок и грунт в заповеднике Энтабени. Иностранцы участвуют только через турпакет организатора.|https://www.big-five-marathon.com/|https://www.big-five-marathon.com/",
+      "reviewed_on": "2026-12-28",
+      "row": "235|06-19||W-ZAF|-24.1880|28.0540|T|C|Марафон «Большая пятёрка»|Заповедник Энтабени|Albatros Adventure Marathons||Песок и грунт в заповеднике Энтабени. Иностранцы участвуют только через турпакет организатора.|https://big-five-marathon.com/|https://big-five-marathon.com/",
       "detail": {
         "state": "open",
         "originalName": "Big Five Marathon",
         "utcOffset": "+02:00",
-        "regUrl": "https://www.big-five-marathon.com/registration",
+        "regUrl": "https://big-five-marathon.com/registration",
         "slots": [
           {
             "km": 42.195,
@@ -2214,7 +2216,8 @@
                 42.195,
                 ""
               ]
-            ]
+            ],
+            "ascent": 885
           },
           {
             "km": 21.1,
@@ -2249,7 +2252,8 @@
           "url": "https://big-five-marathon.com/race",
           "fragments": [
             "The Entabeni Safari Conservancy",
-            "gravel and sand"
+            "gravel and sand",
+            "Elevation gain 885 m"
           ]
         },
         {
@@ -2947,7 +2951,7 @@
     },
     "254": {
       "provider": "reviewed_abroad",
-      "reviewed_on": "2026-12-16",
+      "reviewed_on": "2026-12-28",
       "row": "254|09-04||W-JOR|30.3222|35.4518|T|C|Пустынный марафон в Петре|Петра|||Участие — только с турпакетом организатора.|https://petra-desert-marathon.com/|https://petra-desert-marathon.com/",
       "detail": {
         "state": "open",
@@ -2966,7 +2970,8 @@
                 ""
               ]
             ],
-            "limit": 420
+            "limit": 420,
+            "ascent": 1074
           },
           {
             "km": 25,
@@ -2979,7 +2984,8 @@
                 ""
               ]
             ],
-            "limit": 420
+            "limit": 420,
+            "ascent": 739
           }
         ],
         "description": "Старт — в древнем городе Петра: трасса проходит мимо высеченных в скалах гробниц и храмов и уходит в пустыню с затяжными подъёмами. Покрытие — грунтовые и асфальтовые дороги, песок. Участвовать можно только с турпакетом организатора, отдельного стартового взноса нет.",
@@ -3008,7 +3014,8 @@
             "The Petra Desert Marathon kicks off at 06.30, and all distances have 7 hours to finish the race.",
             "Full marathon - 42.195km/26.2 mi",
             "Ultra Half marathon - 25 kilometres/15.5 mi",
-            "Gravel roads, paved roads, sand."
+            "Gravel roads, paved roads, sand.",
+            "Elevation gain 739m / 1074m"
           ]
         },
         {
@@ -8300,6 +8307,467 @@
           "url": "https://www.honolulumarathon.org/our-events/kalakaua-merrie-mile/",
           "fragments": [
             "Date: December 11, 2027 | Start Time: 7:00 AM | Distance: 1 Mile"
+          ]
+        }
+      ]
+    },
+    "352": {
+      "provider": "reviewed_abroad",
+      "reviewed_on": "2026-12-28",
+      "row": "352|01-23||W-NZL|-38.6811|177.9725|T|C|Марафон «Первый свет»|Гисборн, клуб Midway Surf|Albatros Adventure Marathons||Трейл по холмам и пляжам Гисборна навстречу рассвету.|https://first-light-marathon.com/registration|https://first-light-marathon.com/",
+      "detail": {
+        "state": "unknown",
+        "originalName": "First Light Marathon",
+        "utcOffset": "+13:00",
+        "regUrl": "https://first-light-marathon.com/registration",
+        "registrationNote": "Иностранцы участвуют только с турпакетом организатора; стартовый взнос сверх пакета — 230 новозеландских долларов за марафон, 160 за половину и 60 за 6 км. Без пакета записывают только жителей Новой Зеландии.",
+        "slots": [
+          {
+            "km": 42.195,
+            "date": "2027-01-23",
+            "time": "05:40",
+            "ascent": 1206,
+            "limit": 480,
+            "minAge": 18,
+            "id": 1,
+            "legacyKeys": [
+              [
+                42.195,
+                ""
+              ]
+            ]
+          },
+          {
+            "km": 21.0975,
+            "date": "2027-01-23",
+            "time": "05:40",
+            "limit": 480,
+            "minAge": 16,
+            "id": 2,
+            "legacyKeys": [
+              [
+                21.0975,
+                ""
+              ]
+            ]
+          },
+          {
+            "km": 6,
+            "date": "2027-01-23",
+            "time": "06:10",
+            "limit": 480,
+            "id": 3,
+            "legacyKeys": [
+              [
+                6,
+                ""
+              ]
+            ]
+          }
+        ],
+        "description": "Трейл на восточной оконечности Новой Зеландии, где рассвет встречают раньше других. Маршрут идёт по травянистым холмам, грунтовым дорогам, тропам и белому песку вдоль Тихого океана, старт и финиш — у спасательного клуба на набережной.",
+        "descriptionSource": "https://first-light-marathon.com/race"
+      },
+      "distance_ids": [
+        1,
+        2,
+        3
+      ],
+      "url": "https://first-light-marathon.com/",
+      "date_fragment": "First Light Marathon 23 January 2027",
+      "pages": [
+        {
+          "url": "https://first-light-marathon.com/",
+          "fragments": [
+            "First Light Marathon 23 January 2027",
+            "42.2k / 21.1k / 6K Fun-Run"
+          ]
+        },
+        {
+          "url": "https://first-light-marathon.com/race",
+          "fragments": [
+            "2027 : January 23rd",
+            "Last day to sign up for The First Light Marathon 2027 is Wednesday 18. November 2026.",
+            "Full Marathon : 42.195 km Half Marathon : 21.097 km Fun Run: 6 km",
+            "All distances have a time limit of 8 hours.",
+            "Elevation gain 1206 m",
+            "Marathon: 18 years Half Marathon: 16 years",
+            "grassy hills, dirt roads, single track trails, white sands, and pavement",
+            "The race starts and ends by the boardwalk next to the Midway Surf Club."
+          ]
+        },
+        {
+          "url": "https://first-light-marathon.com/package/first-light-marathon-5-day-package",
+          "fragments": [
+            "Marathon & Half Marathon starts at 05:40 Fun Run start 06:10",
+            "NZD 230 Marathon 42.2k NZD 160 Half-marathon 21.1k NZD 60 Fun Run 6k"
+          ]
+        },
+        {
+          "url": "https://first-light-marathon.com/registration",
+          "fragments": [
+            "all international runners must sign up for the tour package"
+          ]
+        },
+        {
+          "url": "https://first-light-marathon.com/package/first-light-marathon-local-entry",
+          "fragments": [
+            "To sign up for a race-only entry, you must be a resident of New Zealand."
+          ]
+        }
+      ]
+    },
+    "353": {
+      "provider": "reviewed_abroad",
+      "reviewed_on": "2026-12-28",
+      "row": "353|02-27||W-MEX|17.4841|-92.0453|T|C|Марафон «Затерянный город»|Паленке, археологическая зона|Albatros Adventure Marathons||Джунгли Чьяпаса и руины города майя Паленке.|https://lost-city-marathon.com/registration|https://lost-city-marathon.com/",
+      "detail": {
+        "state": "open",
+        "originalName": "Lost City Marathon",
+        "utcOffset": "-06:00",
+        "regUrl": "https://lost-city-marathon.com/registration",
+        "registrationNote": "Иностранцы участвуют только с турпакетом организатора; стартовый взнос сверх пакета — 350 долларов США.",
+        "slots": [
+          {
+            "km": 42.195,
+            "date": "2027-02-27",
+            "time": "07:00",
+            "ascent": 1160,
+            "limit": 480,
+            "minAge": 18,
+            "id": 1,
+            "legacyKeys": [
+              [
+                42.195,
+                ""
+              ]
+            ]
+          },
+          {
+            "km": 21.0975,
+            "date": "2027-02-27",
+            "time": "07:00",
+            "limit": 480,
+            "minAge": 16,
+            "id": 2,
+            "legacyKeys": [
+              [
+                21.0975,
+                ""
+              ]
+            ]
+          }
+        ],
+        "description": "Трейл в джунглях мексиканского штата Чьяпас: старт у древнего города майя Паленке, дальше — гравийные дороги, асфальт и узкие лесные тропы в горах. Участники бегут в жаре, а дистанции уходят на маршрут волнами.",
+        "descriptionSource": "https://lost-city-marathon.com/race"
+      },
+      "distance_ids": [
+        1,
+        2
+      ],
+      "url": "https://lost-city-marathon.com/",
+      "date_fragment": "Lost City Marathon 27 February 2027",
+      "pages": [
+        {
+          "url": "https://lost-city-marathon.com/",
+          "fragments": [
+            "Lost City Marathon 27 February 2027",
+            "42.2k / 21.1k Palenque, Mexico"
+          ]
+        },
+        {
+          "url": "https://lost-city-marathon.com/race",
+          "fragments": [
+            "2027: February 27th",
+            "Full Marathon : 42.195 km Half Marathon : 21.097 km",
+            "Half Marathon Time limit : 8 hours Marathon Time limit : 8 hours",
+            "Elevation gain 1160 m",
+            "Marathon: 18 years Half Marathon: 16 years",
+            "Surface: Gravel, asphalt, and jungle trails"
+          ]
+        },
+        {
+          "url": "https://lost-city-marathon.com/package/lost-city-marathon-2027-5-day-package",
+          "fragments": [
+            "Lost City Marathon 2027: 5-Day Package Book now",
+            "Race starts at 07:00– full marathon & half marathon",
+            "USD 350 Marathon 42.2K USD 350 Half Marathon 21.1K"
+          ]
+        },
+        {
+          "url": "https://lost-city-marathon.com/registration",
+          "fragments": [
+            "all international runners must sign up for the tour package"
+          ]
+        }
+      ]
+    },
+    "354": {
+      "provider": "reviewed_abroad",
+      "reviewed_on": "2026-12-28",
+      "row": "354|06-05||W-GRL|69.2210|-51.1056|C|C|Полуночный марафон у ледового фьорда|Илулиссат, отель Hvide Falk|Albatros Adventure Marathons||Ночной забег под полярным солнцем среди айсбергов.|https://icefjord-midnight-marathon.com/registration|https://icefjord-midnight-marathon.com/",
+      "detail": {
+        "state": "open",
+        "originalName": "Icefjord Midnight Marathon",
+        "utcOffset": "-01:00",
+        "regUrl": "https://icefjord-midnight-marathon.com/registration",
+        "registrationNote": "Иностранцы участвуют только с турпакетом организатора; стартовый взнос сверх пакета — 300 евро. Без пакета записывают только жителей Гренландии.",
+        "slots": [
+          {
+            "km": 42.195,
+            "date": "2027-06-05",
+            "time": "21:00",
+            "ascent": 696,
+            "limit": 420,
+            "minAge": 18,
+            "id": 1,
+            "legacyKeys": [
+              [
+                42.195,
+                ""
+              ]
+            ]
+          },
+          {
+            "km": 21.1,
+            "date": "2027-06-05",
+            "time": "22:30",
+            "limit": 330,
+            "minAge": 16,
+            "id": 2,
+            "legacyKeys": [
+              [
+                21.1,
+                ""
+              ]
+            ]
+          }
+        ],
+        "description": "Ночной забег в гренландском Илулиссате под незаходящим солнцем. Маршрут идёт через цветной городок и вдоль ледового фьорда из списка ЮНЕСКО с айсбергами: асфальт сменяется грунтом, камнями и деревянными настилами.",
+        "descriptionSource": "https://icefjord-midnight-marathon.com/race"
+      },
+      "distance_ids": [
+        1,
+        2
+      ],
+      "url": "https://icefjord-midnight-marathon.com/",
+      "date_fragment": "Icefjord Midnight Marathon 05 June 2027",
+      "pages": [
+        {
+          "url": "https://icefjord-midnight-marathon.com/",
+          "fragments": [
+            "REGISTRATION FOR 2027 IS OPEN!",
+            "Icefjord Midnight Marathon 05 June 2027",
+            "42.2k / 21.1k Ilulissat, Greenland"
+          ]
+        },
+        {
+          "url": "https://icefjord-midnight-marathon.com/race",
+          "fragments": [
+            "2027 : June 5th",
+            "Full marathon - 42.195km/26.2 mi Half marathon - 21.1km/13.1 mi",
+            "The Marathon: Start: 9:00 p.m. Cut off time: 7 hours Half Marathon: Start: 10.30 p.m. Cut off time: 5 1/2 hours.",
+            "Elevation gain 696 M",
+            "Marathon: 18 years Half Marathon: 16 years",
+            "Dirt roads, rocky paths, asphalt and short stretches of wooden paths."
+          ]
+        },
+        {
+          "url": "https://icefjord-midnight-marathon.com/package/icefjord-midnight-marathon-6-day-package",
+          "fragments": [
+            "21:00: Marathon Starts 22:30: Half Marathon Starts",
+            "EUR 300 Marathon 42.2k EUR 300 Half-marathon 21.1k"
+          ]
+        },
+        {
+          "url": "https://icefjord-midnight-marathon.com/registration",
+          "fragments": [
+            "all international runners must sign up for the tour package"
+          ]
+        },
+        {
+          "url": "https://icefjord-midnight-marathon.com/package/icefjord-midnight-marathon-lokal-tilmelding",
+          "fragments": [
+            "For at tilmelde dig kun løbsdeltagelse, skal du have bopæl i Grønland."
+          ]
+        }
+      ]
+    },
+    "355": {
+      "provider": "reviewed_abroad",
+      "reviewed_on": "2026-12-28",
+      "row": "355|07-03||W-ISL|65.6051|-16.8739|T|C|Исландский вулканический марафон|Озеро Миватн, у вулкана Хверфьядль|Albatros Adventure Marathons||Трейл по вулканическому песку и лаве у озера Миватн.|https://iceland-volcano-marathon.com/registration|https://iceland-volcano-marathon.com/",
+      "detail": {
+        "state": "open",
+        "originalName": "Iceland Volcano Marathon",
+        "utcOffset": "+00:00",
+        "regUrl": "https://iceland-volcano-marathon.com/registration",
+        "registrationNote": "Иностранцы участвуют только с турпакетом организатора; стартовый взнос сверх пакета — 350 евро за марафон и полумарафон, 200 евро за 10,55 км. Без пакета записывают только жителей Исландии.",
+        "slots": [
+          {
+            "km": 42.195,
+            "date": "2027-07-03",
+            "time": "07:30",
+            "ascent": 608,
+            "limit": 450,
+            "minAge": 18,
+            "id": 1,
+            "legacyKeys": [
+              [
+                42.195,
+                ""
+              ]
+            ]
+          },
+          {
+            "km": 21.0975,
+            "date": "2027-07-03",
+            "time": "07:30",
+            "limit": 450,
+            "minAge": 15,
+            "id": 2,
+            "legacyKeys": [
+              [
+                21.0975,
+                ""
+              ]
+            ]
+          },
+          {
+            "km": 10.55,
+            "date": "2027-07-03",
+            "time": "07:35",
+            "minAge": 8,
+            "id": 3,
+            "legacyKeys": [
+              [
+                10.55,
+                ""
+              ]
+            ]
+          }
+        ],
+        "description": "Трейл в геотермальной местности на севере Исландии, вокруг озера Миватн. Трасса проходит по гребню кратера Хверфьядль, чёрному вулканическому песку, лавовым полям и тропам национального парка; сходить с размеченного пути запрещено.",
+        "descriptionSource": "https://iceland-volcano-marathon.com/race"
+      },
+      "distance_ids": [
+        1,
+        2,
+        3
+      ],
+      "url": "https://iceland-volcano-marathon.com/",
+      "date_fragment": "Iceland Volcano Marathon 03 July 2027",
+      "pages": [
+        {
+          "url": "https://iceland-volcano-marathon.com/",
+          "fragments": [
+            "REGISTRATION IS OPEN!",
+            "Iceland Volcano Marathon 03 July 2027",
+            "42.2k / 21.1k / 10.55k Mývatn, Iceland"
+          ]
+        },
+        {
+          "url": "https://iceland-volcano-marathon.com/race",
+          "fragments": [
+            "Full Marathon : 42.195 km / 26.2 mi Half Marathon : 21.097 km / 13.1 mi Quarter Marathon: 10.55 km / 6.56 mi",
+            "The race has a time limit of 7.5 hours from the start of the marathon and half marathon.",
+            "Elevation gain 608 m",
+            "Marathon: 18 years Half Marathon: 15 years Quarter Marathon: 8 years",
+            "mixture of gravel and volcano sand on trails"
+          ]
+        },
+        {
+          "url": "https://iceland-volcano-marathon.com/package/iceland-volcano-marathon-local-entry",
+          "fragments": [
+            "ONLY ELIGIBLE FOR RESIDENTS OF ICELAND.",
+            "Maraþon og Hálfmaraþon Hefjast 07:30",
+            "10.5 kílómetrar Hefst 07:35"
+          ]
+        },
+        {
+          "url": "https://iceland-volcano-marathon.com/package/iceland-volcano-marathon-6-day-package",
+          "fragments": [
+            "EUR 350 Marathon 42.2k EUR 350 Half-marathon 21.1k EUR 200 Quarter Marathon 10.55"
+          ]
+        },
+        {
+          "url": "https://iceland-volcano-marathon.com/registration",
+          "fragments": [
+            "all international runners must sign up for the tour package"
+          ]
+        }
+      ]
+    },
+    "356": {
+      "provider": "reviewed_abroad",
+      "reviewed_on": "2026-12-28",
+      "row": "356|10-28|10-29|W-GRL|67.1520|-50.0478|T|C|Марафон Полярного круга|Кангерлуссуак, у ледникового щита|Albatros Adventure Marathons||Бег по ледниковому щиту и арктической тундре Гренландии.|https://polar-circle-marathon.com/registration|https://polar-circle-marathon.com/",
+      "detail": {
+        "state": "planned",
+        "originalName": "Polar Circle Marathon",
+        "utcOffset": "-01:00",
+        "regUrl": "https://polar-circle-marathon.com/registration",
+        "registrationNote": "Иностранцы участвуют только с турпакетом организатора.",
+        "slots": [
+          {
+            "km": 42.195,
+            "ascent": 526,
+            "limit": 420,
+            "minAge": 18,
+            "id": 1,
+            "legacyKeys": [
+              [
+                42.195,
+                ""
+              ]
+            ]
+          },
+          {
+            "km": 21.0975,
+            "limit": 240,
+            "minAge": 16,
+            "id": 2,
+            "legacyKeys": [
+              [
+                21.0975,
+                ""
+              ]
+            ]
+          }
+        ],
+        "description": "Забег в арктической тундре Гренландии с выходом на ледниковый щит: мёрзлый грунт, гравийные дороги и лёд, местами под снегом. Шипы на обувь обязательны. Пробежавшим в два дня подряд марафон и полумарафон дают дополнительную медаль.",
+        "descriptionSource": "https://polar-circle-marathon.com/race"
+      },
+      "distance_ids": [
+        1,
+        2
+      ],
+      "url": "https://polar-circle-marathon.com/",
+      "date_fragment": "Polar Circle Marathon 28 - 29 October 2027",
+      "pages": [
+        {
+          "url": "https://polar-circle-marathon.com/",
+          "fragments": [
+            "Polar Circle Marathon 28 - 29 October 2027",
+            "WE WILL BE BACK IN 2027."
+          ]
+        },
+        {
+          "url": "https://polar-circle-marathon.com/race",
+          "fragments": [
+            "2027 : October 28th-29th",
+            "Full Marathon : 42.195 km Half Marathon : 21.097 km",
+            "Half Marathon Cut-off : 4 hours Marathon Cut-off : 7 hours",
+            "Elevation gain 526 m",
+            "Marathon: 18 years Half Marathon: 16 years",
+            "Shoe spikes are mandatory for running on the ice.",
+            "The race starts near the ice sheet"
+          ]
+        },
+        {
+          "url": "https://polar-circle-marathon.com/registration",
+          "fragments": [
+            "all international runners must sign up for the tour package"
           ]
         }
       ]
