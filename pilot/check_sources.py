@@ -1868,12 +1868,15 @@ def fetch_remote(source, opener):
 
 def fetch_card(source):
     """Остальные страницы сверенной карточки читаются так же, как при проверке PR (abroad_additions):
-    тот же запрос и переход по переадресации, иначе сайт может отдать другой язык или вид страницы."""
-    from pilot.abroad_additions import request
+    тот же запрос, иначе сайт может отдать другой язык или вид страницы. Перенаправление у зарубежного
+    профиля — ошибка, как и у первой страницы; у российского (выгрузка Google Docs) переход разрешён."""
+    from pilot.abroad_additions import reader
+    from pilot.race_additions import profiles
+    read = reader(profiles()[source.key.split('-')[1]])
     for attempt in range(2):
         try:
             with TRANSPORT.request(source.url, temporary=is_temporary):
-                return request(source.url)
+                return read(source.url)
         except (URLError, OSError, IncompleteRead) as error:
             if attempt or not is_temporary(error):
                 raise

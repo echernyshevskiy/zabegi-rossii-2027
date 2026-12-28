@@ -99,6 +99,19 @@ class StepTests(unittest.TestCase):
                                     now=moment('2027-01-02T00:00:00+00:00'))
         self.assertEqual(field['observed'], 105)
 
+    def test_redirect_is_refused_for_an_abroad_profile(self):
+        class Moved:
+            def __enter__(self):return self
+            def __exit__(self, *args):return False
+            def geturl(self):return 'https://example.org/new'
+            def read(self, limit):return html('SUNDAY, 5 December 2027', 'Registration is open', 'Time limit: 6 hours', NOW_PRICE)
+        with patch('pilot.abroad_additions.urlopen', return_value=Moved()):
+            with self.assertRaisesRegex(ValueError, 'перенаправляет на https://example.org/new'):
+                confirm(dict(race_id=900, profile=profile()))
+            domestic = dict(profile(), provider='reviewed_pages', row=profile()['row'].replace('|W-CYM|', '|MOW|'))
+            del domestic['price_steps']
+            confirm(dict(race_id=900, profile=domestic))
+
     def test_future_prices_stay_in_the_profile(self):
         root = Path(__file__).resolve().parents[2]
         build = (root / 'work/build_report.py').read_text(encoding='utf-8') + (root / 'work/web_assets.py').read_text(encoding='utf-8')
