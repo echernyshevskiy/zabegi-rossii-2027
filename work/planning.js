@@ -3,7 +3,7 @@ const quickFilters=new Set();
 let activeFilters=new Map();
 let filterOrder=[];
 const quickLabels={mine:'Мои забеги',registration:'Регистрация открыта',
-  weekend:'В выходные',supportPoint:'Точка поддержки',teamWant:'Хотят наши атлеты',teamRun:'Бегут наши атлеты',majors:'Мировые мейджоры'};
+  supportPoint:'Точка поддержки',mayor:'Есть мэр',noMayor:'Мэра ещё нет',teamWant:'Хотят наши атлеты',teamRun:'Бегут наши атлеты',majors:'Мировые мейджоры'};
 // Civil offsets for the regions in this edition.
 const raceUtcOffsets={
   KGD:'+02:00',AD:'+03:00',CR:'+03:00',DA:'+03:00',IVA:'+03:00',KB:'+03:00',KC:'+03:00',KDA:'+03:00',
@@ -86,22 +86,14 @@ function minutesLabel(minutes) {
   const hours=Math.floor(minutes/60);
   return hours+' ч'+(minutes%60?' '+minutes%60+' мин':'');
 }
-function includesWeekend(race) {
-  const day=civilDate(race.start);
-  const end=civilDate(race.end);
-  while (day<=end) {
-    const weekday=day.getUTCDay();
-    if (weekday===6||weekday===0) return true;
-    day.setUTCDate(day.getUTCDate()+1);
-  }
-  return false;
-}
 function quickMatches(race) {
   if (quickFilters.has('registration')&&registrationPresentation(race).state!=='open') return false;
   if (quickFilters.has('mine')&&!raceIsSaved(race)) return false;
   if (quickFilters.has('supportPoint')&&!supportPointMatches(race)) return false;
   if (quickFilters.has('majors')&&!race.major) return false;
-  return (!quickFilters.has('weekend')||includesWeekend(race))&&matchesTeamFilters(race);
+  if (quickFilters.has('mayor')&&!race.mayor) return false;
+  if (quickFilters.has('noMayor')&&race.mayor) return false;
+  return matchesTeamFilters(race);
 }
 // «Тип забега»: покрытие из каталога или формат — бэкъярд и эстафета бывают на любом покрытии.
 function matchesKind(race,value) {
@@ -298,6 +290,9 @@ for (const button of document.querySelectorAll('.quick-filter')) {
     const key=button.dataset.filter;
     if (quickFilters.has(key)) quickFilters.delete(key);
     else {
+      // «Есть мэр» и «Мэра ещё нет» исключают друг друга: нажатие одного снимает другой.
+      if (key==='mayor') quickFilters.delete('noMayor');
+      if (key==='noMayor') quickFilters.delete('mayor');
       quickFilters.add(key);
     }
     refresh();
@@ -648,12 +643,42 @@ function detailsNotice() {
   notice.append('Не удалось загрузить описание. Если повтор не поможет, обновите страницу. ',retry);
   return notice;
 }
+// Корона мэрства: в строке старта — с подписью для мыши и экранного чтения, в карточке — только рисунок.
+function crownMark(label='') {
+  const mark=make('span',label?{class:'mayor-crown',role:'img','aria-label':label,title:label}:{class:'mayor-crown','aria-hidden':'true'});
+  const icon=svg('svg',{viewBox:'0 0 24 20','aria-hidden':'true',focusable:'false'});
+  icon.append(svg('path',{d:'M2.6 15.4 1 4.6a.8.8 0 0 1 1.3-.7L7 7.6l4.3-6.2a.85.85 0 0 1 1.4 0L17 7.6l4.7-3.7a.8.8 0 0 1 1.3.7l-1.6 10.8zM3 17h18v2.2H3z'}));
+  mark.append(icon);
+  return mark;
+}
+// Место старта с короной перед названием города с мэром. Только точное совпадение: «мэр рядом»
+// виден в карточке. Корона и первое слово названия не разрываются переносом.
+function fillPlace(place,race) {
+  const text=Typography.text(placeLabel(race));
+  const city=race.mayor&&!race.mayor.near?race.mayor.city:'';
+  const plain=value=>value.toLocaleLowerCase('ru').replaceAll('ё','е').replace(/\s/g,' ');
+  const found=city&&new RegExp('(^|[^\\p{L}-])'+plain(city)+'(?![\\p{L}-])','u').exec(plain(text));
+  if (!found) {place.append(text);return;}
+  const start=found.index+found[1].length,end=start+city.split(' ')[0].length;
+  const word=make('span',{class:'mayor-word'});
+  word.append(crownMark('Есть мэр'),text.slice(start,end));
+  place.append(text.slice(0,start),word,text.slice(end));
+}
+function mayorLine(mayor) {
+  const line=make('p',{class:'mayor-line'});
+  const city=make('span',{class:'mayor-word'});
+  city.append(crownMark(),mayor.city);
+  line.append(mayor.near?'Есть мэр рядом · ':'Есть мэр · ',city);
+  if (mayor.km!==undefined) line.append(' · '+(mayor.near?'набег\u00a0':'')+nf.format(mayor.km)+'\u00a0км');
+  return line;
+}
 function racePlanning(race,slots) {
   const info=race.detail||{};
   const wrapper=make('div',{class:'race-planning'});
   // Порядок карточки: отметки команды и наша точка поддержки, дистанции, затем всё о забеге — текстом,
   // без ссылок и подзаголовков. Уточнять детали пользователь идёт на сайт по ссылке в названии забега,
   // а дата актуальности одна на весь сайт — в шапке.
+  if (race.mayor) wrapper.append(mayorLine(race.mayor));
   const team=teamRaceSummary(race);
   if (team) wrapper.append(team);
   if (raceHasSupportPoint(race)) wrapper.append(supportBadge('course-support-point','Наша точка поддержки для всего забега'));
