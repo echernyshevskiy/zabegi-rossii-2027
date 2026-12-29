@@ -1,6 +1,6 @@
 """Public course prices: exact identity, stable IDs and explicit tariff periods."""
 from collections import defaultdict
-from datetime import date,datetime
+from datetime import date,datetime,timedelta
 from functools import partial
 import json,re
 from pathlib import Path
@@ -234,11 +234,58 @@ def parse_rr_api(data,baseline,*,event,companion,now=None):
     return [*api_fields,*price_fields(observations,baseline,proof='Публичная цена физлица RussiaRunning; UUID билета проверен свежим описанием события')]
 
 
+def golden_tariffs(body,first,last):
+    """Индивидуальные взносы страницы goldenultra.ru: [(первый день, последний день, текст списка)].
+
+    Кроме взноса без даты организатор публикует «Размер регистрационного взноса с ДД месяц ГГГГ
+    года составляет». Первый и последний день окна регистрации неполные и в сроки не входят.
+    Корпоративные блоки пропускаются. Всё, что нельзя прочитать однозначно, — ValueError: вопрос.
+    """
+    from pilot.check_sources import MONTHS
+    dated=r'\s+с\s+(\d{1,2})\s+([а-яё]+)\s+(20\d{2})\s*(?:года|г\.)'
+    heading=r'Размер\s+регистрационного\s+взноса'
+    month='(?:'+'|'.join(MONTHS)+r')\b'
+    since=r'\b(?:с|со|после)\s+\d{1,2}(?:\s+'+month+r'|[./]\d{1,2})'
+    amount=r'[-–—:]\s*\d[\d ]*\s*(?:руб|р\b|₽)'
+    company=(r'(?:'+dated+r')?\s+для\s+юридических\s+лиц(?:\s+и\s+Индивидуальных\s+Предпринимателей)?'
+             r'(?:'+dated+r')?\s+составляет')
+    known=[]
+    mentions=[m.start() for m in re.finditer(heading,body,re.I)]
+    blocks={}
+    for index,at in enumerate(mentions):
+        chunk=body[at:mentions[index+1] if index+1<len(mentions) else len(body)]
+        tail=re.sub('^'+heading,'',chunk,flags=re.I)
+        offset=at+len(chunk)-len(tail)
+        if match:=re.match(company,tail,re.I):
+            known.append((at,offset+match.end()));continue
+        match=re.match(r'(?:'+dated+r')?\s+составляет\s*:?',tail,re.I)
+        if not match:
+            if re.search(r'\b(?:с|со|после)\s+\d|'+month+'|'+amount,tail[:160],re.I):raise ValueError('Заголовок взноса не распознан')
+            continue
+        known.append((at,offset+match.end()))
+        if match[1]:
+            if match[2].lower() not in MONTHS:raise ValueError('Дата взноса не читается')
+            start=date(int(match[3]),MONTHS.index(match[2].lower())+1,int(match[1]))
+            if not first<start<last:raise ValueError('Дата взноса вне окна регистрации')
+        else:start=first+timedelta(days=1)
+        if start in blocks:raise ValueError('Два взноса с одной даты')
+        block=re.split(r'При регистрации на Экспо|При наличии свободных|Заявки на участие',tail[match.end():],maxsplit=1,flags=re.I)[0]
+        blocks[start]=block
+    # Ступень другими словами («С 28 декабря стоимость участия: …») где угодно на странице,
+    # в том числе после Экспо и корпоративных цен: дата вне распознанного заголовка и список сумм.
+    for found in re.finditer(since,body,re.I):
+        if any(a<=found.start()<b for a,b in known):continue
+        after=re.split(heading,body[found.start():found.end()+160],maxsplit=1,flags=re.I)[0]
+        if re.search(amount,after,re.I):raise ValueError('Есть цена с даты вне распознанного заголовка')
+    starts=sorted(blocks)
+    ends=[day-timedelta(days=1) for day in [*starts[1:],last]]
+    return [(start,end,blocks[start]) for start,end in zip(starts,ends)]
+
+
 def parse_golden(data,baseline,*,event,today=None):
     from pilot.check_sources import make_field,unavailable_field,MONTHS,MOSCOW
     from pilot.official_pages import parse_page
     from pilot.check_sources import SOURCE_REGISTRY
-    from datetime import timedelta
     fields=parse_page(data,baseline,event=SOURCE_REGISTRY['official_events'][str(baseline['id'])])
     if not any(f['field']=='date_range' and f.get('decision')!='review' for f in fields):raise ValueError('Organizer season is not confirmed')
     page=BeautifulSoup(data,'html.parser')
@@ -254,25 +301,39 @@ def parse_golden(data,baseline,*,event,today=None):
         if pending:
             fee['not_published'] = True
         return [*fields, fee]
-    preceding=parts[0][-700:]
+    # Окно регистрации стоит до первого взноса, даже если ступень напечатана раньше основного блока.
+    opening=re.search(r'Размер регистрационного взноса(?:\s+с\s+\d{1,2}\s+[а-яё]+\s+20\d{2}\s*(?:года|г\.))?\s+составляет',body,re.I)
+    preceding=body[:opening.start() if opening else len(parts[0])][-700:]
     dates=re.findall(r'(\d{1,2})\s+('+'|'.join(MONTHS)+r')\s+(20\d{2})',preceding,re.I)
     if len(dates)<2:raise ValueError('Explicit registration-price window missing')
     def day(value):return date(int(value[2]),MONTHS.index(value[1].lower())+1,int(value[0]))
     first,last=day(dates[-2]),day(dates[-1]);today=today or datetime.now(MOSCOW).date()
     if first>last or last.isoformat()>baseline['dates'][1]:raise ValueError('Registration tariff window conflicts with event')
     if not first<today<last:return [*fields,dict(unavailable_field('price_rub','Нет действующего опубликованного тарифа на полный день'),not_published=True)]
-    block=re.split(r'При регистрации на Экспо|При наличии свободных|Размер регистрационного взноса для|Заявки на участие',parts[1],maxsplit=1,flags=re.I)[0]
-    observations=[]
-    for match in re.finditer(r'(.+?)\s*[-–—]\s*(\d[\d ]*)\s*руб\.?',block,re.I):
-        label=match[1].strip();amount=int(match[2].replace(' ',''));matches=[rule for rule in event['bindings'] if re.fullmatch(rule['pattern'],label,re.I)]
-        if len(matches)!=1:continue
-        rule=matches[0];slot=course(label,rule['km'],baseline,sid=rule['id'])
-        if slot is None or slot.get('name')!=rule['name']:raise ValueError('Organizer course binding changed')
-        observations.append((slot,amount,dict(valid_from=(first+timedelta(days=1)).isoformat(),valid_through=(last-timedelta(days=1)).isoformat())))
-    if not observations:
-        fields.append(unavailable_field('price_rub', 'Действующий тариф есть, но цены дистанций не подтверждены'))
+    try:
+        tariffs=[]
+        for start,end,block in golden_tariffs(body,first,last):
+            rows={}
+            for match in re.finditer(r'(.+?)\s*[-–—]\s*(\d[\d ]*)\s*руб\.?',block,re.I):
+                label=match[1].strip();amount=int(match[2].replace(' ',''));matches=[rule for rule in event['bindings'] if re.fullmatch(rule['pattern'],label,re.I)]
+                if len(matches)!=1:continue
+                rule=matches[0];slot=course(label,rule['km'],baseline,sid=rule['id'])
+                if slot is None or slot.get('name')!=rule['name']:raise ValueError('Organizer course binding changed')
+                if rows.setdefault(slot['id'],(slot,amount))[1]!=amount:raise ValueError('Две суммы одной дистанции в одном списке взносов')
+            tariffs.append((start,end,rows))
+        if len({frozenset(rows) for _,_,rows in tariffs})!=1:raise ValueError('В списках взносов разные наборы дистанций')
+    except ValueError as error:
+        if str(error)=='Organizer course binding changed':raise
+        fields.append(unavailable_field('price_rub',f'Взносы организатора читаются неоднозначно: {error}'))
     else:
-        fields+=price_fields(observations,baseline,proof='Опубликованный индивидуальный взнос организатора; корпоративный и Экспо-тарифы исключены')
+        # Только действующая сегодня ступень: будущую цену на сайт не берём.
+        start,end,rows=next(t for t in tariffs if t[0]<=today<=t[1])
+        period=dict(valid_from=start.isoformat(),valid_through=end.isoformat())
+        if not rows:
+            fields.append(unavailable_field('price_rub', 'Действующий тариф есть, но цены дистанций не подтверждены'))
+        else:
+            fields+=price_fields([(slot,amount,period) for slot,amount in rows.values()],baseline,today=today,
+                                 proof='Опубликованный индивидуальный взнос организатора; корпоративный и Экспо-тарифы исключены')
     if relay := event.get('team_fee'):
         blocks = page.select(relay['selector'])
         block = text(blocks[0]) if len(blocks) == 1 else ''
