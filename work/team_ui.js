@@ -149,6 +149,37 @@ function teamLoadedAt(at) {
   const time=new Date(at),clock=time.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});
   return time.toDateString()===new Date().toDateString()?clock:time.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+', '+clock;
 }
+// Всё, что строка и карточка старта берут из отметок, входа и состояния сохранения. Строка помнит, что
+// она показывает: совпало — перестраивать нечего. Новое поле состояния в строке или карточке — добавить сюда.
+function teamRowState(race,saved=activeSavedRaces()) {
+  if (!teamConfig) return '';
+  const state=teamReadState,entry=saved.get(stableKey(race));
+  const operations=(state.operations||[]).filter(op=>op.mark.raceId===race.id);
+  return JSON.stringify([state.hasKey,state.awaiting,state.proposalBusy,state.phase==='unavailable',state.cached,
+    Boolean(state.me),Boolean(state.snapshot),state.snapshot?.races[String(race.id)],teamMarks(race),
+    entry&&[entry.want,[...entry.bought],entry.previous],raceSupportPoints(race),
+    operations.map(op=>[op.mark.kind,op.mark.distanceId,op.status==='error',op.message]),
+    // Кнопка «Повторить» выключена, пока отметки не готовы или идёт перенос.
+    operations.some(op=>op.status==='error')&&[state.phase,Boolean(teamTransfer?.state().busy)]]);
+}
+// Обычная отметка меняет один старт: его строка строится заново, остальные остаются на месте.
+// false — нужна полная перерисовка: изменился состав списка, открыта карта или изменилось сразу много стартов.
+const teamPatchLimit=30;
+function patchTeamRows() {
+  if (catalogMode==='map'||!visible.length) return false;
+  const next=filteredRaces();
+  if (next.length!==matchingWithoutMonth.length||next.some((race,index)=>race!==matchingWithoutMonth[index])) return false;
+  const saved=activeSavedRaces();
+  const changed=[...get('races').children].filter(item=>item.teamShown!==teamRowState(item.teamRace,saved));
+  if (changed.length>teamPatchLimit) return false;
+  for (const item of changed) {
+    const fresh=raceRow(item.teamRace);
+    // Развёрнутый список остальных дистанций не сворачивается от отметки.
+    if (item.querySelector('.course-disclosure[aria-expanded="true"]')) fresh.querySelector('.course-disclosure')?.click();
+    item.replaceWith(fresh);
+  }
+  return true;
+}
 function renderTeamState(state) {
   teamReadState=state;
   teamActivity=Object.fromEntries(Object.entries(state.snapshot?.races||{}).map(([id,race])=>
@@ -174,7 +205,7 @@ function renderTeamState(state) {
   const restore=previous?.closest('#races')?{
     id:previous.id,race:previous.dataset.savedRace,option:previous.dataset.option
   }:null;
-  refresh();
+  if (!patchTeamRows()) refresh();
   renderTeamTransfer();
   renderProposalState(state);
   if (restore&&!previous.isConnected) {
