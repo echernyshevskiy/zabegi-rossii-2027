@@ -395,7 +395,9 @@ h2 { font-size: clamp(1.48rem, 2.6vw, 2.16rem); font-weight: 625; line-height: 1
 .month-agenda h3 { font-size: 1.06rem; }
 .month-agenda h3::first-letter { text-transform: uppercase; }
 .month-agenda button { min-height: 38px; }
-.race { border-bottom: 1px solid var(--line); }
+/* Раскладка строки не зависит от соседних: при раскрытии карточки телефон не пересчитывает
+   все 356 строк. content-visibility не подходит: с ним переход к старту промахивается. */
+.race { border-bottom: 1px solid var(--line); contain: layout style; }
 .race-main {
   display: grid;
   grid-template-columns: 115px minmax(0,1.7fr) minmax(0,1.2fr) minmax(132px,.7fr) 3.6rem 44px;
