@@ -153,7 +153,7 @@ function updateRegistrationClock() {
   const next=new Date();
   const changed=races.some(race=>{
     const before=registrationPresentation(race), after=registrationPresentation(race,next);
-    return before.state!==after.state||before.label!==after.label||raceOptions(race).some(option=>
+    return before.state!==after.state||before.label!==after.label||before.scheduleNote!==after.scheduleNote||raceOptions(race).some(option=>
       priceValidity(option).expired!==priceValidity(option,next).expired)||
       (race.fieldChecks&&new Date(registrationNow.valueOf()+3*60*60000).toISOString().slice(0,10)!==
         new Date(next.valueOf()+3*60*60000).toISOString().slice(0,10));

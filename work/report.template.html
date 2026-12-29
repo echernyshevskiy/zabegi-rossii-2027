@@ -994,6 +994,8 @@ function raceRow(race) {
   for (const part of [title,place,km]) Typography.tree(part);
   if (!detail.hidden) fillDetails();
   if (teamConfig&&teamReadState.hasKey) item.insertBefore(teamWriteFeedback(race.id),detail);
+  item.teamRace=race;
+  item.teamShown=teamRowState(race);
   return item;
 }
 function drawMonths(base) {
@@ -1016,14 +1018,19 @@ function drawMonths(base) {
   get('months-note').textContent=Typography.text([
     stats.some((summary,i)=>!summary.n&&races.some(race=>inMonth(race,i+1)))?'0 — нет совпадений по выбранным фильтрам.':''].filter(Boolean).join(' '));
 }
-function refresh() {
-  syncOrganizerLabel();
-  const {query,region,kind,organizer,month}=controls;
+// Старты под всеми фильтрами, кроме месяца.
+function filteredRaces() {
+  const {query,region,kind,organizer}=controls;
   const words=normal(query.value).split(/\s+/).filter(Boolean);
-  matchingWithoutMonth=races.filter(race=>(!pointFilter||pointFilter.ids.has(race.id))&&matchesRegion(race,region.value)&&
+  return races.filter(race=>(!pointFilter||pointFilter.ids.has(race.id))&&matchesRegion(race,region.value)&&
     matchesKind(race,kind.value)&&(!organizer.value||raceOrganizers.get(race.id).includes(organizer.value))&&quickMatches(race)&&
     distanceMatch(race)&&
     words.every(word=>normal([race.name,race.detail?.originalName||'',race.place,race.org,...(race.orgAliases||[]),names[race.region]].join(' ')).includes(word)));
+}
+function refresh() {
+  syncOrganizerLabel();
+  const {region,organizer,month}=controls;
+  matchingWithoutMonth=filteredRaces();
   visible=matchingWithoutMonth.filter(race=>!month.value||inMonth(race,Number(month.value)));
   counts=new Map();
   for (const race of visible) {
