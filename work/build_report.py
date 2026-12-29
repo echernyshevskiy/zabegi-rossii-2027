@@ -14,6 +14,7 @@ from urllib.parse import unquote, urlsplit
 from course_data import catalog_distances
 from organizer_data import OrganizerRegistry, statistics as organizer_statistics
 from distance_data import validate_distances, previous_registry, race_catalog
+from mayor_data import load_mayors, race_mayor
 from team_config import load_team_config
 from web_assets import browser_data, split_details, split_web_assets
 from price_data import validate_price_dates
@@ -140,11 +141,16 @@ country_names = load_countries(WORK/'natural-earth-countries.json')
 check_codes(country_names, set(REGION_NAMES) | set(features))
 points=[p for region in features.values() for ring in region['rings'] for p in ring]
 positions = {}
+coordinates = {}  # широта и долгота стартов с точкой: по ним ищется мэр рядом
 abroad_ids = set()
 with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
     for fields in csv.reader(source, delimiter='|', quoting=csv.QUOTE_NONE):
         if fields and fields[0].isdigit():
             positions[fields[0]] = map_position(fields[0], *fields[4:6])
+            if location := map_locations.get(fields[0]):
+                coordinates[fields[0]] = (location['lat'], location['lon'])
+            elif fields[4]:
+                coordinates[fields[0]] = (float(fields[4]), float(fields[5]))
             if fields[3] in country_names:
                 abroad_ids.add(fields[0])
 assert map_locations.keys() <= positions.keys(), map_locations.keys() - positions.keys()
@@ -255,6 +261,7 @@ legacy_ids = json.loads((WORK/'legacy_race_ids.json').read_text(encoding='utf-8-
 terrain_kinds = {'plain':'T', 'mountain':'M'}
 records=[]
 organizer_registry=OrganizerRegistry.load(WORK/'organizers.json')
+mayors=load_mayors(WORK/'mayors.json', country_names.values())
 with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
     for fields in csv.reader(source, delimiter='|', quoting=csv.QUOTE_NONE):
         if not fields or fields[0].startswith('#'):
@@ -352,6 +359,8 @@ with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
                                                  for slot in record['detail']['slots']]
                     record['detail']['fxOn'] = cbr_rates['date']
         organizer_registry.apply(record)
+        if mayor := race_mayor(mayors, place, code, country_names.get(code, 'Россия'), record['kind'], coordinates.get(race_id)):
+            record['mayor'] = mayor
         records.append(record)
 assert details.keys() <= {r['name'] for r in records}, details.keys() - {r['name'] for r in records}
 assert len({r['id'] for r in records}) == len(records), 'Duplicate race IDs'
