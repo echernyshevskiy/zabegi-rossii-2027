@@ -3,9 +3,11 @@
 Synthetic first-party observations test the full catalogue contract, not network
 coverage of unimplemented adapters. No catalogue ID or shared-length case is skipped.
 """
-from copy import deepcopy
+from concurrent.futures import ProcessPoolExecutor
+from multiprocessing import get_context
 from pathlib import Path
 import json
+import os
 from unittest import TestCase
 from unittest.mock import patch
 from pilot.check_sources import load_baselines,SOURCE_REGISTRY
@@ -19,21 +21,26 @@ from pilot.scope_policy import legacy_scope
 DAY='2026-12-11'
 
 
-class WholeCatalogueContract(TestCase):
-    @legacy_scope()  # проверка сохранённого, но выключенного правилом 14.12.2026 поведения
-    def test_every_course_price_time_limit_and_every_within_race_permutation(self):
-        from pilot.check_sources import configured_sources
-        from pilot.document_schedule import definitions
-        baselines=load_baselines();sources=list(configured_sources(baselines));documents=list(definitions(baselines))
-        # Registries are immutable during one collector run; load the same real
-        # definitions once, rather than re-reading their files for every assertion.
-        with patch('pilot.prepare_draft.configured_sources',return_value=sources),patch('pilot.validate_draft_courses.configured_sources',return_value=sources),patch('pilot.validate_draft_courses.document_definitions',return_value=documents):
-            self.check_catalogue()
+@legacy_scope()  # проверка сохранённого, но выключенного правилом 14.12.2026 поведения
+def check_shard(shard,shards):
+    """Каждый shards-й старт начиная с shard: старты независимы и проверяются в своих процессах."""
+    from pilot.check_sources import configured_sources
+    from pilot.document_schedule import definitions
+    baselines=load_baselines();sources=list(configured_sources(baselines));documents=list(definitions(baselines))
+    # Registries are immutable during one collector run; load the same real
+    # definitions once, rather than re-reading their files for every assertion.
+    with patch('pilot.prepare_draft.configured_sources',return_value=sources),patch('pilot.validate_draft_courses.configured_sources',return_value=sources),patch('pilot.validate_draft_courses.document_definitions',return_value=documents):
+        return Courses().check(baselines,list(baselines)[shard::shards])
 
-    def check_catalogue(self):
-        baselines=load_baselines();details=json.loads(Path('work/race_details.json').read_text(encoding='utf-8-sig'));races=Path('work/races.txt').read_text(encoding='utf-8-sig')
+
+class Courses(TestCase):
+    """Проверки одного процесса; сам по себе этот класс тестов не содержит."""
+
+    def check(self,baselines,names):
+        details=json.loads(Path('work/race_details.json').read_text(encoding='utf-8-sig'));races=Path('work/races.txt').read_text(encoding='utf-8-sig')
         counts=dict(courses=0,positive=0,negative=0,same_length_races=0)
-        for name,race in baselines.items():
+        for name in names:
+            race=baselines[name]
             slots=race['slots']
             if len({s['km'] for s in slots})<len(slots):counts['same_length_races']+=1
             fields=[]
@@ -76,6 +83,18 @@ class WholeCatalogueContract(TestCase):
                 good=by_target[slots[0]['id'],'price_rub'];bad=dict(good,new=good['new']+123)
                 accepted,refused=partition(report,[bad,good],baselines,details,races)
                 self.assertEqual(accepted,[good]);self.assertEqual(len(refused),1)
+        return names,counts
+
+
+class WholeCatalogueContract(TestCase):
+    def test_every_course_price_time_limit_and_every_within_race_permutation(self):
+        workers=min(os.cpu_count() or 1,4)
+        # spawn одинаков на всех системах и не копирует подмены, оставшиеся от других тестов.
+        with ProcessPoolExecutor(workers,mp_context=get_context('spawn')) as pool:
+            results=list(pool.map(check_shard,range(workers),[workers]*workers))
+        baselines=load_baselines()
+        self.assertEqual(sorted(name for names,_ in results for name in names),sorted(baselines))
+        counts={key:sum(part[key] for _,part in results) for key in results[0][1]}
         self.assertEqual(counts['courses'],sum(len(r['slots']) for r in baselines.values()))
         self.assertEqual(counts['positive'],counts['courses']*3)
         self.assertGreater(counts['same_length_races'],0)

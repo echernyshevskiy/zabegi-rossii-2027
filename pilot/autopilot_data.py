@@ -37,7 +37,8 @@ def value(details,change,races=None):
 
 def patch(changes,details,races,registry=None,*,rollback=False):
     original_details=details
-    details=deepcopy(details);lines=races.splitlines();registered=False
+    # Копируются только правящиеся карточки: копия всего каталога на каждую правку дорожала вместе с ним.
+    details=dict(details);copied=set();lines=races.splitlines();registered=False
     registry=deepcopy(registry)
     for c in changes:
         retiring=rollback and c['field']=='race_addition' and c['new'] is None
@@ -46,6 +47,9 @@ def patch(changes,details,races,registry=None,*,rollback=False):
             row=next((line for line in lines if line.startswith(str(c['race_id'])+'|')),None)
             if not origin or current.get('newRaceSource')!=origin or current.get('retiredRace') or row is None or row.split('|')[8]!=c['race']:raise ValueError('Не подтверждён первоначальный автоматический старт')
         elif value(original_details,c,races)!=c['old']:raise ValueError('Календарь изменился после подготовки правки')
+        if c['race'] not in copied:
+            if c['race'] in details:details[c['race']]=deepcopy(details[c['race']])
+            copied.add(c['race'])
         d=details.setdefault(c['race'],{});field=c['field'];new=c['new'];proof=c.get('selected') or c['evidence'][0]
         if field=='race_addition':
             if new is None and rollback:
