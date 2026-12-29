@@ -4,8 +4,8 @@
 
 Сбои больше 48 часов — исполнителю, без вопроса владельцу.
 
-- Пробег «Пулково — Пушкин»: 105 ч · [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=56ylegkoatleticheskiyprobegPulkovoPushkin) · Пропали ранее прочитанные цены дистанций 2, 3
-- Кросс «Московский Дрифт» · весна: 244 ч · [источник](https://ultras.goldenultra.ru/) · Не прочитаны поддерживаемые поля
+- Пробег «Пулково — Пушкин»: 110 ч · [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=56ylegkoatleticheskiyprobegPulkovoPushkin) · Пропали ранее прочитанные цены дистанций 2, 3
+- Кросс «Московский Дрифт» · весна: 249 ч · [источник](https://ultras.goldenultra.ru/) · Не прочитаны поддерживаемые поля
 
 ## Что мешает цели 95%
 
