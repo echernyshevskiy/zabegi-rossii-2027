@@ -7,10 +7,11 @@ from pathlib import Path
 from pilot.auto_apply import digest,moscow_day
 from pilot.discovery_primary import target,request
 from pilot.candidate_cards import extract
-from pilot import zabeg_series
+from pilot import calendar_duplicates, zabeg_series
 
 from pilot.race_additions import next_race_id
 
+IN_CALENDAR='Старт уже есть в календаре'
 RULES=Path(__file__).with_name('new_race_rules.json')
 # Серии, которые владелец решил не добавлять по дням (решение 18.12.2026). Вне new_race_rules.json:
 # правка правил меняет rules_digest и ломает проверку уже добавленных карточек.
@@ -63,6 +64,12 @@ def equivalent(card,row,detail=None):
     return (bool(card_keys & existing_keys) or (race_name_key(row[8]) in names and location_key(row[9]) in places)
             # Один город серии источники называют по-разному: сверяются серия, город и дата.
             or zabeg_series.same_start([card['name']],card['place'],(card.get('dates') or [''])[0],row))
+
+
+def same_days(card,row):
+    """Сохранённая карточка могла устареть: без свежего чтения закрываем только при совпадении дней."""
+    day=(card.get('dates') or [''])[0][5:]
+    return row[1]<=day<=(row[2] or row[1])
 
 
 def card_problems(card):
@@ -244,6 +251,10 @@ def update(queue,previous,races,details,*,fetch=request,now=None,proposals=(),aw
     selected=sorted(candidates,key=lambda r:(not waiting(r),state['entries'][r['id']].get('last_attempt',''),r['start'],r['id']))
     routes={};keys=[];official=None
     held=held_by_profile({int(r[0]) for r in existing})
+    books=calendar_duplicates.catalogue(existing);matches={}
+    def duplicate(entry,number):
+        entry.update(disposition='closed',reason=IN_CALENDAR+(f': №{number}' if number else ''),duplicate_of=number)
+        entry.pop('similar',None)
     # Карточка grom.place уже в каталоге: другая дата у агрегатора не делает старт новым.
     published={identity for r in existing for url in r[13:] if (identity:=event_identity(url)) and identity[0]=='grom'}
     def resolve(route):
@@ -258,13 +269,21 @@ def update(queue,previous,races,details,*,fetch=request,now=None,proposals=(),aw
         entry=state['entries'][row['id']]
         members=row.get('discovery_members',[])
         names=[row.get('race') or '',*(m.get('name') or '' for m in members)]
-        if any(zabeg_series.same_start(names,m.get('place',''),row.get('start'),r) for m in members for r in existing):
-            entry.update(disposition='closed',reason='Старт уже есть в календаре');entry.pop('card',None);continue
+        entry.pop('similar',None);entry.pop('duplicate_of',None)
+        if series:=next((r for m in members for r in existing if zabeg_series.same_start(names,m.get('place',''),row.get('start'),r)),None):
+            duplicate(entry,int(series[0]));entry.pop('card',None);continue
+        # «Уже в календаре» проверяется до ссылки на площадку и без неё (29.12.2026).
+        match=matches[row['id']]=calendar_duplicates.find(row.get('race'),row.get('start'),entry['place'],books,
+                                                          urls=[m.get('url') for m in members])
+        certain=match.races[0] if match and match.level=='certain' else None
+        if match and not certain:entry['similar']=calendar_duplicates.label(books,match.races)
         route=target(row)
         if route and route['provider']=='zabeg':
             try:route=resolve(route)
             except ValueError as error:
-                entry.update(disposition='weekly',reason=str(error));entry.pop('card',None);continue
+                if certain:duplicate(entry,certain)
+                else:entry.update(disposition='weekly',reason=str(error))
+                entry.pop('card',None);continue
         if reason:=excluded_series(row.get('race'),*(m.get('name') for m in row.get('discovery_members',[]))):
             entry.update(disposition='closed',reason=reason);continue
         # Связь с заявкой едет в newRaceSource.route: по ней сайт выдаёт подтверждение и задача закрывается.
@@ -272,14 +291,19 @@ def update(queue,previous,races,details,*,fetch=request,now=None,proposals=(),aw
         if route and (number:=held.get(event_identity(route.get('url')))) is not None:
             entry.update(disposition='closed',reason=f'Ждёт PR с данными по проверенному профилю №{number}');entry.pop('card',None);continue
         if route and route['provider']=='grom' and event_identity(route['url']) in published:
-            entry.update(disposition='closed',reason='Старт уже есть в календаре');entry.pop('card',None);continue
+            duplicate(entry,certain);entry.pop('card',None);continue
         if route and route['provider']=='children':entry.update(disposition='closed',reason='Только детский старт');continue
         if route and route['provider'] in config['automatic_providers']+config['tier_a_providers'] and len(routes)<config['max_requests']:
             routes[row['id']]=route;keys.append(row['id'])
-        elif entry.get('disposition') not in ('automatic','closed','added'):
+        # Карточка площадки, прочитанная раньше, совпадает с календарём и без свежего чтения.
+        elif number:=certain or next((int(r[0]) for r in existing if entry.get('card') and same_days(entry['card'],r)
+                                      and equivalent(entry['card'],r,details.get(r[8],{}))),None):
+            duplicate(entry,number)
+        # Закрытое как повтор возвращается, если старт убрали из календаря или перенесли.
+        elif entry.get('disposition') not in ('automatic','closed','added') or str(entry.get('reason','')).startswith(IN_CALENDAR):
             # Причина прошлой попытки чтения остаётся видна, пока старт ждёт следующей очереди (18.12.2026).
-            reason=('Нет ссылки на знакомую площадку регистрации' if not route or route['provider'] not in config['automatic_providers']+config['tier_a_providers']
-                    else entry['reason'] if entry.get('last_attempt') and entry.get('reason') else 'Полная карточка первоисточника пока не подтверждена')
+            reason=(NO_PLATFORM if not route or route['provider'] not in config['automatic_providers']+config['tier_a_providers']
+                    else entry['reason'] if entry.get('last_attempt') and entry.get('reason') and not entry['reason'].startswith(IN_CALENDAR) else 'Полная карточка первоисточника пока не подтверждена')
             entry.update(disposition='weekly',reason=reason)
     def read(key):
         route=routes[key]
@@ -289,14 +313,25 @@ def update(queue,previous,races,details,*,fetch=request,now=None,proposals=(),aw
     results.sort(key=lambda item:(not (item[1] and item[1]['provider'] in config['tier_a_providers']),state['entries'][item[0]]['start'],item[0]))
     for key,card,error in results:
         entry=state['entries'][key];entry.update(last_attempt=stamp,route=routes[key])
-        if error:entry.update(disposition='weekly',reason=error);entry.pop('card',None);continue
+        match=matches.get(key);certain=match.races[0] if match and match.level=='certain' else None
+        if error:
+            entry.pop('card',None)
+            if certain:duplicate(entry,certain)
+            else:entry.update(disposition='weekly',reason=error)
+            continue
         entry['card']=card
         if reason:=excluded_series(card['name']):entry.update(disposition='closed',reason=reason);continue
+        found=calendar_duplicates.find(card['name'],(card.get('dates') or [''])[0],card['place'],books,urls=[card.get('source_url')])
+        listed=certain or (found.races[0] if found and found.level=='certain' else None)
         if routes[key].get('direct') and card['dates'][0]!=routes[key].get('date'):
+            # Даты разошлись, но старт по названию, дню и месту уже в календаре.
+            if listed:duplicate(entry,listed);continue
             where='официальным списком серии' if routes[key].get('series') else 'карточкой агрегатора'
             entry.update(disposition='weekly',reason='Дата на площадке расходится с '+where);continue
-        matches=[r for r in existing if equivalent(card,r,details.get(r[8],{}))]
-        if matches:entry.update(disposition='closed',reason='Старт уже есть в календаре');continue
+        same=next((int(r[0]) for r in existing if equivalent(card,r,details.get(r[8],{}))),None)
+        if not same and found and found.level=='certain':same=found.races[0]
+        if same:duplicate(entry,same);continue
+        if found:entry['similar']=calendar_duplicates.label(books,found.races)
         if any(equivalent(card,rows(c['new']['row'])[0],c['new']['detail']) for c in changes):entry.update(disposition='closed',reason='Повтор той же карточки');continue
         seen=state['entries'][key]['row']
         if not routes[key].get('series') and zabeg_series.MARKER.search(' '.join([card['name'],seen.get('race') or ''])):
@@ -311,21 +346,44 @@ def update(queue,previous,races,details,*,fetch=request,now=None,proposals=(),aw
         else:entry.update(disposition='weekly',reason='Следующая партия или источник вне автоматических критериев')
     for row in candidates:
         entry=state['entries'][row['id']]
-        if row.get('race_id') is not None and not entry.get('card'):
+        if row.get('race_id') is not None and not entry.get('card') and not entry.get('duplicate_of'):
             entry.update(disposition='weekly',reason='Неоднозначное сопоставление с существующим стартом; автоперенос без первоисточника запрещён')
         row.update(status='resolved',resolved_by='new-races-v1',new_race_disposition=entry.get('disposition','weekly'))
     from collections import Counter
     state.update(checked_at=stamp,counts=dict(Counter(e.get('disposition','weekly') for e in state['entries'].values())))
     return state,changes
 
+NO_PLATFORM='Нет ссылки на знакомую площадку регистрации'
+
+
+def shown_reason(entry):
+    if not entry.get('similar'):return entry['reason']
+    text='Похоже на '+entry['similar']+': проверьте, не тот ли это старт'
+    return text if entry['reason']==NO_PLATFORM else text+'. '+entry['reason']
+
+
+def grouped(entries):
+    """Один новый старт из разных агрегаторов — одной строкой, номера остаются у каждого."""
+    groups=[]
+    for entry in entries:
+        for group in groups:
+            first=group[0]
+            if shown_reason(first)==shown_reason(entry) and calendar_duplicates.same_find(first,entry):
+                group.append(entry);break
+        else:groups.append([entry])
+    return groups
+
+
 def render(state):
     from pilot.review_queue import table_cell,safe_link
     entries=sorted((e for e in state.get('entries',{}).values() if e.get('disposition')=='weekly'),key=lambda e:e['number'])
     lines=['# Найдено, не добавлено: '+str(len(entries)),'','Ответ в #41: `добавить 4, 7`. Номера постоянные; перед PR карточка проверяется заново.','','| № | Дата | Старт · место | Источник | Причина |','|---:|---|---|---|---|']
-    for e in entries:
-        urls=sorted({m['url'] for m in e['row'].get('discovery_members',[])})
+    for group in grouped(entries):
+        e=group[0]
+        urls=sorted({m['url'] for item in group for m in item['row'].get('discovery_members',[])})
         links=' · '.join('[источник]('+safe_link(u)+')' for u in urls)
-        lines.append('| '+str(e['number'])+' | '+table_cell(e['start'])+' | '+table_cell(e['race']+' · '+e['place'])+' | '+links+' | '+table_cell(e['reason'])+' |')
+        numbers=', '.join(str(item['number']) for item in group)
+        lines.append('| '+numbers+' | '+table_cell(e['start'])+' | '+table_cell(e['race']+' · '+e['place'])+' | '+links+' | '+table_cell(shown_reason(e))+' |')
     return '\n'.join(lines)+'\n'
 
 def package_candidates(changes, additions, executor):

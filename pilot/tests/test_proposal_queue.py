@@ -71,7 +71,7 @@ class Addition(unittest.TestCase):
         self.assertFalse(changes)
         rows = q.pending([again], NOW, state)
         self.assertEqual(rows[0]['disposition'], 'closed')
-        self.assertIn('уже есть в календаре — заявку можно закрыть', '\n'.join(q.render(rows, 'owner/repo')))
+        self.assertIn('уже есть в календаре: №2 — заявку можно закрыть', '\n'.join(q.render(rows, 'owner/repo')))
 
     def test_closed_proposal_leaves_weekly_list(self):
         state, _ = n.update(dict(entries={}), {}, RACES, {}, fetch=lambda _: raw(), now=NOW,
