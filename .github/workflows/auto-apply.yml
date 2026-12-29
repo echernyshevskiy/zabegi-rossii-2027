@@ -78,3 +78,10 @@ jobs:
           APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
           AUTO_APPLY: ${{ vars.AUTO_APPLY }}
         run: python -m pilot.map_points_finish >> "$GITHUB_STEP_SUMMARY"
+      - name: Finish mayors list PRs that only replace the checked list
+        if: ${{ always() && !cancelled() && steps.app-token.outcome == 'success' }}
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+          AUTO_APPLY: ${{ vars.AUTO_APPLY }}
+        run: python -m pilot.mayors_pr finish >> "$GITHUB_STEP_SUMMARY"

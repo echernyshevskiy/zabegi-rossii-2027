@@ -270,7 +270,11 @@ class SourceUnavailabilityTests(unittest.TestCase):
             self.assertIn("needs.tests.result == 'success'",jobs[name])
         for name in ('auto_draft','daily_digest'):
             self.assertIn("needs.review_state.outputs.saved == 'true'",jobs[name])
-        self.assertEqual(set(jobs),{'tests','compare','unavailable','review_state','daily_digest','reliability','auto_draft','draft'})
+        self.assertEqual(set(jobs),{'tests','compare','unavailable','review_state','daily_digest','reliability','auto_draft','draft','mayors'})
+        # Мэрство — крайнее задание: ждёт тестов и очереди, но его никто не ждёт.
+        self.assertIn('needs: [tests, compare, review_state]',jobs['mayors'])
+        self.assertIn("needs.tests.result == 'success'",jobs['mayors'])
+        self.assertNotRegex(source,r'needs:.*\bmayors\b')
 
 
 if __name__ == '__main__':

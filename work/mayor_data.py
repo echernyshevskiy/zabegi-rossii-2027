@@ -1,8 +1,10 @@
 """Мэрство Power of Running: список городов с мэром и сопоставление со стартами.
 
 Данные — work/mayors.json (без ников, имён и дат пробежек: репозиторий публичный).
-Запись: place, country (название страны как на сайте), km (набег мэра, может не быть);
-у городов от 100 тыс. жителей ещё large: true, lat и lon — по ним ищется «мэр рядом».
+Запись: place, country (название страны как на сайте), km (набег мэра, может не быть).
+Список сборщик берёт из листа «Мэрство» (pilot/mayors_sync.py), поэтому координаты городов
+от 100 тыс. жителей лежат отдельно, в work/mayor_cities.json, и не теряются при обновлении:
+по ним ищется «мэр рядом».
 Правила сопоставления — DEVELOPMENT.md, «Мэрство».
 """
 import json
@@ -28,13 +30,44 @@ def number(value):
     return type(value) in (int, float) and math.isfinite(value)
 
 
-def load_mayors(path, countries):
-    """Читает и проверяет список; ошибка называет запись и поле."""
-    path = Path(path)
+def city_key(place, country):
+    return ' '.join(words(place)), country
+
+
+def read_json(path):
     try:
-        data = json.loads(path.read_text(encoding='utf-8-sig'))
+        return json.loads(path.read_text(encoding='utf-8-sig'))
     except ValueError as error:
         raise ValueError(f'{path.name}: не читается как JSON ({error})') from error
+
+
+def load_cities(path):
+    """Координаты крупных городов: {(название, страна): (широта, долгота)}."""
+    path = Path(path)
+    if not path.exists():
+        return {}
+    data = read_json(path)
+    cities = data.get('cities') if isinstance(data, dict) else None
+    if not isinstance(cities, list):
+        raise ValueError(f'{path.name}: нужен список cities')
+    found = {}
+    for entry in cities:
+        if not (isinstance(entry, dict) and set(entry) == {'place', 'country', 'lat', 'lon'}
+                and isinstance(entry['place'], str) and words(entry['place']) and isinstance(entry['country'], str)
+                and number(entry['lat']) and number(entry['lon'])
+                and -90 <= entry['lat'] <= 90 and -180 <= entry['lon'] <= 180):
+            raise ValueError(f'{path.name}: неверная запись {json.dumps(entry, ensure_ascii=False)}')
+        key = city_key(entry['place'], entry['country'])
+        if key in found:
+            raise ValueError(f'{path.name}: город повторяется — {entry["place"]}')
+        found[key] = (entry['lat'], entry['lon'])
+    return found
+
+
+def load_mayors(path, countries, cities=None):
+    """Читает и проверяет список и добавляет крупным городам координаты; ошибка называет запись и поле."""
+    path = Path(path)
+    data = read_json(path)
     places = data.get('places') if isinstance(data, dict) else None
     if not isinstance(places, list) or not places:
         raise ValueError(f'{path.name}: нужен непустой список places')
@@ -55,9 +88,13 @@ def load_mayors(path, countries):
             check(entry.get('large') is True and number(entry.get('lat')) and number(entry.get('lon'))
                   and -90 <= entry['lat'] <= 90 and -180 <= entry['lon'] <= 180,
                   'у крупного города нужны вместе large: true, lat и lon')
-        key = (' '.join(words(place)), entry['country'])
+        key = city_key(place, entry['country'])
         check(key not in seen, 'город повторяется')
         seen.add(key)
+    points = load_cities(path.with_name('mayor_cities.json') if cities is None else cities)
+    for entry in places:
+        if point := points.get(city_key(entry['place'], entry['country'])):
+            entry.update(large=True, lat=point[0], lon=point[1])
     return places
 
 

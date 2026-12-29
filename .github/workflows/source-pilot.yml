@@ -480,6 +480,75 @@ jobs:
         run: |
           python -m pilot.bot_identity
           python -m pilot.auto_apply_live publish --key "$AUTO_ID" >> "$GITHUB_STEP_SUMMARY"
+  mayors:
+    # Список мэров из таблицы и недельная проверка картинок. Отдельное задание после очереди:
+    # его сбой не роняет прогон и не задерживает остальные обновления.
+    needs: [tests, compare, review_state]
+    if: ${{ !cancelled() && needs.tests.result == 'success' && github.ref == 'refs/heads/main' }}
+    continue-on-error: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-pilot.txt
+      - name: Read the saved signal state
+        run: |
+          mkdir -p .pilot
+          if [[ -n "$(git ls-remote --heads origin refs/heads/pilot/review-state)" ]]; then
+            git fetch --no-tags origin refs/heads/pilot/review-state
+            if git cat-file -e FETCH_HEAD:mayors-state.json; then
+              git show FETCH_HEAD:mayors-state.json > .pilot/mayors-previous-state.json
+            fi
+          fi
+      - name: Read the mayors sheet and check the weekly pictures
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python -m pilot.mayors_sync --repo "$GITHUB_REPOSITORY"
+          cat .pilot/mayors.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Create a mayors list app token
+        id: app-token
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3
+        with:
+          app-id: ${{ secrets.ZABEGI_APP_ID }}
+          private-key: ${{ secrets.ZABEGI_APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+      - name: Open a list-only PR
+        if: ${{ !inputs.review_only }}
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+        run: |
+          python -m pilot.bot_identity
+          python -m pilot.mayors_pr publish >> "$GITHUB_STEP_SUMMARY"
+      - name: Remember what was already reported
+        if: ${{ !cancelled() && steps.app-token.outcome == 'success' && hashFiles('.pilot/mayors-state.json') != '' }}
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+        run: |
+          python -m pilot.bot_identity
+          ref=refs/heads/pilot/review-state
+          if [[ -z "$(git ls-remote --heads origin "$ref")" ]]; then exit 0; fi
+          git fetch --no-tags origin "$ref"
+          git worktree add --detach .pilot/state-tree FETCH_HEAD
+          cp .pilot/mayors-state.json .pilot/state-tree/
+          git -C .pilot/state-tree add -- mayors-state.json
+          if ! git -C .pilot/state-tree diff --cached --quiet; then
+            git -C .pilot/state-tree commit -m 'Мэрство: состояние проверки'
+            git -C .pilot/state-tree push origin "HEAD:$ref"
+          fi
+
   draft:
     needs: [tests, compare]
     if: ${{ !cancelled() && needs.tests.result == 'success' && github.ref == 'refs/heads/main' && needs.compare.outputs.draft_id != '' && !inputs.review_only }}
