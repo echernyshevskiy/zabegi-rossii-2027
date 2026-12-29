@@ -389612,6 +389612,554 @@
       "merge_sha": "edb75fc3e10528ec7e00948ded0037c4056ec044",
       "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/649",
       "merged_at": "2026-12-28T20:38:57Z"
+    },
+    "8b045bcbd4b79279e4c2e85e2be843c3ba98ba5c2b98bf0fe2693b01a5733381": {
+      "base_sha": "edb75fc3e10528ec7e00948ded0037c4056ec044",
+      "changes": [
+        {
+          "policy_version": 2,
+          "race": "Рождественский забег 07.01.",
+          "race_id": 332,
+          "field": "registration",
+          "start": "2027-01-07",
+          "end": "2027-01-07",
+          "slot_id": null,
+          "binding_verified": false,
+          "subject": "event",
+          "old": "closed",
+          "evidence": [
+            {
+              "source": "new-race-332",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026",
+              "rank": 1,
+              "role": "primary",
+              "value": "open",
+              "checked_at": "2026-12-29T08:21:04.658027+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Явный статус площадки",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            },
+            {
+              "source": "russiarunning-commerce-332",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026",
+              "rank": 1,
+              "role": "primary",
+              "value": "open",
+              "checked_at": "2026-12-29T08:21:04.665843+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Проверены сроки, разрешение регистрации и лимиты; open: 2/2 слотов",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "new": "open",
+          "selected": {
+            "source": "russiarunning-commerce-332",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026",
+            "rank": 1,
+            "role": "primary",
+            "value": "open",
+            "checked_at": "2026-12-29T08:21:04.665843+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": false,
+            "slot_km": null,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Проверены сроки, разрешение регистрации и лимиты; open: 2/2 слотов",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": false,
+          "old_registration_check": {
+            "on": "2026-12-28",
+            "state": "closed",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026"
+          }
+        }
+      ],
+      "files": {
+        "work/race_details.json": "a67f8be05a47e492ee70caacf7941917447b4986be05528db74572b1fa8d9659",
+        "work/races.txt": "1157a6773b7027c70a6d170c775a08f2912141945cfab7c31c72f07dc4b4b89c"
+      }
+    },
+    "55855b3e46c10725466b21f6f82d7a7ba824d9a9a7b7bcebacaac07f37082f23": {
+      "base_sha": "edb75fc3e10528ec7e00948ded0037c4056ec044",
+      "changes": [
+        {
+          "source_card": {
+            "name": "Забег БЕЛЫХ ПОМПОНОВ",
+            "dates": [
+              "2027-03-14",
+              "2027-03-14"
+            ],
+            "place": "Парк Печатники, г. Москва",
+            "organizer": "ИП Шик Юлий Гарриевич",
+            "distances_km": [],
+            "regulation_links": [
+              "https://reg.russiarunning.com/file/6d60ddbc-69d0-4b92-87e5-3afc0333620c/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20%20%D0%BD%D0%B0%20%D0%97%D0%B0%D0%B1%D0%B5%D0%B3.pdf/download"
+            ],
+            "provider": "russiarunning",
+            "source_url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+            "source_rank": 1,
+            "regUrl": "https://reg.russiarunning.com/event/ZabegBELYKhPOMPONOV2027",
+            "site": "https://reg.russiarunning.com/event/ZabegBELYKhPOMPONOV2027",
+            "kind": "A",
+            "slots": [
+              {
+                "code": "19ed2498-edba-4b62-8105-b5bc05c53c99",
+                "km": 5,
+                "name": "5 км",
+                "date": "2027-03-14",
+                "audience": "adult",
+                "time": "11:00"
+              },
+              {
+                "code": "4d02dd0e-5c0d-415f-8a69-a18442201b9a",
+                "km": 10,
+                "name": "10 км",
+                "date": "2027-03-14",
+                "audience": "adult",
+                "time": "11:00"
+              },
+              {
+                "code": "e59a9e95-1a6f-4bc3-bce9-23f85b846564",
+                "km": 15,
+                "name": "15 км",
+                "date": "2027-03-14",
+                "audience": "adult",
+                "time": "11:00"
+              }
+            ],
+            "state": "open"
+          },
+          "policy_version": 2,
+          "race": "Забег БЕЛЫХ ПОМПОНОВ",
+          "race_id": 357,
+          "slot_id": null,
+          "subject": "event",
+          "field": "race_addition",
+          "old": null,
+          "new": {
+            "row": "357|03-14||MOS|||A|C|Забег БЕЛЫХ ПОМПОНОВ|Парк Печатники, Москва||||https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027|https://reg.russiarunning.com/event/ZabegBELYKhPOMPONOV2027",
+            "detail": {
+              "slots": [
+                {
+                  "km": 5,
+                  "name": "5 км",
+                  "date": "2027-03-14",
+                  "time": "11:00",
+                  "id": 1,
+                  "legacyKeys": [
+                    [
+                      5,
+                      "5 км"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-357",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                    "code": "19ed2498-edba-4b62-8105-b5bc05c53c99"
+                  }
+                },
+                {
+                  "km": 10,
+                  "name": "10 км",
+                  "date": "2027-03-14",
+                  "time": "11:00",
+                  "id": 2,
+                  "legacyKeys": [
+                    [
+                      10,
+                      "10 км"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-357",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                    "code": "4d02dd0e-5c0d-415f-8a69-a18442201b9a"
+                  }
+                },
+                {
+                  "km": 15,
+                  "name": "15 км",
+                  "date": "2027-03-14",
+                  "time": "11:00",
+                  "id": 3,
+                  "legacyKeys": [
+                    [
+                      15,
+                      "15 км"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-357",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                    "code": "e59a9e95-1a6f-4bc3-bce9-23f85b846564"
+                  }
+                }
+              ],
+              "state": "open",
+              "regUrl": "https://reg.russiarunning.com/event/ZabegBELYKhPOMPONOV2027",
+              "addedOn": "2026-12-29",
+              "newUntil": "2027-01-12",
+              "newRaceSource": {
+                "route": {
+                  "provider": "russiarunning",
+                  "code": "ZabegBELYKhPOMPONOV2027",
+                  "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                  "name": "Забег «Белых помпонов»",
+                  "place": "Москва",
+                  "direct": true,
+                  "date": "2027-03-14"
+                },
+                "card_digest": "57455dd7ac63ec9dd76b976fb0f04938a42a159c03e48a1a1dfc423de27b676e",
+                "rules_digest": "262d789743efea763d9ad2366148130bab8f9d9a9b6e11d633ad88c03f1ea316",
+                "owner": false,
+                "identity_version": 2
+              },
+              "useSlotDistances": true,
+              "regulationUrl": "https://reg.russiarunning.com/file/6d60ddbc-69d0-4b92-87e5-3afc0333620c/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20%20%D0%BD%D0%B0%20%D0%97%D0%B0%D0%B1%D0%B5%D0%B3.pdf/download",
+              "sourcePlace": "Парк Печатники, г. Москва",
+              "registrationCheck": {
+                "on": "2026-12-29",
+                "state": "open",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
+              }
+            },
+            "distance_ids": [
+              1,
+              2,
+              3
+            ]
+          },
+          "start": "2027-03-14",
+          "end": "2027-03-14",
+          "evidence": [
+            {
+              "source": "new-race-357",
+              "rank": 1,
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+              "checked_at": "2026-12-29T08:23:53.654714+00:00",
+              "value": {
+                "row": "357|03-14||MOS|||A|C|Забег БЕЛЫХ ПОМПОНОВ|Парк Печатники, Москва||||https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027|https://reg.russiarunning.com/event/ZabegBELYKhPOMPONOV2027",
+                "detail": {
+                  "slots": [
+                    {
+                      "km": 5,
+                      "name": "5 км",
+                      "date": "2027-03-14",
+                      "time": "11:00",
+                      "id": 1,
+                      "legacyKeys": [
+                        [
+                          5,
+                          "5 км"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-357",
+                        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                        "code": "19ed2498-edba-4b62-8105-b5bc05c53c99"
+                      }
+                    },
+                    {
+                      "km": 10,
+                      "name": "10 км",
+                      "date": "2027-03-14",
+                      "time": "11:00",
+                      "id": 2,
+                      "legacyKeys": [
+                        [
+                          10,
+                          "10 км"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-357",
+                        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                        "code": "4d02dd0e-5c0d-415f-8a69-a18442201b9a"
+                      }
+                    },
+                    {
+                      "km": 15,
+                      "name": "15 км",
+                      "date": "2027-03-14",
+                      "time": "11:00",
+                      "id": 3,
+                      "legacyKeys": [
+                        [
+                          15,
+                          "15 км"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-357",
+                        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                        "code": "e59a9e95-1a6f-4bc3-bce9-23f85b846564"
+                      }
+                    }
+                  ],
+                  "state": "open",
+                  "regUrl": "https://reg.russiarunning.com/event/ZabegBELYKhPOMPONOV2027",
+                  "addedOn": "2026-12-29",
+                  "newUntil": "2027-01-12",
+                  "newRaceSource": {
+                    "route": {
+                      "provider": "russiarunning",
+                      "code": "ZabegBELYKhPOMPONOV2027",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                      "name": "Забег «Белых помпонов»",
+                      "place": "Москва",
+                      "direct": true,
+                      "date": "2027-03-14"
+                    },
+                    "card_digest": "57455dd7ac63ec9dd76b976fb0f04938a42a159c03e48a1a1dfc423de27b676e",
+                    "rules_digest": "262d789743efea763d9ad2366148130bab8f9d9a9b6e11d633ad88c03f1ea316",
+                    "owner": false,
+                    "identity_version": 2
+                  },
+                  "useSlotDistances": true,
+                  "regulationUrl": "https://reg.russiarunning.com/file/6d60ddbc-69d0-4b92-87e5-3afc0333620c/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20%20%D0%BD%D0%B0%20%D0%97%D0%B0%D0%B1%D0%B5%D0%B3.pdf/download",
+                  "sourcePlace": "Парк Печатники, г. Москва",
+                  "registrationCheck": {
+                    "on": "2026-12-29",
+                    "state": "open",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
+                  }
+                },
+                "distance_ids": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "decision": "candidate"
+            }
+          ],
+          "selected": {
+            "source": "new-race-357",
+            "rank": 1,
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+            "checked_at": "2026-12-29T08:23:53.654714+00:00",
+            "value": {
+              "row": "357|03-14||MOS|||A|C|Забег БЕЛЫХ ПОМПОНОВ|Парк Печатники, Москва||||https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027|https://reg.russiarunning.com/event/ZabegBELYKhPOMPONOV2027",
+              "detail": {
+                "slots": [
+                  {
+                    "km": 5,
+                    "name": "5 км",
+                    "date": "2027-03-14",
+                    "time": "11:00",
+                    "id": 1,
+                    "legacyKeys": [
+                      [
+                        5,
+                        "5 км"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-357",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                      "code": "19ed2498-edba-4b62-8105-b5bc05c53c99"
+                    }
+                  },
+                  {
+                    "km": 10,
+                    "name": "10 км",
+                    "date": "2027-03-14",
+                    "time": "11:00",
+                    "id": 2,
+                    "legacyKeys": [
+                      [
+                        10,
+                        "10 км"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-357",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                      "code": "4d02dd0e-5c0d-415f-8a69-a18442201b9a"
+                    }
+                  },
+                  {
+                    "km": 15,
+                    "name": "15 км",
+                    "date": "2027-03-14",
+                    "time": "11:00",
+                    "id": 3,
+                    "legacyKeys": [
+                      [
+                        15,
+                        "15 км"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-357",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                      "code": "e59a9e95-1a6f-4bc3-bce9-23f85b846564"
+                    }
+                  }
+                ],
+                "state": "open",
+                "regUrl": "https://reg.russiarunning.com/event/ZabegBELYKhPOMPONOV2027",
+                "addedOn": "2026-12-29",
+                "newUntil": "2027-01-12",
+                "newRaceSource": {
+                  "route": {
+                    "provider": "russiarunning",
+                    "code": "ZabegBELYKhPOMPONOV2027",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                    "name": "Забег «Белых помпонов»",
+                    "place": "Москва",
+                    "direct": true,
+                    "date": "2027-03-14"
+                  },
+                  "card_digest": "57455dd7ac63ec9dd76b976fb0f04938a42a159c03e48a1a1dfc423de27b676e",
+                  "rules_digest": "262d789743efea763d9ad2366148130bab8f9d9a9b6e11d633ad88c03f1ea316",
+                  "owner": false,
+                  "identity_version": 2
+                },
+                "useSlotDistances": true,
+                "regulationUrl": "https://reg.russiarunning.com/file/6d60ddbc-69d0-4b92-87e5-3afc0333620c/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20%20%D0%BD%D0%B0%20%D0%97%D0%B0%D0%B1%D0%B5%D0%B3.pdf/download",
+                "sourcePlace": "Парк Печатники, г. Москва",
+                "registrationCheck": {
+                  "on": "2026-12-29",
+                  "state": "open",
+                  "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
+                }
+              },
+              "distance_ids": [
+                1,
+                2,
+                3
+              ]
+            },
+            "decision": "candidate"
+          },
+          "tier_a": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Рождественский забег 07.01.",
+          "race_id": 332,
+          "field": "registration",
+          "start": "2027-01-07",
+          "end": "2027-01-07",
+          "slot_id": null,
+          "binding_verified": false,
+          "subject": "event",
+          "old": "closed",
+          "evidence": [
+            {
+              "source": "new-race-332",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026",
+              "rank": 1,
+              "role": "primary",
+              "value": "open",
+              "checked_at": "2026-12-29T08:21:04.658027+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Явный статус площадки",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            },
+            {
+              "source": "russiarunning-commerce-332",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026",
+              "rank": 1,
+              "role": "primary",
+              "value": "open",
+              "checked_at": "2026-12-29T08:21:04.665843+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Проверены сроки, разрешение регистрации и лимиты; open: 2/2 слотов",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "new": "open",
+          "selected": {
+            "source": "russiarunning-commerce-332",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026",
+            "rank": 1,
+            "role": "primary",
+            "value": "open",
+            "checked_at": "2026-12-29T08:21:04.665843+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": false,
+            "slot_km": null,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Проверены сроки, разрешение регистрации и лимиты; open: 2/2 слотов",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": false,
+          "old_registration_check": {
+            "on": "2026-12-28",
+            "state": "closed",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026"
+          }
+        }
+      ],
+      "files": {
+        "work/race_details.json": "21b877bf60c5ccc3dda6f420f0fa801efd72e25902221e495c721fb67f051441",
+        "work/races.txt": "5acba4f005e2dddf32e4779b578b3deb83e58d2ad57be8ade9436067bc727f80",
+        "work/distance_ids.json": "f2892bab75ed5afe898437717046d42311e7baa8fc7483797e5cfb8409b86a50"
+      }
     }
   },
   "history": [
@@ -540928,7 +541476,7 @@
       "since": "edb75fc3e10528ec7e00948ded0037c4056ec044"
     }
   },
-  "current": "",
+  "current": "55855b3e46c10725466b21f6f82d7a7ba824d9a9a7b7bcebacaac07f37082f23",
   "conflicts": {
     "b3e19722184b5517e0f02e3cc174c3aee64c34d3195beba15e39138f8d1e17db": {
       "first_seen": "2026-12-10",
