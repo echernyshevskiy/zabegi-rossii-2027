@@ -168,7 +168,7 @@
     "slots": [
       {
         "km": 10,
-        "price": 3000,
+        "price": 3500,
         "id": 1,
         "legacyKeys": [
           [
@@ -185,13 +185,11 @@
             "from": "2026-11-11",
             "through": "2027-01-30"
           }
-        ],
-        "priceUntil": "2027-01-30",
-        "priceSource": "https://goldenultra.ru/waltz/"
+        ]
       },
       {
         "km": 20,
-        "price": 4000,
+        "price": 4500,
         "id": 2,
         "legacyKeys": [
           [
@@ -208,13 +206,11 @@
             "from": "2026-11-11",
             "through": "2027-01-30"
           }
-        ],
-        "priceUntil": "2027-01-30",
-        "priceSource": "https://goldenultra.ru/waltz/"
+        ]
       },
       {
         "km": 30,
-        "price": 5000,
+        "price": 5500,
         "id": 3,
         "legacyKeys": [
           [
@@ -231,9 +227,7 @@
             "from": "2026-11-11",
             "through": "2027-01-30"
           }
-        ],
-        "priceUntil": "2027-01-30",
-        "priceSource": "https://goldenultra.ru/waltz/"
+        ]
       }
     ],
     "opensOn": "2026-11-10",
@@ -9512,7 +9506,38 @@
         "slot_id": null,
         "url": "https://toplist.run/race/3vershiny-2027",
         "observed": "55386ea586c89bcdb6b98be8c46fb99720d624defe8cdc5b8038f5df2b889e8c"
+      },
+      "registration:event": {
+        "kind": "aggregator",
+        "field": "registration",
+        "slot_id": null,
+        "url": "https://toplist.run/race/3vershiny-2027",
+        "observed": "35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5"
+      },
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://toplist.run/race/3vershiny-2027"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://toplist.run/race/3vershiny-2027"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://toplist.run/race/3vershiny-2027"
       }
+    },
+    "state": "open",
+    "registrationCheck": {
+      "on": "2026-12-29",
+      "state": "open",
+      "url": "https://toplist.run/race/3vershiny-2027"
     }
   },
   "Фестиваль скайраннинга «Югус»": {
@@ -13879,7 +13904,7 @@
         }
       }
     ],
-    "state": "open",
+    "state": "closed",
     "regUrl": "https://reg.russiarunning.com/event/0301",
     "addedOn": "2026-12-11",
     "newUntil": "2026-12-25",
@@ -13898,8 +13923,8 @@
     "useSlotDistances": true,
     "regulationUrl": "https://reg.russiarunning.com/file/9023a322-f42d-4f3c-844a-44e6ca868152/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%97%D0%B0%D0%B1%D0%B5%D0%B3%202027.doc/download",
     "registrationCheck": {
-      "on": "2026-12-11",
-      "state": "open",
+      "on": "2026-12-29",
+      "state": "closed",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301"
     },
     "autopilotNotes": {
@@ -31929,7 +31954,8 @@
           "source": "new-race-357",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
           "code": "19ed2498-edba-4b62-8105-b5bc05c53c99"
-        }
+        },
+        "price": 1800
       },
       {
         "km": 10,
@@ -31947,7 +31973,8 @@
           "source": "new-race-357",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
           "code": "4d02dd0e-5c0d-415f-8a69-a18442201b9a"
-        }
+        },
+        "price": 1900
       },
       {
         "km": 15,
@@ -31965,7 +31992,8 @@
           "source": "new-race-357",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
           "code": "e59a9e95-1a6f-4bc3-bce9-23f85b846564"
-        }
+        },
+        "price": 2000
       }
     ],
     "state": "open",
@@ -31994,6 +32022,26 @@
       "on": "2026-12-29",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
+      }
     }
   }
 }
