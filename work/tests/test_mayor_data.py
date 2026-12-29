@@ -29,8 +29,8 @@ class MatchTests(unittest.TestCase):
               city('Москва', km=None, lat=55.76, lon=37.62), city('Санкт-Петербург', km=84.7, lat=59.94, lon=30.31),
               city('Сочи'), city('Выборг')]
 
-    def match(self, place, country='Россия', kind='A', point=None):
-        return race_mayor(self.PLACES, place, country, kind, point)
+    def match(self, place, country='Россия', kind='A', point=None, region='XX'):
+        return race_mayor(self.PLACES, place, region, country, kind, point)
 
     def test_whole_words_only(self):
         for place in ('Зеленоград, Центральная площадь', 'Кемерово', 'Калининградская область, посёлок',
@@ -44,6 +44,17 @@ class MatchTests(unittest.TestCase):
         self.assertEqual(self.match('Роза Хутор, Эстосадок, Сочи', kind='T')['city'], 'Сочи')
         self.assertEqual(self.match('ОРЕЛ, парк')['city'], 'Орёл', 'регистр и «ё» не важны')
         self.assertEqual(self.match('Москва, парк Кузьминки'), {'city': 'Москва'})
+
+    def test_federal_city_region_is_an_exact_match(self):
+        self.assertEqual(self.match('Зеленоград, Центральная площадь', region='MOS'), {'city': 'Москва'})
+        self.assertEqual(self.match('Зеленоградск', region='KGD'), {'city': 'Зеленоградск', 'km': 10})
+        self.assertEqual(self.match('Пушкин, мемориал', region='SPE')['city'], 'Санкт-Петербург')
+        # Регион проверяется раньше правила «рядом», а город из поля места — раньше региона.
+        self.assertEqual(self.match('Сестрорецк, пляж', region='SPE', kind='T', point=(60.09, 29.95)),
+                         {'city': 'Санкт-Петербург', 'km': 84.7})
+        self.assertEqual(self.match('Сочи', region='MOS')['city'], 'Сочи')
+        for region in ('MOW', 'LEN'):
+            self.assertIsNone(self.match('Деревня', region=region), region)
 
     def test_first_city_of_the_place_wins(self):
         self.assertEqual(self.match('Переславль-Залесский — Сергиев Посад')['city'], 'Переславль-Залесский')

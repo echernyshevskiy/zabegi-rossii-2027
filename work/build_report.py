@@ -359,7 +359,7 @@ with (WORK/'races.txt').open(encoding='utf-8-sig', newline='') as source:
                                                  for slot in record['detail']['slots']]
                     record['detail']['fxOn'] = cbr_rates['date']
         organizer_registry.apply(record)
-        if mayor := race_mayor(mayors, place, country_names.get(code, 'Россия'), record['kind'], coordinates.get(race_id)):
+        if mayor := race_mayor(mayors, place, code, country_names.get(code, 'Россия'), record['kind'], coordinates.get(race_id)):
             record['mayor'] = mayor
         records.append(record)
 assert details.keys() <= {r['name'] for r in records}, details.keys() - {r['name'] for r in records}

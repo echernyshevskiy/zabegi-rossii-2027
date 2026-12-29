@@ -13,6 +13,8 @@ from pathlib import Path
 FIELDS = frozenset({'place', 'country', 'km', 'large', 'lat', 'lon'})
 # Страны, которых нет в контурах карты, но где мэр есть.
 EXTRA_COUNTRIES = frozenset({'Антарктида'})
+# Города федерального значения: регион каталога и есть город, сайт приписывает его к месту старта.
+FEDERAL_CITIES = {'MOS': 'Москва', 'SPE': 'Санкт-Петербург'}
 TRAIL_KINDS = frozenset({'T', 'M', 'C'})
 NEAR_KM = 35
 
@@ -65,11 +67,12 @@ def distance_km(first, second):
     return 12742 * math.asin(math.sqrt(half))
 
 
-def exact_mayor(places, place, country):
+def exact_mayor(places, place, region, country):
     """Город мэра, названный в месте старта целыми словами; из нескольких — первый по тексту.
 
-    Регион старта не учитывается: Сестрорецк или Зеленоград — не «Санкт-Петербург» и не «Москва»,
-    пока это не написано в поле места.
+    Если в поле места такого города нет, а регион старта — Москва или Санкт-Петербург, это тоже
+    точное совпадение: Зеленоград и Сестрорецк показаны на сайте вместе с городом. Остальные
+    регионы, включая Московскую и Ленинградскую области, не учитываются.
     """
     text = words(place)
     found = []
@@ -81,7 +84,10 @@ def exact_mayor(places, place, country):
             if text[start:start + len(name)] == name:
                 found.append((start, -len(name), entry['place'], entry))
                 break
-    return min(found, key=lambda item: item[:3])[3] if found else None
+    if found:
+        return min(found, key=lambda item: item[:3])[3]
+    city = FEDERAL_CITIES.get(region)
+    return next((e for e in places if city and e['country'] == country and e['place'] == city), None)
 
 
 def near_mayor(places, point, country):
@@ -92,9 +98,9 @@ def near_mayor(places, point, country):
     return (best[2], best[0]) if best and best[0] <= NEAR_KM else None
 
 
-def race_mayor(places, place, country, kind, point):
+def race_mayor(places, place, region, country, kind, point):
     """Что показывать у старта: {'city', 'km'?, 'near'?} или None."""
-    entry, near = exact_mayor(places, place, country), False
+    entry, near = exact_mayor(places, place, region, country), False
     if entry is None and kind in TRAIL_KINDS and point:
         if result := near_mayor(places, point, country):
             entry, near = result[0], True
