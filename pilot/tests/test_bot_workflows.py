@@ -132,7 +132,14 @@ class BotWorkflowContractTests(TestCase):
     def test_issue_write_is_isolated_to_source_notifications_and_daily_digest(self):
         source = self.sources['source-pilot.yml']
         self.assertNotIn('issues: write', source.split('jobs:', 1)[0])
-        self.assertEqual(source.count('issues: write'), 2)
+        self.assertEqual(source.count('issues: write'), 3)
+        # Мэрство: задачи-сигналы пишет токен запуска, а приложению права на задачи не даются.
+        mayors = source.split('  mayors:', 1)[1].split('  draft:', 1)[0]
+        self.assertIn('issues: write', mayors)
+        self.assertIn('continue-on-error: true', mayors)
+        sync = mayors.split('python -m pilot.mayors_sync', 1)[0].rsplit('- name:', 1)[1]
+        self.assertIn('GH_TOKEN: ${{ github.token }}', sync)
+        self.assertNotIn('ZABEGI_APP', mayors.split('python -m pilot.mayors_sync', 1)[0])
         notifier = source.split('  unavailable:', 1)[1].split('  review_state:', 1)[0]
         self.assertIn('issues: write', notifier)
         self.assertIn('GH_TOKEN: ${{ github.token }}', notifier)

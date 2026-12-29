@@ -1,4 +1,4 @@
-// Обновлять вместе с Logic.gs, Owner.gs, Join.gs, FastCodec.gs и FastStore.gs. Probe.gs сюда НЕ копировать.
+// Обновлять вместе с Logic.gs, Owner.gs, Join.gs, FastCodec.gs, FastStore.gs и Mayors.gs. Probe.gs сюда НЕ копировать.
 var TEAM_SHEETS = {
   people: ['Участники', ['Номер участника', 'Ник', 'Хеш ключа', 'Активен', 'Добавлен', 'Ключ выдан']],
   marks: ['Отметки', ['Номер старта', 'Номер участника', 'Тип', 'Номер дистанции', 'Изменено']],
@@ -252,7 +252,9 @@ function teamReadSheet_(key) {
   }, t.timing);
 }
 function doGet(e) {
-  try { return teamReply_(e?.parameter?.action === 'contact' ? teamContactTicket_(e.parameter) : teamRead_(e && e.parameter && e.parameter.key)); }
+  // Список мэров для сайта (Mayors.gs): без ключа и без блокировки записи отметок.
+  try { return teamReply_(e?.parameter?.read === 'mayors' ? teamMayorsFeed_() :
+    e?.parameter?.action === 'contact' ? teamContactTicket_(e.parameter) : teamRead_(e && e.parameter && e.parameter.key)); }
   catch (error) { return teamReply_(teamError_(error)); }
 }
 function teamWriteSheet_(value,trace) {

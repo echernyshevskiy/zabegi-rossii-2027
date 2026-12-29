@@ -94,6 +94,7 @@ function onOpen() {
     .addItem('Обновить статистику', 'refreshTeamStats')
     .addItem('Включить ежедневное обновление статистики', 'enableTeamStatsDaily')
     .addItem('Выключить ежедневное обновление статистики', 'disableTeamStatsDaily')
+    .addItem('Создать лист «Мэрство»', 'setupTeamMayors')
     .addItem('Обновить сводку для сайта', 'refreshTeamSummary').addToUi();
   if(teamProps_().getProperty('TEAM_STORE')==='fast')showTeamFastStorageStatus();
 }

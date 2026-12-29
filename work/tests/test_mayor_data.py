@@ -7,7 +7,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from abroad_data import load_countries  # noqa: E402
-from mayor_data import distance_km, load_mayors, race_mayor  # noqa: E402
+from mayor_data import distance_km, load_cities, load_mayors, race_mayor  # noqa: E402
 
 WORK = Path(__file__).resolve().parents[1]
 COUNTRIES = load_countries(WORK/'natural-earth-countries.json')
@@ -85,9 +85,21 @@ class DataTests(unittest.TestCase):
             return load_mayors(path, COUNTRIES.values())
 
     def test_published_list_is_valid(self):
+        # Список приходит из таблицы и меняется без участия разработчика: проверяется только то,
+        # что верно при любом списке. От пустого и резко укоротившегося списка защищает сборщик.
         places = load_mayors(WORK/'mayors.json', COUNTRIES.values())
-        self.assertGreater(len(places), 100)
-        self.assertIn('Москва', [entry['place'] for entry in places])
+        self.assertTrue(places)
+        self.assertTrue(load_cities(WORK/'mayor_cities.json'))
+
+    def test_coordinates_live_apart_from_the_list(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory)/'mayors.json'
+            path.write_text(json.dumps({'places': [city('Казань'), city('Новый Город')]}), encoding='utf-8')
+            (Path(directory)/'mayor_cities.json').write_text(json.dumps({'cities': [
+                dict(place='Казань', country='Россия', lat=55.79, lon=49.11),
+                dict(place='Скрытый Город', country='Россия', lat=1, lon=2)]}), encoding='utf-8')
+            self.assertEqual(load_mayors(path, COUNTRIES.values()),
+                             [city('Казань', lat=55.79, lon=49.11), city('Новый Город')])
 
     def test_errors_name_the_entry_and_the_reason(self):
         good = city('Казань', km=61.3, lat=55.79, lon=49.11)
