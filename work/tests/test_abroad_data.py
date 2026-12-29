@@ -228,6 +228,8 @@ class AbroadBuildTests(unittest.TestCase):
         day = date.fromisoformat(self.rates['date'])
         self.assertIn(f'по\u00a0курсу ЦБ на\u00a0{day.day}\u00a0', result['fx'])
         self.assertIn(str(day.year), result['fx'])
+        self.assertGreater(result['russianTotal'], 200)
+        self.assertEqual(result['russianCards'], result['russianTotal'])
         self.assertEqual(result['russianFx'], 0)
         self.assertEqual((result['fxBelowTable'], result['fxSmaller'], result['fxMuted']), ('TABLE', True, True))
         # Время: «по местному времени», а в календаре 09:15 по Берлину (UTC+2) — это 07:15 UTC.
@@ -267,8 +269,15 @@ PROBE = r'''
     out.fxBelowTable=fx?.previousElementSibling?.tagName;
     out.fxSmaller=parseFloat(getComputedStyle(fx).fontSize)<parseFloat(getComputedStyle(price).fontSize);
     out.fxMuted=getComputedStyle(fx).color!==getComputedStyle(price).color;
-    out.russianFx=races.filter(race=>!race.abroad).map(race=>document.getElementById('race-detail-'+race.id))
-      .filter(node=>node&&node.querySelector('.price-rub, .price-fx')).length;
+    // Содержимое карточки строится при раскрытии: сначала раскрываем все российские.
+    const russian=races.filter(race=>!race.abroad).map(race=>{
+      const node=document.getElementById('race-detail-'+race.id);
+      if (node?.hidden) document.getElementById('race-button-'+race.id).click();
+      return node;
+    });
+    out.russianTotal=russian.length;
+    out.russianCards=russian.filter(node=>node?.querySelector('.race-planning')).length;
+    out.russianFx=russian.filter(node=>node&&node.querySelector('.price-rub, .price-fx')).length;
     out.deadline=detail.querySelector('.reg-summary')?.textContent||'';
     // Ссылок в карточке нет (сайт — в названии), всё о забеге — под таблицей дистанций, без подзаголовков.
     out.cardLinks=detail.querySelectorAll('a').length;

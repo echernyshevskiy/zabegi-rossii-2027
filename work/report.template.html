@@ -467,15 +467,17 @@ function loadDetails(settled=()=>{}) {
   document.head.append(script);
 }
 // Меняется только текстовый блок «о забеге»: дистанции, отметки, раскрытые карточки,
-// прокрутка и начатое сохранение отметки остаются как есть.
+// прокрутка и начатое сохранение отметки остаются как есть. Ни разу не раскрытые карточки
+// пусты — им нечего дописывать, они соберутся уже с подробностями.
 function redrawAbout() {
   for (const card of get('races').querySelectorAll('.race-detail')) {
     const id=card.id.slice('race-detail-'.length);
     const planning=card.querySelector('.race-planning');
+    if (!planning) continue;
     const old=planning.querySelector('.race-about');
     const focused=old?.contains(document.activeElement)?document.activeElement:null;
     const about=raceAbout(byId.get(Number(id)));
-    if (about&&card.typeset) Typography.tree(about);
+    if (about) Typography.tree(about);
     if (old&&about) old.replaceWith(about);
     else if (old) old.remove();
     else if (about) planning.append(about);
@@ -968,10 +970,17 @@ function raceRow(race) {
   } else km.append(make('span',{class:'race-format race-distance-unknown'},'Дистанция не объявлена'));  // решение владельца 15.12.2026
   const detail=make('div',{class:'race-detail',id:detailId});
   detail.hidden=!opened.has(race.id);
-  detail.append(racePlanning(race,options));
   const favorite=makeSaveButton(race);
+  // Содержимое карточки строится при первом раскрытии: заранее 356 скрытых карточек — это
+  // десятки тысяч элементов, из-за которых телефон долго рисует список и отвечает на фильтры.
+  // Строится по данным на момент раскрытия: отметки, вход и подробности уже учтены.
+  function fillDetails() {
+    if (detail.firstChild) return;
+    detail.append(racePlanning(race,options));
+    Typography.tree(detail);
+  }
   function setDetailsOpen(expanded) {
-    if (expanded&&!detail.typeset) {Typography.tree(detail);detail.typeset=true;}
+    if (expanded) fillDetails();
     detail.hidden=!expanded;
     if (!expanded) opened.delete(race.id);
     else opened.add(race.id);
@@ -980,11 +989,10 @@ function raceRow(race) {
   button.onclick=()=>setDetailsOpen(detail.hidden);
   row.append(dateCell(race),title,place,km,teamCell,favorite);
   item.append(row,detail);
-  // Неразрывные пробелы (Typography): строке — сразу, карточке — при первом раскрытии,
-  // чтобы не обрабатывать заранее скрытые карточки. Дату не трогаем: в узкой колонке
-  // на телефоне «10 января» переносится на две строки.
+  // Неразрывные пробелы (Typography): строке — сразу, карточке — вместе с содержимым.
+  // Дату не трогаем: в узкой колонке на телефоне «10 января» переносится на две строки.
   for (const part of [title,place,km]) Typography.tree(part);
-  if (!detail.hidden) {Typography.tree(detail);detail.typeset=true;}
+  if (!detail.hidden) fillDetails();
   if (teamConfig&&teamReadState.hasKey) item.insertBefore(teamWriteFeedback(race.id),detail);
   return item;
 }
