@@ -1,6 +1,6 @@
 """Взносы goldenultra.ru «с такого-то числа»: действует цена последней наступившей даты."""
 from copy import deepcopy
-from datetime import date
+from datetime import date, datetime, timezone
 from unittest.mock import patch
 import unittest
 
@@ -24,6 +24,13 @@ COMPANY_STEP = ('Размер регистрационного взноса с 2
                 'Индивидуальных Предпринимателей составляет: 30 km - 6600 руб. 20 km - 5400 руб. 10 km - 4200 руб.')
 OLD = {10: 3000, 20: 4000, 30: 5000}
 NEW = {10: 3500, 20: 4500, 30: 5500}
+
+
+class Noon29(datetime):
+    # Часы подменяются во всех модулях сверки: иначе тест зависит от реальной даты запуска.
+    @classmethod
+    def now(cls, tz=None):
+        return cls(2026, 12, 29, 12, tzinfo=timezone.utc).astimezone(tz)
 
 
 def page(*blocks):
@@ -120,8 +127,7 @@ class DatedFees(unittest.TestCase):
             slot['price'] = OLD[slot['km']]
         source = next(s for s in configured_sources(old) if s.key == 'official-commerce-67')
         with patch('pilot.check_sources.fetch', return_value=self.PAGE), \
-                patch('pilot.commercial.datetime') as clock:
-            clock.now.return_value.date.return_value = date(2026, 12, 29)
+                patch('pilot.commercial.datetime', Noon29), patch('pilot.check_sources.datetime', Noon29):
             result = check_source(source, old[NAME], None)
         report = dict(day='2026-12-29', input='live', status='ok', sources=[result])
         changes, _ = normalize(report, old, SOURCE_REGISTRY, include_confirmed=True)
