@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "next_number": 1356,
+  "next_number": 1369,
   "numbers": {
     "b55586265373af43244c16f20366207d359be2bbb9c54b030f603ee76010f42a": 1,
     "02a42fe4424d5c55923d18ff2be346d4c04325a1e369e30ced007dbef880078c": 2,
@@ -1356,7 +1356,20 @@
     "rollback:48286f975d0a7dde6015e5f340650044a2784fdde2e7e0c196bd5957964ac68e": 1352,
     "rollback:0e6390d844fd7fbcc5c54870633404928e6faa0bd1f14b0a6d53a77534d410d3": 1353,
     "rollback:4a99c26233654115a48171adc6a139e3872917f37fadffae07e5005a4e721690": 1354,
-    "rollback:7ad353c0f5b0c7df21858c60b76c454f9b73eb210bb3cc1c971e75cf86687a99": 1355
+    "rollback:7ad353c0f5b0c7df21858c60b76c454f9b73eb210bb3cc1c971e75cf86687a99": 1355,
+    "rollback:16d947c7f01c07558c376a96e8ddafa39d597b8825aca6ab3540096e7c228ef3": 1356,
+    "rollback:b610e020c50bba710072f4734adbf2ab52aaac962bf0bc46aa1a378516920513": 1357,
+    "rollback:0ac494a38dc406ef9196d2854d3b78930e8460816927c22876edfc625d907a58": 1358,
+    "rollback:ebcf7156eb1ecaff47f0ea2add1d11e92fc641a6785146d470938c6d41b473fb": 1359,
+    "rollback:7dfeccd9f4e9664801489d83635426966ed0b636fe121854cbf8484e6fc84cad": 1360,
+    "rollback:95b82a44a846d1a884ef1958c9406939b765311a1a88be5af73fb5c3ef7a2fbd": 1361,
+    "rollback:81bac1adbfba2e92ee5ef0ddd9427d0a7b12c67b4422f1964f1a61535d3d2304": 1362,
+    "rollback:5376b0314a6488ca878339eedabe6ec71a74187bbb249849f648bbae7058da4d": 1363,
+    "rollback:fcc0e58a7d33bde07ab2fcefdf17ec0d92959be0e0cbb6093bd6192be49247e0": 1364,
+    "rollback:a154fabda3a013b018fe0da44def7a10a556856faf8fd629b3199f24ff9c3743": 1365,
+    "rollback:e2ecb4300d537e7164cbc870fa03096959fa581c328b905e135e29238711cc17": 1366,
+    "rollback:adc06a9fcbdc9cb1167f0f6f99bfc5af21931a4cd3bd98b19270eb2f6913f0ff": 1367,
+    "rollback:c2d360b11e23ee3138501839ac619d16c3daca85c305f21c74bde43fbf261987": 1368
   },
   "days": {
     "2026-12-08": {
@@ -377980,6 +377993,3318 @@
       "full_changes_path": "daily-changes/2026-12-29.md",
       "full_changes_text": "# Все внесённые в main изменения за 2026-12-29\n\nНомера автоматических правок совпадают с ежедневной сводкой; команда в #41 — `откатить 3, 5`. Это фактически слитые правки. Подготовленные планы сюда не входят.\n\n## Автоматически\n\n- **№1350** · Рождественский полумарафон · Статус регистрации: открыта → закрыта. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/640)\n- **№1351** · ЗаБег.РФ · Саратов · 1 км · Взнос, ₽: 1626 ₽ → 1744 ₽. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/649)\n- **№1352** · ЗаБег.РФ · Новосибирск · ПСБ 5 км · Взнос, ₽: 2187 ₽ → 2353 ₽. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/649)\n- **№1353** · ЗаБег.РФ · Ростов-на-Дону · ПСБ 5 км · Взнос, ₽: 2353 ₽ → 2518 ₽. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/649)\n- **№1354** · Рождественский забег 07.01. · Статус регистрации: открыта → закрыта. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/649)\n- **№1355** · Зимний вальс. Чаепитие в Коломне · Пометки источников: 0 пометок → 2 пометок. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/649)\n\n## Вручную\n\n- Марафон «Первый свет» · Новый старт: нет в календаре → Гисборн, клуб Midway Surf · 42.195 км, 21.0975 км, 6 км. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/645)\n- Марафон «Затерянный город» · Новый старт: нет в календаре → Паленке, археологическая зона · 42.195 км, 21.0975 км. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/645)\n- Полуночный марафон у ледового фьорда · Новый старт: нет в календаре → Илулиссат, отель Hvide Falk · 42.195 км, 21.1 км. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/645)\n- Исландский вулканический марафон · Новый старт: нет в календаре → Озеро Миватн, у вулкана Хверфьядль · 42.195 км, 21.0975 км, 10.55 км. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/645)\n- Марафон Полярного круга · Новый старт: нет в календаре → Кангерлуссуак, у ледникового щита · 42.195 км, 21.0975 км. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/645)\n\n",
       "full_changes_digest": "12350c6d7573fc6340b30201b2de4273b996b00be98b4e202298cb02ed171718"
+    },
+    "2026-12-30": {
+      "day": "2026-12-30",
+      "items": {},
+      "automatic_items": {
+        "1356": {
+          "source_card": {
+            "name": "Забег БЕЛЫХ ПОМПОНОВ",
+            "dates": [
+              "2027-03-14",
+              "2027-03-14"
+            ],
+            "place": "Парк Печатники, г. Москва",
+            "organizer": "ИП Шик Юлий Гарриевич",
+            "distances_km": [],
+            "regulation_links": [
+              "https://reg.russiarunning.com/file/6d60ddbc-69d0-4b92-87e5-3afc0333620c/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20%20%D0%BD%D0%B0%20%D0%97%D0%B0%D0%B1%D0%B5%D0%B3.pdf/download"
+            ],
+            "provider": "russiarunning",
+            "source_url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+            "source_rank": 1,
+            "regUrl": "https://reg.russiarunning.com/event/ZabegBELYKhPOMPONOV2027",
+            "site": "https://reg.russiarunning.com/event/ZabegBELYKhPOMPONOV2027",
+            "kind": "A",
+            "slots": [
+              {
+                "code": "19ed2498-edba-4b62-8105-b5bc05c53c99",
+                "km": 5,
+                "name": "5 км",
+                "date": "2027-03-14",
+                "audience": "adult",
+                "time": "11:00"
+              },
+              {
+                "code": "4d02dd0e-5c0d-415f-8a69-a18442201b9a",
+                "km": 10,
+                "name": "10 км",
+                "date": "2027-03-14",
+                "audience": "adult",
+                "time": "11:00"
+              },
+              {
+                "code": "e59a9e95-1a6f-4bc3-bce9-23f85b846564",
+                "km": 15,
+                "name": "15 км",
+                "date": "2027-03-14",
+                "audience": "adult",
+                "time": "11:00"
+              }
+            ],
+            "state": "open"
+          },
+          "policy_version": 2,
+          "race": "Забег БЕЛЫХ ПОМПОНОВ",
+          "race_id": 357,
+          "slot_id": null,
+          "subject": "event",
+          "field": "race_addition",
+          "old": null,
+          "new": {
+            "row": "357|03-14||MOS|||A|C|Забег БЕЛЫХ ПОМПОНОВ|Парк Печатники, Москва||||https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027|https://reg.russiarunning.com/event/ZabegBELYKhPOMPONOV2027",
+            "detail": {
+              "slots": [
+                {
+                  "km": 5,
+                  "name": "5 км",
+                  "date": "2027-03-14",
+                  "time": "11:00",
+                  "id": 1,
+                  "legacyKeys": [
+                    [
+                      5,
+                      "5 км"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-357",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                    "code": "19ed2498-edba-4b62-8105-b5bc05c53c99"
+                  }
+                },
+                {
+                  "km": 10,
+                  "name": "10 км",
+                  "date": "2027-03-14",
+                  "time": "11:00",
+                  "id": 2,
+                  "legacyKeys": [
+                    [
+                      10,
+                      "10 км"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-357",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                    "code": "4d02dd0e-5c0d-415f-8a69-a18442201b9a"
+                  }
+                },
+                {
+                  "km": 15,
+                  "name": "15 км",
+                  "date": "2027-03-14",
+                  "time": "11:00",
+                  "id": 3,
+                  "legacyKeys": [
+                    [
+                      15,
+                      "15 км"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-357",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                    "code": "e59a9e95-1a6f-4bc3-bce9-23f85b846564"
+                  }
+                }
+              ],
+              "state": "open",
+              "regUrl": "https://reg.russiarunning.com/event/ZabegBELYKhPOMPONOV2027",
+              "addedOn": "2026-12-29",
+              "newUntil": "2027-01-12",
+              "newRaceSource": {
+                "route": {
+                  "provider": "russiarunning",
+                  "code": "ZabegBELYKhPOMPONOV2027",
+                  "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                  "name": "Забег «Белых помпонов»",
+                  "place": "Москва",
+                  "direct": true,
+                  "date": "2027-03-14"
+                },
+                "card_digest": "57455dd7ac63ec9dd76b976fb0f04938a42a159c03e48a1a1dfc423de27b676e",
+                "rules_digest": "262d789743efea763d9ad2366148130bab8f9d9a9b6e11d633ad88c03f1ea316",
+                "owner": false,
+                "identity_version": 2
+              },
+              "useSlotDistances": true,
+              "regulationUrl": "https://reg.russiarunning.com/file/6d60ddbc-69d0-4b92-87e5-3afc0333620c/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20%20%D0%BD%D0%B0%20%D0%97%D0%B0%D0%B1%D0%B5%D0%B3.pdf/download",
+              "sourcePlace": "Парк Печатники, г. Москва",
+              "registrationCheck": {
+                "on": "2026-12-29",
+                "state": "open",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
+              }
+            },
+            "distance_ids": [
+              1,
+              2,
+              3
+            ]
+          },
+          "start": "2027-03-14",
+          "end": "2027-03-14",
+          "evidence": [
+            {
+              "source": "new-race-357",
+              "rank": 1,
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+              "checked_at": "2026-12-29T08:23:53.654714+00:00",
+              "value": {
+                "row": "357|03-14||MOS|||A|C|Забег БЕЛЫХ ПОМПОНОВ|Парк Печатники, Москва||||https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027|https://reg.russiarunning.com/event/ZabegBELYKhPOMPONOV2027",
+                "detail": {
+                  "slots": [
+                    {
+                      "km": 5,
+                      "name": "5 км",
+                      "date": "2027-03-14",
+                      "time": "11:00",
+                      "id": 1,
+                      "legacyKeys": [
+                        [
+                          5,
+                          "5 км"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-357",
+                        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                        "code": "19ed2498-edba-4b62-8105-b5bc05c53c99"
+                      }
+                    },
+                    {
+                      "km": 10,
+                      "name": "10 км",
+                      "date": "2027-03-14",
+                      "time": "11:00",
+                      "id": 2,
+                      "legacyKeys": [
+                        [
+                          10,
+                          "10 км"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-357",
+                        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                        "code": "4d02dd0e-5c0d-415f-8a69-a18442201b9a"
+                      }
+                    },
+                    {
+                      "km": 15,
+                      "name": "15 км",
+                      "date": "2027-03-14",
+                      "time": "11:00",
+                      "id": 3,
+                      "legacyKeys": [
+                        [
+                          15,
+                          "15 км"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-357",
+                        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                        "code": "e59a9e95-1a6f-4bc3-bce9-23f85b846564"
+                      }
+                    }
+                  ],
+                  "state": "open",
+                  "regUrl": "https://reg.russiarunning.com/event/ZabegBELYKhPOMPONOV2027",
+                  "addedOn": "2026-12-29",
+                  "newUntil": "2027-01-12",
+                  "newRaceSource": {
+                    "route": {
+                      "provider": "russiarunning",
+                      "code": "ZabegBELYKhPOMPONOV2027",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                      "name": "Забег «Белых помпонов»",
+                      "place": "Москва",
+                      "direct": true,
+                      "date": "2027-03-14"
+                    },
+                    "card_digest": "57455dd7ac63ec9dd76b976fb0f04938a42a159c03e48a1a1dfc423de27b676e",
+                    "rules_digest": "262d789743efea763d9ad2366148130bab8f9d9a9b6e11d633ad88c03f1ea316",
+                    "owner": false,
+                    "identity_version": 2
+                  },
+                  "useSlotDistances": true,
+                  "regulationUrl": "https://reg.russiarunning.com/file/6d60ddbc-69d0-4b92-87e5-3afc0333620c/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20%20%D0%BD%D0%B0%20%D0%97%D0%B0%D0%B1%D0%B5%D0%B3.pdf/download",
+                  "sourcePlace": "Парк Печатники, г. Москва",
+                  "registrationCheck": {
+                    "on": "2026-12-29",
+                    "state": "open",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
+                  }
+                },
+                "distance_ids": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "decision": "candidate"
+            }
+          ],
+          "selected": {
+            "source": "new-race-357",
+            "rank": 1,
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+            "checked_at": "2026-12-29T08:23:53.654714+00:00",
+            "value": {
+              "row": "357|03-14||MOS|||A|C|Забег БЕЛЫХ ПОМПОНОВ|Парк Печатники, Москва||||https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027|https://reg.russiarunning.com/event/ZabegBELYKhPOMPONOV2027",
+              "detail": {
+                "slots": [
+                  {
+                    "km": 5,
+                    "name": "5 км",
+                    "date": "2027-03-14",
+                    "time": "11:00",
+                    "id": 1,
+                    "legacyKeys": [
+                      [
+                        5,
+                        "5 км"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-357",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                      "code": "19ed2498-edba-4b62-8105-b5bc05c53c99"
+                    }
+                  },
+                  {
+                    "km": 10,
+                    "name": "10 км",
+                    "date": "2027-03-14",
+                    "time": "11:00",
+                    "id": 2,
+                    "legacyKeys": [
+                      [
+                        10,
+                        "10 км"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-357",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                      "code": "4d02dd0e-5c0d-415f-8a69-a18442201b9a"
+                    }
+                  },
+                  {
+                    "km": 15,
+                    "name": "15 км",
+                    "date": "2027-03-14",
+                    "time": "11:00",
+                    "id": 3,
+                    "legacyKeys": [
+                      [
+                        15,
+                        "15 км"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-357",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                      "code": "e59a9e95-1a6f-4bc3-bce9-23f85b846564"
+                    }
+                  }
+                ],
+                "state": "open",
+                "regUrl": "https://reg.russiarunning.com/event/ZabegBELYKhPOMPONOV2027",
+                "addedOn": "2026-12-29",
+                "newUntil": "2027-01-12",
+                "newRaceSource": {
+                  "route": {
+                    "provider": "russiarunning",
+                    "code": "ZabegBELYKhPOMPONOV2027",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                    "name": "Забег «Белых помпонов»",
+                    "place": "Москва",
+                    "direct": true,
+                    "date": "2027-03-14"
+                  },
+                  "card_digest": "57455dd7ac63ec9dd76b976fb0f04938a42a159c03e48a1a1dfc423de27b676e",
+                  "rules_digest": "262d789743efea763d9ad2366148130bab8f9d9a9b6e11d633ad88c03f1ea316",
+                  "owner": false,
+                  "identity_version": 2
+                },
+                "useSlotDistances": true,
+                "regulationUrl": "https://reg.russiarunning.com/file/6d60ddbc-69d0-4b92-87e5-3afc0333620c/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20%20%D0%BD%D0%B0%20%D0%97%D0%B0%D0%B1%D0%B5%D0%B3.pdf/download",
+                "sourcePlace": "Парк Печатники, г. Москва",
+                "registrationCheck": {
+                  "on": "2026-12-29",
+                  "state": "open",
+                  "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
+                }
+              },
+              "distance_ids": [
+                1,
+                2,
+                3
+              ]
+            },
+            "decision": "candidate"
+          },
+          "tier_a": false,
+          "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/650",
+          "origin": "automatic",
+          "merged_at": "2026-12-29T08:37:01Z",
+          "auto_key": "55855b3e46c10725466b21f6f82d7a7ba824d9a9a7b7bcebacaac07f37082f23",
+          "change_digest": "74cd4c3c629c7c30a08fe957a9dcf664f08e5810ecb336a85460acf7431cbb41",
+          "number": 1356
+        },
+        "1357": {
+          "policy_version": 2,
+          "race": "Рождественский забег 07.01.",
+          "race_id": 332,
+          "field": "registration",
+          "start": "2027-01-07",
+          "end": "2027-01-07",
+          "slot_id": null,
+          "binding_verified": false,
+          "subject": "event",
+          "old": "closed",
+          "evidence": [
+            {
+              "source": "new-race-332",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026",
+              "rank": 1,
+              "role": "primary",
+              "value": "open",
+              "checked_at": "2026-12-29T08:21:04.658027+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Явный статус площадки",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            },
+            {
+              "source": "russiarunning-commerce-332",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026",
+              "rank": 1,
+              "role": "primary",
+              "value": "open",
+              "checked_at": "2026-12-29T08:21:04.665843+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Проверены сроки, разрешение регистрации и лимиты; open: 2/2 слотов",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "new": "open",
+          "selected": {
+            "source": "russiarunning-commerce-332",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026",
+            "rank": 1,
+            "role": "primary",
+            "value": "open",
+            "checked_at": "2026-12-29T08:21:04.665843+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": false,
+            "slot_km": null,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Проверены сроки, разрешение регистрации и лимиты; open: 2/2 слотов",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": false,
+          "old_registration_check": {
+            "on": "2026-12-28",
+            "state": "closed",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026"
+          },
+          "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/650",
+          "origin": "automatic",
+          "merged_at": "2026-12-29T08:37:01Z",
+          "auto_key": "55855b3e46c10725466b21f6f82d7a7ba824d9a9a7b7bcebacaac07f37082f23",
+          "change_digest": "43020afd4a456a22dbd13c7536412e7900ef9805852ed427b1121b93badeb4d5",
+          "number": 1357
+        },
+        "1358": {
+          "policy_version": 2,
+          "race": "Три вершины",
+          "race_id": 115,
+          "field": "registration",
+          "start": "2027-02-13",
+          "end": "2027-02-13",
+          "slot_id": null,
+          "binding_verified": false,
+          "subject": "event",
+          "old": null,
+          "evidence": [
+            {
+              "source": "toplist-115",
+              "url": "https://toplist.run/race/3vershiny-2027",
+              "rank": 2,
+              "role": "aggregator",
+              "value": "open",
+              "checked_at": "2026-12-29T14:23:39.600234+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Статусы регистрации и лимиты слотов в данных TopList",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            },
+            {
+              "source": "toplist-commerce-115",
+              "url": "https://toplist.run/race/3vershiny-2027",
+              "rank": 2,
+              "role": "aggregator",
+              "value": "open",
+              "checked_at": "2026-12-29T14:23:39.629448+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Статусы регистрации и лимиты слотов в данных TopList",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "new": "open",
+          "selected": {
+            "source": "toplist-commerce-115",
+            "url": "https://toplist.run/race/3vershiny-2027",
+            "rank": 2,
+            "role": "aggregator",
+            "value": "open",
+            "checked_at": "2026-12-29T14:23:39.629448+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": false,
+            "slot_km": null,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Статусы регистрации и лимиты слотов в данных TopList",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": true,
+          "old_registration_check": null,
+          "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660",
+          "origin": "automatic",
+          "merged_at": "2026-12-29T14:38:41Z",
+          "auto_key": "e965e2a7e2e47cf09c89db397d817fa5be6df794ee4c9e223ba99a7d2cd9ce6f",
+          "change_digest": "cc122328776241f542fc7e45ee948cbba5c721419fd1e9e201837d3e603a5938",
+          "number": 1358
+        },
+        "1359": {
+          "policy_version": 2,
+          "race": "Зимний вальс. Чаепитие в Коломне",
+          "race_id": 67,
+          "field": "price_rub",
+          "start": "2027-02-27",
+          "end": "2027-02-27",
+          "slot_id": 3,
+          "binding_verified": true,
+          "subject": "30 км",
+          "old": 5000,
+          "evidence": [
+            {
+              "source": "official-commerce-67",
+              "url": "https://goldenultra.ru/waltz/",
+              "rank": 1,
+              "role": "primary",
+              "value": 5500,
+              "checked_at": "2026-12-29T14:23:12.381950+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 30,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Опубликованный индивидуальный взнос организатора; корпоративный и Экспо-тарифы исключены",
+              "explicit": true,
+              "valid_from": "2026-12-28",
+              "valid_through": "2027-01-30",
+              "tariff_verified": true,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "new": 5500,
+          "selected": {
+            "source": "official-commerce-67",
+            "url": "https://goldenultra.ru/waltz/",
+            "rank": 1,
+            "role": "primary",
+            "value": 5500,
+            "checked_at": "2026-12-29T14:23:12.381950+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 30,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Опубликованный индивидуальный взнос организатора; корпоративный и Экспо-тарифы исключены",
+            "explicit": true,
+            "valid_from": "2026-12-28",
+            "valid_through": "2027-01-30",
+            "tariff_verified": true,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": true,
+          "sharp_price": false,
+          "old_tariff": {
+            "priceUntil": "2027-01-30",
+            "priceSource": "https://goldenultra.ru/waltz/"
+          },
+          "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660",
+          "origin": "automatic",
+          "merged_at": "2026-12-29T14:38:41Z",
+          "auto_key": "e965e2a7e2e47cf09c89db397d817fa5be6df794ee4c9e223ba99a7d2cd9ce6f",
+          "change_digest": "e5e45415fa95d1dfab7dac57a6798cb659c340d7b26a0365723b4ae81fc28547",
+          "number": 1359
+        },
+        "1360": {
+          "policy_version": 2,
+          "race": "Зимний вальс. Чаепитие в Коломне",
+          "race_id": 67,
+          "field": "price_rub",
+          "start": "2027-02-27",
+          "end": "2027-02-27",
+          "slot_id": 2,
+          "binding_verified": true,
+          "subject": "20 км",
+          "old": 4000,
+          "evidence": [
+            {
+              "source": "official-commerce-67",
+              "url": "https://goldenultra.ru/waltz/",
+              "rank": 1,
+              "role": "primary",
+              "value": 4500,
+              "checked_at": "2026-12-29T14:23:12.381950+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 20,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Опубликованный индивидуальный взнос организатора; корпоративный и Экспо-тарифы исключены",
+              "explicit": true,
+              "valid_from": "2026-12-28",
+              "valid_through": "2027-01-30",
+              "tariff_verified": true,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "new": 4500,
+          "selected": {
+            "source": "official-commerce-67",
+            "url": "https://goldenultra.ru/waltz/",
+            "rank": 1,
+            "role": "primary",
+            "value": 4500,
+            "checked_at": "2026-12-29T14:23:12.381950+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 20,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Опубликованный индивидуальный взнос организатора; корпоративный и Экспо-тарифы исключены",
+            "explicit": true,
+            "valid_from": "2026-12-28",
+            "valid_through": "2027-01-30",
+            "tariff_verified": true,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": true,
+          "sharp_price": false,
+          "old_tariff": {
+            "priceUntil": "2027-01-30",
+            "priceSource": "https://goldenultra.ru/waltz/"
+          },
+          "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660",
+          "origin": "automatic",
+          "merged_at": "2026-12-29T14:38:41Z",
+          "auto_key": "e965e2a7e2e47cf09c89db397d817fa5be6df794ee4c9e223ba99a7d2cd9ce6f",
+          "change_digest": "8c64ae30d74a6b3511716f6bd6d53d8ac8f819c46f5a5ec1b086ca328fc1f976",
+          "number": 1360
+        },
+        "1361": {
+          "policy_version": 2,
+          "race": "Зимний вальс. Чаепитие в Коломне",
+          "race_id": 67,
+          "field": "price_rub",
+          "start": "2027-02-27",
+          "end": "2027-02-27",
+          "slot_id": 1,
+          "binding_verified": true,
+          "subject": "10 км",
+          "old": 3000,
+          "evidence": [
+            {
+              "source": "official-commerce-67",
+              "url": "https://goldenultra.ru/waltz/",
+              "rank": 1,
+              "role": "primary",
+              "value": 3500,
+              "checked_at": "2026-12-29T14:23:12.381950+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 10,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Опубликованный индивидуальный взнос организатора; корпоративный и Экспо-тарифы исключены",
+              "explicit": true,
+              "valid_from": "2026-12-28",
+              "valid_through": "2027-01-30",
+              "tariff_verified": true,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "new": 3500,
+          "selected": {
+            "source": "official-commerce-67",
+            "url": "https://goldenultra.ru/waltz/",
+            "rank": 1,
+            "role": "primary",
+            "value": 3500,
+            "checked_at": "2026-12-29T14:23:12.381950+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 10,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Опубликованный индивидуальный взнос организатора; корпоративный и Экспо-тарифы исключены",
+            "explicit": true,
+            "valid_from": "2026-12-28",
+            "valid_through": "2027-01-30",
+            "tariff_verified": true,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": true,
+          "sharp_price": false,
+          "old_tariff": {
+            "priceUntil": "2027-01-30",
+            "priceSource": "https://goldenultra.ru/waltz/"
+          },
+          "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660",
+          "origin": "automatic",
+          "merged_at": "2026-12-29T14:38:41Z",
+          "auto_key": "e965e2a7e2e47cf09c89db397d817fa5be6df794ee4c9e223ba99a7d2cd9ce6f",
+          "change_digest": "eb961aa246924ec3ac3ce67356ea064fe9a963fd2ae7d05670bc3a112922e6b0",
+          "number": 1361
+        },
+        "1362": {
+          "policy_version": 2,
+          "race": "Новогодний забег · Нефтекамск",
+          "race_id": 169,
+          "field": "registration",
+          "start": "2027-01-03",
+          "end": "2027-01-03",
+          "slot_id": null,
+          "binding_verified": false,
+          "subject": "event",
+          "old": "open",
+          "evidence": [
+            {
+              "source": "new-race-169",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
+              "rank": 1,
+              "role": "primary",
+              "value": "closed",
+              "checked_at": "2026-12-29T14:26:01.285831+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Явный статус площадки",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            },
+            {
+              "source": "russiarunning-commerce-169",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
+              "rank": 1,
+              "role": "primary",
+              "value": "closed",
+              "checked_at": "2026-12-29T14:26:01.289423+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Проверены сроки, разрешение регистрации и лимиты; closed: 12/12 слотов",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "race_courses": 5,
+          "new": "closed",
+          "selected": {
+            "source": "russiarunning-commerce-169",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
+            "rank": 1,
+            "role": "primary",
+            "value": "closed",
+            "checked_at": "2026-12-29T14:26:01.289423+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": false,
+            "slot_km": null,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Проверены сроки, разрешение регистрации и лимиты; closed: 12/12 слотов",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": false,
+          "old_registration_check": {
+            "on": "2026-12-11",
+            "state": "open",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301"
+          },
+          "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660",
+          "origin": "automatic",
+          "merged_at": "2026-12-29T14:38:41Z",
+          "auto_key": "e965e2a7e2e47cf09c89db397d817fa5be6df794ee4c9e223ba99a7d2cd9ce6f",
+          "change_digest": "b64d3ce68f6f6d4e9e1affbf03e336e55b0d539793f779c00e97ad12d6a9877c",
+          "number": 1362
+        },
+        "1363": {
+          "policy_version": 2,
+          "race": "Забег БЕЛЫХ ПОМПОНОВ",
+          "race_id": 357,
+          "field": "price_rub",
+          "start": "2027-03-14",
+          "end": "2027-03-14",
+          "slot_id": 1,
+          "binding_verified": true,
+          "subject": "5 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "russiarunning-commerce-357",
+              "url": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=38ecaefe-9ea3-438d-a2ad-a5a829798ed1",
+              "rank": 1,
+              "role": "primary",
+              "value": 1800,
+              "checked_at": "2026-12-29T14:26:11.019152+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 5,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Публичная цена физлица RussiaRunning; UUID билета проверен свежим описанием события",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "new": 1800,
+          "selected": {
+            "source": "russiarunning-commerce-357",
+            "url": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=38ecaefe-9ea3-438d-a2ad-a5a829798ed1",
+            "rank": 1,
+            "role": "primary",
+            "value": 1800,
+            "checked_at": "2026-12-29T14:26:11.019152+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 5,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Публичная цена физлица RussiaRunning; UUID билета проверен свежим описанием события",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": false,
+          "sharp_price": false,
+          "old_tariff": {},
+          "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660",
+          "origin": "automatic",
+          "merged_at": "2026-12-29T14:38:41Z",
+          "auto_key": "e965e2a7e2e47cf09c89db397d817fa5be6df794ee4c9e223ba99a7d2cd9ce6f",
+          "change_digest": "cfdabbf2d0d16ee60842c551b63d337c027be94a899dd1c36b2084041191a4e5",
+          "number": 1363
+        },
+        "1364": {
+          "policy_version": 2,
+          "race": "Забег БЕЛЫХ ПОМПОНОВ",
+          "race_id": 357,
+          "field": "price_rub",
+          "start": "2027-03-14",
+          "end": "2027-03-14",
+          "slot_id": 2,
+          "binding_verified": true,
+          "subject": "10 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "russiarunning-commerce-357",
+              "url": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=38ecaefe-9ea3-438d-a2ad-a5a829798ed1",
+              "rank": 1,
+              "role": "primary",
+              "value": 1900,
+              "checked_at": "2026-12-29T14:26:11.019152+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 10,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Публичная цена физлица RussiaRunning; UUID билета проверен свежим описанием события",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "new": 1900,
+          "selected": {
+            "source": "russiarunning-commerce-357",
+            "url": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=38ecaefe-9ea3-438d-a2ad-a5a829798ed1",
+            "rank": 1,
+            "role": "primary",
+            "value": 1900,
+            "checked_at": "2026-12-29T14:26:11.019152+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 10,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Публичная цена физлица RussiaRunning; UUID билета проверен свежим описанием события",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": false,
+          "sharp_price": false,
+          "old_tariff": {},
+          "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660",
+          "origin": "automatic",
+          "merged_at": "2026-12-29T14:38:41Z",
+          "auto_key": "e965e2a7e2e47cf09c89db397d817fa5be6df794ee4c9e223ba99a7d2cd9ce6f",
+          "change_digest": "fd2b9a95c0dbdcb95e4a2e6f52d10571b1eb295848a708c04a11c941319788e7",
+          "number": 1364
+        },
+        "1365": {
+          "policy_version": 2,
+          "race": "Забег БЕЛЫХ ПОМПОНОВ",
+          "race_id": 357,
+          "field": "price_rub",
+          "start": "2027-03-14",
+          "end": "2027-03-14",
+          "slot_id": 3,
+          "binding_verified": true,
+          "subject": "15 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "russiarunning-commerce-357",
+              "url": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=38ecaefe-9ea3-438d-a2ad-a5a829798ed1",
+              "rank": 1,
+              "role": "primary",
+              "value": 2000,
+              "checked_at": "2026-12-29T14:26:11.019152+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 15,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Публичная цена физлица RussiaRunning; UUID билета проверен свежим описанием события",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "new": 2000,
+          "selected": {
+            "source": "russiarunning-commerce-357",
+            "url": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=38ecaefe-9ea3-438d-a2ad-a5a829798ed1",
+            "rank": 1,
+            "role": "primary",
+            "value": 2000,
+            "checked_at": "2026-12-29T14:26:11.019152+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 15,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Публичная цена физлица RussiaRunning; UUID билета проверен свежим описанием события",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": false,
+          "sharp_price": false,
+          "old_tariff": {},
+          "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660",
+          "origin": "automatic",
+          "merged_at": "2026-12-29T14:38:41Z",
+          "auto_key": "e965e2a7e2e47cf09c89db397d817fa5be6df794ee4c9e223ba99a7d2cd9ce6f",
+          "change_digest": "9f1d6bb3271b29a27eee4dea801d0c2389b5c322ec0a838e6b6197195a806e43",
+          "number": 1365
+        },
+        "1366": {
+          "policy_version": 2,
+          "race": "Три вершины",
+          "race_id": 115,
+          "field": "source_notes",
+          "old": {
+            "date_range:event": {
+              "kind": "aggregator",
+              "field": "date_range",
+              "slot_id": null,
+              "url": "https://toplist.run/race/3vershiny-2027",
+              "observed": "55386ea586c89bcdb6b98be8c46fb99720d624defe8cdc5b8038f5df2b889e8c"
+            }
+          },
+          "new": {
+            "date_range:event": {
+              "kind": "aggregator",
+              "field": "date_range",
+              "slot_id": null,
+              "url": "https://toplist.run/race/3vershiny-2027",
+              "observed": "55386ea586c89bcdb6b98be8c46fb99720d624defe8cdc5b8038f5df2b889e8c"
+            },
+            "registration:event": {
+              "kind": "aggregator",
+              "field": "registration",
+              "slot_id": null,
+              "url": "https://toplist.run/race/3vershiny-2027",
+              "observed": "35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5"
+            },
+            "missing:1": {
+              "kind": "missing",
+              "field": "course",
+              "slot_id": 1,
+              "url": "https://toplist.run/race/3vershiny-2027"
+            },
+            "missing:2": {
+              "kind": "missing",
+              "field": "course",
+              "slot_id": 2,
+              "url": "https://toplist.run/race/3vershiny-2027"
+            },
+            "missing:3": {
+              "kind": "missing",
+              "field": "course",
+              "slot_id": 3,
+              "url": "https://toplist.run/race/3vershiny-2027"
+            }
+          },
+          "slot_id": null,
+          "subject": "event",
+          "start": "2027-02-13",
+          "end": "2027-02-13",
+          "evidence": [
+            {
+              "source": "derived-notes",
+              "rank": 1,
+              "role": "primary",
+              "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027",
+              "value": {
+                "date_range:event": {
+                  "kind": "aggregator",
+                  "field": "date_range",
+                  "slot_id": null,
+                  "url": "https://toplist.run/race/3vershiny-2027",
+                  "observed": "55386ea586c89bcdb6b98be8c46fb99720d624defe8cdc5b8038f5df2b889e8c"
+                },
+                "registration:event": {
+                  "kind": "aggregator",
+                  "field": "registration",
+                  "slot_id": null,
+                  "url": "https://toplist.run/race/3vershiny-2027",
+                  "observed": "35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5"
+                },
+                "missing:1": {
+                  "kind": "missing",
+                  "field": "course",
+                  "slot_id": 1,
+                  "url": "https://toplist.run/race/3vershiny-2027"
+                },
+                "missing:2": {
+                  "kind": "missing",
+                  "field": "course",
+                  "slot_id": 2,
+                  "url": "https://toplist.run/race/3vershiny-2027"
+                },
+                "missing:3": {
+                  "kind": "missing",
+                  "field": "course",
+                  "slot_id": 3,
+                  "url": "https://toplist.run/race/3vershiny-2027"
+                }
+              },
+              "checked_at": "2026-12-29T12:00:00+03:00",
+              "decision": "candidate"
+            }
+          ],
+          "tier_a": true,
+          "selected": {
+            "source": "derived-notes",
+            "rank": 1,
+            "role": "primary",
+            "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027",
+            "value": {
+              "date_range:event": {
+                "kind": "aggregator",
+                "field": "date_range",
+                "slot_id": null,
+                "url": "https://toplist.run/race/3vershiny-2027",
+                "observed": "55386ea586c89bcdb6b98be8c46fb99720d624defe8cdc5b8038f5df2b889e8c"
+              },
+              "registration:event": {
+                "kind": "aggregator",
+                "field": "registration",
+                "slot_id": null,
+                "url": "https://toplist.run/race/3vershiny-2027",
+                "observed": "35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5"
+              },
+              "missing:1": {
+                "kind": "missing",
+                "field": "course",
+                "slot_id": 1,
+                "url": "https://toplist.run/race/3vershiny-2027"
+              },
+              "missing:2": {
+                "kind": "missing",
+                "field": "course",
+                "slot_id": 2,
+                "url": "https://toplist.run/race/3vershiny-2027"
+              },
+              "missing:3": {
+                "kind": "missing",
+                "field": "course",
+                "slot_id": 3,
+                "url": "https://toplist.run/race/3vershiny-2027"
+              }
+            },
+            "checked_at": "2026-12-29T12:00:00+03:00",
+            "decision": "candidate"
+          },
+          "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660",
+          "origin": "automatic",
+          "merged_at": "2026-12-29T14:38:41Z",
+          "auto_key": "e965e2a7e2e47cf09c89db397d817fa5be6df794ee4c9e223ba99a7d2cd9ce6f",
+          "change_digest": "afa2fe63597cae86fb35245104c1e83ea8e5ffadc19e688c055a7ee53b59e19e",
+          "number": 1366
+        },
+        "1367": {
+          "policy_version": 2,
+          "race": "Забег БЕЛЫХ ПОМПОНОВ",
+          "race_id": 357,
+          "field": "source_notes",
+          "old": {},
+          "new": {
+            "missing:1": {
+              "kind": "missing",
+              "field": "course",
+              "slot_id": 1,
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
+            },
+            "missing:2": {
+              "kind": "missing",
+              "field": "course",
+              "slot_id": 2,
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
+            },
+            "missing:3": {
+              "kind": "missing",
+              "field": "course",
+              "slot_id": 3,
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
+            }
+          },
+          "slot_id": null,
+          "subject": "event",
+          "start": "2027-03-14",
+          "end": "2027-03-14",
+          "evidence": [
+            {
+              "source": "derived-notes",
+              "rank": 1,
+              "role": "primary",
+              "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027",
+              "value": {
+                "missing:1": {
+                  "kind": "missing",
+                  "field": "course",
+                  "slot_id": 1,
+                  "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
+                },
+                "missing:2": {
+                  "kind": "missing",
+                  "field": "course",
+                  "slot_id": 2,
+                  "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
+                },
+                "missing:3": {
+                  "kind": "missing",
+                  "field": "course",
+                  "slot_id": 3,
+                  "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
+                }
+              },
+              "checked_at": "2026-12-29T12:00:00+03:00",
+              "decision": "candidate"
+            }
+          ],
+          "tier_a": false,
+          "selected": {
+            "source": "derived-notes",
+            "rank": 1,
+            "role": "primary",
+            "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027",
+            "value": {
+              "missing:1": {
+                "kind": "missing",
+                "field": "course",
+                "slot_id": 1,
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
+              },
+              "missing:2": {
+                "kind": "missing",
+                "field": "course",
+                "slot_id": 2,
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
+              },
+              "missing:3": {
+                "kind": "missing",
+                "field": "course",
+                "slot_id": 3,
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
+              }
+            },
+            "checked_at": "2026-12-29T12:00:00+03:00",
+            "decision": "candidate"
+          },
+          "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660",
+          "origin": "automatic",
+          "merged_at": "2026-12-29T14:38:41Z",
+          "auto_key": "e965e2a7e2e47cf09c89db397d817fa5be6df794ee4c9e223ba99a7d2cd9ce6f",
+          "change_digest": "2a7691e541e8d13393c2209db0b0644ccab26512c0813643f05b99c5ffc48b68",
+          "number": 1367
+        },
+        "1368": {
+          "policy_version": 2,
+          "race": "IRONLADY Воронеж",
+          "race_id": 152,
+          "field": "price_rub",
+          "start": "2027-06-05",
+          "end": "2027-06-05",
+          "slot_id": 1,
+          "binding_verified": true,
+          "subject": "5 км",
+          "old": 2500,
+          "evidence": [
+            {
+              "source": "official-commerce-152",
+              "url": "https://iron-star.com/event/ironlady-voronezh-2027",
+              "rank": 1,
+              "role": "primary",
+              "value": 3100,
+              "checked_at": "2026-12-29T17:32:47.889896+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 5,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Полный публичный взнос IRONSTAR совпал с индивидуальным предложением и видимой карточкой",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "new": 3100,
+          "selected": {
+            "source": "official-commerce-152",
+            "url": "https://iron-star.com/event/ironlady-voronezh-2027",
+            "rank": 1,
+            "role": "primary",
+            "value": 3100,
+            "checked_at": "2026-12-29T17:32:47.889896+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 5,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Полный публичный взнос IRONSTAR совпал с индивидуальным предложением и видимой карточкой",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": true,
+          "sharp_price": false,
+          "old_tariff": {},
+          "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/664",
+          "origin": "automatic",
+          "merged_at": "2026-12-29T17:49:01Z",
+          "auto_key": "bf374ffa22e123271813637827f6331275f71de822ef2aaeb033b3ecb9da5e1d",
+          "change_digest": "9b59f911f617213527c433c1ff1e281b15fdcdf9c190fb19d0703989bf4968c7",
+          "number": 1368
+        }
+      },
+      "applied": [
+        {
+          "source_card": {
+            "name": "Забег БЕЛЫХ ПОМПОНОВ",
+            "dates": [
+              "2027-03-14",
+              "2027-03-14"
+            ],
+            "place": "Парк Печатники, г. Москва",
+            "organizer": "ИП Шик Юлий Гарриевич",
+            "distances_km": [],
+            "regulation_links": [
+              "https://reg.russiarunning.com/file/6d60ddbc-69d0-4b92-87e5-3afc0333620c/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20%20%D0%BD%D0%B0%20%D0%97%D0%B0%D0%B1%D0%B5%D0%B3.pdf/download"
+            ],
+            "provider": "russiarunning",
+            "source_url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+            "source_rank": 1,
+            "regUrl": "https://reg.russiarunning.com/event/ZabegBELYKhPOMPONOV2027",
+            "site": "https://reg.russiarunning.com/event/ZabegBELYKhPOMPONOV2027",
+            "kind": "A",
+            "slots": [
+              {
+                "code": "19ed2498-edba-4b62-8105-b5bc05c53c99",
+                "km": 5,
+                "name": "5 км",
+                "date": "2027-03-14",
+                "audience": "adult",
+                "time": "11:00"
+              },
+              {
+                "code": "4d02dd0e-5c0d-415f-8a69-a18442201b9a",
+                "km": 10,
+                "name": "10 км",
+                "date": "2027-03-14",
+                "audience": "adult",
+                "time": "11:00"
+              },
+              {
+                "code": "e59a9e95-1a6f-4bc3-bce9-23f85b846564",
+                "km": 15,
+                "name": "15 км",
+                "date": "2027-03-14",
+                "audience": "adult",
+                "time": "11:00"
+              }
+            ],
+            "state": "open"
+          },
+          "policy_version": 2,
+          "race": "Забег БЕЛЫХ ПОМПОНОВ",
+          "race_id": 357,
+          "slot_id": null,
+          "subject": "event",
+          "field": "race_addition",
+          "old": null,
+          "new": {
+            "row": "357|03-14||MOS|||A|C|Забег БЕЛЫХ ПОМПОНОВ|Парк Печатники, Москва||||https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027|https://reg.russiarunning.com/event/ZabegBELYKhPOMPONOV2027",
+            "detail": {
+              "slots": [
+                {
+                  "km": 5,
+                  "name": "5 км",
+                  "date": "2027-03-14",
+                  "time": "11:00",
+                  "id": 1,
+                  "legacyKeys": [
+                    [
+                      5,
+                      "5 км"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-357",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                    "code": "19ed2498-edba-4b62-8105-b5bc05c53c99"
+                  }
+                },
+                {
+                  "km": 10,
+                  "name": "10 км",
+                  "date": "2027-03-14",
+                  "time": "11:00",
+                  "id": 2,
+                  "legacyKeys": [
+                    [
+                      10,
+                      "10 км"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-357",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                    "code": "4d02dd0e-5c0d-415f-8a69-a18442201b9a"
+                  }
+                },
+                {
+                  "km": 15,
+                  "name": "15 км",
+                  "date": "2027-03-14",
+                  "time": "11:00",
+                  "id": 3,
+                  "legacyKeys": [
+                    [
+                      15,
+                      "15 км"
+                    ]
+                  ],
+                  "sourceBinding": {
+                    "source": "new-race-357",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                    "code": "e59a9e95-1a6f-4bc3-bce9-23f85b846564"
+                  }
+                }
+              ],
+              "state": "open",
+              "regUrl": "https://reg.russiarunning.com/event/ZabegBELYKhPOMPONOV2027",
+              "addedOn": "2026-12-29",
+              "newUntil": "2027-01-12",
+              "newRaceSource": {
+                "route": {
+                  "provider": "russiarunning",
+                  "code": "ZabegBELYKhPOMPONOV2027",
+                  "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                  "name": "Забег «Белых помпонов»",
+                  "place": "Москва",
+                  "direct": true,
+                  "date": "2027-03-14"
+                },
+                "card_digest": "57455dd7ac63ec9dd76b976fb0f04938a42a159c03e48a1a1dfc423de27b676e",
+                "rules_digest": "262d789743efea763d9ad2366148130bab8f9d9a9b6e11d633ad88c03f1ea316",
+                "owner": false,
+                "identity_version": 2
+              },
+              "useSlotDistances": true,
+              "regulationUrl": "https://reg.russiarunning.com/file/6d60ddbc-69d0-4b92-87e5-3afc0333620c/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20%20%D0%BD%D0%B0%20%D0%97%D0%B0%D0%B1%D0%B5%D0%B3.pdf/download",
+              "sourcePlace": "Парк Печатники, г. Москва",
+              "registrationCheck": {
+                "on": "2026-12-29",
+                "state": "open",
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
+              }
+            },
+            "distance_ids": [
+              1,
+              2,
+              3
+            ]
+          },
+          "start": "2027-03-14",
+          "end": "2027-03-14",
+          "evidence": [
+            {
+              "source": "new-race-357",
+              "rank": 1,
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+              "checked_at": "2026-12-29T08:23:53.654714+00:00",
+              "value": {
+                "row": "357|03-14||MOS|||A|C|Забег БЕЛЫХ ПОМПОНОВ|Парк Печатники, Москва||||https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027|https://reg.russiarunning.com/event/ZabegBELYKhPOMPONOV2027",
+                "detail": {
+                  "slots": [
+                    {
+                      "km": 5,
+                      "name": "5 км",
+                      "date": "2027-03-14",
+                      "time": "11:00",
+                      "id": 1,
+                      "legacyKeys": [
+                        [
+                          5,
+                          "5 км"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-357",
+                        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                        "code": "19ed2498-edba-4b62-8105-b5bc05c53c99"
+                      }
+                    },
+                    {
+                      "km": 10,
+                      "name": "10 км",
+                      "date": "2027-03-14",
+                      "time": "11:00",
+                      "id": 2,
+                      "legacyKeys": [
+                        [
+                          10,
+                          "10 км"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-357",
+                        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                        "code": "4d02dd0e-5c0d-415f-8a69-a18442201b9a"
+                      }
+                    },
+                    {
+                      "km": 15,
+                      "name": "15 км",
+                      "date": "2027-03-14",
+                      "time": "11:00",
+                      "id": 3,
+                      "legacyKeys": [
+                        [
+                          15,
+                          "15 км"
+                        ]
+                      ],
+                      "sourceBinding": {
+                        "source": "new-race-357",
+                        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                        "code": "e59a9e95-1a6f-4bc3-bce9-23f85b846564"
+                      }
+                    }
+                  ],
+                  "state": "open",
+                  "regUrl": "https://reg.russiarunning.com/event/ZabegBELYKhPOMPONOV2027",
+                  "addedOn": "2026-12-29",
+                  "newUntil": "2027-01-12",
+                  "newRaceSource": {
+                    "route": {
+                      "provider": "russiarunning",
+                      "code": "ZabegBELYKhPOMPONOV2027",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                      "name": "Забег «Белых помпонов»",
+                      "place": "Москва",
+                      "direct": true,
+                      "date": "2027-03-14"
+                    },
+                    "card_digest": "57455dd7ac63ec9dd76b976fb0f04938a42a159c03e48a1a1dfc423de27b676e",
+                    "rules_digest": "262d789743efea763d9ad2366148130bab8f9d9a9b6e11d633ad88c03f1ea316",
+                    "owner": false,
+                    "identity_version": 2
+                  },
+                  "useSlotDistances": true,
+                  "regulationUrl": "https://reg.russiarunning.com/file/6d60ddbc-69d0-4b92-87e5-3afc0333620c/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20%20%D0%BD%D0%B0%20%D0%97%D0%B0%D0%B1%D0%B5%D0%B3.pdf/download",
+                  "sourcePlace": "Парк Печатники, г. Москва",
+                  "registrationCheck": {
+                    "on": "2026-12-29",
+                    "state": "open",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
+                  }
+                },
+                "distance_ids": [
+                  1,
+                  2,
+                  3
+                ]
+              },
+              "decision": "candidate"
+            }
+          ],
+          "selected": {
+            "source": "new-race-357",
+            "rank": 1,
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+            "checked_at": "2026-12-29T08:23:53.654714+00:00",
+            "value": {
+              "row": "357|03-14||MOS|||A|C|Забег БЕЛЫХ ПОМПОНОВ|Парк Печатники, Москва||||https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027|https://reg.russiarunning.com/event/ZabegBELYKhPOMPONOV2027",
+              "detail": {
+                "slots": [
+                  {
+                    "km": 5,
+                    "name": "5 км",
+                    "date": "2027-03-14",
+                    "time": "11:00",
+                    "id": 1,
+                    "legacyKeys": [
+                      [
+                        5,
+                        "5 км"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-357",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                      "code": "19ed2498-edba-4b62-8105-b5bc05c53c99"
+                    }
+                  },
+                  {
+                    "km": 10,
+                    "name": "10 км",
+                    "date": "2027-03-14",
+                    "time": "11:00",
+                    "id": 2,
+                    "legacyKeys": [
+                      [
+                        10,
+                        "10 км"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-357",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                      "code": "4d02dd0e-5c0d-415f-8a69-a18442201b9a"
+                    }
+                  },
+                  {
+                    "km": 15,
+                    "name": "15 км",
+                    "date": "2027-03-14",
+                    "time": "11:00",
+                    "id": 3,
+                    "legacyKeys": [
+                      [
+                        15,
+                        "15 км"
+                      ]
+                    ],
+                    "sourceBinding": {
+                      "source": "new-race-357",
+                      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                      "code": "e59a9e95-1a6f-4bc3-bce9-23f85b846564"
+                    }
+                  }
+                ],
+                "state": "open",
+                "regUrl": "https://reg.russiarunning.com/event/ZabegBELYKhPOMPONOV2027",
+                "addedOn": "2026-12-29",
+                "newUntil": "2027-01-12",
+                "newRaceSource": {
+                  "route": {
+                    "provider": "russiarunning",
+                    "code": "ZabegBELYKhPOMPONOV2027",
+                    "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+                    "name": "Забег «Белых помпонов»",
+                    "place": "Москва",
+                    "direct": true,
+                    "date": "2027-03-14"
+                  },
+                  "card_digest": "57455dd7ac63ec9dd76b976fb0f04938a42a159c03e48a1a1dfc423de27b676e",
+                  "rules_digest": "262d789743efea763d9ad2366148130bab8f9d9a9b6e11d633ad88c03f1ea316",
+                  "owner": false,
+                  "identity_version": 2
+                },
+                "useSlotDistances": true,
+                "regulationUrl": "https://reg.russiarunning.com/file/6d60ddbc-69d0-4b92-87e5-3afc0333620c/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20%20%D0%BD%D0%B0%20%D0%97%D0%B0%D0%B1%D0%B5%D0%B3.pdf/download",
+                "sourcePlace": "Парк Печатники, г. Москва",
+                "registrationCheck": {
+                  "on": "2026-12-29",
+                  "state": "open",
+                  "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
+                }
+              },
+              "distance_ids": [
+                1,
+                2,
+                3
+              ]
+            },
+            "decision": "candidate"
+          },
+          "tier_a": false,
+          "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/650",
+          "origin": "automatic",
+          "merged_at": "2026-12-29T08:37:01Z",
+          "auto_key": "55855b3e46c10725466b21f6f82d7a7ba824d9a9a7b7bcebacaac07f37082f23",
+          "change_digest": "74cd4c3c629c7c30a08fe957a9dcf664f08e5810ecb336a85460acf7431cbb41",
+          "number": 1356,
+          "currently_unavailable": false,
+          "public_url": "https://reg.russiarunning.com/event/ZabegBELYKhPOMPONOV2027"
+        },
+        {
+          "policy_version": 2,
+          "race": "Рождественский забег 07.01.",
+          "race_id": 332,
+          "field": "registration",
+          "start": "2027-01-07",
+          "end": "2027-01-07",
+          "slot_id": null,
+          "binding_verified": false,
+          "subject": "event",
+          "old": "closed",
+          "evidence": [
+            {
+              "source": "new-race-332",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026",
+              "rank": 1,
+              "role": "primary",
+              "value": "open",
+              "checked_at": "2026-12-29T08:21:04.658027+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Явный статус площадки",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            },
+            {
+              "source": "russiarunning-commerce-332",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026",
+              "rank": 1,
+              "role": "primary",
+              "value": "open",
+              "checked_at": "2026-12-29T08:21:04.665843+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Проверены сроки, разрешение регистрации и лимиты; open: 2/2 слотов",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "new": "open",
+          "selected": {
+            "source": "russiarunning-commerce-332",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026",
+            "rank": 1,
+            "role": "primary",
+            "value": "open",
+            "checked_at": "2026-12-29T08:21:04.665843+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": false,
+            "slot_km": null,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Проверены сроки, разрешение регистрации и лимиты; open: 2/2 слотов",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": false,
+          "old_registration_check": {
+            "on": "2026-12-28",
+            "state": "closed",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026"
+          },
+          "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/650",
+          "origin": "automatic",
+          "merged_at": "2026-12-29T08:37:01Z",
+          "auto_key": "55855b3e46c10725466b21f6f82d7a7ba824d9a9a7b7bcebacaac07f37082f23",
+          "change_digest": "43020afd4a456a22dbd13c7536412e7900ef9805852ed427b1121b93badeb4d5",
+          "number": 1357,
+          "currently_unavailable": false,
+          "public_url": "https://reg.russiarunning.com/event/ROZhDESTVENSKIYZABEG202707012026"
+        },
+        {
+          "policy_version": 2,
+          "race": "Три вершины",
+          "race_id": 115,
+          "field": "registration",
+          "start": "2027-02-13",
+          "end": "2027-02-13",
+          "slot_id": null,
+          "binding_verified": false,
+          "subject": "event",
+          "old": null,
+          "evidence": [
+            {
+              "source": "toplist-115",
+              "url": "https://toplist.run/race/3vershiny-2027",
+              "rank": 2,
+              "role": "aggregator",
+              "value": "open",
+              "checked_at": "2026-12-29T14:23:39.600234+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Статусы регистрации и лимиты слотов в данных TopList",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            },
+            {
+              "source": "toplist-commerce-115",
+              "url": "https://toplist.run/race/3vershiny-2027",
+              "rank": 2,
+              "role": "aggregator",
+              "value": "open",
+              "checked_at": "2026-12-29T14:23:39.629448+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Статусы регистрации и лимиты слотов в данных TopList",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "new": "open",
+          "selected": {
+            "source": "toplist-commerce-115",
+            "url": "https://toplist.run/race/3vershiny-2027",
+            "rank": 2,
+            "role": "aggregator",
+            "value": "open",
+            "checked_at": "2026-12-29T14:23:39.629448+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": false,
+            "slot_km": null,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Статусы регистрации и лимиты слотов в данных TopList",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": true,
+          "old_registration_check": null,
+          "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660",
+          "origin": "automatic",
+          "merged_at": "2026-12-29T14:38:41Z",
+          "auto_key": "e965e2a7e2e47cf09c89db397d817fa5be6df794ee4c9e223ba99a7d2cd9ce6f",
+          "change_digest": "cc122328776241f542fc7e45ee948cbba5c721419fd1e9e201837d3e603a5938",
+          "number": 1358,
+          "currently_unavailable": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Зимний вальс. Чаепитие в Коломне",
+          "race_id": 67,
+          "field": "price_rub",
+          "start": "2027-02-27",
+          "end": "2027-02-27",
+          "slot_id": 3,
+          "binding_verified": true,
+          "subject": "30 км",
+          "old": 5000,
+          "evidence": [
+            {
+              "source": "official-commerce-67",
+              "url": "https://goldenultra.ru/waltz/",
+              "rank": 1,
+              "role": "primary",
+              "value": 5500,
+              "checked_at": "2026-12-29T14:23:12.381950+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 30,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Опубликованный индивидуальный взнос организатора; корпоративный и Экспо-тарифы исключены",
+              "explicit": true,
+              "valid_from": "2026-12-28",
+              "valid_through": "2027-01-30",
+              "tariff_verified": true,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "new": 5500,
+          "selected": {
+            "source": "official-commerce-67",
+            "url": "https://goldenultra.ru/waltz/",
+            "rank": 1,
+            "role": "primary",
+            "value": 5500,
+            "checked_at": "2026-12-29T14:23:12.381950+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 30,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Опубликованный индивидуальный взнос организатора; корпоративный и Экспо-тарифы исключены",
+            "explicit": true,
+            "valid_from": "2026-12-28",
+            "valid_through": "2027-01-30",
+            "tariff_verified": true,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": true,
+          "sharp_price": false,
+          "old_tariff": {
+            "priceUntil": "2027-01-30",
+            "priceSource": "https://goldenultra.ru/waltz/"
+          },
+          "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660",
+          "origin": "automatic",
+          "merged_at": "2026-12-29T14:38:41Z",
+          "auto_key": "e965e2a7e2e47cf09c89db397d817fa5be6df794ee4c9e223ba99a7d2cd9ce6f",
+          "change_digest": "e5e45415fa95d1dfab7dac57a6798cb659c340d7b26a0365723b4ae81fc28547",
+          "number": 1359,
+          "currently_unavailable": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Зимний вальс. Чаепитие в Коломне",
+          "race_id": 67,
+          "field": "price_rub",
+          "start": "2027-02-27",
+          "end": "2027-02-27",
+          "slot_id": 2,
+          "binding_verified": true,
+          "subject": "20 км",
+          "old": 4000,
+          "evidence": [
+            {
+              "source": "official-commerce-67",
+              "url": "https://goldenultra.ru/waltz/",
+              "rank": 1,
+              "role": "primary",
+              "value": 4500,
+              "checked_at": "2026-12-29T14:23:12.381950+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 20,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Опубликованный индивидуальный взнос организатора; корпоративный и Экспо-тарифы исключены",
+              "explicit": true,
+              "valid_from": "2026-12-28",
+              "valid_through": "2027-01-30",
+              "tariff_verified": true,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "new": 4500,
+          "selected": {
+            "source": "official-commerce-67",
+            "url": "https://goldenultra.ru/waltz/",
+            "rank": 1,
+            "role": "primary",
+            "value": 4500,
+            "checked_at": "2026-12-29T14:23:12.381950+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 20,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Опубликованный индивидуальный взнос организатора; корпоративный и Экспо-тарифы исключены",
+            "explicit": true,
+            "valid_from": "2026-12-28",
+            "valid_through": "2027-01-30",
+            "tariff_verified": true,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": true,
+          "sharp_price": false,
+          "old_tariff": {
+            "priceUntil": "2027-01-30",
+            "priceSource": "https://goldenultra.ru/waltz/"
+          },
+          "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660",
+          "origin": "automatic",
+          "merged_at": "2026-12-29T14:38:41Z",
+          "auto_key": "e965e2a7e2e47cf09c89db397d817fa5be6df794ee4c9e223ba99a7d2cd9ce6f",
+          "change_digest": "8c64ae30d74a6b3511716f6bd6d53d8ac8f819c46f5a5ec1b086ca328fc1f976",
+          "number": 1360,
+          "currently_unavailable": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Зимний вальс. Чаепитие в Коломне",
+          "race_id": 67,
+          "field": "price_rub",
+          "start": "2027-02-27",
+          "end": "2027-02-27",
+          "slot_id": 1,
+          "binding_verified": true,
+          "subject": "10 км",
+          "old": 3000,
+          "evidence": [
+            {
+              "source": "official-commerce-67",
+              "url": "https://goldenultra.ru/waltz/",
+              "rank": 1,
+              "role": "primary",
+              "value": 3500,
+              "checked_at": "2026-12-29T14:23:12.381950+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 10,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Опубликованный индивидуальный взнос организатора; корпоративный и Экспо-тарифы исключены",
+              "explicit": true,
+              "valid_from": "2026-12-28",
+              "valid_through": "2027-01-30",
+              "tariff_verified": true,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "new": 3500,
+          "selected": {
+            "source": "official-commerce-67",
+            "url": "https://goldenultra.ru/waltz/",
+            "rank": 1,
+            "role": "primary",
+            "value": 3500,
+            "checked_at": "2026-12-29T14:23:12.381950+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 10,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Опубликованный индивидуальный взнос организатора; корпоративный и Экспо-тарифы исключены",
+            "explicit": true,
+            "valid_from": "2026-12-28",
+            "valid_through": "2027-01-30",
+            "tariff_verified": true,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": true,
+          "sharp_price": false,
+          "old_tariff": {
+            "priceUntil": "2027-01-30",
+            "priceSource": "https://goldenultra.ru/waltz/"
+          },
+          "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660",
+          "origin": "automatic",
+          "merged_at": "2026-12-29T14:38:41Z",
+          "auto_key": "e965e2a7e2e47cf09c89db397d817fa5be6df794ee4c9e223ba99a7d2cd9ce6f",
+          "change_digest": "eb961aa246924ec3ac3ce67356ea064fe9a963fd2ae7d05670bc3a112922e6b0",
+          "number": 1361,
+          "currently_unavailable": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Новогодний забег · Нефтекамск",
+          "race_id": 169,
+          "field": "registration",
+          "start": "2027-01-03",
+          "end": "2027-01-03",
+          "slot_id": null,
+          "binding_verified": false,
+          "subject": "event",
+          "old": "open",
+          "evidence": [
+            {
+              "source": "new-race-169",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
+              "rank": 1,
+              "role": "primary",
+              "value": "closed",
+              "checked_at": "2026-12-29T14:26:01.285831+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Явный статус площадки",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            },
+            {
+              "source": "russiarunning-commerce-169",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
+              "rank": 1,
+              "role": "primary",
+              "value": "closed",
+              "checked_at": "2026-12-29T14:26:01.289423+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": false,
+              "slot_km": null,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Проверены сроки, разрешение регистрации и лимиты; closed: 12/12 слотов",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "race_courses": 5,
+          "new": "closed",
+          "selected": {
+            "source": "russiarunning-commerce-169",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301",
+            "rank": 1,
+            "role": "primary",
+            "value": "closed",
+            "checked_at": "2026-12-29T14:26:01.289423+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": false,
+            "slot_km": null,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Проверены сроки, разрешение регистрации и лимиты; closed: 12/12 слотов",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": false,
+          "old_registration_check": {
+            "on": "2026-12-11",
+            "state": "open",
+            "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=0301"
+          },
+          "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660",
+          "origin": "automatic",
+          "merged_at": "2026-12-29T14:38:41Z",
+          "auto_key": "e965e2a7e2e47cf09c89db397d817fa5be6df794ee4c9e223ba99a7d2cd9ce6f",
+          "change_digest": "b64d3ce68f6f6d4e9e1affbf03e336e55b0d539793f779c00e97ad12d6a9877c",
+          "number": 1362,
+          "currently_unavailable": false,
+          "public_url": "https://reg.russiarunning.com/event/0301"
+        },
+        {
+          "policy_version": 2,
+          "race": "Забег БЕЛЫХ ПОМПОНОВ",
+          "race_id": 357,
+          "field": "price_rub",
+          "start": "2027-03-14",
+          "end": "2027-03-14",
+          "slot_id": 1,
+          "binding_verified": true,
+          "subject": "5 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "russiarunning-commerce-357",
+              "url": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=38ecaefe-9ea3-438d-a2ad-a5a829798ed1",
+              "rank": 1,
+              "role": "primary",
+              "value": 1800,
+              "checked_at": "2026-12-29T14:26:11.019152+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 5,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Публичная цена физлица RussiaRunning; UUID билета проверен свежим описанием события",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "new": 1800,
+          "selected": {
+            "source": "russiarunning-commerce-357",
+            "url": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=38ecaefe-9ea3-438d-a2ad-a5a829798ed1",
+            "rank": 1,
+            "role": "primary",
+            "value": 1800,
+            "checked_at": "2026-12-29T14:26:11.019152+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 5,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Публичная цена физлица RussiaRunning; UUID билета проверен свежим описанием события",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": false,
+          "sharp_price": false,
+          "old_tariff": {},
+          "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660",
+          "origin": "automatic",
+          "merged_at": "2026-12-29T14:38:41Z",
+          "auto_key": "e965e2a7e2e47cf09c89db397d817fa5be6df794ee4c9e223ba99a7d2cd9ce6f",
+          "change_digest": "cfdabbf2d0d16ee60842c551b63d337c027be94a899dd1c36b2084041191a4e5",
+          "number": 1363,
+          "currently_unavailable": false,
+          "public_url": "https://reg.russiarunning.com/event/ZabegBELYKhPOMPONOV2027"
+        },
+        {
+          "policy_version": 2,
+          "race": "Забег БЕЛЫХ ПОМПОНОВ",
+          "race_id": 357,
+          "field": "price_rub",
+          "start": "2027-03-14",
+          "end": "2027-03-14",
+          "slot_id": 2,
+          "binding_verified": true,
+          "subject": "10 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "russiarunning-commerce-357",
+              "url": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=38ecaefe-9ea3-438d-a2ad-a5a829798ed1",
+              "rank": 1,
+              "role": "primary",
+              "value": 1900,
+              "checked_at": "2026-12-29T14:26:11.019152+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 10,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Публичная цена физлица RussiaRunning; UUID билета проверен свежим описанием события",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "new": 1900,
+          "selected": {
+            "source": "russiarunning-commerce-357",
+            "url": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=38ecaefe-9ea3-438d-a2ad-a5a829798ed1",
+            "rank": 1,
+            "role": "primary",
+            "value": 1900,
+            "checked_at": "2026-12-29T14:26:11.019152+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 10,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Публичная цена физлица RussiaRunning; UUID билета проверен свежим описанием события",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": false,
+          "sharp_price": false,
+          "old_tariff": {},
+          "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660",
+          "origin": "automatic",
+          "merged_at": "2026-12-29T14:38:41Z",
+          "auto_key": "e965e2a7e2e47cf09c89db397d817fa5be6df794ee4c9e223ba99a7d2cd9ce6f",
+          "change_digest": "fd2b9a95c0dbdcb95e4a2e6f52d10571b1eb295848a708c04a11c941319788e7",
+          "number": 1364,
+          "currently_unavailable": false,
+          "public_url": "https://reg.russiarunning.com/event/ZabegBELYKhPOMPONOV2027"
+        },
+        {
+          "policy_version": 2,
+          "race": "Забег БЕЛЫХ ПОМПОНОВ",
+          "race_id": 357,
+          "field": "price_rub",
+          "start": "2027-03-14",
+          "end": "2027-03-14",
+          "slot_id": 3,
+          "binding_verified": true,
+          "subject": "15 км",
+          "old": null,
+          "evidence": [
+            {
+              "source": "russiarunning-commerce-357",
+              "url": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=38ecaefe-9ea3-438d-a2ad-a5a829798ed1",
+              "rank": 1,
+              "role": "primary",
+              "value": 2000,
+              "checked_at": "2026-12-29T14:26:11.019152+00:00",
+              "updated_at": null,
+              "decision": "observed_only",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 15,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Публичная цена физлица RussiaRunning; UUID билета проверен свежим описанием события",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "new": 2000,
+          "selected": {
+            "source": "russiarunning-commerce-357",
+            "url": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=38ecaefe-9ea3-438d-a2ad-a5a829798ed1",
+            "rank": 1,
+            "role": "primary",
+            "value": 2000,
+            "checked_at": "2026-12-29T14:26:11.019152+00:00",
+            "updated_at": null,
+            "decision": "observed_only",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 15,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Публичная цена физлица RussiaRunning; UUID билета проверен свежим описанием события",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": false,
+          "sharp_price": false,
+          "old_tariff": {},
+          "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660",
+          "origin": "automatic",
+          "merged_at": "2026-12-29T14:38:41Z",
+          "auto_key": "e965e2a7e2e47cf09c89db397d817fa5be6df794ee4c9e223ba99a7d2cd9ce6f",
+          "change_digest": "9f1d6bb3271b29a27eee4dea801d0c2389b5c322ec0a838e6b6197195a806e43",
+          "number": 1365,
+          "currently_unavailable": false,
+          "public_url": "https://reg.russiarunning.com/event/ZabegBELYKhPOMPONOV2027"
+        },
+        {
+          "policy_version": 2,
+          "race": "Три вершины",
+          "race_id": 115,
+          "field": "source_notes",
+          "old": {
+            "date_range:event": {
+              "kind": "aggregator",
+              "field": "date_range",
+              "slot_id": null,
+              "url": "https://toplist.run/race/3vershiny-2027",
+              "observed": "55386ea586c89bcdb6b98be8c46fb99720d624defe8cdc5b8038f5df2b889e8c"
+            }
+          },
+          "new": {
+            "date_range:event": {
+              "kind": "aggregator",
+              "field": "date_range",
+              "slot_id": null,
+              "url": "https://toplist.run/race/3vershiny-2027",
+              "observed": "55386ea586c89bcdb6b98be8c46fb99720d624defe8cdc5b8038f5df2b889e8c"
+            },
+            "registration:event": {
+              "kind": "aggregator",
+              "field": "registration",
+              "slot_id": null,
+              "url": "https://toplist.run/race/3vershiny-2027",
+              "observed": "35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5"
+            },
+            "missing:1": {
+              "kind": "missing",
+              "field": "course",
+              "slot_id": 1,
+              "url": "https://toplist.run/race/3vershiny-2027"
+            },
+            "missing:2": {
+              "kind": "missing",
+              "field": "course",
+              "slot_id": 2,
+              "url": "https://toplist.run/race/3vershiny-2027"
+            },
+            "missing:3": {
+              "kind": "missing",
+              "field": "course",
+              "slot_id": 3,
+              "url": "https://toplist.run/race/3vershiny-2027"
+            }
+          },
+          "slot_id": null,
+          "subject": "event",
+          "start": "2027-02-13",
+          "end": "2027-02-13",
+          "evidence": [
+            {
+              "source": "derived-notes",
+              "rank": 1,
+              "role": "primary",
+              "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027",
+              "value": {
+                "date_range:event": {
+                  "kind": "aggregator",
+                  "field": "date_range",
+                  "slot_id": null,
+                  "url": "https://toplist.run/race/3vershiny-2027",
+                  "observed": "55386ea586c89bcdb6b98be8c46fb99720d624defe8cdc5b8038f5df2b889e8c"
+                },
+                "registration:event": {
+                  "kind": "aggregator",
+                  "field": "registration",
+                  "slot_id": null,
+                  "url": "https://toplist.run/race/3vershiny-2027",
+                  "observed": "35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5"
+                },
+                "missing:1": {
+                  "kind": "missing",
+                  "field": "course",
+                  "slot_id": 1,
+                  "url": "https://toplist.run/race/3vershiny-2027"
+                },
+                "missing:2": {
+                  "kind": "missing",
+                  "field": "course",
+                  "slot_id": 2,
+                  "url": "https://toplist.run/race/3vershiny-2027"
+                },
+                "missing:3": {
+                  "kind": "missing",
+                  "field": "course",
+                  "slot_id": 3,
+                  "url": "https://toplist.run/race/3vershiny-2027"
+                }
+              },
+              "checked_at": "2026-12-29T12:00:00+03:00",
+              "decision": "candidate"
+            }
+          ],
+          "tier_a": true,
+          "selected": {
+            "source": "derived-notes",
+            "rank": 1,
+            "role": "primary",
+            "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027",
+            "value": {
+              "date_range:event": {
+                "kind": "aggregator",
+                "field": "date_range",
+                "slot_id": null,
+                "url": "https://toplist.run/race/3vershiny-2027",
+                "observed": "55386ea586c89bcdb6b98be8c46fb99720d624defe8cdc5b8038f5df2b889e8c"
+              },
+              "registration:event": {
+                "kind": "aggregator",
+                "field": "registration",
+                "slot_id": null,
+                "url": "https://toplist.run/race/3vershiny-2027",
+                "observed": "35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5"
+              },
+              "missing:1": {
+                "kind": "missing",
+                "field": "course",
+                "slot_id": 1,
+                "url": "https://toplist.run/race/3vershiny-2027"
+              },
+              "missing:2": {
+                "kind": "missing",
+                "field": "course",
+                "slot_id": 2,
+                "url": "https://toplist.run/race/3vershiny-2027"
+              },
+              "missing:3": {
+                "kind": "missing",
+                "field": "course",
+                "slot_id": 3,
+                "url": "https://toplist.run/race/3vershiny-2027"
+              }
+            },
+            "checked_at": "2026-12-29T12:00:00+03:00",
+            "decision": "candidate"
+          },
+          "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660",
+          "origin": "automatic",
+          "merged_at": "2026-12-29T14:38:41Z",
+          "auto_key": "e965e2a7e2e47cf09c89db397d817fa5be6df794ee4c9e223ba99a7d2cd9ce6f",
+          "change_digest": "afa2fe63597cae86fb35245104c1e83ea8e5ffadc19e688c055a7ee53b59e19e",
+          "number": 1366,
+          "currently_unavailable": false
+        },
+        {
+          "policy_version": 2,
+          "race": "Забег БЕЛЫХ ПОМПОНОВ",
+          "race_id": 357,
+          "field": "source_notes",
+          "old": {},
+          "new": {
+            "missing:1": {
+              "kind": "missing",
+              "field": "course",
+              "slot_id": 1,
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
+            },
+            "missing:2": {
+              "kind": "missing",
+              "field": "course",
+              "slot_id": 2,
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
+            },
+            "missing:3": {
+              "kind": "missing",
+              "field": "course",
+              "slot_id": 3,
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
+            }
+          },
+          "slot_id": null,
+          "subject": "event",
+          "start": "2027-03-14",
+          "end": "2027-03-14",
+          "evidence": [
+            {
+              "source": "derived-notes",
+              "rank": 1,
+              "role": "primary",
+              "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027",
+              "value": {
+                "missing:1": {
+                  "kind": "missing",
+                  "field": "course",
+                  "slot_id": 1,
+                  "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
+                },
+                "missing:2": {
+                  "kind": "missing",
+                  "field": "course",
+                  "slot_id": 2,
+                  "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
+                },
+                "missing:3": {
+                  "kind": "missing",
+                  "field": "course",
+                  "slot_id": 3,
+                  "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
+                }
+              },
+              "checked_at": "2026-12-29T12:00:00+03:00",
+              "decision": "candidate"
+            }
+          ],
+          "tier_a": false,
+          "selected": {
+            "source": "derived-notes",
+            "rank": 1,
+            "role": "primary",
+            "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027",
+            "value": {
+              "missing:1": {
+                "kind": "missing",
+                "field": "course",
+                "slot_id": 1,
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
+              },
+              "missing:2": {
+                "kind": "missing",
+                "field": "course",
+                "slot_id": 2,
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
+              },
+              "missing:3": {
+                "kind": "missing",
+                "field": "course",
+                "slot_id": 3,
+                "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
+              }
+            },
+            "checked_at": "2026-12-29T12:00:00+03:00",
+            "decision": "candidate"
+          },
+          "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660",
+          "origin": "automatic",
+          "merged_at": "2026-12-29T14:38:41Z",
+          "auto_key": "e965e2a7e2e47cf09c89db397d817fa5be6df794ee4c9e223ba99a7d2cd9ce6f",
+          "change_digest": "2a7691e541e8d13393c2209db0b0644ccab26512c0813643f05b99c5ffc48b68",
+          "number": 1367,
+          "currently_unavailable": false,
+          "public_url": "https://reg.russiarunning.com/event/ZabegBELYKhPOMPONOV2027"
+        },
+        {
+          "policy_version": 2,
+          "race": "IRONLADY Воронеж",
+          "race_id": 152,
+          "field": "price_rub",
+          "start": "2027-06-05",
+          "end": "2027-06-05",
+          "slot_id": 1,
+          "binding_verified": true,
+          "subject": "5 км",
+          "old": 2500,
+          "evidence": [
+            {
+              "source": "official-commerce-152",
+              "url": "https://iron-star.com/event/ironlady-voronezh-2027",
+              "rank": 1,
+              "role": "primary",
+              "value": 3100,
+              "checked_at": "2026-12-29T17:32:47.889896+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 5,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Полный публичный взнос IRONSTAR совпал с индивидуальным предложением и видимой карточкой",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "new": 3100,
+          "selected": {
+            "source": "official-commerce-152",
+            "url": "https://iron-star.com/event/ironlady-voronezh-2027",
+            "rank": 1,
+            "role": "primary",
+            "value": 3100,
+            "checked_at": "2026-12-29T17:32:47.889896+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 5,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Полный публичный взнос IRONSTAR совпал с индивидуальным предложением и видимой карточкой",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": true,
+          "sharp_price": false,
+          "old_tariff": {},
+          "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/664",
+          "origin": "automatic",
+          "merged_at": "2026-12-29T17:49:01Z",
+          "auto_key": "bf374ffa22e123271813637827f6331275f71de822ef2aaeb033b3ecb9da5e1d",
+          "change_digest": "9b59f911f617213527c433c1ff1e281b15fdcdf9c190fb19d0703989bf4968c7",
+          "number": 1368,
+          "currently_unavailable": false
+        }
+      ],
+      "failures": [
+        "https://goldenultra.ru/bud/",
+        "https://goldenultra.ru/bud/",
+        "https://goldenultra.ru/crazyowl/",
+        "https://goldenultra.ru/crazyowl/",
+        "https://goldenultra.ru/files/regulations/grut_regulation.pdf",
+        "https://goldenultra.ru/files/regulations/zv_regulation_2027.pdf",
+        "https://goldenultra.ru/grut/ru",
+        "https://goldenultra.ru/mdc/mdc_regulation_spring_2027.pdf",
+        "https://goldenultra.ru/vmr/",
+        "https://goldenultra.ru/vmr/",
+        "https://goldenultra.ru/waltz/",
+        "https://goldenultra.ru/waltz/",
+        "https://goldenultra.ru/wbu/",
+        "https://goldenultra.ru/wbu/",
+        "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027",
+        "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=IVAKTIChESKIYZABEG",
+        "https://www.runromethemarathon.com/en/home-2025-en-2/marathon/"
+      ],
+      "last_scheduled": {
+        "id": 52706672215,
+        "name": "Check pilot sources",
+        "node_id": "WFR_kwLOWF7N9M8AAAAMRY_-Vw",
+        "head_branch": "main",
+        "head_sha": "cbc3e1df99ddc07eb101e2457b52047104f75cc9",
+        "path": ".github/workflows/source-pilot.yml",
+        "display_title": "Check pilot sources",
+        "run_number": 181,
+        "event": "schedule",
+        "status": "in_progress",
+        "conclusion": null,
+        "workflow_id": 440066081,
+        "check_suite_id": 142543438577,
+        "check_suite_node_id": "CS_kwDOWF7N9M8AAAAhMEBC8Q",
+        "url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/actions/runs/52706672215",
+        "html_url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/actions/runs/52706672215",
+        "pull_requests": [],
+        "created_at": "2026-12-30T07:52:45Z",
+        "updated_at": "2026-12-30T07:52:52Z",
+        "actor": {
+          "login": "echernyshevskiy",
+          "id": 17114173,
+          "node_id": "MDQ6VXNlcjE3MTE0MTcz",
+          "avatar_url": "https://avatars.githubusercontent.com/u/17114173?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/echernyshevskiy",
+          "html_url": "https://github.com/echernyshevskiy",
+          "followers_url": "https://api.github.com/users/echernyshevskiy/followers",
+          "following_url": "https://api.github.com/users/echernyshevskiy/following{/other_user}",
+          "gists_url": "https://api.github.com/users/echernyshevskiy/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/echernyshevskiy/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/echernyshevskiy/subscriptions",
+          "organizations_url": "https://api.github.com/users/echernyshevskiy/orgs",
+          "repos_url": "https://api.github.com/users/echernyshevskiy/repos",
+          "events_url": "https://api.github.com/users/echernyshevskiy/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/echernyshevskiy/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "run_attempt": 1,
+        "referenced_workflows": [],
+        "run_started_at": "2026-12-30T07:52:45Z",
+        "triggering_actor": {
+          "login": "echernyshevskiy",
+          "id": 17114173,
+          "node_id": "MDQ6VXNlcjE3MTE0MTcz",
+          "avatar_url": "https://avatars.githubusercontent.com/u/17114173?v=4",
+          "gravatar_id": "",
+          "url": "https://api.github.com/users/echernyshevskiy",
+          "html_url": "https://github.com/echernyshevskiy",
+          "followers_url": "https://api.github.com/users/echernyshevskiy/followers",
+          "following_url": "https://api.github.com/users/echernyshevskiy/following{/other_user}",
+          "gists_url": "https://api.github.com/users/echernyshevskiy/gists{/gist_id}",
+          "starred_url": "https://api.github.com/users/echernyshevskiy/starred{/owner}{/repo}",
+          "subscriptions_url": "https://api.github.com/users/echernyshevskiy/subscriptions",
+          "organizations_url": "https://api.github.com/users/echernyshevskiy/orgs",
+          "repos_url": "https://api.github.com/users/echernyshevskiy/repos",
+          "events_url": "https://api.github.com/users/echernyshevskiy/events{/privacy}",
+          "received_events_url": "https://api.github.com/users/echernyshevskiy/received_events",
+          "type": "User",
+          "user_view_type": "public",
+          "site_admin": false
+        },
+        "jobs_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/actions/runs/52706672215/jobs",
+        "logs_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/actions/runs/52706672215/logs",
+        "check_suite_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/check-suites/142543438577",
+        "artifacts_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/actions/runs/52706672215/artifacts",
+        "cancel_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/actions/runs/52706672215/cancel",
+        "rerun_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/actions/runs/52706672215/rerun",
+        "previous_attempt_url": null,
+        "workflow_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/actions/workflows/440066081",
+        "head_commit": {
+          "id": "cbc3e1df99ddc07eb101e2457b52047104f75cc9",
+          "tree_id": "813536c2f1b67b93ff2b89a7369c565b7556741b",
+          "message": "Тест цен Golden: фиксировать часы и в check_sources (#665)\n\nAgent-Logs-Url: https://github.com/copilot/tasks/6c7291ac-8031-40b1-9eef-cddf2f2ce6aa\n\nCo-authored-by: copilot-swe-agent[bot] <198982749+Copilot@users.noreply.github.com>",
+          "timestamp": "2026-12-30T06:17:04Z",
+          "author": {
+            "name": "Evgeny Chernyshevskiy",
+            "email": "chernishevskij@gmail.com"
+          },
+          "committer": {
+            "name": "GitHub",
+            "email": "noreply@github.com"
+          }
+        },
+        "repository": {
+          "id": 1482608116,
+          "node_id": "R_kgDOWF7N9A",
+          "name": "zabegi-rossii-2027",
+          "full_name": "echernyshevskiy/zabegi-rossii-2027",
+          "private": false,
+          "owner": {
+            "login": "echernyshevskiy",
+            "id": 17114173,
+            "node_id": "MDQ6VXNlcjE3MTE0MTcz",
+            "avatar_url": "https://avatars.githubusercontent.com/u/17114173?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/echernyshevskiy",
+            "html_url": "https://github.com/echernyshevskiy",
+            "followers_url": "https://api.github.com/users/echernyshevskiy/followers",
+            "following_url": "https://api.github.com/users/echernyshevskiy/following{/other_user}",
+            "gists_url": "https://api.github.com/users/echernyshevskiy/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/echernyshevskiy/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/echernyshevskiy/subscriptions",
+            "organizations_url": "https://api.github.com/users/echernyshevskiy/orgs",
+            "repos_url": "https://api.github.com/users/echernyshevskiy/repos",
+            "events_url": "https://api.github.com/users/echernyshevskiy/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/echernyshevskiy/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "html_url": "https://github.com/echernyshevskiy/zabegi-rossii-2027",
+          "description": "Календарь любительских забегов 2027 для Power of Running",
+          "fork": false,
+          "url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027",
+          "forks_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/forks",
+          "keys_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/keys{/key_id}",
+          "collaborators_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/collaborators{/collaborator}",
+          "teams_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/teams",
+          "hooks_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/hooks",
+          "issue_events_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/issues/events{/number}",
+          "events_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/events",
+          "assignees_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/assignees{/user}",
+          "branches_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/branches{/branch}",
+          "tags_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/tags",
+          "blobs_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/git/blobs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/git/tags{/sha}",
+          "git_refs_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/git/refs{/sha}",
+          "trees_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/git/trees{/sha}",
+          "statuses_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/statuses/{sha}",
+          "languages_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/languages",
+          "stargazers_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/stargazers",
+          "contributors_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/contributors",
+          "subscribers_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/subscribers",
+          "subscription_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/subscription",
+          "commits_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/commits{/sha}",
+          "git_commits_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/git/commits{/sha}",
+          "comments_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/comments{/number}",
+          "issue_comment_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/issues/comments{/number}",
+          "contents_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/contents/{+path}",
+          "compare_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/compare/{base}...{head}",
+          "merges_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/merges",
+          "archive_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/{archive_format}{/ref}",
+          "downloads_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/downloads",
+          "issues_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/issues{/number}",
+          "pulls_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/pulls{/number}",
+          "milestones_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/notifications{?since,all,participating}",
+          "labels_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/labels{/name}",
+          "releases_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/releases{/id}",
+          "deployments_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/deployments"
+        },
+        "head_repository": {
+          "id": 1482608116,
+          "node_id": "R_kgDOWF7N9A",
+          "name": "zabegi-rossii-2027",
+          "full_name": "echernyshevskiy/zabegi-rossii-2027",
+          "private": false,
+          "owner": {
+            "login": "echernyshevskiy",
+            "id": 17114173,
+            "node_id": "MDQ6VXNlcjE3MTE0MTcz",
+            "avatar_url": "https://avatars.githubusercontent.com/u/17114173?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/echernyshevskiy",
+            "html_url": "https://github.com/echernyshevskiy",
+            "followers_url": "https://api.github.com/users/echernyshevskiy/followers",
+            "following_url": "https://api.github.com/users/echernyshevskiy/following{/other_user}",
+            "gists_url": "https://api.github.com/users/echernyshevskiy/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/echernyshevskiy/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/echernyshevskiy/subscriptions",
+            "organizations_url": "https://api.github.com/users/echernyshevskiy/orgs",
+            "repos_url": "https://api.github.com/users/echernyshevskiy/repos",
+            "events_url": "https://api.github.com/users/echernyshevskiy/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/echernyshevskiy/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+          },
+          "html_url": "https://github.com/echernyshevskiy/zabegi-rossii-2027",
+          "description": "Календарь любительских забегов 2027 для Power of Running",
+          "fork": false,
+          "url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027",
+          "forks_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/forks",
+          "keys_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/keys{/key_id}",
+          "collaborators_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/collaborators{/collaborator}",
+          "teams_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/teams",
+          "hooks_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/hooks",
+          "issue_events_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/issues/events{/number}",
+          "events_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/events",
+          "assignees_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/assignees{/user}",
+          "branches_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/branches{/branch}",
+          "tags_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/tags",
+          "blobs_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/git/blobs{/sha}",
+          "git_tags_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/git/tags{/sha}",
+          "git_refs_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/git/refs{/sha}",
+          "trees_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/git/trees{/sha}",
+          "statuses_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/statuses/{sha}",
+          "languages_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/languages",
+          "stargazers_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/stargazers",
+          "contributors_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/contributors",
+          "subscribers_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/subscribers",
+          "subscription_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/subscription",
+          "commits_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/commits{/sha}",
+          "git_commits_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/git/commits{/sha}",
+          "comments_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/comments{/number}",
+          "issue_comment_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/issues/comments{/number}",
+          "contents_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/contents/{+path}",
+          "compare_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/compare/{base}...{head}",
+          "merges_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/merges",
+          "archive_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/{archive_format}{/ref}",
+          "downloads_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/downloads",
+          "issues_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/issues{/number}",
+          "pulls_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/pulls{/number}",
+          "milestones_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/milestones{/number}",
+          "notifications_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/notifications{?since,all,participating}",
+          "labels_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/labels{/name}",
+          "releases_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/releases{/id}",
+          "deployments_url": "https://api.github.com/repos/echernyshevskiy/zabegi-rossii-2027/deployments"
+        }
+      },
+      "executor_items": {
+        "115:course_changes:inventory toplist 115 s5 99a1cf1c012c": "Разбирается автоматикой; вопрос владельцу не требуется",
+        "discovery:7902699be42c8a8e46fb": "Разбирается автоматикой; вопрос владельцу не требуется",
+        "357:course_changes:inventory russiarunning commerce 357 s5 ce44e702aea3": "Разбирается автоматикой; вопрос владельцу не требуется",
+        "179:night_start:course-3": "Разбирается автоматикой; вопрос владельцу не требуется",
+        "179:night_start:course-5": "Разбирается автоматикой; вопрос владельцу не требуется",
+        "179:night_start:course-6": "Разбирается автоматикой; вопрос владельцу не требуется",
+        "179:night_start:course-9": "Разбирается автоматикой; вопрос владельцу не требуется",
+        "discovery:76ebdb6d45c61ca12e62": "Разбирается автоматикой; вопрос владельцу не требуется",
+        "134:course_changes:inventory toplist 134 s5 4547a665b3b2": "Разбирается автоматикой; вопрос владельцу не требуется"
+      },
+      "ready_count": 0,
+      "deferred_items": {},
+      "body": "<!-- catalog-digest:f76bf54c4d2b191f2f5fe85a7249fed07f2211110a8f8629961e91c79e8ccdfe -->\n\nКалендарь: новости за 2026-12-30\n\n**Новое**\n\n- **Новый старт:** Забег БЕЛЫХ ПОМПОНОВ · 2027-03-14 · Парк Печатники, Москва · Москва · организатор: не указан. 5 км, 10 км, 15 км. [Регистрация и подробности](https://reg.russiarunning.com/event/ZabegBELYKhPOMPONOV2027).\n- **Открылась регистрация:** Рождественский забег 07.01.. [Регистрация](https://reg.russiarunning.com/event/ROZhDESTVENSKIYZABEG202707012026).\n- **Открылась регистрация:** Три вершины. [Регистрация](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660).\n\n**Обновлено автоматически: 13**\n\nВзнос, ₽: 7; Новый старт: 1; Статус регистрации: 3; Пометки источников: 2.\n\n- **№1356** · Забег БЕЛЫХ ПОМПОНОВ · Новый старт: нет в календаре → Парк Печатники, Москва · 5 км, 10 км, 15 км. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/650)\n- **№1357** · Рождественский забег 07.01. · Статус регистрации: закрыта → открыта. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/650)\n- **№1358** · Три вершины · Статус регистрации: — → открыта. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660)\n- **№1359** · Зимний вальс. Чаепитие в Коломне · 30 км · Взнос, ₽: 5000 ₽ → 5500 ₽. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660)\n- **№1360** · Зимний вальс. Чаепитие в Коломне · 20 км · Взнос, ₽: 4000 ₽ → 4500 ₽. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660)\n- **№1361** · Зимний вальс. Чаепитие в Коломне · 10 км · Взнос, ₽: 3000 ₽ → 3500 ₽. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660)\n- **№1362** · Новогодний забег · Нефтекамск · Статус регистрации: открыта → закрыта. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660)\n- **№1363** · Забег БЕЛЫХ ПОМПОНОВ · 5 км · Взнос, ₽: не указано → 1800 ₽. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660)\n- **№1364** · Забег БЕЛЫХ ПОМПОНОВ · 10 км · Взнос, ₽: не указано → 1900 ₽. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660)\n- **№1365** · Забег БЕЛЫХ ПОМПОНОВ · 15 км · Взнос, ₽: не указано → 2000 ₽. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660)\n- **№1366** · Три вершины · Пометки источников: 1 пометок → 5 пометок. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660)\n- **№1367** · Забег БЕЛЫХ ПОМПОНОВ · Пометки источников: 0 пометок → 3 пометок. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660)\n- **№1368** · IRONLADY Воронеж · 5 км · Взнос, ₽: 2500 ₽ → 3100 ₽. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/664)\n\nОткат: `откатить 3, 5` — укажите номера правок. Бот подготовит PR отката.\n\n**Требует внимания**\n\n- Сбой источника уровня А: Пробег «Пулково — Пушкин», не читается 141 ч. [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=56ylegkoatleticheskiyprobegPulkovoPushkin).\n- Сбой источника уровня А: Кросс «Московский Дрифт» · весна, не читается 279 ч. [Источник](https://ultras.goldenultra.ru/).\n\n## Зарубежные старты\n\nСверенный фрагмент даты пропал. Владельцу нужно перепроверить карточку.\n\n| № | Старт | Официальная страница | Пропавший фрагмент | Не найден с |\n| --- | --- | --- | --- | --- |\n| 339 | Римский марафон | [Источник](https://www.runromethemarathon.com/en/home-2025-en-2/marathon/) | 14 March 2027 | 2026-12-29 |\n\n## Зарубежные старты: на официальной странице изменилось\n\nСверенных строк нет в двух плановых прогонах подряд. Данные календаря не менялись: карточку нужно перепроверить. «Цена по расписанию» — новую цену сборщик не поставил.\n\n| № | Старт | Что не найдено | Не найдено с |\n| --- | --- | --- | --- |\n| 297 | Северная дорога в Лавру | [страница](https://racetime.online/Blizko/SDVL27) — цена: «160K — 6000 ₽ 120K — 5000 ₽ 60K — 5000 ₽ 30K — 4000 ₽» | 2026-12-30 |\n| 339 | Римский марафон | [страница](https://www.runromethemarathon.com/en/home-2025-en-2/marathon/) — другая сверенная строка: «14 March 2027 is your day» и ещё 1 | 2026-12-30 |\n\n**Вопросы**\n\n- Осенний Павловский забег: первоисточники расходятся с 2026-12-14. Текущее значение в каталоге сохраняется. Какому источнику доверять в дальнейшем?\n- Осенний Павловский забег: первоисточники расходятся с 2026-12-14. Текущее значение в каталоге сохраняется. Какому источнику доверять в дальнейшем?\n",
+      "snapshot_id": "f76bf54c4d2b191f2f5fe85a7249fed07f2211110a8f8629961e91c79e8ccdfe",
+      "format_version": 3,
+      "conflict_questions": [
+        {
+          "policy_version": 2,
+          "race": "Осенний Павловский забег",
+          "race_id": 79,
+          "field": "slot_start",
+          "start": "2027-10-03",
+          "end": "2027-10-03",
+          "slot_id": 3,
+          "binding_verified": true,
+          "subject": "ПОЛУМАРАФОН",
+          "old": "2027-10-03 10:40",
+          "evidence": [
+            {
+              "source": "russiarunning-79",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OsenniyPavlovskiyzabeg2027",
+              "rank": 1,
+              "role": "primary",
+              "value": "2027-10-03 09:00",
+              "checked_at": "2026-12-30T07:53:26.675700+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 21.1,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "21km: 21.097 км, raceDate=2027-10-03T09:00:00",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false,
+              "service": false
+            },
+            {
+              "source": "russiarunning-commerce-79",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OsenniyPavlovskiyzabeg2027",
+              "rank": 1,
+              "role": "primary",
+              "value": "2027-10-03 09:00",
+              "checked_at": "2026-12-30T07:53:26.680366+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 21.1,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "21km: 21.097 км, raceDate=2027-10-03T09:00:00",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false,
+              "service": false
+            },
+            {
+              "source": "programme-79",
+              "url": "https://pushkin-run.ru/pavlovskautumn2027",
+              "rank": 1,
+              "role": "primary",
+              "value": "2027-10-03 10:40",
+              "checked_at": "2026-12-30T07:54:50.787768+00:00",
+              "updated_at": null,
+              "decision": "unchanged",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 21.1,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Старт забега на дистанции 21,1 км и 3 км",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "slot_day": "2027-10-03",
+          "new": "2027-10-03 10:40",
+          "selected": null,
+          "conflict": true,
+          "conflict_since": "2026-12-14",
+          "reason": "Источники одного ранга расходятся: \"2027-10-03 10:40\" (programme-79, https://pushkin-run.ru/pavlovskautumn2027); \"2027-10-03 09:00\" (russiarunning-79, https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OsenniyPavlovskiyzabeg2027); \"2027-10-03 09:00\" (russiarunning-commerce-79, https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OsenniyPavlovskiyzabeg2027)"
+        },
+        {
+          "policy_version": 2,
+          "race": "Осенний Павловский забег",
+          "race_id": 79,
+          "field": "slot_start",
+          "start": "2027-10-03",
+          "end": "2027-10-03",
+          "slot_id": 1,
+          "binding_verified": true,
+          "subject": "3 КМ",
+          "old": "2027-10-03 10:40",
+          "evidence": [
+            {
+              "source": "russiarunning-79",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OsenniyPavlovskiyzabeg2027",
+              "rank": 1,
+              "role": "primary",
+              "value": "2027-10-03 09:00",
+              "checked_at": "2026-12-30T07:53:26.675700+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 3,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "3km: 3 км, raceDate=2027-10-03T09:00:00",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false,
+              "service": false
+            },
+            {
+              "source": "russiarunning-commerce-79",
+              "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OsenniyPavlovskiyzabeg2027",
+              "rank": 1,
+              "role": "primary",
+              "value": "2027-10-03 09:00",
+              "checked_at": "2026-12-30T07:53:26.680366+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 3,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "3km: 3 км, raceDate=2027-10-03T09:00:00",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false,
+              "service": false
+            },
+            {
+              "source": "programme-79",
+              "url": "https://pushkin-run.ru/pavlovskautumn2027",
+              "rank": 1,
+              "role": "primary",
+              "value": "2027-10-03 10:40",
+              "checked_at": "2026-12-30T07:54:50.787768+00:00",
+              "updated_at": null,
+              "decision": "unchanged",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 3,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Старт забега на дистанции 21,1 км и 3 км",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false,
+              "service": false
+            }
+          ],
+          "slot_day": "2027-10-03",
+          "new": "2027-10-03 10:40",
+          "selected": null,
+          "conflict": true,
+          "conflict_since": "2026-12-14",
+          "reason": "Источники одного ранга расходятся: \"2027-10-03 10:40\" (programme-79, https://pushkin-run.ru/pavlovskautumn2027); \"2027-10-03 09:00\" (russiarunning-79, https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OsenniyPavlovskiyzabeg2027); \"2027-10-03 09:00\" (russiarunning-commerce-79, https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OsenniyPavlovskiyzabeg2027)"
+        }
+      ],
+      "question_count": 2,
+      "failed_auto_prs": [],
+      "source_alerts": [
+        {
+          "race": "Пробег «Пулково — Пушкин»",
+          "race_id": 291,
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=56ylegkoatleticheskiyprobegPulkovoPushkin",
+          "last_attempt": "2026-12-30T07:57:45.372202+00:00",
+          "last_success": "2026-12-23T21:58:04.760322+00:00",
+          "price_history": {
+            "2": null,
+            "3": null
+          },
+          "failure_since": "2026-12-24T10:48:01.826656+00:00",
+          "error": "Пропали ранее прочитанные цены дистанций 2, 3",
+          "hours": 141,
+          "source_outage": true
+        },
+        {
+          "race": "Кросс «Московский Дрифт» · весна",
+          "race_id": 68,
+          "url": "https://ultras.goldenultra.ru/",
+          "last_attempt": "2026-12-30T07:57:45.372202+00:00",
+          "failure_since": "2026-12-18T16:02:25.199598+00:00",
+          "error": "Не прочитаны поддерживаемые поля",
+          "hours": 279,
+          "source_outage": true
+        }
+      ],
+      "abroad_date_alerts": {
+        "339": {
+          "race": "Римский марафон",
+          "url": "https://www.runromethemarathon.com/en/home-2025-en-2/marathon/",
+          "fragment": "14 March 2027",
+          "checked_at": "2026-12-30T07:56:26.491982+00:00",
+          "since": "2026-12-29"
+        }
+      },
+      "abroad_card_seen": {
+        "289": [
+          [
+            "https://krasmarafon.ru/0701",
+            "МЕСТ НЕТ"
+          ]
+        ],
+        "339": [
+          [
+            "https://www.runromethemarathon.com/en/home-2025-en-2/marathon/",
+            "14 March 2027 is your day"
+          ],
+          [
+            "https://www.runromethemarathon.com/en/home-2025-en-2/marathon/",
+            "Start from the Fori Imperiali"
+          ]
+        ],
+        "297": [
+          [
+            "https://racetime.online/Blizko/SDVL27",
+            "160K — 6000 ₽ 120K — 5000 ₽ 60K — 5000 ₽ 30K — 4000 ₽"
+          ]
+        ]
+      },
+      "abroad_card_alerts": {
+        "339": {
+          "race": "Римский марафон",
+          "since": "2026-12-30",
+          "pages": [
+            {
+              "url": "https://www.runromethemarathon.com/en/home-2025-en-2/marathon/",
+              "foreign": false,
+              "fragments": [
+                "14 March 2027 is your day",
+                "Start from the Fori Imperiali"
+              ],
+              "kinds": [
+                "другая сверенная строка",
+                "другая сверенная строка"
+              ]
+            }
+          ]
+        },
+        "297": {
+          "race": "Северная дорога в Лавру",
+          "since": "2026-12-30",
+          "pages": [
+            {
+              "url": "https://racetime.online/Blizko/SDVL27",
+              "foreign": false,
+              "fragments": [
+                "160K — 6000 ₽ 120K — 5000 ₽ 60K — 5000 ₽ 30K — 4000 ₽"
+              ],
+              "kinds": [
+                "цена"
+              ]
+            }
+          ]
+        }
+      },
+      "full_changes_path": "daily-changes/2026-12-30.md",
+      "full_changes_text": "# Все внесённые в main изменения за 2026-12-30\n\nНомера автоматических правок совпадают с ежедневной сводкой; команда в #41 — `откатить 3, 5`. Это фактически слитые правки. Подготовленные планы сюда не входят.\n\n## Автоматически\n\n- **№1356** · Забег БЕЛЫХ ПОМПОНОВ · Новый старт: нет в календаре → Парк Печатники, Москва · 5 км, 10 км, 15 км. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/650)\n- **№1357** · Рождественский забег 07.01. · Статус регистрации: закрыта → открыта. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/650)\n- **№1358** · Три вершины · Статус регистрации: — → открыта. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660)\n- **№1359** · Зимний вальс. Чаепитие в Коломне · 30 км · Взнос, ₽: 5000 ₽ → 5500 ₽. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660)\n- **№1360** · Зимний вальс. Чаепитие в Коломне · 20 км · Взнос, ₽: 4000 ₽ → 4500 ₽. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660)\n- **№1361** · Зимний вальс. Чаепитие в Коломне · 10 км · Взнос, ₽: 3000 ₽ → 3500 ₽. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660)\n- **№1362** · Новогодний забег · Нефтекамск · Статус регистрации: открыта → закрыта. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660)\n- **№1363** · Забег БЕЛЫХ ПОМПОНОВ · 5 км · Взнос, ₽: не указано → 1800 ₽. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660)\n- **№1364** · Забег БЕЛЫХ ПОМПОНОВ · 10 км · Взнос, ₽: не указано → 1900 ₽. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660)\n- **№1365** · Забег БЕЛЫХ ПОМПОНОВ · 15 км · Взнос, ₽: не указано → 2000 ₽. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660)\n- **№1366** · Три вершины · Пометки источников: 1 пометок → 5 пометок. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660)\n- **№1367** · Забег БЕЛЫХ ПОМПОНОВ · Пометки источников: 0 пометок → 3 пометок. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/660)\n- **№1368** · IRONLADY Воронеж · 5 км · Взнос, ₽: 2500 ₽ → 3100 ₽. [PR](https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/664)\n\n",
+      "full_changes_digest": "808c3b6e964ac1726bb3021604deec3c9192e06bcaa3069035910f72b44bf53f"
     }
   },
   "reported_automatic": [
@@ -378060,6 +381385,7 @@
     "0dac8be86ac398e4d737b7949d8a5be46283ae35e6e3f0461f1fe20ed8dcf59f",
     "0db71c423d27728379edeb2c4c50a558f9989593a6782e1f0c8a786773b4c891",
     "0e4743171b3dce3ab53480763c253cd6e88fdb500cde74804ddaf9910fbc7c47",
+    "0e6390d844fd7fbcc5c54870633404928e6faa0bd1f14b0a6d53a77534d410d3",
     "0e85ad91ccaa84e2d2baaadfb856102a3f10e190f29ea82ac1d54b2f688849eb",
     "0ec7ff07b4b35e9ffd381bea4cfc4520bb8f58ebc4dc128b5ff306a317aa2984",
     "0ee0d3f39a800dbe9c0d75c2d2b29a534d9f224533aae99b3b1655c4b1ea583f",
@@ -378373,6 +381699,7 @@
     "47bb52339e931ce033aa5a7230cdd529856eaf1326f0cc1cb9afb3043d30e815",
     "481794a91b505dd219251da21ccfed46c027ae0b9fc716a97d0066eaa49b1cd7",
     "4821a814f325f867c2bb5482275e5db85259bb96f2719e3c959df8168910af87",
+    "48286f975d0a7dde6015e5f340650044a2784fdde2e7e0c196bd5957964ac68e",
     "48a45848879d9cfb5ae7a6671da66003c816b0859d45cefeb5519c720ea4ddee",
     "49acaacb4ae170438f13f1262761bc8cc001fbbd56034c4dbaa4c802af0a9cd8",
     "49e3da6d196638b929a534e4b4d0f1f7f88320e51a82afbc77fdccaa22cc7e2d",
@@ -378382,6 +381709,7 @@
     "4a242afb0b697ddd2afe31d14a5ebd534a11d39df6e2b9ea0f3d1e430820c81c",
     "4a5fee66612defb4c87b7b58b82e23e115254f124f05b389c9a954c94d3015d8",
     "4a90b999bd8796285313de0c382265b0c60e639f719c64f9ff8f225f43c83147",
+    "4a99c26233654115a48171adc6a139e3872917f37fadffae07e5005a4e721690",
     "4acaa20365acca0fb8ddc280b47d87de1cf2e1808f181ff30f8b62391ebd21e8",
     "4adee7cbd5a7d1602ecb7fd0fd2f2e205ab435f1f09cb961a03495446bc0abf8",
     "4b3cbe60ca2fd4d987a9f051c1de3f381a2209647880666ed10e963f8e98fe74",
@@ -378627,6 +381955,7 @@
     "7aa5533e7a36a3f49ebdb92d2100614324c70548ef5c257e768be6095ade10ac",
     "7ab126bb413759ced71c179be45950179358e0fc50337913f1f403cda206ac60",
     "7ac158533d1fa1a3e9930a6f2b196ef1dca01f038fe7b44f308e7be323b5acd3",
+    "7ad353c0f5b0c7df21858c60b76c454f9b73eb210bb3cc1c971e75cf86687a99",
     "7b028763608bccdc058b0f57f51b2feb81ad8b4f90ad6e50e88c88e8593f5df6",
     "7b1d18546b8bece02663821fcc8e44900b9eef984e432ac247318222f72cbc45",
     "7b2c667d5c6c673de391bd8dbee599bb94dffc34758b3e29992b3f2da7c7c08c",
@@ -378750,6 +382079,7 @@
     "8e194249d4cd273ada4f84c2f42f05b9e2b7df7f8e65e02b831bbec7a239f71b",
     "8e33a3737572bf949d64adfff8dbb818a6a357d6104880e40c059491dc56d1f2",
     "8e49f16007cb83e1bac82dec01ad6c1b92cb22717bb15d3fe739147a99247950",
+    "8ed3efe0e8eb3818759eea602d7b398d9ab891a5750a19dc266a5989bbec432f",
     "8ee75f3395a158955bdaf2d9b44aef0cac062bb3c5885b6aa35bd64c5be5cb93",
     "8fe3d200800ba2a8f06f43c6811fe51bd100a40197b7aa2b4f5eb37e912e858a",
     "904c47670f5a6fec3834f8d05d8d88e18dfc57157414c06c0ad1cf629310126f",
@@ -379190,6 +382520,7 @@
     "e9b4d9711b8eefbf086c26d408162a77fd185414c598fe80afe3c586c21a9db5",
     "e9c38de55736de4e90bee67bcb3a47e66b4b43e5ecd8f59164315bffbc8dfb54",
     "e9cd288311d080eaad35b8e6fb37b487c9bea0c9ed90b6dc9ae821468f79f8a7",
+    "e9ffbf55c11c0e1d8de2e51b8509fa31e5313fa4e67dcc41d51a6aa072794735",
     "ea52673b66b48a39e238901801918ab841e53ced7ee3aa9d460bcb1ec966e656",
     "ea5f38988ccc9b2810e0dcf0666916c7b4339089a695d3fef1e71f4a94b4815f",
     "ea78730b6af17ba712130d08600d6b368afb4742565326866c9013aae5593eed",
@@ -379310,6 +382641,7 @@
     "1db5562653b6792d1f96d0325a9a12f014d4cb2eb2315f2335d48e8ba6abde50",
     "1e2ef6eb494a1cfd07474a92c40cc6d100eb1594ba05772dd31665ee6aae69f0",
     "1e4b4355d26528ecc07aae016bd94509eda901cca0d6f06cdb8f79b6e86c7b27",
+    "210854e0305d06ee422303b53824b583ffffc9a0c562427deea574e78892e0c3",
     "2555c7c537e8d2d339d98dde35ef1f55782d9138dc44b295dc53ec4b1abba224",
     "30645ba3d832635aaa1ddb8d5db2e0f6aa291aae3d97e1a0fac9890cd8ee8d99",
     "34f0ff4689e344f5c6f7f6588fb8ef2c3eaa918fa506ddb80965285e5b6454cb",
@@ -379319,6 +382651,7 @@
     "3e8ee4d452793ac3746185900ebdbe2f51a2e744ba3e6c63dca9075a8c41385e",
     "422299ac122e5f1f79fa8cb00f38f7af02a4b4abb08d4a7f34d87ba3e8d1814c",
     "437d54e2dcb7fc0fb833a59c3d630e0fc27fc3de16aeaa4f5e0a5ee9f0e32199",
+    "445ec6118a655c1d2948c18998ab96f38ecadd667aced0d9bcac265cb53a7c98",
     "44b4c4b3f2801e74208de44ab70746d5c1b456a210eeb746ee283b508d60b5b8",
     "47a09799bf70694100c260d5e6fbea51ac3ea802fb3468f13ebe638dafb343e4",
     "52ee54acfd94a9c1dc630f5b7c4e24b0f8d0d25d6b93d58e281ea0f9e0cab30b",
@@ -379334,6 +382667,7 @@
     "6f0a3191fb53849fac1e95fe269397120b4bec09cbce6821d77f5ea1f65e6289",
     "781e8329f06413d7c3180762fade4fd286eaa5343e62b9ac710f8372773a8137",
     "7b56a91f5174ce867d0231230c19ba6b17024578713165ade550e752069576ec",
+    "7ba066c073b0cf62d83a8714ad7a99098408e2797d072d7c8f44f8801add0ff2",
     "7c39429f9772c4b16091ec31632b5e8a1af128724c8d31913b2016c881afd914",
     "81ab77e215a08cac44500a4fefee581ebbb399b50e6a76b26fb269e197caac98",
     "84edc2b63f7c4c8fc8eaaced24e53869c779266e0a2099c4a8ce70c8d82d2692",
@@ -379355,6 +382689,7 @@
     "c1cba7926bf68dac1fe93a1502ce548f29fc26e74dd53c36cbce80fb9ef7a4cb",
     "c20d722ba57a4bca75cf6d84727b7795629344351b42ed58b4aa21e8dd0f2e9f",
     "c68738ad2f42a540733cefcca4f192ba8c5311108ccd6a358e51838916235c7f",
+    "c908b934d8b629fbce5b813f909809e98ff2ec9cbb383ca89c35e455eb5986a6",
     "c9a6751bfd585e925f21bb29351d8a32b302291d7595fe9eb926deba5d630130",
     "cc98610fea6fd114abb27559e207003051d92315adb74f323cf161e6fe2fd9ae",
     "cdcc49b566fac7748e2f398f77fd6c59cec30d15f604b3c084ded7326ecd5d20",
@@ -379369,6 +382704,7 @@
     "ea03394b8780f62408aae445aedf368259da14c9bd367e71084b54ee5641a7b9",
     "ebb7affca6058894cf093f06b463643f512dce9dc5a434aeef3f38777d31bef0",
     "f3901984f952b13272c6e5ef223495b9fc976868c72b0de1705a14f2473cc42a",
+    "f3debd6d22fbe28b46c3f735062f150b453f74018fe5f132ad9c99d35dc0e78a",
     "f57f22b6ec323d5ba7da343f7e683aa789f530af225b23c060e0d4d9dc29961f"
   ]
 }

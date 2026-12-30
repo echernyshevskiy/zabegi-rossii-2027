@@ -1,4 +1,4 @@
-# Найдено, не добавлено: 612
+# Найдено, не добавлено: 613
 
 Ответ в #41: `добавить 4, 7`. Номера постоянные; перед PR карточка проверяется заново.
 
@@ -298,6 +298,7 @@
 | 540 | 2027-02-14 | Яратам Run (Любовь на бегу) · Уфа | [источник](https://reg.russiarunning.com/event/loverun2027#new_tab) | Ambiguous legacy course identity |
 | 541 | 2027-03-08 | Beauty Run · Краснодар | [источник](https://reg.russiarunning.com/event/BEAUTYRUN2027#new_tab) | No explicit adult running distance |
 | 542 | 2027-02-07 | Пробег памяти Игоря Александровича Буркова · Екатеринбург | [источник](https://get.run/races/europe/russia/sverdlovskaya/ekaterinburg/probeg-pamyati-igorya-aleksandrovicha-burkova/) | Нет ссылки на знакомую площадку регистрации |
+| 544 | 2027-02-22 | Городской ультрамарафон Hard Run · Краснодар | [источник](https://reg.russiarunning.com/event/HARDRUN2027#new_tab) | Похоже на №333 «HARD RUN» (22 февраля, Краснодар): проверьте, не тот ли это старт. Primary event name does not match candidate |
 | 546 | 2027-04-03 | Крюково Марафон (Зеленоград) · Зеленоград | [источник](https://get.run/races/europe/russia/moskovskaya/zelenograd/kryukovo-marafon-zelenograd/) | Похоже на №184 «125 районов-марафонов — Крюково» (3 апреля, Москва): проверьте, не тот ли это старт |
 | 548 | 2027-03-28 | Пробег в честь Дня рождения МСМК Леонида Крупского · Екатеринбург | [источник](https://get.run/races/europe/russia/sverdlovskaya/ekaterinburg/legkoatleticheskiy-probeg-na-prizy-msmk-krupskogo-leonida-ivanovicha/) | Нет ссылки на знакомую площадку регистрации |
 | 549 | 2027-10-02 | Международный марафон «Путь к роднику» · Слюдорудник | [источник](https://get.run/races/europe/russia/chelyabinskaya/slyudorudnik/marafon-put-k-rodniku/) | Похоже на №148 «Беговой фестиваль Путь к Роднику» (2–3 октября, Посёлок Слюдорудник): проверьте, не тот ли это старт |

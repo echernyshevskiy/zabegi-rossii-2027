@@ -1603,6 +1603,44 @@
         "night_start": 4,
         "course_changes": 3
       }
+    },
+    "2026-12-30": {
+      "day": "2026-12-30",
+      "checked_at": "2026-12-30T07:59:17.790530+00:00",
+      "pending": 9,
+      "ready": 0,
+      "executor": 9,
+      "documents": 0,
+      "older_than_14": 1,
+      "unknown_age": 0,
+      "complete": false,
+      "source_errors": 17,
+      "sources": {
+        "toplist-134": 1,
+        "probeg-index": 1,
+        "marathonec": 1,
+        "getrun-index": 1,
+        "calendar": 4,
+        "toplist-115": 1,
+        "russiarunning-commerce-357": 1
+      },
+      "source_labels": {
+        "toplist-134": "Золотая верста",
+        "probeg-index": "Трейл-забег «O-Trail. Дигория Ультра Трейл»",
+        "marathonec": "Nikola-Lenivets Winter Wild Trail",
+        "getrun-index": "Nikola-Lenivets Winter Wild Trail",
+        "calendar": "Трейлфест «Южный слон»",
+        "toplist-115": "Три вершины",
+        "russiarunning-commerce-357": "Забег БЕЛЫХ ПОМПОНОВ"
+      },
+      "old_sources": {
+        "toplist-134": 1
+      },
+      "fields": {
+        "course_changes": 3,
+        "date_range": 2,
+        "night_start": 4
+      }
     }
   }
 }
