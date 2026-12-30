@@ -9513,24 +9513,6 @@
         "slot_id": null,
         "url": "https://toplist.run/race/3vershiny-2027",
         "observed": "35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5"
-      },
-      "missing:1": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 1,
-        "url": "https://toplist.run/race/3vershiny-2027"
-      },
-      "missing:2": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 2,
-        "url": "https://toplist.run/race/3vershiny-2027"
-      },
-      "missing:3": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 3,
-        "url": "https://toplist.run/race/3vershiny-2027"
       }
     },
     "state": "open",
@@ -11478,7 +11460,7 @@
             ""
           ]
         ],
-        "price": 2490
+        "price": 2990
       }
     ],
     "state": "open",
@@ -29051,7 +29033,7 @@
         "name": "1 км",
         "date": "2027-05-22",
         "minAge": 6,
-        "price": 1838,
+        "price": 1964,
         "id": 1,
         "legacyKeys": [
           [
@@ -30728,7 +30710,8 @@
           "source": "new-race-334",
           "url": "https://racetime.online/ti/Contr10ka2027-1",
           "code": "distance:10.0"
-        }
+        },
+        "time": "09:00"
       }
     ],
     "state": "open",
