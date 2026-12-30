@@ -1,0 +1,30 @@
+{
+  "isSuccess": true,
+  "data": {
+    "race": {
+      "publicUrl": "/ti/Contr10ka2027-1",
+      "displayName": "Контрольная десятка-2027 (1 этап)"
+    },
+    "stages": [
+      {
+        "guid": "45d857d1-9bbf-4ab6-b1f3-2a409cc0ab6d",
+        "urlName": "1",
+        "startDateTime": "2027-01-05T09:00:00",
+        "timeZone": 3
+      }
+    ],
+    "groups": [
+      {
+        "guid": "e2ab5ac2-6c96-4ad9-b4f6-f130fdf7e0fb",
+        "displayName": "10 км",
+        "isOnlineRace": false,
+        "stages": [
+          {
+            "raceStageGuid": "45d857d1-9bbf-4ab6-b1f3-2a409cc0ab6d",
+            "startDateTime": "2027-01-05T09:00:00"
+          }
+        ]
+      }
+    ]
+  }
+}

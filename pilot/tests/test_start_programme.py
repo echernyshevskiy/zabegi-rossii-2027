@@ -279,5 +279,73 @@ class WholeWay(unittest.TestCase):
         self.assertEqual(result['owner'], [])
 
 
+class ControlTenRacetime(unittest.TestCase):
+    NAME = 'Контрольная десятка (1 этап)'
+    PAGE = 'https://racetime.online/ti/Contr10ka2027-1'
+    FIXTURE = Path(__file__).parent / 'fixtures/start_programme_racetime_334.json'
+
+    def setUp(self):
+        binding = dict(source='new-race-334', url=self.PAGE, code='distance:10.0')
+        course = slot(1, 10.0, name='10 км', date='2027-01-05', sourceBinding=binding)
+        self.base = dict(race(course, dates=('2027-01-05', '2027-01-05'), links=(self.PAGE,)), id=334)
+        self.source = next(s for s in configured_sources({self.NAME: self.base}) if s.key == 'programme-start-334-racetime')
+        self.payload = json.loads(self.FIXTURE.read_bytes())
+
+    def test_exact_course_time_reaches_the_live_validator_and_auto_update(self):
+        self.assertEqual(self.source.url, 'https://racetime.online/api/afisha/race/ti/Contr10ka2027-1')
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)
+            (path / (self.source.key + '.source')).write_bytes(self.FIXTURE.read_bytes())
+            result = check_source(self.source, self.base, path)
+        self.assertNotIn('error', result)
+        self.assertEqual([(f['field'], f['slot_id'], f['observed']) for f in result['fields']],
+                         [('slot_start', 1, '2027-01-05 09:00')])
+        bases = {self.NAME: self.base}
+        day = moscow_day(result['checked_at']).isoformat()
+        report = dict(sources=[result], day=day, input='live', status='complete')
+        changes = p.normalize(report, bases, {})[0]
+        classified = p.classify(changes, day=day, auto_apply='on')
+        self.assertEqual([(c['field'], c['slot_id'], c['old'], c['new']) for c in classified['automatic']],
+                         [('slot_start', 1, None, '2027-01-05 09:00')])
+        failures, evidence = validate(report, classified['automatic'], bases)
+        self.assertEqual((failures, len(evidence)), ([], 1))
+
+    def test_event_time_cannot_stand_in_for_course_time(self):
+        group_stage = self.payload['data']['groups'][0]['stages'][0]
+        group_stage['startDateTime'] = '2027-01-05T10:15:00'
+        fields = self.source.parse(json.dumps(self.payload).encode(), self.base)
+        self.assertEqual([f['observed'] for f in fields], ['2027-01-05 10:15'])
+        for value in (None, '2027-01-05T00:00:00', '2027-01-06T09:00:00', '2026-01-05T09:00:00'):
+            with self.subTest(value=value):
+                group_stage['startDateTime'] = value
+                self.assertEqual(self.source.parse(json.dumps(self.payload).encode(), self.base), [])
+        del group_stage['startDateTime']
+        self.assertEqual(self.source.parse(json.dumps(self.payload).encode(), self.base), [])
+
+    def test_api_course_must_be_the_reviewed_group_and_stage(self):
+        event = self.payload['data']
+        for row, key, value in (
+            (event['race'], 'publicUrl', '/ti/Contr10ka2027-2'),
+            (event['groups'][0], 'guid', 'another-group'),
+            (event['groups'][0], 'displayName', '5 км'),
+            (event['groups'][0]['stages'][0], 'raceStageGuid', 'another-stage'),
+            (event['stages'][0], 'timeZone', 5),
+            (event, 'groups', event['groups'] * 2),
+        ):
+            with self.subTest(key=key):
+                old, row[key] = row[key], value
+                self.assertEqual(self.source.parse(json.dumps(self.payload).encode(), self.base), [])
+                row[key] = old
+
+    def test_source_is_registered_only_for_the_bound_empty_course(self):
+        for metadata in (dict(id=335), dict(km=5), dict(sourceBinding={}), dict(time='08:00')):
+            with self.subTest(metadata=metadata):
+                base = deepcopy(self.base)
+                base['slots'][0].update(metadata)
+                self.assertNotIn(self.source.key, {s.key for s in definitions({self.NAME: base})})
+        unrelated = dict(self.base, id=335)
+        self.assertNotIn(self.source.key, {s.key for s in definitions({self.NAME: unrelated})})
+
+
 if __name__ == '__main__':
     unittest.main()

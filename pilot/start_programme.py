@@ -3,17 +3,20 @@
 Один читатель для всех: строка «старт» с часами и названной дистанцией (или раздел дистанции,
 под которым стоит «старт»), в день старта 2027 года. Одно время на все дистанции берётся,
 только когда программа прямо пишет об общем старте. Всё сомнительное пропускаем без вопросов.
+Для №334 источник программы — публичные данные Racetime со временем группы «10 км».
 
 Заполняются только пустые времена взрослых личных дистанций: записанное значение этот
 читатель не подтверждает и не оспаривает.
 """
-from datetime import date
+from datetime import date, datetime
 from functools import partial
+import json
 import re
 from urllib.parse import urlsplit
 
 from bs4 import BeautifulSoup
 
+from pilot.course_identity import slot_by_id
 from work.course_data import is_relay_course
 
 PREFIX = 'programme-start-'
@@ -67,6 +70,10 @@ TABLE_DAY = re.compile(rf'(\d\d)\.(\d\d)\.(20\d\d),\s*({WEEKDAY})', re.I)
 TABLE_ROW = re.compile(rf'{CLOCK}(?:\s+{CLOCK})?\s+(?:старт\s+забега|забег|старт)\s+([A-Z][A-Z0-9]{{3,}})\b', re.I)
 KIDS_ROW = re.compile(r'дет|мальчик|девочк|юнош|\bлет\b|эстафет|ходьб', re.I)
 BRAND = re.compile(r'(?<![A-Za-z0-9])[A-Z][A-Z0-9]{3,}(?![A-Za-z0-9])')
+CONTROL_TEN_PAGE = '/ti/Contr10ka2027-1'
+CONTROL_TEN_URL = 'https://racetime.online' + CONTROL_TEN_PAGE
+CONTROL_TEN_DAY = '2027-01-05'
+CONTROL_TEN_GROUP = 'e2ab5ac2-6c96-4ad9-b4f6-f130fdf7e0fb'
 
 
 def lines(data):
@@ -284,6 +291,51 @@ def waiting(race):
             and s.get('audience', 'adult') == 'adult' and not is_relay_course(s)]
 
 
+def control_ten_slot(race):
+    if (race['id'] != 334 or race['dates'] != [CONTROL_TEN_DAY] * 2
+            or CONTROL_TEN_URL not in race.get('links', ())):
+        return None
+    slot = slot_by_id(race, 1)
+    binding = dict(source='new-race-334', url=CONTROL_TEN_URL, code='distance:10.0')
+    if (slot is not None and slot['km'] == 10 and slot.get('name') == '10 км' and slot in waiting(race)
+            and slot.get('date', CONTROL_TEN_DAY) == CONTROL_TEN_DAY and slot.get('sourceBinding') == binding):
+        return slot
+    return None
+
+
+def parse_control_ten(data, baseline):
+    """Racetime stores the actual course start on the group’s link to its stage."""
+    from pilot.check_sources import make_field
+
+    slot = control_ten_slot(baseline)
+    if slot is None:
+        return []
+    payload = json.loads(data)
+    try:
+        if payload['isSuccess'] is not True:
+            return []
+        event = payload['data']
+        race = event['race']
+        group, = event['groups']
+        stage, = event['stages']
+        course_stage, = group['stages']
+        if (race['publicUrl'] != CONTROL_TEN_PAGE or race['displayName'] != 'Контрольная десятка-2027 (1 этап)'
+                or group['guid'] != CONTROL_TEN_GROUP or group['displayName'] != '10 км'
+                or group['isOnlineRace'] is not False or stage['urlName'] != '1' or stage['timeZone'] != 3
+                or not stage['guid'] or course_stage['raceStageGuid'] != stage['guid']):
+            return []
+        start = datetime.fromisoformat(course_stage['startDateTime'])
+    except (KeyError, TypeError, ValueError):
+        return []
+    if (start.date().isoformat() != CONTROL_TEN_DAY or start.tzinfo is not None
+            or start.second or start.microsecond or (start.hour, start.minute) == (0, 0)):
+        return []
+    value = start.strftime('%Y-%m-%d %H:%M')
+    return [dict(make_field('slot_start', value, None, 'Время старта группы «10 км» на Racetime', slot['name']),
+                 slot_id=slot['id'], slot_km=slot['km'], slot_relay=False, slot_audience='adult',
+                 slot_day=CONTROL_TEN_DAY)]
+
+
 def parse(data, baseline, bare_start=False, name=''):
     from pilot.check_sources import make_field
     values = read(data, baseline, bare_start, name)
@@ -323,6 +375,9 @@ def definitions(baselines):
     for name, race in baselines.items():
         if not waiting(race):
             continue
+        if control_ten_slot(race):
+            result.append(Source(f'{PREFIX}334-racetime', name, 'https://racetime.online/api/afisha/race' + CONTROL_TEN_PAGE,
+                                 'application/json', parse_control_ten, ()))
         for number, url in enumerate(pages(race), 1):
             # Без обязательных полей: молчащая страница не считается сбоем и не заменяет другие источники.
             result.append(Source(f"{PREFIX}{race['id']}-{number}", name, url, 'text/html',
