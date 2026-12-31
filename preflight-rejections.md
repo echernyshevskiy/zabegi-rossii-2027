@@ -157,7 +157,6 @@
 | Ясенево марафон — финал всей серии / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YaSENEVOMARAFON) |
 | Ясенево марафон — финал всей серии / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YaSENEVOMARAFON) |
 | Ясенево марафон — финал всей серии / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YaSENEVOMARAFON) |
-| Пробег «Пулково — Пушкин» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=56ylegkoatleticheskiyprobegPulkovoPushkin) |
 | ЗаБег.РФ · Ялта / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfyalta27) |
 | ЗаБег.РФ · Ялта / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfyalta27) |
 | ЗаБег.РФ · Ялта / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=zabegrfyalta27) |
