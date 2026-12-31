@@ -2155,6 +2155,25 @@
         "Black": "ROSA BLACK TRAIL"
       }
     },
+    "291": {
+      "provider": "russiarunning",
+      "code": "56ylegkoatleticheskiyprobegPulkovoPushkin",
+      "free_courses": {
+        "programme_sha256": "ec2c6d6299f6eb370f8bd27e25d92f2a74255fe74a84151a0dcc857b9bf470b3",
+        "courses": [
+          {
+            "id": 2,
+            "km": 5,
+            "codes": ["0e1ee18b-ded7-4ad3-bad9-eebfdc2607db", "88671a29-bfbd-4d5e-b310-ed4672a77b18"]
+          },
+          {
+            "id": 3,
+            "km": 2,
+            "codes": ["99a7592b-1f6e-4f5b-93f2-cfef7ab16d92", "6851a378-442d-4d6c-8bde-fd4b901b6739", "b3b70d75-a7e1-480d-820b-6fd24b7c13ef"]
+          }
+        ]
+      }
+    },
     "294": {
       "provider": "russiarunning",
       "code": "BSTUltraTreyl2027",

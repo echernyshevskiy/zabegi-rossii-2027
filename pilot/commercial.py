@@ -147,6 +147,53 @@ def parse_myrace(data,baseline,*,event,today=None):
         else:fields.append(dict(make_field('registration',state,baseline.get('state'),announced or 'Явный статус MyRace'),explicit=True))
     return fields
 
+def rr_zero_tariff(price):
+    return (price.get('PriceRuleType') == 0 and not price.get('PricePeriods')
+            and price.get('HasCommission') is False
+            and all(type(price.get(k)) in (int, float) and price[k] == 0
+                    for k in ('Price', 'BasePrice')))
+
+
+def rr_free_confirmations(profile, metadata, records, prices, baseline):
+    """Только подтверждение уже записанного нуля по проверенному описанию."""
+    from pilot.check_sources import unavailable_field
+
+    # Ограничение льготы может находиться и за пределами блока стоимости.
+    if not profile or not records or records[0].get('programme_sha256') != profile['programme_sha256']:
+        return []
+    ids = [r.get('id') for r in metadata['races']]
+    if not all(isinstance(i, str) and i for i in ids) or len(set(ids)) != len(ids):
+        return []
+    lines = list(BeautifulSoup(metadata['descriptionHtml'], 'html.parser').stripped_strings)
+    heading = 'Стоимость участия:'
+    if lines.count(heading) != 1:
+        return []
+    start = lines.index(heading) + 1
+    statements = lines[start:start + len(profile['courses'])]
+    result = []
+    for rule in profile['courses']:
+        sid, km = rule['id'], rule['km']
+        statement = f'{km} км – бесплатно'
+        slot = course(statement, km, baseline, sid=sid)
+        if not slot or slot.get('price') != 0 or statement not in statements:
+            continue
+        # Требуем полный набор проверенных вариантов, включая все возрасты.
+        codes = set(rule['codes'])
+        rows = [r for r in metadata['races'] if r.get('distance') == km]
+        mapped = {r['code'] for r in records if r.get('catalog_id') == sid
+                  and r.get('reviewed_original') and not r.get('mapping_changed')}
+        if (mapped != codes or {r.get('code') for r in rows} != codes or len(rows) != len(codes)
+                or any(r.get('disableRegistration') is not True for r in rows)):
+            continue
+        if not all(rr_zero_tariff(prices.get(r['id'], {})) for r in rows):
+            result.append(dict(unavailable_field('price_rub', 'Тарифы билетов не подтверждают бесплатность из описания'),
+                               slot_id=sid, slot_km=km))
+            continue
+        proof = f'Описание организатора RussiaRunning, «Стоимость участия»: {statement}. Регистрация билетов отключена.'
+        result.extend(price_fields([(slot, 0, {})], baseline, proof=proof))
+    return result
+
+
 def parse_rr_api(data,baseline,*,event,companion,now=None):
     from pilot.check_sources import parse_russiarunning_api,KITS,make_field,unavailable_field
     from pilot.course_identity import bind_inventory,slot_by_id
@@ -231,7 +278,10 @@ def parse_rr_api(data,baseline,*,event,companion,now=None):
             observations.extend(periods)
             if not active:observations.append((slot,current,{}))
         else:observations.append((slot,current,{}))
-    return [*api_fields,*price_fields(observations,baseline,proof='Публичная цена физлица RussiaRunning; UUID билета проверен свежим описанием события')]
+    free = rr_free_confirmations(event.get('free_courses'), metadata, inventories[0]['observed'], by_id, baseline)
+    if observations or not free:
+        api_fields.extend(price_fields(observations,baseline,proof='Публичная цена физлица RussiaRunning; UUID билета проверен свежим описанием события'))
+    return [*api_fields, *free]
 
 
 def golden_tariffs(body,first,last):
