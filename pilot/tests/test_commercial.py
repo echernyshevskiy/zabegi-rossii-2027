@@ -227,7 +227,13 @@ class Krasmarafon(unittest.TestCase):
 
 class TierHealth(unittest.TestCase):
     def report(self,failed=False,checked=NOW):
-        return dict(input='live',sources=[dict(source='russiarunning-commerce-12',race=NAMES[12],checked_at=checked.isoformat(),**(dict(error='timeout') if failed else dict(fields=[dict(field='registration',observed='open',decision='candidate'),*[dict(field='price_rub',slot_id=s['id'],slot_km=s['km'],observed=1000,decision='candidate') for s in baseline(12)['slots']]])))])
+        source=next(s for s in configured_sources(B) if s.key=='russiarunning-commerce-12')
+        fields=[dict(field='registration',observed='open',decision='candidate')]
+        fields.extend(dict(field='price_rub',slot_id=s['id'],slot_km=s['km'],observed=1000,decision='candidate')
+                      for s in baseline(12)['slots'])
+        result=dict(source=source.key,url=source.url,race=NAMES[12],checked_at=checked.isoformat())
+        result.update(dict(error='timeout') if failed else dict(fields=fields))
+        return dict(input='live',sources=[result])
 
     def test_48_hours_are_continuous_failures_not_age_of_an_old_success(self):
         before=health.update(self.report(),B,now=NOW)
@@ -247,16 +253,77 @@ class TierHealth(unittest.TestCase):
                                                         observed=None, not_published=True)]
             return report
         failing = health.update(unpublished(checked), B, before, now=checked)
-        later = checked + timedelta(hours=49)
+        later = checked + timedelta(hours=73)
         state = health.update(unpublished(later), B, failing, now=later)
         self.assertIn('Пропали ранее прочитанные цены', state['alerts'][0]['error'])
+        self.assertEqual(state['alerts'][0]['price_history'], next(iter(before['sources'].values()))['price_history'])
+        row = state['races']['12']
+        self.assertEqual(row['registration_checked_at'], later.isoformat())
+        self.assertEqual(row['prices_checked_at'], NOW.isoformat())
+        gap = next(g for g in state['gaps'] if g['race_id'] == 12)
+        self.assertEqual(gap['missing'], ['prices_checked_at'])
+        self.assertFalse(gap['prices_unpublished'])
         self.assertFalse(health.update(self.report(checked=later), B, state, now=later)['alerts'])
+
+    def test_partial_price_read_keeps_current_observations_by_distance(self):
+        before = health.update(self.report(), B, now=NOW)
+        checked = NOW + timedelta(days=4)
+        report = self.report(checked=checked)
+        result = report['sources'][0]
+        result['fields'] = result['fields'][:2]
+        confirmed = result['fields'][1]['slot_id']
+        state = health.update(report, B, before, now=checked)
+        gap = next(g for g in state['gaps'] if g['race_id'] == 12)
+        self.assertNotIn(confirmed, gap['missing_price_ids'])
+        self.assertEqual(gap['disappeared_price_ids'], gap['missing_price_ids'])
+        self.assertEqual(gap['missing'], ['prices_checked_at'])
+
+    def test_bad_registration_does_not_confirm_status_or_discard_prices(self):
+        for changes in (dict(observed='unknown'), dict(decision='review'), dict(suspicious=True),
+                        dict(identity_error='Wrong event')):
+            with self.subTest(changes=changes):
+                report = self.report()
+                report['sources'][0]['fields'][0].update(changes)
+                row = health.update(report, B, now=NOW)['races']['12']
+                self.assertNotIn('registration_checked_at', row)
+                self.assertEqual(row['prices_checked_at'], NOW.isoformat())
+
+    def test_whole_response_failure_never_uses_fields_or_refreshes_price_history(self):
+        for changes in (dict(checked_at=(NOW-timedelta(hours=24, seconds=1)).isoformat()),
+                        dict(checked_at=(NOW+timedelta(seconds=1)).isoformat()),
+                        dict(reused=True), dict(evening_error='Late retry failed'),
+                        dict(error='timeout', error_phase='companion'),
+                        dict(primary_error='Primary source timed out'),
+                        dict(error='RussiaRunning event dates are inconsistent with the season'),
+                        dict(url='https://reg.russiarunning.com/event/another-event')):
+            with self.subTest(changes=changes):
+                report = self.report()
+                report['sources'][0].update(changes)
+                state = health.update(report, B, now=NOW)
+                self.assertNotIn('registration_checked_at', state['races']['12'])
+                self.assertNotIn('prices_checked_at', state['races']['12'])
+                self.assertNotIn('price_history', next(iter(state['sources'].values())))
+                if 'checked_at' not in changes:
+                    gap = next(g for g in state['gaps'] if g['race_id'] == 12)
+                    self.assertEqual(gap['source_error_fields'], ['price_rub', 'registration'])
+
+    def test_inactive_prices_do_not_count_with_a_fresh_registration(self):
+        for dates in (dict(valid_through='2026-12-01'), dict(valid_from='2027-01-01')):
+            with self.subTest(dates=dates):
+                report = self.report()
+                for field in report['sources'][0]['fields'][1:]:
+                    field.update(dates)
+                row = health.update(report, B, now=NOW)['races']['12']
+                self.assertNotIn('prices_checked_at', row)
+                self.assertEqual(row['registration_checked_at'], NOW.isoformat())
 
     def test_fixture_or_partial_prices_do_not_claim_full_three_day_read(self):
         report=self.report();report['input']='fixtures'
         state=health.update(report,B,now=NOW);self.assertEqual(state['fresh_prices_and_registration'],0)
         report=self.report();report['sources'][0]['fields']=report['sources'][0]['fields'][:2]
         state=health.update(report,B,now=NOW);self.assertEqual(state['fresh_prices_and_registration'],0)
+        self.assertEqual(state['races']['12']['registration_checked_at'],NOW.isoformat())
+        self.assertNotIn('prices_checked_at',state['races']['12'])
         state=health.update(self.report(),B,now=NOW);self.assertGreaterEqual(state['fresh_prices_and_registration'],1)
 
     def test_tier_sources_are_attempted_first_without_dropping_any_source(self):
