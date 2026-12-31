@@ -1614,5 +1614,59 @@
       "url": "https://reg.russiarunning.com/file/d7d1dcfe-a432-42e3-8190-e5ebf6d81bc1/2027_%D0%9D%D0%BE%D0%B2%D0%BE%D0%B3%D0%BE%D0%B4%D0%BD%D0%B8%D0%B9_%D0%97%D0%B0%D0%B1%D0%B5%D0%B3_1.pdf/download",
       "checked_at": "2026-12-24"
     }
+  },
+  "357": {
+    "9f5edac7-8c4c-49ed-b39f-6979920604d6": {
+      "expected": {
+        "name": "2 км",
+        "km": 2,
+        "raw_km": 2,
+        "date": "2027-03-14",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "9f5edac7-8c4c-49ed-b39f-6979920604d6",
+            "name": "2 км"
+          }
+        ]
+      },
+      "conditions": {
+        "regulation_code": "6d60ddbc-69d0-4b92-87e5-3afc0333620c",
+        "programme_sha256": "7409be1641ceee6b8a5927f028885de2d401f382e38edb0bef0ff2885ab8458f"
+      },
+      "set": {
+        "audience": "adult"
+      },
+      "note": "Самостоятельная дистанция 2 км в общей программе 14 марта; п. 2.2 положения допускает участников с 7 лет и не устанавливает верхнего возрастного порога.",
+      "url": "https://reg.russiarunning.com/file/6d60ddbc-69d0-4b92-87e5-3afc0333620c/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20%20%D0%BD%D0%B0%20%D0%97%D0%B0%D0%B1%D0%B5%D0%B3.pdf/download",
+      "checked_at": "2026-12-31"
+    },
+    "c5b836b3-f939-41df-8979-d8c926de8564": {
+      "expected": {
+        "name": "3 км",
+        "km": 3,
+        "raw_km": 3,
+        "date": "2027-03-14",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "c5b836b3-f939-41df-8979-d8c926de8564",
+            "name": "3 км"
+          }
+        ]
+      },
+      "conditions": {
+        "regulation_code": "6d60ddbc-69d0-4b92-87e5-3afc0333620c",
+        "programme_sha256": "7409be1641ceee6b8a5927f028885de2d401f382e38edb0bef0ff2885ab8458f"
+      },
+      "set": {
+        "audience": "adult"
+      },
+      "note": "Самостоятельная дистанция 3 км в общей программе 14 марта; п. 2.2 положения допускает участников с 9 лет и не устанавливает верхнего возрастного порога.",
+      "url": "https://reg.russiarunning.com/file/6d60ddbc-69d0-4b92-87e5-3afc0333620c/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20%20%D0%BD%D0%B0%20%D0%97%D0%B0%D0%B1%D0%B5%D0%B3.pdf/download",
+      "checked_at": "2026-12-31"
+    }
   }
 }
