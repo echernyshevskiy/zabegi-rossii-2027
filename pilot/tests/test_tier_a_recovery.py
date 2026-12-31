@@ -184,11 +184,29 @@ class FreshnessEvidence(TestCase):
         self.assertEqual(state['fresh_prices_and_registration'],0)
 
     def test_unpublished_runc_prices_do_not_confirm_tier_coverage(self):
+        source = next(s for s in configured_sources(B) if s.key == 'runningcommunity-page-31')
         report = dict(input='live', sources=[dict(
-            source='runningcommunity-page-31', race=commercial_tests.NAMES[31], url='https://runc.run/',
+            source=source.key, race=commercial_tests.NAMES[31], url=source.url,
             checked_at=NOW.isoformat(), fields=[
                 dict(field='price_rub', decision='review', not_published=True)])])
         state = health.update(report, B, now=NOW)
         self.assertEqual(state['fresh_prices_and_registration'], 0)
         self.assertFalse(state['alerts'])
         self.assertIn('Цены ещё не опубликованы', health.render(state))
+
+    def test_only_explicitly_disabled_bound_variants_explain_price_gap(self):
+        report = commercial_tests.TierHealth().report()
+        result = report['sources'][0]
+        result['fields'][1:] = [dict(field='course_inventory', decision='observed_only', observed=[
+            dict(code='first', catalog_id=1, variants=[dict(code='first'), dict(code='variant')],
+                 registration_disabled={'first': True, 'variant': True}),
+            dict(code='second', catalog_id=2, variants=[dict(code='second'), dict(code='unknown')],
+                 registration_disabled={'second': True}),
+            dict(code='third', catalog_id=3, registration_disabled={'third': True}, mapping_changed=True),
+            dict(code='unbound', catalog_id=None, registration_disabled={'unbound': True}),
+        ])]
+        state = health.update(report, B, now=NOW)
+        gap = next(g for g in state['gaps'] if g['race_id'] == 12)
+        self.assertEqual(gap['disabled_ticket_ids'], [1])
+        self.assertFalse(gap['prices_unpublished'])
+        self.assertIn('Отключены привязанные билеты для ID 1', health.render(state))
