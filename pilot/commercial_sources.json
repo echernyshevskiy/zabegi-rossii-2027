@@ -2089,6 +2089,43 @@
         }
       }
     },
+    "329": {
+      "provider": "limetime",
+      "url": "https://racetime.online/orgevent33/zabegrf2027",
+      "title": "ЗАБЕГ.РФ Владимир",
+      "bindings": {
+        "5 км": {
+          "id": 3,
+          "km": 5.0,
+          "name": "5 км. Марафон 800 пройдет во второй раз"
+        },
+        "10 км": {
+          "id": 1,
+          "km": 10.0,
+          "name": "10 км"
+        },
+        "21.1 км": {
+          "id": 2,
+          "km": 21.1,
+          "name": "21.1 км"
+        }
+      }
+    },
+    "334": {
+      "provider": "limetime",
+      "url": "https://racetime.online/ti/Contr10ka2027-1",
+      "title": "Контрольная десятка-2027 (1 этап)",
+      "aliases": {
+        "Контрольная десятка-2027 (1 этап)": 10.0
+      },
+      "bindings": {
+        "Контрольная десятка-2027 (1 этап)": {
+          "id": 1,
+          "km": 10.0,
+          "name": "10 км"
+        }
+      }
+    },
     "150": {
       "provider": "ironstar_multi",
       "url": "https://iron-star.com/event/rosa-run-2027",
