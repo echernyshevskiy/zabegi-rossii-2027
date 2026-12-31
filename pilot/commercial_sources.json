@@ -2068,6 +2068,23 @@
         }
       }
     },
+    "242": {
+      "provider": "limetime",
+      "url": "https://racetime.online/orenburg/energiavesny2027",
+      "title": "Энергия весны 2027",
+      "bindings": {
+        "Дистанция 10км": {
+          "id": 3,
+          "km": 10.0,
+          "name": "10км"
+        },
+        "Дистанция 5км": {
+          "id": 4,
+          "km": 5.0,
+          "name": "5км"
+        }
+      }
+    },
     "275": {
       "provider": "limetime",
       "url": "https://racetime.online/Kaluga_beg/losi2027",
