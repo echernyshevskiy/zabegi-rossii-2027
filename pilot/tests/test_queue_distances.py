@@ -37,11 +37,37 @@ class PulkovoAgeGroups(unittest.TestCase):
     def test_age_groups_are_variants_of_the_two_calendar_courses(self):
         rules = cs.COURSE_REVIEWS['291']
         rows = apply_reviews(observed(rules), rules)
-        self.assertEqual(sorted(row['catalog_id'] for row in rows), [2, 2, 3, 3, 3])
+        self.assertEqual(sorted(row['catalog_id'] for row in rows), [1, 2, 2, 3, 3, 3])
         self.assertFalse(any(row['mapping_changed'] for row in rows))
         data = baseline(291)
-        data['slots'] = [slot for slot in data['slots'] if slot['id'] in (2, 3)]
-        self.assertFalse(catalogue_gaps(rows, data, 'running_courses', [2, 3]))
+        self.assertFalse(catalogue_gaps(rows, data, 'running_courses', [1, 2, 3]))
+
+    def test_only_enabled_ten_km_ticket_confirms_price(self):
+        from pilot.commercial import parse_rr_fresh
+
+        event = dict(code='56ylegkoatleticheskiyprobegPulkovoPushkin')
+        ticket = dict(code='be60cc2b-9d7d-4b98-9208-4e187e53a798', name='10 км ',
+                      id='db84afdf-de0a-4712-9a91-5634ff70573c', distance=10,
+                      disciplineCode='run', raceDate='2027-01-17T09:30:00', disableRegistration=False)
+        short = dict(ticket, code='99a7592b-1f6e-4f5b-93f2-cfef7ab16d92', distance=2,
+                     id='59f5eeca-2490-4a09-a8d9-661f9ce4be0a', name='2 км (открытая группа)',
+                     disableRegistration=True)
+        meta = dict(event, id='cac0db00-4fee-470d-ac83-0e9287846c3c', races=[ticket, short],
+                    beginDate=ticket['raceDate'], endDate='2027-01-17T11:30:00')
+        prices = [dict(RaceId=short['id'], Price=0, PriceRuleType=0),
+                  dict(RaceId=ticket['id'], Price=2450, PriceRuleType=0)]
+
+        def read():
+            receipt = json.dumps([dict(EventId=meta['id'], RacePrices=prices)])
+            fields = parse_rr_fresh(json.dumps(meta), baseline(291), event=event, companion=receipt)
+            return [(f['slot_id'], f['observed']) for f in fields
+                    if f['field'] == 'price_rub' and 'slot_id' in f]
+
+        self.assertEqual(read(), [(1, 2450)])
+        ticket['disableRegistration'] = True
+        self.assertEqual(read(), [])
+        ticket.update(disableRegistration=False, name='10 км с подарком')
+        self.assertEqual(read(), [])
 
     def test_common_platform_hour_is_not_the_start_of_two_kilometres(self):
         def reason(code):
