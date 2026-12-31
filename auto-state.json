@@ -391357,6 +391357,78 @@
       "merge_sha": "70f914aa9e853ee3c0cd376b8ec4e82abe390063",
       "url": "https://github.com/echernyshevskiy/zabegi-rossii-2027/pull/672",
       "merged_at": "2026-12-30T17:33:27Z"
+    },
+    "30f9a61a1f74a91d25dd972be01a91c87c348400ff071743c442abc34dfc15bb": {
+      "base_sha": "70f914aa9e853ee3c0cd376b8ec4e82abe390063",
+      "changes": [
+        {
+          "policy_version": 2,
+          "race": "ЗаБег.РФ · Зеленоградск",
+          "race_id": 28,
+          "field": "price_rub",
+          "start": "2027-05-22",
+          "end": "2027-05-22",
+          "slot_id": 3,
+          "binding_verified": true,
+          "subject": "10 км",
+          "old": 2888,
+          "evidence": [
+            {
+              "source": "heroleague-formats-28",
+              "url": "https://heroleague.ru/api/event_format/event/zabeg2027_463828_2205",
+              "rank": 1,
+              "role": "primary",
+              "value": 3080,
+              "checked_at": "2026-12-31T07:56:34.961643+00:00",
+              "updated_at": null,
+              "decision": "candidate",
+              "identity_error": null,
+              "binding_verified": true,
+              "slot_km": 10,
+              "unavailable": false,
+              "suspicious": false,
+              "fragment": "Текущий публичный тариф Лиги Героев для точного кода бегового формата",
+              "explicit": true,
+              "valid_from": null,
+              "valid_through": null,
+              "tariff_verified": false,
+              "document_verified": false,
+              "clears": false
+            }
+          ],
+          "new": 3080,
+          "selected": {
+            "source": "heroleague-formats-28",
+            "url": "https://heroleague.ru/api/event_format/event/zabeg2027_463828_2205",
+            "rank": 1,
+            "role": "primary",
+            "value": 3080,
+            "checked_at": "2026-12-31T07:56:34.961643+00:00",
+            "updated_at": null,
+            "decision": "candidate",
+            "identity_error": null,
+            "binding_verified": true,
+            "slot_km": 10,
+            "unavailable": false,
+            "suspicious": false,
+            "fragment": "Текущий публичный тариф Лиги Героев для точного кода бегового формата",
+            "explicit": true,
+            "valid_from": null,
+            "valid_through": null,
+            "tariff_verified": false,
+            "document_verified": false,
+            "clears": false
+          },
+          "conflict": false,
+          "tier_a": true,
+          "sharp_price": false,
+          "old_tariff": {}
+        }
+      ],
+      "files": {
+        "work/race_details.json": "bce62c31a5db3d316044450fd8b7bffb4de60203a945e20fe5c14ce36ef83353",
+        "work/races.txt": "5acba4f005e2dddf32e4779b578b3deb83e58d2ad57be8ade9436067bc727f80"
+      }
     }
   },
   "history": [
@@ -544457,7 +544529,7 @@
       "since": "70f914aa9e853ee3c0cd376b8ec4e82abe390063"
     }
   },
-  "current": "",
+  "current": "30f9a61a1f74a91d25dd972be01a91c87c348400ff071743c442abc34dfc15bb",
   "conflicts": {
     "b3e19722184b5517e0f02e3cc174c3aee64c34d3195beba15e39138f8d1e17db": {
       "first_seen": "2026-12-10",
