@@ -5485,6 +5485,13 @@
       "reason": "Неверная дата агрегатора: карточка организатора grom.place «Весенний гром» называет 24 апреля 2027",
       "evidence_url": "https://grom.place/competitions/vesennij-grom-2027",
       "checked_at": "2026-12-23"
+    },
+    {
+      "date": "2027-07-01",
+      "link": "https://probeg.org/event/106798/",
+      "reason": "Неверная дата агрегатора: программа O-Trail и площадка регистрации подтверждают 31 июля и 1 августа 2027 для Дигории Ультра Трейл (№298). Беговые старты проходят 1 августа.",
+      "evidence_url": "https://o-trail.ru/digoriya2027",
+      "checked_at": "2026-12-31"
     }
   ],
   "html_programmes": {
