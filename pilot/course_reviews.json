@@ -1456,6 +1456,28 @@
     }
   },
   "291": {
+    "be60cc2b-9d7d-4b98-9208-4e187e53a798": {
+      "expected": {
+        "name": "10 км",
+        "km": 10,
+        "raw_km": 10,
+        "date": "2027-01-17",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "be60cc2b-9d7d-4b98-9208-4e187e53a798",
+            "name": "10 км "
+          }
+        ]
+      },
+      "set": {
+        "catalog_id": 1
+      },
+      "note": "Единственный билет на 10 км в программе 17 января соответствует ID 1. В названии билета RussiaRunning есть пробел в конце.",
+      "url": "https://reg.russiarunning.com/event/56ylegkoatleticheskiyprobegPulkovoPushkin",
+      "checked_at": "2026-12-31"
+    },
     "0e1ee18b-ded7-4ad3-bad9-eebfdc2607db": {
       "expected": {
         "name": "5 км 60-69 лет (на 31.12.2027)",
