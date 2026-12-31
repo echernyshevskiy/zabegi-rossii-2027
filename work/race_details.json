@@ -4204,7 +4204,7 @@
     ],
     "bib": "7 января с 12:00 до 19:00 и 8 января с 07:00 до 08:00.",
     "gear": "Организатор требует зимнее снаряжение, в том числе беговые кошки.",
-    "state": "open",
+    "state": "closed",
     "regUrl": "https://events.run-rus.com/event/BeshtaugorskiyKrestZimniy2027",
     "trailTerrain": {
       "kind": "mountain",
@@ -4213,7 +4213,12 @@
     "regulationUrl": "https://reg.russiarunning.com/file/f8c12f24-c150-4c28-a18b-ff418a8cab40/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%91%D0%9A%D0%97%202027%20%D0%BE%D1%82%2010.12.2026.pdf/download",
     "autopilotNotes": {},
     "deadline": "2026-12-30",
-    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BeshtaugorskiyKrestZimniy2027"
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BeshtaugorskiyKrestZimniy2027",
+    "registrationCheck": {
+      "on": "2026-12-31",
+      "state": "closed",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BeshtaugorskiyKrestZimniy2027"
+    }
   },
   "Белая Невеста Геленджик · White Bride Ultra": {
     "description": "Горный ультратрейл в окрестностях Геленджика. В программе есть линейный маршрут к сухогрузу Rio, а среди горных форматов — короткий взбег с резким набором высоты. Отдельно проводят костюмированный забег на свадебную тему.",
@@ -7636,8 +7641,7 @@
         "name": "Пять Звёзд · 6 км",
         "nominalKm": 7,
         "time": "10:45",
-        "price": 2700,
-        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=a0a39957-e25f-4e2d-989a-a9e3918d6586"
+        "price": 3200
       },
       {
         "km": 12,
@@ -7649,8 +7653,7 @@
           ]
         ],
         "time": "10:00",
-        "price": 3200,
-        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=a0a39957-e25f-4e2d-989a-a9e3918d6586"
+        "price": 3800
       },
       {
         "km": 22,
@@ -7668,8 +7671,7 @@
         "name": "Хехцир · 22 км",
         "nominalKm": 20,
         "time": "09:30",
-        "price": 3600,
-        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=a0a39957-e25f-4e2d-989a-a9e3918d6586"
+        "price": 4200
       }
     ],
     "state": "open",
@@ -13369,8 +13371,7 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Kolyvantreyl2027",
           "code": "054bb11f-1c9c-4e54-9d2d-855575485376"
         },
-        "price": 1800,
-        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=a7d72c39-eff8-4a89-a17b-5c71aa840e1d"
+        "price": 2300
       },
       {
         "km": 5,
@@ -13390,8 +13391,7 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Kolyvantreyl2027",
           "code": "20884a9b-ad24-4e1d-b89c-4f3490e8f91c"
         },
-        "price": 1300,
-        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=a7d72c39-eff8-4a89-a17b-5c71aa840e1d"
+        "price": 1800
       },
       {
         "km": 30,
@@ -13411,8 +13411,7 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Kolyvantreyl2027",
           "code": "99608d34-6c35-4209-9f44-6b53541f009d"
         },
-        "price": 3500,
-        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=a7d72c39-eff8-4a89-a17b-5c71aa840e1d"
+        "price": 4000
       },
       {
         "km": 20,
@@ -13432,8 +13431,7 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Kolyvantreyl2027",
           "code": "c928d5e1-0e11-4b8d-8907-42ba190adcc5"
         },
-        "price": 2700,
-        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=a7d72c39-eff8-4a89-a17b-5c71aa840e1d"
+        "price": 3200
       }
     ],
     "state": "open",
@@ -21043,7 +21041,8 @@
           "url": "https://racetime.online/orenburg/energiavesny2027",
           "code": "distance:10.0"
         },
-        "label": "10 км"
+        "label": "10 км",
+        "price": 2200
       },
       {
         "km": 5.0,
@@ -21061,7 +21060,8 @@
           "url": "https://racetime.online/orenburg/energiavesny2027",
           "code": "distance:5.0"
         },
-        "label": "5 км"
+        "label": "5 км",
+        "price": 1800
       }
     ],
     "state": "open",
@@ -25743,7 +25743,8 @@
             10,
             "10 км"
           ]
-        ]
+        ],
+        "limit": 90
       },
       {
         "km": 5,
@@ -25780,14 +25781,7 @@
     ],
     "description": "Один из старейших пробегов Петербурга: его проводят с 1947 года в память о полном освобождении Ленинграда от блокады. Трасса начинается у мемориала «Ополченцы» на Петербургском шоссе и ведёт в Пушкин.",
     "descriptionSource": "https://pushkin-run.ru/pulkovopushkin2027",
-    "autopilotNotes": {
-      "missing:1": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 1,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=56ylegkoatleticheskiyprobegPulkovoPushkin"
-      }
-    }
+    "autopilotNotes": {}
   },
   "Зимний Таганай": {
     "state": "open",
@@ -29622,7 +29616,7 @@
         "name": "ПСБ 5 км",
         "date": "2027-05-22",
         "minAge": 16,
-        "price": 2228,
+        "price": 2384,
         "id": 4,
         "legacyKeys": [
           [
@@ -29793,7 +29787,7 @@
           "code": "53d3480d-14bf-41d6-9428-5d2704269777"
         },
         "label": "21,1 км",
-        "price": 2800
+        "price": 3200
       },
       {
         "km": 5,
@@ -29812,7 +29806,7 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZaBegRF2027",
           "code": "5c4d625c-d0bb-456d-97f8-8e403d9766e4"
         },
-        "price": 1800
+        "price": 2000
       },
       {
         "km": 10,
@@ -29831,7 +29825,7 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZaBegRF2027",
           "code": "63d93280-2bda-43ba-8182-9b17e2620a95"
         },
-        "price": 2000
+        "price": 2400
       }
     ],
     "state": "open",
@@ -30095,7 +30089,8 @@
           "source": "new-race-329",
           "url": "https://racetime.online/orgevent33/zabegrf2027",
           "code": "distance:10.0"
-        }
+        },
+        "price": 2200
       },
       {
         "km": 21.1,
@@ -30113,7 +30108,8 @@
           "url": "https://racetime.online/orgevent33/zabegrf2027",
           "code": "distance:21.1"
         },
-        "label": "21,1 км"
+        "label": "21,1 км",
+        "price": 2700
       },
       {
         "km": 5.0,
@@ -30131,7 +30127,8 @@
           "url": "https://racetime.online/orgevent33/zabegrf2027",
           "code": "distance:5.0"
         },
-        "label": "5 км"
+        "label": "5 км",
+        "price": 1700
       }
     ],
     "state": "open",
@@ -30707,7 +30704,8 @@
           "url": "https://racetime.online/ti/Contr10ka2027-1",
           "code": "distance:10.0"
         },
-        "time": "09:00"
+        "time": "09:00",
+        "price": 270
       }
     ],
     "state": "open",
@@ -31973,6 +31971,40 @@
           "code": "e59a9e95-1a6f-4bc3-bce9-23f85b846564"
         },
         "price": 2000
+      },
+      {
+        "id": 4,
+        "km": 2,
+        "name": "2 км",
+        "date": "2027-03-14",
+        "legacyKeys": [
+          [
+            2,
+            "2 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "russiarunning-commerce-357",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+          "code": "9f5edac7-8c4c-49ed-b39f-6979920604d6"
+        }
+      },
+      {
+        "id": 5,
+        "km": 3,
+        "name": "3 км",
+        "date": "2027-03-14",
+        "legacyKeys": [
+          [
+            3,
+            "3 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "russiarunning-commerce-357",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
+          "code": "c5b836b3-f939-41df-8979-d8c926de8564"
+        }
       }
     ],
     "state": "open",
