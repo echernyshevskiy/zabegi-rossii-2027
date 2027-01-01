@@ -1,23 +1,19 @@
 # Очередь проверки календаря
 
-Требуют решения — **8**. Готово принять — **0**. Проверить документ — **0**. Расхождение источников — **8**.
+Требуют решения — **4**. Готово принять — **0**. Проверить документ — **0**. Расхождение источников — **4**.
 
-В ежедневной очереди — **8**. Ещё **0** документов находятся в [еженедельной сводке](weekly-review.md).
+В ежедневной очереди — **4**. Ещё **0** документов находятся в [еженедельной сводке](weekly-review.md).
 
 Внутри групп старты отсортированы по дате. Детские старты показаны отдельно с низким приоритетом.
 
-## Расхождение источников · 8
+## Расхождение источников · 4
 
 | Старт | Поле | Сейчас | Источники | Сверка | ID |
 |---|---|---|---|---|---|
-| 2027-01-23 · Volyn&#x27; Ultra Trail | Взнос, ₽ · 60K Volyn&#x27; Frost | 7000 | 8000 ([official-292](https://edge-ultra.ru/frost)) · 8000 ₽ | 2027-01-01 | 292:price_rub:course-1 |
-| 2027-01-23 · Volyn&#x27; Ultra Trail | Взнос, ₽ · 30K Volyn&#x27; Trail | 4700 | 5500 ([official-292](https://edge-ultra.ru/frost)) · 5500 ₽ | 2027-01-01 | 292:price_rub:course-2 |
-| 2027-01-23 · Volyn&#x27; Ultra Trail | Взнос, ₽ · 15K Volyn&#x27; Light | 3900 | 4000 ([official-292](https://edge-ultra.ru/frost)) · 4000 ₽ | 2027-01-01 | 292:price_rub:course-3 |
 | 2027-02-13 · Три вершины | Изменения дистанций и вариантов · inventory:toplist-115:s5:99a1cf1c012c | Без изменений | Изменено: 3 (9.8 км / +880 м / 3Вершины, 18.5 км / +1520 м / 5Вершин, 3 км / +285 м / 1Вершина) ([toplist-115](https://toplist.run/race/3vershiny-2027)) · Изменения состава и вариантов площадки | 2027-01-01 | 115:course_changes:inventory toplist 115 s5 99a1cf1c012c |
 | 2027-02-27 · Nikola-Lenivets Winter Wild Trail | Даты забега | 2027-02-28 / 2027-02-28 | 2027-02-27 ([marathonec](https://marathonec.ru/nikola-lenivets-winter-wild-trail/)) · Никола-Ленивец · 10 км , 21 км , 33 км , 52 км · Nikola-Lenivets Winter Wild Trail<br>2027-02-27 ([getrun-index](https://get.run/races/europe/russia/kaluzhskaya/nikola-lenivets/nikola-lenivets-winter-wild-trail/)) · Никола-Ленивец · 400 м (дет.), 900 м, 10,3 км, 21,4 км, 33 км, 52 км · Nikola-Lenivets Winter Wild Trail | 2027-01-01 | discovery:7902699be42c8a8e46fb |
 | 2027-03-14 · Забег БЕЛЫХ ПОМПОНОВ | Изменения дистанций и вариантов · inventory:russiarunning-commerce-357:s5:ce44e702aea3 | Без изменений | Изменено: 2 (2 км, 3 км) ([russiarunning-commerce-357](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027)) · Изменения состава и вариантов площадки | 2027-01-01 | 357:course_changes:inventory russiarunning commerce 357 s5 ce44e702aea3 |
 | 2027-07-03 · Золотая верста | Изменения дистанций и вариантов · inventory:toplist-134:s5:4547a665b3b2 | Без изменений | Нет в календаре: 1 (3 км) ([toplist-134](https://toplist.run/race/treil-zolotaya-versta-2027)) · Изменения состава и вариантов площадки | 2027-01-01 | 134:course_changes:inventory toplist 134 s5 4547a665b3b2 |
-| 2027-08-14 · Полуночник | Изменения дистанций и вариантов · inventory:new-race-166:s5:6c414548b1f4 | Без изменений | Изменено: 1 (10км); Нет в календаре: 1 (10км) ([new-race-166](https://racetime.online/orenburg/night2027)) · Изменения состава и вариантов площадки | 2027-01-01 | 166:course_changes:inventory new race 166 s5 6c414548b1f4 |
 
 ## Одобрено · 12
 
@@ -64,10 +60,11 @@
 | 2027-10-08 · ROSA RUN | Длина дистанции · ROSA RED TRAIL | 16 | 16.3 ([official-commerce-150](https://iron-star.com/event/rosa-run-2027)) · 10 10 2027 09:00 16,3<br>Вопрос без постоянного номера дистанции заменён вопросом «150:km:course-5»: уточнение длины RED разбирается там. Решение 23.12.2026. · [Сверка](https://iron-star.com/event/rosa-run-2027) | 2026-12-23 | 150:km:rosa red trail |
 | 2027-10-10 · Dilijan Trail Run 2027 | Даты забега | — | 2027-10-10 ([myrace-index](https://myrace.info/events/2264)) · Dilijan<br>Дилижан, Армения: событие вне географии календаря «Забеги России». · [Сверка](https://myrace.info/events/2264) | 2026-12-31 | discovery:c0ae39b1fdbda82b5c5b |
 
-## Сверено с календарём · 2969
+## Сверено с календарём · 2975
 
 | Старт | Поле | Сейчас | Источники | Сверка | ID |
 |---|---|---|---|---|---|
+| 2027-01-01 · 5 верст Клин Сестрорецкий парк №168 | Даты забега | — | 2027-01-01 ([probeg-index](https://probeg.org/event/110020/)) · Клин · Московская · 2027 км, 5 км | 2027-01-01 | discovery:cbc79577325409158b95 |
 | 2027-01-01 · O-TRAIL Бегу и обещаю | Даты забега | — | 2027-01-01 ([getrun-index](https://get.run/races/europe/russia/stavropolskiy-kray/zheleznovodsk/begu-i-obeshchayu/)) · Железноводск · 2,027 км | 2026-12-31 | discovery:1c7e891efdd080910f9b |
 | 2027-01-01 · «Забег желаний» 2027 • Нягань | Даты забега | — | 2027-01-01 ([myrace-index](https://myrace.info/events/2292)) · Nyagan | 2026-12-31 | discovery:a7d5aba6fed31e232a23 |
 | 2027-01-01 · Забег «Старт Выходного Дня» | Даты забега | — | 2027-01-01 ([probeg-index](https://probeg.org/event/109695/)) · Ростов-на-Дону · Ростовская · 9600 м, 2 часа, 1 час | 2027-01-01 | discovery:7a9517c47eb79088b3eb |
@@ -426,6 +423,9 @@
 | 2027-01-23 · Lake Ice Race · Гонка по льду | Лимит времени, мин · 10 км | 120 | 120 ([regulation-schedule-86](https://docs.google.com/document/d/14B1LuC9FMMmtubtg6TyJoKVE7TzYd6uv/edit?usp=sharing&ouid=116518675824500330081&rtpof=true&sd=true)) · Общее контрольное время: 10 км – 2 часа | 2026-12-17 | 86:time_limit_min:course-2 |
 | 2027-01-23 · Lake Ice Race · Гонка по льду | Лимит времени, мин · 22 км | 270 | 270 ([regulation-schedule-86](https://docs.google.com/document/d/14B1LuC9FMMmtubtg6TyJoKVE7TzYd6uv/edit?usp=sharing&ouid=116518675824500330081&rtpof=true&sd=true)) · Общее контрольное время: 10 км – 2 часа, 22 км – 4,5 часа | 2026-12-17 | 86:time_limit_min:course-3 |
 | 2027-01-23 · VOLYN ULTRA TRAIL | Даты забега | — | 2027-01-23 ([probeg-index](https://probeg.org/event/85661/)) · Камено · Псковская · 60 км, 30 км, 15 км | 2026-12-20 | discovery:7e2c00d4d766adca130c |
+| 2027-01-23 · Volyn&#x27; Ultra Trail | Взнос, ₽ · 60K Volyn&#x27; Frost | 8000 | 8000 ([official-292](https://edge-ultra.ru/frost)) · 8000 ₽ | 2027-01-01 | 292:price_rub:course-1 |
+| 2027-01-23 · Volyn&#x27; Ultra Trail | Взнос, ₽ · 30K Volyn&#x27; Trail | 5500 | 5500 ([official-292](https://edge-ultra.ru/frost)) · 5500 ₽ | 2027-01-01 | 292:price_rub:course-2 |
+| 2027-01-23 · Volyn&#x27; Ultra Trail | Взнос, ₽ · 15K Volyn&#x27; Light | 4000 | 4000 ([official-292](https://edge-ultra.ru/frost)) · 4000 ₽ | 2027-01-01 | 292:price_rub:course-3 |
 | 2027-01-23 · Карельский экиден | Даты забега | — | 2027-01-23 ([getrun-index](https://get.run/races/europe/russia/kareliya/petrozavodsk/karelskiy-ekiden/)) · Петрозаводск · 20х400 м | 2027-01-01 | discovery:0aa2840cbb4d4d924db4 |
 | 2027-01-23 · Трейловый забег «Lake Ice Race» | Даты забега | — | 2027-01-23 ([firstbegovoy-index](https://1begovoy.ru/events/treilovyi-zabeg-lake-ice-race-chelyabinskaya-oblast-miass-2027)) · Челябинская область, Миасс · 20 км 10 км 3 км (ночной забег) 1 км (дети) 500 м (дети) | 2027-01-01 | discovery:912b3e7f84e01bb777b3 |
 | 2027-01-23 · Чемпионат зимнего кросса | Даты забега | — | 2027-01-23 ([marathonec](https://fatracing.ru/tipacyclo/weekend/2027/winter#new_tab)) · Великий Новгород · 5 км | 2027-01-01 | discovery:08f85a7553b2123e5012 |
@@ -1502,6 +1502,7 @@
 | 2027-05-22 · ЗаБег.РФ · Ижевск | Взнос, ₽ · Полумарафон | 2400 | 2400 ([russiarunning-commerce-27](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=POLUMARAFONZABEGRF)) · Публичная цена физлица RussiaRunning; UUID билета проверен свежим описанием события | 2027-01-01 | 27:price_rub:course-6 |
 | 2027-05-22 · ЗаБег.РФ · Ижевск | Изменения и проверка положений | Без изменений | Требует проверки: 1 (Сезон отсутствует или противоречив; даты тарифов и имя файла не являются подтверждением) ([russiarunning-27](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=POLUMARAFONZABEGRF)) · Контроль ссылок, редакций, названия и сезона положения | 2026-12-14 | 27:regulation_changes:event |
 | 2027-05-22 · ЗаБег.РФ · Иркутск | Даты забега | — | 2027-05-22 ([zabeg-index](https://xn--80acghh.xn--p1ai/)) · Иркутск | 2026-12-20 | discovery:0c9ce8771a2b16385772 |
+| 2027-05-22 · ЗаБег.РФ · Кемерово | Взнос, ₽ · 1 км | 1448 | 1544 ([new-race-324](https://heroleague.ru/api/event_format/event/zabeg2027_1503901)) · Точная дистанция первоисточника | 2027-01-01 | 324:price_rub:course-1 |
 | 2027-05-22 · ЗаБег.РФ · Кемерово | Даты забега | — | 2027-05-22 ([zabeg-index](https://xn--80acghh.xn--p1ai/)) · Кемерово | 2026-12-21 | discovery:dd6929f1026a21cb6520 |
 | 2027-05-22 · ЗаБег.РФ · Липецк | Добавление проверенной дистанции · 1 км (15+ лет) | {&#x27;id&#x27;: 8, &#x27;name&#x27;: &#x27;1 км (15+ лет)&#x27;, &#x27;label&#x27;: &#x27;1 км&#x27;, &#x27;km&#x27;: 1, &#x27;date&#x27;: &#x27;2027-05-22&#x27;, &#x27;time&#x27;: &#x27;09:10&#x27;, &#x27;minAge&#x27;: 15, &#x27;legacyKeys&#x27;: &#91;&#91;1, &#x27;1 км (15+ лет)&#x27;&#93;&#93;, &#x27;sourceBinding&#x27;: {&#x27;source&#x27;: &#x27;new-race-308&#x27;, &#x27;url&#x27;: &#x27;https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&amp;EventCode=lipetsk2027&#x27;, &#x27;code&#x27;: &#x27;87b77008-3082-4b40-aac2-5e29748855e9&#x27;}} | {&#x27;id&#x27;: 8, &#x27;name&#x27;: &#x27;1 км (15+ лет)&#x27;, &#x27;label&#x27;: &#x27;1 км&#x27;, &#x27;km&#x27;: 1, &#x27;date&#x27;: &#x27;2027-05-22&#x27;, &#x27;time&#x27;: &#x27;09:10&#x27;, &#x27;minAge&#x27;: 15, &#x27;legacyKeys&#x27;: &#91;&#91;1, &#x27;1 км (15+ лет)&#x27;&#93;&#93;, &#x27;sourceBinding&#x27;: {&#x27;source&#x27;: &#x27;new-race-308&#x27;, &#x27;url&#x27;: &#x27;https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&amp;EventCode=lipetsk2027&#x27;, &#x27;code&#x27;: &#x27;87b77008-3082-4b40-aac2-5e29748855e9&#x27;}} ([regulation-308](https://reg.russiarunning.com/file/52c28ac3-153b-464b-9bbd-295225f048f1/%D0%9B%D0%9F%20%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%202027.pdf/download)) · Положение 2027: 1 км для участников 15 лет и старше, 22 мая, старт 09:10. | 2026-12-24 | 308:course_addition:course-8 |
 | 2027-05-22 · ЗаБег.РФ · Липецк | Неоднозначная привязка дистанции · 500м - Детский забег (6-8лет) | — | Требуется привязка: 500м - Детский забег (6-8лет), 2027-05-22; варианты календаря: №2, №6 ([russiarunning-commerce-308](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=lipetsk2027)) · Код 567f030e-2e18-415e-bb3a-579331312ca7; кандидаты: 2, 6 | 2027-01-01 | 308:course_binding:567f030e-2e18-415e-bb3a-579331312ca7 |
@@ -2398,6 +2399,7 @@
 | 2027-08-14 · Домашний ультра трейл | Даты забега | — | 2027-08-14 ([marathonec](https://sportsauce.ru/starts/domashnij-ultra-trejl-2027#new_tab)) · Бердск · 6.7 км | 2027-01-01 | discovery:085815f2157dbb109364 |
 | 2027-08-14 · Кросс «Летний вальс» | Даты забега | — | 2027-08-14 ([probeg-index](https://probeg.org/event/106409/)) · Серпухов · Московская · 29600 м, 20 км, 12200 м · Зимний вальс. Чаепитие в Коломне | 2027-01-01 | discovery:4187df0056f94db6ee93 |
 | 2027-08-14 · Кросс «Летний вальс» | Даты забега | — | 2027-08-14 ([getrun-index](https://get.run/races/europe/russia/moskovskaya/serpukhov/kross-letniy-vals/)) · Серпухов · 12,2 км, 20 км, 29,6 км | 2027-01-01 | discovery:e8c0629d10b2133a8f84 |
+| 2027-08-14 · Полуночник | Изменения дистанций и вариантов · inventory:new-race-166:s5:6c414548b1f4 | Без изменений | Без изменений ([new-race-166](https://racetime.online/orenburg/night2027)) · Изменения состава и вариантов площадки | 2027-01-01 | 166:course_changes:inventory new race 166 s5 6c414548b1f4 |
 | 2027-08-14 · Полуночник | Статус регистрации | unknown | open ([new-race-166](https://racetime.online/orenburg/night2027)) · Явный статус площадки | 2027-01-01 | 166:registration:event |
 | 2027-08-14 · Полуночник Оренбург | Даты забега | — | 2027-08-14 ([getrun-index](https://get.run/races/europe/russia/orenburgskaya/orenburg/polunochnik/)) · Оренбург · 1 км (дет.), 5 км, 10 км · Полуночник | 2027-01-01 | discovery:95521b6b208458d93758 |
 | 2027-08-14 · Рыбинский полумарафон «Великий хлебный путь» | Взнос, ₽ · 10 км | — | 2400 ([russiarunning-commerce-49](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BZK_Rybinsk_27)) · Публичная цена физлица RussiaRunning; UUID билета проверен свежим описанием события | 2026-12-11 | 49:price_rub:10 |

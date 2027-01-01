@@ -1682,10 +1682,10 @@
     },
     "2027-01-01": {
       "day": "2027-01-01",
-      "checked_at": "2027-01-01T11:03:00.192091+00:00",
+      "checked_at": "2027-01-01T15:59:55.544427+00:00",
       "pending": 8,
       "ready": 0,
-      "executor": 8,
+      "executor": 4,
       "documents": 0,
       "older_than_14": 1,
       "unknown_age": 0,
@@ -1693,12 +1693,12 @@
       "source_errors": 78,
       "sources": {
         "toplist-134": 1,
-        "official-292": 3,
-        "getrun-index": 1,
-        "marathonec": 1,
-        "toplist-115": 1,
         "russiarunning-commerce-357": 1,
-        "new-race-166": 1
+        "new-race-166": 1,
+        "getrun-index": 1,
+        "official-292": 3,
+        "toplist-115": 1,
+        "marathonec": 1
       },
       "source_labels": {
         "toplist-134": "Золотая верста",
