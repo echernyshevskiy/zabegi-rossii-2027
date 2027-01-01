@@ -32082,7 +32082,8 @@
           "source": "new-race-358",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BegovyegonkiSochiAbkhaziya",
           "code": "1"
-        }
+        },
+        "price": 3000
       }
     ],
     "state": "open",
@@ -32110,6 +32111,16 @@
       "on": "2027-01-02",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BegovyegonkiSochiAbkhaziya"
+    },
+    "deadline": "2027-01-10",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BegovyegonkiSochiAbkhaziya",
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BegovyegonkiSochiAbkhaziya"
+      }
     }
   },
   "Ночной забег в Планете": {
@@ -32149,7 +32160,8 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegvPlanete",
           "code": "bd50d7a8-e1f5-411a-8ff3-0d18449ff3ad"
         },
-        "label": "Взрослый забег 3250 м"
+        "label": "Взрослый забег 3250 м",
+        "price": 2100
       },
       {
         "km": 3.25,
@@ -32217,6 +32229,32 @@
       "on": "2027-01-02",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegvPlanete"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegvPlanete"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegvPlanete"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegvPlanete"
+      },
+      "missing:4": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 4,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegvPlanete"
+      }
     }
   },
   "Мама, Я Бегу! (Марьинская Стрела)": {
@@ -32238,7 +32276,8 @@
           "code": "5408a8c6-a33d-40eb-9d09-a70dc5d97cfb"
         },
         "label": "5 км",
-        "minAge": 10
+        "minAge": 10,
+        "price": 2300
       },
       {
         "km": 7,
@@ -32257,7 +32296,8 @@
           "code": "c122b565-7d30-4def-9599-7e470d6d6d35"
         },
         "label": "7 км",
-        "minAge": 12
+        "minAge": 12,
+        "price": 2300
       }
     ],
     "state": "open",
@@ -32287,6 +32327,273 @@
       "on": "2027-01-02",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguMarinskayaStrela2027"
+    },
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguMarinskayaStrela2027"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguMarinskayaStrela2027"
+      }
+    }
+  },
+  "3 этап Беговые гонки Сочи/Абхазия": {
+    "slots": [
+      {
+        "km": 14,
+        "name": "3 этап Ахун",
+        "date": "2027-02-14",
+        "time": "10:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            14,
+            "3 этап Ахун"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-361",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=3etapBegovyegonkiSochiAbkhaziya",
+          "code": "3"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/3etapBegovyegonkiSochiAbkhaziya",
+    "addedOn": "2027-01-02",
+    "newUntil": "2027-01-16",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "3etapBegovyegonkiSochiAbkhaziya",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=3etapBegovyegonkiSochiAbkhaziya",
+        "name": "Беговые гонки Сочи/Абхазия: Ахун",
+        "place": "Сочи",
+        "direct": true,
+        "date": "2027-02-14"
+      },
+      "card_digest": "03a011410896c1b6cebeebaddcb44bdff3447a6fd274e9b00eb0fcc88daa06da",
+      "rules_digest": "262d789743efea763d9ad2366148130bab8f9d9a9b6e11d633ad88c03f1ea316",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/5b0df567-9a45-4032-9736-b0ff35f213e8/polozhenie_ChampionsRace_2027.docx/download",
+    "registrationCheck": {
+      "on": "2027-01-02",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=3etapBegovyegonkiSochiAbkhaziya"
+    }
+  },
+  "5 этап Беговые гонки Сочи/Абхазия": {
+    "slots": [
+      {
+        "km": 15,
+        "name": "5 этап Пикет",
+        "date": "2027-03-14",
+        "time": "10:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            15,
+            "5 этап Пикет"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-362",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=5etapBegovyegonkiSochiAbkhaziya",
+          "code": "5"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/5etapBegovyegonkiSochiAbkhaziya",
+    "addedOn": "2027-01-02",
+    "newUntil": "2027-01-16",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "5etapBegovyegonkiSochiAbkhaziya",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=5etapBegovyegonkiSochiAbkhaziya",
+        "name": "Беговые гонки: Пикет",
+        "place": "Сочи",
+        "direct": true,
+        "date": "2027-03-14"
+      },
+      "card_digest": "826e8c06d0b4cc0a26e000b8300b9b15ce82483f136e827875779480532963e5",
+      "rules_digest": "262d789743efea763d9ad2366148130bab8f9d9a9b6e11d633ad88c03f1ea316",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/1d45a8a1-04a8-4906-9814-8b8216e6b37e/polozhenie_ChampionsRace_2027.docx/download",
+    "registrationCheck": {
+      "on": "2027-01-02",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=5etapBegovyegonkiSochiAbkhaziya"
+    }
+  },
+  "Мульти серия — Дисней — Тимон и Пумба": {
+    "slots": [
+      {
+        "km": 1,
+        "name": "1 км (с 10 лет, также и взрослые)",
+        "date": "2027-03-21",
+        "id": 1,
+        "legacyKeys": [
+          [
+            1,
+            "1 км (с 10 лет, также и взрослые)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-363",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MULTISERIYaDISNEYTIMONIPUMBA",
+          "code": "1"
+        },
+        "label": "1 км (также и взрослые)",
+        "minAge": 10
+      },
+      {
+        "km": 2,
+        "name": "2 км (с 10 лет, также и взрослые)",
+        "date": "2027-03-21",
+        "id": 2,
+        "legacyKeys": [
+          [
+            2,
+            "2 км (с 10 лет, также и взрослые)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-363",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MULTISERIYaDISNEYTIMONIPUMBA",
+          "code": "2"
+        },
+        "label": "2 км (также и взрослые)",
+        "minAge": 10
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/MULTISERIYaDISNEYTIMONIPUMBA",
+    "addedOn": "2027-01-02",
+    "newUntil": "2027-01-16",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "MULTISERIYaDISNEYTIMONIPUMBA",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MULTISERIYaDISNEYTIMONIPUMBA",
+        "name": "Мульти серия Дисней. 9 забег",
+        "place": "Москва",
+        "direct": true,
+        "date": "2027-03-21"
+      },
+      "card_digest": "af4c1312d9fc8d61ef5261e3d8a20e57609d91540279257b18ba1ac11983fb77",
+      "rules_digest": "262d789743efea763d9ad2366148130bab8f9d9a9b6e11d633ad88c03f1ea316",
+      "owner": false,
+      "identity_version": 2,
+      "platform_time_dropped": true
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/d4c53317-ca43-4cb3-9e4b-f3c849703468/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_29%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%9C%D0%A3%D0%9B%D0%AC%D0%A2%D0%98%20%D0%A1%D0%95%D0%A0%D0%98%D0%AF_21%20%D0%BC%D0%B0%D1%80%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80.doc/download",
+    "registrationCheck": {
+      "on": "2027-01-02",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MULTISERIYaDISNEYTIMONIPUMBA"
+    }
+  },
+  "SUPER ЗАБЕГ — МУЗЫКАЛЬНАЯ СЕРИЯ": {
+    "slots": [
+      {
+        "km": 10,
+        "name": "10 км (с 16 лет)",
+        "date": "2027-03-21",
+        "id": 1,
+        "legacyKeys": [
+          [
+            10,
+            "10 км (с 16 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-364",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SUPERMUZYKALNAYaSERIYa2026",
+          "code": "10km"
+        },
+        "label": "10 км",
+        "minAge": 16
+      },
+      {
+        "km": 21.1,
+        "name": "Полумарафон (с 18 лет)",
+        "date": "2027-03-21",
+        "id": 2,
+        "legacyKeys": [
+          [
+            21.1,
+            "Полумарафон (с 18 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-364",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SUPERMUZYKALNAYaSERIYa2026",
+          "code": "21"
+        },
+        "label": "Полумарафон · 21,1 км",
+        "minAge": 18
+      },
+      {
+        "km": 5,
+        "name": "5 км (с 12 лет)",
+        "date": "2027-03-21",
+        "id": 3,
+        "legacyKeys": [
+          [
+            5,
+            "5 км (с 12 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-364",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SUPERMUZYKALNAYaSERIYa2026",
+          "code": "5"
+        },
+        "label": "5 км",
+        "minAge": 12
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/SUPERMUZYKALNAYaSERIYa2026",
+    "addedOn": "2027-01-02",
+    "newUntil": "2027-01-16",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "SUPERMUZYKALNAYaSERIYa2026",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SUPERMUZYKALNAYaSERIYa2026",
+        "name": "Super Забег",
+        "place": "Москва",
+        "direct": true,
+        "date": "2027-03-21"
+      },
+      "card_digest": "8ca5f7df9a51b4bc31d61cb020b7243c9b56d48f6e4372da654d8e7217083bb0",
+      "rules_digest": "262d789743efea763d9ad2366148130bab8f9d9a9b6e11d633ad88c03f1ea316",
+      "owner": false,
+      "identity_version": 2,
+      "platform_time_dropped": true
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/6c16b2f0-5ee8-461f-8b67-656588fa586f/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_145%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_21%20%D0%BC%D0%B0%D1%80%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%A1%D0%A3%D0%9F%D0%95%D0%A0%20%D0%9C%D0%A3%D0%97%D0%AB%D0%9A%D0%90%D0%9B%D0%AC%D0%9D%D0%90%D0%AF%20%D0%A1%D0%95%D0%A0%D0%98%D0%AF.doc/download",
+    "registrationCheck": {
+      "on": "2027-01-02",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SUPERMUZYKALNAYaSERIYa2026"
     }
   }
 }
