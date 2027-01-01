@@ -73,8 +73,13 @@ def retirements(rid,old,new,old_slots,new_slots):
 
 
 def confirm_retirement(report,race,change):
-    """Свежее чтение площадки: снятого кода нет, код замены есть."""
+    """Свежее чтение площадки: снятого кода нет, код замены есть.
+
+    Формат вне проекта (scope_policy.not_our_distance) снимается без замены, даже пока площадка его показывает."""
+    from pilot.scope_policy import not_our_distance
     binding=change['old']['sourceBinding']
+    if change['new'].get('replacedBy') is None and not_our_distance(change['old'].get('name')):
+        return dict(url=binding['url'],gone=binding['code'],outside_scope=True)
     codes=None
     for result in report.get('sources',[]):
         if result.get('source')!=binding.get('source') or result.get('url')!=binding['url'] or 'error' in result:continue

@@ -227,6 +227,7 @@ def normalize(report,races,registry,documents=None,*,include_confirmed=False):
     # Inventory uses stable codes, never changed lengths or ambiguous identity as a new course.
     from pilot.course_matching import validated
     from pilot.ascent import row_value
+    from pilot.scope_policy import not_our_distance
     next_ids={r['id']:max((s['id'] for s in [*r.get('slots',[]),*r.get('retiredSlots',[])]),default=0)+1 for r in races.values()}
     seen=set();inventory_races=set()
     for result,race,f in sorted(inventory,key=lambda x:(x[0]['checked_at'],x[0]['source']),reverse=True):
@@ -236,6 +237,7 @@ def normalize(report,races,registry,documents=None,*,include_confirmed=False):
         inventory_races.add(race['id'])
         for row in records:
             if row.get('catalog_id') is not None or row.get('mapping_changed') or row.get('exclude_from_catalogue') or row.get('audience') not in ('adult','kids') or row.get('km') is None:continue
+            if not_our_distance(row.get('name')):continue
             from pilot.course_identity import native_slot_id
             if native_slot_id(dict(race,_binding_source=result['source'],_binding_url=result['url']),row['code']) is not None:continue
             if any(s.get('sourceBinding',{}).get('url')==result['url'] and s.get('sourceBinding',{}).get('code') in {v['code'] for v in row['variants']} for s in race.get('slots',[])):continue
