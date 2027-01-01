@@ -360,12 +360,25 @@ class Limetime(unittest.TestCase):
 class Publication(unittest.TestCase):
     def test_unchanged_price_gets_new_expiry_and_pr_validator_checks_it(self):
         from pilot.validate_draft_prices import supports_price_dates
-        b=deepcopy(baseline(112));fields=parse_rr_fresh(data(112),b,event=event(112),companion=receipt(112),now=NOW)
-        current=next(f for f in prices(fields) if f.get('valid_through')=='2026-12-31')
-        slot=next(s for s in b['slots'] if s['id']==current['slot_id']);slot['price']=current['observed']
-        fields=parse_rr_fresh(data(112),b,event=event(112),companion=receipt(112),now=NOW)
-        self.assertTrue(any(f['field']=='price_until' and f['slot_id']==slot['id'] and f['observed']=='2026-12-31' for f in fields))
-        self.assertTrue(supports_price_dates(NAMES[112],B))
+
+        class FixedDatetime(datetime):
+            @classmethod
+            def now(cls, tz):
+                return NOW.astimezone(tz)
+
+        race = deepcopy(baseline(112))
+        parse_source = partial(parse_rr_fresh, data(112), event=event(112), companion=receipt(112), now=NOW)
+        # Price expiry uses the commercial module's Moscow clock.
+        with patch('pilot.commercial.datetime', FixedDatetime):
+            fields = parse_source(race)
+            current = next(f for f in prices(fields) if f.get('valid_through') == '2026-12-31')
+            slot = next(s for s in race['slots'] if s['id'] == current['slot_id'])
+            slot['price'] = current['observed']
+            fields = parse_source(race)
+
+        self.assertTrue(any(f['field'] == 'price_until' and f['slot_id'] == slot['id']
+                            and f['observed'] == '2026-12-31' for f in fields))
+        self.assertTrue(supports_price_dates(NAMES[112], B))
 
     def test_full_tariff_bundles_for_thirteen_courses_fit_the_per_race_guard(self):
         from pilot.autopilot import classify
