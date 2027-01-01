@@ -271,10 +271,12 @@ def main():
     args.out_dir.mkdir(parents=True,exist_ok=True)
     (args.out_dir/'executor-documents.md').write_text(render_executor(queue['executor_documents']),encoding='utf-8')
     before = json.loads(args.previous_freshness.read_text(encoding='utf-8')) if args.previous_freshness.exists() else {}
-    freshness = update_freshness(report, baselines, before, queue['document_revisions'])
+    from pilot.foreign_commerce import observations as commerce_observations
+    commerce = list(commerce_observations(report, baselines, addition_profiles()))
+    freshness = update_freshness(report, baselines, before, queue['document_revisions'], commerce=commerce)
     from pilot.tier_monitor import update as update_tier,render as render_tier
     tier_path=args.out_dir/'previous-tier-health.json'
-    tier=update_tier(report,baselines,json.loads(tier_path.read_text(encoding='utf-8')) if tier_path.exists() else {})
+    tier=update_tier(report,baselines,json.loads(tier_path.read_text(encoding='utf-8')) if tier_path.exists() else {},commerce=commerce)
     args.out_dir.mkdir(parents=True,exist_ok=True)
     (args.out_dir/'tier-health.json').write_text(json.dumps(tier,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     (args.out_dir/'tier-health.md').write_text(render_tier(tier),encoding='utf-8')

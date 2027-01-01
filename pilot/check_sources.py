@@ -1678,6 +1678,7 @@ def load_baselines():
                             'distances': catalog_distances(distances, slots),
                             'prices': {slot['km']: slot['price'] for slot in slots if 'price' in slot},
                             'region': region, 'utc_offset': detail.get('utcOffset'),
+                            **({'currency': detail['currency']} if region.startswith('W-') and 'currency' in detail else {}),
                             'registration_deadline': baseline_deadline(detail),
                             'state': detail.get('state'), 'cancelled': detail.get('cancelled',False), 'autopilotNotes': detail.get('autopilotNotes',{}), 'place': place, 'source_place': detail.get('newRaceSource',{}).get('route',{}).get('place'), 'registration_check': detail.get('registrationCheck'),
                             'regulation_url': detail.get('regulationUrl'),
@@ -1956,7 +1957,7 @@ def source_checks(source, result):
 def snapshot_signature():
     paths = ('work/races.txt', 'work/race_details.json', 'work/course_data.py',
              'pilot/source_registry.json', 'pilot/check_sources.py', 'pilot/official_pages.py', 'pilot/runc_pages.py', 'pilot/regplace.py', 'pilot/grom.py',
-             'pilot/race_additions.py','pilot/race_additions.json','pilot/price_steps.py','pilot/abroad_card.py','pilot/reviewed_additions.py','pilot/late_season_sources.py','pilot/calendar_discovery.py',
+             'pilot/race_additions.py','pilot/race_additions.json','pilot/price_steps.py','pilot/abroad_card.py','pilot/foreign_commerce.py','pilot/reviewed_additions.py','pilot/late_season_sources.py','pilot/calendar_discovery.py',
              'pilot/discovery_groups.py','pilot/review_queue.py','pilot/night_start.py',
              'pilot/discovery_primary.py','pilot/zabeg_series.py',
              'pilot/source_transport.py','pilot/ascent.py','pilot/programme_limit.py','pilot/registration_deadline.py','pilot/start_programme.py','pilot/course_identity.py','pilot/course_bindings.json','pilot/course_key_aliases.json','pilot/proposal_validation.py',

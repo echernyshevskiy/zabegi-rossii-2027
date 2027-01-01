@@ -51,6 +51,7 @@ def assessment(expected, facts, manual, today, kind=None, **identity):
 
 
 def units_for(field, race, facts, manual, today):
+    from pilot.foreign_commerce import price_evidence
     select = lambda kind: [f for f in facts if f['field'] == kind]
     if field in ('dates', 'registration'):
         kind, value = ('date_range', race['dates']) if field == 'dates' else ('registration', race.get('state'))
@@ -88,8 +89,7 @@ def units_for(field, race, facts, manual, today):
         km = slot['km']
         day = slot.get('date', race['dates'][0])
         if field == 'prices':
-            matching = [f for f in select('price_rub') if type(f.get('slot_id')) is int and f['slot_id']==slot['id']]
-            expected = comparable('price_rub', slot.get('price'))
+            expected, matching = price_evidence(race, slot, facts)
         elif field=='limits':
             expected=comparable('time_limit_min',slot.get('limit'))
             matching=[f for f in select('time_limit_min') if type(f.get('slot_id')) is int and f['slot_id']==slot['id']]
@@ -133,6 +133,9 @@ def build_coverage(state, baselines, report, queue, today, inventory=None):
             grouped[fact['race_id']].append(fact)
     latest = {r['source']: r for r in observations(report) if r['source'] in sources
               and r['url'] == sources[r['source']].url}
+    from pilot.foreign_commerce import configured as commerce_urls
+    from pilot.race_additions import profiles
+    reviewed = profiles()
     records = []
     for name, race in sorted(baselines.items(), key=lambda item: (item[1]['dates'][0], item[0])):
         active = [s for s in definitions if s.race == name]
@@ -140,8 +143,13 @@ def build_coverage(state, baselines, report, queue, today, inventory=None):
         manual = [f for f in grouped[race['id']] if f['source'] == 'manual']
         cells = {}
         for field in FIELDS:
-            configured = [s for s in active if field in capabilities(s, documents)]
+            urls = commerce_urls(reviewed.get(str(race['id']), {}), field)
+            configured = [s for s in active if field in capabilities(s, documents)
+                          or (s.url in urls and s.key.startswith(('announcement-', 'card-')))]
             evidence = [f for f in facts if f['source'] in {s.key for s in configured}]
+            if urls and field == 'prices':
+                # Legacy scheduled-price observations carry no currency.
+                evidence = [f for f in evidence if f['field'] != 'price_rub']
             issues = [e['id'] for e in queue.get('entries', {}).values()
                       if e['race_id'] == race['id'] and GROUP.get(e['field']) == field
                       and e['status'] in ('pending', 'approved')]
@@ -174,6 +182,12 @@ def build_coverage(state, baselines, report, queue, today, inventory=None):
                 continue
             units = units_for(field, race, evidence, manual, today)
             cells[field] = summarize(units, source_rows, issues, errors)
+            if field == 'prices':
+                included = [f['slot_id'] for f in facts if f['field'] == 'package_included'
+                            and f.get('last_confirmed') and
+                            0 <= (today - local_day(f['last_confirmed']['at'])).days <= STALE_AFTER_DAYS]
+                if included:
+                    cells[field]['included_ids'] = sorted(included)
             if field == 'distances':
                 snapshots=[entry for key,entry in (inventory or {}).get('sources',{}).items()
                            if entry['race_id']==race['id'] and key in sources and sources[key].url==entry['url']]
@@ -209,6 +223,8 @@ def build_coverage(state, baselines, report, queue, today, inventory=None):
 
 def cell_text(cell):
     parts = [LABELS[cell['status']]]
+    if cell.get('included_ids'):
+        parts.append('Взнос включён в пакет для ID ' + ', '.join(map(str, cell['included_ids'])))
     if cell.get('last_read'):
         parts.append('чтение ' + cell['last_read'])
     elif cell['oldest_confirmation']:

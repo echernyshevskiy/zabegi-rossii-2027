@@ -156,10 +156,15 @@ def manual_facts(baselines):
         }
 
 
-def update_freshness(report, baselines, previous, revisions):
+def update_freshness(report, baselines, previous, revisions, *, commerce=None):
     if previous and (previous.get('version') != 1 or not isinstance(previous.get('fields'), dict)
                      or not isinstance(previous.get('history'), list)):
         raise ValueError('Unsupported field freshness state')
+    from pilot import foreign_commerce
+    if commerce is None:
+        from pilot.race_additions import profiles
+        commerce = list(foreign_commerce.observations(report, baselines, profiles()))
+    active_proofs = {item['binding'] for item in commerce}
     entries = dict(previous.get('fields', {}))
     from pilot.course_identity import canonical_key,key_aliases
     migrated={}
@@ -174,7 +179,8 @@ def update_freshness(report, baselines, previous, revisions):
     history = list(previous.get('history', ()))
     documents = {int(key) for key, document in reviewed_regulations().items() if revisions.get(key) == document['sha256']}
     findings = defaultdict(list)
-    for fact in chain(manual_facts(baselines), report_facts(report, baselines, documents)):
+    for fact in chain(manual_facts(baselines), report_facts(report, baselines, documents),
+                      foreign_commerce.ledger(commerce)):
         key = fingerprint([fact['target'], fact['source'], fact['url']])
         findings[key].append(fact)
     for key, observations in findings.items():
@@ -189,10 +195,14 @@ def update_freshness(report, baselines, previous, revisions):
             if before['value'] != seen['value']:
                 history.append({k: fact[k] for k in ('target', 'race_id', 'field', 'subject', 'source', 'url')}
                                | {'before': before['value'], 'after': seen['value'], 'at': seen['at']})
-            fact['last_confirmed'] = fact['last_confirmed'] or old['last_confirmed']
+            if 'commerce_proof' not in fact:
+                fact['last_confirmed'] = fact['last_confirmed'] or old['last_confirmed']
         entries[key] = fact
     from pilot.autopilot import source_rank
     from pilot.check_sources import SOURCE_REGISTRY
+    # Retain the transition in history, but never use yesterday's tariff as current evidence.
+    entries = {k: f for k, f in entries.items()
+               if 'commerce_proof' not in f or f['commerce_proof'] in active_proofs}
     for fact in entries.values():
         if fact['source']=='manual':continue
         trust=source_rank(fact['source'],fact['url'],SOURCE_REGISTRY)
@@ -259,13 +269,15 @@ def race_cells(race, facts, today):
     by_kind = defaultdict(list)
     for fact in facts:
         by_kind[fact['field']].append(fact)
+    from pilot.foreign_commerce import price_evidence
     starts=[];prices=[]
     for slot in race['slots']:
         sid=slot['id'];day=slot.get('date',race['dates'][0])
         if slot.get('time'):
             starts.append(confirmations([f for f in by_kind['slot_start'] if f.get('slot_id')==sid],f"{day} {slot['time']}",'slot_start'))
         if 'price' in slot:
-            prices.append(confirmations([f for f in by_kind['price_rub'] if f.get('slot_id')==sid],slot['price']))
+            expected, rows = price_evidence(race, slot, facts)
+            prices.append(confirmations(rows, expected))
     full_list = confirmations(by_kind['distances_km'], race.get('distances') or None)
     distances = [full_list]
     if full_list == (None, False) and by_kind['km'] and race.get('distances'):

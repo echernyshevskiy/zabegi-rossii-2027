@@ -39,7 +39,11 @@ def checker(profile, url, now=None):
     """Функция «байты страницы -> что на ней не найдено» для источника этого адреса."""
     date = profile.get('date_fragment') if url == profile['url'] else None
     required = {f: v for f, v in price_steps.required_fragments(profile, url, now).items() if f != date}
-    if not required:
+    checks = []
+    if profile.get('commerce'):
+        from pilot.foreign_commerce import page_checks
+        checks = page_checks(profile, url, now)
+    if not required and not checks:
         return None
 
     def check(data):
@@ -48,13 +52,18 @@ def checker(profile, url, now=None):
         missing = [f for f, variants in required.items() if not any(v in text for v in variants)]
         # Ни одной сверенной строки: сайт отдал другую страницу, а не поправил одну фразу.
         foreign = len(missing) == len(required) > 1 and not (date and date in text)
-        return dict(missing=missing, foreign=foreign)
+        result = dict(missing=missing, foreign=foreign)
+        if checks:
+            from pilot.foreign_commerce import matched
+            result['commerce'] = matched(checks, text)
+        return result
     return check
 
 
 def merge_reads(first, second):
     """Повторное чтение в том же прогоне: пропавшим считается то, чего нет в обоих."""
-    return dict(missing=[f for f in first['missing'] if f in second['missing']],
+    # Only the initial response is tied to the date and digest in the report.
+    return dict(first, missing=[f for f in first['missing'] if f in second['missing']],
                 foreign=first['foreign'] and second['foreign'])
 
 
