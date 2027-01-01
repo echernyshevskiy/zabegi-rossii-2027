@@ -2,6 +2,7 @@ import json
 import tempfile
 import unittest
 from copy import deepcopy
+from datetime import datetime, timezone
 from http.client import IncompleteRead
 from pathlib import Path
 from unittest.mock import MagicMock, Mock, patch
@@ -18,6 +19,7 @@ from pilot.catalogue_snapshot import load_baselines  # снимок катало
 GRUT_PAGE = '<div id="about"><div class="story-text"><div class="story-left"><h2>{date}</h2></div>' \
             '<p>Golden Ring Ultra-Trail 100</p></div></div><article id="reg">' \
             '<div class="reg">Информация о трансфере</div><div class="reg">{registration}</div></article>'
+BEFORE_SEASON = datetime(2026, 12, 31, 12, tzinfo=timezone.utc)
 
 
 class SourceChecks(unittest.TestCase):
@@ -208,7 +210,7 @@ class SourceChecks(unittest.TestCase):
         ]
         with (patch('pilot.check_sources.configured_sources', return_value=sources),
               patch('pilot.check_sources.fetch', return_value=json.dumps({'values': rows}).encode()) as network):
-            report = run()
+            report = run(now=BEFORE_SEASON)
         network.assert_called_once()
         self.assertEqual(report['coverage']['monitored_races'], 2)
         self.assertEqual({source['status'] for source in report['sources']}, {'observed'})
@@ -278,13 +280,13 @@ class SourceChecks(unittest.TestCase):
 
         with (patch('pilot.check_sources.configured_sources', return_value=sources),
               patch('pilot.check_sources.check_group', side_effect=checked) as network):
-            first = run(trigger='scheduled')
+            first = run(trigger='scheduled', now=BEFORE_SEASON)
             self.assertEqual(first['status'], 'partial')
             self.assertEqual(first['attempted_sources'], [source.key for source in sources])
             self.assertEqual(first['reused_sources'], [])
             self.assertIsNone(first['recovery'])
             statuses['myrace'] = 'observed'
-            second = run(previous=first, trigger='scheduled')
+            second = run(previous=first, trigger='scheduled', now=BEFORE_SEASON)
         self.assertEqual(second['status'], 'complete')
         self.assertEqual(second['attempted_sources'], first['attempted_sources'])
         self.assertEqual(second['reused_sources'], [])
@@ -297,8 +299,8 @@ class SourceChecks(unittest.TestCase):
         with patch('pilot.check_sources.configured_sources', return_value=(source,)):
             with patch('pilot.check_sources.fetch', side_effect=[TimeoutError('slow'), html,
                                                                  TimeoutError('slow again'), html]) as network:
-                first = run(trigger='scheduled')
-                second = run(previous=first, trigger='scheduled')
+                first = run(trigger='scheduled', now=BEFORE_SEASON)
+                second = run(previous=first, trigger='scheduled', now=BEFORE_SEASON)
         self.assertEqual(network.call_count, 4)
         self.assertEqual(first['sources'][0]['evidence_url'], source.fallback.url)
         self.assertEqual(second['sources'][0]['evidence_url'], source.fallback.url)

@@ -2108,13 +2108,21 @@ def invalidate_superseded_documents(results, baselines, sources):
             result['status'] = 'partial'
 
 
-def run(fixture_dir=None, *, previous=None, trigger='manual'):
+def run(fixture_dir=None, *, previous=None, trigger='manual', now=None):
     baselines = load_baselines()
+    from pilot.registration_deadline import site_offset
     from pilot.tier_monitor import prioritize, fetch_team_priority
+    scan_time = now or datetime.now(timezone.utc)
+    # Keep the full catalogue for matching discovery results and identifying
+    # future reschedules. Only event-specific polling stops at local midnight.
+    archived = {name for name, race in baselines.items()
+                if (fixture_dir is None or now is not None) and race['dates'][-1] <
+                (scan_time.astimezone(timezone.utc) + site_offset(race)).date().isoformat()}
     if fixture_dir is None:
         print('Приоритет отметок команды:', fetch_team_priority())
     sources = prioritize(configured_sources(baselines),baselines)
-    day = datetime.now(MOSCOW).date().isoformat()
+    sources = [source for source in sources if source.race not in archived]
+    day = scan_time.astimezone(MOSCOW).date().isoformat()
     snapshot = snapshot_signature()
     input_kind = 'fixtures' if fixture_dir else 'live'
     morning = None  # Full checks never reuse a report from another run.
@@ -2142,11 +2150,20 @@ def run(fixture_dir=None, *, previous=None, trigger='manual'):
             results.append(dict(saved, reused=True, evening_error=current['error'], evening_checked_at=current['checked_at']))
         else:
             results.append(current)
+    if archived or fixture_dir is None:
+        # Discovery can still report a move into the future. Suppress leads
+        # for earlier dates once they are over even in UTC−12.
+        earliest_day = (scan_time.astimezone(timezone.utc) - timedelta(hours=12)).date().isoformat()
+        for result in results:
+            if result['race'] is None and 'fields' in result:
+                result['fields'] = [field for field in result['fields'] if field['field'] != 'race_lead'
+                                    or field['observed']['date'] >= earliest_day]
     invalidate_superseded_documents(results, baselines, sources)
     decisions = Counter(field['decision'] for result in results for field in result.get('fields', ())
                         if field['field']!='regulation_links')
     coverage = {
         'catalog_races': len(baselines),
+        'archived_races': len(archived),
         'monitored_races': len({source.race for source in sources if source.race}),
         'source_status': dict(Counter(result['status'] for result in results)),
         'check_status': dict(Counter(status for result in results for status in result['checks'].values())),
@@ -2166,6 +2183,7 @@ def run(fixture_dir=None, *, previous=None, trigger='manual'):
     return {'mode': 'compare_only', 'input': input_kind, 'sources': results, 'failed': failed, 'status': status,
             'workflow_event': os.environ.get('GITHUB_EVENT_NAME', 'local'),
             'trigger': trigger, 'day': day, 'snapshot': snapshot, 'recovery': recovery,
+            'archived_race_ids': sorted(baselines[name]['id'] for name in archived),
             'attempted_sources': [source.key for source in selected],
             'reused_sources': [item['source'] for item in results if item.get('reused')],
             'decisions': dict(decisions), 'coverage': coverage}

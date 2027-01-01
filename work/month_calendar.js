@@ -122,11 +122,11 @@ function drawMonthGrid(list) {
   const table=get('month-view-days');
   const heading=months[calendarMonth-1]+' '+calendarYear;
   if (get('month-view-heading').textContent!==heading) get('month-view-heading').textContent=heading;
-  get('month-prev').disabled=calendarMonth===1;
-  get('month-next').disabled=calendarMonth===12;
+  get('month-prev').disabled=!adjacentCatalogMonth(-1);
+  get('month-next').disabled=!adjacentCatalogMonth(1);
   const empty=get('month-view-empty');
   empty.hidden=Boolean(list.length);
-  empty.textContent=Typography.text((!races.some(race=>inMonth(race,calendarMonth))&&'Старты в этом месяце ещё собираем.')||
+  empty.textContent=Typography.text((!pastPeriod&&!catalogRaces.some(race=>inMonth(race,calendarMonth))&&'Старты в этом месяце ещё собираем.')||
     (!matchingWithoutMonth.length&&filterEmptyMessage())||
     'В этом месяце нет забегов по выбранным фильтрам.');
   get('month-view-hint').hidden=!list.length||Boolean(agendaDay);
@@ -164,18 +164,19 @@ function drawCatalog() {
     drawMonthGrid(scope);
     otherMonths=drawMonthMatches(scope);
   }
-  drawFilterResults(visible.length,otherMonths);
+  drawFilterResults(visible.length,otherMonths,catalogRaces.length);
   const agendaOpen=monthly&&Boolean(agendaDay);
   get('month-agenda').hidden=!agendaOpen;
   if (agendaOpen) get('month-agenda-heading').textContent=dayLabel(agendaDay);
   get('catalog-rows').hidden=monthly&&!agendaOpen;
   get('result-count').textContent=Typography.text(agendaOpen?dayLabel(agendaDay)+' · '+raceCount(rows.length):
     monthly?raceCount(scope.length)+' '+monthLocations[calendarMonth-1]:
-    'Показано '+scope.length+' из '+races.length);
+    'Показано '+scope.length+' из '+catalogRaces.length);
   const content=catalogMode==='map'?[]:rows.map(raceRow);
   // The shared empty state and recovery actions live above all three views.
   get('races').replaceChildren(...content);
   get('catalog-loading').hidden=true;
+  updateArchiveFeedback();
 }
 function showMonthRace(id,day) {
   const race=visible.find(candidate=>candidate.id===id);
@@ -197,9 +198,17 @@ function selectCalendarMonth(next) {
   controls.month.value=String(next);
   refresh();
 }
-function stepCalendarMonth(delta) {
+function adjacentCatalogMonth(delta) {
+  if (pastPeriod) {
+    const months=activeArchiveMonths();
+    return months[months.indexOf(calendarMonth)-delta];
+  }
   const next=calendarMonth+delta;
-  if (next<1||next>12) return;
+  return next>=1&&next<=12?next:0;
+}
+function stepCalendarMonth(delta) {
+  const next=adjacentCatalogMonth(delta);
+  if (!next) return;
   const previousFocus=document.activeElement;
   selectCalendarMonth(next);
   if (previousFocus.disabled) get(delta<0?'month-next':'month-prev').focus({preventScroll:true});

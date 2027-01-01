@@ -31,7 +31,7 @@ function harness() {
     const races=[{}];
     const organizerLabels=new Map([['brand','Brand']]);
     const raceCount=n=>n+' забегов';
-    const filterEmptyMessage=()=>'';
+    const filterEmptyMessage=()=>'',pastPeriod=false;
     function refresh() {
       drawFilterChips();
       drawFilterResults(controls.query.value||controls.organizer?.value||quickFilters.size||pointFilter?0:1,false);

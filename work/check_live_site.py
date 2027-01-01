@@ -5,7 +5,7 @@
 - все файлы оформления, кода и данных, на которые ссылаются страницы, открываются, включая
   контуры стран мира, которые код карты подключает при отдалении, и файл подробностей карточек;
 - в опубликованных файлах нет имён частных лиц (организаторов-физлиц);
-- в настоящем браузере список стартов отрисовывается целиком.
+- в настоящем браузере отрисовывается список предстоящих и текущих стартов.
 
 Запуск: python work/check_live_site.py https://…/ --index-sha … --races 196
 Без хеша проверяется текущее содержимое сайта (удобно вручную).
@@ -23,6 +23,7 @@ import tempfile
 import time
 import urllib.request
 from pathlib import Path
+from datetime import datetime, timezone
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'work'))
@@ -32,6 +33,7 @@ DATA_FILES = ('races.json', 'organizer-statistics.json', 'proposal-publications.
 WORLD_FILE = re.compile(rb'assets/world\.[0-9a-f]+\.js')
 MAP_FILE = re.compile(rb'assets/map\.[0-9a-f]+\.js')
 DETAILS_FILE = re.compile(rb'assets/details\.[0-9a-f]+\.js')
+ARCHIVE_FILE = re.compile(rb'assets/archive-\d{2}\.[0-9a-f]+\.json')
 RACE_ITEM = re.compile(r'<(?:article|li|div)\b[^>]*\bclass="race(?:\s[^"]*)?"')
 
 
@@ -121,7 +123,28 @@ def rendered_races(url, attempts=3, timeout=90):
     else:
         return 0, f'браузер завис {attempts} раза подряд'
     start = dom.find('id="races"')
-    return (len(RACE_ITEM.findall(dom[start:])) if start >= 0 else 0), ''
+    count = len(RACE_ITEM.findall(dom[start:])) if start >= 0 else 0
+    if not count and not re.search(r'<div id="catalog-content" class="catalog-content">', dom):
+        return 0, 'список не открылся'
+    return count, ''
+
+
+def partition(code, files, all_ids, now):
+    """Validate that the two periods cover the same IDs as the API catalogue."""
+    source = re.search(rb'const races=(\[.*?\]);\r?\n', code)
+    manifest = re.search(rb'const archiveManifest=(\{.*?\});\r?\n', code)
+    if not manifest:
+        return None
+    active = json.loads(source[1]) if source else []
+    archived = {race['id'] for ref in json.loads(manifest[1])['months'].values()
+                for race in json.loads(files[ref])}
+    ids = {race['id'] for race in active}
+    if ids & archived or ids | archived != all_ids:
+        raise ValueError('наборы ID календаря и архива расходятся с races.json')
+    offsets = dict((key.decode(), offset.decode())
+                   for key, offset in re.findall(rb"(\w+):'([+-]\d{2}:\d{2})'", code))
+    return sum(datetime.fromisoformat(race['end']+'T23:59:59.999'+(
+        race.get('detail', {}).get('utcOffset') or offsets.get(race['region'], '+03:00'))) >= now for race in active)
 
 
 def check(base, *, index_sha=None, races=None, wait=600, render=True):
@@ -144,6 +167,7 @@ def check(base, *, index_sha=None, races=None, wait=600, render=True):
                 break
             time.sleep(20)
     files = {}
+    code = b''
     for page, body in bodies.items():
         html = body.decode('utf-8', 'replace')
         refs = sorted(set(re.findall(r'(?:src|href)="(assets/[^"#?]+)"', html)))
@@ -187,11 +211,22 @@ def check(base, *, index_sha=None, races=None, wait=600, render=True):
             if status != 200 or not content.startswith(b'zabegiDetails({') or not content.endswith(b'});\n'):
                 problems.append(f'{base + page + ref}: ответ {status}, подробности карточек не открылись или повреждены')
             files[page + ref] = content
+        for ref in sorted({match.decode() for match in ARCHIVE_FILE.findall(code)}):
+            status, content = fetch(base + page + ref)
+            files[page + ref] = content
+            try:
+                if status != 200 or not isinstance(json.loads(content), list):
+                    raise ValueError()
+            except ValueError:
+                problems.append(f'{base + page + ref}: ответ {status}, архив забегов не открылся или повреждён')
         files[page or 'index.html'] = body
     live_races = None
+    all_ids = set()
     if content := files.get('races.json'):
         try:
-            live_races = len(json.loads(content)['races'])
+            catalogue = json.loads(content)['races']
+            live_races = len(catalogue)
+            all_ids = {race['id'] for race in catalogue}
         except (ValueError, KeyError, TypeError):
             pass
     if races is not None and live_races != races:
@@ -200,11 +235,16 @@ def check(base, *, index_sha=None, races=None, wait=600, render=True):
                     for name, content in files.items() if surname.encode() in content})
     problems += [f'Имя частного лица на сайте: {leak}' for leak in leaks]
     expected_cards = races if races is not None else live_races
+    try:
+        if (current := partition(code, files, all_ids, datetime.now(timezone.utc))) is not None:
+            expected_cards = current
+    except (KeyError, TypeError, ValueError) as error:
+        problems.append(f'{base}: не удалось проверить разделение календаря и архива ({error})')
     for page in bodies if render else ():
         count, why = rendered_races(base + page)
         if count is None:
             notes.append(f'{base + page}: отрисовка не проверена — {why}')
-        elif not count or (expected_cards and count != expected_cards):
+        elif why or (expected_cards is not None and count != expected_cards):
             problems.append(f'{base + page}: в браузере показано стартов {count}, ожидалось {expected_cards}' + (f' ({why})' if why else ''))
         else:
             notes.append(f'{base + page}: в браузере показано стартов {count}')

@@ -11,11 +11,12 @@ function fixture(){
  const get=id=>{if(!elements.has(id))elements.set(id,{hidden:false,dataset:{},textContent:'',setAttribute(){},replaceChildren(...rows){this.rows=rows;}});return elements.get(id);};
  const context=vm.createContext({get,calls,Typography,
   drawMonths(){calls.push('months');},drawMap(){assert.equal(get('catalog-map').hidden,false);calls.push('map');},
-  drawMonthGrid(){calls.push('grid');},drawMonthMatches(){return false;},drawFilterResults(){},
+  drawMonthGrid(){calls.push('grid');},drawMonthMatches(){return false;},drawFilterResults(){},updateArchiveFeedback(){},
   raceRow:race=>{calls.push('row:'+race.id);return race;},dayLabel:d=>d,raceCount:n=>String(n),
   monthOf:d=>Number(d.slice(5,7)),inMonth:()=>true,racesOnDay:(list,day)=>list.filter(r=>r.start===day)});
  vm.runInContext(`let catalogMode='list',calendarMonth=1,agendaDay='';
  const races=[{id:1,start:'2027-01-01'},{id:2,start:'2027-01-02'}];
+ const catalogRaces=races,pastPeriod=false;
  let visible=races,matchingWithoutMonth=races;const controls={month:{value:''}},monthLocations=['в январе'];
 `+
   source.slice(source.indexOf('function drawCatalog()'),source.indexOf('function showMonthRace(')),context);
