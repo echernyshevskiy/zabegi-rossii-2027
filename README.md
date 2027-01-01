@@ -1,17 +1,10 @@
 # Очередь проверки календаря
 
-Требуют решения — **2**. Готово принять — **0**. Проверить документ — **0**. Расхождение источников — **2**.
+Требуют решения — **0**. Готово принять — **0**. Проверить документ — **0**. Расхождение источников — **0**.
 
-В ежедневной очереди — **2**. Ещё **0** документов находятся в [еженедельной сводке](weekly-review.md).
+В ежедневной очереди — **0**. Ещё **0** документов находятся в [еженедельной сводке](weekly-review.md).
 
 Внутри групп старты отсортированы по дате. Детские старты показаны отдельно с низким приоритетом.
-
-## Расхождение источников · 2
-
-| Старт | Поле | Сейчас | Источники | Сверка | ID |
-|---|---|---|---|---|---|
-| 2027-07-03 · Золотая верста | Изменения дистанций и вариантов · inventory:official-commerce-134:s5:74e6ebcc7d68 | Без изменений | Нет в календаре: 1 (3 км) ([official-commerce-134](https://souz-svobod.ru/api/distances?event_id=99c758b1-6921-485c-bce2-a9acce9d38c9)) · Изменения состава и вариантов площадки | 2027-01-01 | 134:course_changes:inventory official commerce 134 s5 74e6ebcc7d68 |
-| 2027-07-03 · Золотая верста | Изменения дистанций и вариантов · inventory:toplist-134:s5:4547a665b3b2 | Без изменений | Нет в календаре: 1 (3 км) ([toplist-134](https://toplist.run/race/treil-zolotaya-versta-2027)) · Изменения состава и вариантов площадки | 2027-01-01 | 134:course_changes:inventory toplist 134 s5 4547a665b3b2 |
 
 ## Одобрено · 12
 
@@ -58,7 +51,7 @@
 | 2027-10-08 · ROSA RUN | Длина дистанции · ROSA RED TRAIL | 16 | 16.3 ([official-commerce-150](https://iron-star.com/event/rosa-run-2027)) · 10 10 2027 09:00 16,3<br>Вопрос без постоянного номера дистанции заменён вопросом «150:km:course-5»: уточнение длины RED разбирается там. Решение 23.12.2026. · [Сверка](https://iron-star.com/event/rosa-run-2027) | 2026-12-23 | 150:km:rosa red trail |
 | 2027-10-10 · Dilijan Trail Run 2027 | Даты забега | — | 2027-10-10 ([myrace-index](https://myrace.info/events/2264)) · Dilijan<br>Дилижан, Армения: событие вне географии календаря «Забеги России». · [Сверка](https://myrace.info/events/2264) | 2026-12-31 | discovery:c0ae39b1fdbda82b5c5b |
 
-## Сверено с календарём · 3009
+## Сверено с календарём · 3013
 
 | Старт | Поле | Сейчас | Источники | Сверка | ID |
 |---|---|---|---|---|---|
@@ -1595,6 +1588,7 @@
 | 2027-05-22 · ЗаБег.РФ · Ставрополь | Даты забега | — | 2027-05-22 ([zabeg-index](https://reg.russiarunning.com/event/StavropolskiypolumarafonKAVKAZRUNZABEGRF2027?scrollToTop=1)) · Ставрополь | 2026-12-21 | discovery:7f7a858f3d9d42b61596 |
 | 2027-05-22 · ЗаБег.РФ · Тамбов | Взнос, ₽ · 10 км | 2696 | 2696 ([new-race-312](https://heroleague.ru/api/event_format/event/zabeg2027_484646)) · Точная дистанция первоисточника | 2027-01-01 | 312:price_rub:course-2 |
 | 2027-05-22 · ЗаБег.РФ · Тамбов | Даты забега | — | 2027-05-22 ([zabeg-index](https://xn--80acghh.xn--p1ai/)) · Тамбов | 2026-12-20 | discovery:3ac20986f21a9b48f452 |
+| 2027-05-22 · ЗаБег.РФ · Тверь | Взнос, ₽ · 1 км | 1880 | 2000 ([new-race-302](https://heroleague.ru/api/event_format/event/zabeg2027_480060)) · Точная дистанция первоисточника | 2027-01-01 | 302:price_rub:course-1 |
 | 2027-05-22 · ЗаБег.РФ · Тверь | Взнос, ₽ · 10 км | 2972 | 2972 ([new-race-302](https://heroleague.ru/api/event_format/event/zabeg2027_480060)) · Точная дистанция первоисточника | 2027-01-01 | 302:price_rub:course-2 |
 | 2027-05-22 · ЗаБег.РФ · Тверь | Взнос, ₽ · 21.1 км | 3938 | 3938 ([new-race-302](https://heroleague.ru/api/event_format/event/zabeg2027_480060)) · Точная дистанция первоисточника | 2027-01-01 | 302:price_rub:course-3 |
 | 2027-05-22 · ЗаБег.РФ · Тверь | Взнос, ₽ · ПСБ 5 км | 2504 | 2504 ([new-race-302](https://heroleague.ru/api/event_format/event/zabeg2027_480060)) · Точная дистанция первоисточника | 2027-01-01 | 302:price_rub:course-4 |
@@ -2069,10 +2063,13 @@
 | 2027-07-03 · Гонка Героев (Нижний Новгород) | Даты забега | — | 2027-07-03 ([getrun-index](https://get.run/races/europe/russia/nizhegorodskaya/nizhniy-novgorod/gonka-geroev-nizhniy-novgorod/)) · Нижний Новгород · 8 км | 2026-12-31 | discovery:99305623b1c0e1e3b129 |
 | 2027-07-03 · Забег «Ночная Казань» | Даты забега | — | 2027-07-03 ([probeg-index](https://probeg.org/event/110008/)) · Казань · Татарстан · 10 км, 5 км, 1 миля | 2027-01-01 | discovery:66d8b2d466b61c10e466 |
 | 2027-07-03 · Забег в Пулково | Даты забега | — | 2027-07-03 ([getrun-index](https://get.run/races/europe/russia/leningradskaya/sankt-peterburg/zabeg-v-pulkovo/)) · Санкт-Петербург · 3,3 км, 10,3 км | 2026-12-24 | discovery:a0df8b0c6344e0502af1 |
+| 2027-07-03 · Золотая верста | Изменения дистанций и вариантов · inventory:official-commerce-134:s5:74e6ebcc7d68 | Без изменений | Без изменений ([official-commerce-134](https://souz-svobod.ru/api/distances?event_id=99c758b1-6921-485c-bce2-a9acce9d38c9)) · Изменения состава и вариантов площадки | 2027-01-01 | 134:course_changes:inventory official commerce 134 s5 74e6ebcc7d68 |
 | 2027-07-03 · Золотая верста | Изменения дистанций и вариантов · inventory:toplist-134:c99fb065d914 | Без изменений | Без изменений ([toplist-134](https://toplist.run/race/treil-zolotaya-versta-2027)) · Снимок пересобран после уточнения правил вариантов | 2026-12-07 | 134:course_changes:inventory toplist 134 c99fb065d914 |
 | 2027-07-03 · Золотая верста | Изменения дистанций и вариантов · inventory:toplist-134:s2:c99fb065d914 | Без изменений | Без изменений ([toplist-134](https://toplist.run/race/treil-zolotaya-versta-2027)) · Снимок пересобран после уточнения правил вариантов | 2026-12-11 | 134:course_changes:inventory toplist 134 s2 c99fb065d914 |
+| 2027-07-03 · Золотая верста | Изменения дистанций и вариантов · inventory:toplist-134:s5:4547a665b3b2 | Без изменений | Без изменений ([toplist-134](https://toplist.run/race/treil-zolotaya-versta-2027)) · Изменения состава и вариантов площадки | 2027-01-01 | 134:course_changes:inventory toplist 134 s5 4547a665b3b2 |
 | 2027-07-03 · Золотая верста | Изменения дистанций и вариантов · inventory:toplist-commerce-134:s2:c99fb065d914 | Без изменений | Без изменений ([toplist-commerce-134](https://toplist.run/race/treil-zolotaya-versta-2027)) · Снимок пересобран после уточнения правил вариантов | 2026-12-11 | 134:course_changes:inventory toplist commerce 134 s2 c99fb065d914 |
-| 2027-07-03 · Золотая верста | Изменения дистанций и вариантов · inventory:toplist-commerce-134:s5:4547a665b3b2 | Без изменений | Нет в календаре: 1 (3 км) ([toplist-commerce-134](https://toplist.run/race/treil-zolotaya-versta-2027)) · Изменения состава и вариантов площадки | 2027-01-01 | 134:course_changes:inventory toplist commerce 134 s5 4547a665b3b2 |
+| 2027-07-03 · Золотая верста | Изменения дистанций и вариантов · inventory:toplist-commerce-134:s5:4547a665b3b2 | Без изменений | Без изменений ([toplist-commerce-134](https://toplist.run/race/treil-zolotaya-versta-2027)) · Изменения состава и вариантов площадки | 2027-01-01 | 134:course_changes:inventory toplist commerce 134 s5 4547a665b3b2 |
+| 2027-07-03 · Золотая верста | Взнос, ₽ · 3 км | — | 1800 ([official-commerce-134](https://souz-svobod.ru/api/distances?event_id=99c758b1-6921-485c-bce2-a9acce9d38c9)) · Действующий билет 99c758b1-6921-485c-bce2-a9acce9d38c9:3km | 2027-01-01 | 134:price_rub:course-4 |
 | 2027-07-03 · Золотая верста | Изменения и проверка положений | Без изменений | Новые ссылки: 1 (unreadable_html); Требует проверки: 1 (HTML не содержит читаемого положения; требуется проверка загрузки страницы) ([toplist-134](https://toplist.run/race/treil-zolotaya-versta-2027)) · Контроль ссылок, редакций, названия и сезона положения | 2026-12-14 | 134:regulation_changes:event |
 | 2027-07-03 · Ночной забег «Беги Благовещенск, беги» | Даты забега | — | 2027-07-03 ([probeg-index](https://probeg.org/event/109398/)) · Благовещенск · Амурская · 5 км · Ночной забег | 2027-01-01 | discovery:2fde6ddc0a77fe24db2c |
 | 2027-07-03 · Открытый чемпионат Томской области по сверхмарафону «Томские Полусутки» | Даты забега | — | 2027-07-03 ([getrun-index](https://get.run/races/europe/russia/tomskaya/tomsk/12-chasovoy-beg-tomskie-polusutki/)) · Томск · 12 ч, 100 км | 2027-01-01 | discovery:d3908efe115af831f811 |
