@@ -73,18 +73,28 @@ def matched_by_length(records, slots):
     return result
 
 
-def compare_reviewed_reference(reference, records):
+def compare_reviewed_reference(reference, records, rename_rules=None):
     """Apply a pinned interpretation to the identical raw reference for comparison."""
-    reviewed = {row['code']: row for row in records
-                if row.get('reviewed_original')
-                and not row.get('mapping_changed')}
+    observed = {row['code']: row for row in records if not row.get('mapping_changed')}
     compared = []
     for old in reference:
-        current = reviewed.get(old['code'])
-        if (current and old.get('catalog_id') in (None, current.get('catalog_id'))
+        code = old['code']
+        current = observed.get(code)
+        if (current and current.get('reviewed_original')
+                and old.get('catalog_id') in (None, current.get('catalog_id'))
                 and {k: old.get(k) for k in REVIEW_IDENTITY} == current['reviewed_original']
                 and all(old.get(k) == value for k, value in current.get('reviewed_conditions', {}).items())):
             old = dict(old, km=current['km'], catalog_id=current.get('catalog_id'))
+        rule = (rename_rules or {}).get(code, {})
+        previous_name = rule.get('previous_observed_name')
+        if (current and previous_name and not old.get('mapping_changed')
+                and old.get('catalog_id') == current.get('catalog_id') == rule['id']
+                and all(current.get(key) == value for key, value in rule['observed'].items())
+                and all(old.get(key) == current.get(key) for key in ('km', 'raw_km', 'date', 'relay', 'audience'))
+                and old['name'] == previous_name
+                and old['variants'] == [dict(code=code, name=previous_name)]
+                and current['variants'] == [dict(code=code, name=current['name'])]):
+            old = dict(old, name=current['name'], variants=current['variants'])
         compared.append(old)
     return compared
 
@@ -133,7 +143,7 @@ def update_inventory(report,baselines,previous,decisions):
             original=None
         reference=original['reference'] if original else records
         subject=f"inventory:{key}:"+(f's{schema}:' if schema!=1 else '')+fingerprint(reference)[:12]
-        from pilot.course_identity import bind_inventory
+        from pilot.course_identity import bind_inventory, bindings
         comparison_reference = reference
         if key == f"russiarunning-commerce-{race['id']}":
             # Autoadmission and commercial inventory read the same native
@@ -158,7 +168,11 @@ def update_inventory(report,baselines,previous,decisions):
         signature=fingerprint([{k:s.get(k) for k in ('id','name','km','date','audience','disciplineCode')} for s in race['slots']])
         if original and original.get('dismissed_catalog')==signature and original.get('dismissed_source')==fingerprint(records):
             gap={}
-        changes=compare(composition(compare_reviewed_reference(comparison_reference, records),race['slots']), composition(records,race['slots']))
+        binding = bindings().get(key, {})
+        rename_rules = (binding.get('inventory')
+                        if binding.get('race_id') == race['id'] and binding.get('url') == result['url'] else None)
+        reviewed_reference = compare_reviewed_reference(comparison_reference, records, rename_rules)
+        changes=compare(composition(reviewed_reference,race['slots']), composition(records,race['slots']))
         if gap:changes['catalogue_gaps']=gap
         added = accepted_additions(changes, records, race, result['url'])
         if added:

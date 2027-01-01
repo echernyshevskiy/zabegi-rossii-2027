@@ -2278,7 +2278,7 @@
       "fields": {},
       "inventory": {
         "distance:5.0": {"id":1,"catalogue":{"km":5.0,"name":"5км","date":"2027-08-14","audience":null},"observed":{"name":"5км","km":5.0,"date":"2027-08-14","relay":false,"audience":"adult","variants":[{"code":"distance:5.0","name":"5км"}]}},
-        "distance:10.0": {"id":2,"catalogue":{"km":10.0,"name":"10км. Нажмите «Пробежать трассу» — крест покажет","date":"2027-08-14","audience":null},"observed":{"name":"10км. Нажмите «Пробежать трассу» — крест покажет","km":10.0,"date":"2027-08-14","relay":false,"audience":"adult","variants":[{"code":"distance:10.0","name":"10км. Нажмите «Пробежать трассу» — крест покажет"}]}}
+        "distance:10.0": {"id":2,"catalogue":{"km":10.0,"name":"10км. Нажмите «Пробежать трассу» — крест покажет","date":"2027-08-14","audience":null},"observed":{"name":"10км","km":10.0,"date":"2027-08-14","relay":false,"audience":"adult","variants":[{"code":"distance:10.0","name":"10км"}]},"previous_observed_name":"10км. Нажмите «Пробежать трассу» — крест покажет"}
       }
     },
     "new-race-167": {
