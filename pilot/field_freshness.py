@@ -8,6 +8,7 @@ from math import isfinite
 from pilot.check_sources import MOSCOW, configured_sources, evidence_url, reviewed_regulations
 from pilot.review_queue import classify_field, fingerprint, role_rank, safe_link, service_time_reason, table_cell
 from work.course_data import is_relay_course
+from work.price_data import price_day
 
 
 TRACKED = {'date_range', 'slot_start', 'distances_km', 'km', 'time_limit_min','price_rub', 'registration',
@@ -65,6 +66,14 @@ def timestamp(value):
     return parsed.astimezone(timezone.utc)
 
 
+def price_applies_on(field, day):
+    start, end = field.get('valid_from'), field.get('valid_through')
+    try:
+        return (start is None or price_day(start) <= day) and (end is None or day <= price_day(end))
+    except ValueError:
+        return False
+
+
 def report_facts(report, baselines, documents):
     configured = {source.key: source for source in configured_sources(baselines)}
     from pilot.document_schedule import definitions,observations
@@ -90,12 +99,18 @@ def report_facts(report, baselines, documents):
                                and field['observed'] == 'Данные не подтверждены'
                                for field in fields)
         url = evidence_url(source, result)
-        at = timestamp(result['checked_at']).isoformat()
+        checked = timestamp(result['checked_at'])
+        at = checked.isoformat()
+        checked_day = checked.astimezone(MOSCOW).date()
         for field in fields:
             name = field['field']
             if (name not in TRACKED or field['decision'] not in ('unchanged', 'candidate', 'observed_only')
                     or (name == 'slot_start' and incomplete_times)
                     or service_time_reason(field, source.key, race['id'], documents)):
+                continue
+            # A tariff schedule can include several prices for the same ticket.
+            # Only the price applicable when the source was read is an observation.
+            if name == 'price_rub' and not price_applies_on(field, checked_day):
                 continue
             classified = classify_field(field, race['id'])
             value = comparable(name, field.get('matched_distances') if name == 'lineup' else field['observed'])
