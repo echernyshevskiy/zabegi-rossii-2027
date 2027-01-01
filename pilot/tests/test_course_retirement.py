@@ -45,6 +45,13 @@ class CourseRetirementTests(TestCase):
             with self.subTest(broken=broken), self.assertRaises(ValueError):
                 confirm_retirement(broken, BEFORE, change)
 
+    def test_out_of_scope_format_retires_while_platform_still_shows_it(self):
+        walk = slot(3, 5.0, 'Северная ходьба', 'walk')
+        retired = dict(walk, replacedBy=None, reason='Северная ходьба не ведётся')
+        before = race([walk, RIGHT])
+        change = changed_fields({172: before}, {172: race([RIGHT], [retired])})[0]
+        self.assertTrue(confirm_retirement(report(['walk', 'distance:6.4']), before, change)['outside_scope'])
+
     def test_retired_entry_keeps_slot_reason_and_active_replacement(self):
         cases = [race([RIGHT]),  # номер просто пропал
                  race([RIGHT], [dict(WRONG, replacedBy=2)]),  # без причины
