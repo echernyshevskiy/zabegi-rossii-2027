@@ -253,6 +253,25 @@ class InventoryChecks(unittest.TestCase):
         changed = compare(compare_reviewed_reference([other_edition], reviewed), reviewed)
         self.assertEqual(changed['changed'][0]['fields']['km'], {'before': 42.2, 'after': 42.195})
 
+    def test_reviewed_rename_only_covers_the_same_course_and_single_ticket(self):
+        from pilot.course_inventory import compare_reviewed_reference
+
+        code = 'distance:10.0'
+        old = dict(course(code, 10, '10 км · старое название'), catalog_id=2)
+        current = dict(course(code, 10, '10 км'), catalog_id=2)
+        rule = dict(id=2, previous_observed_name=old['name'],
+                    observed={key: current[key] for key in ('name', 'date', 'km', 'audience', 'relay', 'variants')})
+
+        def difference(previous, observed):
+            reference = compare_reviewed_reference([previous], [observed], {code: rule})
+            return compare(reference, [observed])
+
+        self.assertEqual(difference(old, current), {})
+        self.assertEqual(old['name'], '10 км · старое название')
+        self.assertTrue(difference(dict(old, catalog_id=3), current))
+        self.assertTrue(difference(old, dict(current, date='2027-08-15')))
+        self.assertTrue(difference(old, dict(current, variants=current['variants'] + [dict(code='kit', name='10 км + футболка')])))
+
     def test_myrace_gender_and_clothing_options_keep_original_variants(self):
         labels=['К5 - Женщины','К5 - мужчины 18 лет и старше']
         html='<div class="event-details__title">Activities</div><div class="block-text">'+''.join(
