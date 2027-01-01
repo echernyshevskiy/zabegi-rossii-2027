@@ -260,7 +260,7 @@
     "slots": [
       {
         "km": 3,
-        "price": 1500,
+        "price": 1900,
         "limit": 45,
         "id": 1,
         "legacyKeys": [
@@ -270,13 +270,11 @@
           ]
         ],
         "date": "2027-09-18",
-        "time": "20:45",
-        "priceUntil": "2026-12-31",
-        "priceSource": "https://reg.russiarunning.com/file/10ce2b0c-d817-46a5-b3ce-c1c45d5a9d90/3_Polozhenie_Nochnoi_zabeg_Evropa-Aziya_2027.pdf/download"
+        "time": "20:45"
       },
       {
         "km": 10,
-        "price": 2400,
+        "price": 2900,
         "limit": 90,
         "id": 2,
         "legacyKeys": [
@@ -286,9 +284,7 @@
           ]
         ],
         "date": "2027-09-18",
-        "time": "20:30",
-        "priceUntil": "2026-12-31",
-        "priceSource": "https://reg.russiarunning.com/file/10ce2b0c-d817-46a5-b3ce-c1c45d5a9d90/3_Polozhenie_Nochnoi_zabeg_Evropa-Aziya_2027.pdf/download"
+        "time": "20:30"
       },
       {
         "id": 3,
@@ -319,7 +315,7 @@
     "slots": [
       {
         "km": 5,
-        "price": 1900,
+        "price": 2400,
         "limit": 60,
         "id": 1,
         "legacyKeys": [
@@ -333,7 +329,7 @@
       },
       {
         "km": 10,
-        "price": 2400,
+        "price": 2900,
         "limit": 90,
         "id": 2,
         "legacyKeys": [
@@ -378,7 +374,7 @@
     "slots": [
       {
         "km": 10,
-        "price": 2400,
+        "price": 2900,
         "limit": 90,
         "id": 1,
         "legacyKeys": [
@@ -392,7 +388,7 @@
       },
       {
         "km": 21.1,
-        "price": 2700,
+        "price": 3400,
         "limit": 180,
         "id": 2,
         "legacyKeys": [
@@ -437,7 +433,7 @@
     "slots": [
       {
         "km": 10,
-        "price": 2400,
+        "price": 3000,
         "date": "2027-07-11",
         "time": "10:15",
         "limit": 150,
@@ -447,13 +443,11 @@
             10,
             ""
           ]
-        ],
-        "priceUntil": "2026-12-31",
-        "priceSource": "https://reg.russiarunning.com/file/775720f0-9301-4a58-b3aa-42b9ee9e8446/6_Polozhenie_Shigirskiy_idol_2027.pdf/download"
+        ]
       },
       {
         "km": 21.1,
-        "price": 2900,
+        "price": 3600,
         "date": "2027-07-11",
         "time": "10:00",
         "limit": 240,
@@ -463,9 +457,7 @@
             21.1,
             ""
           ]
-        ],
-        "priceUntil": "2026-12-31",
-        "priceSource": "https://reg.russiarunning.com/file/775720f0-9301-4a58-b3aa-42b9ee9e8446/6_Polozhenie_Shigirskiy_idol_2027.pdf/download"
+        ]
       },
       {
         "km": 0.8,
@@ -546,7 +538,7 @@
       },
       {
         "km": 10,
-        "price": 3700,
+        "price": 4400,
         "date": "2027-05-01",
         "time": "09:00",
         "id": 4,
@@ -559,7 +551,7 @@
       },
       {
         "km": 21.1,
-        "price": 4200,
+        "price": 4900,
         "date": "2027-05-02",
         "time": "09:00",
         "id": 5,
@@ -572,7 +564,7 @@
       },
       {
         "km": 42.2,
-        "price": 4700,
+        "price": 5400,
         "date": "2027-05-03",
         "time": "08:00",
         "id": 6,
@@ -3936,7 +3928,7 @@
         "km": 10,
         "date": "2027-06-27",
         "time": "06:30",
-        "price": 5000,
+        "price": 5500,
         "ascent": 550,
         "limit": 210,
         "id": 1,
@@ -3946,8 +3938,6 @@
             "AUT-XS · 10 км"
           ]
         ],
-        "priceUntil": "2026-12-31",
-        "priceSource": "https://altai-trail.ru/aut/rules/",
         "tariffs": [
           {
             "price": 5000,
@@ -3962,7 +3952,7 @@
         "km": 25,
         "date": "2027-06-26",
         "time": "06:00",
-        "price": 7000,
+        "price": 7500,
         "ascent": 1550,
         "limit": 420,
         "id": 2,
@@ -3972,8 +3962,6 @@
             "AUT-S · 25 км"
           ]
         ],
-        "priceUntil": "2026-12-31",
-        "priceSource": "https://altai-trail.ru/aut/rules/",
         "tariffs": [
           {
             "price": 7000,
@@ -3988,7 +3976,7 @@
         "km": 43,
         "date": "2027-06-26",
         "time": "05:00",
-        "price": 9500,
+        "price": 10500,
         "ascent": 2450,
         "limit": 840,
         "id": 3,
@@ -3998,8 +3986,6 @@
             "AUT-M · 43 км"
           ]
         ],
-        "priceUntil": "2026-12-31",
-        "priceSource": "https://altai-trail.ru/aut/rules/",
         "tariffs": [
           {
             "price": 9500,
@@ -4014,7 +4000,7 @@
         "km": 70,
         "date": "2027-06-26",
         "time": "03:00",
-        "price": 12000,
+        "price": 13000,
         "ascent": 3350,
         "limit": 1260,
         "id": 4,
@@ -4024,8 +4010,6 @@
             "AUT-L · 70 км"
           ]
         ],
-        "priceUntil": "2026-12-31",
-        "priceSource": "https://altai-trail.ru/aut/rules/",
         "tariffs": [
           {
             "price": 12000,
@@ -4040,7 +4024,7 @@
         "km": 107,
         "date": "2027-06-26",
         "time": "01:00",
-        "price": 14000,
+        "price": 15000,
         "ascent": 5200,
         "limit": 1800,
         "id": 5,
@@ -4050,8 +4034,6 @@
             "AUT-XL · 107 км"
           ]
         ],
-        "priceUntil": "2026-12-31",
-        "priceSource": "https://altai-trail.ru/aut/rules/",
         "tariffs": [
           {
             "price": 14000,
@@ -4066,7 +4048,7 @@
         "km": 165,
         "date": "2027-06-25",
         "time": "21:00",
-        "price": 16500,
+        "price": 17500,
         "ascent": 6000,
         "limit": 2340,
         "id": 6,
@@ -4076,8 +4058,6 @@
             "AUT-XXL · 165 км"
           ]
         ],
-        "priceUntil": "2026-12-31",
-        "priceSource": "https://altai-trail.ru/aut/rules/",
         "tariffs": [
           {
             "price": 16500,
@@ -5499,7 +5479,7 @@
             "XS · около 7 км"
           ]
         ],
-        "price": 4300,
+        "price": 4650,
         "tariffs": [
           {
             "price": 4300,
@@ -5512,8 +5492,6 @@
             "from": "2027-01-01"
           }
         ],
-        "priceUntil": "2026-12-31",
-        "priceSource": "https://toplist.run/race/belyi-treil-2027",
         "ascent": 250,
         "ascentSource": "https://toplist.run/race/belyi-treil-2027"
       },
@@ -5530,7 +5508,7 @@
             "S · около 14 км"
           ]
         ],
-        "price": 4800,
+        "price": 5150,
         "tariffs": [
           {
             "price": 4800,
@@ -5543,8 +5521,6 @@
             "from": "2027-01-01"
           }
         ],
-        "priceUntil": "2026-12-31",
-        "priceSource": "https://toplist.run/race/belyi-treil-2027",
         "ascent": 700,
         "ascentSource": "https://toplist.run/race/belyi-treil-2027"
       },
@@ -5561,7 +5537,7 @@
             "M · около 23 км"
           ]
         ],
-        "price": 5300,
+        "price": 5650,
         "tariffs": [
           {
             "price": 5300,
@@ -5574,8 +5550,6 @@
             "from": "2027-01-01"
           }
         ],
-        "priceUntil": "2026-12-31",
-        "priceSource": "https://toplist.run/race/belyi-treil-2027",
         "ascent": 1300,
         "ascentSource": "https://toplist.run/race/belyi-treil-2027"
       },
@@ -5591,7 +5565,7 @@
             "L · около 42 км"
           ]
         ],
-        "price": 5800,
+        "price": 6150,
         "limit": 480,
         "tariffs": [
           {
@@ -5605,8 +5579,6 @@
             "from": "2027-01-01"
           }
         ],
-        "priceUntil": "2026-12-31",
-        "priceSource": "https://toplist.run/race/belyi-treil-2027",
         "ascent": 2400,
         "ascentSource": "https://toplist.run/race/belyi-treil-2027"
       },
@@ -5676,13 +5648,6 @@
       "source": "https://taigatrail.run/detail.php?start=40"
     },
     "autopilotNotes": {
-      "date_range:event": {
-        "kind": "aggregator",
-        "field": "date_range",
-        "slot_id": null,
-        "url": "https://toplist.run/race/belyi-treil-2027",
-        "observed": "ed0ec8782bd08275a3d87a47a15e41434d99cb3d553669846754a53d0656a350"
-      },
       "price_rub:5": {
         "kind": "aggregator",
         "field": "price_rub",
@@ -5711,26 +5676,12 @@
         "url": "https://toplist.run/race/belyi-treil-2027",
         "observed": "2767fe23bec729aa89ce7351bdd1935bfdfc2d70b6240bea551b7c3ad51142f6"
       },
-      "price_rub:1": {
-        "kind": "aggregator",
-        "field": "price_rub",
-        "slot_id": 1,
-        "url": "https://toplist.run/race/belyi-treil-2027",
-        "observed": "8ca3a07a1bd9c2c44c917fc34a3189a7f5548d8cd8e3845cec562f758113c2cf"
-      },
       "tariff_schedule:1": {
         "kind": "aggregator",
         "field": "tariff_schedule",
         "slot_id": 1,
         "url": "https://toplist.run/race/belyi-treil-2027",
         "observed": "65025c5aa4f7668928ec1c45801108bc8aada2a697a91f4706bfa68274aa5e94"
-      },
-      "price_rub:2": {
-        "kind": "aggregator",
-        "field": "price_rub",
-        "slot_id": 2,
-        "url": "https://toplist.run/race/belyi-treil-2027",
-        "observed": "dea1ae8613ee2a5ef5504d98bd969bd46b4c75e9c898341f497c74684599030c"
       },
       "tariff_schedule:2": {
         "kind": "aggregator",
@@ -5739,13 +5690,6 @@
         "url": "https://toplist.run/race/belyi-treil-2027",
         "observed": "4fc61882358a426723a3731dbbbbf955f908dcdc11369f7d2e0ad442cf00c50a"
       },
-      "price_rub:3": {
-        "kind": "aggregator",
-        "field": "price_rub",
-        "slot_id": 3,
-        "url": "https://toplist.run/race/belyi-treil-2027",
-        "observed": "7f7e4d7eba491f6fdf3b6c2db5485b75b516cd2c1415cafe2f930d8e7e791511"
-      },
       "tariff_schedule:3": {
         "kind": "aggregator",
         "field": "tariff_schedule",
@@ -5753,26 +5697,12 @@
         "url": "https://toplist.run/race/belyi-treil-2027",
         "observed": "ddd6c8b0e871fff6bd4ee709f53c1c1e44ff628602981ab3c1ad0584e52f1870"
       },
-      "price_rub:4": {
-        "kind": "aggregator",
-        "field": "price_rub",
-        "slot_id": 4,
-        "url": "https://toplist.run/race/belyi-treil-2027",
-        "observed": "5246272819cf9d3f50bdf7d03ac84ed65e5604ae8b4cd831e027813a258e03fc"
-      },
       "tariff_schedule:4": {
         "kind": "aggregator",
         "field": "tariff_schedule",
         "slot_id": 4,
         "url": "https://toplist.run/race/belyi-treil-2027",
         "observed": "c8ddd0aae0a848385301194339413a894434be538237c6ee516037be8b544fe4"
-      },
-      "registration:event": {
-        "kind": "aggregator",
-        "field": "registration",
-        "slot_id": null,
-        "url": "https://toplist.run/race/belyi-treil-2027",
-        "observed": "35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5"
       },
       "price_until:5": {
         "kind": "aggregator",
@@ -5815,6 +5745,48 @@
         "slot_id": 4,
         "url": "https://toplist.run/race/belyi-treil-2027",
         "observed": "7bf6d2e4c96f1e2ce80259d834c6a94f855f14ac85a7a9ed4005c2abe71194c7"
+      },
+      "date_range:event": {
+        "kind": "aggregator",
+        "field": "date_range",
+        "slot_id": null,
+        "url": "https://toplist.run/race/belyi-treil-2027",
+        "observed": "ed0ec8782bd08275a3d87a47a15e41434d99cb3d553669846754a53d0656a350"
+      },
+      "price_rub:1": {
+        "kind": "aggregator",
+        "field": "price_rub",
+        "slot_id": 1,
+        "url": "https://toplist.run/race/belyi-treil-2027",
+        "observed": "3834287db1cc2b1064f2a01c046c9b889e393000a353364214c4676067afbaa8"
+      },
+      "price_rub:2": {
+        "kind": "aggregator",
+        "field": "price_rub",
+        "slot_id": 2,
+        "url": "https://toplist.run/race/belyi-treil-2027",
+        "observed": "9ff8476644903ba6cb3f90e79bf40b67133a95e44b39123a1d4caf800f216b6b"
+      },
+      "price_rub:3": {
+        "kind": "aggregator",
+        "field": "price_rub",
+        "slot_id": 3,
+        "url": "https://toplist.run/race/belyi-treil-2027",
+        "observed": "ecd8e4da8db957686847a87370033f9b64fa9348bfd71d830d1cbd4fbcb7dd8f"
+      },
+      "price_rub:4": {
+        "kind": "aggregator",
+        "field": "price_rub",
+        "slot_id": 4,
+        "url": "https://toplist.run/race/belyi-treil-2027",
+        "observed": "00476816e43cf2efffdabdda7f55c5203bc9e28382c551f83931de02fd364a25"
+      },
+      "registration:event": {
+        "kind": "aggregator",
+        "field": "registration",
+        "slot_id": null,
+        "url": "https://toplist.run/race/belyi-treil-2027",
+        "observed": "35ff74aeea25311f4fe759a6b762c8cd41a79adb23dd5615b92cf215175a63e5"
       }
     }
   },
@@ -8561,9 +8533,7 @@
             ""
           ]
         ],
-        "price": 3200,
-        "priceUntil": "2026-12-31",
-        "priceSource": "https://reg.russiarunning.com/api/EventPrice/getPersonalPrices?eventIds=36cdfe01-fdcb-440c-9762-2bc083a1e7a3",
+        "price": 3400,
         "tariffs": [
           {
             "price": 3000,
@@ -8590,7 +8560,7 @@
             ""
           ]
         ],
-        "price": 3400
+        "price": 3600
       },
       {
         "km": 0.3,
@@ -8839,7 +8809,7 @@
             "Золотая грива · 3К"
           ]
         ],
-        "price": 2200
+        "price": 2500
       },
       {
         "km": 7,
@@ -8853,7 +8823,7 @@
             "Быстрая Пальна · 7 км"
           ]
         ],
-        "price": 3000,
+        "price": 3200,
         "limit": 250
       },
       {
@@ -8868,7 +8838,7 @@
             "Дорогой ветра · 20 км"
           ]
         ],
-        "price": 3700,
+        "price": 3800,
         "limit": 240
       }
     ],
@@ -9774,7 +9744,7 @@
             "Такмак"
           ]
         ],
-        "price": 2790,
+        "price": 2990,
         "tariffs": [
           {
             "price": 2790,
@@ -9786,9 +9756,7 @@
             "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
             "from": "2027-01-01"
           }
-        ],
-        "priceUntil": "2026-12-31",
-        "priceSource": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027"
+        ]
       },
       {
         "km": 22.5,
@@ -9801,7 +9769,7 @@
             "Кизяма"
           ]
         ],
-        "price": 4000,
+        "price": 4590,
         "tariffs": [
           {
             "price": 4000,
@@ -9813,9 +9781,7 @@
             "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
             "from": "2027-01-01"
           }
-        ],
-        "priceUntil": "2026-12-31",
-        "priceSource": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027"
+        ]
       },
       {
         "km": 39.9,
@@ -9828,7 +9794,7 @@
             "Каратаг"
           ]
         ],
-        "price": 6500,
+        "price": 7500,
         "tariffs": [
           {
             "price": 6500,
@@ -9840,9 +9806,7 @@
             "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
             "from": "2027-01-01"
           }
-        ],
-        "priceUntil": "2026-12-31",
-        "priceSource": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027"
+        ]
       },
       {
         "km": 73.8,
@@ -9855,7 +9819,7 @@
             "Мегаватт"
           ]
         ],
-        "price": 9000,
+        "price": 10900,
         "tariffs": [
           {
             "price": 9000,
@@ -9867,9 +9831,7 @@
             "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
             "from": "2027-01-01"
           }
-        ],
-        "priceUntil": "2026-12-31",
-        "priceSource": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027"
+        ]
       },
       {
         "km": 101,
@@ -9882,7 +9844,7 @@
             "Сердце Сибири"
           ]
         ],
-        "price": 10500,
+        "price": 12500,
         "tariffs": [
           {
             "price": 10500,
@@ -9894,9 +9856,7 @@
             "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
             "from": "2027-01-01"
           }
-        ],
-        "priceUntil": "2026-12-31",
-        "priceSource": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027"
+        ]
       },
       {
         "km": 167,
@@ -9909,7 +9869,7 @@
             "Дыхание Енисея"
           ]
         ],
-        "price": 11900,
+        "price": 13900,
         "tariffs": [
           {
             "price": 11900,
@@ -9921,9 +9881,7 @@
             "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
             "from": "2027-01-01"
           }
-        ],
-        "priceUntil": "2026-12-31",
-        "priceSource": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027"
+        ]
       }
     ],
     "trailTerrain": {
@@ -11313,8 +11271,7 @@
             ""
           ]
         ],
-        "price": 1100,
-        "priceSource": "https://sib-events.ru/reg/medovyy-zabeg-2027/",
+        "price": 1400,
         "date": "2027-05-10",
         "time": "11:00"
       },
@@ -11327,8 +11284,7 @@
             ""
           ]
         ],
-        "price": 1400,
-        "priceSource": "https://sib-events.ru/reg/medovyy-zabeg-2027/",
+        "price": 1700,
         "date": "2027-05-10",
         "time": "11:00"
       },
@@ -11341,8 +11297,7 @@
             ""
           ]
         ],
-        "price": 1500,
-        "priceSource": "https://sib-events.ru/reg/medovyy-zabeg-2027/",
+        "price": 2000,
         "date": "2027-05-10",
         "time": "11:00"
       }
@@ -13277,7 +13232,7 @@
         "audience": "kids"
       }
     ],
-    "state": "unknown",
+    "state": "open",
     "regUrl": "https://racetime.online/orenburg/Elovka2027",
     "addedOn": "2026-12-10",
     "newUntil": "2026-12-24",
@@ -13292,7 +13247,20 @@
       "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
       "owner": false
     },
-    "useSlotDistances": true
+    "useSlotDistances": true,
+    "registrationCheck": {
+      "on": "2027-01-01",
+      "state": "open",
+      "url": "https://racetime.online/orenburg/Elovka2027"
+    },
+    "autopilotNotes": {
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://racetime.online/orenburg/Elovka2027"
+      }
+    }
   },
   "Полуночник": {
     "description": "Ночной забег проходит по центральной части Оренбурга после заката. Маршрут захватывает подсвеченную набережную. Стартовый городок открыт для зрителей, а вдоль трассы предусмотрена поддержка.",
@@ -13335,7 +13303,7 @@
         }
       }
     ],
-    "state": "unknown",
+    "state": "open",
     "regUrl": "https://racetime.online/orenburg/night2027",
     "addedOn": "2026-12-10",
     "newUntil": "2026-12-24",
@@ -13350,7 +13318,12 @@
       "rules_digest": "7b7a147a937bfb29c24eeb4437e42ff233c0b45e9b155f58c2f95867f2bf1b18",
       "owner": false
     },
-    "useSlotDistances": true
+    "useSlotDistances": true,
+    "registrationCheck": {
+      "on": "2027-01-01",
+      "state": "open",
+      "url": "https://racetime.online/orenburg/night2027"
+    }
   },
   "Колывань трейл": {
     "description": "Трассы трейла в Курьинском районе ведут через лес, поля и холмы. Старт размещают на базе «Дали-Видали» в посёлке Восьмого Марта. Участники заранее загружают трек в часы, телефон или навигатор.",
@@ -15330,7 +15303,7 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST",
           "code": "455fe306-51a2-4a12-a2cf-b4752f29d23a"
         },
-        "price": 7000,
+        "price": 10000,
         "limit": 600
       },
       {
@@ -15370,7 +15343,7 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST",
           "code": "779c1209-d868-4928-8fb6-86b478a564b2"
         },
-        "price": 6000,
+        "price": 8000,
         "limit": 300
       },
       {
@@ -15390,7 +15363,7 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST",
           "code": "9c944767-0dae-49bb-8725-1369c6942970"
         },
-        "price": 5500,
+        "price": 6500,
         "limit": 120
       },
       {
@@ -15410,7 +15383,7 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST",
           "code": "9f80534e-f35f-47f7-a8e7-56f44f4ecd7c"
         },
-        "price": 4000,
+        "price": 5000,
         "limit": 120
       },
       {
@@ -15431,7 +15404,7 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST",
           "code": "b2024371-ec86-4d24-9444-d98e1adc1e65"
         },
-        "price": 7500,
+        "price": 9500,
         "limit": 300
       },
       {
@@ -15451,7 +15424,7 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST",
           "code": "db85882d-ede9-44a2-be99-15db475a7f4d"
         },
-        "price": 8500,
+        "price": 11500,
         "limit": 600
       },
       {
@@ -15471,9 +15444,7 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=YuZhNYYSLONFEST",
           "code": "52983e71-10a1-48b1-bd9f-f747c2421c3d"
         },
-        "price": 2000,
-        "priceUntil": "2026-12-31",
-        "priceSource": "https://reg.russiarunning.com/file/7511c571-3b56-4ac6-81c0-739863e17c72/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%AE%D0%B6%D0%BD%D1%8B%D0%B9%20%D0%A1%D0%BB%D0%BE%D0%BD%20%D0%A4%D0%B5%D1%81%D1%82%202027.pdf/download",
+        "price": 3000,
         "limit": 60
       }
     ],
@@ -21374,7 +21345,7 @@
         }
       }
     ],
-    "state": "unknown",
+    "state": "open",
     "regUrl": "https://racetime.online/orenburg/KachkarskiyMar2027",
     "addedOn": "2026-12-15",
     "newUntil": "2026-12-29",
@@ -21390,7 +21361,12 @@
       "owner": false,
       "identity_version": 2
     },
-    "useSlotDistances": true
+    "useSlotDistances": true,
+    "registrationCheck": {
+      "on": "2027-01-01",
+      "state": "open",
+      "url": "https://racetime.online/orenburg/KachkarskiyMar2027"
+    }
   },
   "Трейлфест Минводы": {
     "description": "Трейлфест серии K-RUN проходит на склонах горы Змейки. Маршруты идут через лес и скальные участки, одна из трасс выходит к вершине, а короткий круг подходит для первого трейла.",
@@ -23531,7 +23507,7 @@
           "url": "https://racetime.online/ti/RostovSotka2027",
           "code": "distance:10.0"
         },
-        "price": 1300
+        "price": 1500
       },
       {
         "km": 100.0,
@@ -23549,7 +23525,7 @@
           "url": "https://racetime.online/ti/RostovSotka2027",
           "code": "distance:100.0"
         },
-        "price": 2200
+        "price": 2500
       },
       {
         "km": 2.0,
@@ -23567,7 +23543,7 @@
           "url": "https://racetime.online/ti/RostovSotka2027",
           "code": "distance:2.0"
         },
-        "price": 650
+        "price": 850
       },
       {
         "km": 3.0,
@@ -23603,7 +23579,7 @@
           "url": "https://racetime.online/ti/RostovSotka2027",
           "code": "distance:50.0"
         },
-        "price": 1800
+        "price": 2000
       }
     ],
     "state": "open",
@@ -24072,7 +24048,7 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=DesyatyyKubokbegovogoklubaChelRunners",
           "code": "9d790416-187e-4167-8aa8-f97a22e72108"
         },
-        "price": 2500
+        "price": 3000
       }
     ],
     "state": "open",
@@ -25948,8 +25924,7 @@
         "km": 53,
         "date": "2027-05-02",
         "time": "06:30",
-        "price": 5500,
-        "priceUntil": "2026-12-31",
+        "price": 6000,
         "ascent": 3500,
         "limit": 780,
         "minAge": 18,
@@ -25984,8 +25959,7 @@
         "km": 120,
         "date": "2027-05-01",
         "time": "19:00",
-        "price": 15000,
-        "priceUntil": "2026-12-31",
+        "price": 16500,
         "ascent": 5350,
         "limit": 1440,
         "minAge": 18,
@@ -29453,7 +29427,7 @@
         "name": "1 км",
         "date": "2027-05-22",
         "minAge": 6,
-        "price": 1448,
+        "price": 1544,
         "id": 1,
         "legacyKeys": [
           [
@@ -31989,7 +31963,9 @@
           "source": "russiarunning-commerce-357",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
           "code": "9f5edac7-8c4c-49ed-b39f-6979920604d6"
-        }
+        },
+        "time": "11:00",
+        "price": 1600
       },
       {
         "id": 5,
@@ -32006,7 +31982,9 @@
           "source": "russiarunning-commerce-357",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027",
           "code": "c5b836b3-f939-41df-8979-d8c926de8564"
-        }
+        },
+        "time": "11:00",
+        "price": 1700
       }
     ],
     "state": "open",
@@ -32055,6 +32033,77 @@
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
       }
+    }
+  },
+  "Мама, Я Бегу! (Марьинская Стрела)": {
+    "slots": [
+      {
+        "km": 5,
+        "name": "5 км (от 10 лет)",
+        "date": "2027-09-18",
+        "time": "10:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            5,
+            "5 км (от 10 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-358",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguMarinskayaStrela2027",
+          "code": "5408a8c6-a33d-40eb-9d09-a70dc5d97cfb"
+        },
+        "label": "5 км",
+        "minAge": 10
+      },
+      {
+        "km": 7,
+        "name": "7 км (от 12 лет)",
+        "date": "2027-09-18",
+        "time": "10:00",
+        "id": 2,
+        "legacyKeys": [
+          [
+            7,
+            "7 км (от 12 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-358",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguMarinskayaStrela2027",
+          "code": "c122b565-7d30-4def-9599-7e470d6d6d35"
+        },
+        "label": "7 км",
+        "minAge": 12
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/MamaYaBeguMarinskayaStrela2027",
+    "addedOn": "2027-01-01",
+    "newUntil": "2027-01-15",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "MamaYaBeguMarinskayaStrela2027",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguMarinskayaStrela2027",
+        "name": "Детско-семейный забег «Мама, я бегу!» (Марьинская Стрела)",
+        "place": "Москва",
+        "direct": true,
+        "date": "2027-09-18"
+      },
+      "card_digest": "3db3dfeb4f6b8045f0e8023f0642937b66b76964ad683d5e9c36709865485903",
+      "rules_digest": "262d789743efea763d9ad2366148130bab8f9d9a9b6e11d633ad88c03f1ea316",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/4128cc57-33c7-4d8e-be24-59f6245e6a6e/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20%28%D0%9C%D0%90%D0%9C%D0%90%2C%20%D0%AF%20%D0%91%D0%95%D0%93%D0%A3%21%29.pdf/download",
+    "sourcePlace": "Парк 850-летия Москвы, г. Москва",
+    "registrationCheck": {
+      "on": "2027-01-01",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguMarinskayaStrela2027"
     }
   }
 }
