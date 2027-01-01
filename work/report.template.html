@@ -98,6 +98,13 @@ __PROPOSAL_FORM__
   </div>
   <p class="catalog-note">Информация о забеге ознакомительная и обновляется нерегулярно, уточняйте на сайте организатора.</p>
 </div>
+  <div class="catalog-period">
+    <div class="catalog-view" role="group" aria-label="Период забегов">
+      <button type="button" id="period-upcoming" aria-pressed="true" disabled>Предстоящие</button>
+      <button type="button" id="period-past" aria-pressed="false" disabled>Прошедшие</button>
+    </div>
+    <select id="archive-month" aria-label="Месяц прошедших забегов" hidden></select>
+  </div>
 <div class="catalog-filterbar">
   <div id="catalog-filters" class="active-filters" aria-label="Активные фильтры календаря" hidden></div>
   <div class="catalog-actions">
@@ -115,6 +122,10 @@ __PROPOSAL_FORM__
   </div>
 </div>
 <p id="catalog-loading" role="status">Загружаем календарь…</p>
+<div id="archive-feedback" hidden>
+  <p id="archive-status" role="status"></p>
+  <button type="button" id="archive-retry" class="plain-button" hidden>Повторить</button>
+</div>
 <div id="catalog-content" class="catalog-content" hidden>
 <div id="catalog-list-panel">
 <div id="calendar-month" hidden>
@@ -208,6 +219,8 @@ __CONTACT_FORM__
 __CATALOG_HELPERS_JS__
 __TYPOGRAPHY_JS__
 const races=__RECORDS__;
+const archiveManifest=__ARCHIVE__;
+const browserRegions=__BROWSER_REGIONS__;
 const legacyRaceIds=__LEGACY_RACE_IDS__;
 const names=__REGIONS__;
 // Контуры регионов и соседних стран приходят отдельным файлом (mapSource) после списка.
@@ -273,19 +286,38 @@ function markOrganizer(list) {
     option.tabIndex=option===current?0:-1;
   }
 }
-const raceOrganizers=new Map(races.map(race=>[race.id,CatalogUX.organizers(race).map(entry=>entry.key)]));
+const raceOrganizers=new Map();
 const organizerLabels=new Map(),organizerKinds=new Map(),organizerAliases=new Map();
 const organizerOrder=new Intl.Collator('ru',{caseFirst:'upper'});
 organizerControl(controls.organizer,organizerLabels);
-for (const entry of races.flatMap(CatalogUX.organizers).sort((a,b)=>organizerOrder.compare(a.label,b.label))) {
-  organizerAliases.set(entry.key,[...new Set([...(organizerAliases.get(entry.key)||[]),...(entry.aliases||[])])]);
-  if (!organizerLabels.has(entry.key)) {
-    organizerLabels.set(entry.key,entry.label);
-    organizerKinds.set(entry.key,entry.byRace);
+const organizerSearchTerms=new Map();
+function indexOrganizers() {
+  const raceNames=new Map();
+  const entries=[];
+  for (const race of races) {
+    const organizers=CatalogUX.organizers(race);
+    raceOrganizers.set(race.id,organizers.map(entry=>entry.key));
+    for (const entry of organizers) {
+      entries.push(entry);
+      if (!raceNames.has(entry.key)) raceNames.set(entry.key,[]);
+      raceNames.get(entry.key).push(race.name);
+    }
+  }
+  organizerLabels.clear();
+  organizerKinds.clear();
+  organizerAliases.clear();
+  for (const entry of entries.sort((a,b)=>organizerOrder.compare(a.label,b.label))) {
+    organizerAliases.set(entry.key,[...new Set([...(organizerAliases.get(entry.key)||[]),...(entry.aliases||[])])]);
+    if (!organizerLabels.has(entry.key)) {
+      organizerLabels.set(entry.key,entry.label);
+      organizerKinds.set(entry.key,entry.byRace);
+    }
+  }
+  for (const [key,label] of organizerLabels) {
+    organizerSearchTerms.set(key,normal([label,...organizerAliases.get(key),...raceNames.get(key)].join(' ')));
   }
 }
-const organizerSearchTerms=new Map([...organizerLabels].map(([key,label])=>[key,
-  normal([label,...(organizerAliases.get(key)||[]),...races.filter(race=>raceOrganizers.get(race.id).includes(key)).map(race=>race.name)].join(' '))]));
+indexOrganizers();
 const map=get('map'), markers=get('markers');
 const regionPaths=new Map(), byId=new Map(races.map(race=>[race.id,race])), opened=new Set();
 let mapBuilt=false;
@@ -1005,12 +1037,15 @@ function raceRow(race) {
 }
 function drawMonths(base) {
   const stats=months.map((_,i)=>totals(base.filter(race=>inMonth(race,i+1))));
+  const available=pastPeriod?activeArchiveMonths():[];
   const peak=Math.max(1,...stats.map(summary=>summary.n));
   get('months').replaceChildren(...stats.map((summary,i)=>{
     const key=String(i+1);
-    const collecting=!races.some(race=>inMonth(race,i+1));
+    const incomplete=pastPeriod&&pastMonth!==i+1;
+    const collecting=incomplete||!catalogRaces.some(race=>inMonth(race,i+1));
     const description=collecting?months[i]:[months[i],raceCount(summary.n),describeKinds(summary)].filter(Boolean).join('. ');
     const button=make('button',{type:'button',class:'month','aria-pressed':catalogMode==='month'?calendarMonth===i+1:controls.month.value===key,'aria-label':description,title:description});
+    button.disabled=pastPeriod&&!available.includes(i+1);
     const bar=make('span',{class:'bar','aria-hidden':'true'});
     bar.append(...[...kindCodes].reverse().map(code=>make('span',{class:colors[code],style:'height:'+100*summary[code]/peak+'%'})));
     button.append(make('strong',{},collecting?'—':String(summary.n)),bar,make('span',{},shortMonths[i]));
@@ -1021,18 +1056,19 @@ function drawMonths(base) {
     return button;
   }));
   get('months-note').textContent=Typography.text([
-    stats.some((summary,i)=>!summary.n&&races.some(race=>inMonth(race,i+1)))?'0 — нет совпадений по выбранным фильтрам.':''].filter(Boolean).join(' '));
+    stats.some((summary,i)=>!summary.n&&catalogRaces.some(race=>inMonth(race,i+1)))?'0 — нет совпадений по выбранным фильтрам.':''].filter(Boolean).join(' '));
 }
 // Старты под всеми фильтрами, кроме месяца.
 function filteredRaces() {
   const {query,region,kind,organizer}=controls;
   const words=normal(query.value).split(/\s+/).filter(Boolean);
-  return races.filter(race=>(!pointFilter||pointFilter.ids.has(race.id))&&matchesRegion(race,region.value)&&
+  return catalogRaces.filter(race=>(!pointFilter||pointFilter.ids.has(race.id))&&matchesRegion(race,region.value)&&
     matchesKind(race,kind.value)&&(!organizer.value||raceOrganizers.get(race.id).includes(organizer.value))&&quickMatches(race)&&
     distanceMatch(race)&&
     words.every(word=>normal([race.name,race.detail?.originalName||'',race.place,race.org,...(race.orgAliases||[]),names[race.region]].join(' ')).includes(word)));
 }
 function refresh() {
+  syncCatalogPeriod();
   syncOrganizerLabel();
   const {region,organizer,month}=controls;
   matchingWithoutMonth=filteredRaces();
@@ -1050,7 +1086,8 @@ function refresh() {
   // Точки по городу или местности рисуются как обычные, по типу трассы (правка дизайнера 15.12.2026).
   coverage.hidden=unmapped===0;
   coverage.textContent=Typography.text('На карте показаны не все забеги — для некоторых пока не известна точная локация');
-  get('reset').disabled=!pointFilter&&!Object.values(controls).some(control=>control.value)&&quickFilters.size===0;
+  get('reset').disabled=!pointFilter&&!Object.entries(controls)
+    .some(([key,control])=>control.value&&!(pastPeriod&&key==='month'))&&quickFilters.size===0;
   drawStats();
   drawFilterChips();
   drawCatalog();
@@ -1067,9 +1104,9 @@ function matchesRegion(race,value) {
   return race.region===value;
 }
 {
-  const groupOf=code=>races.find(race=>race.region===code)?.abroad||'russia';
+  const groupOf=code=>browserRegions[code]||'russia';
   const sorted=Object.entries(names).sort((a,b)=>a[1].localeCompare(b[1],'ru'));
-  const abroad=races.some(race=>race.abroad);
+  const abroad=Object.values(browserRegions).some(group=>group!=='russia');
   for (const [key,label] of [['russia','Россия'],['near','Соседи'],['world','Другие страны']]) {
     const entries=sorted.filter(([code])=>groupOf(code)===key);
     if (!entries.length) continue;
@@ -1209,6 +1246,7 @@ __TEAM_TRANSFER_JS__
 __TEAM_SUPPORT_JS__
 __PLANNING_JS__
 __MONTH_CALENDAR_JS__
+__CATALOG_ARCHIVE_JS__
 teamPendingMarksHandler=applyPendingTeamMarks;
 const backToTop=get('back-to-top');
 backToTop.onclick=()=>{
@@ -1248,6 +1286,7 @@ __CONTACT_CLIENT_JS__
 __CONTACT_UI_JS__
 document.querySelector('.search-panel').removeAttribute('inert');
 get('catalog-view-controls').removeAttribute('inert');
+get('period-upcoming').disabled=get('period-past').disabled=false;
 // Неизменные тексты страницы (шапка, подсказки, формы) — те же правила, один раз при открытии.
 // Строки списка уже выведены с неразрывными пробелами — их не обходим.
 Typography.tree(document.body,'#races');

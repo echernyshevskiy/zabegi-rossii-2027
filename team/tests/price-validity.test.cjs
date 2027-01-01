@@ -42,6 +42,7 @@ test('открытая страница обновляет предупрежд�
   const NativeDate=Date;
   ctx.Date=class extends NativeDate {constructor(...args){super(...(args.length?args:['2027-01-31T21:00:00Z']));}};
   ctx.races=[{detail:{slots:[{price:4700,priceUntil:'2027-01-31'}]}}];
+  ctx.publishedRaces=ctx.catalogRaces=ctx.races;ctx.raceIsPast=()=>false;
   ctx.raceOptions=r=>r.detail.slots;
   ctx.registrationPresentation=()=>({state:'open',label:'Регистрация открыта'});
   let refresh=0;

@@ -16,7 +16,7 @@ from organizer_data import OrganizerRegistry, statistics as organizer_statistics
 from distance_data import validate_distances, previous_registry, race_catalog
 from mayor_data import load_mayors, race_mayor
 from team_config import load_team_config
-from web_assets import browser_data, split_details, split_web_assets
+from web_assets import browser_data, publish_archive, split_details, split_web_assets
 from price_data import validate_price_dates
 from race_description import check_description
 from abroad_data import abroad_fields, check_codes, flag_css, load_countries, load_flag_codes, load_majors
@@ -35,6 +35,7 @@ parser.add_argument('--team-config', type=Path, default=WORK/'team_config.json',
 parser.add_argument('--freshness', type=Path, help='Необязательный журнал подтверждений полей из служебной ветки.')
 parser.add_argument('--cbr-rates', type=Path, help='Необязательный файл курсов ЦБ (work/cbr_rates.py): справочные цены зарубежных стартов в рублях.')
 parser.add_argument('--web-assets', action='store_true', help='Небольшой HTML и ресурсы с хешем содержимого для сайта; без флага — автономный HTML.')
+parser.add_argument('--archive-date', type=date.fromisoformat, help='Дата отсечения архива для воспроизводимой сборки.')
 args = parser.parse_args()
 cbr_rates = check_cbr_rates(json.loads(args.cbr_rates.read_text(encoding='utf-8')), moscow_today()) if args.cbr_rates else None
 REGION_NAMES = {
@@ -426,7 +427,16 @@ def race_payload(data):
     (folder/name).write_bytes(content.encode('utf-8'))
     return light, 'assets/'+name, content
 
-page_records, details_source, details_content = race_payload(browser_data(records))
+browser_records = browser_data(records)
+archive = None
+if args.web_assets:
+    # Use the last civil date to change worldwide. The browser applies the exact
+    # date in the race's location for starts near midnight or after a stale build.
+    cutoff = args.archive_date or (datetime.now(timezone.utc) - timedelta(hours=12)).date()
+    browser_records, archive = publish_archive(browser_records, cutoff.isoformat(), args.output.parent)
+page_records, details_source, details_content = race_payload(browser_records)
+browser_regions = {r['region']: r.get('abroad') or 'russia' for r in records}
+text = text.replace('__ARCHIVE__', js(archive)).replace('__BROWSER_REGIONS__', js(browser_regions))
 for marker, value in {'__RECORDS__':page_records,'__DETAILS_SOURCE__':details_source,'__LEGACY_RACE_IDS__':legacy_ids,'__TEAM_ACTIVITY__':None,'__TEAM_CONFIG__':team_config,'__REGIONS__':names,'__MAP_SOURCE__':map_source({'shapes':shapes,'near':near_countries}),'__GRID__':grid,'__SIZE__':[width,height],'__WORLD_BOX__':world_box,'__PHONE_VIEW__':phone_view(),'__WORLD_SOURCE__':world_source(far_countries)}.items():
     assert text.count(marker)==1, marker
     text=text.replace(marker,js(value))
@@ -472,6 +482,7 @@ text = text.replace('__DATA_DATE__', updated.isoformat()).replace(
 for marker,filename in [('__TERRITORY_CSS__','territory.css'),('__PLANNING_CSS__','planning.css'),
                         ('__SHORTLIST_STORAGE_JS__','shortlist_storage.js'),
                         ('__CATALOG_HELPERS_JS__','catalog_helpers.js'),('__TYPOGRAPHY_JS__','typography.js'),
+                        ('__CATALOG_ARCHIVE_JS__','catalog_archive.js'),
                         ('__TEAM_DIAGNOSTICS_JS__','team_diagnostics.js'),
                         ('__TEAM_DIAGNOSTICS_UI_JS__','team_diagnostics_ui.js'),
                         ('__TEAM_ACTIVITY_JS__','team_activity.js'),('__TEAM_WAKE_JS__','team_wake.js'),

@@ -12,7 +12,7 @@ import threading
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from test_card_details import WORK, Flaky, build, check_live_site, constant  # noqa: E402
+from test_card_details import WORK, Flaky, build, check_live_site, constant, freeze_browser_date  # noqa: E402
 
 # Дописывается в конец основного скрипта тестовой копии. Первый запрос подробностей срывается
 # (Flaky), поэтому есть обе стадии: до их прихода и после. Отметки никуда не отправляются.
@@ -138,6 +138,7 @@ class LazyCardTests(unittest.TestCase):
                 records = constant(script.read_text(encoding='utf-8'), 'races', r'\[')
                 described = [race['id'] for race in records if race['name'] in names]
                 output.write(PROBE.replace('__DESCRIBED__', json.dumps(described)))
+            freeze_browser_date(script)
             server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Flaky, directory=directory))
             threading.Thread(target=server.serve_forever, daemon=True).start()
             try:

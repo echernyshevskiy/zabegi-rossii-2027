@@ -21,6 +21,7 @@ from abroad_data import (NEIGHBOURS, NO_FLAG, abroad_fields, check_codes, flag_c
 
 import check_live_site  # noqa: E402
 from cbr_rates import moscow_today, reference_rub  # noqa: E402
+from work.tests.test_card_details import BEFORE_SEASON, freeze_browser_date  # noqa: E402
 
 COUNTRIES = load_countries(WORK/'natural-earth-countries.json')
 BERLIN = {'utcOffset': '+02:00', 'originalName': 'Example City Marathon', 'currency': 'EUR',
@@ -93,7 +94,7 @@ class AbroadFieldTests(unittest.TestCase):
 
 def build(work, *extra):
     output = work.parent / 'site' / 'index.html'
-    result = subprocess.run([sys.executable, '-S', str(work/'build_report.py'), '--web-assets', '--output', str(output), *extra],
+    result = subprocess.run([sys.executable, '-S', str(work/'build_report.py'), '--web-assets', '--archive-date', BEFORE_SEASON, '--output', str(output), *extra],
                             cwd=work.parent, capture_output=True, encoding='utf-8', env=dict(os.environ, PYTHONIOENCODING='utf-8'))
     assert result.returncode == 0, result.stderr
     return next((output.parent/'assets').glob('calendar.*.js')).read_text(encoding='utf-8')
@@ -194,6 +195,7 @@ class AbroadBuildTests(unittest.TestCase):
         script = next((site / 'assets').glob('calendar.*.js'))
         # Пробник дописывается в конец скрипта страницы (только в тестовой копии) и пишет итог в DOM.
         script.write_text(script.read_text(encoding='utf-8') + PROBE.replace('__WORLD__', str(self.ids[0])), encoding='utf-8')
+        freeze_browser_date(script)
         server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Quiet, directory=str(site)))
         threading.Thread(target=server.serve_forever, daemon=True).start()
         self.addCleanup(server.server_close)

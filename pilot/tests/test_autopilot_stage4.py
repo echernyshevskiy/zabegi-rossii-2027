@@ -7,7 +7,7 @@ import unittest
 from unittest.mock import patch
 
 from pilot import executor_review as work
-from pilot import autopilot
+from pilot import autopilot, check_sources
 from pilot.auto_apply import digest
 from pilot.autopilot_data import patch as patch_data
 from pilot.check_sources import Source,make_field,load_baselines
@@ -51,6 +51,31 @@ def monitor(r,previous=None,raw=TEXT):
         return raw.encode(),'text/plain'
     with patch('pilot.document_monitor.configured_sources',return_value=sources()),patch('pilot.document_monitor.reviewed_regulations',return_value={}):
         return update(r,base(),previous or {},{},loader=loader)
+
+
+class PastRacePolling(unittest.TestCase):
+    def test_end_date_in_local_time_controls_event_polling_and_keeps_discovery(self):
+        baselines = {
+            'ended': dict(id=101, dates=['2027-01-01']*2, utc_offset='+03:00'),
+            'still_today': dict(id=102, dates=['2027-01-01']*2, utc_offset='+02:00'),
+            'multi_day': dict(id=103, dates=['2027-01-01', '2027-01-03'], utc_offset='+03:00'),
+        }
+        sources = [Source(name, name, f'https://example.test/{name}', 'text/html', None, ())
+                   for name in baselines]
+        sources.append(Source('discovery', None, 'https://example.test/calendar', 'text/html', None, ()))
+
+        def probe(group, full_catalogue, _):
+            self.assertEqual(full_catalogue, baselines)
+            return [dict(source=source.key, race=source.race, status='observed', checks={}, fields=[])
+                    for source in group]
+
+        with (patch.object(check_sources, 'load_baselines', return_value=baselines),
+              patch.object(check_sources, 'configured_sources', return_value=sources),
+              patch.object(check_sources, 'check_group', side_effect=probe),
+              patch('pilot.tier_monitor.prioritize', return_value=sources)):
+            result = check_sources.run(Path('fixtures'), now=datetime(2027,1,1,21,30,tzinfo=timezone.utc))
+        self.assertEqual(result['archived_race_ids'], [101])
+        self.assertEqual(result['attempted_sources'], ['still_today', 'multi_day', 'discovery'])
 
 
 class ExplicitFacts(unittest.TestCase):

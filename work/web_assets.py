@@ -5,7 +5,9 @@ The head script deliberately stays inline and runs before stylesheet loading.
 """
 import base64
 import hashlib
+import json
 import re
+from collections import defaultdict
 
 
 EDITORIAL_FIELDS = frozenset({
@@ -53,6 +55,29 @@ def split_details(records):
         if part:
             extra[record['id']] = part
     return light, extra
+
+
+def publish_archive(records, cutoff, directory):
+    """Publish closed months independently and keep the catalogue IDs stable."""
+    upcoming, months, locations = [], defaultdict(list), {}
+    for race in records:
+        if race['end'] >= cutoff:
+            upcoming.append(race)
+            continue
+        first, last = (int(race[field][5:7]) for field in ('start', 'end'))
+        locations[race['id']] = last
+        for month in range(first, last + 1):
+            months[month].append(race)
+
+    sources = {}
+    folder = directory / 'assets'
+    folder.mkdir(parents=True, exist_ok=True)
+    for month, races in sorted(months.items()):
+        content = json.dumps(races, ensure_ascii=False, separators=(',', ':')).encode('utf-8')
+        name = f'archive-{month:02d}.{hashlib.sha256(content).hexdigest()[:20]}.json'
+        (folder / name).write_bytes(content)
+        sources[month] = 'assets/' + name
+    return upcoming, {'months': sources, 'locations': locations}
 
 
 def split_web_assets(html, directory):

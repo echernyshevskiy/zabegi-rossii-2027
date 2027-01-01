@@ -13,6 +13,20 @@ WORK = Path(__file__).resolve().parents[1]
 
 
 class WebBuildTests(unittest.TestCase):
+    def test_archive_covers_every_month_of_a_past_race_and_keeps_ongoing_races_initial(self):
+        from work.web_assets import publish_archive
+
+        past = {'id': 4, 'start': '2027-01-31', 'end': '2027-02-02', 'detail': {'slots': [{'id': 71}]}}
+        active = {'id': 5, 'start': '2027-02-02', 'end': '2027-02-03'}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            upcoming, archive = publish_archive([past, active], '2027-02-03', root)
+            self.assertEqual(upcoming, [active])
+            self.assertEqual(archive['locations'], {4: 2})
+            self.assertEqual(set(archive['months']), {1, 2})
+            for file in archive['months'].values():
+                self.assertEqual(json.loads((root/file).read_bytes()), [past])
+
     def test_browser_data_excludes_only_editorial_fields(self):
         from work.web_assets import browser_data
 

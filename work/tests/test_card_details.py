@@ -15,6 +15,15 @@ import threading
 import unittest
 
 WORK = Path(__file__).resolve().parents[1]
+BEFORE_SEASON = '2026-12-31'
+
+
+def freeze_browser_date(script, day=BEFORE_SEASON):
+    source = script.read_text(encoding='utf-8')
+    clock = ("globalThis.Date=class extends Date{constructor(...args){"
+             f"super(...(args.length?args:['{day}T12:00:00Z']));"
+             "}};\n")
+    script.write_text(source.replace("'use strict';", "'use strict';\n"+clock, 1), encoding='utf-8')
 sys.path.insert(0, str(WORK))
 import check_live_site  # noqa: E402
 from web_assets import DEFERRED_DETAIL_FIELDS, DEFERRED_RACE_FIELDS, split_details  # noqa: E402
@@ -25,7 +34,7 @@ def constant(js, name, start=''):
 
 
 def build(output, *flags):
-    result = subprocess.run([sys.executable, '-S', str(WORK/'build_report.py'), *flags, '--output', str(output)],
+    result = subprocess.run([sys.executable, '-S', str(WORK/'build_report.py'), '--archive-date', BEFORE_SEASON, *flags, '--output', str(output)],
                             cwd=WORK.parent, capture_output=True, encoding='utf-8', env=dict(os.environ, PYTHONIOENCODING='utf-8'))
     assert result.returncode == 0, result.stderr
 
@@ -160,6 +169,7 @@ class CardDetailsTests(unittest.TestCase):
                     and race['detail'].get('description'))
         with (folder/'assets'/self.script.name).open('a', encoding='utf-8') as script:
             script.write(PROBE.replace('__ID__', str(race['id'])))
+        freeze_browser_date(folder/'assets'/self.script.name)
         Flaky.requests = []
         server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(Flaky, directory=str(folder)))
         threading.Thread(target=server.serve_forever, daemon=True).start()

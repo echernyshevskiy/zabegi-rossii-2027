@@ -51,6 +51,32 @@ function renderTeamTransfer() {
   if (!teamReadState.hasKey||id===null||id===undefined) {panel.hidden=true;return;}
   if (teamReadState.awaiting) {teamTransfer?.cancel();teamTransfer=null;transferMember=null;panel.hidden=true;return;}
   if (!teamTransfer&&teamReadState.snapshot?.writable) {
+    const months=missingSavedArchiveMonths();
+    if (months.length) {
+      panel.hidden=false;
+      const failed=months.filter(month=>archiveLoads.get(month)?.state==='failed');
+      panel.replaceChildren(make('p',{role:'status'},failed.length?
+        'Не удалось загрузить прошедшие забеги для переноса отметок.':'Загружаем прошедшие забеги для переноса отметок…'));
+      if (failed.length) {
+        const retry=make('button',{type:'button',class:'plain-button'},'Повторить');
+        retry.onclick=()=>{
+          for (const month of failed) archiveLoads.delete(month);
+          renderTeamTransfer();
+        };
+        panel.append(retry);
+      } else {
+        const requests=months.map(loadArchiveMonth);
+        const pending=panel.archiveRequests;
+        if (!pending||pending.length!==requests.length||requests.some((request,index)=>request!==pending[index])) {
+          panel.archiveRequests=requests;
+          Promise.all(requests).then(()=>{
+            panel.archiveRequests=null;
+            renderTeamTransfer();
+          });
+        }
+      }
+      return;
+    }
     transferMember=id;
     teamTransfer=TeamTransfer.create({storage:teamStorage,memberId:id,records:savedRaces,races,client:teamReader,
       persist:records=>{try {return ShortlistStorage.write(localStorage,records);} catch {return false;}},

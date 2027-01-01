@@ -136,14 +136,15 @@ function filterEmptyMessage() {
     if (want) return 'В этой выборке нет ваших отметок «Хочу пробежать».';
     if (run) return 'В этой выборке нет ваших отметок «Купил слот».';
   }
-  if (controls.month.value&&!races.some(race=>inMonth(race,Number(controls.month.value)))) {
+  if (!pastPeriod&&controls.month.value&&!catalogRaces.some(race=>inMonth(race,Number(controls.month.value)))) {
     return 'Старты в этом месяце ещё собираем.';
   }
   return quickFilters.has('supportPoint')?supportPointEmptyMessage():'';
 }
 function updateRegistrationClock() {
   const next=new Date();
-  const changed=races.some(race=>{
+  const periodChanged=publishedRaces.some(race=>raceIsPast(race,registrationNow)!==raceIsPast(race,next));
+  const changed=periodChanged||catalogRaces.some(race=>{
     const before=registrationPresentation(race), after=registrationPresentation(race,next);
     return before.state!==after.state||before.label!==after.label||before.scheduleNote!==after.scheduleNote||raceOptions(race).some(option=>
       priceValidity(option).expired!==priceValidity(option,next).expired)||
@@ -190,7 +191,7 @@ function drawFilterChips() {
   if (filterUndo&&filterUndo.after!==filterSignature()) filterUndo=null;
   const entries=new Map();
   for (const [key,control] of Object.entries(controls)) {
-    if (!control.value) continue;
+    if (!control.value||(pastPeriod&&key==='month')) continue;
     const label=key==='query'?'Поиск «'+control.value+'»':control.selectedOptions[0].textContent;
     entries.set(key,{label,value:control.value,remove:()=>{control.value='';},focus:control});
   }
@@ -241,11 +242,11 @@ get('back-to-filters').onclick=event=>{
   controls.query.focus({preventScroll:true});
   get('filters').scrollIntoView({block:'start'});
 };
-function drawFilterResults(count,otherMonths) {
+function drawFilterResults(count,otherMonths,total=races.length) {
   const found='В подборке '+raceCount(count);
   const empty=otherMonths?'По этим фильтрам есть забеги в другие месяцы.':
     filterEmptyMessage()||'По этим фильтрам забегов нет.';
-  const text=Typography.text(!count?empty:count===races.length?found:found+' из '+races.length);
+  const text=Typography.text(!count?empty:count===total?found:found+' из '+total);
   const status=get('filter-results');
   if (status.textContent!==text) status.textContent=text;
   const noResults=!count&&!otherMonths;
@@ -294,6 +295,10 @@ for (const button of document.querySelectorAll('.quick-filter')) {
       if (key==='mayor') quickFilters.delete('noMayor');
       if (key==='noMayor') quickFilters.delete('mayor');
       quickFilters.add(key);
+      if (key==='mine'&&pastPeriod) {
+        const month=savedArchiveMonth();
+        if (month) return selectCalendarMonth(month);
+      }
     }
     refresh();
   };
@@ -694,7 +699,8 @@ function raceAbout(race) {
   const about=make('div',{class:'race-about'});
   if (info.cancelled===true) about.append(make('p',{class:'race-cancelled-note'},'Старт отменён организатором.'));
   const description=raceDescription(info);
-  if (detailsState!=='ready') about.append(detailsNotice());
+  const ready=detailsState==='ready'||archiveIds.has(race.id);
+  if (!ready) about.append(detailsNotice());
   else if (description) about.append(make('p',{class:'race-description'},description));
   const {state,upcoming,className,label,scheduleNote,reminderDate}=registrationPresentation(race);
   const registration=make('p',{class:'reg-summary'});
@@ -720,7 +726,7 @@ function raceAbout(race) {
   const registrationNote=confidentText(info.registrationNote);
   if (registrationNote) about.append(make('p',{},registrationNote));
   // Примечание показывается вместо отсутствующего описания, поэтому ждёт вместе с ним.
-  if (detailsState==='ready') for (const paragraph of aboutParagraphs(race,info)) about.append(make('p',{},paragraph));
+  if (ready) for (const paragraph of aboutParagraphs(race,info)) about.append(make('p',{},paragraph));
   return about.childElementCount?about:null;
 }
 
