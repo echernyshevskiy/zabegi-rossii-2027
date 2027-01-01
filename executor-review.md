@@ -56,12 +56,14 @@
 | Январские обгонялки | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-01-15 ([источник](https://get.run/races/europe/russia/primorskiy-kray/anisimovka/yanvarskie-obgonyalki/)) | discovery:116e7812794e6301c8bc |
 | Млечный путь | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-01-16 ([источник](https://get.run/races/europe/russia/khanty-mansiyskiy-ao/nefteyugansk/mlechnyy-put/)) | discovery:c28356837b49fe3bc672 |
 | Фестиваль скайраннинга «Январские обгонялки». Чемпионат Приморского края по альпинизму (Скайраннинг – Марафон, Скайраннинг – Вертикальный километр) | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-01-16 ([источник](https://probeg.org/event/109384/)) | discovery:4ee48a897fdaee675149 |
+| 1 этап Беговые гонки Сочи/Абхазия | Изменения дистанций и вариантов | Разбирается автоматикой; вопрос владельцу не требуется | Без изменений | Нет в календаре: 1 (все этапы) ([источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BegovyegonkiSochiAbkhaziya)) | 358:course_changes:inventory russiarunning commerce 358 s5 88f4745e2fae |
 | HARD TRAIL &#124; Snow | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-01-17 ([источник](https://get.run/races/europe/russia/leningradskaya/lembolovo/hard-trail-snow/)) | discovery:3d16a5d011ed90ca111b |
 | Беговые гонки — Змейковские водопады | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-01-17 ([источник](https://get.run/races/europe/russia/krasnodarskiy-kray/sochi/begovye-gonki-zmeykovskie-vodopady/)) | discovery:62ca97e905d460825e3c |
 | Ежемесячные соревнования по бегу на 2 мили «Самопреодоление» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-01-17 ([источник](https://probeg.org/event/106446/)) | discovery:2303f181cbfe07170992 |
 | Забег «Runby» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-01-17 ([источник](https://get.run/races/europe/russia/krasnodarskiy-kray/sochi/zabeg-runby/)) | discovery:bbd19d73d32e717aea5a |
 | Пробег Пулково-Пушкин | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-01-17 ([источник](https://get.run/races/europe/russia/leningradskaya/sankt-peterburg/probeg-pulkovo-pushkin/)) | discovery:7b8d59cf05646d0ca2fc |
 | Пробег «Крещенские морозы» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-01-19 ([источник](https://1begovoy.ru/events/probeg-kreschenskie-morozy-rostov-na-donu-2027)); 2027-01-19 ([источник](https://get.run/races/europe/russia/rostovskaya/rostov-na-donu/probeg-kreshchenskie-morozy/)); 2027-01-19 ([источник](https://probeg.org/event/81983/)) | discovery:a19662ad71e66a53e6e5 |
+| Ночной забег в Планете | Изменения дистанций и вариантов | Разбирается автоматикой; вопрос владельцу не требуется | Без изменений | Нет в календаре: 1 (Забег Дедов морозов и снегурочек) ([источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegvPlanete)) | 359:course_changes:inventory russiarunning commerce 359 s5 a6ba3f5db4d3 |
 | Серия MallRun. Новый год в Планете | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-01-22 ([источник](https://get.run/races/europe/russia/permskiy-kray/perm/seriya-mallrun-novyy-god-v-planete/)) | discovery:d6bda368f5bd11a5fc5a |
 | Карельский экиден | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-01-23 ([источник](https://get.run/races/europe/russia/kareliya/petrozavodsk/karelskiy-ekiden/)) | discovery:0aa2840cbb4d4d924db4 |
 | Трейловый забег «Lake Ice Race» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-01-23 ([источник](https://1begovoy.ru/events/treilovyi-zabeg-lake-ice-race-chelyabinskaya-oblast-miass-2027)) | discovery:912b3e7f84e01bb777b3 |
@@ -215,7 +217,7 @@
 | Арена Полумарафон | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-04-11 ([источник](https://get.run/races/europe/russia/leningradskaya/sankt-peterburg/arena-polumarafon/)) | discovery:6d7df97701e33bedc223 |
 | Арена Полумарафон | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-04-11 ([источник](https://marathonec.ru/arena-polumarafon-3/)) | discovery:981c34761bf3c76b29f1 |
 | Забег «Открытие сезона» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-04-11 ([источник](https://probeg.org/event/79121/)) | discovery:deb9ef949143b33f2c36 |
-| Марьинская стрела | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-04-11 ([источник](https://get.run/races/europe/russia/moskovskaya/moskva/zabeg-marinskaya-strela/)) | discovery:10d6bdb31ad35d533cf6 |
+| Марьинская стрела | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | 2027-09-18 | 2027-04-11 ([источник](https://get.run/races/europe/russia/moskovskaya/moskva/zabeg-marinskaya-strela/)) | discovery:838f461c2fa673cec73e |
 | Рязань: открытие сезона | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-04-11 ([источник](https://get.run/races/europe/russia/ryazanskaya/laskovo/ryazan-otkrytie-sezona/)) | discovery:73b65dd46e4287de2884 |
 | Старое Крюково Марафон (Зеленоград) | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-04-11 ([источник](https://get.run/races/europe/russia/moskovskaya/zelenograd/staroe-kryukovo-marafon-zelenograd/)) | discovery:918938ac01b4006880fb |
 | Томский Космический марафон | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-04-11 ([источник](https://get.run/races/europe/russia/tomskaya/tomsk/tomskiy-kosmicheskiy-marafon/)) | discovery:9d51e3a91b583f747528 |
@@ -611,8 +613,7 @@
 | Экстремальный фестиваль «ГЕШ ИКС» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-09-12 ([источник](https://get.run/races/europe/russia/kemerovskaya-oblast/sheregesh/ekstremalnyy-festival-gesh-iks/)) | discovery:3845ce758f2fe987aa5a |
 | Раменки Марафон | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-09-16 ([источник](https://get.run/races/europe/russia/moskovskaya/moskva/ramenki-marafon/)) | discovery:eb4c1d3234f8d5af27d7 |
 | Laser Night Run | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-09-18 ([источник](https://get.run/races/europe/russia/sverdlovskaya/ekaterinburg/laser-night-run/)) | discovery:5be347a9c304c1bbbaf7 |
-| Детско-семейный забег «Мама, я бегу!» (Марьинская Стрела) | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-09-18 ([источник](https://probeg.org/event/110019/)) | discovery:177afba8e63d92e516c4 |
-| Мама, я бегу! (Марьинская стрела) | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-09-18 ([источник](https://get.run/races/europe/russia/moskovskaya/moskva/mama-ya-begu-marinskaya-strela/)) | discovery:198c789a08541d2d6b1d |
+| Мама, Я Бегу! (Марьинская Стрела) | Изменения дистанций и вариантов | Разбирается автоматикой; вопрос владельцу не требуется | Без изменений | Нет в календаре: 2 (2 км (от 9 лет), 3 км (от 10 лет)) ([источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguMarinskayaStrela2027)) | 360:course_changes:inventory russiarunning commerce 360 s5 b33780eaa7bc |
 | Ночной Забег «Laser Night Run» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-09-18 ([источник](https://probeg.org/event/107194/)) | discovery:f0b79355cde524ddcab9 |
 | City Trail Butovo | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-09-19 ([источник](https://get.run/races/europe/russia/moskovskaya/moskva/city-trail-butovo/)) | discovery:a5f2f76fde14d005433a |
 | Альфа-Банк Донской марафон | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-09-19 ([источник](https://probeg.org/event/71733/)) | discovery:b63b32ef197074daa36c |
@@ -721,7 +722,6 @@
 | Трейловая гонка «Уссури-трейл. Зима» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-12-04 ([источник](https://get.run/races/europe/russia/primorskiy-kray/ussuriysk/treylovaya-gonka-ussuri-treyl-zima/)) | discovery:9ae5b28f757acf78f8f7 |
 | Зимний полумарафон «Европа-Азия» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-12-05 ([источник](https://get.run/races/europe/russia/sverdlovskaya/ekaterinburg/eam-zimniy-polumarafon-evropa-aziya/)) | discovery:36621f3c1455756c2f80 |
 | Красмарафон — «Снежная семерка» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-12-05 ([источник](https://get.run/races/europe/russia/krasnoyarskiy-kray/krasnoyarsk/krasmarafon-snezhnaya-semerka/)) | discovery:e63740cb6303c35c7cc3 |
-| X юбилейный полумарафон «Бегущая Вологда» | Изменения дистанций и вариантов | Разбирается автоматикой; вопрос владельцу не требуется | Без изменений | Исчезло: 1 (Северная ходьба) ([источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda)) | 253:course_changes:inventory new race 253 s5 5840cf330572 |
 | Новогодний марафон «Сосновка» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-12-12 ([источник](https://probeg.org/event/106829/)) | discovery:7c6288e5e3c2445af401 |
 | Mad Fox Ultra | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-12-17 ([источник](https://get.run/races/europe/russia/yaroslavskaya/pereslavl-zalesskiy/mad-fox-ultra/)); 2027-12-17 ([источник](https://probeg.org/event/106413/)) | discovery:d198bfc7ba9ec7a4ccf6 |
 | «Новогодний забег» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-12-18 ([источник](https://probeg.org/event/82253/)) | discovery:e31b3467bb3a59044b10 |
@@ -731,23 +731,6 @@
 | Новогодняя сказка | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-12-19 ([источник](https://get.run/races/europe/russia/leningradskaya/sankt-peterburg/novogodnyaya-skazka/)) | discovery:002b9d9b4e7b3c927c75 |
 | 16-й Традиционный новогодний пробег | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-12-26 ([источник](https://probeg.org/event/106832/)) | discovery:3f54dcf1c9aaf93dd9e0 |
 
-## Зарубежные старты
-
-Сверенный фрагмент даты пропал. Владельцу нужно перепроверить карточку.
-
-| № | Старт | Официальная страница | Пропавший фрагмент | Не найден с |
-| --- | --- | --- | --- | --- |
-| 229 | Килиманджаро марафон | [Источник](https://www.kilimanjaromarathon.com/registration-race-info/race-info/) | 07 February 2027 | 2027-01-02 |
-| 233 | Марафон на Великой Китайской стене | [Источник](https://great-wall-marathon.com/) | Great Wall Marathon 15 May 2027 | 2027-01-02 |
-| 235 | Марафон «Большая пятёрка» | [Источник](https://big-five-marathon.com/) | Big Five Marathon 19 June 2027 | 2027-01-02 |
-| 254 | Пустынный марафон в Петре | [Источник](https://petra-desert-marathon.com/) | Petra Desert Marathon 04 September 2027 | 2027-01-02 |
-| 344 | Марафон Ниагарского водопада | [Источник](https://niagarafallsmarathon.com/marathon-event.html) | Date: Sunday, October 24, 2027 | 2027-01-02 |
-| 352 | Марафон «Первый свет» | [Источник](https://first-light-marathon.com/) | First Light Marathon 23 January 2027 | 2027-01-02 |
-| 353 | Марафон «Затерянный город» | [Источник](https://lost-city-marathon.com/) | Lost City Marathon 27 February 2027 | 2027-01-02 |
-| 354 | Полуночный марафон у ледового фьорда | [Источник](https://icefjord-midnight-marathon.com/) | Icefjord Midnight Marathon 05 June 2027 | 2027-01-02 |
-| 355 | Исландский вулканический марафон | [Источник](https://iceland-volcano-marathon.com/) | Iceland Volcano Marathon 03 July 2027 | 2027-01-02 |
-| 356 | Марафон Полярного круга | [Источник](https://polar-circle-marathon.com/) | Polar Circle Marathon 28 - 29 October 2027 | 2027-01-02 |
-
 ## Зарубежные старты: на официальной странице изменилось
 
 Сверенных строк нет в двух плановых прогонах подряд. Данные календаря не менялись: карточку нужно перепроверить. «Цена по расписанию» — новую цену сборщик не поставил.
@@ -756,7 +739,10 @@
 | --- | --- | --- | --- |
 | 229 | Килиманджаро марафон | [страница](https://www.kilimanjaromarathon.com/registration-race-info/race-info/) — регистрация: «Full Marathon(Sold Out) – 42.2km – 06h30» | 2026-12-31 |
 | 289 | Рождественский полумарафон в Красноярске | [страница](https://krasmarafon.ru/0701) — другая сверенная строка: «МЕСТ НЕТ» | 2026-12-29 |
+| 296 | Blizko Trail | [страница](https://racetime.online/Blizko/blizko-27) — цена: «13K — 2100 ₽ 27K — 2400 ₽ 54K — 2800 ₽» | 2027-01-02 |
 | 297 | Северная дорога в Лавру | [страница](https://racetime.online/Blizko/SDVL27) — цена: «160K — 6000 ₽ 120K — 5000 ₽ 60K — 5000 ₽ 30K — 4000 ₽» | 2026-12-30 |
+| 299 | Угреша-трейл | [страница](https://racetime.online/Blizko/ugresha27) — цена: «7K — 1800 ₽ 15K — 2000 ₽ 30K — 2400 ₽ 60K — 2800 ₽» | 2027-01-02 |
+| 349 | Валенсийский марафон | [страница](https://www.valenciaciudaddelrunning.com/en/marathon/reglamento-42k-valencia-2027/) — вместо страницы открывается другая: нет ни одной сверенной строки | 2027-01-02 |
 
 
 # Не подтверждено перед автоматическим PR
@@ -1017,6 +1003,8 @@
 | X юбилейный полумарафон «Бегущая Вологда» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda) |
 | X юбилейный полумарафон «Бегущая Вологда» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda) |
 | X юбилейный полумарафон «Бегущая Вологда» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda) |
+| X юбилейный полумарафон «Бегущая Вологда» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda) |
+| X юбилейный полумарафон «Бегущая Вологда» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda) |
 | Чарыш трейл / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027) |
 | Чарыш трейл / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027) |
 | Чарыш трейл / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Charyshtreyl2027) |
@@ -1072,3 +1060,18 @@
 | Забег БЕЛЫХ ПОМПОНОВ / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027) |
 | Забег БЕЛЫХ ПОМПОНОВ / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027) |
 | Забег БЕЛЫХ ПОМПОНОВ / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027) |
+| 1 этап Беговые гонки Сочи/Абхазия / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BegovyegonkiSochiAbkhaziya) |
+| 1 этап Беговые гонки Сочи/Абхазия / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BegovyegonkiSochiAbkhaziya) |
+| Ночной забег в Планете / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegvPlanete) |
+| Ночной забег в Планете / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegvPlanete) |
+| Ночной забег в Планете / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegvPlanete) |
+| Ночной забег в Планете / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegvPlanete) |
+| Ночной забег в Планете / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegvPlanete) |
+| Мама, Я Бегу! (Марьинская Стрела) / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguMarinskayaStrela2027) |
+| Мама, Я Бегу! (Марьинская Стрела) / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguMarinskayaStrela2027) |
+| Мама, Я Бегу! (Марьинская Стрела) / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguMarinskayaStrela2027) |
+| Мама, Я Бегу! (Марьинская Стрела) / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguMarinskayaStrela2027) |
+| Мама, Я Бегу! (Марьинская Стрела) / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguMarinskayaStrela2027) |
+| Мама, Я Бегу! (Марьинская Стрела) / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguMarinskayaStrela2027) |
+| Мама, Я Бегу! (Марьинская Стрела) / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguMarinskayaStrela2027) |
+| Мама, Я Бегу! (Марьинская Стрела) / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguMarinskayaStrela2027) |
