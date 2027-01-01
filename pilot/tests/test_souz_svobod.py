@@ -42,3 +42,6 @@ class SouzSvobodTests(unittest.TestCase):
             records = bind_inventory(dict(observed=[changed]), race)['observed']
             self.assertIsNone(records[0]['catalog_id'])
             self.assertTrue(catalogue_gaps(records, race, 'running_courses', [4]))
+        unrelated = dict(race, slots=[dict(self.slot, sourceBinding={})])
+        records = bind_inventory(dict(observed=[row]), unrelated)['observed']
+        self.assertIsNone(records[0]['catalog_id'])
