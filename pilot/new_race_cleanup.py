@@ -89,6 +89,7 @@ def place_name(place):
             continue
         part = re.sub(r'^с\.\s*', 'село ', part)
         part = re.sub(r'^(?:г\.|город)\s*', '', part, flags=re.I).strip()
+        part = re.sub(r'^([А-ЯЁ][а-яё]{3,})\.$', r'\1', part)  # «г. Пермь., поселок Гамово»
         lead = next((r for r in regions if _fold(part).startswith(r + ' ')), None)
         if lead:
             part = part[len(lead):].strip()  # «Алтайский край Курьинском районе…» без запятой
@@ -119,6 +120,8 @@ def place_problems(place):
         problems.append('остался адрес')
     if len(shown) > 90:
         problems.append('слишком длинное')
+    if _is_shouting(shown, 0.8):
+        problems.append('заглавными буквами')
     return problems
 
 def addition_summary(row):
@@ -216,10 +219,20 @@ def _sentence_case(text, proper, brand=False):
     return ''.join(result)
 
 
+_PICTOGRAPHS = re.compile('[\U0001F000-\U0001FAFF\u2600-\u27bf\ufe0f\u200d]')
+_ROMAN = re.compile(r'\b(?=[ХXIVL]*[XIVL])(?=[XIVL]*Х)[ХXIVL]{2,}\b')
+_DAY_MONTH = r'(?:0?[1-9]|[12]\d|3[01])\.(?:0[1-9]|1[0-2])'
+# Только с годом: короткое «… 07.01.» в каталоге оставлено вручную.
+_DATE_TAIL = re.compile(r'[\s,]+(?:' + _DAY_MONTH + r'(?:\.20\d\d)?\s*[-–—]\s*)?' + _DAY_MONTH + r'\.20\d\d\.?\s*$')
+
+
 def race_name(name, place=''):
     """Название без года сезона, без повтора города в хвосте и без сплошных заглавных."""
     text = guillemets(re.sub(r'\s+', ' ', str(name or '')).strip())
     original = text
+    text = ' '.join(_PICTOGRAPHS.sub(' ', text).split())
+    text = _ROMAN.sub(lambda m: m[0].replace('Х', 'X'), text)  # «ХXVIII»: русская Х в римском числе
+    text = _DATE_TAIL.sub('', text)  # «… г. Самара 2027 12.06.2027», «… 17.07 - 18.07.»: дата стоит в своей колонке
     text = re.sub(r'\s*[-–—]?\s*\b2027\b\s*(?:г\.?|года?)?', ' ', text)
     text = re.sub(r'\s+([,.!?»)])', r'\1', text)
     text = re.sub(r'\s+_\s+', ' — ', text)  # «ФЕСТИВАЛЬ БЕГА _ 7 день» на RussiaRunning

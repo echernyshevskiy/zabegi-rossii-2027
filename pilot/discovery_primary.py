@@ -19,6 +19,7 @@ from urllib.parse import urljoin, urlsplit
 
 from bs4 import BeautifulSoup
 
+from pilot import aggregator_links
 from pilot.calendar_discovery import dated
 from pilot.check_sources import SOURCE_REGISTRY, event_url_key, location_key, race_name_key
 from pilot.proposal_inbox import public_target
@@ -85,7 +86,8 @@ def target(row):
 def request(url):
     """Reviewed routes only; validate/pin public IP, no redirects, bounded gzip."""
     hero_formats = formats_url(url)
-    if url != HERO_URL and not hero_formats and not re.fullmatch(r'https://iron-star\.com/event/(?:manstar|ironlady)-[a-z0-9-]+-2027', url) and not reviewed_url(url):
+    if (url != HERO_URL and not hero_formats and not re.fullmatch(r'https://iron-star\.com/event/(?:manstar|ironlady)-[a-z0-9-]+-2027', url)
+            and not aggregator_links.EVENT.fullmatch(url) and not reviewed_url(url)):
         raise ValueError('Primary-source route is not reviewed')
     parsed, address = public_target(url)
     connection = http.client.HTTPSConnection(parsed.hostname, timeout=25)
