@@ -822,9 +822,9 @@
       "url": "https://toplist.run/race/3vershiny-2027",
       "fields": {},
       "inventory": {
-        "46923": {"id":1,"catalogue":{"km":3,"name":null,"date":"2027-02-13","audience":null},"observed":{"name":"3 км / +285 м / 1Вершина","km":3,"date":"2027-02-13","relay":false,"audience":"unknown","variants":[{"code":"46923","name":"3 км / +285 м / 1Вершина"}]}},
-        "46921": {"id":2,"catalogue":{"km":9.8,"name":null,"date":"2027-02-13","audience":null},"observed":{"name":"9.8 км / +880 м / 3Вершины","km":9.8,"date":"2027-02-13","relay":false,"audience":"unknown","variants":[{"code":"46921","name":"9.8 км / +880 м / 3Вершины"}]}},
-        "46922": {"id":3,"catalogue":{"km":18.5,"name":null,"date":"2027-02-13","audience":null},"observed":{"name":"18.5 км / +1520 м / 5Вершин","km":18.5,"date":"2027-02-13","relay":false,"audience":"unknown","variants":[{"code":"46922","name":"18.5 км / +1520 м / 5Вершин"}]}}
+        "46923": {"id":1,"previous_observed_name":"3 км / +285 м","catalogue":{"km":3,"name":null,"date":"2027-02-13","audience":null},"observed":{"name":"3 км / +285 м / 1Вершина","km":3,"date":"2027-02-13","relay":false,"audience":"unknown","variants":[{"code":"46923","name":"3 км / +285 м / 1Вершина"}]}},
+        "46921": {"id":2,"previous_observed_name":"9.8 км / +880 м","catalogue":{"km":9.8,"name":null,"date":"2027-02-13","audience":null},"observed":{"name":"9.8 км / +880 м / 3Вершины","km":9.8,"date":"2027-02-13","relay":false,"audience":"unknown","variants":[{"code":"46921","name":"9.8 км / +880 м / 3Вершины"}]}},
+        "46922": {"id":3,"previous_observed_name":"18.5 км / +1520 м","catalogue":{"km":18.5,"name":null,"date":"2027-02-13","audience":null},"observed":{"name":"18.5 км / +1520 м / 5Вершин","km":18.5,"date":"2027-02-13","relay":false,"audience":"unknown","variants":[{"code":"46922","name":"18.5 км / +1520 м / 5Вершин"}]}}
       }
     },
     "toplist-117": {
@@ -1478,9 +1478,9 @@
       "url": "https://toplist.run/race/3vershiny-2027",
       "fields": {},
       "inventory": {
-        "46923": {"id":1,"catalogue":{"km":3,"name":null,"date":"2027-02-13","audience":null},"observed":{"name":"3 км / +285 м / 1Вершина","km":3,"date":"2027-02-13","relay":false,"audience":"unknown","variants":[{"code":"46923","name":"3 км / +285 м / 1Вершина"}]}},
-        "46921": {"id":2,"catalogue":{"km":9.8,"name":null,"date":"2027-02-13","audience":null},"observed":{"name":"9.8 км / +880 м / 3Вершины","km":9.8,"date":"2027-02-13","relay":false,"audience":"unknown","variants":[{"code":"46921","name":"9.8 км / +880 м / 3Вершины"}]}},
-        "46922": {"id":3,"catalogue":{"km":18.5,"name":null,"date":"2027-02-13","audience":null},"observed":{"name":"18.5 км / +1520 м / 5Вершин","km":18.5,"date":"2027-02-13","relay":false,"audience":"unknown","variants":[{"code":"46922","name":"18.5 км / +1520 м / 5Вершин"}]}}
+        "46923": {"id":1,"previous_observed_name":"3 км / +285 м","catalogue":{"km":3,"name":null,"date":"2027-02-13","audience":null},"observed":{"name":"3 км / +285 м / 1Вершина","km":3,"date":"2027-02-13","relay":false,"audience":"unknown","variants":[{"code":"46923","name":"3 км / +285 м / 1Вершина"}]}},
+        "46921": {"id":2,"previous_observed_name":"9.8 км / +880 м","catalogue":{"km":9.8,"name":null,"date":"2027-02-13","audience":null},"observed":{"name":"9.8 км / +880 м / 3Вершины","km":9.8,"date":"2027-02-13","relay":false,"audience":"unknown","variants":[{"code":"46921","name":"9.8 км / +880 м / 3Вершины"}]}},
+        "46922": {"id":3,"previous_observed_name":"18.5 км / +1520 м","catalogue":{"km":18.5,"name":null,"date":"2027-02-13","audience":null},"observed":{"name":"18.5 км / +1520 м / 5Вершин","km":18.5,"date":"2027-02-13","relay":false,"audience":"unknown","variants":[{"code":"46922","name":"18.5 км / +1520 м / 5Вершин"}]}}
       }
     },
     "toplist-commerce-117": {
