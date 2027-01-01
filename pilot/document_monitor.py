@@ -400,6 +400,8 @@ def update(report,baselines,previous,decisions,*,loader=download):
     if report.get('status')=='skipped':
         report['document_monitor']=dict(state.get('summary',{}),skipped=True)
         return state
+    archived=set(report.get('archived_race_ids', ()))
+    baselines={name:race for name,race in baselines.items() if race['id'] not in archived}
     definitions=configured_sources(baselines)
     from pilot.document_schedule import profiles,extract_schedule,attach
     schedule_profiles=profiles()

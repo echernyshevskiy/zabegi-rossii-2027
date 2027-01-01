@@ -44,6 +44,7 @@ test('Moscow midnight ages a field on an already-open page',()=>{
   const NativeDate=Date;
   ctx.Date=class extends NativeDate{constructor(...args){super(...(args.length?args:['2026-12-08T21:00:00Z']));}};
   ctx.races=[r];ctx.registrationPresentation=()=>({state:'open',label:'Открыта'});
+  ctx.publishedRaces=ctx.catalogRaces=ctx.races;ctx.raceIsPast=()=>false;
   let refreshes=0;ctx.refresh=()=>refreshes++;ctx.drawShortlist=()=>{};
   vm.runInContext(script('updateRegistrationClock'),ctx);
   ctx.updateRegistrationClock();ctx.updateRegistrationClock();

@@ -16,7 +16,7 @@ import threading
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from test_card_details import build, check_live_site  # noqa: E402
+from test_card_details import build, check_live_site, freeze_browser_date  # noqa: E402
 
 PROBE = r'''
 ;(()=>{
@@ -104,6 +104,7 @@ class MayorViewTests(unittest.TestCase):
             script = next((site.parent/'assets').glob('calendar.*.js'))
             with script.open('a', encoding='utf-8') as output:
                 output.write(PROBE)
+            freeze_browser_date(script)
             handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=directory)
             handler.func.log_message = lambda *args: None
             server = http.server.ThreadingHTTPServer(('127.0.0.1', 0), handler)

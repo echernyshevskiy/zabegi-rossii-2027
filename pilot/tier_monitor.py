@@ -98,7 +98,8 @@ def update(report,baselines,previous=None,*,now=None,commerce=None):
     if state.get('version')!=1 or not isinstance(state.get('sources'),dict) or not isinstance(state.get('races'),dict):raise ValueError('Invalid tier source journal')
     from pilot.check_sources import MOSCOW
     today=now.astimezone(MOSCOW).date().isoformat()
-    tiers=tier_ids(baselines);definitions={s.key:s for s in configured_sources(baselines)};alerts=[]
+    tiers=tier_ids(baselines)-set(report.get('archived_race_ids', ()))
+    definitions={s.key:s for s in configured_sources(baselines)};alerts=[]
     valid_prices={};valid_status={};unpublished_prices=set()
     disabled_prices=defaultdict(set);disappeared_prices=defaultdict(set);source_failures=defaultdict(set)
     for result in report.get('sources',[]) if report.get('input')=='live' else []:
