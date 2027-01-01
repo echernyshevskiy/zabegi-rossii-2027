@@ -2246,6 +2246,119 @@
           "reported_km": 20
         }
       }
+    },
+    "54": {
+      "provider": "russiarunning",
+      "code": "swamp2027",
+      "course_map": {
+        "swamp2027500": {
+          "id": 1,
+          "name": "500м",
+          "reported_km": 0.5
+        },
+        "swamp20271": {
+          "id": 2,
+          "name": "1 км",
+          "reported_km": 1
+        },
+        "swamp2027t7": {
+          "id": 3,
+          "name": "Т-7",
+          "reported_km": 7
+        },
+        "swamp2027t15": {
+          "id": 4,
+          "name": "Т-15",
+          "reported_km": 15
+        },
+        "swamp2027t30": {
+          "id": 5,
+          "name": "Т-30",
+          "reported_km": 30
+        }
+      }
+    },
+    "60": {
+      "provider": "russiarunning",
+      "code": "sand2027",
+      "course_map": {
+        "sand2027500": {
+          "id": 1,
+          "name": "500м",
+          "reported_km": 0.5
+        },
+        "sand20271": {
+          "id": 2,
+          "name": "1 км",
+          "reported_km": 1
+        },
+        "sand2027t7": {
+          "id": 3,
+          "name": "Т-7",
+          "reported_km": 7
+        },
+        "sand2027dt": {
+          "id": 4,
+          "name": "Догтрейл 7км",
+          "reported_km": 7
+        },
+        "sand2027t15": {
+          "id": 5,
+          "name": "Т-15",
+          "reported_km": 15
+        },
+        "sand2027t30": {
+          "id": 6,
+          "name": "Т-30",
+          "reported_km": 30
+        }
+      }
+    },
+    "63": {
+      "provider": "russiarunning",
+      "code": "night2027",
+      "course_map": {
+        "night2027t6": {
+          "id": 1,
+          "name": "Т-6,6",
+          "reported_km": 6.6
+        },
+        "night2027t13": {
+          "id": 2,
+          "name": "Т-13",
+          "reported_km": 13
+        },
+        "night2027dt": {
+          "id": 3,
+          "name": "Догтрейл 6,6км",
+          "reported_km": 6.6
+        },
+        "night2027500": {
+          "id": 4,
+          "name": "500м",
+          "reported_km": 0.5
+        },
+        "night20271": {
+          "id": 5,
+          "name": "1 км",
+          "reported_km": 1
+        }
+      }
+    },
+    "295": {
+      "provider": "limetime",
+      "url": "https://racetime.online/ti/GeorgPM2027",
+      "title": "VIII Георгиевский полумарафон",
+      "aliases": {
+        "VIII Георгиевский полумарафон": 21.1
+      },
+      "bindings": {
+        "VIII Георгиевский полумарафон": {
+          "id": 1,
+          "km": 21.1,
+          "name": "21,1 км"
+        }
+      }
     }
   }
 }

@@ -6651,7 +6651,8 @@
         ],
         "regulationUrl": "https://hardadventure.ru/info2027swamp",
         "deadline": "2027-08-26",
-        "state": "planned"
+        "state": "open",
+        "regUrl": "https://reg.russiarunning.com/event/swamp2027"
       },
       "distance_ids": [
         1,
@@ -6674,6 +6675,15 @@
             "Т-7: Период 1: 2800р Период 2: 3100р Период 3: 3600р",
             "Детские старты: Период 1: 1650р Период 2: 1850р Период 3: 2200р",
             "Заявки принимаются до 26.08.2027г."
+          ]
+        },
+        {
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=swamp2027",
+          "fragments": [
+            "\"code\":\"swamp2027\"",
+            "\"registrationDateState\":2",
+            "\"disableRegistration\":false",
+            "\"isParticipantLimitReached\":false"
           ]
         }
       ]
@@ -6788,7 +6798,8 @@
         ],
         "regulationUrl": "https://hardadventure.ru/info2027sand",
         "deadline": "2027-09-30",
-        "state": "planned"
+        "state": "open",
+        "regUrl": "https://reg.russiarunning.com/event/sand2027"
       },
       "distance_ids": [
         1,
@@ -6812,6 +6823,15 @@
             "Т-7, Догтрейл: Период 1: 2800р Период 2: 3100р Период 3: 3600р",
             "Детские старты: Период 1: 1650р Период 2: 1850р Период 3: 2200р",
             "Заявки принимаются до 30.09.2027г."
+          ]
+        },
+        {
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=sand2027",
+          "fragments": [
+            "\"code\":\"sand2027\"",
+            "\"registrationDateState\":2",
+            "\"disableRegistration\":false",
+            "\"isParticipantLimitReached\":false"
           ]
         }
       ]
@@ -6934,7 +6954,8 @@
         ],
         "regulationUrl": "https://hardadventure.ru/info2027night",
         "deadline": "2027-10-27",
-        "state": "planned"
+        "state": "open",
+        "regUrl": "https://reg.russiarunning.com/event/night2027"
       },
       "distance_ids": [
         1,
@@ -6969,6 +6990,15 @@
             "Т-6,6, Догтрейл: Период 1: 2800р Период 2: 3100р Период 3: 3600р",
             "Детские старты: Период 1: 1650р Период 2: 1850р Период 3: 2200р",
             "Заявки принимаются до 27.10.2027г."
+          ]
+        },
+        {
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=night2027",
+          "fragments": [
+            "\"code\":\"night2027\"",
+            "\"registrationDateState\":2",
+            "\"disableRegistration\":false",
+            "\"isParticipantLimitReached\":false"
           ]
         }
       ]
