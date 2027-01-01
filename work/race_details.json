@@ -21839,26 +21839,6 @@
         "price": 2400
       },
       {
-        "km": 5,
-        "name": "Северная ходьба",
-        "date": "2027-12-12",
-        "time": "11:00",
-        "id": 4,
-        "legacyKeys": [
-          [
-            5,
-            "Северная ходьба"
-          ]
-        ],
-        "sourceBinding": {
-          "source": "new-race-253",
-          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda",
-          "code": "d18d2c77-8069-4f99-9ad3-f2167335d34c"
-        },
-        "label": "Северная ходьба · 5 км",
-        "price": 0
-      },
-      {
         "id": 5,
         "name": "2028 М",
         "label": "2028 м",
@@ -21878,6 +21858,30 @@
           "code": "548e79c2-340e-4449-9cb4-24dd0759c1bf"
         },
         "price": 1000
+      }
+    ],
+    "retiredSlots": [
+      {
+        "km": 5,
+        "name": "Северная ходьба",
+        "date": "2027-12-12",
+        "time": "11:00",
+        "id": 4,
+        "legacyKeys": [
+          [
+            5,
+            "Северная ходьба"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-253",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda",
+          "code": "d18d2c77-8069-4f99-9ad3-f2167335d34c"
+        },
+        "label": "Северная ходьба · 5 км",
+        "price": 0,
+        "replacedBy": null,
+        "reason": "Северная ходьба не ведётся дистанцией (решение владельца 01.01.2027)"
       }
     ],
     "state": "open",
@@ -21922,12 +21926,6 @@
         "kind": "missing",
         "field": "course",
         "slot_id": 3,
-        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda"
-      },
-      "missing:4": {
-        "kind": "missing",
-        "field": "course",
-        "slot_id": 4,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda"
       },
       "missing:5": {
