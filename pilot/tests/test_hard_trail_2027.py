@@ -4,6 +4,7 @@ from pathlib import Path
 
 from pilot.abroad_additions import check_profile
 from pilot.check_sources import SOURCE_REGISTRY, parse_html_programme
+from pilot.commercial import config
 from pilot.course_identity import bind_result
 from pilot.race_additions import profiles
 
@@ -62,8 +63,12 @@ class HardTrail2027Test(unittest.TestCase):
             self.assertEqual(bound, {code: event['courses'][code]['id'] for code in expected})
 
     def test_ticket_maps_point_to_profile_courses(self):
-        for rid in ('20', '30'):
-            course_map = SOURCE_REGISTRY['platform_events'][rid]['course_map']
+        commercial_events = config()['events']
+        for rid in STAGES:
+            event = SOURCE_REGISTRY['platform_events'][rid]
+            course_map = event['course_map']
+            self.assertEqual(commercial_events[rid]['code'], event['code'])
+            self.assertEqual(commercial_events[rid]['course_map'], course_map)
             slots = {slot['id']: slot for slot in profiles()[rid]['detail']['slots']}
             self.assertEqual(sorted(rule['id'] for rule in course_map.values()), sorted(slots))
             for rule in course_map.values():
