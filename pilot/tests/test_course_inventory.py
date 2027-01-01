@@ -253,6 +253,26 @@ class InventoryChecks(unittest.TestCase):
         changed = compare(compare_reviewed_reference([other_edition], reviewed), reviewed)
         self.assertEqual(changed['changed'][0]['fields']['km'], {'before': 42.2, 'after': 42.195})
 
+    def test_pinned_open_audience_reconciles_only_the_same_raw_snapshot(self):
+        from pilot.course_inventory import compare_reviewed_reference
+        from pilot.course_matching import REVIEW_IDENTITY, apply_reviews
+
+        raw = dict(course('short', 2, '2 км'), raw_km=2, audience='unknown',
+                   regulation_code='published-regulation')
+        rule = dict(expected={k: raw[k] for k in REVIEW_IDENTITY},
+                    conditions={'regulation_code': 'published-regulation'},
+                    set={'audience': 'adult'},
+                    note='Дистанция открыта для взрослых', url='https://example.org/rules.pdf')
+        reviewed = apply_reviews([raw], {'short': rule})
+        self.assertEqual(compare(compare_reviewed_reference([raw], reviewed), reviewed), {})
+        self.assertEqual(raw['audience'], 'unknown')
+        for different in (dict(raw, regulation_code='other-regulation'), dict(raw, audience='kids'),
+                          dict(raw, date='2027-03-15'), dict(raw, mapping_changed=True)):
+            with self.subTest(reference=different):
+                reference = compare_reviewed_reference([different], reviewed)
+                self.assertEqual(reference, [different])
+                self.assertTrue(compare(reference, reviewed))
+
     def test_reviewed_rename_only_covers_the_same_course_and_single_ticket(self):
         from pilot.course_inventory import compare_reviewed_reference
 
