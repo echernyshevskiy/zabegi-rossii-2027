@@ -9,6 +9,7 @@ from pilot.candidate_cards import extract,length
 from pilot.autopilot import classify
 from pilot.autopilot_data import patch as apply,value
 from pilot.new_race_commands import select,fresh,build
+from pilot.new_race_sources import parse
 from pilot.review_transport import BOT
 
 NOW=datetime(2026,12,10,12,tzinfo=timezone.utc)
@@ -32,6 +33,35 @@ class Admission(unittest.TestCase):
         self.assertEqual(detail['newUntil'],'2026-12-24');self.assertEqual(detail['slots'][0]['id'],1)
         self.assertEqual(json.loads(out['work/distance_ids.json'])['races']['2'],[1]);self.assertEqual(value({c['name']:detail},change,out['work/races.txt']),change['new'])
         self.assertEqual(len(classify([change],day='2026-12-10',auto_apply='on')['automatic']),1)
+
+    def test_event_time_tariff_twins_and_season_pass_are_not_course_facts(self):
+        base=payload()['races'][0]
+        p=payload();p['races']=[dict(base,code=c,name=name,distance=km) for c,name,km in [
+            ('a','7 км индивидуальное участие ОПТИМУМ',7),('b','7 км индивидуальное участие ЭКОНОМ',7),
+            ('c','10 км',10),('d','все этапы',15)]]
+        c=extract(raw(p),ROUTE,n.rules(),NOW)
+        change=n.change(c,2,'2026-12-10',ROUTE,NOW.isoformat());detail=change['new']['detail']
+        self.assertEqual([(s['name'],s.get('label'),s.get('time')) for s in detail['slots']],
+                         [('7 км индивидуальное участие ЭКОНОМ','7 км',None),('10 км',None,None)])
+        n.verify_card(change['new'],2,c)
+        # Ежедневная сверка добавленного старта не возвращает отброшенное.
+        baseline=dict(id=2,slots=detail['slots'],distances=[7,10],dates=['2027-01-20']*2)
+        fields=parse(raw(p),baseline,route=ROUTE,identity_version=2,added=detail['newRaceSource'])
+        self.assertFalse([f for f in fields if f['field']=='slot_start'])
+        inventory=next(f for f in fields if f['field']=='course_inventory')
+        self.assertEqual(sorted(r['code'] for r in inventory['observed']),['b','c'])
+
+    def test_different_platform_times_are_kept(self):
+        p=payload();base=p['races'][0]
+        p['races'].append(dict(base,code='half',name='21,1 км',distance=21.1,raceDate='2027-01-20T09:00:00'))
+        slots=n.change(extract(raw(p),ROUTE,n.rules(),NOW),2,'2026-12-10',ROUTE,NOW.isoformat())['new']['detail']['slots']
+        self.assertEqual(sorted(s['time'] for s in slots),['09:00','10:00'])
+
+    def test_name_segments_and_day_range(self):
+        from pilot.new_race_cleanup import race_name
+        self.assertEqual(race_name('МУЛЬТИ СЕРИЯ — ДИСНЕЙ'),'Мульти серия — Дисней')
+        self.assertEqual(race_name('Фестиваль «УЛЬТРА100» 14 - 15 августа'),'Фестиваль «УЛЬТРА100»')
+        self.assertEqual(race_name('Забег Победы 9 мая'),'Забег Победы 9 мая')
 
     def test_clean_row_without_template_note(self):
         # Известно — пишем, неизвестно — молчим: без шаблонного примечания, регион по месту, имя без заглавных и года.

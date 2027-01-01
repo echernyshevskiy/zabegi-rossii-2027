@@ -157,12 +157,16 @@ def _hyphenated():
     return {_fold(w): w for n in names for w in _WORD.findall(n) if '-' in w}
 
 
+PROPER_WORDS = ('дисней', 'тимон', 'пумба')  # имена собственные, не связанные с местом
+
+
 def _proper_nouns(place):
     """Слова, которые пишутся с заглавной: города, регионы одним словом и их падежные формы."""
     rules = _place_rules()
     names = [n for group in rules['cities'].values() for n in group]
     names += [n for group in rules['regions'].values() for n in group if ' ' not in n]
     words = {_fold(w) for n in names for w in _WORD.findall(n)}
+    words.update(PROPER_WORDS)
     words.update(_fold(w) for w in _WORD.findall(place or '') if w[:1].isupper() and not w.isupper())
     stems = {w[:5] for w in words if len(w) >= 6 and not re.search('[a-z]', w)}
     return words, stems
@@ -224,6 +228,9 @@ _ROMAN = re.compile(r'\b(?=[ХXIVL]*[XIVL])(?=[XIVL]*Х)[ХXIVL]{2,}\b')
 _DAY_MONTH = r'(?:0?[1-9]|[12]\d|3[01])\.(?:0[1-9]|1[0-2])'
 # Только с годом: короткое «… 07.01.» в каталоге оставлено вручную.
 _DATE_TAIL = re.compile(r'[\s,]+(?:' + _DAY_MONTH + r'(?:\.20\d\d)?\s*[-–—]\s*)?' + _DAY_MONTH + r'\.20\d\d\.?\s*$')
+# «… 14 - 15 августа»: только диапазон дней; «Забег 9 мая» остаётся названием.
+_DAYS_TAIL = re.compile(r'[\s,]+\d{1,2}\s*[-–—]\s*\d{1,2}\s+(?:января|февраля|марта|апреля|мая|июня|июля|'
+                        r'августа|сентября|октября|ноября|декабря)\.?\s*$', re.I)
 
 
 def race_name(name, place=''):
@@ -237,6 +244,7 @@ def race_name(name, place=''):
     text = re.sub(r'\s+([,.!?»)])', r'\1', text)
     text = re.sub(r'\s+_\s+', ' — ', text)  # «ФЕСТИВАЛЬ БЕГА _ 7 день» на RussiaRunning
     text = re.sub(r'\s+', ' ', text).strip(' -–—,')
+    text = _DAYS_TAIL.sub('', text)
     city = re.search(r'[\s,–—-]+(?:город|г\.)\s*([' + CYRILLIC + r'][' + CYRILLIC + r'\- ]+)$', text)
     if city and _contains(place, city.group(1).strip()) is not None:
         text = text[:city.start()].strip(' -–—,')
@@ -329,6 +337,41 @@ def course_fields(name, km, kids=False):
     if high is not None:
         fields['maxAge'] = high
     return fields
+
+
+def common_platform_time(slots):
+    """Одно время у двух и более дистанций — обычно начало мероприятия, а не их старт."""
+    times = [s['time'] for s in slots if s.get('time')]
+    return times[0] if len(times) >= 2 and len(set(times)) == 1 else None
+
+
+_TARIFF = re.compile(r'\s*[-–—(]*\s*(?<![\w-])(эконом|оптимум|стандарт|премиум|vip)(?![\w-])\)?', re.I)
+
+
+def tariff_name(name):
+    """Название дистанции без слова тарифа: «7 км индивидуальное участие ЭКОНОМ» → «7 км»."""
+    text = _TARIFF.sub('', str(name or ''))
+    return ' '.join(re.sub(r'индивидуальное участие', '', text, flags=re.I).split())
+
+
+def tariff_variants(slots):
+    """Тарифы одной дистанции площадка заводит отдельными строками.
+
+    Возвращает {код оставленного варианта: коды повторов}. Остаётся самый дешёвый,
+    при равенстве — «эконом».
+    """
+    groups = {}
+    for slot in slots:
+        if _TARIFF.search(slot['name']):
+            key = (_fold(tariff_name(slot['name'])), slot['km'], slot.get('date'),
+                   slot.get('disciplineCode'), slot.get('audience'))
+            groups.setdefault(key, []).append(slot)
+    result = {}
+    for group in groups.values():
+        if len(group) > 1:
+            kept = min(group, key=lambda s: (s.get('price', float('inf')), 'эконом' not in _fold(s['name']), s['code']))
+            result[kept['code']] = sorted(s['code'] for s in group if s is not kept)
+    return result
 
 
 def course_label(name, km, kids=False):

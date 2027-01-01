@@ -48,7 +48,7 @@ def russiarunning(data,route,rules,now):
     facts=core(data,route);payload=json.loads(data);slots=[];states=[]
     if any(re.search(p,clean(payload.get('eventAddress')),re.I) for p in rules['exclude_patterns']):raise ValueError('Excluded registration venue')
     for row,start,km in sorted(russiarunning_course_starts(russiarunning_slots(payload,facts['dates'])),key=lambda x:x[0]['code']):
-        if km is None or re.search(r'пожертв|не бегу|трансфер|стартов\w* пакет|часов\w* бег|бег.*час',row['name'],re.I):continue
+        if km is None or re.search(r'пожертв|не бегу|трансфер|стартов\w* пакет|часов\w* бег|бег.*час|все\s+этапы|весь\s+сезон|абонемент',row['name'],re.I):continue
         who=audience(row['name'],km,rules,row.get('maximumAge',row.get('maxAge')))
         if who=='unknown':continue
         slot=dict(code=row['code'],km=km,name=clean(row['name']),date=start.date().isoformat(),audience=who)
