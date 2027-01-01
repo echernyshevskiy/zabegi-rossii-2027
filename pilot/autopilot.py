@@ -429,16 +429,21 @@ def annotate(changes,report,races,state,day,tier_ids=()):
         if name not in races:continue
         rank=source_rank(result['source'],result['url'],SOURCE_REGISTRY)
         if rank not in (1,2):continue
+        ticket_only = result.get('ticket_only', False)
         if '404' in str(result.get('error','')):
-            event_checks[name].append((rank,False,result['url']));continue
+            if not ticket_only:
+                event_checks[name].append((rank, False, result['url']))
+            continue
         if 'error' in result:continue
-        event_checks[name].append((rank,True,result['url']))
+        if not ticket_only:
+            event_checks[name].append((rank,True,result['url']))
         for f in result.get('fields',[]):
             if f['field']!='course_inventory' or f.get('scope','running_courses')!='running_courses' or f.get('decision')=='review':continue
             try:records=[] if f['observed']==[] else validated(f['observed'])
             except ValueError:continue
             for s in races[name].get('slots',[]):
-                key='missing:'+str(s['id'])
+                if ticket_only and s['id'] not in f.get('tracked_ids', ()):
+                    continue
                 found=any(r.get('catalog_id')==s['id'] or s['id'] in [target['id'] for target in r.get('catalogue_group',[])] for r in records)
                 missing[name,s['id']].append((rank,result['checked_at'],found,result['url']))
     for name,checks in event_checks.items():
