@@ -153,6 +153,27 @@ class AbroadUpdateTests(unittest.TestCase):
         # их тоже подтверждает профиль, российские проверки цен и регистрации их не ищут.
         self.profile['detail']['slots'][0]['price'] = self.profile['detail']['slots'][0].get('price', 0) + 10
         self.profile['detail']['state'] = 'closed' if self.profile['detail'].get('state') != 'closed' else 'open'
+        # При смене цены и статуса редактор обновляет также правила и строки источника.
+        from pilot.abroad_additions import check_profile
+        with self.assertRaisesRegex(ValueError, 'статус не совпадает|нужна цена профиля'):
+            check_profile(self.profile)
+        first = self.profile['pages'][0]
+        slot = self.profile['detail']['slots'][0]
+        state = self.profile['detail']['state']
+        for rule in self.profile['commerce']:
+            if rule['field'] == 'registration':
+                rule.update(state=state)
+                fragment = f'2027 registration is {state}'
+            elif rule.get('slot_id') == slot['id']:
+                rule.update(price=slot['price'])
+                fragment = f"2027 race {slot['km']} km {rule['currency']} {slot['price']}"
+            else:
+                continue
+            first['fragments'].remove(rule['fragment'])
+            for item in rule.pop('requires', []):
+                first['fragments'].remove(item['fragment'])
+            first['fragments'].append(fragment)
+            rule.update(fragment=fragment)
         self.files['head'] = self.head(self.profile)
         pages = {p['url']: ('<p>' + '</p><p>'.join(p['fragments']) + '</p>').encode() for p in self.profile['pages']}
         output, fetched = self.validators(pages)
