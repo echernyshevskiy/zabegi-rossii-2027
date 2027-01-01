@@ -40,15 +40,21 @@ def rub(value,currency):
     return None
 
 
+# Площадка указала не ту длину; сверено с сайтом организатора и подтверждено владельцем.
+LENGTH_FIXES={('FESTIVALULTRA1002027','602e7ade-f755-489e-ac53-f4f3a08dfc70'):21}  # «ПОЛЫНЬ 21 КМ»: 25 → 21
+
+
 def russiarunning(data,route,rules,now):
     from pilot.surface import rr_text
     from pilot.primary_platforms import russiarunning as core
     from pilot.check_sources import russiarunning_slots,russiarunning_course_starts
     from pilot.registration_status import rr_course,aggregate
+    from pilot.scope_policy import not_our_distance
     facts=core(data,route);payload=json.loads(data);slots=[];states=[]
     if any(re.search(p,clean(payload.get('eventAddress')),re.I) for p in rules['exclude_patterns']):raise ValueError('Excluded registration venue')
     for row,start,km in sorted(russiarunning_course_starts(russiarunning_slots(payload,facts['dates'])),key=lambda x:x[0]['code']):
-        if km is None or re.search(r'пожертв|не бегу|трансфер|стартов\w* пакет|часов\w* бег|бег.*час|все\s+этапы|весь\s+сезон|абонемент',row['name'],re.I):continue
+        if km is None or not_our_distance(row['name']) or re.search(r'пожертв|не бегу|трансфер|стартов\w* пакет|часов\w* бег|бег.*час|все\s+этапы|весь\s+сезон|абонемент',row['name'],re.I):continue
+        km=LENGTH_FIXES.get((route['code'],row['code']),km)
         who=audience(row['name'],km,rules,row.get('maximumAge',row.get('maxAge')))
         if who=='unknown':continue
         slot=dict(code=row['code'],km=km,name=clean(row['name']),date=start.date().isoformat(),audience=who)
@@ -275,6 +281,8 @@ def extract(data,route,rules,now=None):
         from pilot.zabeg_series import adjust
         card=adjust(card,route)
     from pilot.ascent import from_label
+    from pilot.scope_policy import not_our_distance
+    card['slots']=[s for s in card['slots'] if not not_our_distance(s['name'])]
     for slot in card['slots']:
         ascent=from_label(slot['name'])
         if ascent is not None and slot.get('audience')=='adult':slot['ascent']=ascent

@@ -280,6 +280,9 @@ _UNIT = re.compile(r'(\d+(?:[.,]\d+)?)\s*(км|километр(?:а|ов)?|ме
 _TAIL = re.compile(r'^(.*?\d\s*(?:км|м|метр\w*|километр\w*))\.\s+\S.*$', re.I)
 
 
+_STATED = re.compile(r'\s*\(\s*(\d+(?:[.,]\d+)?)\s*(?:км|km)(?![а-яё]).*$', re.I)
+
+
 def _km_text(km):
     return f'{round(km * 1000):d} м' if km < 1 else f'{km:g}'.replace('.', ',') + ' км'
 
@@ -302,6 +305,7 @@ def split_age(name):
     Если возраста нет, возвращает (name, None, None).
     """
     text = ' '.join(str(name or '').split())
+    text = re.sub(r'\(\s*возраст\w*\s*:?\s*(?=\d|[сc] |от |до )', '(', text, flags=re.I)
     for pattern, ages in _AGE:
         if match := pattern.search(text):
             low, high = ages(match)
@@ -385,6 +389,12 @@ def course_label(name, km, kids=False):
     text = ' '.join(str(name or '').split())
     if not text:
         return ''
+    # «5 К (6,2 км)» при дистанции 6,5 км: верим полю дистанции, а не названию.
+    stated = _STATED.search(text)
+    if stated and abs(float(stated[1].replace(',', '.')) - km) > 0.05:
+        text = text[:stated.start()]
+    else:
+        stated = None
     if tail := _TAIL.match(text):
         text = tail.group(1)
     text = _UNIT.sub(lambda m: m.group(1).replace('.', ',') + ' ' +
@@ -394,7 +404,12 @@ def course_label(name, km, kids=False):
     text = re.sub(r'^Забег\s+(?=\d)', '', text)
     if kids:  # детские стоят под подзаголовком «Детские старты»
         text = re.sub(r'^Детский забег\s+(?=\d)', '', text)
+    # «600 м» в начале названия детской дистанции при 300 м: верим полю дистанции.
+    lead = kids and re.match(r'(\d+(?:,\d+)?) (км|м)(?![а-яё])', text)
+    if (lead and abs(float(lead[1].replace(',', '.')) / (1000 if lead[2] == 'м' else 1) - km) > 0.05
+            and not re.search(r'[+×*]|\d\s*(?:км|м)(?![а-яё])', text[lead.end():])):
+        text = _km_text(km) + text[lead.end():]
     text = re.sub(r'\b[А-ЯЁ]{4,}\b', lambda m: m.group(0).capitalize() if m.start() == 0 else m.group(0).lower(), text)
-    if not re.search(r'\d', text):
+    if stated or not re.search(r'\d', text):
         text += ' · ' + _km_text(km)
     return text

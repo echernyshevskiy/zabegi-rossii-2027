@@ -57,6 +57,27 @@ class Admission(unittest.TestCase):
         slots=n.change(extract(raw(p),ROUTE,n.rules(),NOW),2,'2026-12-10',ROUTE,NOW.isoformat())['new']['detail']['slots']
         self.assertEqual(sorted(s['time'] for s in slots),['09:00','10:00'])
 
+    def test_formats_outside_the_project_are_not_distances(self):
+        base=payload()['races'][0]
+        names=['10 км','Эстафета 5х1 км','Каникросс 5К с собакой','Корпоративный забег (5*5K)',
+               'Северная ходьба 5 км','5 км бег и скандинавская ходьба']
+        p=payload();p['races']=[dict(base,code=str(i),name=name,distance=5) for i,name in enumerate(names)]
+        c=extract(raw(p),ROUTE,n.rules(),NOW)
+        self.assertEqual([s['name'] for s in c['slots']],['10 км','Эстафета 5х1 км','5 км бег и скандинавская ходьба'])
+        from pilot.scope_policy import composition
+        self.assertFalse(composition([dict(name='Скандинавская ходьба 5 км',km=5,audience='adult')]))
+
+    def test_distance_field_wins_over_the_name(self):
+        from pilot.new_race_cleanup import course_fields
+        self.assertEqual(course_fields('5 К (6,2 км)',6.5)['label'],'5 К · 6,5 км')
+        self.assertEqual(course_fields('Детский забег 600 м (Возраст 1-4 года)',0.3,kids=True),
+                         dict(label='300 м',minAge=1,maxAge=4))
+        # Владелец сверил с сайтом организатора: площадка указывает 25 км вместо 21.
+        code='602e7ade-f755-489e-ac53-f4f3a08dfc70'
+        route=dict(ROUTE,code='FESTIVALULTRA1002027',url=ROUTE['url'].replace('Test2027','FESTIVALULTRA1002027'))
+        p=payload();p['code']=route['code'];p['races'][0].update(code=code,name='ПОЛЫНЬ 21 КМ',distance=25)
+        self.assertEqual([s['km'] for s in extract(raw(p),route,n.rules(),NOW)['slots']],[21])
+
     def test_name_segments_and_day_range(self):
         from pilot.new_race_cleanup import race_name
         self.assertEqual(race_name('МУЛЬТИ СЕРИЯ — ДИСНЕЙ'),'Мульти серия — Дисней')

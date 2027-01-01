@@ -22,6 +22,10 @@
 юноши, девушки, «для детей») и по длине до 1 км, если площадка не привязала их к взрослой
 дистанции каталога. Эстафеты в составе не сверяются: их отсутствие или появление на площадке
 не создаёт вопроса (цены, время и прочие поля эстафет проверяются как раньше).
+
+Решение владельца 1 января 2027 года: каникросс, корпоративные забеги и северная
+(скандинавская) ходьба проекту не интересны. Такие строки не добавляются дистанциями
+новых стартов и при сверке состава не создают вопросов.
 """
 import re
 
@@ -41,6 +45,15 @@ DOCUMENT_TASKS = False
 RELAY_COMPOSITION = False
 KIDS_NAME = re.compile(r'детск|для\s+детей|мальчик|девочк|юнош|девушк|\bkids\b|\bподростки\s+\d{1,2}\s*[-–]\s*(?:1[0-7]|[1-9])\b', re.I)
 KIDS_MAX_KM = 1
+NOT_OUR_FORMAT = re.compile(r'кани.?кросс|cani.?cross|с\s+собак|корпоратив', re.I)
+WALKING = re.compile(r'(?:северн|скандинавск|нордическ)\w*\s+ходьб|nordic\s*walking', re.I)
+# «Бег и скандинавская ходьба» — общая дистанция, бегуны на ней есть.
+ALSO_RUNNING = re.compile(r'(?<![а-яё])(?:за)?бег\s*(?:и|/|,)|(?:\sи|/)\s*(?:за)?бег(?![а-яё])', re.I)
+
+
+def not_our_distance(name):
+    name = str(name or '')
+    return bool(NOT_OUR_FORMAT.search(name) or WALKING.search(name) and not ALSO_RUNNING.search(name))
 
 
 def is_kids(slot):
@@ -91,7 +104,7 @@ def composition(rows, slots=None):
             if bound in kept:
                 result.append(row)
             continue
-        if likely_kids(row) or (not RELAY_COMPOSITION and row.get('relay')):
+        if likely_kids(row) or not_our_distance(row.get('name')) or (not RELAY_COMPOSITION and row.get('relay')):
             continue
         result.append(row)
     return result
