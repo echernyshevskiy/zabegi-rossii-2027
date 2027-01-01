@@ -67,14 +67,18 @@ def reviewed_binding(record, bound, baseline, url):
             and catalogue_matches(slot, rule['catalogue'], baseline)]
 
 
-def parse(data,baseline,*,route,identity_version=None):
+def parse(data,baseline,*,route,identity_version=None,added=None):
     from pilot.candidate_cards import extract
     from pilot.new_races import rules
     from pilot.check_sources import make_field
+    from pilot.new_race_cleanup import common_platform_time
+    added=added or baseline.get('newRaceSource',{})
     card=extract(data,route,rules())
-    if (identity_version or baseline.get('newRaceSource',{}).get('identity_version'))==2:
+    if (identity_version or added.get('identity_version'))==2:
         from pilot.new_races import canonical_card
         card=canonical_card(card)
+    held_time=common_platform_time(card['slots']) if added.get('platform_time_dropped') else None
+    card=dict(card,slots=[s for s in card['slots'] if s['code'] not in added.get('dropped_variants',())])
     reviewed = reviewed_russiarunning_rows(data, route, baseline)
     lengths, known_lengths = comparison_lengths(data, route, baseline, card, reviewed)
     fields=[make_field('date_range',card['dates'],baseline['dates'],'Карточка первоисточника'),make_field('distances_km',lengths,known_lengths,'Очные беговые дистанции')]
@@ -97,7 +101,7 @@ def parse(data,baseline,*,route,identity_version=None):
             record['reviewed_catalogue'] = dict(km=reviewed_length, relay=review['relay'])
         inventory.append(record)
         for key,field in [('price','price_rub'),('time','slot_start')]:
-            if sid and key in s:
+            if sid and key in s and not (key=='time' and s[key]==held_time):
                 observed=s[key] if key=='price' else s['date']+' '+s[key]
                 old=matched[0].get(key)
                 if key=='time' and old:old=matched[0].get('date',baseline['dates'][0])+' '+old
@@ -116,5 +120,5 @@ def definitions(baselines):
         if route['provider'] in ('russiarunning','racetime','myrace'):checks+=('registration','price_rub')
         if route['provider']=='zabeg' and route.get('series'):checks+=('registration','price_rub')
         if route['provider'] in ('russiarunning','grom'):checks+=('slot_start',)
-        result.append(Source('new-race-'+str(rid),name,route['url'],'application/json' if route['provider'] in ('russiarunning','zabeg') else 'text/html',partial(parse,route=route,identity_version=d['newRaceSource'].get('identity_version',1)),checks))
+        result.append(Source('new-race-'+str(rid),name,route['url'],'application/json' if route['provider'] in ('russiarunning','zabeg') else 'text/html',partial(parse,route=route,identity_version=d['newRaceSource'].get('identity_version',1),added=d['newRaceSource']),checks))
     return result

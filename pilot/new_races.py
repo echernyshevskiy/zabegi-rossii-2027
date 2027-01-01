@@ -153,27 +153,36 @@ def materialize(card,rid,day,route,*,owner=False,identity_version=2):
         if any(c in value for c in '|\r\n'):raise ValueError('Unsafe catalogue cell')
         return value
     from work.organizer_data import OrganizerRegistry
-    from pilot.new_race_cleanup import course_fields,organizer_name,place_name,region_code
+    from pilot.new_race_cleanup import common_platform_time,course_fields,organizer_name,place_name,region_code,tariff_name,tariff_variants
     # Известный реестру организатор — его короткое имя; неизвестный — без формы собственности и заглавных.
     org=' / '.join(e['name'] if not e['id'].startswith('name:') else organizer_name(e['name'])
                    for e in OrganizerRegistry.load().resolve(card.get('organizer','')))
     # Примечание не пишем: «известно — пишем, неизвестно — молчим». Регион — только по явному названию в месте.
     columns=[str(rid),first[5:],last[5:] if first!=last else '',region_code(card['place']),'','',card['kind'],'C',catalog_name(card),place_name(card['place']),org,'',
              '',card['source_url'],card['site']]
+    variants=tariff_variants(card['slots'])
+    dropped=sorted(code for codes in variants.values() for code in codes)
+    shared_time=common_platform_time(card['slots'])
     slots=[]
-    for sid,source in enumerate(card['slots'],1):
+    for sid,source in enumerate((s for s in card['slots'] if s['code'] not in dropped),1):
         slot={k:deepcopy(v) for k,v in source.items() if k not in ('code','audience')}
+        if shared_time:slot.pop('time',None)
         slot.update(id=sid,legacyKeys=[[slot['km'],slot['name']]],sourceBinding=dict(source='new-race-'+str(rid),url=card['source_url'],code=source['code']))
         if source['audience']=='kids':slot['audience']='kids'
         # name — ключ для автоматики и календаря; на сайте показываем очищенный label.
         # Возраст из названия — в minAge/maxAge.
-        slot.update(course_fields(slot['name'],slot['km'],kids=source['audience']=='kids'))
+        shown=tariff_name(slot['name']) if source['code'] in variants else slot['name']
+        slot.update(course_fields(shown,slot['km'],kids=source['audience']=='kids'))
+        if shown!=slot['name']:slot.setdefault('label',shown)
         slots.append(slot)
     if len({(s['km'],s['name']) for s in slots})!=len(slots):raise ValueError('Ambiguous legacy course identity')
     night_start.hold_new(slots,first)  # ночное детское время — вопрос в очереди, а не публикация
     detail=dict(slots=slots,state=card['state'],regUrl=card['regUrl'],addedOn=day,newUntil=(date.fromisoformat(day)+timedelta(days=config['new_label_days'])).isoformat(),
         newRaceSource=dict(route=route,card_digest=digest(card),rules_digest=digest(config),owner=owner),useSlotDistances=True)
     if identity_version==2:detail['newRaceSource']['identity_version']=2
+    # Ежедневная сверка не должна возвращать то, что при добавлении отброшено намеренно.
+    if dropped:detail['newRaceSource']['dropped_variants']=dropped
+    if shared_time:detail['newRaceSource']['platform_time_dropped']=True
     if card['source_rank']==2:detail['autopilotNotes']={'new-race':dict(kind='aggregator',field='event',slot_id=None,url=card['source_url'])}
     if card.get('regulation_links'):detail['regulationUrl']=card['regulation_links'][0]
     if place_name(card['place'])!=card['place']:detail['sourcePlace']=card['place']  # исходный адрес площадки — для проверки
