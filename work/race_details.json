@@ -10555,6 +10555,24 @@
     "descriptionSource": "https://toplist.run/race/treil-zolotaya-versta-2027",
     "slots": [
       {
+        "id": 4,
+        "km": 3,
+        "name": "3 км",
+        "date": "2027-07-03",
+        "minAge": 13,
+        "legacyKeys": [
+          [
+            3,
+            "3 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "official-commerce-134",
+          "url": "https://souz-svobod.ru/api/distances?event_id=99c758b1-6921-485c-bce2-a9acce9d38c9",
+          "code": "99c758b1-6921-485c-bce2-a9acce9d38c9:3km"
+        }
+      },
+      {
         "km": 7.4,
         "date": "2027-07-04",
         "time": "10:00",
