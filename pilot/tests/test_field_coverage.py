@@ -2,8 +2,9 @@ import unittest
 from datetime import date
 from unittest.mock import patch
 
-from pilot.check_sources import Source
+from pilot.check_sources import Source, make_field
 from pilot.field_coverage import build_coverage, render_coverage
+from pilot.field_freshness import update_freshness
 
 
 class CoverageChecks(unittest.TestCase):
@@ -74,6 +75,42 @@ class CoverageChecks(unittest.TestCase):
         fact=self.fact('price_rub',1000);fact['slot_km']=5
         cell=self.build(('price_rub',),[fact],race=race)['races'][0]['fields']['prices']
         self.assertEqual((cell['known'],cell['fresh'],cell['total']),(2,0,2))
+
+    def test_coverage_records_only_prices_applicable_when_read(self):
+        race = self.race()
+        for slot in race['slots']:
+            slot['price'] = 2800
+        source = Source('test', 'Example', 'https://example.org/race', 'text/html', None, ('price_rub',))
+
+        def tariff(sid, amount, **period):
+            slot = race['slots'][sid - 1]
+            return dict(make_field('price_rub', amount, slot['price'], 'tariff', f"{slot['km']} км"),
+                        slot_id=sid, slot_km=slot['km'], **period)
+
+        # The source sends the current price and other published periods together.
+        # 21:00 UTC is already the next day in Moscow.
+        result = dict(source=source.key, race=source.race, url=source.url,
+                      checked_at='2026-12-06T21:00:00Z', fields=[
+                          tariff(1, 2800),
+                          tariff(1, 3100, valid_from='2026-12-08', valid_through='2027-01-15'),
+                          tariff(1, 2500, valid_through='2026-12-06'),
+                          tariff(1, 3200, valid_from='2026-12-01', valid_through='invalid'),
+                          tariff(2, 2700, valid_through='2026-12-07'),
+                          tariff(2, 2800, valid_from='2026-12-08'),
+                      ])
+        with patch('pilot.field_freshness.configured_sources', return_value=[source]):
+            freshness = update_freshness({'sources': [result]}, {'Example': race}, {}, {})
+        # Rebuilding coverage on a later day must not promote a tariff that was
+        # still in the future when the response was read.
+        cell = self.build(source.checks, freshness['fields'].values(), race=race,
+                          today=date(2026, 12, 8))['races'][0]['fields']['prices']
+        first, second = cell['units']
+        self.assertEqual(cell['fresh'], 1)
+        self.assertEqual(first['confirmed_on'], '2026-12-07')
+        self.assertFalse(first['conflict'])
+        self.assertIsNone(second['confirmed_on'])
+        self.assertTrue(second['conflict'])
+        self.assertEqual(second['evidence'][0]['last_observed']['value'], 2700)
 
     def test_midnight_and_unknown_lineup_are_not_misrepresented(self):
         race=self.race();race['slots'][0]['time']='00:00'
