@@ -7801,8 +7801,7 @@
             ""
           ]
         ],
-        "price": 3000,
-        "priceSource": "https://racetime.online/Rutropa/Tropa2027"
+        "price": 3300
       },
       {
         "km": 12,
@@ -7813,8 +7812,7 @@
             ""
           ]
         ],
-        "price": 3500,
-        "priceSource": "https://racetime.online/Rutropa/Tropa2027"
+        "price": 3800
       },
       {
         "km": 16,
@@ -7825,8 +7823,7 @@
             ""
           ]
         ],
-        "price": 3500,
-        "priceSource": "https://racetime.online/Rutropa/Tropa2027"
+        "price": 3800
       },
       {
         "km": 27,
@@ -7837,8 +7834,7 @@
             ""
           ]
         ],
-        "price": 5000,
-        "priceSource": "https://racetime.online/Rutropa/Tropa2027"
+        "price": 5300
       },
       {
         "km": 32,
@@ -7849,8 +7845,7 @@
             ""
           ]
         ],
-        "price": 5500,
-        "priceSource": "https://racetime.online/Rutropa/Tropa2027"
+        "price": 5800
       },
       {
         "km": 50,
@@ -7861,8 +7856,7 @@
             ""
           ]
         ],
-        "price": 6500,
-        "priceSource": "https://racetime.online/Rutropa/Tropa2027"
+        "price": 6800
       },
       {
         "km": 113,
@@ -7873,8 +7867,7 @@
             ""
           ]
         ],
-        "price": 7500,
-        "priceSource": "https://racetime.online/Rutropa/Tropa2027"
+        "price": 8000
       }
     ]
   },
@@ -9985,42 +9978,42 @@
         "field": "price_rub",
         "slot_id": 1,
         "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
-        "observed": "10f6b6ad5e069f3b97acb8979dc276b9a1c04beb48dd9fa7c8169a142879474a"
+        "observed": "8c19996aa890257d05d9576583a5e056943aed0651142be0bd6e4ef462c9b4ad"
       },
       "price_rub:2": {
         "kind": "aggregator",
         "field": "price_rub",
         "slot_id": 2,
         "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
-        "observed": "b090147020e033534635010c4f7eb6fc270d44e5df67ea9e744a8087df9ca106"
+        "observed": "a2242bed4e70f78d8a55a133a5fb182aebe6292cbbdb467afd904ddbc0f19a37"
       },
       "price_rub:3": {
         "kind": "aggregator",
         "field": "price_rub",
         "slot_id": 3,
         "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
-        "observed": "01375f53651cff383d9aca5da90de6f4d859a2069e920c39f9700fe8a86e463c"
+        "observed": "04d901cdcc744547648b1942b9ecb2ad2b6a4af2a98be503d39cacd3e88da431"
       },
       "price_rub:4": {
         "kind": "aggregator",
         "field": "price_rub",
         "slot_id": 4,
         "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
-        "observed": "c4fe6b6dbe94790f232013154cb80fc5dd3ec9106d433492f20f038b1ce25656"
+        "observed": "2add69ab22442d6772fd017cb65ec5abdd674392233f25fdf9a228b5f1970c57"
       },
       "price_rub:5": {
         "kind": "aggregator",
         "field": "price_rub",
         "slot_id": 5,
         "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
-        "observed": "751965f4d8a6e3fe5fa61c1df1cf71bfb2699dc391ae5dd9e94df1b93a35bf12"
+        "observed": "f9bd7f602b256f32f8f8b7b45aa733e390adf642d440b3483c7339d5a3c743f5"
       },
       "price_rub:6": {
         "kind": "aggregator",
         "field": "price_rub",
         "slot_id": 6,
         "url": "https://toplist.run/race/bolshoi-eniseiskii-treil-2027",
-        "observed": "2c7429d0ac41c4d4161f4fa35002a492cd7b3b9d567d8b18d88bcc9b2d5d7637"
+        "observed": "3449ea6db5ab2387e69a775263ecf3b9cdd79744306d7572bd9bfdf69bb5ffe0"
       },
       "registration:event": {
         "kind": "aggregator",
@@ -10570,7 +10563,8 @@
           "source": "official-commerce-134",
           "url": "https://souz-svobod.ru/api/distances?event_id=99c758b1-6921-485c-bce2-a9acce9d38c9",
           "code": "99c758b1-6921-485c-bce2-a9acce9d38c9:3km"
-        }
+        },
+        "price": 1800
       }
     ],
     "startPoint": "Центр отдыха «Салаирские Плёсы».",
@@ -14589,7 +14583,7 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027",
           "code": "375c22d3-dd4e-4392-8855-6a21c36d76ab"
         },
-        "price": 3000
+        "price": 3500
       },
       {
         "km": 13,
@@ -14627,7 +14621,7 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027",
           "code": "804d299c-cf36-48fb-ab61-a717b816c2c3"
         },
-        "price": 1500
+        "price": 2000
       },
       {
         "km": 13,
@@ -14667,7 +14661,7 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027",
           "code": "7e10e3f7-bcbe-4d56-867e-c6c7d810e32e"
         },
-        "price": 1500
+        "price": 2000
       },
       {
         "id": 6,
@@ -14688,7 +14682,7 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=OtreylESTAFETAPOKOLENIY2027",
           "code": "870063c2-52d2-4e32-90d8-b36f5e8f2bc5"
         },
-        "price": 1500
+        "price": 2000
       }
     ],
     "state": "open",
@@ -22766,7 +22760,7 @@
         "label": "M · 20 км",
         "date": "2027-01-31",
         "time": "12:00",
-        "price": 4737,
+        "price": 5474,
         "minAge": 16,
         "id": 1,
         "legacyKeys": [
@@ -22782,7 +22776,7 @@
         "label": "S · 10 км",
         "date": "2027-01-31",
         "time": "12:15",
-        "price": 4211,
+        "price": 4947,
         "minAge": 16,
         "id": 2,
         "legacyKeys": [
@@ -22798,7 +22792,7 @@
         "label": "XS · 5 км",
         "date": "2027-01-31",
         "time": "12:30",
-        "price": 3684,
+        "price": 4421,
         "minAge": 12,
         "id": 3,
         "legacyKeys": [
@@ -24127,7 +24121,7 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Simferopolskiypolumarafon2027",
           "code": "10"
         },
-        "price": 2800
+        "price": 3000
       },
       {
         "km": 10,
@@ -24165,7 +24159,7 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Simferopolskiypolumarafon2027",
           "code": "21"
         },
-        "price": 3000
+        "price": 3200
       },
       {
         "km": 5,
@@ -24184,7 +24178,7 @@
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Simferopolskiypolumarafon2027",
           "code": "5km"
         },
-        "price": 2600
+        "price": 2800
       },
       {
         "km": 1,
@@ -31478,8 +31472,8 @@
       {
         "km": 42.195,
         "date": "2027-11-14",
-        "price": 350000,
-        "priceUntil": "2026-12-31",
+        "price": 400000,
+        "priceUntil": "2027-11-05",
         "limit": 360,
         "id": 1,
         "legacyKeys": [
@@ -31487,13 +31481,14 @@
             42.195,
             ""
           ]
-        ]
+        ],
+        "priceSource": "https://samarkandmarathon.uz/events/samarkandmarathon2027"
       },
       {
         "km": 21.0975,
         "date": "2027-11-14",
-        "price": 300000,
-        "priceUntil": "2026-12-31",
+        "price": 350000,
+        "priceUntil": "2027-11-05",
         "limit": 180,
         "id": 2,
         "legacyKeys": [
@@ -31501,13 +31496,14 @@
             21.0975,
             ""
           ]
-        ]
+        ],
+        "priceSource": "https://samarkandmarathon.uz/events/samarkandmarathon2027"
       },
       {
         "km": 10,
         "date": "2027-11-13",
-        "price": 300000,
-        "priceUntil": "2026-12-31",
+        "price": 350000,
+        "priceUntil": "2027-11-05",
         "limit": 100,
         "id": 3,
         "legacyKeys": [
@@ -31515,13 +31511,14 @@
             10,
             ""
           ]
-        ]
+        ],
+        "priceSource": "https://samarkandmarathon.uz/events/samarkandmarathon2027"
       },
       {
         "km": 5,
         "date": "2027-11-13",
-        "price": 250000,
-        "priceUntil": "2026-12-31",
+        "price": 300000,
+        "priceUntil": "2027-11-05",
         "limit": 50,
         "id": 4,
         "legacyKeys": [
@@ -31529,13 +31526,14 @@
             5,
             ""
           ]
-        ]
+        ],
+        "priceSource": "https://samarkandmarathon.uz/events/samarkandmarathon2027"
       },
       {
         "km": 2,
         "date": "2027-11-13",
-        "price": 200000,
-        "priceUntil": "2026-12-31",
+        "price": 250000,
+        "priceUntil": "2027-11-05",
         "limit": 20,
         "id": 5,
         "legacyKeys": [
@@ -31543,7 +31541,8 @@
             2,
             ""
           ]
-        ]
+        ],
+        "priceSource": "https://samarkandmarathon.uz/events/samarkandmarathon2027"
       }
     ],
     "description": "Международный благотворительный марафон в Самарканде: все дистанции стартуют и финишируют у площади Регистан. Старт привлекает внимание к доступности объектов культуры и искусства для людей с инвалидностью.",
@@ -31593,8 +31592,8 @@
         "km": 42.195,
         "date": "2027-12-05",
         "time": "04:30",
-        "price": 85,
-        "priceUntil": "2026-12-31",
+        "price": 105,
+        "priceUntil": "2027-08-31",
         "limit": 390,
         "id": 1,
         "legacyKeys": [
@@ -31602,14 +31601,15 @@
             42.195,
             ""
           ]
-        ]
+        ],
+        "priceSource": "https://www.caymanislandsmarathon.com/race-information"
       },
       {
         "km": 21.0975,
         "date": "2027-12-05",
         "time": "05:00",
-        "price": 60,
-        "priceUntil": "2026-12-31",
+        "price": 70,
+        "priceUntil": "2027-08-31",
         "limit": 390,
         "id": 2,
         "legacyKeys": [
@@ -31617,7 +31617,8 @@
             21.0975,
             ""
           ]
-        ]
+        ],
+        "priceSource": "https://www.caymanislandsmarathon.com/race-information"
       }
     ],
     "description": "Небольшой карибский забег на острове Большой Кайман, стартующий до рассвета в Джорджтауне. Марафон проходят двумя кругами, самой многолюдной дистанцией остаётся половина. Трассы сертифицированы AIMS, марафон даёт квалификацию на Бостон.",
@@ -32050,7 +32051,244 @@
         "field": "course",
         "slot_id": 3,
         "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
+      },
+      "missing:4": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 4,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
+      },
+      "missing:5": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 5,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027"
       }
+    }
+  },
+  "1 этап Беговые гонки Сочи/Абхазия": {
+    "slots": [
+      {
+        "km": 12,
+        "name": "1 этап Змейковские водопады",
+        "date": "2027-01-17",
+        "time": "10:00",
+        "id": 1,
+        "legacyKeys": [
+          [
+            12,
+            "1 этап Змейковские водопады"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-358",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BegovyegonkiSochiAbkhaziya",
+          "code": "1"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/BegovyegonkiSochiAbkhaziya",
+    "addedOn": "2027-01-02",
+    "newUntil": "2027-01-16",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "BegovyegonkiSochiAbkhaziya",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BegovyegonkiSochiAbkhaziya",
+        "name": "Беговые гонки — Змейковские водопады",
+        "place": "Сочи",
+        "direct": true,
+        "date": "2027-01-17"
+      },
+      "card_digest": "acfb6dc2403b584b77a07ee152fb76de2db5fe31cc24b0a16d3519e0ede44d83",
+      "rules_digest": "262d789743efea763d9ad2366148130bab8f9d9a9b6e11d633ad88c03f1ea316",
+      "owner": false,
+      "identity_version": 2
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/8717a8f9-7629-4086-83b1-45a62d0cef21/polozhenie_ChampionsRace_2027.docx/download",
+    "registrationCheck": {
+      "on": "2027-01-02",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BegovyegonkiSochiAbkhaziya"
+    }
+  },
+  "Ночной забег в Планете": {
+    "slots": [
+      {
+        "km": 1.3,
+        "name": "Детский забег 1300 метров",
+        "date": "2027-01-22",
+        "id": 1,
+        "legacyKeys": [
+          [
+            1.3,
+            "Детский забег 1300 метров"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-359",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegvPlanete",
+          "code": "482039e8-daa1-43b6-b5dd-9c972409455a"
+        },
+        "audience": "kids",
+        "label": "1300 м"
+      },
+      {
+        "km": 3.25,
+        "name": "Взрослый забег 3250 метров",
+        "date": "2027-01-22",
+        "id": 2,
+        "legacyKeys": [
+          [
+            3.25,
+            "Взрослый забег 3250 метров"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-359",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegvPlanete",
+          "code": "bd50d7a8-e1f5-411a-8ff3-0d18449ff3ad"
+        },
+        "label": "Взрослый забег 3250 м"
+      },
+      {
+        "km": 3.25,
+        "name": "Детский забег 3250 метров",
+        "date": "2027-01-22",
+        "id": 3,
+        "legacyKeys": [
+          [
+            3.25,
+            "Детский забег 3250 метров"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-359",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegvPlanete",
+          "code": "bda8bc7e-80bd-4a01-9452-15998822c6dd"
+        },
+        "audience": "kids",
+        "label": "3250 м"
+      },
+      {
+        "km": 0.65,
+        "name": "Детский забег 650 метров",
+        "date": "2027-01-22",
+        "id": 4,
+        "legacyKeys": [
+          [
+            0.65,
+            "Детский забег 650 метров"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-359",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegvPlanete",
+          "code": "e9093172-1c03-4a27-af8a-5cca299e2a0b"
+        },
+        "audience": "kids",
+        "label": "650 м"
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/NochnoyzabegvPlanete",
+    "addedOn": "2027-01-02",
+    "newUntil": "2027-01-16",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "NochnoyzabegvPlanete",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegvPlanete",
+        "name": "Серия MallRun. Новый год в Планете",
+        "place": "Пермь",
+        "direct": true,
+        "date": "2027-01-22"
+      },
+      "card_digest": "a33a855be3d873853732182c17b2d1687c7b16a410aa28d70cbd0f86b97be821",
+      "rules_digest": "262d789743efea763d9ad2366148130bab8f9d9a9b6e11d633ad88c03f1ea316",
+      "owner": false,
+      "identity_version": 2,
+      "platform_time_dropped": true
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/83fe512f-c128-4b32-99a4-b75de3b9d32f/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_MallRun_%D0%9D%D0%BE%D0%B2%D1%8B%D0%B8%CC%86_%D0%B3%D0%BE%D0%B4_%D0%B2_%D0%9F%D0%BB%D0%B0%D0%BD%D0%B5%D1%82%D0%B5_2027.pdf/download",
+    "sourcePlace": "ТРЦ \"Планета\", Пермь",
+    "registrationCheck": {
+      "on": "2027-01-02",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegvPlanete"
+    }
+  },
+  "Мама, Я Бегу! (Марьинская Стрела)": {
+    "slots": [
+      {
+        "km": 5,
+        "name": "5 км (от 10 лет)",
+        "date": "2027-09-18",
+        "id": 1,
+        "legacyKeys": [
+          [
+            5,
+            "5 км (от 10 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-360",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguMarinskayaStrela2027",
+          "code": "5408a8c6-a33d-40eb-9d09-a70dc5d97cfb"
+        },
+        "label": "5 км",
+        "minAge": 10
+      },
+      {
+        "km": 7,
+        "name": "7 км (от 12 лет)",
+        "date": "2027-09-18",
+        "id": 2,
+        "legacyKeys": [
+          [
+            7,
+            "7 км (от 12 лет)"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-360",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguMarinskayaStrela2027",
+          "code": "c122b565-7d30-4def-9599-7e470d6d6d35"
+        },
+        "label": "7 км",
+        "minAge": 12
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/MamaYaBeguMarinskayaStrela2027",
+    "addedOn": "2027-01-02",
+    "newUntil": "2027-01-16",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "MamaYaBeguMarinskayaStrela2027",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguMarinskayaStrela2027",
+        "name": "Детско-семейный забег «Мама, я бегу!» (Марьинская Стрела)",
+        "place": "Москва",
+        "direct": true,
+        "date": "2027-09-18"
+      },
+      "card_digest": "3db3dfeb4f6b8045f0e8023f0642937b66b76964ad683d5e9c36709865485903",
+      "rules_digest": "262d789743efea763d9ad2366148130bab8f9d9a9b6e11d633ad88c03f1ea316",
+      "owner": false,
+      "identity_version": 2,
+      "platform_time_dropped": true
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/4128cc57-33c7-4d8e-be24-59f6245e6a6e/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20%28%D0%9C%D0%90%D0%9C%D0%90%2C%20%D0%AF%20%D0%91%D0%95%D0%93%D0%A3%21%29.pdf/download",
+    "sourcePlace": "Парк 850-летия Москвы, г. Москва",
+    "registrationCheck": {
+      "on": "2027-01-02",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguMarinskayaStrela2027"
     }
   }
 }
