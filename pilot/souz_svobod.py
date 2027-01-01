@@ -28,6 +28,8 @@ def parse(data, baseline, *, event):
                   variants=[dict(code=code, name='3 км')])
     inventory = bind_inventory(inventory_field([record]), baseline, admitted=True)
     slot = slot_by_id(baseline, inventory['observed'][0].get('catalog_id'))
+    if slot:
+        inventory['tracked_ids'] = [slot['id']]
     amount = row.get('currentPrice')
     prices = price_fields([(slot, amount, {})], baseline, proof=f'Действующий билет {code}') if (
         slot and type(amount) is int and amount > 0) else [

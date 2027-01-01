@@ -1105,7 +1105,12 @@ def parse_toplist(data, baseline, *, url, today=None, course_ids=None):
     dates = [date.fromisoformat(event[key][:10]).isoformat() for key in ('startDate', 'endDate')]
     if dates[0] > dates[1] or any(not value.startswith('2027-') for value in dates):
         raise SourceError('TopList event belongs to another season or has invalid dates')
-    fields = [make_field('date_range', dates, baseline['dates'], f"TopList {event['name']}")]
+    date_observation = make_field('date_range', dates, baseline['dates'], f"TopList {event['name']}")
+    reviewed = SOURCE_REGISTRY.get('toplist_date_reviews', {}).get(str(baseline.get('id')))
+    if (reviewed and url == reviewed['url'] and dates == reviewed['observed']
+            and baseline['dates'] == reviewed['catalogue']):
+        date_observation.update(decision='review', evidence=reviewed['reason'])
+    fields = [date_observation]
     cards = page.select('.race-distance-card')
     embedded = embedded_error = None
     try:
@@ -1559,6 +1564,7 @@ class Source:
     extra_media_types: tuple[str, ...] = ()
     # Сверенная карточка: что из фрагментов профиля не найдено на странице (pilot/abroad_card.py).
     card: Callable[[bytes], dict] | None = None
+    ticket_only: bool = False
 
 
 def parse_registration_page(data, baseline, *, identity):
@@ -1999,6 +2005,8 @@ def check_source(source, baseline, fixture_dir, *, shared=None):
     if source.race is not None:baseline=dict(baseline,_binding_source=source.key,_binding_url=source.url)
     result = {'source': source.key, 'race': source.race, 'url': source.url,
               'checked_at': datetime.now(timezone.utc).isoformat()}
+    if source.ticket_only:
+        result['ticket_only'] = True
     opener = source_opener(source)
     started = time.monotonic()
     stage = 'download'

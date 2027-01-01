@@ -667,5 +667,6 @@ def definitions(baselines):
         if rid in names:
             url = f"https://souz-svobod.ru/api/distances?event_id={event['event_id']}"
             result.append(Source(f'official-commerce-{rid}', names[rid], url, 'application/json',
-                                 partial(parse_souz_svobod, event=event), ('course_inventory', 'price_rub')))
+                                 partial(parse_souz_svobod, event=event), ('course_inventory', 'price_rub'),
+                                 ticket_only=True))
     return result
