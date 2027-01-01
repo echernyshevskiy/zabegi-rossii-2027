@@ -221,6 +221,56 @@ def _complete(name, other, places):
     return not differ and all(w in known or _place_word(w, places) for w in _distinct(set(mine)))
 
 
+def _quoted(name):
+    """Название в кавычках: «Зимний трейл «ЛосьТрейл»» называет старт именно так."""
+    return [_words(''.join(groups)) for groups in re.findall(r'«([^«»]+)»|“([^“”]+)”|"([^"]+)"', _title(name))]
+
+
+def _joined(words):
+    return ''.join(_latin(w) for w in words).replace('treil', 'trail')
+
+
+def _other_format(a, b):
+    """Ночной, детский, женский и т. п. только с одной стороны, или марафон против полумарафона."""
+    a, b = {_latin(w) for w in a}, {_latin(w) for w in b}
+    half = _latin('полумарафон')
+    ultra = {_latin('ультра'), _latin('ультрамарафон'), 'ultra'}
+    lengths = {_latin('марафон'), 'marathon', half} | ultra
+    kinds = [{'half' if w == half else 'ultra' if w in ultra else 'marathon' for w in side & lengths}
+             for side in (a, b)]
+    return bool((a ^ b) & (FORMATS - lengths)) or bool(kinds[0] and kinds[1] and not kinds[0] & kinds[1])
+
+
+def _same_start(name, race, place, town, near):
+    """Тот же день и город (регион), а названия различаются только общими словами (01.01.2027).
+
+    Три случая: совпали различающие слова; совпало название в кавычках; оба названия из одних
+    общих слов и города («Рождественский забег»), но это единственный такой старт в городе.
+    """
+    places = (place, race.place)
+    # Находка — только целиком: половина «… — эстафета» или «… — Кремлёвский парк» теряет отличие.
+    # У календаря годятся и половины («125 районов-марафонов — Крюково»).
+    mine = _variants(name)[0]
+    for theirs in race.title:
+        if not mine or not theirs or _other_format(mine, race.title[0]):
+            break
+        distinct = [{_latin(w) for w in _distinct(set(words))} for words in (mine, theirs)]
+        bare = [{w for w in words if not _place_word(w, places)} for words in distinct]
+        if any(one == two and one and (town or near and len(one) >= 2) for one, two in (distinct, bare)):
+            return True
+        plain = [sorted(_latin(w) for w in words if not _place_word(w, places)) for words in (mine, theirs)]
+        big = any(t in (('москва',), ('санкт', 'петербург')) for t in _localities(place))
+        if town and not big and not any(bare) and len(_words(_title(name))) >= 2 and plain[0] and plain[0] == plain[1]:
+            return True
+    quoted = [_quoted(n) for n in (name, race.name)]
+    if not any(quoted):
+        return False
+    mine, theirs = [[*q, _words(_title(n))] for q, n in zip(quoted, (name, race.name))]
+    return any((town or near and len(a) >= 2) and _distinct(set(a)) and not _other_format(a, b)
+               and _joined(a) == _joined(b) and not _other_format(_words(name), _words(race.name))
+               for a in mine for b in theirs)
+
+
 def find(name, day, place, races, *, urls=()):
     """Совпадение находки с календарём: ``Match('certain'|'similar', [номера])`` или ``None``."""
     from pilot.zabeg_series import MARKER
@@ -229,7 +279,9 @@ def find(name, day, place, races, *, urls=()):
     except (TypeError, ValueError):
         return None
     mine, numbers = _variants(name), _numbers(name)
-    certain, similar = [], []
+    certain, similar, paired = [], [], []
+    # «Ironlady и Manstar <город>» — одна находка на два старта календаря.
+    combined = {'ironlady', 'manstar'} <= {_latin(w) for w in _words(name)}
     for race in races:
         gap = max((race.first - day).days, (day - race.last).days, 0)
         if gap > NEAR_DAYS:
@@ -238,8 +290,14 @@ def find(name, day, place, races, *, urls=()):
         if numbers and theirs and numbers != theirs:
             continue
         agrees, conflict, town = _place(place, urls, race)
+        if combined and town and not gap and {'ironlady', 'manstar'} & {_latin(w) for w in _words(race.name)}:
+            paired.append(race.id)
         series = bool(MARKER.search(name or '') or MARKER.search(race.name))
         if series and not town:
+            continue
+        # «Этап 2 Volen» и «Volen»: номер только с одной стороны не мешает, разные номера отсеяны выше.
+        if not gap and not conflict and not series and _same_start(name, race, place, town, agrees):
+            certain.append(race.id)
             continue
         kind = _names(mine, race.title, (place, race.place))
         if kind is None:
@@ -252,10 +310,13 @@ def find(name, day, place, races, *, urls=()):
                 similar.append((gap, 1, race.id))
         elif kind == 'exact' and agrees and not gap and numbers == theirs and not series:
             certain.append(race.id)
-        elif kind != 'generic' or town and not gap:
+        elif (kind == 'exact' or kind == 'partial' and agrees) or town and not gap:
+            # Похожее название в другом месте («Забег желаний» в Нягани и в Калининграде) не подсказка.
             similar.append((gap, kind != 'exact', race.id))
     if len(certain) == 1:
         return Match('certain', certain)
+    if len(paired) == 2:
+        return Match('certain', paired[:1])
     ranked = certain or [race_id for *_, race_id in sorted(similar)]
     return Match('similar', ranked[:2]) if ranked else None
 

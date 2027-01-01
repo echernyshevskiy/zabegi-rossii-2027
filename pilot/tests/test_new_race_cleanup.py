@@ -46,6 +46,11 @@ class NameTest(unittest.TestCase):
             ('Благотворительный марафон БЕГИ, ГЕРОЙ! 2027', 'г. Нижний Новгород'): 'Благотворительный марафон БЕГИ, ГЕРОЙ!',
             ('Белый трейл', 'Барангол'): 'Белый трейл',
             ('2027', ''): '2027',
+            # Находки get.run → площадки регистрации (01.01.2027): значки, дата в конце, русская Х.
+            ('Серия забегов 🐇🐅 весна', 'Казань'): 'Серия забегов весна',
+            ('Полумарафон г. Самара 2027 12.06.2027', 'Самара'): 'Полумарафон',
+            ('Трейл Камни (LUKA ULTRA TRAIL) 17.07 - 18.07.2027', 'Пермь'): 'Трейл Камни (LUKA ULTRA TRAIL)',
+            ('ХXVIII Тюменский марафон', 'Тюмень'): 'XXVIII Тюменский марафон',
         }
         for (name, place), expected in cases.items():
             with self.subTest(name=name):
@@ -168,6 +173,7 @@ class PlaceAndCheckTest(unittest.TestCase):
             'Посёлок 8 Марта, Курьинский район': 'Посёлок 8 Марта, Курьинский район',
             'Алтайский край Солонешенский районе с. Солонешное, Цветочная улица, 1': 'Солонешенский район, село Солонешное',
             'Алтайский край Солонешенский район д. Дальняя': 'Солонешенский район, д. Дальняя',
+            'г. Пермь., поселок Гамово': 'Пермь, поселок Гамово',
         }
         for raw, short in cases.items():
             self.assertEqual(place_name(raw), short, raw)
@@ -195,6 +201,7 @@ class PlaceAndCheckTest(unittest.TestCase):
                              ['место надо проверить: невидимые символы, начинается с цифры'])
         with patch.object(new_race_cleanup, 'place_name', return_value='Барнаул, ул. Ленина'):
             self.assertEqual(card_problems(card), ['место надо проверить: остался адрес'])
+        self.assertEqual(new_race_cleanup_place_problems('Г. СУРГУТ, ЮГОРСКИЙ ТРАКТ'), ['заглавными буквами'])
 
     def test_every_catalogue_place_passes_the_odd_place_check(self):
         from pathlib import Path

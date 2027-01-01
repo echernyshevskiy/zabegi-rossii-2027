@@ -7,7 +7,7 @@ from pathlib import Path
 from pilot.auto_apply import digest,moscow_day
 from pilot.discovery_primary import target,request
 from pilot.candidate_cards import extract
-from pilot import calendar_duplicates, zabeg_series
+from pilot import aggregator_links, calendar_duplicates, zabeg_series
 
 from pilot.race_additions import next_race_id
 
@@ -230,7 +230,17 @@ def awaiting_merge(previous_auto,auto):
     return set() if plan.get('outcome') else {c['race'] for c in plan.get('changes',[]) if c['field']=='race_addition'}
 
 
-def update(queue,previous,races,details,*,fetch=request,now=None,proposals=(),awaiting=()):
+def calendar_identities(existing,details):
+    """Адрес события на площадке → старты календаря, которые на нём уже записываются."""
+    known={}
+    for r in existing:
+        detail=details.get(r[8],{})
+        for url in [*r[13:],detail.get('regUrl'),detail.get('newRaceSource',{}).get('route',{}).get('url')]:
+            if identity:=event_identity(url):known.setdefault(identity,[]).append(r)
+    return known
+
+
+def update(queue,previous,races,details,*,fetch=request,now=None,proposals=(),awaiting=(),pages=None):
     now=now or datetime.now(timezone.utc);stamp=now.isoformat();day=moscow_day(stamp).isoformat();config=rules()
     state=deepcopy(previous or dict(version=1,next_number=1,entries={}))
     existing=rows(races);rid=next_race_id(int(r[0]) for r in existing)-1;changes=[]
@@ -265,8 +275,13 @@ def update(queue,previous,races,details,*,fetch=request,now=None,proposals=(),aw
             except Exception as error:official=None,'Официальный список серии не прочитан: '+str(error)[:120]
         if official[1]:raise ValueError(official[1])
         return zabeg_series.resolve(route,official[0])
+    if pages:aggregator_links.collect(state['entries'],candidates,pages,day)
+    known=calendar_identities(existing,details)
     for row in selected:
         entry=state['entries'][row['id']]
+        entry['row']=row=dict(aggregator_links.with_links(entry['row'],entry))
+        if row.get('start') and row['start']<day and entry.get('disposition')!='added':
+            entry.update(disposition='closed',reason='Дата старта уже прошла');entry.pop('card',None);continue
         members=row.get('discovery_members',[])
         names=[row.get('race') or '',*(m.get('name') or '' for m in members)]
         entry.pop('similar',None);entry.pop('duplicate_of',None)
@@ -292,6 +307,12 @@ def update(queue,previous,races,details,*,fetch=request,now=None,proposals=(),aw
             entry.update(disposition='closed',reason=f'Ждёт PR с данными по проверенному профилю №{number}');entry.pop('card',None);continue
         if route and route['provider']=='grom' and event_identity(route['url']) in published:
             duplicate(entry,certain);entry.pop('card',None);continue
+        # То же событие площадки уже в календаре в эти дни — читать карточку незачем.
+        if route and route['provider'] in ('russiarunning','myrace','racetime','regplace','grom','ironstar'):
+            day_month=(row.get('start') or '')[5:]
+            if number:=next((int(r[0]) for r in known.get(event_identity(route.get('url')),[])
+                             if r[1]<=day_month<=(r[2] or r[1])),None):
+                duplicate(entry,number);entry.pop('card',None);continue
         if route and route['provider']=='children':entry.update(disposition='closed',reason='Только детский старт');continue
         if route and route['provider'] in config['automatic_providers']+config['tier_a_providers'] and len(routes)<config['max_requests']:
             routes[row['id']]=route;keys.append(row['id'])
@@ -330,6 +351,8 @@ def update(queue,previous,races,details,*,fetch=request,now=None,proposals=(),aw
             entry.update(disposition='weekly',reason='Дата на площадке расходится с '+where);continue
         same=next((int(r[0]) for r in existing if equivalent(card,r,details.get(r[8],{}))),None)
         if not same and found and found.level=='certain':same=found.races[0]
+        # Название у агрегатора совпало с календарём однозначно, а площадка назвала тот же старт иначе.
+        if not same and certain and card['dates'][0]==entry['start']:same=certain
         if same:duplicate(entry,same);continue
         if found:entry['similar']=calendar_duplicates.label(books,found.races)
         if any(equivalent(card,rows(c['new']['row'])[0],c['new']['detail']) for c in changes):entry.update(disposition='closed',reason='Повтор той же карточки');continue
@@ -358,7 +381,7 @@ NO_PLATFORM='Нет ссылки на знакомую площадку реги
 
 def shown_reason(entry):
     if not entry.get('similar'):return entry['reason']
-    text='Похоже на '+entry['similar']+': проверьте, не тот ли это старт'
+    text='Похоже на '+entry['similar']
     return text if entry['reason']==NO_PLATFORM else text+'. '+entry['reason']
 
 
@@ -374,16 +397,33 @@ def grouped(entries):
     return groups
 
 
+SECTIONS=(
+    ('Прочитаны, но не добавлены','Здесь есть конкретная причина: неполная карточка, ошибка чтения или особый формат.'),
+    ('Возможные повторы','Явные повторы сборщик закрывает сам. Это подсказки о менее похожих стартах; отвечать на них не нужно.'),
+    ('Ждут ссылку на регистрацию','Делать ничего не нужно: сборщик дочитывает карточки агрегаторов и добавит старт, когда появится ссылка на площадку.'),
+)
+
+
+def section(entry):
+    if entry.get('similar'):return 1
+    return 2 if entry['reason']==NO_PLATFORM else 0
+
+
 def render(state):
     from pilot.review_queue import table_cell,safe_link
     entries=sorted((e for e in state.get('entries',{}).values() if e.get('disposition')=='weekly'),key=lambda e:e['number'])
-    lines=['# Найдено, не добавлено: '+str(len(entries)),'','Ответ в #41: `добавить 4, 7`. Номера постоянные; перед PR карточка проверяется заново.','','| № | Дата | Старт · место | Источник | Причина |','|---:|---|---|---|---|']
-    for group in grouped(entries):
-        e=group[0]
-        urls=sorted({m['url'] for item in group for m in item['row'].get('discovery_members',[])})
-        links=' · '.join('[источник]('+safe_link(u)+')' for u in urls)
-        numbers=', '.join(str(item['number']) for item in group)
-        lines.append('| '+numbers+' | '+table_cell(e['start'])+' | '+table_cell(e['race']+' · '+e['place'])+' | '+links+' | '+table_cell(shown_reason(e))+' |')
+    lines=['# Найдено, не добавлено: '+str(len(entries)),'','Ответ в #41: `добавить 4, 7`. Номера постоянные; перед PR карточка проверяется заново.']
+    groups=grouped(entries)
+    for index,(title,intro) in enumerate(SECTIONS):
+        chosen=[g for g in groups if section(g[0])==index]
+        if not chosen:continue
+        lines+=['','## '+title+': '+str(sum(len(g) for g in chosen)),'',intro,'','| № | Дата | Старт · место | Источник | Причина |','|---:|---|---|---|---|']
+        for group in chosen:
+            e=group[0]
+            urls=sorted({m['url'] for item in group for m in item['row'].get('discovery_members',[])})
+            links=' · '.join('[источник]('+safe_link(u)+')' for u in urls)
+            numbers=', '.join(str(item['number']) for item in group)
+            lines.append('| '+numbers+' | '+table_cell(e['start'])+' | '+table_cell(e['race']+' · '+e['place'])+' | '+links+' | '+table_cell(shown_reason(e))+' |')
     return '\n'.join(lines)+'\n'
 
 def package_candidates(changes, additions, executor):
@@ -412,7 +452,7 @@ def prepare():
     from pilot.proposal_queue import load as load_proposals
     auto=load('auto-state.json',{})
     state,additions=update(queue,load('previous-new-races.json',{}),races,details,proposals=load_proposals(folder/'proposals.json'),
-                           awaiting=awaiting_merge(load('previous-auto-state.json',{}),auto))
+                           awaiting=awaiting_merge(load('previous-auto-state.json',{}),auto),pages=request)
     old=auto.get('current');plan=auto.get('proposals',{}).get(old,{})
     candidates, earlier_executor = package_candidates(
         plan.get('changes', []), additions, load('auto-preview.json', {}).get('executor', [])

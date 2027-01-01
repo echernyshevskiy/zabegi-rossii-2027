@@ -50,14 +50,42 @@ class MatchTests(unittest.TestCase):
 
     def test_doubtful_repeats_stay_visible(self):
         for args, numbers in [
-                (('Пробег «Рождественский забег-2027»', '01-07', 'Ростов-на-Дону'), [172]),
-                (('Рождественский полумарафон', '01-07', 'Красноярск · Красноярский край'), [289]),
                 (('Марафон Карабаш', '07-17', 'Карабаш · Челябинская'), [104, 105]),
                 (('HARD TRAIL | Snow', '01-17', 'Неизвестная деревня'), [5]),
                 (('Dagestan Wild Trail', '04-12', 'Махачкала'), [11])]:
             with self.subTest(args):
                 level, ids = found(*args)
                 self.assertEqual((level, sorted(ids)), ('similar', numbers))
+
+    def test_only_such_start_of_the_day_in_town_is_certain(self):
+        book = c.catalogue(n.rows(''.join([
+            line(1, '01-07', '', 'ROS', 'Рождественский забег', 'Ростов-на-Дону, парк имени Октября'),
+            line(2, '05-22', '', 'NIZ', 'Благотворительный марафон «Беги, герой!»', 'Нижний Новгород'),
+            line(3, '07-11', '', 'MOW', 'City Trail 3 Bitsa', 'Москва, Битцевский лес'),
+            line(4, '04-03', '', 'MOW', '125 районов-марафонов — Крюково', 'Зеленоград'),
+            line(5, '04-03', '', 'MOW', '125 районов-марафонов — Старое Крюково', 'Зеленоград'),
+            line(6, '06-05', '', 'VOR', 'IRONLADY Воронеж', 'Воронеж'),
+            line(7, '06-05', '', 'VOR', 'MANSTAR Воронеж', 'Воронеж'),
+            line(8, '01-07', '', 'MOW', 'Рождественский забег', 'Москва, Сокольники')])))
+
+        def match(name, day, place):
+            result = c.find(name, '2027-' + day, place, book)
+            return (result.level, result.races) if result else None
+
+        for args, expected in [
+                (('Пробег «Рождественский забег-2027»', '01-07', 'Ростов-на-Дону'), ('certain', [1])),
+                (('Благотворительный забег «Беги, герой!»', '05-22', 'Нижний Новгород'), ('certain', [2])),
+                (('City Trail Bitsa', '07-11', 'Москва'), ('certain', [3])),
+                (('Крюково Марафон (Зеленоград)', '04-03', 'Зеленоград'), ('certain', [4])),
+                (('Забег «Ironlady и Manstar»', '06-05', 'Воронеж'), ('certain', [6])),
+                # В Москве одинаково названных забегов в один день бывает несколько.
+                (('Рождественский пробег', '01-07', 'Москва'), ('similar', [8]))]:
+            with self.subTest(args):
+                self.assertEqual(match(*args), expected)
+
+    def test_same_words_in_another_region_are_not_a_hint(self):
+        book = c.catalogue(n.rows(line(2, '01-01', '', 'KGD', 'Забег исполнения желаний', 'Калининград')))
+        self.assertIsNone(c.find('«Забег желаний»', '2027-01-01', 'Нягань', book))
 
     def test_other_races_are_not_touched(self):
         for args in [
@@ -122,7 +150,7 @@ def run(leads, previous=None, calendar=CALENDAR):
 class QueueTests(unittest.TestCase):
     def setUp(self):
         self.leads = [finding('a', 'Dagestan Wild Trail', '04-10', 'Махачкала'),
-                      finding('b', 'Пробег «Рождественский забег-2027»', '01-07', 'Ростов-на-Дону'),
+                      finding('b', 'Марафон Карабаш', '07-17', 'Карабаш · Челябинская'),
                       finding('n', 'Новый степной пробег', '06-06', 'Элиста')]
 
     def test_closed_marked_and_kept(self):
@@ -132,8 +160,9 @@ class QueueTests(unittest.TestCase):
         self.assertEqual(state['counts'], dict(closed=1, weekly=2))
         text = n.render(state)
         self.assertIn('# Найдено, не добавлено: 2', text)
-        self.assertIn('Похоже на №172 «Рождественский забег» (7 января, Ростов-на-Дону)', text)
+        self.assertIn('Похоже на №104 «Марафон.Карабаш · шоссе» (17 июля, Карабаш)', text)
         self.assertNotIn('Dagestan', text)
+        self.assertLess(text.index('## Возможные повторы: 1'), text.index('## Ждут ссылку на регистрацию: 1'))
 
     def test_repeated_run_is_stable_and_find_returns_with_its_number(self):
         first, _ = run(self.leads)
