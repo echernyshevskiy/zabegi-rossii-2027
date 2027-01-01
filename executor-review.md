@@ -4,8 +4,6 @@
 
 | Забег / дистанция | Поле | Что разобрать | Сейчас | Наблюдения | ID |
 | --- | --- | --- | --- | --- | --- |
-| 5 верст Клин Сестрорецкий парк №168 | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-01-01 ([источник](https://probeg.org/event/110020/)) | discovery:cbc79577325409158b95 |
-| Забег «Старт Выходного Дня» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-01-01 ([источник](https://probeg.org/event/109695/)) | discovery:7a9517c47eb79088b3eb |
 | Black Lynx Skysnow | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-01-02 ([источник](https://get.run/races/europe/russia/irkutskaya/olkha/black-lynx-skysnow/)) | discovery:63185c10f277161941e9 |
 | Black Lynx Skysnow | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-01-02 ([источник](https://toplist.run/race/black-lynx-skysnow-2027-2026#new_tab)) | discovery:e935aaff6ca0c20d4079 |
 | Анапский новогодний марафон «Зимний шторм» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-01-02 ([источник](https://get.run/races/europe/russia/krasnodarskiy-kray/anapa/anapskiy-novogodniy-marafon-zimniy-shtorm/)) | discovery:27c9790c0991445750cd |
@@ -723,6 +721,7 @@
 | Трейловая гонка «Уссури-трейл. Зима» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-12-04 ([источник](https://get.run/races/europe/russia/primorskiy-kray/ussuriysk/treylovaya-gonka-ussuri-treyl-zima/)) | discovery:9ae5b28f757acf78f8f7 |
 | Зимний полумарафон «Европа-Азия» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-12-05 ([источник](https://get.run/races/europe/russia/sverdlovskaya/ekaterinburg/eam-zimniy-polumarafon-evropa-aziya/)) | discovery:36621f3c1455756c2f80 |
 | Красмарафон — «Снежная семерка» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-12-05 ([источник](https://get.run/races/europe/russia/krasnoyarskiy-kray/krasnoyarsk/krasmarafon-snezhnaya-semerka/)) | discovery:e63740cb6303c35c7cc3 |
+| X юбилейный полумарафон «Бегущая Вологда» | Изменения дистанций и вариантов | Разбирается автоматикой; вопрос владельцу не требуется | Без изменений | Исчезло: 1 (Северная ходьба) ([источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=XyubileynyypolumarafonBegushchayaVologda)) | 253:course_changes:inventory new race 253 s5 5840cf330572 |
 | Новогодний марафон «Сосновка» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-12-12 ([источник](https://probeg.org/event/106829/)) | discovery:7c6288e5e3c2445af401 |
 | Mad Fox Ultra | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-12-17 ([источник](https://get.run/races/europe/russia/yaroslavskaya/pereslavl-zalesskiy/mad-fox-ultra/)); 2027-12-17 ([источник](https://probeg.org/event/106413/)) | discovery:d198bfc7ba9ec7a4ccf6 |
 | «Новогодний забег» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-12-18 ([источник](https://probeg.org/event/82253/)) | discovery:e31b3467bb3a59044b10 |
@@ -731,6 +730,23 @@
 | Забег «Елагин Старт. Новогодняя сказка» | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-12-19 ([источник](https://get.run/races/europe/russia/leningradskaya/sankt-peterburg/elagin-start-novogodnyaya-skazka/)); 2027-12-19 ([источник](https://probeg.org/event/109277/)) | discovery:f4ccef714437056b85d1 |
 | Новогодняя сказка | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-12-19 ([источник](https://get.run/races/europe/russia/leningradskaya/sankt-peterburg/novogodnyaya-skazka/)) | discovery:002b9d9b4e7b3c927c75 |
 | 16-й Традиционный новогодний пробег | Даты забега | Разбирается автоматикой; вопрос владельцу не требуется | — | 2027-12-26 ([источник](https://probeg.org/event/106832/)) | discovery:3f54dcf1c9aaf93dd9e0 |
+
+## Зарубежные старты
+
+Сверенный фрагмент даты пропал. Владельцу нужно перепроверить карточку.
+
+| № | Старт | Официальная страница | Пропавший фрагмент | Не найден с |
+| --- | --- | --- | --- | --- |
+| 229 | Килиманджаро марафон | [Источник](https://www.kilimanjaromarathon.com/registration-race-info/race-info/) | 07 February 2027 | 2027-01-02 |
+| 233 | Марафон на Великой Китайской стене | [Источник](https://great-wall-marathon.com/) | Great Wall Marathon 15 May 2027 | 2027-01-02 |
+| 235 | Марафон «Большая пятёрка» | [Источник](https://big-five-marathon.com/) | Big Five Marathon 19 June 2027 | 2027-01-02 |
+| 254 | Пустынный марафон в Петре | [Источник](https://petra-desert-marathon.com/) | Petra Desert Marathon 04 September 2027 | 2027-01-02 |
+| 344 | Марафон Ниагарского водопада | [Источник](https://niagarafallsmarathon.com/marathon-event.html) | Date: Sunday, October 24, 2027 | 2027-01-02 |
+| 352 | Марафон «Первый свет» | [Источник](https://first-light-marathon.com/) | First Light Marathon 23 January 2027 | 2027-01-02 |
+| 353 | Марафон «Затерянный город» | [Источник](https://lost-city-marathon.com/) | Lost City Marathon 27 February 2027 | 2027-01-02 |
+| 354 | Полуночный марафон у ледового фьорда | [Источник](https://icefjord-midnight-marathon.com/) | Icefjord Midnight Marathon 05 June 2027 | 2027-01-02 |
+| 355 | Исландский вулканический марафон | [Источник](https://iceland-volcano-marathon.com/) | Iceland Volcano Marathon 03 July 2027 | 2027-01-02 |
+| 356 | Марафон Полярного круга | [Источник](https://polar-circle-marathon.com/) | Polar Circle Marathon 28 - 29 October 2027 | 2027-01-02 |
 
 ## Зарубежные старты: на официальной странице изменилось
 

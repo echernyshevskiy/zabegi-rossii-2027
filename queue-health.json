@@ -1719,6 +1719,28 @@
         "course_changes": 4,
         "price_rub": 3
       }
+    },
+    "2027-01-02": {
+      "day": "2027-01-02",
+      "checked_at": "2027-01-01T21:22:28.072626+00:00",
+      "pending": 1,
+      "ready": 0,
+      "executor": 1,
+      "documents": 0,
+      "older_than_14": 0,
+      "unknown_age": 0,
+      "complete": false,
+      "source_errors": 123,
+      "sources": {
+        "new-race-253": 1
+      },
+      "source_labels": {
+        "new-race-253": "X юбилейный полумарафон «Бегущая Вологда»"
+      },
+      "old_sources": {},
+      "fields": {
+        "course_changes": 1
+      }
     }
   }
 }
