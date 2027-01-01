@@ -88,7 +88,7 @@ def disabled_ticket_ids(fields):
     return {sid for sid, disabled in by_slot.items() if all(disabled)}
 
 
-def update(report,baselines,previous=None,*,now=None):
+def update(report,baselines,previous=None,*,now=None,commerce=None):
     from pilot.field_freshness import timestamp
     from pilot.check_sources import configured_sources
     from pilot.autopilot import source_rank
@@ -170,19 +170,28 @@ def update(report,baselines,previous=None,*,now=None):
             entry['error']=str(source_error or missing_note or 'Не прочитаны поддерживаемые поля')[:240]
         else:
             entry['last_success']=checked.isoformat();entry.pop('failure_since',None);entry.pop('error',None)
+    from pilot import foreign_commerce
+    page_profiles = profiles()
+    if commerce is None:
+        commerce = foreign_commerce.observations(report, baselines, page_profiles, now)
+    for name, race in baselines.items():
+        if race['id'] in tiers:
+            state['races'].setdefault(str(race['id']), dict(name=name))
+    commerce_sources = foreign_commerce.apply_tier(
+        commerce, state, tiers, now, valid_prices, valid_status, source_failures)
     for name,race in baselines.items():
         if race['id'] not in tiers:continue
-        entry=state['races'].setdefault(str(race['id']),dict(name=name))
+        entry=state['races'][str(race['id'])]
         adult={s['id'] for s in race['slots'] if s.get('audience')!='kids'}
         if adult and adult<=valid_prices.get(name,{}).keys():entry['prices_checked_at']=min(valid_prices[name][sid] for sid in adult).isoformat()
         if name in valid_status:entry['registration_checked_at']=valid_status[name].isoformat()
     active={s.key+'|'+s.url for s in definitions.values() if s.race in baselines and baselines[s.race]['id'] in tiers}
+    active.update(commerce_sources)
     for identity,entry in state['sources'].items():
         if identity in active and entry.get('failure_since') and now-timestamp(entry['failure_since'])>timedelta(hours=48):alerts.append(dict(entry,hours=int((now-timestamp(entry['failure_since'])).total_seconds()/3600)))
     alerts=list({(a['race_id'],a['url']):a for a in sorted(alerts,key=lambda a:a['hours'])}.values())
     fresh=sum(all(e.get(k) and timedelta()<=now-timestamp(e[k])<=timedelta(days=3) for k in ('prices_checked_at','registration_checked_at')) for rid,e in state['races'].items() if int(rid) in tiers)
     gaps=[]
-    page_profiles = profiles()
     for name,race in baselines.items():
         if race['id'] not in tiers:continue
         entry=state['races'][str(race['id'])]
@@ -194,11 +203,12 @@ def update(report,baselines,previous=None,*,now=None):
                         and any(s.key == 'announcement-' + profile_key for s in readers))
         adult=sorted(s['id'] for s in race['slots'] if s.get('audience')!='kids')
         missing_price_ids=set(adult)-valid_prices.get(name,{}).keys()
+        profile = page_profiles.get(profile_key, {})
         gap=dict(race_id=race['id'],race=name,missing=missing,adult_ids=adult,
                  page_profile=page_profile,
                  prices_unpublished=name in unpublished_prices and name not in valid_prices,
-                 price_reader=any('price_rub' in s.checks for s in readers),
-                 registration_reader=any('registration' in s.checks for s in readers),
+                 price_reader=any('price_rub' in s.checks for s in readers) or bool(foreign_commerce.configured(profile, 'prices')),
+                 registration_reader=any('registration' in s.checks for s in readers) or bool(foreign_commerce.configured(profile, 'registration')),
                  missing_price_ids=sorted(missing_price_ids))
         if 'prices_checked_at' in missing:
             for key, ids in [('disabled_ticket_ids',disabled_prices[name]),

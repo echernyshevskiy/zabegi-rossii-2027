@@ -57,6 +57,9 @@ def check_profile(profile):
         check_lottery_watch(profile['lottery_watch'])
     from pilot import price_steps
     price_steps.check(profile)
+    if 'commerce' in profile:
+        from pilot.foreign_commerce import validate
+        validate(profile)
 
 
 def check_lottery_watch(watch):
