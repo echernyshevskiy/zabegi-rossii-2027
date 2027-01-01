@@ -109,7 +109,7 @@ def changed_fields(before,after):
                 except ValueError:
                     from pilot.catalog_patch import valid_km
                     slot=new_slots[sid]
-                    if not isinstance(slot.get('sourceBinding'),dict) or set(slot)-{'id','km','name','date','legacyKeys','sourceBinding','audience','relay','disciplineCode','ascent'}:raise
+                    if not isinstance(slot.get('sourceBinding'),dict) or set(slot)-{'id','km','name','date','legacyKeys','sourceBinding','audience','relay','disciplineCode','ascent','minAge'}:raise
                     if sid!=max((s['id'] for s in [*existing['slots'],*existing.get('retiredSlots',[])]),default=0)+1 or not valid_km(slot.get('km')) or slot.get('audience','adult') not in ('adult','kids') or not new['dates'][0]<=slot.get('date',new['dates'][0])<=new['dates'][1]:raise
                 changes.append(dict(race_id=rid,slot_id=sid,field='course_addition',old=None,new=new_slots[sid]))
                 existing['slots'].append(new_slots[sid])

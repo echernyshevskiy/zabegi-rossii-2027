@@ -107,6 +107,7 @@ def bind_inventory(field,race,*,admitted=False):
     for row in field.get('observed',[]):
         if row.get('catalog_id') is not None or row.get('mapping_changed'):continue
         ids=set()
+        reviewed_days = {}
         for slot in race.get('slots',[]):
             binding=slot.get('sourceBinding',{})
             if race.get('_binding_source') is not None and (binding.get('source')!=race['_binding_source'] or binding.get('url')!=race.get('_binding_url')):continue
@@ -121,8 +122,23 @@ def bind_inventory(field,race,*,admitted=False):
             rule=entry.get('inventory',{}).get(row['code'])
             if not rule:continue
             slot=slot_by_id(race,rule['id'])
-            if slot and catalogue_matches(slot,rule['catalogue'],race) and all(row.get(k)==v for k,v in rule['observed'].items()):ids.add(slot['id'])
-        if len(ids)==1:row['catalog_id']=ids.pop()
+            if not slot or not catalogue_matches(slot, rule['catalogue'], race):
+                continue
+            expected = rule['observed']
+            if rule.get('reviewed_catalogue_date'):
+                day = rule['catalogue']['date']
+                if row.get('date') == day:
+                    expected = dict(expected, date=day)
+                if all(row.get(key) == value for key, value in expected.items()):
+                    reviewed_days[slot['id']] = day
+                    ids.add(slot['id'])
+            elif all(row.get(key) == value for key, value in expected.items()):
+                ids.add(slot['id'])
+        if len(ids) == 1:
+            sid = ids.pop()
+            row['catalog_id'] = sid
+            if sid in reviewed_days:
+                row['reviewed_catalogue'] = dict(date=reviewed_days[sid])
     return field
 
 
