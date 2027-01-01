@@ -107,6 +107,7 @@ def bind_inventory(field,race,*,admitted=False):
     for row in field.get('observed',[]):
         if row.get('catalog_id') is not None or row.get('mapping_changed'):continue
         ids=set()
+        reviewed_days = {}
         for slot in race.get('slots',[]):
             binding=slot.get('sourceBinding',{})
             if race.get('_binding_source') is not None and (binding.get('source')!=race['_binding_source'] or binding.get('url')!=race.get('_binding_url')):continue
@@ -119,10 +120,29 @@ def bind_inventory(field,race,*,admitted=False):
                 ids.add(slot['id'])
         for entry in adapter_entries(race):
             rule=entry.get('inventory',{}).get(row['code'])
-            if not rule:continue
-            slot=slot_by_id(race,rule['id'])
-            if slot and catalogue_matches(slot,rule['catalogue'],race) and all(row.get(k)==v for k,v in rule['observed'].items()):ids.add(slot['id'])
-        if len(ids)==1:row['catalog_id']=ids.pop()
+            if rule:
+                slot = slot_by_id(race, rule['id'])
+                if slot and catalogue_matches(slot, rule['catalogue'], race) and all(
+                        row.get(key) == value for key, value in rule['observed'].items()):
+                    ids.add(slot['id'])
+            date_review = entry.get('reviewed_dates', {}).get(row['code'])
+            if date_review:
+                # Only activate after the authoritative ticket is in the catalogue.
+                targets = [slot for slot in race.get('slots', [])
+                           if catalogue_matches(slot, date_review['catalogue'], race)]
+                expected = date_review['observed']
+                day = date_review['catalogue']['date']
+                if row.get('date') == day:
+                    expected = dict(expected, date=day)
+                if len(targets) == 1 and all(row.get(key) == value for key, value in expected.items()):
+                    sid = targets[0]['id']
+                    reviewed_days[sid] = day
+                    ids.add(sid)
+        if len(ids) == 1:
+            sid = ids.pop()
+            row['catalog_id'] = sid
+            if sid in reviewed_days:
+                row['reviewed_catalogue'] = dict(date=reviewed_days[sid])
     return field
 
 

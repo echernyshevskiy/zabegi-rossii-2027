@@ -2218,6 +2218,12 @@
       "race_id": 134,
       "url": "https://toplist.run/race/treil-zolotaya-versta-2027",
       "fields": {},
+      "reviewed_dates": {
+        "45793": {
+          "catalogue": {"km":3,"name":"3 км","date":"2027-07-03","audience":null,"sourceBinding":{"source":"official-commerce-134","url":"https://souz-svobod.ru/api/distances?event_id=99c758b1-6921-485c-bce2-a9acce9d38c9","code":"99c758b1-6921-485c-bce2-a9acce9d38c9:3km"}},
+          "observed": {"name":"3 км","km":3,"date":"2027-07-04","relay":false,"audience":"unknown","variants":[{"code":"45793","name":"3 км"}]}
+        }
+      },
       "inventory": {
         "45792": {"id":1,"catalogue":{"km":7.4,"name":null,"date":"2027-07-04","audience":null},"observed":{"name":"7.4 км / +135 м","km":7.4,"date":"2027-07-04","relay":false,"audience":"unknown","variants":[{"code":"45792","name":"7.4 км / +135 м"}]}},
         "45791": {"id":2,"catalogue":{"km":17.4,"name":null,"date":"2027-07-04","audience":null},"observed":{"name":"17.4 км / +310 м","km":17.4,"date":"2027-07-04","relay":false,"audience":"unknown","variants":[{"code":"45791","name":"17.4 км / +310 м"}]}},
@@ -2860,6 +2866,12 @@
       "race_id": 134,
       "url": "https://toplist.run/race/treil-zolotaya-versta-2027",
       "fields": {},
+      "reviewed_dates": {
+        "45793": {
+          "catalogue": {"km":3,"name":"3 км","date":"2027-07-03","audience":null,"sourceBinding":{"source":"official-commerce-134","url":"https://souz-svobod.ru/api/distances?event_id=99c758b1-6921-485c-bce2-a9acce9d38c9","code":"99c758b1-6921-485c-bce2-a9acce9d38c9:3km"}},
+          "observed": {"name":"3 км","km":3,"date":"2027-07-04","relay":false,"audience":"unknown","variants":[{"code":"45793","name":"3 км"}]}
+        }
+      },
       "inventory": {
         "45792": {"id":1,"catalogue":{"km":7.4,"name":null,"date":"2027-07-04","audience":null},"observed":{"name":"7.4 км / +135 м","km":7.4,"date":"2027-07-04","relay":false,"audience":"unknown","variants":[{"code":"45792","name":"7.4 км / +135 м"}]}},
         "45791": {"id":2,"catalogue":{"km":17.4,"name":null,"date":"2027-07-04","audience":null},"observed":{"name":"17.4 км / +310 м","km":17.4,"date":"2027-07-04","relay":false,"audience":"unknown","variants":[{"code":"45791","name":"17.4 км / +310 м"}]}},

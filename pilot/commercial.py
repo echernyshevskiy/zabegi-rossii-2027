@@ -662,4 +662,10 @@ def definitions(baselines):
             result.append(Source(key_name,names[rid],event['url'],'text/html',partial(parse_golden,event=event),('price_rub','registration'),timeout=60,connect_timeout=15))
         else:
             result.append(Source(key_name,names[rid],event['url'],'text/html',partial(parse_myrace,event=event),('price_rub','registration'),timeout=25,connect_timeout=10))
+    from pilot.souz_svobod import parse as parse_souz_svobod
+    for rid, event in config().get('souz_svobod_events', {}).items():
+        if rid in names:
+            url = f"https://souz-svobod.ru/api/distances?event_id={event['event_id']}"
+            result.append(Source(f'official-commerce-{rid}', names[rid], url, 'application/json',
+                                 partial(parse_souz_svobod, event=event), ('course_inventory', 'price_rub')))
     return result

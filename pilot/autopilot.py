@@ -249,6 +249,8 @@ def normalize(report,races,registry,documents=None,*,include_confirmed=False):
             if token in seen:continue
             seen.add(token);sid=next_ids[race['id']];next_ids[race['id']]+=1
             slot=dict(id=sid,km=row['km'],name=row['name'],date=day,legacyKeys=[[row['km'],row['name']]],sourceBinding=dict(source=result['source'],url=result['url'],code=row['code']))
+            if type(row.get('min_age')) is int and 0 <= row['min_age'] <= 100:
+                slot['minAge'] = row['min_age']
             if row['audience']=='kids':slot['audience']='kids'
             elif (ascent:=row_value(row,f.get('ascents'))) is not None:slot['ascent']=ascent
             if row.get('relay'):slot['disciplineCode']='run-relay'
