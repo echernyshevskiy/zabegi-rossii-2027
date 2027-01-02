@@ -1585,7 +1585,7 @@
     },
     "227": {
       "provider": "reviewed_abroad",
-      "reviewed_on": "2026-12-13",
+      "reviewed_on": "2027-01-02",
       "row": "227|10-10||W-USA|41.8756|-87.6189|A|C|Чикагский марафон|Чикаго, Грант-парк|||Старт и финиш в Грант-парке. Старт первой волны — 7:35, профессионалов — 7:30.|https://www.chicagomarathon.com/apply/|https://www.chicagomarathon.com/",
       "detail": {
         "state": "closed",
@@ -1626,7 +1626,11 @@
           "fragments": [
             "will take place on Sunday, October 10, 2027.",
             "Non-U.S. residents, non-charity: $260 (USD)",
-            "APPLICATION FOR A NON-GUARANTEED ENTRY (DRAWING)"
+            "APPLICATION FOR A NON-GUARANTEED ENTRY (DRAWING)",
+            "The application window for the 2027 Bank of America Chicago Marathon is closed",
+            "Thursday, October 8 at 8 a.m. (U.S. Central Time): Applications for the guaranteed and non-guaranteed entry paths open.",
+            "Thursday, October 29 at 2 p.m. (U.S. Central Time): Guaranteed and non-guaranteed entry applications close.",
+            "Tuesday, December 8: Non-guaranteed entry applicants notified via email of their entry status throughout the day."
           ]
         },
         {
@@ -1651,7 +1655,43 @@
         "url": "https://www.chicagomarathon.com/apply/",
         "pattern": "The application window for the \\d{4} Bank of America Chicago Marathon is \\w+",
         "current": "The application window for the 2027 Bank of America Chicago Marathon is closed"
-      }
+      },
+      "commerce": [
+        {
+          "field": "registration",
+          "channel": "ballot",
+          "state": "closed",
+          "url": "https://www.chicagomarathon.com/apply/",
+          "fragment": "The application window for the 2027 Bank of America Chicago Marathon is closed",
+          "requires": [
+            {
+              "url": "https://www.chicagomarathon.com/apply/",
+              "fragment": "APPLICATION FOR A NON-GUARANTEED ENTRY (DRAWING)"
+            },
+            {
+              "url": "https://www.chicagomarathon.com/apply/",
+              "fragment": "Thursday, October 8 at 8 a.m. (U.S. Central Time): Applications for the guaranteed and non-guaranteed entry paths open."
+            },
+            {
+              "url": "https://www.chicagomarathon.com/apply/",
+              "fragment": "Thursday, October 29 at 2 p.m. (U.S. Central Time): Guaranteed and non-guaranteed entry applications close."
+            },
+            {
+              "url": "https://www.chicagomarathon.com/apply/",
+              "fragment": "Tuesday, December 8: Non-guaranteed entry applicants notified via email of their entry status throughout the day."
+            }
+          ]
+        },
+        {
+          "field": "entry_fee",
+          "channel": "ballot",
+          "slot_id": 1,
+          "price": 260,
+          "currency": "USD",
+          "url": "https://www.chicagomarathon.com/apply/",
+          "fragment": "Non-U.S. residents, non-charity: $260 (USD)"
+        }
+      ]
     },
     "228": {
       "provider": "reviewed_abroad",
@@ -2097,7 +2137,7 @@
     },
     "233": {
       "provider": "reviewed_abroad",
-      "reviewed_on": "2026-12-28",
+      "reviewed_on": "2027-01-02",
       "row": "233|05-15||W-CHN|40.2480|117.4430|T|C|Марафон на Великой Китайской стене|Хуанъягуань|Albatros Adventure Marathons||Асфальт и грунт, 5164 ступени по стене. Иностранцы участвуют только через турпакет организатора.|https://great-wall-marathon.com/|https://great-wall-marathon.com/",
       "detail": {
         "state": "open",
@@ -2174,13 +2214,14 @@
             "local villages",
             "gravel, asphalt and bricks",
             "5,164 Steps.",
-            "Elevation gain 1282 m"
+            "Elevation gain 1282 m",
+            "USD 150 late entry fee will be applied to participants who register after 15 March 2027"
           ]
         },
         {
           "url": "https://great-wall-marathon.com/registration",
           "fragments": [
-            "must sign up for the tour package"
+            "all international runners must sign up for the tour package"
           ]
         },
         {
@@ -2188,37 +2229,102 @@
           "fragments": [
             "USD 150 Marathon 42.2k USD 150 Half Marathon 21.1k USD 75 Fun Run 8,5k",
             "USD 150 late entry fee will be applied to participants who register after 1 March 2027",
-            "Deadline to book and register with the Great Wall Marathon 2027 is 15 April 2027"
+            "Deadline to book and register with the Great Wall Marathon 2027 is 15 April 2027",
+            "Race entry In order to run the marathon you will have to purchase the marathon entry.",
+            "Great Wall Marathon 7-day Package Book now"
           ]
         },
         {
           "url": "https://great-wall-marathon.com/package/great-wall-marathon-6-day-package",
           "fragments": [
-            "From USD 1790"
+            "From USD 1790",
+            "USD 150 late entry fee will be applied to participants who register after 1 March 2027"
           ]
         }
       ],
-      "price_steps": [
+      "commerce": [
         {
+          "field": "registration",
+          "channel": "tour",
+          "state": "open",
+          "url": "https://great-wall-marathon.com/",
+          "fragment": "REGISTRATION FOR 2027 IS OPEN! 5,164 Steps. One Unforgettable Adventure. Sign up here Great Wall Marathon 15 May 2027",
+          "requires": [
+            {
+              "url": "https://great-wall-marathon.com/registration",
+              "fragment": "all international runners must sign up for the tour package"
+            },
+            {
+              "url": "https://great-wall-marathon.com/package/great-wall-marathon-7-day-package",
+              "fragment": "Great Wall Marathon 7-day Package Book now"
+            },
+            {
+              "url": "https://great-wall-marathon.com/package/great-wall-marathon-7-day-package",
+              "fragment": "Deadline to book and register with the Great Wall Marathon 2027 is 15 April 2027"
+            }
+          ],
+          "exclude": [
+            "REGISTRATION IS CLOSED",
+            "REGISTRATION FOR 2027 IS CLOSED",
+            "ALL PACKAGES SOLD OUT"
+          ],
+          "until": "2027-04-15 23:59"
+        },
+        {
+          "field": "entry_fee",
+          "channel": "tour",
           "slot_id": 1,
-          "price": 300,
-          "from": "2027-03-02 00:00",
+          "price": 150,
+          "currency": "USD",
           "url": "https://great-wall-marathon.com/package/great-wall-marathon-7-day-package",
-          "fragment": "USD 150 late entry fee will be applied to participants who register after 1 March 2027",
-          "parts": [
-            150,
-            150
+          "fragment": "USD 150 Marathon 42.2k USD 150 Half Marathon 21.1k USD 75 Fun Run 8,5k",
+          "requires": [
+            {
+              "url": "https://great-wall-marathon.com/registration",
+              "fragment": "all international runners must sign up for the tour package"
+            },
+            {
+              "url": "https://great-wall-marathon.com/package/great-wall-marathon-7-day-package",
+              "fragment": "Race entry In order to run the marathon you will have to purchase the marathon entry."
+            }
           ]
         },
         {
+          "field": "entry_fee",
+          "channel": "tour",
           "slot_id": 2,
-          "price": 300,
-          "from": "2027-03-02 00:00",
+          "price": 150,
+          "currency": "USD",
           "url": "https://great-wall-marathon.com/package/great-wall-marathon-7-day-package",
-          "fragment": "USD 150 late entry fee will be applied to participants who register after 1 March 2027",
-          "parts": [
-            150,
-            150
+          "fragment": "USD 150 Marathon 42.2k USD 150 Half Marathon 21.1k USD 75 Fun Run 8,5k",
+          "requires": [
+            {
+              "url": "https://great-wall-marathon.com/registration",
+              "fragment": "all international runners must sign up for the tour package"
+            },
+            {
+              "url": "https://great-wall-marathon.com/package/great-wall-marathon-7-day-package",
+              "fragment": "Race entry In order to run the marathon you will have to purchase the marathon entry."
+            }
+          ]
+        },
+        {
+          "field": "entry_fee",
+          "channel": "tour",
+          "slot_id": 3,
+          "price": 75,
+          "currency": "USD",
+          "url": "https://great-wall-marathon.com/package/great-wall-marathon-7-day-package",
+          "fragment": "USD 150 Marathon 42.2k USD 150 Half Marathon 21.1k USD 75 Fun Run 8,5k",
+          "requires": [
+            {
+              "url": "https://great-wall-marathon.com/registration",
+              "fragment": "all international runners must sign up for the tour package"
+            },
+            {
+              "url": "https://great-wall-marathon.com/package/great-wall-marathon-7-day-package",
+              "fragment": "Race entry In order to run the marathon you will have to purchase the marathon entry."
+            }
           ]
         }
       ]
@@ -2403,7 +2509,7 @@
     },
     "235": {
       "provider": "reviewed_abroad",
-      "reviewed_on": "2026-12-28",
+      "reviewed_on": "2027-01-02",
       "row": "235|06-19||W-ZAF|-24.1880|28.0540|T|C|Марафон «Большая пятёрка»|Заповедник Энтабени|Albatros Adventure Marathons||Песок и грунт в заповеднике Энтабени. Иностранцы участвуют только через турпакет организатора.|https://big-five-marathon.com/|https://big-five-marathon.com/",
       "detail": {
         "state": "open",
@@ -2461,21 +2567,96 @@
           "fragments": [
             "The Entabeni Safari Conservancy",
             "gravel and sand",
-            "Elevation gain 885 m"
+            "Elevation gain 885 m",
+            "Registration closes 90 days before the tour package begins"
           ]
         },
         {
           "url": "https://big-five-marathon.com/registration",
           "fragments": [
-            "must sign up for the tour package",
-            "stay in the heart of Entabeni"
+            "15-22 June Big Five Marathon 8-day Package",
+            "stay in the heart of Entabeni",
+            "all international runners must sign up for the tour package"
           ]
         },
         {
           "url": "https://big-five-marathon.com/package/big-five-marathon-7-day-package",
           "fragments": [
             "EUR 375 Marathon 42.2k EUR 375 Half-marathon 21.1k",
-            "From EUR 3190"
+            "From EUR 3190",
+            "Race entry In order to run the marathon you will have to purchase the marathon entry.",
+            "Big Five Marathon 7-Day Package Book now"
+          ]
+        }
+      ],
+      "commerce": [
+        {
+          "field": "registration",
+          "channel": "tour",
+          "state": "open",
+          "url": "https://big-five-marathon.com/",
+          "fragment": "REGISTRATION FOR 2027 IS OPEN! Run the Wild Side of South Africa. Sign up here Big Five Marathon 19 June 2027",
+          "requires": [
+            {
+              "url": "https://big-five-marathon.com/registration",
+              "fragment": "all international runners must sign up for the tour package"
+            },
+            {
+              "url": "https://big-five-marathon.com/package/big-five-marathon-7-day-package",
+              "fragment": "Big Five Marathon 7-Day Package Book now"
+            },
+            {
+              "url": "https://big-five-marathon.com/race",
+              "fragment": "Registration closes 90 days before the tour package begins"
+            },
+            {
+              "url": "https://big-five-marathon.com/registration",
+              "fragment": "15-22 June Big Five Marathon 8-day Package"
+            }
+          ],
+          "exclude": [
+            "REGISTRATION IS CLOSED",
+            "REGISTRATION FOR 2027 IS CLOSED",
+            "ALL PACKAGES SOLD OUT"
+          ],
+          "until": "2027-03-16 23:59"
+        },
+        {
+          "field": "entry_fee",
+          "channel": "tour",
+          "slot_id": 1,
+          "price": 375,
+          "currency": "EUR",
+          "url": "https://big-five-marathon.com/package/big-five-marathon-7-day-package",
+          "fragment": "EUR 375 Marathon 42.2k EUR 375 Half-marathon 21.1k",
+          "requires": [
+            {
+              "url": "https://big-five-marathon.com/registration",
+              "fragment": "all international runners must sign up for the tour package"
+            },
+            {
+              "url": "https://big-five-marathon.com/package/big-five-marathon-7-day-package",
+              "fragment": "Race entry In order to run the marathon you will have to purchase the marathon entry."
+            }
+          ]
+        },
+        {
+          "field": "entry_fee",
+          "channel": "tour",
+          "slot_id": 2,
+          "price": 375,
+          "currency": "EUR",
+          "url": "https://big-five-marathon.com/package/big-five-marathon-7-day-package",
+          "fragment": "EUR 375 Marathon 42.2k EUR 375 Half-marathon 21.1k",
+          "requires": [
+            {
+              "url": "https://big-five-marathon.com/registration",
+              "fragment": "all international runners must sign up for the tour package"
+            },
+            {
+              "url": "https://big-five-marathon.com/package/big-five-marathon-7-day-package",
+              "fragment": "Race entry In order to run the marathon you will have to purchase the marathon entry."
+            }
           ]
         }
       ]
@@ -3166,7 +3347,7 @@
     },
     "254": {
       "provider": "reviewed_abroad",
-      "reviewed_on": "2026-12-28",
+      "reviewed_on": "2027-01-02",
       "row": "254|09-04||W-JOR|30.3222|35.4518|T|C|Пустынный марафон в Петре|Петра|||Участие — только с турпакетом организатора.|https://petra-desert-marathon.com/|https://petra-desert-marathon.com/",
       "detail": {
         "state": "open",
@@ -3234,7 +3415,8 @@
             "Full marathon - 42.195km/26.2 mi",
             "Ultra Half marathon - 25 kilometres/15.5 mi",
             "Gravel roads, paved roads, sand.",
-            "Elevation gain 739m / 1074m"
+            "Elevation gain 739m / 1074m",
+            "Registration for The Petra Desert Marathon closes on 1 August 2027."
           ]
         },
         {
@@ -3248,7 +3430,76 @@
           "url": "https://petra-desert-marathon.com/package/petra-desert-marathon-2027-6-day-package",
           "fragments": [
             "USD 350 Marathon 42.2 km USD 350 Ultra Half Marathon 25 km",
-            "From USD 1450"
+            "From USD 1450",
+            "Race entry In order to run the marathon you will have to purchase the marathon entry.",
+            "Petra Desert Marathon 2027 6‑day Package Book now"
+          ]
+        }
+      ],
+      "commerce": [
+        {
+          "field": "registration",
+          "channel": "tour",
+          "state": "open",
+          "url": "https://petra-desert-marathon.com/registration",
+          "fragment": "REGISTRATION FOR 2027 IS OPEN",
+          "requires": [
+            {
+              "url": "https://petra-desert-marathon.com/registration",
+              "fragment": "all international runners must sign up for the tour package"
+            },
+            {
+              "url": "https://petra-desert-marathon.com/package/petra-desert-marathon-2027-6-day-package",
+              "fragment": "Petra Desert Marathon 2027 6‑day Package Book now"
+            },
+            {
+              "url": "https://petra-desert-marathon.com/race",
+              "fragment": "Registration for The Petra Desert Marathon closes on 1 August 2027."
+            }
+          ],
+          "exclude": [
+            "REGISTRATION IS CLOSED",
+            "REGISTRATION FOR 2027 IS CLOSED",
+            "ALL PACKAGES SOLD OUT"
+          ],
+          "until": "2027-07-31 23:59"
+        },
+        {
+          "field": "entry_fee",
+          "channel": "tour",
+          "slot_id": 1,
+          "price": 350,
+          "currency": "USD",
+          "url": "https://petra-desert-marathon.com/package/petra-desert-marathon-2027-6-day-package",
+          "fragment": "USD 350 Marathon 42.2 km USD 350 Ultra Half Marathon 25 km",
+          "requires": [
+            {
+              "url": "https://petra-desert-marathon.com/registration",
+              "fragment": "all international runners must sign up for the tour package"
+            },
+            {
+              "url": "https://petra-desert-marathon.com/package/petra-desert-marathon-2027-6-day-package",
+              "fragment": "Race entry In order to run the marathon you will have to purchase the marathon entry."
+            }
+          ]
+        },
+        {
+          "field": "entry_fee",
+          "channel": "tour",
+          "slot_id": 2,
+          "price": 350,
+          "currency": "USD",
+          "url": "https://petra-desert-marathon.com/package/petra-desert-marathon-2027-6-day-package",
+          "fragment": "USD 350 Marathon 42.2 km USD 350 Ultra Half Marathon 25 km",
+          "requires": [
+            {
+              "url": "https://petra-desert-marathon.com/registration",
+              "fragment": "all international runners must sign up for the tour package"
+            },
+            {
+              "url": "https://petra-desert-marathon.com/package/petra-desert-marathon-2027-6-day-package",
+              "fragment": "Race entry In order to run the marathon you will have to purchase the marathon entry."
+            }
           ]
         }
       ]
@@ -8679,7 +8930,7 @@
     },
     "352": {
       "provider": "reviewed_abroad",
-      "reviewed_on": "2026-12-28",
+      "reviewed_on": "2027-01-02",
       "row": "352|01-23||W-NZL|-38.6811|177.9725|T|C|Марафон «Первый свет»|Гисборн, клуб Midway Surf|Albatros Adventure Marathons||Трейл по холмам и пляжам Гисборна навстречу рассвету.|https://first-light-marathon.com/registration|https://first-light-marathon.com/",
       "detail": {
         "state": "unknown",
@@ -8771,7 +9022,8 @@
           "fragments": [
             "Marathon & Half Marathon starts at 05:40 Fun Run start 06:10",
             "NZD 230 Marathon 42.2k NZD 160 Half-marathon 21.1k NZD 60 Fun Run 6k",
-            "From NZD 1990"
+            "From NZD 1990",
+            "Race entry In order to run the marathon you will have to purchase the marathon entry."
           ]
         },
         {
@@ -8786,11 +9038,70 @@
             "To sign up for a race-only entry, you must be a resident of New Zealand."
           ]
         }
+      ],
+      "commerce": [
+        {
+          "field": "entry_fee",
+          "channel": "tour",
+          "slot_id": 1,
+          "price": 230,
+          "currency": "NZD",
+          "url": "https://first-light-marathon.com/package/first-light-marathon-5-day-package",
+          "fragment": "NZD 230 Marathon 42.2k NZD 160 Half-marathon 21.1k NZD 60 Fun Run 6k",
+          "requires": [
+            {
+              "url": "https://first-light-marathon.com/registration",
+              "fragment": "all international runners must sign up for the tour package"
+            },
+            {
+              "url": "https://first-light-marathon.com/package/first-light-marathon-5-day-package",
+              "fragment": "Race entry In order to run the marathon you will have to purchase the marathon entry."
+            }
+          ]
+        },
+        {
+          "field": "entry_fee",
+          "channel": "tour",
+          "slot_id": 2,
+          "price": 160,
+          "currency": "NZD",
+          "url": "https://first-light-marathon.com/package/first-light-marathon-5-day-package",
+          "fragment": "NZD 230 Marathon 42.2k NZD 160 Half-marathon 21.1k NZD 60 Fun Run 6k",
+          "requires": [
+            {
+              "url": "https://first-light-marathon.com/registration",
+              "fragment": "all international runners must sign up for the tour package"
+            },
+            {
+              "url": "https://first-light-marathon.com/package/first-light-marathon-5-day-package",
+              "fragment": "Race entry In order to run the marathon you will have to purchase the marathon entry."
+            }
+          ]
+        },
+        {
+          "field": "entry_fee",
+          "channel": "tour",
+          "slot_id": 3,
+          "price": 60,
+          "currency": "NZD",
+          "url": "https://first-light-marathon.com/package/first-light-marathon-5-day-package",
+          "fragment": "NZD 230 Marathon 42.2k NZD 160 Half-marathon 21.1k NZD 60 Fun Run 6k",
+          "requires": [
+            {
+              "url": "https://first-light-marathon.com/registration",
+              "fragment": "all international runners must sign up for the tour package"
+            },
+            {
+              "url": "https://first-light-marathon.com/package/first-light-marathon-5-day-package",
+              "fragment": "Race entry In order to run the marathon you will have to purchase the marathon entry."
+            }
+          ]
+        }
       ]
     },
     "353": {
       "provider": "reviewed_abroad",
-      "reviewed_on": "2026-12-28",
+      "reviewed_on": "2027-01-02",
       "row": "353|02-27||W-MEX|17.4841|-92.0453|T|C|Марафон «Затерянный город»|Паленке, археологическая зона|Albatros Adventure Marathons||Джунгли Чьяпаса и руины города майя Паленке.|https://lost-city-marathon.com/registration|https://lost-city-marathon.com/",
       "detail": {
         "state": "open",
@@ -8846,7 +9157,8 @@
           "url": "https://lost-city-marathon.com/",
           "fragments": [
             "Lost City Marathon 27 February 2027",
-            "42.2k / 21.1k Palenque, Mexico"
+            "42.2k / 21.1k Palenque, Mexico",
+            "Follow the footsteps of the Maya Register now"
           ]
         },
         {
@@ -8866,7 +9178,8 @@
             "Lost City Marathon 2027: 5-Day Package Book now",
             "Race starts at 07:00– full marathon & half marathon",
             "USD 350 Marathon 42.2K USD 350 Half Marathon 21.1K",
-            "From USD 1290"
+            "From USD 1290",
+            "Race entry In order to run the marathon you will have to purchase the marathon entry."
           ]
         },
         {
@@ -8875,11 +9188,73 @@
             "all international runners must sign up for the tour package"
           ]
         }
+      ],
+      "commerce": [
+        {
+          "field": "registration",
+          "channel": "tour",
+          "state": "open",
+          "url": "https://lost-city-marathon.com/",
+          "fragment": "Follow the footsteps of the Maya Register now",
+          "requires": [
+            {
+              "url": "https://lost-city-marathon.com/registration",
+              "fragment": "all international runners must sign up for the tour package"
+            },
+            {
+              "url": "https://lost-city-marathon.com/package/lost-city-marathon-2027-5-day-package",
+              "fragment": "Lost City Marathon 2027: 5-Day Package Book now"
+            }
+          ],
+          "exclude": [
+            "REGISTRATION IS CLOSED",
+            "REGISTRATION FOR 2027 IS CLOSED",
+            "ALL PACKAGES SOLD OUT"
+          ]
+        },
+        {
+          "field": "entry_fee",
+          "channel": "tour",
+          "slot_id": 1,
+          "price": 350,
+          "currency": "USD",
+          "url": "https://lost-city-marathon.com/package/lost-city-marathon-2027-5-day-package",
+          "fragment": "USD 350 Marathon 42.2K USD 350 Half Marathon 21.1K",
+          "requires": [
+            {
+              "url": "https://lost-city-marathon.com/registration",
+              "fragment": "all international runners must sign up for the tour package"
+            },
+            {
+              "url": "https://lost-city-marathon.com/package/lost-city-marathon-2027-5-day-package",
+              "fragment": "Race entry In order to run the marathon you will have to purchase the marathon entry."
+            }
+          ]
+        },
+        {
+          "field": "entry_fee",
+          "channel": "tour",
+          "slot_id": 2,
+          "price": 350,
+          "currency": "USD",
+          "url": "https://lost-city-marathon.com/package/lost-city-marathon-2027-5-day-package",
+          "fragment": "USD 350 Marathon 42.2K USD 350 Half Marathon 21.1K",
+          "requires": [
+            {
+              "url": "https://lost-city-marathon.com/registration",
+              "fragment": "all international runners must sign up for the tour package"
+            },
+            {
+              "url": "https://lost-city-marathon.com/package/lost-city-marathon-2027-5-day-package",
+              "fragment": "Race entry In order to run the marathon you will have to purchase the marathon entry."
+            }
+          ]
+        }
       ]
     },
     "354": {
       "provider": "reviewed_abroad",
-      "reviewed_on": "2026-12-28",
+      "reviewed_on": "2027-01-02",
       "row": "354|06-05||W-GRL|69.2210|-51.1056|C|C|Полуночный марафон у ледового фьорда|Илулиссат, отель Hvide Falk|Albatros Adventure Marathons||Ночной забег под полярным солнцем среди айсбергов.|https://icefjord-midnight-marathon.com/registration|https://icefjord-midnight-marathon.com/",
       "detail": {
         "state": "open",
@@ -8955,7 +9330,9 @@
           "fragments": [
             "21:00: Marathon Starts 22:30: Half Marathon Starts",
             "EUR 300 Marathon 42.2k EUR 300 Half-marathon 21.1k",
-            "From EUR 3300"
+            "From EUR 3300",
+            "Race entry In order to run the marathon you will have to purchase the marathon entry.",
+            "Icefjord Midnight Marathon 6-Day Package Book now"
           ]
         },
         {
@@ -8970,11 +9347,73 @@
             "For at tilmelde dig kun løbsdeltagelse, skal du have bopæl i Grønland."
           ]
         }
+      ],
+      "commerce": [
+        {
+          "field": "registration",
+          "channel": "tour",
+          "state": "open",
+          "url": "https://icefjord-midnight-marathon.com/",
+          "fragment": "REGISTRATION FOR 2027 IS OPEN!",
+          "requires": [
+            {
+              "url": "https://icefjord-midnight-marathon.com/registration",
+              "fragment": "all international runners must sign up for the tour package"
+            },
+            {
+              "url": "https://icefjord-midnight-marathon.com/package/icefjord-midnight-marathon-6-day-package",
+              "fragment": "Icefjord Midnight Marathon 6-Day Package Book now"
+            }
+          ],
+          "exclude": [
+            "REGISTRATION IS CLOSED",
+            "REGISTRATION FOR 2027 IS CLOSED",
+            "ALL PACKAGES SOLD OUT"
+          ]
+        },
+        {
+          "field": "entry_fee",
+          "channel": "tour",
+          "slot_id": 1,
+          "price": 300,
+          "currency": "EUR",
+          "url": "https://icefjord-midnight-marathon.com/package/icefjord-midnight-marathon-6-day-package",
+          "fragment": "EUR 300 Marathon 42.2k EUR 300 Half-marathon 21.1k",
+          "requires": [
+            {
+              "url": "https://icefjord-midnight-marathon.com/registration",
+              "fragment": "all international runners must sign up for the tour package"
+            },
+            {
+              "url": "https://icefjord-midnight-marathon.com/package/icefjord-midnight-marathon-6-day-package",
+              "fragment": "Race entry In order to run the marathon you will have to purchase the marathon entry."
+            }
+          ]
+        },
+        {
+          "field": "entry_fee",
+          "channel": "tour",
+          "slot_id": 2,
+          "price": 300,
+          "currency": "EUR",
+          "url": "https://icefjord-midnight-marathon.com/package/icefjord-midnight-marathon-6-day-package",
+          "fragment": "EUR 300 Marathon 42.2k EUR 300 Half-marathon 21.1k",
+          "requires": [
+            {
+              "url": "https://icefjord-midnight-marathon.com/registration",
+              "fragment": "all international runners must sign up for the tour package"
+            },
+            {
+              "url": "https://icefjord-midnight-marathon.com/package/icefjord-midnight-marathon-6-day-package",
+              "fragment": "Race entry In order to run the marathon you will have to purchase the marathon entry."
+            }
+          ]
+        }
       ]
     },
     "355": {
       "provider": "reviewed_abroad",
-      "reviewed_on": "2026-12-28",
+      "reviewed_on": "2027-01-02",
       "row": "355|07-03||W-ISL|65.6051|-16.8739|T|C|Исландский вулканический марафон|Озеро Миватн, у вулкана Хверфьядль|Albatros Adventure Marathons||Трейл по вулканическому песку и лаве у озера Миватн.|https://iceland-volcano-marathon.com/registration|https://iceland-volcano-marathon.com/",
       "detail": {
         "state": "open",
@@ -9071,13 +9510,96 @@
           "url": "https://iceland-volcano-marathon.com/package/iceland-volcano-marathon-6-day-package",
           "fragments": [
             "EUR 350 Marathon 42.2k EUR 350 Half-marathon 21.1k EUR 200 Quarter Marathon 10.55",
-            "From EUR 2790"
+            "From EUR 2790",
+            "Race entry In order to run the marathon you will have to purchase the marathon entry.",
+            "Iceland Volcano Marathon 6-Day Package Book now"
           ]
         },
         {
           "url": "https://iceland-volcano-marathon.com/registration",
           "fragments": [
             "all international runners must sign up for the tour package"
+          ]
+        }
+      ],
+      "commerce": [
+        {
+          "field": "registration",
+          "channel": "tour",
+          "state": "open",
+          "url": "https://iceland-volcano-marathon.com/",
+          "fragment": "REGISTRATION IS OPEN!",
+          "requires": [
+            {
+              "url": "https://iceland-volcano-marathon.com/registration",
+              "fragment": "all international runners must sign up for the tour package"
+            },
+            {
+              "url": "https://iceland-volcano-marathon.com/package/iceland-volcano-marathon-6-day-package",
+              "fragment": "Iceland Volcano Marathon 6-Day Package Book now"
+            }
+          ],
+          "exclude": [
+            "REGISTRATION IS CLOSED",
+            "REGISTRATION FOR 2027 IS CLOSED",
+            "ALL PACKAGES SOLD OUT"
+          ]
+        },
+        {
+          "field": "entry_fee",
+          "channel": "tour",
+          "slot_id": 1,
+          "price": 350,
+          "currency": "EUR",
+          "url": "https://iceland-volcano-marathon.com/package/iceland-volcano-marathon-6-day-package",
+          "fragment": "EUR 350 Marathon 42.2k EUR 350 Half-marathon 21.1k EUR 200 Quarter Marathon 10.55",
+          "requires": [
+            {
+              "url": "https://iceland-volcano-marathon.com/registration",
+              "fragment": "all international runners must sign up for the tour package"
+            },
+            {
+              "url": "https://iceland-volcano-marathon.com/package/iceland-volcano-marathon-6-day-package",
+              "fragment": "Race entry In order to run the marathon you will have to purchase the marathon entry."
+            }
+          ]
+        },
+        {
+          "field": "entry_fee",
+          "channel": "tour",
+          "slot_id": 2,
+          "price": 350,
+          "currency": "EUR",
+          "url": "https://iceland-volcano-marathon.com/package/iceland-volcano-marathon-6-day-package",
+          "fragment": "EUR 350 Marathon 42.2k EUR 350 Half-marathon 21.1k EUR 200 Quarter Marathon 10.55",
+          "requires": [
+            {
+              "url": "https://iceland-volcano-marathon.com/registration",
+              "fragment": "all international runners must sign up for the tour package"
+            },
+            {
+              "url": "https://iceland-volcano-marathon.com/package/iceland-volcano-marathon-6-day-package",
+              "fragment": "Race entry In order to run the marathon you will have to purchase the marathon entry."
+            }
+          ]
+        },
+        {
+          "field": "entry_fee",
+          "channel": "tour",
+          "slot_id": 3,
+          "price": 200,
+          "currency": "EUR",
+          "url": "https://iceland-volcano-marathon.com/package/iceland-volcano-marathon-6-day-package",
+          "fragment": "EUR 350 Marathon 42.2k EUR 350 Half-marathon 21.1k EUR 200 Quarter Marathon 10.55",
+          "requires": [
+            {
+              "url": "https://iceland-volcano-marathon.com/registration",
+              "fragment": "all international runners must sign up for the tour package"
+            },
+            {
+              "url": "https://iceland-volcano-marathon.com/package/iceland-volcano-marathon-6-day-package",
+              "fragment": "Race entry In order to run the marathon you will have to purchase the marathon entry."
+            }
           ]
         }
       ]
