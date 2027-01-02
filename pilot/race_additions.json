@@ -1572,7 +1572,9 @@
             "The Sydney Opera House finish line",
             "When does the ballot open?",
             "The 2027 ballot opens on 29 September 2026 at 10:00am AEST and closes on 19 October at 10:00am AEDT.",
-            "AUD $340 for internationals, plus a mandatory carbon levy and any optional donations) on 3 November 2026, with a confirmation email to follow."
+            "AUD $340 for internationals, plus a mandatory carbon levy and any optional donations) on 3 November 2026, with a confirmation email to follow.",
+            "If successful, your bank card was charged the relevant registration fee",
+            "on 3 November 2026, with a confirmation email to follow."
           ]
         }
       ],
@@ -1581,7 +1583,31 @@
         "url": "https://www.tcssydneymarathon.com/marathon",
         "pattern": "\\d{4} BALLOT ENTRY",
         "current": "2027 BALLOT ENTRY"
-      }
+      },
+      "commerce": [
+        {
+          "field": "registration",
+          "channel": "ballot",
+          "state": "closed",
+          "url": "https://www.tcssydneymarathon.com/marathon",
+          "fragment": "The 2027 ballot opens on 29 September 2026 at 10:00am AEST and closes on 19 October at 10:00am AEDT.",
+          "requires": [
+            {
+              "url": "https://www.tcssydneymarathon.com/marathon",
+              "fragment": "If successful, your bank card was charged the relevant registration fee"
+            },
+            {
+              "url": "https://www.tcssydneymarathon.com/marathon",
+              "fragment": "on 3 November 2026, with a confirmation email to follow."
+            }
+          ],
+          "exclude": [
+            "The 2027 ballot has reopened",
+            "The 2027 ballot is now open"
+          ],
+          "from": "2026-11-04 00:00"
+        }
+      ]
     },
     "227": {
       "provider": "reviewed_abroad",
@@ -2798,7 +2824,7 @@
     },
     "238": {
       "provider": "reviewed_abroad",
-      "reviewed_on": "2026-12-13",
+      "reviewed_on": "2027-01-02",
       "row": "238|08-21||W-ISL|64.1400|-21.9500|A|C|Рейкьявикский марафон|Рейкьявик|Íþróttabandalag Reykjavíkur||Старт на Сэмюндаргата, финиш на Гейрсгата.|https://www.rmi.is/hlaupadagur|https://www.rmi.is/",
       "detail": {
         "state": "open",
@@ -2866,6 +2892,42 @@
             "Geirsgata by Reykjavík Art Museum",
             "Sæmundargata by the University of Iceland"
           ]
+        },
+        {
+          "url": "https://www.rmi.is/en/registration",
+          "fragments": [
+            "Registration for the 2027 Íslandsbanki Reykjavik Marathon is open",
+            "Interested participants can register (and register others) for the following distances: Marathon Half marathon 10 KM",
+            "Included in the general ticket Participation in the Reykjavik Marathon 2027"
+          ]
+        }
+      ],
+      "commerce": [
+        {
+          "field": "registration",
+          "channel": "direct",
+          "state": "open",
+          "url": "https://www.rmi.is/en/registration",
+          "fragment": "Registration for the 2027 Íslandsbanki Reykjavik Marathon is open",
+          "requires": [
+            {
+              "url": "https://www.rmi.is/en/registration",
+              "fragment": "Interested participants can register (and register others) for the following distances: Marathon Half marathon 10 KM"
+            },
+            {
+              "url": "https://www.rmi.is/en/registration",
+              "fragment": "Included in the general ticket Participation in the Reykjavik Marathon 2027"
+            }
+          ],
+          "exclude": [
+            "Registration is closed",
+            "sold out",
+            "Sold out",
+            "SOLD OUT",
+            "sold-out",
+            "Sold Out"
+          ],
+          "until": "2027-08-19 23:59"
         }
       ]
     },
@@ -8362,7 +8424,7 @@
     },
     "347": {
       "provider": "reviewed_abroad",
-      "reviewed_on": "2026-12-28",
+      "reviewed_on": "2027-01-02",
       "row": "347|11-08||W-PER|-13.3872|-72.5737|T|C|Марафон по Тропе инков к Мачу-Пикчу|Сорайпампа, регион Куско|Erik’s Adventures||Горный трейл в Перу; участие только в составе девятидневного тура.|https://www.eriksadventures.com/inca-trail-marathon-race-to-machu-picchu-peru/|https://www.eriksadventures.com/inca-trail-marathon-race-to-machu-picchu-peru/",
       "detail": {
         "state": "open",
@@ -8416,7 +8478,108 @@
             "a full marathon and half marathon",
             "It is not possible to participate in the races without camping out the night before",
             "It finishes at Lucmabamba",
-            "Register"
+            "Register",
+            "The 2027 Inca Trail Marathon race tour offers two epic trail race options (a full marathon and half marathon)",
+            "-Marathon and Incathon Race- supported course, race goodie bag, tech shirt, medal",
+            "What’s Included Inca Trail Marathon Runners",
+            "Prices $3975 per person sharing a room. Same rate for runners and spectators"
+          ]
+        },
+        {
+          "url": "https://www.eriksadventures.com/book-a-trip/?booktrip=4",
+          "fragments": [
+            "Event: Official 26.2 Inca Trail Marathon & Incathon Tour: NOV 3-12 , 2027",
+            "Please select trip 2027 Official 26.2 Mile Inca Trail Marathon in Peru Contact Information",
+            "If your tour includes a spot on the Inca Trail to participate in either race",
+            "Reservation Deposit : I would like to pay my trip deposit"
+          ]
+        }
+      ],
+      "commerce": [
+        {
+          "field": "registration",
+          "channel": "tour",
+          "state": "open",
+          "url": "https://www.eriksadventures.com/book-a-trip/?booktrip=4",
+          "fragment": "Please select trip 2027 Official 26.2 Mile Inca Trail Marathon in Peru Contact Information",
+          "requires": [
+            {
+              "url": "https://www.eriksadventures.com/book-a-trip/?booktrip=4",
+              "fragment": "Event: Official 26.2 Inca Trail Marathon & Incathon Tour: NOV 3-12 , 2027"
+            },
+            {
+              "url": "https://www.eriksadventures.com/inca-trail-marathon-race-to-machu-picchu-peru/",
+              "fragment": "The 2027 Inca Trail Marathon race tour offers two epic trail race options (a full marathon and half marathon)"
+            },
+            {
+              "url": "https://www.eriksadventures.com/book-a-trip/?booktrip=4",
+              "fragment": "If your tour includes a spot on the Inca Trail to participate in either race"
+            },
+            {
+              "url": "https://www.eriksadventures.com/book-a-trip/?booktrip=4",
+              "fragment": "Reservation Deposit : I would like to pay my trip deposit"
+            }
+          ],
+          "exclude": [
+            "sold out",
+            "Sold out",
+            "SOLD OUT",
+            "sold-out",
+            "Sold Out",
+            "Registration closed",
+            "Registration is closed",
+            "Waitlist only"
+          ],
+          "until": "2027-04-30 23:59"
+        },
+        {
+          "field": "package_included",
+          "channel": "tour",
+          "slot_id": 1,
+          "url": "https://www.eriksadventures.com/inca-trail-marathon-race-to-machu-picchu-peru/",
+          "fragment": "-Marathon and Incathon Race- supported course, race goodie bag, tech shirt, medal",
+          "requires": [
+            {
+              "url": "https://www.eriksadventures.com/inca-trail-marathon-race-to-machu-picchu-peru/",
+              "fragment": "The 2027 Inca Trail Marathon race tour offers two epic trail race options (a full marathon and half marathon)"
+            },
+            {
+              "url": "https://www.eriksadventures.com/inca-trail-marathon-race-to-machu-picchu-peru/",
+              "fragment": "What’s Included Inca Trail Marathon Runners"
+            },
+            {
+              "url": "https://www.eriksadventures.com/inca-trail-marathon-race-to-machu-picchu-peru/",
+              "fragment": "Prices $3975 per person sharing a room. Same rate for runners and spectators"
+            },
+            {
+              "url": "https://www.eriksadventures.com/inca-trail-marathon-race-to-machu-picchu-peru/",
+              "fragment": "It is not possible to participate in the races without camping out the night before"
+            }
+          ]
+        },
+        {
+          "field": "package_included",
+          "channel": "tour",
+          "slot_id": 2,
+          "url": "https://www.eriksadventures.com/inca-trail-marathon-race-to-machu-picchu-peru/",
+          "fragment": "-Marathon and Incathon Race- supported course, race goodie bag, tech shirt, medal",
+          "requires": [
+            {
+              "url": "https://www.eriksadventures.com/inca-trail-marathon-race-to-machu-picchu-peru/",
+              "fragment": "The 2027 Inca Trail Marathon race tour offers two epic trail race options (a full marathon and half marathon)"
+            },
+            {
+              "url": "https://www.eriksadventures.com/inca-trail-marathon-race-to-machu-picchu-peru/",
+              "fragment": "What’s Included Inca Trail Marathon Runners"
+            },
+            {
+              "url": "https://www.eriksadventures.com/inca-trail-marathon-race-to-machu-picchu-peru/",
+              "fragment": "Prices $3975 per person sharing a room. Same rate for runners and spectators"
+            },
+            {
+              "url": "https://www.eriksadventures.com/inca-trail-marathon-race-to-machu-picchu-peru/",
+              "fragment": "It is not possible to participate in the races without camping out the night before"
+            }
           ]
         }
       ]
