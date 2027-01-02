@@ -1,8 +1,8 @@
-# Найдено, не добавлено: 638
+# Найдено, не добавлено: 635
 
 Ответ в #41: `добавить 4, 7`. Номера постоянные; перед PR карточка проверяется заново.
 
-## Прочитаны, но не добавлены: 60
+## Прочитаны, но не добавлены: 67
 
 Здесь есть конкретная причина: неполная карточка, ошибка чтения или особый формат.
 
@@ -10,7 +10,9 @@
 |---:|---|---|---|---|
 | 14 | 2027-01-19 | Пробег «Крещенские морозы» · Ростов-на-Дону | [источник](https://1begovoy.ru/events/probeg-kreschenskie-morozy-rostov-na-donu-2027) · [источник](https://get.run/races/europe/russia/rostovskaya/rostov-na-donu/probeg-kreshchenskie-morozy/) · [источник](https://probeg.org/event/81983/) | No explicit adult running distance |
 | 19 | 2027-02-23 | «XII Офицерский марафон» памяти Н. Н. Быкова · Ростов-на-Дону · Ростовская | [источник](https://1begovoy.ru/events/xii-oficerskii-marafon-pamyati-n-n-bykova-rostov-na-donu-2027) · [источник](https://probeg.org/event/82226/) | No explicit adult running distance |
+| 63 | 2027-04-16 | Марафон «Беги» · Челябинск | [источник](https://get.run/races/europe/russia/chelyabinskaya/chelyabinsk/marafon-begi/) | Primary event title names a different season |
 | 74, 986 | 2027-01-05 | Новогодний костюмированный забег в ТРЦ «РИО Дмитровка» · Москва | [источник](https://get.run/races/europe/russia/moskovskaya/moskva/novogodniy-kostyumirovannyy-zabeg-rio-dmitrovka/) · [источник](https://probeg.org/event/108869/) | No explicit adult running distance |
+| 137 | 2027-04-25 | Трейл «Сердце столицы» · Челябинск | [источник](https://get.run/races/europe/russia/chelyabinskaya/chelyabinsk/serdtse-stolitsy/) · [источник](https://probeg.org/event/95407/) | Excluded venue or virtual format |
 | 178 | 2027-05-22 | Всероссийский полумарафон «ЗаБег.РФ» (Мстёра) · Мстёра · Владимирская | [источник](https://get.run/races/europe/russia/vladimirskaya/mstera/zabeg-rf-mstera/) · [источник](https://probeg.org/event/84125/) | Limetime dates are outside the explicit 2027 season |
 | 259 | 2027-08-25 | Caucasus Ultra Trail Суганское кольцо · Нальчик | [источник](https://get.run/races/europe/russia/kabardino-balkariya/nalchik/caucasus-ultra-trail-suganskoe-koltso/) · [источник](https://probeg.org/event/108871/) | RussiaRunning dates are outside the explicit 2027 season |
 | 269 | 2027-09-06 | X Фестиваль марафонов. День 1 · Ростов-на-Дону · Ростовская | [источник](https://probeg.org/event/106461/) | No explicit adult running distance |
@@ -37,12 +39,14 @@
 | 503 | 2027-08-18 | Чуя Трейл · Курай | [источник](https://myrace.info/events/2307#new_tab) | MyRace date format or season is unsupported |
 | 523 | 2027-06-13 | Трейл СВЯТИЛИЩЕ АЛЛАКИ · Kasli | [источник](https://myrace.info/events/2227) | MyRace date format or season is unsupported |
 | 525 | 2027-03-08 | 8 марта · Москва | [источник](https://get.run/races/europe/russia/moskovskaya/moskva/8-marta/) | Empty or oversized primary source |
-| 532 | 2027-04-25 | Петергоф Трейл · Санкт-Петербург | [источник](https://reg.russiarunning.com/event/PeterhofTrail#new_tab) | Primary city does not match candidate |
+| 532, 988 | 2027-04-25 | Петергоф Трейл · Санкт-Петербург | [источник](https://get.run/races/europe/russia/leningradskaya/sankt-peterburg/petergof-treyl/) · [источник](https://reg.russiarunning.com/event/PeterhofTrail#new_tab) | Primary city does not match candidate |
 | 539 | 2027-01-03 | Костюмированный забег «Сарапульская верста» · Сарапул | [источник](https://reg.russiarunning.com/event/Sarapylversta2027#new_tab) | No explicit adult running distance |
 | 540 | 2027-02-14 | Яратам Run (Любовь на бегу) · Уфа | [источник](https://reg.russiarunning.com/event/loverun2027#new_tab) | Ambiguous legacy course identity |
 | 541, 651 | 2027-03-08 | Beauty Run · Краснодар | [источник](https://get.run/races/europe/russia/krasnodarskiy-kray/krasnodar/beauty-run-krasnodar/) · [источник](https://reg.russiarunning.com/event/BEAUTYRUN2027#new_tab) | No explicit adult running distance |
 | 611 | 2027-06-13 | Трейл СВЯТИЛИЩЕ АЛЛАКИ - I этап Кубка Мандала · Kasli | [источник](https://myrace.info/events/2227) | MyRace date format or season is unsupported |
 | 627 | 2027-02-14 | Забег «Любовь на бегу» · Уфа | [источник](https://get.run/races/europe/russia/bashkortostan/ufa/zabeg-lyubov-na-begu/) | Ambiguous legacy course identity |
+| 661 | 2027-04-10 | Стерлитамакский полумарафон «Весенние кольца» · Стерлитамак | [источник](https://get.run/races/europe/russia/bashkortostan/sterlitamak/sterlitamakskiy-polumarafon-posvyashchennyy-dnyu-goroda-i-dnyu-khimika/) | MyRace date format or season is unsupported |
+| 664 | 2027-04-17 | Аструм Сибайский полумарафон · Сибай | [источник](https://get.run/races/europe/russia/bashkortostan/sibay/astrum-sibayskiy-polumarafon/) | Empty or oversized primary source |
 | 676 | 2027-03-06 | Легкоатлетический пробег «Малиновские гонки» · Кононовская | [источник](https://get.run/races/europe/russia/arkhangelskaya/kononovskaya/malinovskie-gonki/) | RussiaRunning event is not explicitly running |
 | 745 | 2027-03-08 | Весенний марафон 8 марта (Орден Св. Елизаветы) · Санкт-Петербург | [источник](https://get.run/races/europe/russia/leningradskaya/sankt-peterburg/vesenniy-marafon-8-marta/) | RussiaRunning event is not explicitly running |
 | 772 | 2027-03-07 | Сурская скорость V · Penza | [источник](https://myrace.info/events/2225) | MyRace date format or season is unsupported |
@@ -55,11 +59,13 @@
 | 869 | 2027-08-15 | SkillHill V2.0 · Saint Petersburg | [источник](https://myrace.info/events/2290) | MyRace date format or season is unsupported |
 | 874 | 2027-01-09 | Командная эстафета SUBZERO RELAY SPRINT · Salavat | [источник](https://myrace.info/events/2322) | MyRace date format or season is unsupported |
 | 911 | 2027-03-28 | Карнавальный забег «Скоморох» · Москва | [источник](https://get.run/races/europe/russia/moskovskaya/moskva/skomorokh/) | &#x27;MOS&#x27; |
+| 914 | 2027-04-24 | Вечерний забег «Фонарики Желаний» · Москва | [источник](https://get.run/races/europe/russia/moskovskaya/moskva/vecherniy-zabeg-fonariki-zhelaniy/) | Empty or oversized primary source |
 | 920 | 2027-05-07 | Backyard Shartash Ultra 2027 · Yekaterinburg | [источник](https://myrace.info/events/2324) | MyRace date format or season is unsupported |
 | 924 | 2027-04-18 | Аструм Сибайский полумарафон · Сибай · Башкортостан | [источник](https://probeg.org/event/110013/) | Empty or oversized primary source |
 | 938 | 2027-02-27 | «Забег на парковке» на подземной парковке картинга · Уфа | [источник](https://get.run/races/europe/russia/bashkortostan/ufa/zabeg-na-parkovke/) | MyRace date format or season is unsupported |
 | 942 | 2027-03-07 | Сурская Скорость · Пенза | [источник](https://get.run/races/europe/russia/penzenskaya/penza/surskaya-skorost/) | MyRace date format or season is unsupported |
 | 976 | 2027-01-24 | Беговые гонки: Бочка · Балаклава | [источник](https://get.run/races/europe/russia/krym/balaklava/begovye-gonki-bochka/) | Primary city does not match candidate |
+| 977 | 2027-04-10 | Трейл «Бурелом» · Череповец | [источник](https://get.run/races/europe/russia/vologodskaya/cherepovets/treyl-burelom/) | Excluded venue or virtual format |
 | 979 | 2027-03-13 | Parking Run Underground · Москва | [источник](https://get.run/races/europe/russia/moskovskaya/moskva/parking-run-underground/) | No explicit adult running distance |
 | 992 | 2027-01-10 | Беговые гонки: Жидилова · Севастополь | [источник](https://get.run/races/europe/russia/krym/sevastopol/begovye-gonki-zhidilova/) | Карточка неполная: регион не определён по месту |
 | 995 | 2027-01-09 | Командная эстафета Subzero Relay Sprint · Салават | [источник](https://get.run/races/europe/russia/bashkortostan/salavat/subzero-relay-sprint/) | MyRace date format or season is unsupported |
@@ -96,7 +102,7 @@
 | 880 | 2027-05-29 | Алтай-Чарыш-Трейл · Чарышское | [источник](https://get.run/races/europe/russia/altayskiy-kray/charyshskoe/kubok-altayskogo-kraya-po-treylranningu-altay-charysh-treyl/) | Похоже на №255 «Чарыш трейл» (29 мая, село Красный Партизан) |
 | 946 | 2027-08-01 | Метеоритный забег · Чебаркуль | [источник](https://get.run/races/europe/russia/chelyabinskaya/chebarkul/meteoritnyy-zabeg/) | Похоже на №146 «VI Метеоритный GRUT Путь к Олимпу» (31 июля–1 августа, Чебаркуль) |
 
-## Ждут ссылку на регистрацию: 556
+## Ждут ссылку на регистрацию: 546
 
 Делать ничего не нужно: сборщик дочитывает карточки агрегаторов и добавит старт, когда появится ссылка на площадку.
 
@@ -117,7 +123,6 @@
 | 30, 666 | 2027-06-20 | IX Иркутский Международный Слата Марафон · Иркутск · Иркутская | [источник](https://1begovoy.ru/events/ix-irkutskii-mezhdunarodnyi-slata-marafon-irkutsk-2027) · [источник](https://get.run/races/europe/russia/irkutskaya/irkutsk/irkutskiy-mezhdunarodnyy-slata-marafon/) · [источник](https://probeg.org/event/82258/) | Нет ссылки на знакомую площадку регистрации |
 | 31 | 2027-07-17 | Чемпитонат Кузбасса по трейлраннингу и 9-й Открытый кубок города Кемерово по трейлраннингу «Сосновый трейл» · Кемерово · Кемеровская | [источник](https://1begovoy.ru/events/chempitonat-kuzbassa-po-treilranningu-i-9-i-otkrytyi-kubok-goroda-kemerovo-po-treilranningu-sosnovyi-treil-kemerovo-2027) · [источник](https://probeg.org/event/82252/) | Нет ссылки на знакомую площадку регистрации |
 | 33 | 2027-07-31 | Забег «Иркутск Динамо трейл» · Иркутск · Иркутская | [источник](https://1begovoy.ru/events/zabeg-irkutsk-dinamo-treil-irkutsk-2027) · [источник](https://probeg.org/event/82260/) | Нет ссылки на знакомую площадку регистрации |
-| 63 | 2027-04-16 | Марафон «Беги» · Челябинск | [источник](https://get.run/races/europe/russia/chelyabinskaya/chelyabinsk/marafon-begi/) | Нет ссылки на знакомую площадку регистрации |
 | 64 | 2027-07-06 | Кино Серия Крепкий Орешек · Москва | [источник](https://get.run/races/europe/russia/moskovskaya/moskva/kino-seriya-krepkiy-oreshek/) | Нет ссылки на знакомую площадку регистрации |
 | 65 | 2027-07-09 | Горный марафон Фишт-O-RUN · Майкопский район, пос. Гузерипль | [источник](https://get.run/races/europe/russia/adygeya/maykopskiy-rayon-pos-guzeripl/gornyy-marafon-fisht-o-run/) | Нет ссылки на знакомую площадку регистрации |
 | 66 | 2027-07-25 | Backyard Biotropika Ultra Trail Поморье · Северодвинск | [источник](https://get.run/races/europe/russia/arkhangelskaya/severodvinsk/pomorskiy-backyard-ultra-trail/) | Нет ссылки на знакомую площадку регистрации |
@@ -158,7 +163,6 @@
 | 132 | 2027-04-24 | Облепиховый кросс · Тучково · Московская | [источник](https://get.run/races/europe/russia/moskovskaya/tuchkovo/oblepikhovyy-kross/) · [источник](https://probeg.org/event/108444/) | Нет ссылки на знакомую площадку регистрации |
 | 133 | 2027-04-24 | Полумарафон «Самопреодоление — весна» · Челябинск · Челябинская | [источник](https://probeg.org/event/106442/) | Нет ссылки на знакомую площадку регистрации |
 | 135, 748 | 2027-04-25 | Забег «Солнце Трейл» · Обнинск · Калужская | [источник](https://get.run/races/europe/russia/kaluzhskaya/obninsk/solntse-treyl/) · [источник](https://probeg.org/event/107461/) | Нет ссылки на знакомую площадку регистрации |
-| 137 | 2027-04-25 | Трейл «Сердце столицы» · Челябинск | [источник](https://get.run/races/europe/russia/chelyabinskaya/chelyabinsk/serdtse-stolitsy/) · [источник](https://probeg.org/event/95407/) | Нет ссылки на знакомую площадку регистрации |
 | 139 | 2027-05-01 | Весенний легкоатлетический пробег · Тихвин | [источник](https://get.run/races/europe/russia/leningradskaya/tikhvin/vesenniy-probeg/) · [источник](https://probeg.org/event/106831/) | Нет ссылки на знакомую площадку регистрации |
 | 142 | 2027-05-03 | XVIII Международный Фестиваль «Red Fox Elbrus Race». Кубок Победы · Верхний Баксан · Кабардино-Балкария | [источник](https://probeg.org/event/84178/) | Нет ссылки на знакомую площадку регистрации |
 | 144 | 2027-05-10 | Легкоатлетический пробег Орджоникидзевского района города Екатеринбурга, посвященный Дню Победы в Великой Отечественной войне · Екатеринбург · Свердловская | [источник](https://probeg.org/event/107207/) | Нет ссылки на знакомую площадку регистрации |
@@ -403,8 +407,6 @@
 | 655 | 2027-08-02 | Часовой бег · Железногорск | [источник](https://get.run/races/europe/russia/krasnoyarskiy-kray/zheleznogorsk/chasovoy-beg2/) | Нет ссылки на знакомую площадку регистрации |
 | 656 | 2027-05-29 | Ангарский полумарафон · Ангарск | [источник](https://get.run/races/europe/russia/irkutskaya/angarsk/angarskiy-polumarafon/) | Нет ссылки на знакомую площадку регистрации |
 | 657 | 2027-05-30 | Яг-Морт TRAIL · Сыктывдинский | [источник](https://get.run/races/europe/russia/komi/syktyvdinskiy/yag-mort-trail/) | Нет ссылки на знакомую площадку регистрации |
-| 661 | 2027-04-10 | Стерлитамакский полумарафон «Весенние кольца» · Стерлитамак | [источник](https://get.run/races/europe/russia/bashkortostan/sterlitamak/sterlitamakskiy-polumarafon-posvyashchennyy-dnyu-goroda-i-dnyu-khimika/) | Нет ссылки на знакомую площадку регистрации |
-| 664 | 2027-04-17 | Аструм Сибайский полумарафон · Сибай | [источник](https://get.run/races/europe/russia/bashkortostan/sibay/astrum-sibayskiy-polumarafon/) | Нет ссылки на знакомую площадку регистрации |
 | 665 | 2027-06-12 | Полумарафон «День России» памяти В.И.Куканова · Железногорск | [источник](https://get.run/races/europe/russia/krasnoyarskiy-kray/zheleznogorsk/polumarafon-den-rossii-pamyati-v-i-kukanova/) | Нет ссылки на знакомую площадку регистрации |
 | 668 | 2027-07-18 | Усть-Лужский железнодорожный полумарафон · Валговицы | [источник](https://get.run/races/europe/russia/leningradskaya/valgovitsy/ust-luzhskiy-zheleznodorozhnyy-polumarafon/) | Нет ссылки на знакомую площадку регистрации |
 | 669 | 2027-07-03 | Галичское Заозерье · Толтуново | [источник](https://get.run/races/europe/russia/kostromskaya/toltunovo/zabeg-galichskoe-zaozere/) | Нет ссылки на знакомую площадку регистрации |
@@ -544,9 +546,7 @@
 | 907 | 2027-06-26 | Biotropika Ultra Trail · Цвелодубово · Ленинградская | [источник](https://probeg.org/event/109710/) | Нет ссылки на знакомую площадку регистрации |
 | 908, 965 | 2027-05-01 | XXIX Традиционный легкоатлетический полумарафон «Первомайский» · Красноярск · Красноярский край | [источник](https://get.run/races/europe/russia/krasnoyarskiy-kray/krasnoyarsk/pervomayskiy-polumarafon/) · [источник](https://probeg.org/event/109706/) | Нет ссылки на знакомую площадку регистрации |
 | 909 | 2027-04-18 | Автономный горный бег «Гремячая грива» · Красноярск · Красноярский край | [источник](https://probeg.org/event/109708/) | Нет ссылки на знакомую площадку регистрации |
-| 912 | 2027-04-11 | Марьинская стрела · Москва | [источник](https://get.run/races/europe/russia/moskovskaya/moskva/zabeg-marinskaya-strela/) | Нет ссылки на знакомую площадку регистрации |
 | 913 | 2027-05-09 | Братский Забег · Москва | [источник](https://get.run/races/europe/russia/moskovskaya/moskva/bratskiy-zabeg/) | Нет ссылки на знакомую площадку регистрации |
-| 914 | 2027-04-24 | Вечерний забег «Фонарики Желаний» · Москва | [источник](https://get.run/races/europe/russia/moskovskaya/moskva/vecherniy-zabeg-fonariki-zhelaniy/) | Нет ссылки на знакомую площадку регистрации |
 | 915 | 2027-11-04 | Братский забег · Москва | [источник](https://get.run/races/europe/russia/moskovskaya/moskva/bratskiy-zabeg-4/) | Нет ссылки на знакомую площадку регистрации |
 | 916 | 2027-08-22 | Кубок губернатора Санкт-Петербурга по бегу. 3-й этап · Санкт-Петербург | [источник](https://probeg.org/event/110004/) | Нет ссылки на знакомую площадку регистрации |
 | 917 | 2027-02-28 | Кубок губернатора Санкт-Петербурга по бегу. 1-й этап · Петергоф · Санкт-Петербург | [источник](https://probeg.org/event/110002/) | Нет ссылки на знакомую площадку регистрации |
@@ -562,8 +562,6 @@
 | 929 | 2027-07-18 | Макушка Лета · Москва | [источник](https://get.run/races/europe/russia/moskovskaya/moskva/makushka-leta/) | Нет ссылки на знакомую площадку регистрации |
 | 930 | 2027-06-03 | Арбатский марафон · Москва | [источник](https://get.run/races/europe/russia/moskovskaya/moskva/arbatskiy-marafon/) | Нет ссылки на знакомую площадку регистрации |
 | 931 | 2027-05-29 | Кино серия. Унесенные призраками · Москва | [источник](https://get.run/races/europe/russia/moskovskaya/moskva/kino-seriya-unesyennye-prizrakami/) | Нет ссылки на знакомую площадку регистрации |
-| 934 | 2027-04-18 | Космический полумарафон · Самара | [источник](https://get.run/races/europe/russia/samarskaya/samara/legkoatleticheskiy-probeg-posvyashchennyy-dnyu-kosmonavtiki/) | Нет ссылки на знакомую площадку регистрации |
-| 935 | 2027-04-16 | Фестиваль марафонов 20 день. Гандбол · Москва | [источник](https://get.run/races/europe/russia/moskovskaya/moskva/festival-marafonov-12-den-gandbol/) | Нет ссылки на знакомую площадку регистрации |
 | 936 | 2027-08-21 | Самарский Марафон · Самара | [источник](https://get.run/races/europe/russia/samarskaya/samara/samarskiy-marafon-1/) | Нет ссылки на знакомую площадку регистрации |
 | 937 | 2027-08-22 | Череповецкий марафон «Северный Край» · Череповец | [источник](https://get.run/races/europe/russia/vologodskaya/cherepovets/cherepovetskiy-marafon/) | Нет ссылки на знакомую площадку регистрации |
 | 939 | 2027-01-31 | Winter IceTrail · Екатеринбург | [источник](https://get.run/races/europe/russia/sverdlovskaya/ekaterinburg/winter-icetrail/) | Нет ссылки на знакомую площадку регистрации |
@@ -591,13 +589,11 @@
 | 972 | 2027-11-14 | Елагин старт. Закрытие бегового сезона · Санкт-Петербург | [источник](https://get.run/races/europe/russia/leningradskaya/sankt-peterburg/elagin-start-zakrytie-begovogo-sezona/) | Нет ссылки на знакомую площадку регистрации |
 | 973 | 2027-10-10 | Кубок Губернатора Санкт-Петербурга 4 этап · Санкт-Петербург | [источник](https://get.run/races/europe/russia/leningradskaya/sankt-peterburg/kubok-gubernatora-sankt-peterburga/) | Нет ссылки на знакомую площадку регистрации |
 | 974 | 2027-03-31 | Фестиваль марафонов 8 день. Стрельба · Москва | [источник](https://get.run/races/europe/russia/moskovskaya/moskva/festival-marafonov-17-den-stendovaya-strelba/) | Нет ссылки на знакомую площадку регистрации |
-| 977 | 2027-04-10 | Трейл «Бурелом» · Череповец | [источник](https://get.run/races/europe/russia/vologodskaya/cherepovets/treyl-burelom/) | Нет ссылки на знакомую площадку регистрации |
 | 980 | 2027-06-26 | Parking Run Roof · Москва | [источник](https://get.run/races/europe/russia/moskovskaya/moskva/parking-run-roof/) | Нет ссылки на знакомую площадку регистрации |
 | 982 | 2027-11-13 | Студенческий кубок БС: осенний этап · Москва | [источник](https://get.run/races/europe/russia/moskovskaya/moskva/studencheskiy-kubok-bs-osen/) | Нет ссылки на знакомую площадку регистрации |
 | 984 | 2027-08-18 | Чуя трейл · Курай | [источник](https://get.run/races/europe/russia/altay/kuray/chuya-treyl/) | Нет ссылки на знакомую площадку регистрации |
 | 985 | 2027-07-11 | Забег-полумарафон «День семьи, любви и верности» · Москва | [источник](https://get.run/races/europe/russia/moskovskaya/moskva/zabeg-polumarafon-den-semi-lyubvi-i-vernosti/) | Нет ссылки на знакомую площадку регистрации |
 | 987 | 2027-11-14 | Забег патриотов «В беге мы едины» (Москва) · Москва | [источник](https://get.run/races/europe/russia/moskovskaya/moskva/zabeg-patriotov-v-bege-my-ediny-moskva/) | Нет ссылки на знакомую площадку регистрации |
-| 988 | 2027-04-25 | Петергоф Трейл · Санкт-Петербург | [источник](https://get.run/races/europe/russia/leningradskaya/sankt-peterburg/petergof-treyl/) | Нет ссылки на знакомую площадку регистрации |
 | 989 | 2027-09-12 | Parking Run Roof — ночная гонка на выбывание · Москва | [источник](https://get.run/races/europe/russia/moskovskaya/moskva/parking-run-roof-night/) | Нет ссылки на знакомую площадку регистрации |
 | 990 | 2027-12-04 | Трейловая гонка «Уссури-трейл. Зима» · Уссурийск | [источник](https://get.run/races/europe/russia/primorskiy-kray/ussuriysk/treylovaya-gonka-ussuri-treyl-zima/) | Нет ссылки на знакомую площадку регистрации |
 | 991 | 2027-03-13 | Tungus Trail · Находка | [источник](https://get.run/races/europe/russia/primorskiy-kray/nakhodka/tungus-trail/) | Нет ссылки на знакомую площадку регистрации |

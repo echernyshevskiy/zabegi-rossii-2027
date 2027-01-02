@@ -1722,10 +1722,10 @@
     },
     "2027-01-02": {
       "day": "2027-01-02",
-      "checked_at": "2027-01-01T22:48:49.549264+00:00",
-      "pending": 4,
+      "checked_at": "2027-01-02T07:48:59.865971+00:00",
+      "pending": 5,
       "ready": 0,
-      "executor": 4,
+      "executor": 5,
       "documents": 0,
       "older_than_14": 0,
       "unknown_age": 0,
@@ -1734,8 +1734,9 @@
       "sources": {
         "getrun-index": 1,
         "russiarunning-commerce-359": 1,
-        "new-race-253": 1,
         "russiarunning-commerce-358": 1,
+        "russiarunning-commerce-364": 1,
+        "new-race-253": 1,
         "russiarunning-commerce-360": 1
       },
       "source_labels": {
@@ -1743,12 +1744,13 @@
         "russiarunning-commerce-358": "1 этап Беговые гонки Сочи/Абхазия",
         "russiarunning-commerce-359": "Ночной забег в Планете",
         "russiarunning-commerce-360": "Мама, Я Бегу! (Марьинская Стрела)",
-        "getrun-index": "Марьинская стрела"
+        "getrun-index": "Марьинская стрела",
+        "russiarunning-commerce-364": "SUPER ЗАБЕГ — МУЗЫКАЛЬНАЯ СЕРИЯ"
       },
       "old_sources": {},
       "fields": {
-        "date_range": 1,
-        "course_changes": 3
+        "course_changes": 4,
+        "date_range": 1
       }
     }
   }

@@ -205,6 +205,15 @@
 | ЗаБег.РФ · Череповец / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZaBeGRF22052027) |
 | ЗаБег.РФ · Череповец / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZaBeGRF22052027) |
 | ЗаБег.РФ · Череповец / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZaBeGRF22052027) |
+| Мульти серия — Дисней — Тимон и Пумба / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MULTISERIYaDISNEYTIMONIPUMBA) |
+| Мульти серия — Дисней — Тимон и Пумба / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MULTISERIYaDISNEYTIMONIPUMBA) |
+| Мульти серия — Дисней — Тимон и Пумба / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MULTISERIYaDISNEYTIMONIPUMBA) |
+| Мульти серия — Дисней — Тимон и Пумба / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MULTISERIYaDISNEYTIMONIPUMBA) |
+| SUPER ЗАБЕГ — МУЗЫКАЛЬНАЯ СЕРИЯ / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SUPERMUZYKALNAYaSERIYa2026) |
+| SUPER ЗАБЕГ — МУЗЫКАЛЬНАЯ СЕРИЯ / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SUPERMUZYKALNAYaSERIYa2026) |
+| SUPER ЗАБЕГ — МУЗЫКАЛЬНАЯ СЕРИЯ / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SUPERMUZYKALNAYaSERIYa2026) |
+| SUPER ЗАБЕГ — МУЗЫКАЛЬНАЯ СЕРИЯ / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SUPERMUZYKALNAYaSERIYa2026) |
+| SUPER ЗАБЕГ — МУЗЫКАЛЬНАЯ СЕРИЯ / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SUPERMUZYKALNAYaSERIYa2026) |
 | Novgorod ICE / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/file/3aec38fa-59da-4f10-a53c-7f097fa3d4ef/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20Novgorod%20ICE-2027.pdf/download) |
 | БСТ Ультра Трейл / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BSTUltraTreyl2027) |
 | БСТ Ультра Трейл / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BSTUltraTreyl2027) |
@@ -301,8 +310,6 @@
 | Марафон «Джейрах» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=djeirah2027) |
 | Марафон «Джейрах» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=djeirah2027) |
 | Марафон «Джейрах» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=djeirah2027) |
-| Новогодний забег / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NewYear2027) |
-| Новогодний забег / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NewYear2027) |
 | Рождественский забег 07.01. / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ROZhDESTVENSKIYZABEG202707012026) |
 | HARD RUN / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027) |
 | HARD RUN / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=HARDRUN2027) |
@@ -328,3 +335,5 @@
 | Мама, Я Бегу! (Марьинская Стрела) / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguMarinskayaStrela2027) |
 | Мама, Я Бегу! (Марьинская Стрела) / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguMarinskayaStrela2027) |
 | Мама, Я Бегу! (Марьинская Стрела) / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguMarinskayaStrela2027) |
+| 3 этап Беговые гонки Сочи/Абхазия / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=3etapBegovyegonkiSochiAbkhaziya) |
+| 5 этап Беговые гонки Сочи/Абхазия / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=5etapBegovyegonkiSochiAbkhaziya) |
