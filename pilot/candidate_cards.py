@@ -109,14 +109,14 @@ def racetime(data,route,rules,now):
 
 
 def myrace(data,route,rules,now):
-    from pilot.check_sources import myrace_dates,myrace_inventory,visible_text
+    from pilot.check_sources import myrace_header_dates,myrace_inventory,visible_text
     from pilot.primary_platforms import identity
     from pilot.registration_status import text_status
     page=BeautifulSoup(data,'html.parser');header=page.select_one('.event-header')
     if header is None:raise ValueError('MyRace event header missing')
     headings=header.select('.heading-huge,.heading-medium')
     if len(headings)!=1:raise ValueError('MyRace heading ambiguous')
-    name=visible_text(headings[0]);dates=myrace_dates(visible_text(header.select_one('a.text-large')))
+    name=visible_text(headings[0]);dates,_=myrace_header_dates(header)
     if dates[0]!=dates[1]:raise ValueError('Multi-day event needs explicit course days')
     place=visible_text(header.select_one('.event-location,[itemprop="location"],a[href*="maps"]'))
     place=identity(name,place,route)
