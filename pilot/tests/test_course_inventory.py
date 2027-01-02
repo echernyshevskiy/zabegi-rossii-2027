@@ -272,6 +272,27 @@ class InventoryChecks(unittest.TestCase):
                 reference = compare_reviewed_reference([different], reviewed)
                 self.assertEqual(reference, [different])
                 self.assertTrue(compare(reference, reviewed))
+        kids = apply_reviews([raw], {'short': dict(rule, set={'audience': 'kids'})})
+        self.assertEqual(compare(compare_reviewed_reference([raw], kids), kids), {})
+        known_adult = dict(raw, audience='adult')
+        self.assertEqual(compare_reviewed_reference([known_adult], kids), [known_adult])
+
+    def test_reviewed_distance_with_disputed_day_keeps_the_unlisted_course(self):
+        from pilot.course_inventory import compare_reviewed_reference
+        from pilot.course_matching import REVIEW_IDENTITY, apply_reviews
+
+        raw = course('costume', 1.3, 'Костюмированный забег', raw_km=1.3)
+        rule = dict(expected={key: raw.get(key) for key in REVIEW_IDENTITY},
+                    set={'km': 0.65, 'date': None},
+                    note='Длина подтверждена, день расходится', url='https://example.org/rules')
+        reviewed = apply_reviews([raw], {'costume': rule})
+        self.assertEqual(compare(compare_reviewed_reference([raw], reviewed), reviewed), {})
+        gaps = catalogue_gaps(reviewed, {'slots': []}, 'running_courses', [])
+        [unlisted] = gaps['unlisted_courses']
+        self.assertEqual((unlisted['km'], unlisted['raw_km'], unlisted['date']), (0.65, 1.3, None))
+        self.assertTrue(apply_reviews([dict(raw, date='2027-05-02')], {'costume': rule})[0]['mapping_changed'])
+        with self.assertRaises(ValueError):
+            apply_reviews([raw], {'costume': dict(rule, set={'date': '2027-05-02'})})
 
     def test_reviewed_rename_only_covers_the_same_course_and_single_ticket(self):
         from pilot.course_inventory import compare_reviewed_reference

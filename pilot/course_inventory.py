@@ -85,8 +85,10 @@ def compare_reviewed_reference(reference, records, rename_rules=None):
                 and {k: old.get(k) for k in REVIEW_IDENTITY} == current['reviewed_original']
                 and all(old.get(k) == value for k, value in current.get('reviewed_conditions', {}).items())):
             old = dict(old, km=current['km'], catalog_id=current.get('catalog_id'))
-            if old['audience'] == 'unknown' and current['audience'] == 'adult':
-                old['audience'] = 'adult'
+            if current.get('date') is None:
+                old['date'] = None
+            if old['audience'] == 'unknown':
+                old['audience'] = current['audience']
         rule = (rename_rules or {}).get(code, {})
         previous_name = rule.get('previous_observed_name')
         if (current and previous_name and not old.get('mapping_changed')
