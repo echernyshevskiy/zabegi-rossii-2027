@@ -2,24 +2,28 @@
 
 Подтверждение основных фактов не означает добавление в каталог или подтверждение регистрации, цены и времени.
 
-Запросов: 10. Статусы: children_only: 4, confirmed_core: 6, deferred: 5, needs_adapter: 488, needs_review: 3, unavailable: 1
+Запросов: 10. Статусы: children_only: 4, confirmed_core: 9, deferred: 18, needs_adapter: 484, needs_review: 1
 
 | Кандидат / ID | Результат | Первоисточник |
 |---|---|---|
-| Костюмированный забег &quot;Сарапульская верста-2027&quot; · 2027-01-03, 2027-01-03 · 427960, Удмуртская Республика, г. Сарапул, ул. Красная площадь, д.8 | confirmed_core | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Sarapylversta2027) |
-| Пробег &quot;Крещенские морозы&quot; · 2027-01-19, 2027-01-19 · Ростов-на-Дону | confirmed_core | [Источник](https://racetime.online/ti/Morozy2027) |
-| Яратам Run (Любовь на бегу) · 2027-02-14, 2027-02-14 · Уфа, парк Лесоводов | confirmed_core | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=loverun2027) |
-| XII Офицерский марафон им. Н.Н.Быкова · 2027-02-23, 2027-02-23 · Ростов-на-Дону | confirmed_core | [Источник](https://racetime.online/ti/Oficermarathon2027) |
-| Альфа-Банк BEAUTY RUN · 2027-03-08, 2027-03-08 · Краснодар | confirmed_core | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BEAUTYRUN2027) |
-| Альфа-Банк Донской марафон · 2027-09-19, 2027-09-19 · Ростов-на-Дону | confirmed_core | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Donskoymarafon2026) |
-| discovery:c11565db9e8ad7eafe0a | needs_review · RussiaRunning event is not explicitly running | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=6032027) |
-| discovery:250bdfc68bf67e92212e | unavailable · ValueError | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=sibai2027) |
-| discovery:3977ca0fd16ca8e53105 | needs_review · Primary city does not match candidate | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=PeterhofTrail) |
-| discovery:16de7163d72b9fcb5867 | needs_review · Limetime dates are outside the explicit 2027 season | [Источник](https://racetime.online/mstera/ZabegRFMstera2026) |
+| Крещенский забег 2027 · 2027-01-23, 2027-01-23 · Волоколамск, Московская область | confirmed_core | [Источник](https://reg.place/events/kreshenie-zabeg-2027) |
+| Урюпинский полумарафон 2027 - Провинция RUN · 2027-06-06, 2027-06-06 · Урюпинск | confirmed_core | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=uryupinsk2027) |
+| ХXVIII Тюменский марафон &quot;Врата Сибири&quot; · 2027-06-12, 2027-06-13 · Тюмень | confirmed_core | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=FestivalsportaVrataSibiriTiumenskiimarafon) |
+| Семейный, музыкальный фестиваль бега: Легкая атлетика - &quot;Королева спорта&quot; г. Самара · 2027-06-12, 2027-06-12 · Самара | confirmed_core | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KorolevasportagSamara2027) |
+| ФЕСТИВАЛЬ БЕГА КУДЫКИНА ГОРА ТРЕЙЛ 2027 · 2027-07-03, 2027-07-04 · Парк Кудыкина Гора, Липецкая обл, Задонский р-н, с. Каменка | confirmed_core | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=kudykina2027) |
+| discovery:2385fb9793d2ba3aef84 | needs_review · Primary city does not match candidate | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=LUKAULTRATREYLBAYKLUKAULTRA100711072027) |
+| Ночной трейл &quot;Пять вершин&quot; KAVKAZ.RUN 2027 · 2027-07-18, 2027-07-18 · г. Лермонтов | confirmed_core | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoytreylPyatvershinKAVKAZRUN2027) |
+| Красочный забег &quot;Макушка Лета&quot; · 2027-07-18, 2027-07-18 · Парк 850-летия Москвы, г. Москва | confirmed_core | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=KrasochnyyzabegMakushkaLeta2027) |
+| Георгиевская десятка KAVKAZ.RUN 2027 · 2027-08-07, 2027-08-07 · Георгиевск | confirmed_core | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=GeorgievskayadesyatkaKAVKAZRUN2027) |
+| Забег «Ночной Ярославль» – 2027 · 2027-08-07, 2027-08-07 · г. Ярославль, площадь у КЗЦ &quot;Миллениум&quot; | confirmed_core | [Источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=Night_Yaroslavl27) |
 
 Найдены ссылки на положения. Содержание и сезон документов этим этапом не подтверждены:
 
-- [Документ 1](https://reg.russiarunning.com/file/0d93ecf3-1f76-4d72-b860-381a6b8a5890/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%9A%D0%BE%D1%81%D1%82%D1%8E%D0%BC%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B9%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3.pdf/download)
-- [Документ 2](https://reg.russiarunning.com/file/1b25020b-b38d-4b9d-90bb-cee6b356b7e5/2025%20%D0%94%D0%BE%D0%BD%D1%81%D0%BA%D0%BE%D0%B9%20%D0%BC%D0%B0%D1%80%D0%B0%D1%84%D0%BE%D0%BD.docx/download)
-- [Документ 3](https://reg.russiarunning.com/file/87033910-5112-4d4f-947a-49b8925c4ab5/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_Beauty_Run_2027.pdf/download)
-- [Документ 4](https://reg.russiarunning.com/file/eff3e38a-7e75-4584-bbc9-f76ea85506cd/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%AF%D1%80%D0%B0%D1%82%D0%B0%D0%BC_%D0%A0%D0%B0%D0%BD_2027_%D0%BF%D0%BE_504_%D0%BF%D1%80%D0%B8%D0%BA%D0%B0%D0%B7%D1%83%202.pdf/download)
+- [Документ 1](https://reg.russiarunning.com/file/1a9634e7-11ca-49f4-8519-f3e9ca9e3c29/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_%D0%A2%D0%9C%20%D0%92%D1%80%D0%B0%D1%82%D0%B0_%D0%A1%D0%B8%D0%B1%D0%B8%D1%80%D0%B8%20.pdf/download)
+- [Документ 2](https://reg.russiarunning.com/file/2be83900-8070-4629-a883-cb7d1885b075/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_2027_%D0%B3_%D0%A4%D0%B5%D1%81%D1%82%D0%B8%D0%B2%D0%B0%D0%BB%D1%8C_%D0%91%D0%B5%D0%B3%D0%B0_%D0%9A%D0%BE%D1%80%D0%BE%D0%BB%D0%B5%D0%B2%D0%B0_%D0%A1%D0%BF%D0%BE%D1%80%D1%82%D0%B0%D0%A4.pdf/download)
+- [Документ 3](https://reg.russiarunning.com/file/30f95588-820c-4ea7-b951-f6701fb42b78/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5%20%D0%9A%D1%83%D0%B4%D1%8B%D0%BA%D0%B8%D0%BD%D0%B0%202027.pdf/download)
+- [Документ 4](https://reg.russiarunning.com/file/36d1cb59-d1a0-4a88-a23d-685ae73300a3/%D0%A4%D0%B8%D0%BD%D0%B0%D0%BB2_%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_2027%20%281%29%20%282%29.docx/download)
+- [Документ 5](https://reg.russiarunning.com/file/3ccacffb-d127-42ed-a500-00ec680b4838/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82%20%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D1%8F_%D0%9D%D0%BE%D1%87%D0%BD%D0%BE%D0%B9%20%D0%AF%D1%80%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D0%BB%D1%8C_2027.pdf/download)
+- [Документ 6](https://reg.russiarunning.com/file/3e2e3f1d-7761-416b-b053-54b6f0e45b87/%20%D0%9F%D1%8F%D1%82%D1%8C%20%D0%92%D0%B5%D1%80%D1%88%D0%B8%D0%BD%202027%20%D0%BF%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5.pdf/download)
+- [Документ 7](https://reg.russiarunning.com/file/9c3cf233-7a4f-410d-92b8-2bbd34c13fc6/%D0%93%D0%B5%D0%BE%D1%80%D0%B3%D0%B8%D0%B5%D0%B2%D1%81%D0%BA%D0%B0%D1%8F%20%D0%B4%D0%B5%D1%81%D1%8F%D1%82%D0%BA%D0%B0%202027%20%D0%BF%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5.%20docx.pdf/download)
+- [Документ 8](https://reg.russiarunning.com/file/de8f5e28-f6e0-4739-b6fb-aa77c43e4e4e/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20%20%D0%BD%D0%B0%20%D0%97%D0%B0%D0%B1%D0%B5%D0%B3.pdf/download)
