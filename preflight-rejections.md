@@ -9,6 +9,7 @@
 | Ультратрейл «Восьмёрка» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ultratrailvosmerka2027) |
 | Ультратрейл «Тридцатка» / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ULTRATREYLTRIDTsATKA2027) |
 | HARD TRAIL ROCK / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=rock2027) |
+| HARD TRAIL ROCK / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=rock2027) |
 | Новогодний забег · Перовский сквер / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027) |
 | Новогодний забег · Перовский сквер / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027) |
 | Новогодний забег · Перовский сквер / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NOVOGODNIYZABEG2027) |
@@ -322,13 +323,11 @@
 | Забег БЕЛЫХ ПОМПОНОВ / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027) |
 | Забег БЕЛЫХ ПОМПОНОВ / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegBELYKhPOMPONOV2027) |
 | 1 этап Беговые гонки Сочи/Абхазия / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BegovyegonkiSochiAbkhaziya) |
-| 1 этап Беговые гонки Сочи/Абхазия / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=BegovyegonkiSochiAbkhaziya) |
 | Ночной забег в Планете / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegvPlanete) |
 | Ночной забег в Планете / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegvPlanete) |
 | Ночной забег в Планете / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegvPlanete) |
 | Ночной забег в Планете / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegvPlanete) |
 | Ночной забег в Планете / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=NochnoyzabegvPlanete) |
-| Мама, Я Бегу! (Марьинская Стрела) / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguMarinskayaStrela2027) |
 | Мама, Я Бегу! (Марьинская Стрела) / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguMarinskayaStrela2027) |
 | Мама, Я Бегу! (Марьинская Стрела) / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguMarinskayaStrela2027) |
 | Мама, Я Бегу! (Марьинская Стрела) / event | slot_start | Нет однозначного источника | [источник](https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MamaYaBeguMarinskayaStrela2027) |

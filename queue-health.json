@@ -1722,25 +1722,25 @@
     },
     "2027-01-02": {
       "day": "2027-01-02",
-      "checked_at": "2027-01-02T13:54:23.803146+00:00",
+      "checked_at": "2027-01-02T14:17:45.934210+00:00",
       "pending": 8,
       "ready": 0,
-      "executor": 8,
+      "executor": 6,
       "documents": 0,
       "older_than_14": 0,
       "unknown_age": 0,
       "complete": false,
       "source_errors": 123,
       "sources": {
-        "russiarunning-commerce-358": 1,
-        "getrun-index": 1,
-        "russiarunning-30": 1,
-        "russiarunning-commerce-359": 1,
         "new-race-253": 1,
-        "russiarunning-commerce-365": 1,
-        "russiarunning-commerce-364": 1,
         "russiarunning-commerce-360": 1,
-        "russiarunning-commerce-366": 1
+        "russiarunning-commerce-366": 1,
+        "getrun-index": 1,
+        "russiarunning-commerce-365": 1,
+        "russiarunning-commerce-359": 1,
+        "russiarunning-commerce-358": 1,
+        "russiarunning-commerce-364": 1,
+        "russiarunning-30": 1
       },
       "source_labels": {
         "new-race-253": "X юбилейный полумарафон «Бегущая Вологда»",
@@ -1755,8 +1755,8 @@
       },
       "old_sources": {},
       "fields": {
-        "course_changes": 7,
-        "date_range": 1
+        "date_range": 1,
+        "course_changes": 7
       }
     }
   }
