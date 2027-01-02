@@ -1,6 +1,7 @@
 from unittest import TestCase
 from pilot.myrace_calendar import collect
-from pilot.check_sources import parse_myrace_index,SourceError
+from bs4 import BeautifulSoup
+from pilot.check_sources import myrace_header_dates,parse_myrace_index,SourceError
 
 
 def tile(code,when,name='Новый трейл',kind='Трейл'):
@@ -16,6 +17,36 @@ def page(body,next_url=None):
 
 
 class MyraceCalendarTests(TestCase):
+    def test_event_header_supplies_only_the_confirmed_season_when_year_is_omitted(self):
+        def header(path, dates):
+            return BeautifulSoup(f'<header><a class="text-large" href="{path}">{dates}</a></header>',
+                                 'html.parser').header
+        dates, evidence = myrace_header_dates(header('/take/2027', '30 April - 2 May'))
+        self.assertEqual(dates, ['2027-04-30', '2027-05-02'])
+        self.assertIn('2027', evidence)
+        self.assertEqual(myrace_header_dates(header('/take/2026', '30 апреля 2027'))[0],
+                         ['2027-04-30', '2027-04-30'])
+        for path, dates in (('/take/2027', '30 апреля 2026'),
+                            ('/take/2026', '30 апреля'),
+                            ('https://other.example/take/2027', '30 апреля'),
+                            ('/events', '30 апреля')):
+            with self.subTest(path=path, dates=dates), self.assertRaises(SourceError):
+                myrace_header_dates(header(path, dates))
+
+    def test_general_calendar_uses_verified_season_membership_by_event_id(self):
+        first = page(tile(201, '10 января') + tile(202, '11 января', name='Трейл 2027')
+                     + tile(203, '12 января 2026') + tile(204, '13 января 2027'))
+        season = ('<div id="items">'+tile(201, '10 января')+tile(203, '12 января')+'</div>').encode()
+        calls = []
+        def load(url):
+            calls.append(url)
+            return season
+        rows = parse_myrace_index(collect(first, load), {})
+        self.assertEqual(calls, ['https://myrace.info/take/2027'])
+        self.assertEqual([(row['observed']['link'], row['observed']['date']) for row in rows],
+                         [('https://myrace.info/events/201', '2027-01-10'),
+                          ('https://myrace.info/events/204', '2027-01-13')])
+
     def test_new_tiles_require_explicit_2027_date_and_running_category(self):
         data=page(tile(900001,'10 января 2027')+tile(900001,'10 января 2027')+
                   tile(900002,'10 января','Забег 2027')+tile(900003,'10 января 2026')+

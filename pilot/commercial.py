@@ -114,11 +114,11 @@ def parse_rr(data,baseline,*,event):
     return [date_field,*fields]
 
 def parse_myrace(data,baseline,*,event,today=None):
-    from pilot.check_sources import myrace_dates,price_value,make_field
+    from pilot.check_sources import myrace_header_dates,price_value,make_field
     from pilot.registration_status import text_status
     page=BeautifulSoup(data,'html.parser');header=page.select_one('.event-header');titles=header.select('.heading-huge,.heading-medium') if header else []
     if len(titles)!=1 or key(text(titles[0]))!=key(event['title']):raise ValueError('MyRace identity changed')
-    dates=myrace_dates(text(header.select_one('a.text-large')))
+    dates,_=myrace_header_dates(header)
     if event.get('required_course_text') and not re.search(event['required_course_text'],text(page),re.I):raise ValueError('Explicit course-length binding disappeared')
     heading=next((h for h in page.select('.event-details__title') if text(h) in ('Активности','Activities')),None)
     block=heading.find_next_sibling('div') if heading else None

@@ -331,7 +331,11 @@ def unavailable_field(field, error, subject='event'):
     return make_field(field, 'Данные не подтверждены', None, str(error), subject, review=True)
 
 
-def myrace_dates(text):
+def myrace_dates(text, *, season=None):
+    if season is not None and not re.search(r'\b\d{4}\b', text):
+        if season != 2027:
+            raise SourceError('MyRace date format or season is unsupported')
+        text += f' {season}'
     months = dict(zip(ENGLISH_MONTHS, MONTHS))
     if any(word in text.casefold().split() for word in months):
         text = ' '.join(months.get(word, word) for word in text.casefold().split())
@@ -350,6 +354,19 @@ def myrace_dates(text):
     return extract_date(text, expected_year=2027)
 
 
+def myrace_header_dates(header):
+    anchor = header.select_one('a.text-large')
+    text = visible_text(anchor)
+    link = urlsplit(anchor.get('href', '')) if anchor else urlsplit('')
+    year = re.fullmatch(r'/take/(20\d{2})', link.path)
+    season = None
+    if year and (link.scheme, link.netloc) in {('', ''), ('https', 'myrace.info')} and not (link.query or link.fragment):
+        season = int(year[1])
+    dates = myrace_dates(text, season=season)
+    evidence = f'{text} · сезон MyRace {season}' if season and not re.search(r'\b\d{4}\b', text) else text
+    return dates, evidence
+
+
 def parse_myrace(data, baseline, *, event=None, today=None):
     event = event or SOURCE_REGISTRY['myrace_events']['80']
     page = BeautifulSoup(data, 'html.parser')
@@ -362,8 +379,7 @@ def parse_myrace(data, baseline, *, event=None, today=None):
     title = visible_text(titles[0])
     if race_name_key(title) != race_name_key(event['title']):
         raise SourceError('MyRace event identity does not match')
-    date_text = visible_text(header.select_one('a.text-large'))
-    ranges = myrace_dates(date_text)
+    ranges, date_text = myrace_header_dates(header)
     fields = []
     if event.get('date_scope') != 'programme':
         about = visible_text(page.select_one('.event-about'))
@@ -1429,8 +1445,8 @@ def event_url_key(value):
 
 
 def parse_myrace_index(data, baselines):
-    page = BeautifulSoup(data, 'html.parser')
-    from pilot.myrace_calendar import cards
+    from pilot.myrace_calendar import cards, read_calendar
+    page, season_routes = read_calendar(data)
     known_links = {event_url_key(url) for baseline in baselines.values() for url in baseline['links'] if url}
     known_codes = {event['id'] for event in SOURCE_REGISTRY['myrace_events'].values()}
     fields, seen = [], set()
@@ -1440,7 +1456,8 @@ def parse_myrace_index(data, baselines):
         if route is None:
             continue
         try:
-            day, _ = myrace_dates(raw_date)
+            season = 2027 if href in season_routes else None
+            day, _ = myrace_dates(raw_date, season=season)
         except ValueError:
             continue
         season_cards += 1
