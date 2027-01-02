@@ -32361,7 +32361,8 @@
           "source": "new-race-361",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=3etapBegovyegonkiSochiAbkhaziya",
           "code": "3"
-        }
+        },
+        "price": 3000
       }
     ],
     "state": "open",
@@ -32389,6 +32390,16 @@
       "on": "2027-01-02",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=3etapBegovyegonkiSochiAbkhaziya"
+    },
+    "deadline": "2027-01-31",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=3etapBegovyegonkiSochiAbkhaziya",
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=3etapBegovyegonkiSochiAbkhaziya"
+      }
     }
   },
   "5 этап Беговые гонки Сочи/Абхазия": {
@@ -32409,7 +32420,8 @@
           "source": "new-race-362",
           "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=5etapBegovyegonkiSochiAbkhaziya",
           "code": "5"
-        }
+        },
+        "price": 3000
       }
     ],
     "state": "open",
@@ -32437,6 +32449,16 @@
       "on": "2027-01-02",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=5etapBegovyegonkiSochiAbkhaziya"
+    },
+    "deadline": "2027-02-28",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=5etapBegovyegonkiSochiAbkhaziya",
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=5etapBegovyegonkiSochiAbkhaziya"
+      }
     }
   },
   "Мульти серия — Дисней — Тимон и Пумба": {
@@ -32458,7 +32480,8 @@
           "code": "1"
         },
         "label": "1 км (также и взрослые)",
-        "minAge": 10
+        "minAge": 10,
+        "price": 1197
       },
       {
         "km": 2,
@@ -32477,7 +32500,8 @@
           "code": "2"
         },
         "label": "2 км (также и взрослые)",
-        "minAge": 10
+        "minAge": 10,
+        "price": 1197
       }
     ],
     "state": "open",
@@ -32506,6 +32530,22 @@
       "on": "2027-01-02",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MULTISERIYaDISNEYTIMONIPUMBA"
+    },
+    "deadline": "2027-03-20",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MULTISERIYaDISNEYTIMONIPUMBA",
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MULTISERIYaDISNEYTIMONIPUMBA"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=MULTISERIYaDISNEYTIMONIPUMBA"
+      }
     }
   },
   "SUPER ЗАБЕГ — МУЗЫКАЛЬНАЯ СЕРИЯ": {
@@ -32527,7 +32567,9 @@
           "code": "10km"
         },
         "label": "10 км",
-        "minAge": 16
+        "minAge": 16,
+        "limit": 135,
+        "price": 1197
       },
       {
         "km": 21.1,
@@ -32546,7 +32588,9 @@
           "code": "21"
         },
         "label": "Полумарафон · 21,1 км",
-        "minAge": 18
+        "minAge": 18,
+        "limit": 135,
+        "price": 1197
       },
       {
         "km": 5,
@@ -32565,7 +32609,9 @@
           "code": "5"
         },
         "label": "5 км",
-        "minAge": 12
+        "minAge": 12,
+        "limit": 135,
+        "price": 1197
       }
     ],
     "state": "open",
@@ -32594,6 +32640,299 @@
       "on": "2027-01-02",
       "state": "open",
       "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SUPERMUZYKALNAYaSERIYa2026"
+    },
+    "deadline": "2027-03-20",
+    "deadlineSource": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SUPERMUZYKALNAYaSERIYa2026",
+    "autopilotNotes": {
+      "missing:1": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 1,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SUPERMUZYKALNAYaSERIYa2026"
+      },
+      "missing:2": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 2,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SUPERMUZYKALNAYaSERIYa2026"
+      },
+      "missing:3": {
+        "kind": "missing",
+        "field": "course",
+        "slot_id": 3,
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SUPERMUZYKALNAYaSERIYa2026"
+      }
+    }
+  },
+  "Забег-полумарафон «Марьинская Стрела»": {
+    "slots": [
+      {
+        "km": 25,
+        "name": "25 км",
+        "date": "2027-04-11",
+        "id": 1,
+        "legacyKeys": [
+          [
+            25,
+            "25 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-365",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegpolumarafonMarinskayaStrela2027",
+          "code": "758ca718-7515-4745-89b2-33521cca5dec"
+        }
+      },
+      {
+        "km": 10,
+        "name": "10 км",
+        "date": "2027-04-11",
+        "id": 2,
+        "legacyKeys": [
+          [
+            10,
+            "10 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-365",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegpolumarafonMarinskayaStrela2027",
+          "code": "mr-10"
+        }
+      },
+      {
+        "km": 15,
+        "name": "15 км",
+        "date": "2027-04-11",
+        "id": 3,
+        "legacyKeys": [
+          [
+            15,
+            "15 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-365",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegpolumarafonMarinskayaStrela2027",
+          "code": "mr-15"
+        }
+      },
+      {
+        "km": 21.1,
+        "name": "21,1 км",
+        "date": "2027-04-11",
+        "id": 4,
+        "legacyKeys": [
+          [
+            21.1,
+            "21,1 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-365",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegpolumarafonMarinskayaStrela2027",
+          "code": "mr-21"
+        }
+      },
+      {
+        "km": 30,
+        "name": "30 км",
+        "date": "2027-04-11",
+        "id": 5,
+        "legacyKeys": [
+          [
+            30,
+            "30 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-365",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegpolumarafonMarinskayaStrela2027",
+          "code": "mr-30"
+        }
+      },
+      {
+        "km": 5,
+        "name": "5 км",
+        "date": "2027-04-11",
+        "id": 6,
+        "legacyKeys": [
+          [
+            5,
+            "5 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-365",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegpolumarafonMarinskayaStrela2027",
+          "code": "mr-5"
+        }
+      },
+      {
+        "km": 7,
+        "name": "7 км",
+        "date": "2027-04-11",
+        "id": 7,
+        "legacyKeys": [
+          [
+            7,
+            "7 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-365",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegpolumarafonMarinskayaStrela2027",
+          "code": "mr-7"
+        }
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/ZabegpolumarafonMarinskayaStrela2027",
+    "addedOn": "2027-01-02",
+    "newUntil": "2027-01-16",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "ZabegpolumarafonMarinskayaStrela2027",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegpolumarafonMarinskayaStrela2027",
+        "name": "Марьинская стрела",
+        "place": "Москва",
+        "direct": true,
+        "date": "2027-04-11"
+      },
+      "card_digest": "cb29aa7fac8f9c7c5ce21acf29f5503f9ff16ef002656bdadf5c9a0e71716c6b",
+      "rules_digest": "262d789743efea763d9ad2366148130bab8f9d9a9b6e11d633ad88c03f1ea316",
+      "owner": false,
+      "identity_version": 2,
+      "platform_time_dropped": true
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/a4452fca-b096-49bd-88d7-082092d39b59/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20%20%D0%BD%D0%B0%20%D0%97%D0%B0%D0%B1%D0%B5%D0%B3.pdf/download",
+    "sourcePlace": "Парк 850-летия Москвы, г. Москва",
+    "registrationCheck": {
+      "on": "2027-01-02",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=ZabegpolumarafonMarinskayaStrela2027"
+    }
+  },
+  "Самарский космический полумарафон": {
+    "slots": [
+      {
+        "km": 10,
+        "name": "10 км",
+        "date": "2027-04-18",
+        "id": 1,
+        "legacyKeys": [
+          [
+            10,
+            "10 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-366",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SAMARSKIYKOSMIChESKIYPOLUMARAFON2027",
+          "code": "10km"
+        }
+      },
+      {
+        "km": 21.1,
+        "name": "21,1 км",
+        "date": "2027-04-18",
+        "id": 2,
+        "legacyKeys": [
+          [
+            21.1,
+            "21,1 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-366",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SAMARSKIYKOSMIChESKIYPOLUMARAFON2027",
+          "code": "21km"
+        }
+      },
+      {
+        "km": 0.3,
+        "name": "Детский забег 300 м",
+        "date": "2027-04-18",
+        "id": 3,
+        "legacyKeys": [
+          [
+            0.3,
+            "Детский забег 300 м"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-366",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SAMARSKIYKOSMIChESKIYPOLUMARAFON2027",
+          "code": "300m"
+        },
+        "audience": "kids",
+        "label": "300 м"
+      },
+      {
+        "km": 5,
+        "name": "5 км",
+        "date": "2027-04-18",
+        "id": 4,
+        "legacyKeys": [
+          [
+            5,
+            "5 км"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-366",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SAMARSKIYKOSMIChESKIYPOLUMARAFON2027",
+          "code": "5km"
+        }
+      },
+      {
+        "km": 0.6,
+        "name": "Детский забег 600 м",
+        "date": "2027-04-18",
+        "id": 5,
+        "legacyKeys": [
+          [
+            0.6,
+            "Детский забег 600 м"
+          ]
+        ],
+        "sourceBinding": {
+          "source": "new-race-366",
+          "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SAMARSKIYKOSMIChESKIYPOLUMARAFON2027",
+          "code": "600m"
+        },
+        "audience": "kids",
+        "label": "600 м"
+      }
+    ],
+    "state": "open",
+    "regUrl": "https://reg.russiarunning.com/event/SAMARSKIYKOSMIChESKIYPOLUMARAFON2027",
+    "addedOn": "2027-01-02",
+    "newUntil": "2027-01-16",
+    "newRaceSource": {
+      "route": {
+        "provider": "russiarunning",
+        "code": "SAMARSKIYKOSMIChESKIYPOLUMARAFON2027",
+        "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SAMARSKIYKOSMIChESKIYPOLUMARAFON2027",
+        "name": "Космический полумарафон",
+        "place": "Самара",
+        "direct": true,
+        "date": "2027-04-18"
+      },
+      "card_digest": "17bad4f10285c48926ef48b22d19ca0091b4a0bcfe285427ccdc44d487a0cbc0",
+      "rules_digest": "262d789743efea763d9ad2366148130bab8f9d9a9b6e11d633ad88c03f1ea316",
+      "owner": false,
+      "identity_version": 2,
+      "platform_time_dropped": true
+    },
+    "useSlotDistances": true,
+    "regulationUrl": "https://reg.russiarunning.com/file/ee7caa47-1e26-434d-b196-9a7b3d801a9e/Polozhenie_Zabeg_Den_Kosmonavtiki_2027.pdf/download",
+    "registrationCheck": {
+      "on": "2027-01-02",
+      "state": "open",
+      "url": "https://reg.russiarunning.com/api/events/detailedEvent?Language=ru&EventCode=SAMARSKIYKOSMIChESKIYPOLUMARAFON2027"
     }
   }
 }
