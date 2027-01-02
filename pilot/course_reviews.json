@@ -1690,5 +1690,146 @@
       "url": "https://reg.russiarunning.com/file/6d60ddbc-69d0-4b92-87e5-3afc0333620c/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20%20%D0%BD%D0%B0%20%D0%97%D0%B0%D0%B1%D0%B5%D0%B3.pdf/download",
       "checked_at": "2026-12-31"
     }
+  },
+  "358": {
+    "6": {
+      "expected": {
+        "name": "все этапы",
+        "km": 15,
+        "raw_km": 15,
+        "date": "2027-01-17",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "6",
+            "name": "все этапы"
+          }
+        ]
+      },
+      "conditions": {
+        "regulation_code": "8717a8f9-7629-4086-83b1-45a62d0cef21",
+        "programme_sha256": "4b9012988253d7d16e95bbf8ab92c99a1d3948467abbcaf71bcbd1255625e86f"
+      },
+      "set": {
+        "exclude_from_catalogue": true
+      },
+      "note": "Пункт 10 положения: 14 000 ₽ за все пять этапов. Билет «все этапы» является пакетом участия в кубке.",
+      "url": "https://reg.russiarunning.com/file/8717a8f9-7629-4086-83b1-45a62d0cef21/polozhenie_ChampionsRace_2027.docx/download",
+      "checked_at": "2027-01-02"
+    }
+  },
+  "359": {
+    "12c3dabd-c089-4e4c-81d7-e323f68db7f3": {
+      "expected": {
+        "name": "Забег Дедов морозов и снегурочек",
+        "km": 1.3,
+        "raw_km": 1.3,
+        "date": "2027-01-22",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "12c3dabd-c089-4e4c-81d7-e323f68db7f3",
+            "name": "Забег Дедов морозов и снегурочек"
+          }
+        ]
+      },
+      "conditions": {
+        "regulation_code": "83fe512f-c128-4b32-99a4-b75de3b9d32f",
+        "programme_sha256": "6098dff00ac129aa78c9ac03333855fe0fdb870a08c274685269359a6a3ea2d2"
+      },
+      "set": {
+        "km": 0.65,
+        "date": null,
+        "audience": "adult"
+      },
+      "note": "Положение и описание организатора подтверждают 650 м и допуск с 14 до 75 лет. В программе указан старт в 00:00 23 января, таблица положения и API называют 22 января. Дату билета оставляем на сверку.",
+      "url": "https://reg.russiarunning.com/event/NochnoyzabegvPlanete",
+      "checked_at": "2027-01-02"
+    }
+  },
+  "360": {
+    "5cfb335e-8455-44cc-81ba-ceea433ef900": {
+      "expected": {
+        "name": "2 км (от 9 лет)",
+        "km": 2,
+        "raw_km": 2,
+        "date": "2027-09-18",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "5cfb335e-8455-44cc-81ba-ceea433ef900",
+            "name": "2 км (от 9 лет)"
+          }
+        ]
+      },
+      "conditions": {
+        "regulation_code": "4128cc57-33c7-4d8e-be24-59f6245e6a6e",
+        "programme_sha256": "877ce1ec7911d64199d0dd3558f3c22c1f265afde31182d25291620bf3b1963a"
+      },
+      "set": {
+        "audience": "kids",
+        "exclude_from_catalogue": true
+      },
+      "note": "Описание организатора относит 2 км к детской программе. Взрослым прямо предложены 3, 5 и 7 км.",
+      "url": "https://reg.russiarunning.com/file/4128cc57-33c7-4d8e-be24-59f6245e6a6e/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20%28%D0%9C%D0%90%D0%9C%D0%90%2C%20%D0%AF%20%D0%91%D0%95%D0%93%D0%A3%21%29.pdf/download",
+      "checked_at": "2027-01-02"
+    },
+    "86628c08-c91d-4efe-8b03-f8560259a652": {
+      "expected": {
+        "name": "3 км (от 10 лет)",
+        "km": 3,
+        "raw_km": 3,
+        "date": "2027-09-18",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "86628c08-c91d-4efe-8b03-f8560259a652",
+            "name": "3 км (от 10 лет)"
+          }
+        ]
+      },
+      "conditions": {
+        "regulation_code": "4128cc57-33c7-4d8e-be24-59f6245e6a6e",
+        "programme_sha256": "877ce1ec7911d64199d0dd3558f3c22c1f265afde31182d25291620bf3b1963a"
+      },
+      "set": {
+        "audience": "adult"
+      },
+      "note": "Пункт 2.3 положения: 3 км от 10 лет и старше. Описание организатора прямо допускает взрослых на этой дистанции.",
+      "url": "https://reg.russiarunning.com/file/4128cc57-33c7-4d8e-be24-59f6245e6a6e/%D0%9F%D0%9E%D0%9B%D0%9E%D0%96%D0%95%D0%9D%D0%98%D0%95%20%28%D0%9C%D0%90%D0%9C%D0%90%2C%20%D0%AF%20%D0%91%D0%95%D0%93%D0%A3%21%29.pdf/download",
+      "checked_at": "2027-01-02"
+    }
+  },
+  "364": {
+    "3": {
+      "expected": {
+        "name": "3 км (с 10 лет)",
+        "km": 3,
+        "raw_km": 3,
+        "date": "2027-03-21",
+        "relay": false,
+        "audience": "unknown",
+        "variants": [
+          {
+            "code": "3",
+            "name": "3 км (с 10 лет)"
+          }
+        ]
+      },
+      "conditions": {
+        "regulation_code": "6c16b2f0-5ee8-461f-8b67-656588fa586f",
+        "programme_sha256": "b042877ea7e133d87933582e034e3670160fd7fe73d791b1f3b5f5e6887ff742"
+      },
+      "set": {
+        "audience": "adult"
+      },
+      "note": "Положение от 21 марта 2027 включает самостоятельные 3 км. Допуск с 10 лет, верхняя возрастная граница не указана.",
+      "url": "https://reg.russiarunning.com/file/6c16b2f0-5ee8-461f-8b67-656588fa586f/%D0%9F%D0%BE%D0%BB%D0%BE%D0%B6%D0%B5%D0%BD%D0%B8%D0%B5_145%20%D0%B7%D0%B0%D0%B1%D0%B5%D0%B3_%D0%90%20%D0%9F%D0%9E%D0%91%D0%95%D0%93%D0%90%D0%A2%D0%AC_21%20%D0%BC%D0%B0%D1%80%D1%82%D0%B0%202027%20%D0%B3%D0%BE%D0%B4%D0%B0_%D0%9F%D0%B5%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%B8%D0%B9%20%D1%81%D0%BA%D0%B2%D0%B5%D1%80_%D0%A1%D0%A3%D0%9F%D0%95%D0%A0%20%D0%9C%D0%A3%D0%97%D0%AB%D0%9A%D0%90%D0%9B%D0%AC%D0%9D%D0%90%D0%AF%20%D0%A1%D0%95%D0%A0%D0%98%D0%AF.doc/download",
+      "checked_at": "2027-01-02"
+    }
   }
 }

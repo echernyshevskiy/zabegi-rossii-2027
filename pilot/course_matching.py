@@ -31,6 +31,9 @@ def apply_reviews(records, rules):
             continue
         row['reviewed_original']={k:deepcopy(row.get(k)) for k in REVIEW_IDENTITY}
         for key,value in rule['set'].items():
+            if key == 'date' and value is None:
+                row[key] = None  # The ticket date is disputed in the reviewed sources.
+                continue
             if key not in ('catalog_id','km','relay','audience','exclude_from_catalogue','catalogue_group'):
                 raise ValueError('Unsupported reviewed course override')
             row[key]=deepcopy(value)
